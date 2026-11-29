@@ -1,0 +1,13 @@
+[package]
+name = "casa-da-platina"
+version = "0.1.0"
+description = "Aplicativo para acompanhar platinas e conquistas em jogos"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

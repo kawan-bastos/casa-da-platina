@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Casa da Platina",
+  "version": "0.1.0",
+  "identifier": "com.casadaplatina.app",
+  "build": {
+    "beforeDevCommand": "pnpm run desenvolvimento",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm run compilar",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "principal",
+        "title": "Casa da Platina",
+        "width": 800,
+        "height": 500
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icones/aplicativo.ico"],
+    "windows": {
+      "nsis": {
+        "languages": ["PortugueseBR"]
+      }
+    }
+  }
+}
