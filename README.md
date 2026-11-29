@@ -5,13 +5,13 @@
 <!-- Adicione a imagem-conceito em docs/assets/home-preview.png e descomente a linha abaixo quando ela estiver no repositório. -->
 <!-- ![Conceito visual da tela inicial da Casa da Platina](docs/assets/home-preview.png) -->
 
-![Status](https://img.shields.io/badge/status-em%20planejamento-orange)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-orange)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)
 ![Plataforma inicial](https://img.shields.io/badge/plataforma-Windows-blue)
 
 **Casa da Platina** é um projeto de aplicativo gratuito e de código aberto para acompanhar platinas e 100% de conquistas em jogos. A proposta é reunir guias, mapas interativos, checklists, alertas de perdíveis, vídeos e progresso pessoal em uma experiência única, sem anúncios, assinaturas ou recursos premium na versão oficial.
 
-> O projeto está em planejamento. As funcionalidades listadas são objetivos, não recursos já disponíveis. Ainda não há instalador, API pública própria ou data de lançamento garantida.
+> O projeto está em desenvolvimento inicial. A base para Windows abre uma janela com o nome e o slogan do aplicativo. As funcionalidades abaixo estão planejadas.
 
 ## Por que o projeto existe?
 
@@ -83,9 +83,60 @@ O primeiro jogo candidato é **The Witcher 3: Wild Hunt**. A seleção depende d
 
 Ainda não existe uma versão pública para instalação. Quando houver builds disponíveis, serão publicados na seção Releases deste repositório, com instruções e notas de versão.
 
-## Desenvolvimento
+## Desenvolvimento no Windows
 
-O ambiente planejado exige Git, Node.js LTS, pnpm, Rust estável e os pré-requisitos do Tauri para cada sistema. Os comandos de instalação, execução e testes serão publicados após a criação e validação da estrutura inicial. Consulte [os pré-requisitos do Tauri](https://v2.tauri.app/start/prerequisites/).
+### Pré-requisitos
+
+- Windows x64 e Git para obter o código-fonte. [Git para Windows](https://git-scm.com/install/windows)
+- Node.js 24 LTS com npm. [Downloads do Node.js 24](https://nodejs.org/en/download/archive/v24)
+- Rust estável instalado via rustup, com a cadeia de ferramentas `stable-x86_64-pc-windows-msvc`. [Instalação do Rust](https://rustup.rs/)
+- Visual Studio ou Microsoft C++ Build Tools com a carga de trabalho **Desenvolvimento para desktop com C++**, incluindo o compilador MSVC e o SDK do Windows. [Pré-requisitos do Tauri para Windows](https://v2.tauri.app/start/prerequisites/#windows)
+- Microsoft Edge WebView2 Runtime para renderizar a interface na janela. Se ele estiver ausente, instale a versão Evergreen. [Download do WebView2](https://developer.microsoft.com/microsoft-edge/webview2/#download-section)
+
+### Instalar as dependências
+
+Abra um PowerShell na raiz do repositório. No VS Code, você pode usar **Terminal → Novo Terminal**.
+
+```powershell
+npm.cmd install --global pnpm@10.34.9
+pnpm.cmd install --frozen-lockfile
+```
+
+O primeiro comando instala a versão do pnpm indicada em `package.json`. O segundo instala as dependências conforme `pnpm-lock.yaml`. A primeira compilação também baixa as dependências Rust fixadas em `src-tauri/Cargo.lock`.
+
+### Executar em desenvolvimento
+
+```powershell
+pnpm.cmd tauri dev
+```
+
+O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. Confira se a tela mostra o nome e a frase “Todas as conquistas. Nenhuma barreira.” Para encerrar a execução, feche a janela ou pressione `Ctrl+C` no terminal.
+
+### Compilar para produção
+
+```powershell
+pnpm.cmd tauri build -- --locked
+```
+
+O comando verifica os tipos com o TypeScript, compila a interface com o Vite e gera o executável e o instalador NSIS. A opção `--locked` exige que o Cargo use o `Cargo.lock` existente. Ao concluir, confira os arquivos no PowerShell:
+
+```powershell
+Get-Item .\src-tauri\target\release\casa-da-platina.exe
+Get-ChildItem .\src-tauri\target\release\bundle\nsis\*-setup.exe
+```
+
+Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. A mesma tela deve abrir com o servidor do Vite desligado.
+
+### Verificação da base inicial
+
+Validação local em Windows x64 com Node.js `24.22.3`, pnpm `10.34.9` e Rust `1.100.1` (MSVC).
+
+| Comando | Resultado |
+| --- | --- |
+| `pnpm.cmd install --frozen-lockfile` | Dependências conferidas com o lockfile. |
+| `pnpm.cmd tauri dev` | Janela nativa aberta com o nome e o slogan. |
+| `pnpm.cmd tauri build -- --locked` | Executável e instalador `Casa da Platina_0.1.0_x64-setup.exe` gerados. |
+| `& .\src-tauri\target\release\casa-da-platina.exe` | Janela nativa aberta com o nome e o slogan, com o Vite desligado. |
 
 ## Como contribuir
 
