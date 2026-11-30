@@ -76,15 +76,21 @@ fn instala_e_reabre_os_dois_esquemas_no_mesmo_catalogo() {
             .unwrap_err()
             .contains("conquista-ausente"));
         assert_eq!(catalogo.listar().unwrap().len(), 1);
-        assert!(catalogo.instalar(EXEMPLO).unwrap().guia.is_some());
+        let mut exemplo_com_appid = exemplo_editavel();
+        exemplo_com_appid["jogo"]["id_aplicativo_steam"] = json!(440);
+        let instalado = catalogo.instalar(&exemplo_com_appid.to_string()).unwrap();
+        assert!(instalado.guia.is_some());
+        assert_eq!(instalado.jogo.id_aplicativo_steam.unwrap().get(), 440);
     }
 
     let catalogo = CatalogoLocal::abrir(pasta.path()).unwrap();
     let pacotes = catalogo.listar().unwrap();
     assert_eq!(pacotes.len(), 2);
     assert_eq!(pacotes[0].guia.as_ref().unwrap().etapas.len(), 3);
+    assert_eq!(pacotes[0].jogo.id_aplicativo_steam.unwrap().get(), 440);
     assert_eq!(pacotes[1].versao_esquema, 1);
     assert!(pacotes[1].guia.is_none());
+    assert!(pacotes[1].jogo.id_aplicativo_steam.is_none());
 }
 
 #[test]

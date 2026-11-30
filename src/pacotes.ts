@@ -56,7 +56,13 @@ export type Pacote = {
     fonte: { nome: string; autoria: string; endereco: string | null };
     licenca: { identificador: string; endereco: string | null };
   };
-  jogo: { identificador: string; titulo: string; descricao: string; plataformas: string[] };
+  jogo: {
+    identificador: string;
+    titulo: string;
+    descricao: string;
+    plataformas: string[];
+    id_aplicativo_steam?: number;
+  };
   conteudos: { identificador: string; tipo: TipoConteudo; titulo: string; texto: string }[];
 } & (
   | { versao_esquema: 1; guia?: never }

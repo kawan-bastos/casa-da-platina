@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::{collections::HashSet, num::NonZeroU32};
 
 use semver::Version;
 use serde::{Deserialize, Serialize};
@@ -57,6 +57,8 @@ pub struct Jogo {
     pub titulo: String,
     pub descricao: String,
     pub plataformas: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id_aplicativo_steam: Option<NonZeroU32>,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -163,10 +165,25 @@ fn validar_objetos(pacote: &Map<String, Value>) -> Result<(), String> {
     for (campo, valor) in [
         ("manifesto.fonte", manifesto.get("fonte")),
         ("manifesto.licenca", manifesto.get("licenca")),
-        ("jogo", pacote.get("jogo")),
     ] {
         if !valor.is_some_and(Value::is_object) {
             return Err(format!("Informe o campo {campo} como um objeto JSON."));
+        }
+    }
+
+    let jogo = pacote
+        .get("jogo")
+        .and_then(Value::as_object)
+        .ok_or("Informe o campo jogo como um objeto JSON.")?;
+    if let Some(valor) = jogo.get("id_aplicativo_steam") {
+        let id_aplicativo = valor
+            .as_u64()
+            .and_then(|numero| u32::try_from(numero).ok())
+            .and_then(NonZeroU32::new);
+        if id_aplicativo.is_none() {
+            return Err(
+                "Informe jogo.id_aplicativo_steam como um AppID inteiro de 1 a 4294967295.".into(),
+            );
         }
     }
 

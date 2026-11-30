@@ -112,6 +112,7 @@ Copie um dos exemplos e salve sua versão como um arquivo `.json` em UTF-8 com a
 | `manifesto.fonte` | Informe `nome` e `autoria`. O campo opcional `endereco` pode indicar a fonte original. |
 | `manifesto.licenca` | Informe o `identificador` da licença aplicável ao conteúdo distribuído. O campo opcional `endereco` pode indicar os termos da licença. |
 | `jogo` | Preencha `identificador`, `titulo`, `descricao` e `plataformas`. Use um identificador único para o jogo e liste uma ou mais plataformas sem repetição. |
+| `jogo.id_aplicativo_steam` | Campo opcional da v0.4.0 nos esquemas `1` e `2`. Informe o AppID do jogo correspondente na Steam como número inteiro de `1` a `4294967295`. Para jogos sem correspondência e para versões anteriores do aplicativo, omita o campo. |
 | `conteudos` | Cada nota ou referência tem `identificador`, `tipo` (`nota` ou `referencia`), `titulo` e `texto`. Use `[]` quando o pacote não tiver notas nem referências. |
 | `guia` | Inclua este objeto apenas nos pacotes do esquema `2`. |
 

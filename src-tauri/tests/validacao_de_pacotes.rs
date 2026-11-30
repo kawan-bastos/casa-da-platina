@@ -19,7 +19,42 @@ fn aceita_exemplo_ficticio_com_metadados_e_conteudos() {
     assert_eq!(pacote.conteudos[0].tipo, TipoConteudo::Nota);
     assert_eq!(pacote.conteudos[1].tipo, TipoConteudo::Referencia);
     assert!(pacote.guia.is_none());
-    assert!(serde_json::to_value(pacote).unwrap().get("guia").is_none());
+    assert!(pacote.jogo.id_aplicativo_steam.is_none());
+    let serializado = serde_json::to_value(pacote).unwrap();
+    assert!(serializado.get("guia").is_none());
+    assert!(serializado["jogo"].get("id_aplicativo_steam").is_none());
+}
+
+#[test]
+fn aceita_appid_opcional_nos_limites_do_esquema_de_catalogo() {
+    for id in [1, u32::MAX] {
+        let mut exemplo = exemplo_editavel();
+        exemplo["jogo"]["id_aplicativo_steam"] = json!(id);
+        let pacote = validar_pacote(&exemplo.to_string()).unwrap();
+
+        assert_eq!(pacote.jogo.id_aplicativo_steam.unwrap().get(), id);
+        let serializado = serde_json::to_value(pacote).unwrap();
+        assert_eq!(serializado["jogo"]["id_aplicativo_steam"], json!(id));
+    }
+}
+
+#[test]
+fn rejeita_appids_fora_da_faixa_ou_do_formato_inteiro() {
+    for valor in [
+        json!(0),
+        json!(-1),
+        json!(u64::from(u32::MAX) + 1),
+        json!(440.5),
+        json!(440.0),
+        json!("440"),
+        json!(true),
+        Value::Null,
+    ] {
+        let mut exemplo = exemplo_editavel();
+        exemplo["jogo"]["id_aplicativo_steam"] = valor;
+        let erro = validar_pacote(&exemplo.to_string()).unwrap_err();
+        assert!(erro.contains("jogo.id_aplicativo_steam"), "{erro}");
+    }
 }
 
 #[test]
