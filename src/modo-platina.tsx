@@ -158,11 +158,11 @@ export function ModoPlatina({ identificadorJogo, guia }: { identificadorJogo: st
               {acaoDoRoteiro}
             </button>
           </div>
-          {aviso && <p className="aviso aviso-erro" role="alert">{aviso}</p>}
+          {aviso && !etapa && <p className="aviso aviso-erro" role="alert">{aviso}</p>}
           <ResumoDoProgresso guia={guia} progresso={progresso} />
           {etapa && (
             <RoteiroDePlatina
-              guia={guia} etapa={etapa} progresso={progresso} gravando={gravando}
+              guia={guia} etapa={etapa} progresso={progresso} gravando={gravando} aviso={aviso}
               aoConsultar={definirEtapaConsultada} aoSalvar={salvar}
             />
           )}

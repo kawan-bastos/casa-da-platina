@@ -44,10 +44,12 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
   align-items: start;
   gap: 1.25rem;
+  scroll-margin-top: 1rem;
 }
 
 .corpo-roteiro h3 { font-size: 1rem; }
-#titulo-etapas { scroll-margin-top: 1rem; }
+.navegacao-do-roteiro nav { margin-top: 0.9rem; }
+#explicacao-modo-spoilers { margin-top: 0.3rem; font-size: 0.8rem; }
 .etapas-do-guia { display: grid; gap: 0.4rem; margin: 0.6rem 0 0; padding-inline-start: 1.5rem; }
 .etapas-do-guia li::marker { color: var(--texto-secundario); font-size: 0.85rem; }
 
@@ -97,6 +99,15 @@
 
 .alerta-do-guia strong { color: #f9cc9e; font-size: 0.85rem; }
 .alerta-do-guia p { margin-top: 0.15rem; color: #f1e2d2; white-space: pre-line; }
+
+.modo-platina .detalhe-com-spoiler {
+  margin-block: 0.45rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px solid #5d8fa6;
+  white-space: pre-line;
+}
+
+.detalhe-com-spoiler strong { display: block; color: var(--azul-claro); font-size: 0.8rem; }
 
 .requisitos-da-etapa { margin: 0; padding-inline-start: 1.2rem; font-size: 0.88rem; }
 .requisitos-da-etapa li { padding: 0.2rem 0; }
