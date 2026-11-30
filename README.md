@@ -54,11 +54,11 @@ A tela inicial será uma central de progresso, com acesso rápido aos jogos em a
 | --- | --- |
 | Interface | React, TypeScript, Vite e CSS |
 | Desktop | Tauri, Rust para operações nativas |
-| Armazenamento | SQLite para o catálogo local |
+| Armazenamento | SQLite para o catálogo e o progresso local |
 | Mapas | Leaflet, coordenadas não geográficas e recursos licenciados |
 | Conteúdo | JSON validado, pacotes versionados |
 | Integração Steam | Steam Web API; proxy opcional em Cloudflare Workers, sujeito à validação |
-| Testes | Testes Rust e verificação na janela nativa |
+| Testes | Testes Rust e Node.js, além da verificação na janela nativa |
 | Automação | GitHub Actions |
 | Distribuição | GitHub Releases |
 
@@ -89,8 +89,9 @@ O catálogo começa vazio em uma instalação nova. Para experimentá-lo, use os
 
 | Pacote | Plataformas | Conteúdo adicional |
 | --- | --- | --- |
+| [Estação dos Ventos](exemplos/pacotes/estacao-dos-ventos.json) | PC | Guia de platina com jogo base e DLC |
 | [Farol da Neblina](exemplos/pacotes/farol-da-neblina.json) | PC e Nintendo Switch | Nota e referência |
-| [Metrô da Aurora](exemplos/pacotes/metro-da-aurora.json) | PlayStation 5 | Lista vazia |
+| [Metrô da Aurora](exemplos/pacotes/metro-da-aurora.json) | PlayStation 5 | Nenhum |
 
 ### Instalar e remover pacotes
 
@@ -98,7 +99,7 @@ O catálogo começa vazio em uma instalação nova. Para experimentá-lo, use os
 2. Aguarde a confirmação. O jogo aparece no catálogo e seu cartão abre a página com a descrição, as plataformas, o conteúdo e os dados do pacote.
 3. Para remover, abra a página do jogo, clique em **Remover pacote** e confirme na janela que aparece.
 
-Para experimentar a busca, digite `metro`. Após limpar a busca, filtre por **Nintendo Switch** para ver o Farol da Neblina. Para ver o Metrô da Aurora, selecione **Todas as plataformas** e **Sem conteúdo adicional**. Os dois jogos entram no mesmo catálogo pela instalação de seus respectivos arquivos.
+Para experimentar a busca, digite `metro`. Após limpar a busca, filtre por **Nintendo Switch** para ver o Farol da Neblina. Com **Todas as plataformas**, selecione **Sem conteúdo adicional** para ver Metrô da Aurora ou **Guia de platina** para ver Estação dos Ventos.
 
 O aplicativo valida o pacote antes de gravá-lo. Arquivos inválidos e colisões de identificadores geram um aviso e preservam os jogos já instalados. Para trocar a versão de um pacote, remova a versão instalada e selecione o novo arquivo.
 
@@ -110,17 +111,49 @@ Copie um dos exemplos e salve sua versão como um arquivo `.json` em UTF-8 com a
 
 | Campo | Como preencher |
 | --- | --- |
-| `versao_esquema` | Use o número inteiro `1`, que identifica o formato aceito pela v0.2.0. |
+| `versao_esquema` | Use o número inteiro `1` para pacotes de catálogo, compatíveis com a v0.2.0, ou `2` para pacotes com guia. |
 | `manifesto.identificador` | Escolha um identificador único e estável para o pacote, como `meu-projeto-jogo-exemplo`. |
 | `manifesto.versao_pacote` | Use uma versão semântica como `1.0.0` e incremente-a quando alterar o pacote. |
 | `manifesto.fonte` | Informe `nome` e `autoria`. O campo opcional `endereco` pode indicar a fonte original. |
 | `manifesto.licenca` | Informe o `identificador` da licença aplicável ao conteúdo distribuído. O campo opcional `endereco` pode indicar os termos da licença. |
 | `jogo` | Preencha `identificador`, `titulo`, `descricao` e `plataformas`. Use um identificador único para o jogo e liste uma ou mais plataformas sem repetição. |
-| `conteudos` | Use `[]` para cadastrar só o jogo. Cada item de conteúdo tem `identificador`, `tipo` (`nota` ou `referencia`), `titulo` e `texto`. |
+| `conteudos` | Cada nota ou referência tem `identificador`, `tipo` (`nota` ou `referencia`), `titulo` e `texto`. Use `[]` quando o pacote não tiver notas nem referências. |
+| `guia` | Inclua este objeto apenas nos pacotes do esquema `2`. |
 
 Use letras minúsculas de `a` a `z` e números nos identificadores do pacote, do jogo e dos conteúdos. Separe partes com hífens simples, como `jogo-exemplo`. Mantenha os mesmos identificadores ao revisar o mesmo pacote, jogo ou item de conteúdo. Dentro de um pacote, cada item de conteúdo precisa de um identificador diferente.
 
 Preencha os textos obrigatórios e use os nomes de campos do exemplo. Os endereços opcionais devem começar com `http://` ou `https://` e estar livres de credenciais. Para validar sua versão, tente instalá-la no catálogo e confira se os dados e os créditos aparecem na página do jogo.
+
+### Criar um guia do Modo Platina
+
+Use o pacote Estação dos Ventos como modelo. O objeto `guia` reúne as etapas do roteiro, as conquistas e as listas de verificação. [Pacote de exemplo](exemplos/pacotes/estacao-dos-ventos.json)
+
+| Campo | Como preencher |
+| --- | --- |
+| `guia.etapas` | Inclua ao menos uma etapa, na ordem em que o jogador deve percorrê-las. Cada etapa tem `identificador`, `titulo` e `texto`. As listas opcionais `conquistas` e `listas` contêm os identificadores das entradas relacionadas. |
+| `guia.conquistas` | Lista opcional. Cada conquista tem `identificador`, `titulo` e `texto` com as orientações para obtê-la. O campo opcional `listas` referencia as listas que aparecem nos detalhes da conquista. |
+| `guia.listas` | Lista opcional. Cada lista tem `identificador`, `titulo` e pelo menos uma entrada em `itens`. Cada item tem `identificador` e `texto`. |
+| `etapa.pre_requisitos` | Lista opcional de objetos com `tipo` e `identificador`. Use `etapa` para uma etapa anterior, `conquista` para uma conquista ou `item_de_lista` para um item de checklist. |
+| `etapa.alertas` | Lista opcional de objetos com `identificador`, `tipo` (`perdivel` ou `ponto_de_nao_retorno`) e `texto` com a ação necessária antes de prosseguir. |
+| `dlc` | Campo opcional de uma etapa, conquista ou lista. Use o mesmo nome de DLC nos registros relacionados. Sem esse campo, o conteúdo pertence ao jogo base. |
+| `spoiler` | Campo opcional de uma etapa, conquista, item de lista ou alerta. Inclua `texto` com o trecho narrativo e `revelar_na_etapa` com o identificador da etapa a partir da qual ele pode aparecer. |
+
+Os identificadores devem ser únicos dentro de cada tipo. Use identificadores diferentes para todos os itens do guia, inclusive os de listas diferentes, e para todos os alertas, inclusive os de etapas diferentes. Cada referência deve apontar para uma entrada existente. Mantenha os identificadores de jogo, etapas, conquistas e itens ao revisar um pacote. O aplicativo os usa para recuperar o progresso quando o pacote é reinstalado.
+
+Escreva títulos, orientações e instruções essenciais dos alertas de forma que possam ser lidos antes de jogar. Reserve os detalhes sensíveis para `spoiler.texto`. **Sem spoilers** mantém esses detalhes ocultos. **Baseado no progresso** usa a etapa salva e a ordem do roteiro para decidir o que revelar. **Completo** mostra todos os detalhes. Consultar outra etapa preserva o ponto salvo.
+
+No Windows, a etapa atual, a preferência de spoilers e as marcações ficam em `%LOCALAPPDATA%\com.casadaplatina.app\progresso.sqlite`. As contagens de conquistas e itens de checklist são independentes, com totais por jogo base e DLC.
+
+### Testar um guia na janela do Windows
+
+1. Na janela nativa, instale o pacote **Estação dos Ventos** pela primeira vez e abra o jogo. Em **Modo Platina**, clique em **Iniciar roteiro**. A etapa **Preparar a travessia** é salva e o seletor começa em **Sem spoilers**.
+2. Confira o aviso **Perdível** sobre o caderno da oficina e o **Ponto de não retorno** no teleférico. As instruções aparecem com o detalhe narrativo oculto.
+3. Marque o caderno no checklist e abra **Arquivo completo** para marcar a conquista. O jogo base passa a mostrar **1 de 1** conquista e **1 de 2** itens, enquanto a DLC **Eco da Serra** continua com zero concluídos. Desmarque ambos, confira os contadores em zero e marque-os novamente para testar a retomada.
+4. Selecione **Baseado no progresso** e consulte **Ler os registros**. O detalhe fica oculto até você clicar em **Salvar como etapa atual**. Volte a consultar **Preparar a travessia** para conferir o complemento do alerta, que também é liberado pela segunda etapa.
+5. Feche e reabra o aplicativo. Abra **Estação dos Ventos** e clique em **Retomar roteiro**. A segunda etapa, as duas marcações e a preferência **Baseado no progresso** são recuperadas.
+6. Salve **Preparar a travessia** como etapa atual e selecione **Completo**. Ao consultar **Ler os registros**, o detalhe aparece mesmo com a primeira etapa salva. Volte para **Sem spoilers** e confira que o detalhe fica oculto. Em **Preparar a travessia**, confirme que as instruções dos alertas continuam visíveis.
+7. Instale e abra **Metrô da Aurora**. O cartão mostra a plataforma e a indicação **Sem conteúdo adicional**. A página do jogo exibe os metadados do pacote do esquema `1`.
+8. Para conferir a validação, use uma cópia de teste do pacote e troque uma referência em `guia.etapas[0].conquistas` por `conquista-ausente`. Ao tentar instalar a cópia, confira a mensagem de referência desconhecida e confirme que os jogos instalados continuam disponíveis.
 
 ## Desenvolvimento no Windows
 
@@ -150,6 +183,18 @@ pnpm.cmd tauri dev
 ```
 
 O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. Confira se aparece o **Catálogo de jogos**. Para encerrar a execução, feche a janela ou pressione `Ctrl+C` no terminal.
+
+### Executar os testes
+
+Na raiz do repositório, confira a formatação Rust e execute os testes de pacotes, progresso local e spoilers.
+
+```powershell
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo test --manifest-path src-tauri/Cargo.toml --locked
+node --test .\testes\spoilers.test.mjs
+```
+
+Com as dependências Rust já no cache, você pode acrescentar `--offline` ao comando de testes. Para conferir o fluxo completo na interface, use o roteiro de verificação na janela nativa. [Teste manual do Modo Platina](#testar-um-guia-na-janela-do-windows)
 
 ### Compilar para produção
 
