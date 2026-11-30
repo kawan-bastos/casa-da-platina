@@ -1,11 +1,14 @@
 use base64::{engine::general_purpose::STANDARD, Engine};
 use casa_da_platina::{catalogo_local::CatalogoLocal, pacotes::validar_pacote};
+use rusqlite::Connection;
 use serde_json::{json, Value};
 use tempfile::tempdir;
 
 const EXEMPLO: &str = include_str!("../../exemplos/pacotes/arquipelago-do-ambar.json");
 const EXEMPLO_CATALOGO: &str = include_str!("../../exemplos/pacotes/farol-da-neblina.json");
 const EXEMPLO_GUIA: &str = include_str!("../../exemplos/pacotes/estacao-dos-ventos.json");
+const PACOTE_DO_AMBAR: &str = "casa-da-platina-arquipelago-do-ambar";
+const MAPA_DO_AMBAR: &str = "rota-do-ambar";
 
 fn exemplo_editavel() -> Value {
     serde_json::from_str(EXEMPLO).unwrap()
@@ -54,6 +57,63 @@ fn instala_o_exemplo_e_recupera_os_tres_esquemas_ao_reabrir_o_catalogo() {
         serializado["mapas"][0]["regioes"][0]["imagem"],
         "mapas/ilha-da-enseada.png"
     );
+}
+
+#[test]
+fn recupera_apenas_a_imagem_da_regiao_solicitada_ao_reabrir_o_catalogo() {
+    let pasta = tempdir().unwrap();
+    CatalogoLocal::abrir(pasta.path())
+        .unwrap()
+        .instalar(EXEMPLO)
+        .unwrap();
+    let catalogo = CatalogoLocal::abrir(pasta.path()).unwrap();
+    let exemplo = exemplo_editavel();
+
+    for (indice, regiao) in ["ilha-da-enseada", "ilha-do-pontal"]
+        .into_iter()
+        .enumerate()
+    {
+        let imagem = catalogo
+            .ler_imagem_de_mapa(PACOTE_DO_AMBAR, MAPA_DO_AMBAR, regiao)
+            .unwrap();
+        let esperada = exemplo["arquivos_de_mapa"][indice]["conteudo_base64"]
+            .as_str()
+            .unwrap();
+        assert_eq!(imagem, STANDARD.decode(esperada).unwrap());
+    }
+    assert!(catalogo
+        .ler_imagem_de_mapa(PACOTE_DO_AMBAR, MAPA_DO_AMBAR, "mapas/ilha-da-enseada.png")
+        .is_err());
+    assert!(catalogo
+        .ler_imagem_de_mapa("pacote-ausente", MAPA_DO_AMBAR, "ilha-da-enseada")
+        .is_err());
+}
+
+#[test]
+fn imagem_indisponivel_nao_impede_a_leitura_do_mapa_nem_da_outra_regiao() {
+    let pasta = tempdir().unwrap();
+    let catalogo = CatalogoLocal::abrir(pasta.path()).unwrap();
+    catalogo.instalar(EXEMPLO).unwrap();
+
+    let conexao = Connection::open(pasta.path().join("catalogo.sqlite")).unwrap();
+    let mut exemplo = exemplo_editavel();
+    exemplo["arquivos_de_mapa"][0]["conteudo_base64"] = json!("&");
+    conexao
+        .execute(
+            "UPDATE pacotes SET arquivo_json = ?1",
+            [exemplo.to_string()],
+        )
+        .unwrap();
+
+    let mapas = catalogo.listar().unwrap().pop().unwrap().mapas;
+    assert_eq!(mapas[0].regioes[0].marcadores.len(), 3);
+    let erro = catalogo
+        .ler_imagem_de_mapa(PACOTE_DO_AMBAR, MAPA_DO_AMBAR, "ilha-da-enseada")
+        .unwrap_err();
+    assert!(erro.contains("codificada em Base64"), "{erro}");
+    assert!(catalogo
+        .ler_imagem_de_mapa(PACOTE_DO_AMBAR, MAPA_DO_AMBAR, "ilha-do-pontal")
+        .is_ok());
 }
 
 #[test]

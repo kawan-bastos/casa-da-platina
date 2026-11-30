@@ -19,13 +19,14 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'"
+      "csp": "default-src 'self'; img-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'"
     }
   },
   "bundle": {
     "active": true,
     "targets": ["nsis"],
     "icon": ["icones/aplicativo.ico"],
+    "resources": { "../public/licencas/leaflet.txt": "licencas/leaflet.txt" },
     "windows": {
       "nsis": {
         "languages": ["PortugueseBR"]

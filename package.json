@@ -12,11 +12,13 @@
   },
   "dependencies": {
     "@tauri-apps/api": "2.13.0",
+    "leaflet": "1.9.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0",
+    "@types/leaflet": "1.9.23",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.0",

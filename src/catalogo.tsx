@@ -1,6 +1,7 @@
+import { normalizarTextoDeBusca } from './busca';
 import { nomesDosConteudos, type Pacote, type TipoConteudo } from './pacotes';
 
-type FiltroConteudo = '' | 'com-conteudo' | 'sem-conteudo' | 'guia' | TipoConteudo;
+type FiltroConteudo = '' | 'com-conteudo' | 'sem-conteudo' | 'guia' | 'mapas' | TipoConteudo;
 
 export type Filtros = { titulo: string; plataforma: string; conteudo: FiltroConteudo };
 
@@ -8,10 +9,6 @@ export const filtrosIniciais: Filtros = { titulo: '', plataforma: '', conteudo: 
 export const caminhoDosJogos = '#/jogos/';
 
 const ordemAlfabetica = new Intl.Collator('pt-BR', { sensitivity: 'base' });
-
-function normalizarTitulo(titulo: string) {
-  return titulo.trim().normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR');
-}
 
 function chaveDaPlataforma(plataforma: string) {
   return plataforma.trim().toLocaleLowerCase('pt-BR');
@@ -26,11 +23,13 @@ function correspondeAoConteudo(pacote: Pacote, filtro: FiltroConteudo) {
     case '':
       return true;
     case 'com-conteudo':
-      return Boolean(pacote.guia) || pacote.conteudos.length > 0;
+      return Boolean(pacote.guia || pacote.mapas) || pacote.conteudos.length > 0;
     case 'sem-conteudo':
-      return !pacote.guia && pacote.conteudos.length === 0;
+      return !pacote.guia && !pacote.mapas && pacote.conteudos.length === 0;
     case 'guia':
       return Boolean(pacote.guia);
+    case 'mapas':
+      return Boolean(pacote.mapas);
     default:
       return pacote.conteudos.some(({ tipo }) => tipo === filtro);
   }
@@ -68,9 +67,9 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
   const opcoesDePlataforma = [...plataformas].sort(([, primeira], [, segunda]) =>
     ordemAlfabetica.compare(primeira, segunda),
   );
-  const tituloBuscado = normalizarTitulo(filtros.titulo);
+  const tituloBuscado = normalizarTextoDeBusca(filtros.titulo);
   const encontrados = pacotes.filter((pacote) => (
-    normalizarTitulo(pacote.jogo.titulo).includes(tituloBuscado)
+    normalizarTextoDeBusca(pacote.jogo.titulo).includes(tituloBuscado)
     && (!filtros.plataforma || temPlataforma(pacote, filtros.plataforma))
     && correspondeAoConteudo(pacote, filtros.conteudo)
   )).sort((primeiro, segundo) => ordemAlfabetica.compare(primeiro.jogo.titulo, segundo.jogo.titulo));
@@ -107,6 +106,7 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
             <option value="com-conteudo">Com conteúdo adicional</option>
             <option value="sem-conteudo">Sem conteúdo adicional</option>
             <option value="guia">Guia de platina</option>
+            <option value="mapas">Mapa interativo</option>
             <option value="nota">Notas</option>
             <option value="referencia">Referências</option>
           </select>
@@ -125,9 +125,10 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
         </section>
       ) : (
         <ul className="lista-jogos">
-          {encontrados.map(({ jogo, conteudos, guia }) => {
+          {encontrados.map(({ jogo, conteudos, guia, mapas }) => {
             const tipos = [...new Set(conteudos.map(({ tipo }) => tipo))];
             const nomes = tipos.map((tipo) => nomesDosConteudos[tipo]);
+            if (mapas) nomes.unshift('Mapa interativo');
             if (guia) nomes.unshift('Guia de platina');
             return (
               <li key={jogo.identificador}>

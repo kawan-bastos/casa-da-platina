@@ -130,3 +130,7 @@ export async function instalarPacote(arquivo: File): Promise<Pacote> {
 export function removerPacote(identificador: string): Promise<void> {
   return invoke<void>('remover_pacote', { identificador });
 }
+
+export function lerImagemDeMapa(pacote: string, mapa: string, regiao: string): Promise<ArrayBuffer> {
+  return invoke<ArrayBuffer>('ler_imagem_de_mapa', { pacote, mapa, regiao });
+}

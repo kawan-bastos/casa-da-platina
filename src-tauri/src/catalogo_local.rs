@@ -1,8 +1,8 @@
 use std::{fs, path::Path, time::Duration};
 
-use rusqlite::{params, Connection};
+use rusqlite::{params, Connection, OptionalExtension};
 
-use crate::pacotes::{validar_pacote, Pacote};
+use crate::pacotes::{ler_pacote_instalado, validar_pacote, Pacote};
 
 const LIMITE_TAMANHO_PACOTE: usize = 1024 * 1024;
 const ERRO_LISTAGEM: &str = "Não foi possível ler os pacotes instalados.";
@@ -70,10 +70,29 @@ impl CatalogoLocal {
         arquivos
             .map(|arquivo| {
                 let arquivo = arquivo.map_err(|_| ERRO_LISTAGEM)?;
-                validar_pacote(&arquivo)
+                ler_pacote_instalado(&arquivo)
                     .map_err(|erro| format!("Um pacote armazenado está inválido. {erro}"))
             })
             .collect()
+    }
+
+    pub fn ler_imagem_de_mapa(
+        &self,
+        pacote: &str,
+        mapa: &str,
+        regiao: &str,
+    ) -> Result<Vec<u8>, String> {
+        let arquivo: String = self
+            .conexao
+            .query_row(
+                "SELECT arquivo_json FROM pacotes WHERE identificador = ?1",
+                [pacote],
+                |linha| linha.get(0),
+            )
+            .optional()
+            .map_err(|_| "Não foi possível ler o pacote instalado.")?
+            .ok_or("O pacote selecionado não está instalado.")?;
+        ler_pacote_instalado(&arquivo)?.ler_imagem_de_mapa(mapa, regiao)
     }
 
     pub fn remover(&self, identificador: &str) -> Result<(), String> {

@@ -86,6 +86,14 @@ pub enum TipoConteudo {
 }
 
 pub fn validar_pacote(arquivo: &str) -> Result<Pacote, String> {
+    let pacote = ler_pacote_instalado(arquivo)?;
+    if !pacote.mapas.is_empty() {
+        mapa::validar_imagens(&pacote.mapas, &pacote.arquivos_de_mapa)?;
+    }
+    Ok(pacote)
+}
+
+pub(crate) fn ler_pacote_instalado(arquivo: &str) -> Result<Pacote, String> {
     let arquivo = arquivo.strip_prefix('\u{feff}').unwrap_or(arquivo);
     let objeto: Map<String, Value> = serde_json::from_str(arquivo).map_err(mensagem_de_leitura)?;
     let versao_esquema = objeto
@@ -160,14 +168,26 @@ pub fn validar_pacote(arquivo: &str) -> Result<Pacote, String> {
         guia.validar()?;
     }
     if versao_esquema == ESQUEMA_MAPAS {
-        mapa::validar_mapas(
-            &pacote.mapas,
-            &pacote.arquivos_de_mapa,
-            pacote.guia.as_ref(),
-        )?;
+        mapa::validar_mapas(&pacote.mapas, pacote.guia.as_ref())?;
     }
 
     Ok(pacote)
+}
+
+impl Pacote {
+    pub(crate) fn ler_imagem_de_mapa(&self, mapa: &str, regiao: &str) -> Result<Vec<u8>, String> {
+        let regiao = self
+            .mapas
+            .iter()
+            .find(|entrada| entrada.identificador == mapa)
+            .and_then(|mapa| {
+                mapa.regioes
+                    .iter()
+                    .find(|entrada| entrada.identificador == regiao)
+            })
+            .ok_or("A região do mapa não foi encontrada neste pacote.")?;
+        mapa::ler_imagem(regiao, &self.arquivos_de_mapa)
+    }
 }
 
 fn mensagem_de_leitura(erro: serde_json::Error) -> String {

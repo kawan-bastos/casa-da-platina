@@ -11,7 +11,7 @@ use casa_da_platina::{
     steam_proxy::{ErroSteam, ProxySteam},
 };
 use serde::Serialize;
-use tauri::{AppHandle, Manager};
+use tauri::{ipc::Response, AppHandle, Manager};
 
 async fn executar_com_dados_locais<Saida, Erro, Operacao>(
     aplicativo: AppHandle,
@@ -62,6 +62,21 @@ async fn instalar_pacote(aplicativo: AppHandle, arquivo: String) -> Result<Pacot
 #[tauri::command]
 async fn remover_pacote(aplicativo: AppHandle, identificador: String) -> Result<(), String> {
     executar_no_catalogo(aplicativo, move |catalogo| catalogo.remover(&identificador)).await
+}
+
+#[tauri::command]
+async fn ler_imagem_de_mapa(
+    aplicativo: AppHandle,
+    pacote: String,
+    mapa: String,
+    regiao: String,
+) -> Result<Response, String> {
+    executar_no_catalogo(aplicativo, move |catalogo| {
+        catalogo
+            .ler_imagem_de_mapa(&pacote, &mapa, &regiao)
+            .map(Response::new)
+    })
+    .await
 }
 
 #[tauri::command]
@@ -181,6 +196,7 @@ fn main() {
             listar_pacotes,
             instalar_pacote,
             remover_pacote,
+            ler_imagem_de_mapa,
             ler_progresso,
             atualizar_progresso,
             ler_steam,

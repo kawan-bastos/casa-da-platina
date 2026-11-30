@@ -80,17 +80,12 @@ pub(super) fn validar_objetos(pacote: &Map<String, Value>) -> Result<(), String>
     Ok(())
 }
 
-pub(super) fn validar_mapas(
-    mapas: &[Mapa],
-    arquivos: &[ArquivoDeMapa],
-    guia: Option<&Guia>,
-) -> Result<(), String> {
+pub(super) fn validar_mapas(mapas: &[Mapa], guia: Option<&Guia>) -> Result<(), String> {
     if mapas.is_empty() {
         return Err("Inclua pelo menos um mapa no esquema 3.".into());
     }
     indexar("mapa", mapas.iter().map(|mapa| mapa.identificador.as_str()))?;
 
-    let imagens = indexar_imagens(arquivos)?;
     let etapas: HashSet<_> = guia
         .into_iter()
         .flat_map(|guia| &guia.etapas)
@@ -140,7 +135,8 @@ pub(super) fn validar_mapas(
         }
 
         for regiao in &mapa.regioes {
-            validar_regiao(regiao, &imagens)?;
+            exigir_texto("título da região", &regiao.titulo)?;
+            validar_caminho_de_imagem(&regiao.imagem)?;
             for marcador in &regiao.marcadores {
                 exigir_texto("título do marcador", &marcador.titulo)?;
                 exigir_texto("texto do marcador", &marcador.texto)?;
@@ -179,7 +175,7 @@ fn validar_caminho_de_imagem(caminho: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn indexar_imagens(arquivos: &[ArquivoDeMapa]) -> Result<HashMap<&str, (u32, u32)>, String> {
+pub(super) fn validar_imagens(mapas: &[Mapa], arquivos: &[ArquivoDeMapa]) -> Result<(), String> {
     let mut imagens = HashMap::new();
     for arquivo in arquivos {
         let caminho = arquivo.caminho.as_str();
@@ -187,10 +183,65 @@ fn indexar_imagens(arquivos: &[ArquivoDeMapa]) -> Result<HashMap<&str, (u32, u32
         if imagens.contains_key(caminho) {
             return Err(format!("Caminho de imagem repetido: «{caminho}»."));
         }
-        let bytes = STANDARD
-            .decode(&arquivo.conteudo_base64)
-            .map_err(|_| format!("A imagem «{caminho}» deve estar codificada em Base64."))?;
-        let erro_png = || format!("A imagem «{caminho}» deve ser um PNG estático válido.");
+        let bytes = arquivo.decodificar()?;
+        imagens.insert(caminho, arquivo.validar_png(&bytes)?);
+    }
+    for regiao in mapas.iter().flat_map(|mapa| &mapa.regioes) {
+        let dimensoes = imagens
+            .get(regiao.imagem.as_str())
+            .ok_or_else(|| imagem_ausente(regiao))?;
+        validar_dimensoes(regiao, *dimensoes)?;
+    }
+    Ok(())
+}
+
+pub(super) fn ler_imagem(
+    regiao: &RegiaoDeMapa,
+    arquivos: &[ArquivoDeMapa],
+) -> Result<Vec<u8>, String> {
+    let arquivo = arquivos
+        .iter()
+        .find(|arquivo| arquivo.caminho == regiao.imagem)
+        .ok_or_else(|| imagem_ausente(regiao))?;
+    let bytes = arquivo.decodificar()?;
+    validar_dimensoes(regiao, arquivo.validar_png(&bytes)?)?;
+    Ok(bytes)
+}
+
+fn imagem_ausente(regiao: &RegiaoDeMapa) -> String {
+    format!(
+        "Imagem «{}» não encontrada nos arquivos do pacote.",
+        regiao.imagem
+    )
+}
+
+fn validar_dimensoes(regiao: &RegiaoDeMapa, dimensoes: (u32, u32)) -> Result<(), String> {
+    if dimensoes != (regiao.largura, regiao.altura) {
+        return Err(format!(
+            "As dimensões da região «{}» devem corresponder à imagem ({} × {}).",
+            regiao.identificador, dimensoes.0, dimensoes.1
+        ));
+    }
+    Ok(())
+}
+
+impl ArquivoDeMapa {
+    fn decodificar(&self) -> Result<Vec<u8>, String> {
+        STANDARD.decode(&self.conteudo_base64).map_err(|_| {
+            format!(
+                "A imagem «{}» deve estar codificada em Base64.",
+                self.caminho
+            )
+        })
+    }
+
+    fn validar_png(&self, bytes: &[u8]) -> Result<(u32, u32), String> {
+        let erro_png = || {
+            format!(
+                "A imagem «{}» deve ser um PNG estático válido.",
+                self.caminho
+            )
+        };
         let mut leitor = png::Decoder::new(Cursor::new(bytes))
             .read_info()
             .map_err(|_| erro_png())?;
@@ -201,33 +252,12 @@ fn indexar_imagens(arquivos: &[ArquivoDeMapa]) -> Result<HashMap<&str, (u32, u32
         }
         if largura > LIMITE_DIMENSAO_PNG || altura > LIMITE_DIMENSAO_PNG {
             return Err(format!(
-                "A imagem «{caminho}» deve ter no máximo {LIMITE_DIMENSAO_PNG} pixels por lado."
+                "A imagem «{}» deve ter no máximo {LIMITE_DIMENSAO_PNG} pixels por lado.",
+                self.caminho
             ));
         }
         while leitor.next_row().map_err(|_| erro_png())?.is_some() {}
         leitor.finish().map_err(|_| erro_png())?;
-        imagens.insert(caminho, (largura, altura));
+        Ok((largura, altura))
     }
-    Ok(imagens)
-}
-
-fn validar_regiao(
-    regiao: &RegiaoDeMapa,
-    imagens: &HashMap<&str, (u32, u32)>,
-) -> Result<(), String> {
-    exigir_texto("título da região", &regiao.titulo)?;
-    validar_caminho_de_imagem(&regiao.imagem)?;
-    let dimensoes = imagens.get(regiao.imagem.as_str()).ok_or_else(|| {
-        format!(
-            "Imagem «{}» não encontrada nos arquivos do pacote.",
-            regiao.imagem
-        )
-    })?;
-    if *dimensoes != (regiao.largura, regiao.altura) {
-        return Err(format!(
-            "As dimensões da região «{}» devem corresponder à imagem ({} × {}).",
-            regiao.identificador, dimensoes.0, dimensoes.1
-        ));
-    }
-    Ok(())
 }

@@ -1,0 +1,170 @@
+.mapas-do-jogo { margin-block: 1.5rem; scroll-margin-top: 0.75rem; }
+
+.cabecalho-mapas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.cabecalho-mapas p { margin-top: 0.3rem; color: var(--texto-secundario); }
+
+.mapa-aberto { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.seletor-mapa { width: min(100%, 19rem); }
+
+.camadas-mapa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.camadas-mapa legend { margin-bottom: 0.4rem; color: #d8e4ee; font-size: 0.85rem; font-weight: 600; }
+
+.camada-mapa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.45rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.camada-mapa input { margin: 0; accent-color: var(--azul-claro); }
+.camada-mapa:has(input:checked) { background-color: #1b2b37; border-color: #3c5466; }
+
+.cor-de-camada {
+  flex: 0 0 0.55rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--azul-claro);
+}
+
+.navegacao-regiao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 29%);
+  align-items: start;
+  gap: 0.85rem;
+}
+
+.moldura-mapa {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--borda);
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+
+.moldura-mapa .area-mapa {
+  height: clamp(16rem, 49vh, 29rem);
+  background-color: #0b141b;
+  background-image: radial-gradient(circle, #273944 1px, transparent 1px);
+  background-size: 1rem 1rem;
+}
+
+.area-mapa:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: -2px; }
+
+.moldura-mapa .leaflet-bar a {
+  color: #e2eaf2;
+  background: #182531;
+  border-color: #344758;
+}
+
+.moldura-mapa .leaflet-bar a:hover { background: #243545; }
+.moldura-mapa .leaflet-bar a.leaflet-disabled { color: var(--texto-secundario); }
+
+.enquadrar-mapa {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 1000;
+  min-height: 2rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.regiao-mapa .contagem, .falha-imagem-mapa { margin: 0.6rem 0 0; }
+.falha-imagem-mapa { display: grid; justify-items: start; gap: 0.55rem; }
+.falha-imagem-mapa p { color: #fecaca; }
+
+.marcadores-mapa {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.65rem;
+  background-color: #0e1821;
+}
+
+.marcadores-mapa .contagem { margin: 0; }
+.marcadores-mapa .estado-abertura { font-size: 0.88rem; }
+
+.anuncio-do-marcador:empty { position: absolute; }
+
+.detalhe-marcador {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.55rem;
+  padding: 0.65rem;
+  background-color: #172733;
+  border: 1px solid #3c5466;
+  border-radius: 0.5rem;
+}
+
+.detalhe-marcador h3 { font-size: 0.96rem; }
+.detalhe-marcador p { margin-top: 0.3rem; color: #d8e4ee; font-size: 0.85rem; }
+
+.fechar-detalhe-marcador {
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  padding: 0;
+  border: 1px solid #344758;
+  border-radius: 0.35rem;
+  color: #e2eaf2;
+  background: transparent;
+  cursor: pointer;
+}
+
+.resultados-mapa {
+  display: grid;
+  gap: 0.25rem;
+  max-height: 14rem;
+  margin: 0;
+  padding: 0.2rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.resultados-mapa button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  color: #e2eaf2;
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+}
+
+.resultados-mapa button:hover { background: #1b2b37; }
+.resultados-mapa button[aria-pressed='true'] { background: #213746; border-color: #456479; }
+.resultados-mapa button:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 700px) {
+  .navegacao-regiao { grid-template-columns: minmax(0, 1fr); }
+}

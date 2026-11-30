@@ -1,11 +1,12 @@
 import { Confirmacao } from './confirmacao';
+import { MapasDoJogo } from './mapas-do-jogo';
 import { ModoPlatina } from './modo-platina';
 import { nomesDosConteudos, type Pacote, type TipoConteudo } from './pacotes';
 
 type PropriedadesDosDetalhes = { pacote: Pacote; aoRemover: () => void; ocupado: boolean };
 
 export function DetalhesDoJogo({ pacote, aoRemover, ocupado }: PropriedadesDosDetalhes) {
-  const { manifesto, jogo, conteudos, guia } = pacote;
+  const { manifesto, jogo, conteudos, guia, mapas } = pacote;
   const tipos = Object.keys(nomesDosConteudos) as TipoConteudo[];
 
   return (
@@ -15,12 +16,13 @@ export function DetalhesDoJogo({ pacote, aoRemover, ocupado }: PropriedadesDosDe
         {jogo.plataformas.map((plataforma) => <li key={plataforma}>{plataforma.trim()}</li>)}
       </ul>
 
+      <MapasDoJogo key={`mapas-${jogo.identificador}`} pacote={manifesto.identificador} mapas={mapas} />
       {guia && <ModoPlatina key={jogo.identificador} identificadorJogo={jogo.identificador} guia={guia} />}
 
       <div className="detalhes-jogo">
-        {(!guia || conteudos.length > 0) && (
+        {((!guia && !mapas) || conteudos.length > 0) && (
           <section className="painel" aria-labelledby="titulo-conteudos">
-            <h2 id="titulo-conteudos">{guia ? 'Notas e referências' : 'Conteúdo disponível'}</h2>
+            <h2 id="titulo-conteudos">{guia || mapas ? 'Notas e referências' : 'Conteúdo disponível'}</h2>
             {conteudos.length === 0 && <p>Este jogo não tem conteúdo adicional no pacote.</p>}
             {tipos.map((tipo) => {
               const itens = conteudos.filter((conteudo) => conteudo.tipo === tipo);
