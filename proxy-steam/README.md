@@ -4,6 +4,19 @@ O proxy é um processo independente em Node.js 24. A configuração privada do p
 
 O aplicativo desktop lê `CASA_DA_PLATINA_STEAM_URL_PROXY` ao ser executado. Informe apenas a origem HTTPS do proxy. Para execução local, também é aceito HTTP em um IP de loopback, como `http://127.0.0.1:8787`. O endereço é opcional e a chave fica na configuração do processo do proxy.
 
+Com uma chave e um perfil de teste autorizados, o operador pode iniciar o proxy em um PowerShell separado. O comando abaixo lê a chave com entrada protegida e a fornece ao processo do proxy pelo ambiente, sem gravá-la no arquivo de configuração. Use `Ctrl+C` para encerrar.
+
+```powershell
+$chaveSteam = Read-Host 'Chave da aplicação Steam' -AsSecureString
+try {
+    $env:CASA_DA_PLATINA_STEAM_CHAVE = [System.Net.NetworkCredential]::new('', $chaveSteam).Password
+    node .\proxy-steam\iniciar.mjs
+} finally {
+    Remove-Item Env:CASA_DA_PLATINA_STEAM_CHAVE -ErrorAction SilentlyContinue
+    $chaveSteam.Dispose()
+}
+```
+
 ## Contrato HTTP
 
 Envie `POST` com `Content-Type: application/json` e apenas os campos da operação. O corpo pode ter até 2 KiB.

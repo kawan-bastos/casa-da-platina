@@ -11,7 +11,7 @@
 
 **Casa da Platina** é um projeto de aplicativo gratuito e de código aberto para acompanhar platinas e 100% de conquistas em jogos. A proposta é reunir guias, mapas interativos, checklists, alertas de perdíveis, vídeos e progresso pessoal em uma experiência única, sem anúncios, assinaturas ou recursos premium na versão oficial.
 
-> A v0.3.0 para Windows inclui o **Modo Platina**. Abra um jogo com guia no catálogo para seguir o roteiro, marcar conquistas e checklists e retomar da etapa salva. Os guias instalados, os alertas de perdíveis e o controle de spoilers funcionam offline. [Teste o Modo Platina](#testar-um-guia-na-janela-do-windows)
+> A v0.4.0 para Windows inclui uma **integração opcional e experimental com a Steam**. O catálogo local e o Modo Platina continuam disponíveis offline. A configuração do proxy é opcional e os fluxos da integração foram verificados com respostas simuladas. [Usar a integração Steam](#integração-steam-experimental) · [Testar o Modo Platina](#testar-um-guia-na-janela-do-windows)
 
 ## Por que o projeto existe?
 
@@ -23,7 +23,6 @@ O foco é ajudar a concluir jogos, não construir uma rede social, ranking compe
 
 - Mapas interativos com filtros e progresso local, quando houver recursos licenciados disponíveis.
 - Curadoria de guias externos e vídeos incorporados por meios autorizados.
-- Importação opcional da biblioteca e conquistas públicas da Steam via SteamID ou URL de perfil, condicionada à validação da integração oficial.
 - Atualização de pacotes na interface, backup e restauração do progresso local.
 - Infraestrutura para traduções da interface.
 
@@ -52,7 +51,7 @@ A tela inicial será uma central de progresso, com acesso rápido aos jogos em a
 | Armazenamento | SQLite para o catálogo e o progresso local |
 | Mapas | Leaflet, coordenadas não geográficas e recursos licenciados |
 | Conteúdo | JSON validado, pacotes versionados |
-| Integração Steam | Steam Web API; proxy opcional em Cloudflare Workers, sujeito à validação |
+| Integração Steam | Steam Web API por um proxy independente e experimental em Node.js 24 |
 | Testes | Testes Rust e Node.js, além da verificação na janela nativa |
 | Automação | GitHub Actions |
 | Distribuição | GitHub Releases |
@@ -64,7 +63,7 @@ A prioridade é Windows. Linux e macOS poderão ser incorporados após validaç�
 - [x] `v0.1.0` — Fundação do aplicativo para Windows.
 - [x] `v0.2.0` — Catálogo e gerenciamento local de pacotes de jogos.
 - [x] `v0.3.0` — Modo Platina com roteiros, progresso local, alertas e controle de spoilers.
-- [ ] `v0.4.0` — Integração opcional com Steam.
+- [x] `v0.4.0` — Integração opcional e experimental com Steam, validada com respostas simuladas.
 - [ ] `v0.5.0` — Motor de mapas interativos.
 - [ ] `v0.6.0` — Progresso integrado, backup e funcionamento offline.
 - [ ] `v0.7.0` — Experiência, desempenho e acessibilidade.
@@ -76,7 +75,35 @@ O primeiro jogo candidato é **The Witcher 3: Wild Hunt**. A seleção depende d
 
 ## Instalação
 
-O executável e o instalador da v0.3.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
+O executável e o instalador da v0.4.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
+
+## Integração Steam experimental
+
+A tela **Steam** aceita o seu SteamID64 ou uma URL HTTPS da Comunidade Steam em `/profiles/<SteamID64>` ou `/id/<nome>`. O SteamID64 identifica o perfil consultado. O jogador autoriza a consulta dos dados públicos pela interface, sem login na Steam ou chave pessoal. A chave da aplicação é configurada privadamente pelo operador do proxy.
+
+Antes de abrir o aplicativo, configure no PowerShell a origem de um proxy Steam autorizado. Substitua o endereço de exemplo. Para testes locais, também é aceito `http://127.0.0.1:8787`. Se a variável estiver ausente, o catálogo, o Modo Platina e os dados Steam já importados continuam disponíveis. [Configuração e contrato do proxy](proxy-steam/README.md)
+
+```powershell
+$env:CASA_DA_PLATINA_STEAM_URL_PROXY = 'https://proxy.exemplo.org'
+pnpm.cmd tauri dev
+```
+
+### Privacidade e limites
+
+- Ao vincular, o aplicativo envia ao proxy o SteamID64 ou a URL informada. Durante as consultas, envia o SteamID64 e, para conquistas, o AppID. Os dados importados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\steam.sqlite`. O cache contém o SteamID64, os AppIDs e nomes dos jogos recebidos, os identificadores, nomes e estados das conquistas, as datas das consultas e a preferência de atualização automática.
+- O proxy deste repositório descarta as respostas após atender às requisições em andamento. Limita as consultas usando contadores em memória por origem e perfil. A retenção da infraestrutura de hospedagem precisa ser definida pelo operador antes de disponibilizar um serviço. [Configuração do proxy](proxy-steam/README.md#configuração-e-limites)
+- A importação depende da visibilidade do perfil e dos detalhes de jogos. Alguns jogos ou conquistas podem ficar fora da resposta. Quando a consulta fica indisponível, o aplicativo mantém os dados salvos e mostra as datas das últimas consultas bem-sucedidas. [Privacidade do perfil Steam](https://help.steampowered.com/pt-br/faqs/view/588C-C67D-0251-C276) · [Jogos privados na Steam](https://help.steampowered.com/pt-br/faqs/view/1150-C06F-4D62-4966)
+- As conquistas Steam aparecem apenas para jogos consultados pelo AppID e são exibidas separadamente das marcações do Modo Platina. A opção **Atualizar conquistas automaticamente** é desativada por padrão. Quando ativada, o aplicativo aberto verifica até dez jogos por ciclo, entre os que têm pacote instalado e estão sem consulta de conquistas bem-sucedida nos últimos 30 minutos. Os ciclos são espaçados em pelo menos 30 minutos enquanto o aplicativo está aberto. A atualização manual consulta novamente a biblioteca. Em caso de limite, a interface respeita o prazo indicado pelo proxy.
+- A validação autenticada com a Valve exige uma chave configurada privadamente e um perfil de teste autorizado. A hospedagem e a configuração do serviço dependem da autorização do mantenedor. Os dados são fornecidos conforme disponibilizados pela Steam e estão sujeitos à disponibilidade e às condições da API. [Viabilidade e verificações](docs/viabilidade-steam.md) · [Termos da Steam Web API](https://steamcommunity.com/dev/apiterms)
+
+### Testar a integração na janela do Windows
+
+1. Configure o proxy e abra o aplicativo. Para testar a correspondência, instale um pacote cujo `jogo.id_aplicativo_steam` seja o AppID de um jogo na biblioteca visível do perfil de teste. Se o pacote tiver um guia, inicie o roteiro e marque uma conquista e um item no checklist.
+2. Abra **Steam**, informe o SteamID64 ou a URL do seu perfil público, marque a autorização e selecione **Vincular e importar**. A tela deve mostrar o perfil, a data da consulta e a biblioteca recebida. O jogo com AppID correspondente deve exibir um atalho para o pacote instalado. Abra a lista de conquistas para conferir os estados recebidos.
+3. Selecione **Atualizar dados da Steam**. A tela deve confirmar a atualização da biblioteca existente e mostrar a data da última consulta, com precisão de minutos. Com um proxy simulado, responda com HTTP `429` e `Retry-After` para verificar se o botão fica indisponível pelo prazo indicado.
+4. Use um perfil autorizado com detalhes de jogos privados ou simule a ausência dos dados no proxy. A tela deve orientar a conferir a privacidade. Se já houver uma importação, a última biblioteca salva deve continuar visível. Uma consulta bem-sucedida com biblioteca vazia exibe uma mensagem própria.
+5. Desligue o proxy de teste e tente atualizar. A tela deve avisar que a conexão falhou e continuar mostrando os dados salvos. Abra o catálogo e confirme que o guia e o checklist continuam disponíveis.
+6. Na tela **Steam**, selecione **Desvincular perfil** e confirme. O perfil e os dados importados devem desaparecer. Volte ao Modo Platina e confira se as marcações feitas no primeiro passo continuam salvas.
 
 ## Catálogo e pacotes de jogos
 
@@ -182,15 +209,15 @@ O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa d
 
 ### Executar os testes
 
-Na raiz do repositório, confira a formatação Rust e execute os testes de pacotes, progresso local e spoilers.
+Na raiz do repositório, confira a formatação Rust e execute os testes do catálogo, do progresso local e da integração Steam. Os testes Steam usam dados fictícios e servidores HTTP locais simulados.
 
 ```powershell
 cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
 cargo test --manifest-path src-tauri/Cargo.toml --locked
-node --test .\testes\spoilers.test.mjs
+node --test .\testes\*.test.mjs
 ```
 
-Com as dependências Rust já no cache, você pode acrescentar `--offline` ao comando de testes. Para conferir o fluxo completo na interface, use o roteiro de verificação na janela nativa. [Teste manual do Modo Platina](#testar-um-guia-na-janela-do-windows)
+Com as dependências Rust já no cache, você pode acrescentar `--offline` ao comando de testes. [Teste manual do Modo Platina](#testar-um-guia-na-janela-do-windows) · [Teste manual da Steam](#testar-a-integração-na-janela-do-windows)
 
 ### Compilar para produção
 
@@ -202,10 +229,25 @@ O comando verifica os tipos com o TypeScript, compila a interface com o Vite e g
 
 ```powershell
 Get-Item .\src-tauri\target\release\casa-da-platina.exe
-Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.3.0_x64-setup.exe'
+Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.4.0_x64-setup.exe'
 ```
 
 Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O catálogo abre com o servidor do Vite desligado.
+
+### Verificação da v0.4.0
+
+Validação local em Windows x64 com Node.js `24.22.3`, pnpm `10.34.9` e Rust `1.100.1` (MSVC).
+
+| Verificação | Resultado |
+| --- | --- |
+| `pnpm.cmd install --frozen-lockfile --offline` | Instalação em uma pasta temporária limpa, com o cache local indicado por `--store-dir`. |
+| `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` | Formatação Rust conferida. |
+| `cargo test --manifest-path src-tauri/Cargo.toml --locked --offline` | 42 testes passaram. Incluem importação simulada, compatibilidade dos pacotes, cache, sincronização por AppID e exclusão dos dados importados com preservação do progresso manual. |
+| `node --test .\testes\*.test.mjs` | 29 testes passaram para o provedor Steam, o proxy HTTP, o temporizador e os modos de spoiler. |
+| Janela nativa de desenvolvimento com dados isolados | Proxy simulado para vínculo, importação, atualização manual, limite de consultas, dados privados, proxy desligado e atualização automática no catálogo. O diálogo de desvinculação foi aberto e cancelado. A exclusão efetiva foi verificada na suíte Rust. |
+| `pnpm.cmd tauri build -- --locked` | TypeScript, Vite e Rust concluídos. Executável e instalador NSIS gerados com versão `0.4.0`. |
+| Verificação do pacote NSIS | Integridade verificada com 7-Zip. O executável extraído é x64 e difere do binário do build apenas no marcador NSIS acrescentado pelo Tauri. |
+| Steam Web API ao vivo | A sondagem de conectividade sem credenciais foi registrada. A validação autenticada continua pendente por falta de chave configurada privadamente e perfil autorizado. [Sondagem e resultados](docs/viabilidade-steam.md#sondagem-ao-vivo) |
 
 ### Verificação da v0.3.0
 
