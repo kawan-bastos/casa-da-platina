@@ -1,0 +1,22 @@
+{
+  "versao_esquema": 1,
+  "manifesto": {
+    "identificador": "casa-da-platina-metro-da-aurora",
+    "versao_pacote": "1.0.0",
+    "fonte": {
+      "nome": "Exemplo de pacote para o catálogo",
+      "autoria": "Casa da Platina"
+    },
+    "licenca": {
+      "identificador": "GPL-3.0-only",
+      "endereco": "https://www.gnu.org/licenses/gpl-3.0.html"
+    }
+  },
+  "jogo": {
+    "identificador": "metro-da-aurora",
+    "titulo": "Metrô da Aurora",
+    "descricao": "Um jogo fictício de exploração em que a equipe de uma estação reabre as linhas de uma cidade subterrânea.",
+    "plataformas": ["PlayStation 5"]
+  },
+  "conteudos": []
+}

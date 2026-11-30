@@ -4,6 +4,7 @@ use casa_da_platina::catalogo_local::CatalogoLocal;
 use tempfile::tempdir;
 
 const EXEMPLO: &str = include_str!("../../exemplos/pacotes/farol-da-neblina.json");
+const SEGUNDO_EXEMPLO: &str = include_str!("../../exemplos/pacotes/metro-da-aurora.json");
 const IDENTIFICADOR: &str = "casa-da-platina-farol-da-neblina";
 
 #[test]
@@ -95,20 +96,23 @@ fn aceita_apenas_uma_das_instalacoes_simultaneas_do_mesmo_pacote() {
 }
 
 #[test]
-fn remove_apenas_o_pacote_solicitado_e_persiste_a_remocao() {
+fn instala_os_dois_exemplos_e_persiste_a_remocao_de_apenas_um() {
     let pasta = tempdir().unwrap();
-    let outro_pacote = EXEMPLO.replace("farol-da-neblina", "estacao-do-vale");
     {
         let catalogo = CatalogoLocal::abrir(pasta.path()).unwrap();
         catalogo.instalar(EXEMPLO).unwrap();
-        catalogo.instalar(&outro_pacote).unwrap();
+        let segundo_pacote = catalogo.instalar(SEGUNDO_EXEMPLO).unwrap();
+        assert_eq!(catalogo.listar().unwrap().len(), 2);
+        assert_eq!(segundo_pacote.jogo.plataformas, ["PlayStation 5"]);
         catalogo.remover(IDENTIFICADOR).unwrap();
     }
 
     let catalogo = CatalogoLocal::abrir(pasta.path()).unwrap();
     let pacotes = catalogo.listar().unwrap();
     assert_eq!(pacotes.len(), 1);
-    assert_eq!(pacotes[0].jogo.identificador, "estacao-do-vale");
+    assert_eq!(pacotes[0].jogo.identificador, "metro-da-aurora");
+    assert_eq!(pacotes[0].jogo.titulo, "Metrô da Aurora");
+    assert!(pacotes[0].conteudos.is_empty());
     let erro = catalogo.remover(IDENTIFICADOR).unwrap_err();
     assert!(erro.contains("não está instalado"), "{erro}");
 }
