@@ -273,6 +273,8 @@ h2 { font-size: 1.2rem; line-height: 1.3; }
   margin-top: 1.5rem;
 }
 
+.detalhes-jogo > :only-child { grid-column: 1 / -1; }
+
 .painel h2 { margin-bottom: 1rem; }
 .painel p, .metadados dt { color: var(--texto-secundario); font-size: 0.9rem; }
 .grupo-conteudos + .grupo-conteudos { margin-top: 1.15rem; }

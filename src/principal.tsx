@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useRef, useState, type ChangeEvent, type ReactNo
 import { createRoot } from 'react-dom/client';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
+import { mensagemDeErro } from './mensagem-de-erro';
 import { instalarPacote, listarPacotes, removerPacote, type Pacote } from './pacotes';
 import './estilos.css';
 
@@ -15,12 +16,6 @@ type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: st
 function jogoDaPagina() {
   const caminho = window.location.hash;
   return caminho.startsWith(caminhoDosJogos) ? caminho.slice(caminhoDosJogos.length) : '';
-}
-
-function mensagemDeErro(erro: unknown, mensagemPadrao: string) {
-  if (typeof erro === 'string') return erro;
-  if (erro instanceof Error) return erro.message;
-  return mensagemPadrao;
 }
 
 function Aplicativo() {

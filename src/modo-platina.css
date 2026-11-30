@@ -1,0 +1,111 @@
+.modo-platina { margin-top: 1.5rem; }
+
+.acoes-roteiro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.acoes-roteiro strong { color: #e2eaf2; }
+.modo-platina .aviso-erro { margin: 0.75rem 0 0; color: #fecdd3; }
+
+.grupos-progresso {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.65rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grupos-progresso li {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+  background: #14212c;
+}
+
+.grupos-progresso h3 { margin-bottom: 0.35rem; font-size: 0.9rem; }
+.grupos-progresso p { display: flex; justify-content: space-between; gap: 0.5rem; }
+.grupos-progresso strong { color: #e2eaf2; font-variant-numeric: tabular-nums; }
+
+.roteiro-de-platina {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+}
+
+.corpo-roteiro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.corpo-roteiro h3 { font-size: 1rem; }
+#titulo-etapas { scroll-margin-top: 1rem; }
+.etapas-do-guia { display: grid; gap: 0.4rem; margin: 0.6rem 0 0; padding-inline-start: 1.5rem; }
+.etapas-do-guia li::marker { color: var(--texto-secundario); font-size: 0.85rem; }
+
+.etapa-do-guia {
+  display: grid;
+  justify-items: start;
+  width: 100%;
+  min-height: 2.65rem;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.4rem;
+  color: #e2eaf2;
+  background: #14212c;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-align: start;
+}
+
+.etapa-do-guia:hover { background: #203342; }
+.etapa-do-guia[aria-pressed="true"] { border-color: #5599b9; background: #1b3344; }
+.etapa-do-guia[aria-current="step"] { font-weight: 700; }
+.etapa-atual { color: var(--azul-claro); font-size: 0.85rem; font-weight: 600; }
+.rotulo-dlc { display: inline-block; color: var(--azul-claro); font-size: 0.8rem; font-weight: 500; }
+
+.orientacao-da-etapa {
+  padding: 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.55rem;
+  background: #0f1922;
+}
+
+.orientacao-da-etapa > p { margin-top: 0.6rem; }
+.texto-do-guia, .corpo-conquista p { white-space: pre-line; }
+.bloco-da-etapa { margin-top: 1rem; }
+.bloco-da-etapa h4 { margin-bottom: 0.4rem; font-size: 0.9rem; }
+.requisitos-da-etapa { margin: 0; padding-inline-start: 1.2rem; font-size: 0.88rem; }
+.requisitos-da-etapa li { padding: 0.2rem 0; }
+.requisitos-da-etapa span { margin-inline-start: 0.35rem; color: var(--texto-secundario); font-size: 0.8rem; }
+
+.conquistas-do-guia { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.conquista-do-guia, .indice-do-guia { border: 1px solid var(--borda); border-radius: 0.45rem; }
+.indice-do-guia { margin: 0; }
+.modo-platina summary { padding: 0.6rem 0.7rem; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+.modo-platina summary:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
+.modo-platina summary:hover { color: var(--azul-claro); }
+.conquista-concluida { margin-inline-start: 0.55rem; color: #b5edd3; font-size: 0.8rem; font-weight: 500; }
+.corpo-conquista, .indice-do-guia > :not(summary) { padding: 0 0.7rem 0.7rem; }
+.corpo-conquista > .marcacao-guia { margin: 0.4rem 0; }
+
+.listas-do-guia { display: grid; gap: 0.55rem; }
+.lista-do-guia { min-width: 0; margin: 0; padding: 0.25rem 0.65rem 0.45rem; border: 1px solid var(--borda); border-radius: 0.45rem; }
+.lista-do-guia legend { padding-inline: 0.3rem; color: #d8e4ee; font-size: 0.85rem; }
+.marcacao-guia { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.25rem 0; cursor: pointer; font-size: 0.88rem; }
+.marcacao-guia input { flex: 0 0 auto; margin: 0; accent-color: #65c7f1; }
+.marcacao-guia:has(input[aria-disabled="true"]) { cursor: wait; }
+
+@media (max-width: 44rem) {
+  .corpo-roteiro { grid-template-columns: 1fr; gap: 0.85rem; }
+}

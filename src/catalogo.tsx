@@ -1,6 +1,6 @@
 import { nomesDosConteudos, type Pacote, type TipoConteudo } from './pacotes';
 
-type FiltroConteudo = '' | 'com-conteudo' | 'sem-conteudo' | TipoConteudo;
+type FiltroConteudo = '' | 'com-conteudo' | 'sem-conteudo' | 'guia' | TipoConteudo;
 
 export type Filtros = { titulo: string; plataforma: string; conteudo: FiltroConteudo };
 
@@ -26,9 +26,11 @@ function correspondeAoConteudo(pacote: Pacote, filtro: FiltroConteudo) {
     case '':
       return true;
     case 'com-conteudo':
-      return pacote.conteudos.length > 0;
+      return Boolean(pacote.guia) || pacote.conteudos.length > 0;
     case 'sem-conteudo':
-      return pacote.conteudos.length === 0;
+      return !pacote.guia && pacote.conteudos.length === 0;
+    case 'guia':
+      return Boolean(pacote.guia);
     default:
       return pacote.conteudos.some(({ tipo }) => tipo === filtro);
   }
@@ -104,6 +106,7 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
             <option value="">Todos os jogos</option>
             <option value="com-conteudo">Com conteúdo adicional</option>
             <option value="sem-conteudo">Sem conteúdo adicional</option>
+            <option value="guia">Guia de platina</option>
             <option value="nota">Notas</option>
             <option value="referencia">Referências</option>
           </select>
@@ -122,8 +125,10 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
         </section>
       ) : (
         <ul className="lista-jogos">
-          {encontrados.map(({ jogo, conteudos }) => {
+          {encontrados.map(({ jogo, conteudos, guia }) => {
             const tipos = [...new Set(conteudos.map(({ tipo }) => tipo))];
+            const nomes = tipos.map((tipo) => nomesDosConteudos[tipo]);
+            if (guia) nomes.unshift('Guia de platina');
             return (
               <li key={jogo.identificador}>
                 <a
@@ -137,7 +142,7 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
                     {jogo.plataformas.map((plataforma) => <li key={plataforma}>{plataforma.trim()}</li>)}
                   </ul>
                   <p className="tipos-conteudo">
-                    {tipos.length ? tipos.map((tipo) => nomesDosConteudos[tipo]).join(' · ') : 'Sem conteúdo adicional'}
+                    {nomes.length ? nomes.join(' · ') : 'Sem conteúdo adicional'}
                   </p>
                 </a>
               </li>
