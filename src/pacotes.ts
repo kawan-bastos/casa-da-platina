@@ -49,6 +49,36 @@ export type ListaDeVerificacao = {
 
 export type Guia = { etapas: Etapa[]; conquistas: Conquista[]; listas: ListaDeVerificacao[] };
 
+export type CamadaDeMapa = { identificador: string; titulo: string };
+
+export type MarcadorDeMapa = {
+  identificador: string;
+  titulo: string;
+  texto: string;
+  camada: string;
+  x: number;
+  y: number;
+  conquistas: string[];
+  itens: string[];
+  spoiler: Spoiler | null;
+};
+
+export type RegiaoDeMapa = {
+  identificador: string;
+  titulo: string;
+  imagem: string;
+  largura: number;
+  altura: number;
+  marcadores: MarcadorDeMapa[];
+};
+
+export type Mapa = {
+  identificador: string;
+  titulo: string;
+  camadas: CamadaDeMapa[];
+  regioes: RegiaoDeMapa[];
+};
+
 export type Pacote = {
   manifesto: {
     identificador: string;
@@ -65,8 +95,9 @@ export type Pacote = {
   };
   conteudos: { identificador: string; tipo: TipoConteudo; titulo: string; texto: string }[];
 } & (
-  | { versao_esquema: 1; guia?: never }
-  | { versao_esquema: 2; guia: Guia }
+  | { versao_esquema: 1; guia?: never; mapas?: never }
+  | { versao_esquema: 2; guia: Guia; mapas?: never }
+  | { versao_esquema: 3; guia?: Guia; mapas: Mapa[] }
 );
 
 const limiteTamanhoPacote = 1024 * 1024;

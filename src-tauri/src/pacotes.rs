@@ -6,14 +6,18 @@ use serde_json::{Map, Value};
 use url::Url;
 
 mod guia;
+mod mapa;
 
 pub use guia::{
     Alerta, Conquista, Etapa, Guia, ItemDeLista, ListaDeVerificacao, PreRequisito, Spoiler,
     TipoAlerta, TipoPreRequisito,
 };
+use mapa::ArquivoDeMapa;
+pub use mapa::{CamadaDeMapa, Mapa, MarcadorDeMapa, RegiaoDeMapa};
 
 const ESQUEMA_CATALOGO: u64 = 1;
 const ESQUEMA_GUIA: u64 = 2;
+const ESQUEMA_MAPAS: u64 = 3;
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -24,6 +28,10 @@ pub struct Pacote {
     pub conteudos: Vec<Conteudo>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub guia: Option<Guia>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mapas: Vec<Mapa>,
+    #[serde(default, skip_serializing)]
+    arquivos_de_mapa: Vec<ArquivoDeMapa>,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -88,17 +96,25 @@ pub fn validar_pacote(arquivo: &str) -> Result<Pacote, String> {
         ESQUEMA_CATALOGO if objeto.contains_key("guia") => {
             return Err("O campo guia exige a versão 2 do esquema.".into());
         }
-        ESQUEMA_CATALOGO | ESQUEMA_GUIA => {}
+        ESQUEMA_CATALOGO | ESQUEMA_GUIA | ESQUEMA_MAPAS => {}
         _ => {
             return Err(format!(
-                "Versão de esquema {versao_esquema} incompatível. Esta versão do aplicativo aceita os esquemas {ESQUEMA_CATALOGO} e {ESQUEMA_GUIA}."
+                "Versão de esquema {versao_esquema} incompatível. Esta versão do aplicativo aceita os esquemas {ESQUEMA_CATALOGO}, {ESQUEMA_GUIA} e {ESQUEMA_MAPAS}."
             ));
         }
     }
+    if versao_esquema != ESQUEMA_MAPAS
+        && (objeto.contains_key("mapas") || objeto.contains_key("arquivos_de_mapa"))
+    {
+        return Err("Os campos mapas e arquivos_de_mapa exigem a versão 3 do esquema.".into());
+    }
 
     validar_objetos(&objeto)?;
-    if versao_esquema == ESQUEMA_GUIA {
+    if versao_esquema == ESQUEMA_GUIA || objeto.contains_key("guia") {
         guia::validar_objetos(&objeto)?;
+    }
+    if versao_esquema == ESQUEMA_MAPAS {
+        mapa::validar_objetos(&objeto)?;
     }
     let pacote: Pacote = serde_json::from_str(arquivo).map_err(mensagem_de_leitura)?;
     let manifesto = &pacote.manifesto;
@@ -142,6 +158,13 @@ pub fn validar_pacote(arquivo: &str) -> Result<Pacote, String> {
 
     if let Some(guia) = &pacote.guia {
         guia.validar()?;
+    }
+    if versao_esquema == ESQUEMA_MAPAS {
+        mapa::validar_mapas(
+            &pacote.mapas,
+            &pacote.arquivos_de_mapa,
+            pacote.guia.as_ref(),
+        )?;
     }
 
     Ok(pacote)
@@ -196,6 +219,63 @@ fn validar_objetos(pacote: &Map<String, Value>) -> Result<(), String> {
             "O item {} da lista de conteúdos deve ser um objeto JSON.",
             posicao + 1
         ));
+    }
+    Ok(())
+}
+
+fn lista_de_objetos<'a>(
+    objeto: &'a Map<String, Value>,
+    campo: &str,
+) -> Result<Vec<&'a Map<String, Value>>, String> {
+    let Some(valor) = objeto.get(campo) else {
+        return Ok(Vec::new());
+    };
+    let lista = valor
+        .as_array()
+        .ok_or_else(|| format!("Informe o campo {campo} como uma lista JSON."))?;
+    lista
+        .iter()
+        .enumerate()
+        .map(|(posicao, entrada)| {
+            entrada.as_object().ok_or_else(|| {
+                format!(
+                    "O item {} da lista {campo} deve ser um objeto JSON.",
+                    posicao + 1
+                )
+            })
+        })
+        .collect()
+}
+
+fn indexar<'a>(
+    tipo: &str,
+    identificadores: impl IntoIterator<Item = &'a str>,
+) -> Result<HashSet<&'a str>, String> {
+    let mut indice = HashSet::new();
+    for identificador in identificadores {
+        validar_identificador(&format!("identificador de {tipo}"), identificador)?;
+        if !indice.insert(identificador) {
+            return Err(format!(
+                "Identificador de {tipo} repetido: {identificador}."
+            ));
+        }
+    }
+    Ok(indice)
+}
+
+fn validar_referencias(
+    tipo: &str,
+    referencias: &[String],
+    indice: &HashSet<&str>,
+) -> Result<(), String> {
+    let mut encontrados = HashSet::new();
+    for referencia in referencias {
+        if !indice.contains(referencia.as_str()) {
+            return Err(format!("Referência de {tipo} desconhecida: {referencia}."));
+        }
+        if !encontrados.insert(referencia) {
+            return Err(format!("Referência de {tipo} repetida: {referencia}."));
+        }
     }
     Ok(())
 }

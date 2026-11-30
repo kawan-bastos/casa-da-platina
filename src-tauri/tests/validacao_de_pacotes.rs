@@ -74,8 +74,8 @@ fn rejeita_json_malformado_e_esquema_incompativel() {
     assert!(erro.contains("JSON inválido"));
     assert!(erro.contains("Linha"));
 
-    let erro = validar_pacote(r#"{"versao_esquema":3}"#).unwrap_err();
-    assert!(erro.contains("Versão de esquema 3 incompatível"));
+    let erro = validar_pacote(r#"{"versao_esquema":4}"#).unwrap_err();
+    assert!(erro.contains("Versão de esquema 4 incompatível"));
 
     let erro = validar_pacote(r#"{"versao_esquema":"1"}"#).unwrap_err();
     assert!(erro.contains("número inteiro"));

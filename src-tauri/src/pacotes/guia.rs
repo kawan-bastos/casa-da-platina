@@ -3,7 +3,7 @@ use std::collections::HashSet;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::{exigir_texto, validar_identificador};
+use super::{exigir_texto, indexar, lista_de_objetos, validar_referencias};
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -184,39 +184,6 @@ impl Guia {
     }
 }
 
-fn indexar<'a>(
-    tipo: &str,
-    identificadores: impl IntoIterator<Item = &'a str>,
-) -> Result<HashSet<&'a str>, String> {
-    let mut indice = HashSet::new();
-    for identificador in identificadores {
-        validar_identificador(&format!("identificador de {tipo}"), identificador)?;
-        if !indice.insert(identificador) {
-            return Err(format!(
-                "Identificador de {tipo} repetido: {identificador}."
-            ));
-        }
-    }
-    Ok(indice)
-}
-
-fn validar_referencias(
-    tipo: &str,
-    referencias: &[String],
-    indice: &HashSet<&str>,
-) -> Result<(), String> {
-    let mut encontrados = HashSet::new();
-    for referencia in referencias {
-        if !indice.contains(referencia.as_str()) {
-            return Err(format!("Referência de {tipo} desconhecida: {referencia}."));
-        }
-        if !encontrados.insert(referencia) {
-            return Err(format!("Referência de {tipo} repetida: {referencia}."));
-        }
-    }
-    Ok(())
-}
-
 fn validar_pre_requisitos(
     requisitos: &[PreRequisito],
     etapas_anteriores: &HashSet<&str>,
@@ -245,7 +212,10 @@ fn validar_pre_requisitos(
     Ok(())
 }
 
-fn validar_spoiler(spoiler: Option<&Spoiler>, etapas: &HashSet<&str>) -> Result<(), String> {
+pub(super) fn validar_spoiler(
+    spoiler: Option<&Spoiler>,
+    etapas: &HashSet<&str>,
+) -> Result<(), String> {
     if let Some(spoiler) = spoiler {
         exigir_texto("texto do spoiler", &spoiler.texto)?;
         if !etapas.contains(spoiler.revelar_na_etapa.as_str()) {
@@ -269,7 +239,7 @@ pub(super) fn validar_objetos(pacote: &Map<String, Value>) -> Result<(), String>
     let guia = pacote
         .get("guia")
         .and_then(Value::as_object)
-        .ok_or("Informe o campo guia como um objeto JSON no esquema 2.")?;
+        .ok_or("Informe o campo guia como um objeto JSON.")?;
 
     for etapa in lista_de_objetos(guia, "etapas")? {
         validar_objeto_spoiler(etapa)?;
@@ -291,31 +261,7 @@ pub(super) fn validar_objetos(pacote: &Map<String, Value>) -> Result<(), String>
     Ok(())
 }
 
-fn lista_de_objetos<'a>(
-    objeto: &'a Map<String, Value>,
-    campo: &str,
-) -> Result<Vec<&'a Map<String, Value>>, String> {
-    let Some(valor) = objeto.get(campo) else {
-        return Ok(Vec::new());
-    };
-    let lista = valor
-        .as_array()
-        .ok_or_else(|| format!("Informe o campo {campo} como uma lista JSON."))?;
-    lista
-        .iter()
-        .enumerate()
-        .map(|(posicao, entrada)| {
-            entrada.as_object().ok_or_else(|| {
-                format!(
-                    "O item {} da lista {campo} deve ser um objeto JSON.",
-                    posicao + 1
-                )
-            })
-        })
-        .collect()
-}
-
-fn validar_objeto_spoiler(entrada: &Map<String, Value>) -> Result<(), String> {
+pub(super) fn validar_objeto_spoiler(entrada: &Map<String, Value>) -> Result<(), String> {
     if entrada
         .get("spoiler")
         .is_some_and(|valor| !valor.is_null() && !valor.is_object())
