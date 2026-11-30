@@ -11,7 +11,7 @@
 
 **Casa da Platina** é um projeto de aplicativo gratuito e de código aberto para acompanhar platinas e 100% de conquistas em jogos. A proposta é reunir guias, mapas interativos, checklists, alertas de perdíveis, vídeos e progresso pessoal em uma experiência única, sem anúncios, assinaturas ou recursos premium na versão oficial.
 
-> A v0.2.0 para Windows oferece um catálogo local com busca por título, filtros por plataforma e conteúdo, páginas de jogos e instalação e remoção de pacotes JSON. Os jogos instalados podem ser consultados offline.
+> A v0.3.0 para Windows inclui o **Modo Platina**. Abra um jogo com guia no catálogo para seguir o roteiro, marcar conquistas e checklists e retomar da etapa salva. Os guias instalados, os alertas de perdíveis e o controle de spoilers funcionam offline. [Teste o Modo Platina](#testar-um-guia-na-janela-do-windows)
 
 ## Por que o projeto existe?
 
@@ -21,15 +21,10 @@ O foco é ajudar a concluir jogos, não construir uma rede social, ranking compe
 
 ## Funcionalidades planejadas
 
-- Páginas individuais de conquistas.
-- Roteiros de conclusão organizados por etapas, regiões e missões.
-- Alertas de conquistas perdíveis e controle de spoilers.
-- Checklists de colecionáveis, objetivos e missões.
 - Mapas interativos com filtros e progresso local, quando houver recursos licenciados disponíveis.
 - Curadoria de guias externos e vídeos incorporados por meios autorizados.
 - Importação opcional da biblioteca e conquistas públicas da Steam via SteamID ou URL de perfil, condicionada à validação da integração oficial.
-- Uso sem cadastro; progresso armazenado no dispositivo.
-- Pacotes de conteúdo atualizáveis e backup local.
+- Atualização de pacotes na interface, backup e restauração do progresso local.
 - Infraestrutura para traduções da interface.
 
 ## Experiência do jogador
@@ -68,7 +63,7 @@ A prioridade é Windows. Linux e macOS poderão ser incorporados após validaç�
 
 - [x] `v0.1.0` — Fundação do aplicativo para Windows.
 - [x] `v0.2.0` — Catálogo e gerenciamento local de pacotes de jogos.
-- [ ] `v0.3.0` — Conquistas, roteiros, checklists e perdíveis.
+- [x] `v0.3.0` — Modo Platina com roteiros, progresso local, alertas e controle de spoilers.
 - [ ] `v0.4.0` — Integração opcional com Steam.
 - [ ] `v0.5.0` — Motor de mapas interativos.
 - [ ] `v0.6.0` — Progresso integrado, backup e funcionamento offline.
@@ -81,7 +76,7 @@ O primeiro jogo candidato é **The Witcher 3: Wild Hunt**. A seleção depende d
 
 ## Instalação
 
-O executável e o instalador da v0.2.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
+O executável e o instalador da v0.3.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
 
 ## Catálogo e pacotes de jogos
 
@@ -206,10 +201,24 @@ O comando verifica os tipos com o TypeScript, compila a interface com o Vite e g
 
 ```powershell
 Get-Item .\src-tauri\target\release\casa-da-platina.exe
-Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.2.0_x64-setup.exe'
+Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.3.0_x64-setup.exe'
 ```
 
 Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O catálogo abre com o servidor do Vite desligado.
+
+### Verificação da v0.3.0
+
+Validação local em Windows x64 com Node.js `24.22.3`, pnpm `10.34.9` e Rust `1.100.1` (MSVC).
+
+| Verificação | Resultado |
+| --- | --- |
+| `pnpm.cmd install --frozen-lockfile --offline` | Dependências conferidas com o lockfile e o diretório de cache local indicado por `--store-dir`. |
+| `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` | Formatação Rust conferida. |
+| `cargo test --manifest-path src-tauri/Cargo.toml --locked --offline` | 26 testes passaram, incluindo validação de guias, compatibilidade com o esquema 1 e persistência. |
+| `node --test .\testes\spoilers.test.mjs` | 4 testes passaram para os modos de spoiler e as etapas de revelação. |
+| Janela nativa com dados de teste isolados | Instalação dos exemplos dos dois esquemas, marcação e desmarcação, retomada após reiniciar, alertas e três modos de spoiler conferidos. |
+| `pnpm.cmd tauri build -- --locked` | TypeScript e Vite concluídos. Executável e instalador NSIS x64 gerados com a versão `0.3.0`. |
+| Executável extraído do instalador | Versão `0.3.0` conferida. O catálogo abriu com o Vite desligado. |
 
 ### Verificação da v0.2.0
 
