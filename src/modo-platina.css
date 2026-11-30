@@ -49,7 +49,7 @@
 
 .corpo-roteiro h3 { font-size: 1rem; }
 .navegacao-do-roteiro nav { margin-top: 0.9rem; }
-#explicacao-modo-spoilers { margin-top: 0.3rem; font-size: 0.8rem; }
+.explicacao-modo-spoilers { margin-top: 0.3rem; font-size: 0.8rem; }
 .etapas-do-guia { display: grid; gap: 0.4rem; margin: 0.6rem 0 0; padding-inline-start: 1.5rem; }
 .etapas-do-guia li::marker { color: var(--texto-secundario); font-size: 0.85rem; }
 

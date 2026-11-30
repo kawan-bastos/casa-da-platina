@@ -142,7 +142,8 @@ function Aplicativo() {
     const pacote = catalogo.pacotes.find(({ jogo }) => jogo.identificador === identificadorJogo);
     titulo = pacote?.jogo.titulo ?? 'Jogo indisponível';
     conteudoPrincipal = pacote ? (
-      <DetalhesDoJogo pacote={pacote} ocupado={ocupacao !== null} aoRemover={() => definirPacoteParaRemover(pacote)} />
+      <DetalhesDoJogo key={pacote.jogo.identificador} pacote={pacote} ocupado={ocupacao !== null}
+        aoRemover={() => definirPacoteParaRemover(pacote)} />
     ) : <p className="estado-abertura">Este jogo não está instalado neste computador.</p>;
   } else {
     conteudoPrincipal = (

@@ -1,38 +1,9 @@
-import { useEffect, useState } from 'react';
-import { mensagemDeErro } from './mensagem-de-erro';
+import { useState } from 'react';
 import type { Guia } from './pacotes';
-import { atualizarProgresso, lerProgresso, type AlteracaoProgresso, type ProgressoDoJogo } from './progresso';
+import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
 import { RoteiroDePlatina } from './roteiro-de-platina';
+import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import './modo-platina.css';
-
-type EstadoProgresso =
-  | { estado: 'carregando' }
-  | { estado: 'erro'; mensagem: string }
-  | { estado: 'pronto'; progresso: ProgressoDoJogo };
-
-function atualizarMarcacao(marcados: string[], identificador: string, concluido: boolean) {
-  if (!concluido) return marcados.filter((marcado) => marcado !== identificador);
-  return marcados.includes(identificador) ? marcados : [...marcados, identificador];
-}
-
-function aplicarAlteracao(progresso: ProgressoDoJogo, alteracao: AlteracaoProgresso): ProgressoDoJogo {
-  switch (alteracao.tipo) {
-    case 'etapa_atual':
-      return { ...progresso, etapa_atual: alteracao.identificador };
-    case 'conquista':
-      return {
-        ...progresso,
-        conquistas_concluidas: atualizarMarcacao(progresso.conquistas_concluidas, alteracao.identificador, alteracao.concluida),
-      };
-    case 'item_de_lista':
-      return {
-        ...progresso,
-        itens_concluidos: atualizarMarcacao(progresso.itens_concluidos, alteracao.identificador, alteracao.concluido),
-      };
-    case 'modo_spoilers':
-      return { ...progresso, modo_spoilers: alteracao.modo };
-  }
-}
 
 type Contagem = { total: number; concluidos: number };
 type GrupoDeProgresso = { conquistas: Contagem; itens: Contagem };
@@ -81,43 +52,11 @@ function ResumoDoProgresso({ guia, progresso }: { guia: Guia; progresso: Progres
   );
 }
 
-export function ModoPlatina({ identificadorJogo, guia }: { identificadorJogo: string; guia: Guia }) {
-  const [estado, definirEstado] = useState<EstadoProgresso>({ estado: 'carregando' });
-  const [tentativa, definirTentativa] = useState(0);
+export function ModoPlatina({ guia, controle }: { guia: Guia; controle: ControleDoProgresso }) {
   const [etapaConsultada, definirEtapaConsultada] = useState<string | null>(null);
-  const [gravando, definirGravando] = useState(false);
-  const [aviso, definirAviso] = useState<string | null>(null);
-
-  useEffect(() => {
-    let vigente = true;
-    lerProgresso(identificadorJogo).then(
-      (progresso) => {
-        if (vigente) definirEstado({ estado: 'pronto', progresso });
-      },
-      (erro: unknown) => {
-        if (vigente) definirEstado({ estado: 'erro', mensagem: mensagemDeErro(erro, 'Não foi possível carregar o progresso.') });
-      },
-    );
-    return () => { vigente = false; };
-  }, [identificadorJogo, tentativa]);
-
-  async function salvar(alteracao: AlteracaoProgresso) {
-    if (gravando || estado.estado !== 'pronto') return false;
-    definirGravando(true);
-    definirAviso(null);
-    try {
-      await atualizarProgresso(identificadorJogo, alteracao);
-      definirEstado((atual) => atual.estado === 'pronto'
-        ? { estado: 'pronto', progresso: aplicarAlteracao(atual.progresso, alteracao) }
-        : atual);
-      return true;
-    } catch (erro: unknown) {
-      definirAviso(mensagemDeErro(erro, 'Não foi possível salvar o progresso.'));
-      return false;
-    } finally {
-      definirGravando(false);
-    }
-  }
+  const { estado, gravando, aviso: erroAoSalvar, recarregar } = controle;
+  const aviso = erroAoSalvar?.origem === 'roteiro' ? erroAoSalvar.mensagem : null;
+  const salvar = (alteracao: AlteracaoProgresso) => controle.salvar(alteracao, 'roteiro');
 
   const progresso = estado.estado === 'pronto' ? estado.progresso : null;
   const etapaSalva = guia.etapas.find((etapa) => etapa.identificador === progresso?.etapa_atual);
@@ -142,10 +81,7 @@ export function ModoPlatina({ identificadorJogo, guia }: { identificadorJogo: st
       {estado.estado === 'erro' && (
         <div className="acoes-roteiro">
           <p role="alert">{estado.mensagem}</p>
-          <button className="botao botao-secundario" type="button" onClick={() => {
-            definirEstado({ estado: 'carregando' });
-            definirTentativa((atual) => atual + 1);
-          }}>Tentar novamente</button>
+          <button className="botao botao-secundario" type="button" onClick={recarregar}>Tentar novamente</button>
         </div>
       )}
       {progresso && (

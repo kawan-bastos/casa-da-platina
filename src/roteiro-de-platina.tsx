@@ -1,17 +1,12 @@
 import { useEffect, useRef } from 'react';
 import type { Conquista, Etapa, Guia, ListaDeVerificacao, PreRequisito, TipoAlerta } from './pacotes';
-import type { AlteracaoProgresso, ModoSpoilers, ProgressoDoJogo } from './progresso';
+import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
+import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers, type ConsultaDeSpoilers } from './spoilers';
 
 const nomesDosAlertas: Record<TipoAlerta, string> = {
   perdivel: 'Perdível',
   ponto_de_nao_retorno: 'Ponto de não retorno',
-};
-
-const nomesDosModosDeSpoiler: Record<ModoSpoilers, string> = {
-  sem_spoilers: 'Sem spoilers',
-  baseado_no_progresso: 'Baseado no progresso',
-  completo: 'Completo',
 };
 
 type ControlesDoRoteiro = {
@@ -137,7 +132,6 @@ export function RoteiroDePlatina({ guia, etapa, progresso, gravando, aviso, aoCo
   const eEtapaAtual = etapa.identificador === progresso.etapa_atual;
   const conquistas = guia.conquistas.filter((conquista) => etapa.conquistas.includes(conquista.identificador));
   const listas = guia.listas.filter((lista) => etapa.listas.includes(lista.identificador));
-  const modoBaseadoNoProgresso = progresso.modo_spoilers === 'baseado_no_progresso';
 
   useEffect(() => {
     corpoRoteiro.current?.scrollIntoView({ block: 'start' });
@@ -148,17 +142,8 @@ export function RoteiroDePlatina({ guia, etapa, progresso, gravando, aviso, aoCo
     <div id="roteiro-de-platina" className="roteiro-de-platina">
       <div className="corpo-roteiro" ref={corpoRoteiro}>
         <div className="navegacao-do-roteiro">
-          <label className="campo">
-            Modo de spoilers
-            <select
-              value={progresso.modo_spoilers} disabled={gravando}
-              aria-describedby={modoBaseadoNoProgresso ? 'explicacao-modo-spoilers' : undefined}
-              onChange={(evento) => void aoSalvar({ tipo: 'modo_spoilers', modo: evento.currentTarget.value as ModoSpoilers })}
-            >
-              {Object.entries(nomesDosModosDeSpoiler).map(([modo, nome]) => <option key={modo} value={modo}>{nome}</option>)}
-            </select>
-          </label>
-          {modoBaseadoNoProgresso && <p id="explicacao-modo-spoilers">Revela detalhes até a etapa salva.</p>}
+          <SeletorDeSpoilers modo={progresso.modo_spoilers} gravando={gravando}
+            aoAlterar={(modo) => void aoSalvar({ tipo: 'modo_spoilers', modo })} />
           {aviso && <p className="aviso aviso-erro" role="alert">{aviso}</p>}
           <nav aria-labelledby="titulo-etapas">
             <h3 id="titulo-etapas" ref={tituloEtapas} tabIndex={-1}>Etapas</h3>

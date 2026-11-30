@@ -13,6 +13,15 @@
 .mapa-aberto { display: grid; gap: 0.9rem; margin-top: 1rem; }
 .seletor-mapa { width: min(100%, 19rem); }
 
+.opcoes-mapa {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 19rem));
+  align-items: start;
+  gap: 0.65rem;
+}
+
+.filtro-de-concluidos { justify-self: start; }
+
 .camadas-mapa {
   display: flex;
   flex-wrap: wrap;
@@ -91,9 +100,9 @@
   font-size: 0.8rem;
 }
 
-.regiao-mapa .contagem, .falha-imagem-mapa { margin: 0.6rem 0 0; }
-.falha-imagem-mapa { display: grid; justify-items: start; gap: 0.55rem; }
-.falha-imagem-mapa p { color: #fecaca; }
+.regiao-mapa .contagem, .falha-mapa { margin: 0.6rem 0 0; }
+.falha-mapa { display: grid; justify-items: start; gap: 0.55rem; }
+.falha-mapa p { color: #fecaca; }
 
 .marcadores-mapa {
   display: grid;
@@ -122,6 +131,20 @@
 
 .detalhe-marcador h3 { font-size: 0.96rem; }
 .detalhe-marcador p { margin-top: 0.3rem; color: #d8e4ee; font-size: 0.85rem; }
+.detalhe-marcador .spoiler-do-marcador { border-inline-start: 2px solid #456479; padding-inline-start: 0.5rem; }
+.spoiler-do-marcador strong { display: block; color: var(--azul-claro); }
+
+.vinculos-do-marcador {
+  min-inline-size: 0;
+  margin: 0.7rem 0 0;
+  padding: 0.35rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--borda);
+}
+
+.vinculos-do-marcador legend, .vinculos-do-marcador small { color: var(--texto-secundario); font-size: 0.77rem; }
+.vinculos-do-marcador small { display: block; }
+.marcador-concluido { display: block; color: #b5edd3; font-size: 0.75rem; }
 
 .fechar-detalhe-marcador {
   min-width: 1.75rem;
@@ -167,4 +190,8 @@
 
 @media (max-width: 700px) {
   .navegacao-regiao { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .opcoes-mapa { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,15 +1,19 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { normalizarTextoDeBusca } from './busca';
-import type { Mapa, RegiaoDeMapa } from './pacotes';
+import { marcadorConcluido, revelarMarcadores, type MarcacoesDoMapa, type MarcadorVisivel } from './marcadores-do-mapa';
+import type { Guia, Mapa, RegiaoDeMapa } from './pacotes';
+import { SeletorDeSpoilers } from './seletor-de-spoilers';
+import { criarConsultaDeSpoilers } from './spoilers';
+import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import './mapas-do-jogo.css';
 
 const MapaDaRegiao = lazy(() => import('./mapa-da-regiao'));
 const coresDeCamadas = ['#7dd3fc', '#fbd180', '#b7e480', '#fcafab', '#86e2d5', '#f6efd2'];
 const tamanhoDaPagina = 40;
 
-type Propriedades = { pacote: string; mapas?: Mapa[] };
+type ContextoDoMapa = { pacote: string; guia?: Guia; controle: ControleDoProgresso };
 
-export function MapasDoJogo({ pacote, mapas }: Propriedades) {
+export function MapasDoJogo({ mapas, ...contexto }: ContextoDoMapa & { mapas?: Mapa[] }) {
   const [aberto, definirAberto] = useState(false);
   const [identificadorMapa, definirMapa] = useState('');
   const secao = useRef<HTMLElement>(null);
@@ -46,17 +50,20 @@ export function MapasDoJogo({ pacote, mapas }: Propriedades) {
               </select>
             </label>
           )}
-          <MapaAberto key={mapa.identificador} pacote={pacote} mapa={mapa} />
+          <MapaAberto key={mapa.identificador} {...contexto} mapa={mapa} />
         </div>
       )}
     </section>
   );
 }
 
-function MapaAberto({ pacote, mapa }: { pacote: string; mapa: Mapa }) {
+function MapaAberto({ pacote, mapa, guia, controle }: ContextoDoMapa & { mapa: Mapa }) {
   const [identificadorRegiao, definirRegiao] = useState(mapa.regioes[0].identificador);
   const [camadasOcultas, definirCamadasOcultas] = useState<ReadonlySet<string>>(() => new Set());
+  const [ocultarConcluidos, definirOcultarConcluidos] = useState(false);
   const regiao = mapa.regioes.find((entrada) => entrada.identificador === identificadorRegiao) ?? mapa.regioes[0];
+  const { estado, gravando, aviso, recarregar, salvar } = controle;
+  const progresso = estado.estado === 'pronto' ? estado.progresso : null;
   const cores = useMemo(() => new Map(mapa.camadas.map((camada, indice) => (
     [camada.identificador, coresDeCamadas[indice % coresDeCamadas.length]]
   ))), [mapa.camadas]);
@@ -71,40 +78,80 @@ function MapaAberto({ pacote, mapa }: { pacote: string; mapa: Mapa }) {
 
   return (
     <>
-      <label className="campo seletor-mapa">
-        Região
-        <select value={regiao.identificador} onChange={(evento) => definirRegiao(evento.currentTarget.value)}>
-          {mapa.regioes.map((entrada) => <option key={entrada.identificador} value={entrada.identificador}>{entrada.titulo}</option>)}
-        </select>
-      </label>
+      <div className="opcoes-mapa">
+        <label className="campo">
+          Região
+          <select value={regiao.identificador} onChange={(evento) => definirRegiao(evento.currentTarget.value)}>
+            {mapa.regioes.map((entrada) => <option key={entrada.identificador} value={entrada.identificador}>{entrada.titulo}</option>)}
+          </select>
+        </label>
+        {progresso && (
+          <SeletorDeSpoilers modo={progresso.modo_spoilers} gravando={gravando}
+            aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'mapa')} />
+        )}
+      </div>
+      {guia && estado.estado === 'erro' && (
+        <div className="falha-mapa">
+          <p role="alert">{estado.mensagem}</p>
+          <button className="botao botao-secundario" type="button" onClick={recarregar}>Tentar carregar o progresso</button>
+        </div>
+      )}
+      {aviso?.origem === 'mapa' && <p className="aviso aviso-erro" role="alert">{aviso.mensagem}</p>}
+      {guia && (
+        <label className="marcacao-guia filtro-de-concluidos">
+          <input type="checkbox" checked={ocultarConcluidos} disabled={!progresso}
+            onChange={(evento) => definirOcultarConcluidos(evento.currentTarget.checked)} />
+          Ocultar concluídos
+        </label>
+      )}
       <NavegacaoDaRegiao key={regiao.identificador} pacote={pacote} mapa={mapa} regiao={regiao}
-        cores={cores} camadasOcultas={camadasOcultas} alternarCamada={alternarCamada} />
+        guia={guia} controle={controle} cores={cores} camadasOcultas={camadasOcultas}
+        alternarCamada={alternarCamada} ocultarConcluidos={ocultarConcluidos} />
     </>
   );
 }
 
-type PropriedadesDaNavegacao = {
-  pacote: string;
+type PropriedadesDaNavegacao = ContextoDoMapa & {
   mapa: Mapa;
   regiao: RegiaoDeMapa;
   cores: ReadonlyMap<string, string>;
   camadasOcultas: ReadonlySet<string>;
   alternarCamada: (identificador: string) => void;
+  ocultarConcluidos: boolean;
 };
 
-function NavegacaoDaRegiao({ pacote, mapa, regiao, cores, camadasOcultas, alternarCamada }: PropriedadesDaNavegacao) {
+function NavegacaoDaRegiao({
+  pacote, mapa, regiao, guia, controle, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
+}: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
   const [selecionado, definirSelecionado] = useState<string | null>(null);
   const [limite, definirLimite] = useState(tamanhoDaPagina);
-  const catalogo = useMemo(() => regiao.marcadores.filter(({ spoiler }) => !spoiler).map((marcador) => ({
-    marcador,
-    indice: normalizarTextoDeBusca(`${marcador.titulo} ${marcador.texto}`),
-  })), [regiao]);
+  const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : null;
+  const modoSpoilers = progresso?.modo_spoilers ?? 'sem_spoilers';
+  const etapaSalva = progresso?.etapa_atual ?? null;
+  const conquistasConcluidas = progresso?.conquistas_concluidas;
+  const itensConcluidos = progresso?.itens_concluidos;
+  const marcacoes = useMemo(() => ({
+    conquistas: new Set(conquistasConcluidas), itens: new Set(itensConcluidos),
+  }), [conquistasConcluidas, itensConcluidos]);
+  const catalogo = useMemo(() => {
+    const consultar = criarConsultaDeSpoilers(guia?.etapas ?? [], { modo_spoilers: modoSpoilers, etapa_atual: etapaSalva });
+    return revelarMarcadores(regiao.marcadores, consultar).map((marcador) => ({
+      marcador,
+      indice: normalizarTextoDeBusca(`${marcador.titulo} ${marcador.texto} ${marcador.textoDoSpoiler ?? ''}`),
+    }));
+  }, [regiao, guia, modoSpoilers, etapaSalva]);
   const camadasDaRegiao = useMemo(() => new Set(catalogo.map(({ marcador }) => marcador.camada)), [catalogo]);
   const consulta = normalizarTextoDeBusca(busca);
-  const resultados = useMemo(() => catalogo.filter(({ marcador, indice }) => (
-    !camadasOcultas.has(marcador.camada) && indice.includes(consulta)
-  )).map(({ marcador }) => marcador), [catalogo, camadasOcultas, consulta]);
+  const resultados = useMemo(() => {
+    const encontrados: MarcadorVisivel[] = [];
+    for (const { marcador, indice } of catalogo) {
+      if (camadasOcultas.has(marcador.camada) || !indice.includes(consulta)) continue;
+      const concluido = marcadorConcluido(marcador, marcacoes);
+      if (!ocultarConcluidos || !concluido) encontrados.push({ ...marcador, concluido });
+    }
+    return encontrados;
+  }, [catalogo, camadasOcultas, consulta, marcacoes, ocultarConcluidos]);
   const detalhe = resultados.find(({ identificador }) => identificador === selecionado);
 
   return (
@@ -143,7 +190,15 @@ function NavegacaoDaRegiao({ pacote, mapa, regiao, cores, camadasOcultas, altern
           <div className="anuncio-do-marcador" aria-live="polite">
             {detalhe && (
               <div className="detalhe-marcador">
-                <div><h3>{detalhe.titulo}</h3><p>{detalhe.texto}</p></div>
+                <div>
+                  <h3>{detalhe.titulo}</h3>
+                  {detalhe.concluido && <span className="marcador-concluido">Concluído</span>}
+                  <p>{detalhe.texto}</p>
+                  {detalhe.textoDoSpoiler && (
+                    <p className="spoiler-do-marcador"><strong>Spoiler</strong>{detalhe.textoDoSpoiler}</p>
+                  )}
+                  {guia && <VinculosDoMarcador guia={guia} marcador={detalhe} marcacoes={marcacoes} controle={controle} />}
+                </div>
                 <button className="fechar-detalhe-marcador" type="button" aria-label="Fechar detalhes do marcador"
                   onClick={() => definirSelecionado(null)}>×</button>
               </div>
@@ -156,7 +211,7 @@ function NavegacaoDaRegiao({ pacote, mapa, regiao, cores, camadasOcultas, altern
                   <button type="button" aria-pressed={marcador.identificador === selecionado}
                     onClick={() => definirSelecionado(marcador.identificador)}>
                     <span className="cor-de-camada" aria-hidden="true" style={{ backgroundColor: cores.get(marcador.camada) }} />
-                    {marcador.titulo}
+                    <span>{marcador.titulo}{marcador.concluido && <span className="marcador-concluido">Concluído</span>}</span>
                   </button>
                 </li>
               ))}
@@ -170,5 +225,38 @@ function NavegacaoDaRegiao({ pacote, mapa, regiao, cores, camadasOcultas, altern
         </aside>
       </div>
     </>
+  );
+}
+
+function VinculosDoMarcador({ guia, marcador, marcacoes, controle }: {
+  guia: Guia; marcador: MarcadorVisivel; marcacoes: MarcacoesDoMapa; controle: ControleDoProgresso;
+}) {
+  if (marcador.conquistas.length === 0 && marcador.itens.length === 0) return null;
+  const conquistas = guia.conquistas.filter((entrada) => marcador.conquistas.includes(entrada.identificador));
+  const itens = guia.listas.flatMap((lista) => lista.itens).filter((entrada) => marcador.itens.includes(entrada.identificador));
+  const bloqueado = controle.estado.estado !== 'pronto' || controle.gravando;
+
+  return (
+    <fieldset className="vinculos-do-marcador">
+      <legend>Progresso vinculado</legend>
+      {conquistas.map(({ identificador, titulo }) => (
+        <label className="marcacao-guia" key={`conquista-${identificador}`}>
+          <input type="checkbox" checked={marcacoes.conquistas.has(identificador)} aria-disabled={bloqueado}
+            onChange={(evento) => void controle.salvar({
+              tipo: 'conquista', identificador, concluida: evento.currentTarget.checked,
+            }, 'mapa')} />
+          <span><small>Conquista</small>{titulo}</span>
+        </label>
+      ))}
+      {itens.map(({ identificador, texto }) => (
+        <label className="marcacao-guia" key={`item-${identificador}`}>
+          <input type="checkbox" checked={marcacoes.itens.has(identificador)} aria-disabled={bloqueado}
+            onChange={(evento) => void controle.salvar({
+              tipo: 'item_de_lista', identificador, concluido: evento.currentTarget.checked,
+            }, 'mapa')} />
+          <span><small>Checklist</small>{texto}</span>
+        </label>
+      ))}
+    </fieldset>
   );
 }

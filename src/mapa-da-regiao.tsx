@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { circleMarker, control, CRS, imageOverlay, latLngBounds, layerGroup, map as criarMapa, point } from 'leaflet';
 import type { CircleMarker, ImageOverlay, LatLngBounds, LayerGroup, Map as MapaLeaflet } from 'leaflet';
-import { lerImagemDeMapa, type MarcadorDeMapa, type RegiaoDeMapa } from './pacotes';
+import type { MarcadorVisivel } from './marcadores-do-mapa';
+import { lerImagemDeMapa, type RegiaoDeMapa } from './pacotes';
 import 'leaflet/dist/leaflet.css';
 
 type Propriedades = {
   pacote: string;
   mapa: string;
   regiao: RegiaoDeMapa;
-  marcadores: readonly MarcadorDeMapa[];
+  marcadores: readonly MarcadorVisivel[];
   cores: ReadonlyMap<string, string>;
   selecionado: string | null;
   aoSelecionar: (identificador: string) => void;
@@ -100,9 +101,10 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       const ponto = circleMarker([-marcador.y, marcador.x], {
         radius: 6,
         weight: 2,
-        color: '#12202a',
+        color: marcador.concluido ? '#dcfce7' : '#12202a',
         fillColor: cores.get(marcador.camada) ?? '#7dd3fc',
-        fillOpacity: 1,
+        fillOpacity: marcador.concluido ? 0.35 : 1,
+        dashArray: marcador.concluido ? '2 2' : undefined,
         bubblingMouseEvents: false,
       }).on('click', () => aoSelecionar(marcador.identificador)).addTo(motor.camada);
       motor.pontos.set(marcador.identificador, ponto);
@@ -114,9 +116,10 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
     if (!motor || selecionado === null) return;
     const ponto = motor.pontos.get(selecionado);
     if (!ponto) return;
+    const { color: cor, weight: espessura } = ponto.options;
     ponto.setRadius(9).setStyle({ color: '#f1f5f9', weight: 3 }).bringToFront();
     motor.mapa.panInside(ponto.getLatLng(), margem);
-    return () => { ponto.setRadius(6).setStyle({ color: '#12202a', weight: 2 }); };
+    return () => { ponto.setRadius(6).setStyle({ color: cor, weight: espessura }); };
   }, [selecionado, marcadores, cores, altura, largura]);
 
   return (
@@ -130,7 +133,7 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       </div>
       {imagem === 'carregando' && <p className="contagem" role="status">Carregando imagem da região…</p>}
       {imagem === 'erro' && (
-        <div className="falha-imagem-mapa">
+        <div className="falha-mapa">
           <p role="alert">A imagem desta região está indisponível. Os marcadores continuam acessíveis.</p>
           <button className="botao botao-secundario" type="button" onClick={() => {
             definirImagem('carregando');
