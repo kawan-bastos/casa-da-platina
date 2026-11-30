@@ -46,6 +46,10 @@ a { color: inherit; }
   padding-block: 0.75rem;
 }
 
+.cabecalho-acoes { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.cabecalho-acoes a { text-decoration: none; }
+.cabecalho-acoes a[aria-current='page'] { border-color: #588099; color: var(--azul-claro); }
+
 .marca {
   display: inline-flex;
   align-items: center;

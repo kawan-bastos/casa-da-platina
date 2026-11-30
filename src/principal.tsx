@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useRef, useState, type ChangeEvent, type ReactNo
 import { createRoot } from 'react-dom/client';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
+import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
 import { mensagemDeErro } from './mensagem-de-erro';
 import { instalarPacote, listarPacotes, removerPacote, type Pacote } from './pacotes';
 import './estilos.css';
@@ -13,15 +14,16 @@ type EstadoCatalogo =
 
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: string };
 
-function jogoDaPagina() {
-  const caminho = window.location.hash;
+function jogoDaPagina(caminho: string) {
   return caminho.startsWith(caminhoDosJogos) ? caminho.slice(caminhoDosJogos.length) : '';
 }
 
 function Aplicativo() {
   const [catalogo, definirCatalogo] = useState<EstadoCatalogo>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
-  const [identificadorJogo, definirIdentificadorJogo] = useState(jogoDaPagina);
+  const [caminho, definirCaminho] = useState(() => window.location.hash);
+  const identificadorJogo = jogoDaPagina(caminho);
+  const paginaSteam = caminho === caminhoDaSteam;
   const [filtros, definirFiltros] = useState(filtrosIniciais);
   const [ocupacao, definirOcupacao] = useState<'instalando' | 'removendo' | null>(null);
   const [aviso, definirAviso] = useState<Aviso | null>(null);
@@ -47,8 +49,9 @@ function Aplicativo() {
 
   useEffect(() => {
     function atualizarPagina() {
-      const proximoJogo = jogoDaPagina();
-      definirIdentificadorJogo(proximoJogo);
+      const proximoCaminho = window.location.hash;
+      const proximoJogo = jogoDaPagina(proximoCaminho);
+      definirCaminho(proximoCaminho);
       definirAviso((atual) => atual?.identificadorJogo === proximoJogo ? atual : null);
     }
     window.addEventListener('hashchange', atualizarPagina);
@@ -56,11 +59,11 @@ function Aplicativo() {
   }, []);
 
   useEffect(() => {
-    if (catalogo.estado !== 'carregando') {
+    if (paginaSteam || catalogo.estado !== 'carregando') {
       tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [catalogo.estado, identificadorJogo]);
+  }, [catalogo.estado, caminho, paginaSteam]);
 
   function selecionarArquivo() {
     campoArquivo.current?.click();
@@ -118,7 +121,10 @@ function Aplicativo() {
   const paginaDeJogo = catalogo.estado === 'pronto' && Boolean(identificadorJogo);
   let titulo = 'Catálogo de jogos';
   let conteudoPrincipal: ReactNode;
-  if (catalogo.estado === 'carregando') {
+  if (paginaSteam) {
+    titulo = 'Integração Steam';
+    conteudoPrincipal = <IntegracaoSteam pacotes={catalogo.estado === 'pronto' ? catalogo.pacotes : []} />;
+  } else if (catalogo.estado === 'carregando') {
     conteudoPrincipal = <p className="estado-abertura" role="status">Carregando catálogo…</p>;
   } else if (catalogo.estado === 'erro') {
     conteudoPrincipal = (
@@ -159,19 +165,22 @@ function Aplicativo() {
             <span className="emblema" aria-hidden="true" />
             Casa da Platina
           </a>
-          {catalogo.estado === 'pronto' && catalogo.pacotes.length > 0 && (
-            <button className="botao botao-principal" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
-              {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
-            </button>
-          )}
+          <div className="cabecalho-acoes">
+            <a className="botao botao-secundario" aria-current={paginaSteam ? 'page' : undefined} href={caminhoDaSteam}>Steam</a>
+            {!paginaSteam && catalogo.estado === 'pronto' && catalogo.pacotes.length > 0 && (
+              <button className="botao botao-principal" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
+                {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
+              </button>
+            )}
+          </div>
         </div>
       </header>
       <input ref={campoArquivo} type="file" accept=".json,application/json" hidden onChange={aoSelecionarArquivo} />
 
       <main className="largura pagina">
-        {paginaDeJogo && <a className="voltar-catalogo" href="#/">← Voltar ao catálogo</a>}
+        {(paginaDeJogo || paginaSteam) && <a className="voltar-catalogo" href="#/">← Voltar ao catálogo</a>}
         <h1 ref={tituloPagina} tabIndex={-1}>{titulo}</h1>
-        {aviso?.identificadorJogo === identificadorJogo && (
+        {!paginaSteam && aviso?.identificadorJogo === identificadorJogo && (
           <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
         )}
         {conteudoPrincipal}

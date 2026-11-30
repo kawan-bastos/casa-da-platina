@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Confirmacao } from './confirmacao';
 import { ModoPlatina } from './modo-platina';
 import { nomesDosConteudos, type Pacote, type TipoConteudo } from './pacotes';
 
@@ -86,35 +86,14 @@ type PropriedadesDaConfirmacao = {
 };
 
 export function ConfirmacaoDeRemocao({ tituloDoJogo, aoCancelar, aoConfirmar, removendo }: PropriedadesDaConfirmacao) {
-  const referencia = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialogo = referencia.current;
-    dialogo?.showModal();
-    return () => { dialogo?.close(); };
-  }, []);
-
   return (
-    <dialog
-      ref={referencia}
-      className="confirmacao"
-      aria-labelledby="titulo-confirmacao"
-      aria-describedby="descricao-confirmacao"
-      onCancel={(evento) => {
-        evento.preventDefault();
-        if (!removendo) aoCancelar();
-      }}
-    >
-      <h2 id="titulo-confirmacao">Remover pacote?</h2>
-      <p id="descricao-confirmacao"><strong>{tituloDoJogo}</strong> será removido do catálogo deste computador.</p>
-      <div className="acoes-confirmacao">
-        <button className="botao botao-secundario" type="button" autoFocus disabled={removendo} onClick={aoCancelar}>
-          Cancelar
-        </button>
-        <button className="botao botao-perigo" type="button" disabled={removendo} onClick={aoConfirmar}>
-          {removendo ? 'Removendo…' : 'Remover pacote'}
-        </button>
-      </div>
-    </dialog>
+    <Confirmacao
+      titulo="Remover pacote?"
+      descricao={<><strong>{tituloDoJogo}</strong> será removido do catálogo deste computador.</>}
+      textoAcao={removendo ? 'Removendo…' : 'Remover pacote'}
+      ocupado={removendo}
+      aoCancelar={aoCancelar}
+      aoConfirmar={aoConfirmar}
+    />
   );
 }
