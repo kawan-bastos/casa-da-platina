@@ -1,0 +1,35 @@
+{
+  "versao_esquema": 1,
+  "manifesto": {
+    "identificador": "casa-da-platina-farol-da-neblina",
+    "versao_pacote": "1.0.0",
+    "fonte": {
+      "nome": "Exemplo de pacote para o catálogo",
+      "autoria": "Casa da Platina"
+    },
+    "licenca": {
+      "identificador": "GPL-3.0-only",
+      "endereco": "https://www.gnu.org/licenses/gpl-3.0.html"
+    }
+  },
+  "jogo": {
+    "identificador": "farol-da-neblina",
+    "titulo": "Farol da Neblina",
+    "descricao": "Uma aventura fictícia sobre restaurar um antigo farol e reencontrar as rotas de um arquipélago encoberto pela neblina.",
+    "plataformas": ["PC", "Nintendo Switch"]
+  },
+  "conteudos": [
+    {
+      "identificador": "cenario-do-jogo",
+      "tipo": "nota",
+      "titulo": "O Arquipélago das Velas",
+      "texto": "As ilhas do arquipélago receberam seus nomes dos antigos barcos que faziam a travessia entre os portos."
+    },
+    {
+      "identificador": "origem-dos-dados",
+      "tipo": "referencia",
+      "titulo": "Origem dos dados do exemplo",
+      "texto": "O jogo e os nomes de lugares foram criados para demonstrar a instalação de pacotes no catálogo."
+    }
+  ]
+}
