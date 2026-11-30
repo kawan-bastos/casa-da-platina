@@ -1,0 +1,202 @@
+use std::{fs, path::Path, time::Duration};
+
+use rusqlite::{params, Connection, OptionalExtension};
+use serde::{Deserialize, Serialize};
+
+use crate::pacotes::validar_identificador;
+
+const ERRO_LEITURA: &str = "Não foi possível ler o progresso do jogo.";
+const ERRO_GRAVACAO: &str = "Não foi possível salvar o progresso do jogo.";
+
+#[derive(Debug, Default, Deserialize, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ModoSpoilers {
+    #[default]
+    SemSpoilers,
+    BaseadoNoProgresso,
+    Completo,
+}
+
+impl ModoSpoilers {
+    fn codigo(&self) -> &'static str {
+        match self {
+            Self::SemSpoilers => "sem_spoilers",
+            Self::BaseadoNoProgresso => "baseado_no_progresso",
+            Self::Completo => "completo",
+        }
+    }
+
+    fn do_codigo(codigo: &str) -> Result<Self, String> {
+        match codigo {
+            "sem_spoilers" => Ok(Self::SemSpoilers),
+            "baseado_no_progresso" => Ok(Self::BaseadoNoProgresso),
+            "completo" => Ok(Self::Completo),
+            _ => Err("O modo de spoilers salvo para este jogo é inválido.".into()),
+        }
+    }
+}
+
+#[derive(Debug, Default, PartialEq, Eq, Serialize)]
+pub struct ProgressoDoJogo {
+    pub etapa_atual: Option<String>,
+    pub modo_spoilers: ModoSpoilers,
+    pub conquistas_concluidas: Vec<String>,
+    pub itens_concluidos: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(tag = "tipo", rename_all = "snake_case", deny_unknown_fields)]
+pub enum AlteracaoProgresso {
+    Conquista {
+        identificador: String,
+        concluida: bool,
+    },
+    ItemDeLista {
+        identificador: String,
+        concluido: bool,
+    },
+    EtapaAtual {
+        identificador: Option<String>,
+    },
+    ModoSpoilers {
+        modo: ModoSpoilers,
+    },
+}
+
+pub struct ProgressoLocal {
+    conexao: Connection,
+}
+
+impl ProgressoLocal {
+    pub fn abrir(pasta_dados: &Path) -> Result<Self, String> {
+        fs::create_dir_all(pasta_dados)
+            .map_err(|_| "Não foi possível criar a pasta de dados do progresso.")?;
+        let conexao = Connection::open(pasta_dados.join("progresso.sqlite"))
+            .map_err(|_| "Não foi possível abrir o banco de dados do progresso.")?;
+        conexao
+            .busy_timeout(Duration::from_secs(5))
+            .and_then(|_| {
+                conexao.execute_batch(
+                    "CREATE TABLE IF NOT EXISTS roteiros (
+                        identificador_jogo TEXT PRIMARY KEY NOT NULL,
+                        etapa_atual TEXT,
+                        modo_spoilers TEXT NOT NULL DEFAULT 'sem_spoilers'
+                            CHECK (modo_spoilers IN ('sem_spoilers', 'baseado_no_progresso', 'completo'))
+                    );
+                    CREATE TABLE IF NOT EXISTS marcacoes (
+                        identificador_jogo TEXT NOT NULL,
+                        tipo TEXT NOT NULL CHECK (tipo IN ('conquista', 'item_de_lista')),
+                        identificador TEXT NOT NULL,
+                        PRIMARY KEY (identificador_jogo, tipo, identificador)
+                    );",
+                )
+            })
+            .map_err(|_| "Não foi possível preparar o banco de dados do progresso.")?;
+
+        Ok(Self { conexao })
+    }
+
+    pub fn ler(&self, identificador_jogo: &str) -> Result<ProgressoDoJogo, String> {
+        validar_identificador("identificador do jogo", identificador_jogo)?;
+
+        let transacao = self
+            .conexao
+            .unchecked_transaction()
+            .map_err(|_| ERRO_LEITURA)?;
+        let roteiro = transacao
+            .query_row(
+                "SELECT etapa_atual, modo_spoilers FROM roteiros WHERE identificador_jogo = ?1",
+                [identificador_jogo],
+                |linha| Ok((linha.get(0)?, linha.get::<_, String>(1)?)),
+            )
+            .optional()
+            .map_err(|_| ERRO_LEITURA)?;
+        let (etapa_atual, modo_spoilers) = match roteiro {
+            Some((etapa, codigo)) => (etapa, ModoSpoilers::do_codigo(&codigo)?),
+            None => (None, ModoSpoilers::default()),
+        };
+        let conquistas_concluidas = ler_marcacoes(&transacao, identificador_jogo, "conquista")?;
+        let itens_concluidos = ler_marcacoes(&transacao, identificador_jogo, "item_de_lista")?;
+        transacao.commit().map_err(|_| ERRO_LEITURA)?;
+
+        Ok(ProgressoDoJogo {
+            etapa_atual,
+            modo_spoilers,
+            conquistas_concluidas,
+            itens_concluidos,
+        })
+    }
+
+    pub fn atualizar(
+        &self,
+        identificador_jogo: &str,
+        alteracao: AlteracaoProgresso,
+    ) -> Result<(), String> {
+        validar_identificador("identificador do jogo", identificador_jogo)?;
+
+        match alteracao {
+            AlteracaoProgresso::Conquista { identificador, concluida } => {
+                validar_identificador("identificador da conquista", &identificador)?;
+                self.definir_marcacao(identificador_jogo, "conquista", &identificador, concluida)
+            }
+            AlteracaoProgresso::ItemDeLista { identificador, concluido } => {
+                validar_identificador("identificador do item de lista", &identificador)?;
+                self.definir_marcacao(identificador_jogo, "item_de_lista", &identificador, concluido)
+            }
+            AlteracaoProgresso::EtapaAtual { identificador } => {
+                if let Some(etapa) = &identificador {
+                    validar_identificador("identificador da etapa", etapa)?;
+                }
+                self.conexao.execute(
+                    "INSERT INTO roteiros (identificador_jogo, etapa_atual) VALUES (?1, ?2)
+                     ON CONFLICT (identificador_jogo) DO UPDATE SET etapa_atual = excluded.etapa_atual",
+                    params![identificador_jogo, identificador],
+                )
+            }
+            AlteracaoProgresso::ModoSpoilers { modo } => self.conexao.execute(
+                "INSERT INTO roteiros (identificador_jogo, modo_spoilers) VALUES (?1, ?2)
+                 ON CONFLICT (identificador_jogo) DO UPDATE SET modo_spoilers = excluded.modo_spoilers",
+                params![identificador_jogo, modo.codigo()],
+            ),
+        }
+        .map_err(|_| ERRO_GRAVACAO)?;
+
+        Ok(())
+    }
+
+    fn definir_marcacao(
+        &self,
+        identificador_jogo: &str,
+        tipo: &str,
+        identificador: &str,
+        concluido: bool,
+    ) -> rusqlite::Result<usize> {
+        let comando = if concluido {
+            "INSERT INTO marcacoes (identificador_jogo, tipo, identificador) VALUES (?1, ?2, ?3)
+             ON CONFLICT DO NOTHING"
+        } else {
+            "DELETE FROM marcacoes WHERE identificador_jogo = ?1 AND tipo = ?2 AND identificador = ?3"
+        };
+        self.conexao
+            .execute(comando, params![identificador_jogo, tipo, identificador])
+    }
+}
+
+fn ler_marcacoes(
+    conexao: &Connection,
+    identificador_jogo: &str,
+    tipo: &str,
+) -> Result<Vec<String>, String> {
+    let mut consulta = conexao
+        .prepare(
+            "SELECT identificador FROM marcacoes
+             WHERE identificador_jogo = ?1 AND tipo = ?2 ORDER BY identificador",
+        )
+        .map_err(|_| ERRO_LEITURA)?;
+    let marcacoes = consulta
+        .query_map(params![identificador_jogo, tipo], |linha| linha.get(0))
+        .map_err(|_| ERRO_LEITURA)?;
+    marcacoes
+        .collect::<Result<_, _>>()
+        .map_err(|_| ERRO_LEITURA.into())
+}

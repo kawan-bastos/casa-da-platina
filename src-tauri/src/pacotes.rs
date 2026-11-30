@@ -190,7 +190,7 @@ fn exigir_texto(campo: &str, valor: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn validar_identificador(campo: &str, valor: &str) -> Result<(), String> {
+pub(crate) fn validar_identificador(campo: &str, valor: &str) -> Result<(), String> {
     let tem_formato_valido = valor.split('-').all(|parte| {
         !parte.is_empty()
             && parte
