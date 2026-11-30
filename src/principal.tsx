@@ -1,13 +1,196 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
+import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
+import { instalarPacote, listarPacotes, removerPacote, type Pacote } from './pacotes';
 import './estilos.css';
 
+type EstadoCatalogo =
+  | { estado: 'carregando' }
+  | { estado: 'erro'; mensagem: string }
+  | { estado: 'pronto'; pacotes: Pacote[] };
+
+type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: string };
+
+function jogoDaPagina() {
+  const caminho = window.location.hash;
+  return caminho.startsWith(caminhoDosJogos) ? caminho.slice(caminhoDosJogos.length) : '';
+}
+
+function mensagemDeErro(erro: unknown, mensagemPadrao: string) {
+  if (typeof erro === 'string') return erro;
+  if (erro instanceof Error) return erro.message;
+  return mensagemPadrao;
+}
+
 function Aplicativo() {
+  const [catalogo, definirCatalogo] = useState<EstadoCatalogo>({ estado: 'carregando' });
+  const [tentativa, definirTentativa] = useState(0);
+  const [identificadorJogo, definirIdentificadorJogo] = useState(jogoDaPagina);
+  const [filtros, definirFiltros] = useState(filtrosIniciais);
+  const [ocupacao, definirOcupacao] = useState<'instalando' | 'removendo' | null>(null);
+  const [aviso, definirAviso] = useState<Aviso | null>(null);
+  const [pacoteParaRemover, definirPacoteParaRemover] = useState<Pacote | null>(null);
+  const campoArquivo = useRef<HTMLInputElement>(null);
+  const tituloPagina = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    let vigente = true;
+    listarPacotes().then(
+      (pacotes) => {
+        if (vigente) definirCatalogo({ estado: 'pronto', pacotes });
+      },
+      (erro: unknown) => {
+        if (vigente) definirCatalogo({
+          estado: 'erro',
+          mensagem: mensagemDeErro(erro, 'Não foi possível abrir o catálogo.'),
+        });
+      },
+    );
+    return () => { vigente = false; };
+  }, [tentativa]);
+
+  useEffect(() => {
+    function atualizarPagina() {
+      const proximoJogo = jogoDaPagina();
+      definirIdentificadorJogo(proximoJogo);
+      definirAviso((atual) => atual?.identificadorJogo === proximoJogo ? atual : null);
+    }
+    window.addEventListener('hashchange', atualizarPagina);
+    return () => { window.removeEventListener('hashchange', atualizarPagina); };
+  }, []);
+
+  useEffect(() => {
+    if (catalogo.estado !== 'carregando') {
+      tituloPagina.current?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }, [catalogo.estado, identificadorJogo]);
+
+  function selecionarArquivo() {
+    campoArquivo.current?.click();
+  }
+
+  async function aoSelecionarArquivo(evento: ChangeEvent<HTMLInputElement>) {
+    const arquivo = evento.currentTarget.files?.item(0);
+    evento.currentTarget.value = '';
+    if (!arquivo || ocupacao || catalogo.estado !== 'pronto') return;
+
+    definirAviso(null);
+    definirOcupacao('instalando');
+    try {
+      const pacote = await instalarPacote(arquivo);
+      definirCatalogo({ estado: 'pronto', pacotes: [...catalogo.pacotes, pacote] });
+      definirAviso({ tipo: 'sucesso', mensagem: `${pacote.jogo.titulo} foi instalado.`, identificadorJogo });
+    } catch (erro: unknown) {
+      definirAviso({
+        tipo: 'erro',
+        mensagem: mensagemDeErro(erro, 'Não foi possível instalar o pacote.'),
+        identificadorJogo,
+      });
+    } finally {
+      definirOcupacao(null);
+    }
+  }
+
+  async function confirmarRemocao() {
+    if (!pacoteParaRemover || ocupacao || catalogo.estado !== 'pronto') return;
+    const { manifesto, jogo } = pacoteParaRemover;
+
+    definirAviso(null);
+    definirOcupacao('removendo');
+    try {
+      await removerPacote(manifesto.identificador);
+      const restantes = catalogo.pacotes.filter((pacote) => pacote.manifesto.identificador !== manifesto.identificador);
+      definirCatalogo({ estado: 'pronto', pacotes: restantes });
+      if (filtros.plataforma && !restantes.some((pacote) => temPlataforma(pacote, filtros.plataforma))) {
+        definirFiltros({ ...filtros, plataforma: '' });
+      }
+      definirAviso({ tipo: 'sucesso', mensagem: `${jogo.titulo} foi removido.`, identificadorJogo: '' });
+      window.location.replace('#/');
+    } catch (erro: unknown) {
+      definirAviso({
+        tipo: 'erro',
+        mensagem: mensagemDeErro(erro, 'Não foi possível remover o pacote.'),
+        identificadorJogo,
+      });
+    } finally {
+      definirOcupacao(null);
+      definirPacoteParaRemover(null);
+    }
+  }
+
+  const paginaDeJogo = catalogo.estado === 'pronto' && Boolean(identificadorJogo);
+  let titulo = 'Catálogo de jogos';
+  let conteudoPrincipal: ReactNode;
+  if (catalogo.estado === 'carregando') {
+    conteudoPrincipal = <p className="estado-abertura" role="status">Carregando catálogo…</p>;
+  } else if (catalogo.estado === 'erro') {
+    conteudoPrincipal = (
+      <section className="estado-vazio">
+        <h2>Catálogo indisponível</h2>
+        <p role="alert">{catalogo.mensagem}</p>
+        <button className="botao botao-secundario" type="button" onClick={() => {
+          definirCatalogo({ estado: 'carregando' });
+          definirTentativa((atual) => atual + 1);
+        }}>
+          Tentar novamente
+        </button>
+      </section>
+    );
+  } else if (paginaDeJogo) {
+    const pacote = catalogo.pacotes.find(({ jogo }) => jogo.identificador === identificadorJogo);
+    titulo = pacote?.jogo.titulo ?? 'Jogo indisponível';
+    conteudoPrincipal = pacote ? (
+      <DetalhesDoJogo pacote={pacote} ocupado={ocupacao !== null} aoRemover={() => definirPacoteParaRemover(pacote)} />
+    ) : <p className="estado-abertura">Este jogo não está instalado neste computador.</p>;
+  } else {
+    conteudoPrincipal = (
+      <Catalogo
+        pacotes={catalogo.pacotes}
+        filtros={filtros}
+        aoFiltrar={definirFiltros}
+        aoSelecionarArquivo={selecionarArquivo}
+        instalando={ocupacao === 'instalando'}
+      />
+    );
+  }
+
   return (
-    <main>
-      <h1>Casa da Platina</h1>
-      <p>Eu so quero Platinar.</p>
-    </main>
+    <>
+      <header className="cabecalho">
+        <div className="largura cabecalho-conteudo">
+          <a className="marca" href="#/">
+            <span className="emblema" aria-hidden="true" />
+            Casa da Platina
+          </a>
+          {catalogo.estado === 'pronto' && catalogo.pacotes.length > 0 && (
+            <button className="botao botao-principal" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
+              {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
+            </button>
+          )}
+        </div>
+      </header>
+      <input ref={campoArquivo} type="file" accept=".json,application/json" hidden onChange={aoSelecionarArquivo} />
+
+      <main className="largura pagina">
+        {paginaDeJogo && <a className="voltar-catalogo" href="#/">← Voltar ao catálogo</a>}
+        <h1 ref={tituloPagina} tabIndex={-1}>{titulo}</h1>
+        {aviso?.identificadorJogo === identificadorJogo && (
+          <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
+        )}
+        {conteudoPrincipal}
+      </main>
+
+      {pacoteParaRemover && (
+        <ConfirmacaoDeRemocao
+          tituloDoJogo={pacoteParaRemover.jogo.titulo}
+          aoCancelar={() => definirPacoteParaRemover(null)}
+          aoConfirmar={confirmarRemocao}
+          removendo={ocupacao === 'removendo'}
+        />
+      )}
+    </>
   );
 }
 
