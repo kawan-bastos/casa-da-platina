@@ -85,6 +85,19 @@
 .texto-do-guia, .corpo-conquista p { white-space: pre-line; }
 .bloco-da-etapa { margin-top: 1rem; }
 .bloco-da-etapa h4 { margin-bottom: 0.4rem; font-size: 0.9rem; }
+
+.alertas-da-etapa { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.alerta-do-guia {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #644b35;
+  border-inline-start: 3px solid #e7a566;
+  border-radius: 0.4rem;
+  background: #2a211b;
+}
+
+.alerta-do-guia strong { color: #f9cc9e; font-size: 0.85rem; }
+.alerta-do-guia p { margin-top: 0.15rem; color: #f1e2d2; white-space: pre-line; }
+
 .requisitos-da-etapa { margin: 0; padding-inline-start: 1.2rem; font-size: 0.88rem; }
 .requisitos-da-etapa li { padding: 0.2rem 0; }
 .requisitos-da-etapa span { margin-inline-start: 0.35rem; color: var(--texto-secundario); font-size: 0.8rem; }

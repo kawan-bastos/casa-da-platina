@@ -1,6 +1,11 @@
 import { useEffect, useRef } from 'react';
-import type { Conquista, Etapa, Guia, ListaDeVerificacao, PreRequisito } from './pacotes';
+import type { Conquista, Etapa, Guia, ListaDeVerificacao, PreRequisito, TipoAlerta } from './pacotes';
 import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
+
+const nomesDosAlertas: Record<TipoAlerta, string> = {
+  perdivel: 'Perdível',
+  ponto_de_nao_retorno: 'Ponto de não retorno',
+};
 
 type MarcacoesDoRoteiro = {
   conquistas: ReadonlySet<string>;
@@ -154,6 +159,19 @@ export function RoteiroDePlatina({ guia, etapa, progresso, gravando, aoConsultar
             )}
           </header>
           <p className="texto-do-guia">{etapa.texto}</p>
+          {etapa.alertas.length > 0 && (
+            <section className="bloco-da-etapa" aria-labelledby="titulo-alertas">
+              <h4 id="titulo-alertas">Alertas desta etapa</h4>
+              <ul className="alertas-da-etapa">
+                {etapa.alertas.map((alerta) => (
+                  <li className="alerta-do-guia" key={alerta.identificador}>
+                    <strong>{nomesDosAlertas[alerta.tipo]}</strong>
+                    <p>{alerta.texto}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {etapa.pre_requisitos.length > 0 && (
             <section className="bloco-da-etapa">
               <h4>Pré-requisitos</h4>
