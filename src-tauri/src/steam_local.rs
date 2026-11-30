@@ -1,6 +1,6 @@
 use std::{collections::HashSet, fs, num::NonZeroU32, path::Path, time::Duration};
 
-use rusqlite::{params, Connection};
+use rusqlite::{params, Connection, Transaction, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 
 const ERRO_LEITURA: &str = "Não foi possível ler os dados locais da Steam.";
@@ -37,6 +37,8 @@ pub struct ConquistasDoJogoSteam {
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]
 pub struct ImportacaoSteam {
     pub id_steam64: String,
+    #[serde(default)]
+    pub atualizacao_automatica: bool,
     pub biblioteca: BibliotecaSteam,
     pub conquistas_por_jogo: Vec<ConquistasDoJogoSteam>,
 }
@@ -166,6 +168,32 @@ impl SteamLocal {
             )
             .map_err(|_| ERRO_GRAVACAO)?;
         Ok(registros == 1)
+    }
+
+    pub fn definir_atualizacao_automatica(
+        &self,
+        id_steam64: &str,
+        ativada: bool,
+    ) -> Result<Option<ImportacaoSteam>, String> {
+        let transacao = Transaction::new_unchecked(&self.conexao, TransactionBehavior::Immediate)
+            .map_err(|_| ERRO_GRAVACAO)?;
+        let EstadoSteam {
+            revisao,
+            importacao,
+        } = self.ler()?;
+        let Some(mut importacao) =
+            importacao.filter(|importacao| importacao.id_steam64 == id_steam64)
+        else {
+            return Ok(None);
+        };
+        if importacao.atualizacao_automatica != ativada {
+            importacao.atualizacao_automatica = ativada;
+            if !self.salvar(revisao, &importacao)? {
+                return Err(ERRO_GRAVACAO.into());
+            }
+        }
+        transacao.commit().map_err(|_| ERRO_GRAVACAO)?;
+        Ok(Some(importacao))
     }
 
     pub fn desvincular(&self) -> Result<(), String> {

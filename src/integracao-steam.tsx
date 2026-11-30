@@ -1,17 +1,19 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { BibliotecaImportada, dataSteam } from './biblioteca-steam';
 import { Confirmacao } from './confirmacao';
 import type { Pacote } from './pacotes';
-import { atualizarSteam, desvincularSteam, lerErroSteam, lerSteam, vincularSteam, type ErroSteam, type ResultadoSteam, type SituacaoSteam } from './steam';
+import { atualizarSteam, definirAtualizacaoAutomaticaSteam, desvincularSteam, lerErroSteam, lerSteam, vincularSteam, type ErroSteam, type SituacaoSteam } from './steam';
+import { agendarSteam, intervaloDaAtualizacaoAutomatica } from './temporizacao-steam';
 import './integracao-steam.css';
 
 export const caminhoDaSteam = '#/steam';
 
 type Estado = { tipo: 'carregando' } | { tipo: 'erro'; mensagem: string } | { tipo: 'pronto'; situacao: SituacaoSteam };
-type Acao = 'vincular' | 'atualizar' | 'desvincular';
+type Consulta = 'vincular' | 'atualizar' | 'automatica';
+type Acao = Exclude<Consulta, 'automatica'> | 'desvincular' | 'preferencia';
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string };
 
-export function IntegracaoSteam({ pacotes }: { pacotes: Pacote[] }) {
+export function IntegracaoSteam({ visivel, pacotes }: { visivel: boolean; pacotes: Pacote[] }) {
   const [estado, definirEstado] = useState<Estado>({ tipo: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [perfil, definirPerfil] = useState('');
@@ -20,7 +22,11 @@ export function IntegracaoSteam({ pacotes }: { pacotes: Pacote[] }) {
   const [acao, definirAcao] = useState<Acao | null>(null);
   const [confirmando, definirConfirmando] = useState(false);
   const [pausaAte, definirPausaAte] = useState(0);
+  const [proximaAutomatica, definirProximaAutomatica] = useState(0);
+  const [atualizandoAutomaticamente, definirAtualizandoAutomaticamente] = useState(false);
   const emAndamento = useRef(false);
+  const consultaAutomatica = useRef(false);
+  const geracaoDasConsultas = useRef(0);
 
   useEffect(() => {
     let vigente = true;
@@ -34,64 +40,108 @@ export function IntegracaoSteam({ pacotes }: { pacotes: Pacote[] }) {
   }, [tentativa]);
 
   useEffect(() => {
-    if (!pausaAte) return;
-    let temporizador: number;
-    function aguardar() {
-      const restante = pausaAte - Date.now();
-      if (restante <= 0) definirPausaAte(0);
-      else temporizador = window.setTimeout(aguardar, Math.min(restante, 2_147_483_647));
-    }
-    aguardar();
-    return () => { window.clearTimeout(temporizador); };
+    if (pausaAte) return agendarSteam(pausaAte, () => definirPausaAte(0));
   }, [pausaAte]);
 
-  function avisarFalha(erro: ErroSteam, complemento = '') {
-    const segundos = erro.tentar_novamente_em_segundos ?? 0;
-    if (segundos > 0) definirPausaAte(Date.now() + segundos * 1000);
-    definirAviso({ tipo: 'erro', mensagem: `${complemento}${erro.mensagem}` });
-  }
+  useEffect(() => {
+    if (!visivel) definirConfirmando(false);
+  }, [visivel]);
 
-  async function consultar(tipo: 'vincular' | 'atualizar') {
-    if (estado.tipo !== 'pronto' || emAndamento.current || !estado.situacao.proxy_configurado || Date.now() < pausaAte) return;
-    emAndamento.current = true;
-    definirAcao(tipo);
+  const avisarFalha = useCallback((erro: ErroSteam, complemento = '') => {
+    const segundos = erro.tentar_novamente_em_segundos ?? 0;
+    if (segundos > 0) definirPausaAte((atual) => Math.max(atual, Date.now() + segundos * 1000));
+    definirAviso({ tipo: 'erro', mensagem: `${complemento}${erro.mensagem}` });
+  }, []);
+
+  const consultar = useCallback(async (tipo: Consulta, perfilInformado = '') => {
+    if (estado.tipo !== 'pronto' || emAndamento.current || consultaAutomatica.current
+        || !estado.situacao.proxy_configurado || Date.now() < pausaAte) return;
+    const automatica = tipo === 'automatica';
+    const geracao = geracaoDasConsultas.current;
+    if (automatica) {
+      if (!estado.situacao.importacao?.atualizacao_automatica) return;
+      if (!navigator.onLine) {
+        definirProximaAutomatica(Date.now() + intervaloDaAtualizacaoAutomatica);
+        return;
+      }
+      consultaAutomatica.current = true;
+      definirAtualizandoAutomaticamente(true);
+    } else {
+      emAndamento.current = true;
+      definirAcao(tipo);
+    }
     definirAviso(null);
     try {
-      const resultado: ResultadoSteam = tipo === 'vincular' ? await vincularSteam(perfil.trim()) : await atualizarSteam();
+      const resultado = tipo === 'vincular' ? await vincularSteam(perfilInformado) : await atualizarSteam(automatica);
+      if (geracao !== geracaoDasConsultas.current) return;
       definirEstado({ tipo: 'pronto', situacao: { ...estado.situacao, importacao: resultado.importacao } });
-      definirPerfil('');
-      definirAutorizado(false);
+      if (tipo === 'vincular') {
+        definirPerfil('');
+        definirAutorizado(false);
+      }
       if (resultado.falhas_de_conquistas.length > 0) {
         const falhas = resultado.falhas_de_conquistas.map(({ erro }) => erro);
         const comPausa = falhas.find(({ tentar_novamente_em_segundos }) => tentar_novamente_em_segundos);
-        avisarFalha(comPausa ?? falhas[0], 'Biblioteca atualizada. Algumas conquistas não puderam ser atualizadas. ');
-      } else {
+        const resumo = automatica ? 'Algumas conquistas não puderam ser atualizadas. ' : 'Biblioteca atualizada. Algumas conquistas não puderam ser atualizadas. ';
+        avisarFalha(comPausa ?? falhas[0], resumo);
+      } else if (!automatica) {
         definirAviso({ tipo: 'sucesso', mensagem: tipo === 'vincular' ? 'Perfil vinculado e biblioteca importada.' : 'Dados da Steam atualizados.' });
       }
     } catch (erro: unknown) {
-      avisarFalha(lerErroSteam(erro, 'Não foi possível consultar a Steam.'), estado.situacao.importacao ? 'Os dados salvos continuam disponíveis. ' : '');
+      if (geracao === geracaoDasConsultas.current) {
+        const falha = lerErroSteam(erro, 'Não foi possível consultar a Steam.');
+        if (['atualizacao_automatica_desativada', 'perfil_nao_vinculado', 'vinculo_alterado'].includes(falha.codigo)) {
+          const situacao = await lerSteam().catch(() => null);
+          if (situacao && geracao === geracaoDasConsultas.current) definirEstado({ tipo: 'pronto', situacao });
+        }
+        if (geracao === geracaoDasConsultas.current) {
+          const manteveCache = estado.situacao.importacao && falha.codigo !== 'vinculo_alterado' && falha.codigo !== 'perfil_nao_vinculado';
+          avisarFalha(falha, manteveCache ? 'Os dados salvos continuam disponíveis. ' : '');
+        }
+      }
     } finally {
-      emAndamento.current = false;
-      definirAcao(null);
+      if (geracao === geracaoDasConsultas.current) definirProximaAutomatica(Date.now() + intervaloDaAtualizacaoAutomatica);
+      if (automatica) {
+        consultaAutomatica.current = false;
+        definirAtualizandoAutomaticamente(false);
+      } else {
+        emAndamento.current = false;
+        definirAcao(null);
+      }
     }
-  }
+  }, [avisarFalha, estado, pausaAte]);
+
+  const automaticaAtiva = estado.tipo === 'pronto' && estado.situacao.proxy_configurado && estado.situacao.importacao?.atualizacao_automatica;
+  useEffect(() => {
+    if (!automaticaAtiva || acao || atualizandoAutomaticamente) return;
+    return agendarSteam(Math.max(proximaAutomatica, pausaAte), () => void consultar('automatica'));
+  }, [acao, automaticaAtiva, atualizandoAutomaticamente, consultar, pausaAte, proximaAutomatica]);
 
   function enviarPerfil(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    if (autorizado && perfil.trim()) void consultar('vincular');
+    if (autorizado && perfil.trim()) void consultar('vincular', perfil.trim());
   }
 
-  async function confirmarDesvinculacao() {
-    if (estado.tipo !== 'pronto' || emAndamento.current) return;
+  async function alterarVinculo(tipo: 'desvincular' | 'preferencia', ativada = false) {
+    if (estado.tipo !== 'pronto' || emAndamento.current || !estado.situacao.importacao) return;
+    const idSteam64 = estado.situacao.importacao.id_steam64;
     emAndamento.current = true;
-    definirAcao('desvincular');
+    geracaoDasConsultas.current += 1;
+    definirAcao(tipo);
     definirAviso(null);
     try {
-      await desvincularSteam();
-      definirEstado({ tipo: 'pronto', situacao: { ...estado.situacao, importacao: null } });
-      definirAviso({ tipo: 'sucesso', mensagem: 'Perfil desvinculado. Os dados importados foram apagados deste computador.' });
+      if (tipo === 'desvincular') {
+        await desvincularSteam();
+        definirEstado({ tipo: 'pronto', situacao: { ...estado.situacao, importacao: null } });
+        definirAviso({ tipo: 'sucesso', mensagem: 'Perfil desvinculado. Os dados importados foram apagados deste computador.' });
+      } else {
+        const importacao = await definirAtualizacaoAutomaticaSteam(idSteam64, ativada);
+        definirEstado({ tipo: 'pronto', situacao: { ...estado.situacao, importacao } });
+        if (ativada) definirProximaAutomatica(0);
+      }
     } catch (erro: unknown) {
-      avisarFalha(lerErroSteam(erro, 'Não foi possível desvincular o perfil Steam.'));
+      const padrao = tipo === 'desvincular' ? 'Não foi possível desvincular o perfil Steam.' : 'Não foi possível salvar a preferência da Steam.';
+      avisarFalha(lerErroSteam(erro, padrao));
     } finally {
       emAndamento.current = false;
       definirConfirmando(false);
@@ -99,6 +149,7 @@ export function IntegracaoSteam({ pacotes }: { pacotes: Pacote[] }) {
     }
   }
 
+  if (!visivel) return null;
   if (estado.tipo === 'carregando') return <p className="estado-abertura" role="status">Carregando integração Steam…</p>;
   if (estado.tipo === 'erro') return (
     <section className="estado-vazio">
@@ -112,7 +163,7 @@ export function IntegracaoSteam({ pacotes }: { pacotes: Pacote[] }) {
   );
 
   const { importacao, proxy_configurado: configurado } = estado.situacao;
-  const consultaBloqueada = acao !== null || !configurado || pausaAte > 0;
+  const consultaBloqueada = acao !== null || atualizandoAutomaticamente || !configurado || pausaAte > 0;
 
   return (
     <div className="integracao-steam">
@@ -135,6 +186,14 @@ export function IntegracaoSteam({ pacotes }: { pacotes: Pacote[] }) {
                 Desvincular perfil
               </button>
             </div>
+            <label className="consentimento-steam">
+              <input type="checkbox" checked={importacao.atualizacao_automatica} aria-describedby="descricao-automatica-steam"
+                disabled={acao !== null || (!configurado && !importacao.atualizacao_automatica)}
+                onChange={(evento) => void alterarVinculo('preferencia', evento.currentTarget.checked)} />
+              Atualizar conquistas automaticamente
+            </label>
+            <p id="descricao-automatica-steam">Enquanto o aplicativo estiver aberto, consulte conquistas dos jogos da biblioteca com pacote instalado no catálogo.</p>
+            {atualizandoAutomaticamente && <p role="status">Atualizando conquistas em segundo plano…</p>}
           </>
         ) : (
           <form className="formulario-steam" onSubmit={enviarPerfil}>
@@ -162,7 +221,7 @@ export function IntegracaoSteam({ pacotes }: { pacotes: Pacote[] }) {
         <Confirmacao titulo="Desvincular perfil Steam?"
           descricao="Os dados importados da Steam serão apagados deste computador. Seu progresso manual e seus checklists serão mantidos."
           textoAcao={acao === 'desvincular' ? 'Desvinculando…' : 'Desvincular'} ocupado={acao === 'desvincular'}
-          aoCancelar={() => definirConfirmando(false)} aoConfirmar={() => void confirmarDesvinculacao()} />
+          aoCancelar={() => definirConfirmando(false)} aoConfirmar={() => void alterarVinculo('desvincular')} />
       )}
     </div>
   );

@@ -123,7 +123,6 @@ function Aplicativo() {
   let conteudoPrincipal: ReactNode;
   if (paginaSteam) {
     titulo = 'Integração Steam';
-    conteudoPrincipal = <IntegracaoSteam pacotes={catalogo.estado === 'pronto' ? catalogo.pacotes : []} />;
   } else if (catalogo.estado === 'carregando') {
     conteudoPrincipal = <p className="estado-abertura" role="status">Carregando catálogo…</p>;
   } else if (catalogo.estado === 'erro') {
@@ -184,6 +183,7 @@ function Aplicativo() {
           <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
         )}
         {conteudoPrincipal}
+        <IntegracaoSteam visivel={paginaSteam} pacotes={catalogo.estado === 'pronto' ? catalogo.pacotes : []} />
       </main>
 
       {pacoteParaRemover && (

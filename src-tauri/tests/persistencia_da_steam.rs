@@ -16,6 +16,7 @@ fn importacao_de_exemplo() -> ImportacaoSteam {
     let id_aplicativo = NonZeroU32::new(440).unwrap();
     ImportacaoSteam {
         id_steam64: ID_STEAM64.into(),
+        atualizacao_automatica: false,
         biblioteca: BibliotecaSteam {
             atualizada_em: 100,
             jogos: vec![JogoSteam {
@@ -40,6 +41,48 @@ fn importacao_de_exemplo() -> ImportacaoSteam {
             ],
         }],
     }
+}
+
+#[test]
+fn le_cache_antigo_com_atualizacao_automatica_desativada_e_persiste_a_preferencia() {
+    let pasta = tempdir().unwrap();
+    let banco = SteamLocal::abrir(pasta.path()).unwrap();
+    let importacao = importacao_de_exemplo();
+    let mut legado = serde_json::to_value(&importacao).unwrap();
+    legado
+        .as_object_mut()
+        .unwrap()
+        .remove("atualizacao_automatica");
+    rusqlite::Connection::open(pasta.path().join("steam.sqlite"))
+        .unwrap()
+        .execute(
+            "UPDATE importacao_steam SET dados_json = ?1 WHERE chave = 1",
+            [legado.to_string()],
+        )
+        .unwrap();
+    assert_eq!(banco.ler().unwrap().importacao, Some(importacao.clone()));
+    assert!(banco
+        .definir_atualizacao_automatica("76561202255233022", true)
+        .unwrap()
+        .is_none());
+    let atualizada = banco
+        .definir_atualizacao_automatica(ID_STEAM64, true)
+        .unwrap()
+        .unwrap();
+    assert!(atualizada.atualizacao_automatica);
+    assert_eq!(atualizada.biblioteca, importacao.biblioteca);
+    assert_eq!(
+        atualizada.conquistas_por_jogo,
+        importacao.conquistas_por_jogo
+    );
+    drop(banco);
+    let reaberto = SteamLocal::abrir(pasta.path()).unwrap();
+    assert_eq!(reaberto.ler().unwrap().importacao, Some(atualizada));
+    reaberto.desvincular().unwrap();
+    assert!(reaberto
+        .definir_atualizacao_automatica(ID_STEAM64, true)
+        .unwrap()
+        .is_none());
 }
 
 #[test]

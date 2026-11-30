@@ -312,6 +312,12 @@ fn consulta_em_segundo_plano_apenas_conquistas_pendentes_sem_reconsultar_a_bibli
             let anterior = sincronizacao_steam::vincular(pasta.path(), proxy, PERFIL)
                 .unwrap()
                 .importacao;
+            assert!(!anterior.atualizacao_automatica);
+            let erro = sincronizacao_steam::atualizar(pasta.path(), proxy, true).unwrap_err();
+            assert_eq!(erro.codigo, "atualizacao_automatica_desativada");
+            let anterior =
+                sincronizacao_steam::definir_atualizacao_automatica(pasta.path(), ID, true)
+                    .unwrap();
             let banco = SteamLocal::abrir(pasta.path()).unwrap();
             let antes = banco.ler().unwrap();
             let sem_mudancas = sincronizacao_steam::atualizar(pasta.path(), proxy, true).unwrap();
@@ -330,6 +336,51 @@ fn consulta_em_segundo_plano_apenas_conquistas_pendentes_sem_reconsultar_a_bibli
                 anterior.conquistas_por_jogo[1]
             );
             assert_eq!(resultado.importacao.biblioteca, vencido.biblioteca);
+        },
+    );
+}
+
+#[test]
+fn revogar_atualizacao_automatica_interrompe_lote_em_andamento_e_preserva_cache() {
+    let pasta = tempdir().unwrap();
+    instalar(pasta.path(), &[("jogo-a", 440), ("jogo-b", 441)]);
+    let pasta_da_consulta = pasta.path().to_path_buf();
+    let mut resposta_pendente = conquistas(440, true);
+    resposta_pendente.antes_de_responder = Some(Box::new(move || {
+        sincronizacao_steam::definir_atualizacao_automatica(&pasta_da_consulta, ID, false).unwrap();
+    }));
+    com_proxy(
+        vec![
+            perfil(),
+            biblioteca(&[440, 441]),
+            conquistas(440, false),
+            conquistas(441, false),
+            resposta_pendente,
+        ],
+        |proxy| {
+            sincronizacao_steam::vincular(pasta.path(), proxy, PERFIL).unwrap();
+            let banco = SteamLocal::abrir(pasta.path()).unwrap();
+            let estado = banco.ler().unwrap();
+            let mut importacao = estado.importacao.unwrap();
+            importacao.atualizacao_automatica = true;
+            for jogo in &mut importacao.conquistas_por_jogo {
+                jogo.atualizadas_em = 0;
+            }
+            assert!(banco.salvar(estado.revisao, &importacao).unwrap());
+            assert_eq!(
+                sincronizacao_steam::atualizar(pasta.path(), proxy, true)
+                    .unwrap_err()
+                    .codigo,
+                "vinculo_alterado"
+            );
+            importacao.atualizacao_automatica = false;
+            assert_eq!(banco.ler().unwrap().importacao, Some(importacao));
+            assert_eq!(
+                sincronizacao_steam::atualizar(pasta.path(), proxy, true)
+                    .unwrap_err()
+                    .codigo,
+                "atualizacao_automatica_desativada"
+            );
         },
     );
 }

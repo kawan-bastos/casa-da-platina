@@ -49,6 +49,7 @@ pub fn vincular(
     let biblioteca = consultar_biblioteca(proxy, &id_steam64)?;
     let importacao = ImportacaoSteam {
         id_steam64,
+        atualizacao_automatica: false,
         biblioteca,
         conquistas_por_jogo: Vec::new(),
     };
@@ -71,6 +72,12 @@ pub fn atualizar(
             "Vincule um perfil Steam antes de atualizar.",
         )
     })?;
+    if somente_conquistas_pendentes && !importacao.atualizacao_automatica {
+        return Err(ErroSteam::novo(
+            "atualizacao_automatica_desativada",
+            "A atualização automática da Steam está desativada.",
+        ));
+    }
     if !somente_conquistas_pendentes {
         importacao.biblioteca = consultar_biblioteca(proxy, &importacao.id_steam64)?;
     }
@@ -195,6 +202,16 @@ fn conferir_revisao(banco: &SteamLocal, revisao: i64) -> Result<(), ErroSteam> {
         return Err(vinculo_alterado());
     }
     Ok(())
+}
+
+pub fn definir_atualizacao_automatica(
+    pasta: &Path,
+    id_steam64: &str,
+    ativada: bool,
+) -> Result<ImportacaoSteam, ErroSteam> {
+    SteamLocal::abrir(pasta)?
+        .definir_atualizacao_automatica(id_steam64, ativada)?
+        .ok_or_else(vinculo_alterado)
 }
 
 fn vinculo_alterado() -> ErroSteam {

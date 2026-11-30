@@ -147,6 +147,22 @@ async fn atualizar_steam(
 }
 
 #[tauri::command]
+async fn definir_atualizacao_automatica_steam(
+    aplicativo: AppHandle,
+    id_steam64: String,
+    ativada: bool,
+) -> Result<ImportacaoSteam, ErroSteam> {
+    executar_com_dados_locais(
+        aplicativo,
+        "Não foi possível salvar a preferência da Steam.",
+        move |pasta| {
+            sincronizacao_steam::definir_atualizacao_automatica(pasta, &id_steam64, ativada)
+        },
+    )
+    .await
+}
+
+#[tauri::command]
 async fn desvincular_steam(aplicativo: AppHandle) -> Result<(), ErroSteam> {
     executar_com_dados_locais(
         aplicativo,
@@ -170,6 +186,7 @@ fn main() {
             ler_steam,
             vincular_steam,
             atualizar_steam,
+            definir_atualizacao_automatica_steam,
             desvincular_steam
         ])
         .run(tauri::generate_context!())

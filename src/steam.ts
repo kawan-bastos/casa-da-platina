@@ -10,6 +10,7 @@ export type ConquistasDoJogoSteam = {
 };
 export type ImportacaoSteam = {
   id_steam64: string;
+  atualizacao_automatica: boolean;
   biblioteca: { atualizada_em: number; jogos: JogoSteam[] };
   conquistas_por_jogo: ConquistasDoJogoSteam[];
 };
@@ -30,6 +31,10 @@ export function vincularSteam(perfil: string) {
 
 export function atualizarSteam(somenteConquistasPendentes = false) {
   return invoke<ResultadoSteam>('atualizar_steam', { somenteConquistasPendentes });
+}
+
+export function definirAtualizacaoAutomaticaSteam(idSteam64: string, ativada: boolean) {
+  return invoke<ImportacaoSteam>('definir_atualizacao_automatica_steam', { idSteam64, ativada });
 }
 
 export function desvincularSteam() {
