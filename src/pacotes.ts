@@ -7,8 +7,49 @@ export const nomesDosConteudos: Record<TipoConteudo, string> = {
   referencia: 'Referências',
 };
 
+export type Spoiler = { revelar_na_etapa: string; texto: string };
+
+export type TipoAlerta = 'perdivel' | 'ponto_de_nao_retorno';
+export type Alerta = { identificador: string; tipo: TipoAlerta; texto: string; spoiler: Spoiler | null };
+
+export type PreRequisito = {
+  tipo: 'etapa' | 'conquista' | 'item_de_lista';
+  identificador: string;
+};
+
+export type Etapa = {
+  identificador: string;
+  titulo: string;
+  texto: string;
+  dlc: string | null;
+  conquistas: string[];
+  listas: string[];
+  pre_requisitos: PreRequisito[];
+  alertas: Alerta[];
+  spoiler: Spoiler | null;
+};
+
+export type Conquista = {
+  identificador: string;
+  titulo: string;
+  texto: string;
+  dlc: string | null;
+  listas: string[];
+  spoiler: Spoiler | null;
+};
+
+export type ItemDeLista = { identificador: string; texto: string; spoiler: Spoiler | null };
+
+export type ListaDeVerificacao = {
+  identificador: string;
+  titulo: string;
+  dlc: string | null;
+  itens: ItemDeLista[];
+};
+
+export type Guia = { etapas: Etapa[]; conquistas: Conquista[]; listas: ListaDeVerificacao[] };
+
 export type Pacote = {
-  versao_esquema: number;
   manifesto: {
     identificador: string;
     versao_pacote: string;
@@ -17,7 +58,10 @@ export type Pacote = {
   };
   jogo: { identificador: string; titulo: string; descricao: string; plataformas: string[] };
   conteudos: { identificador: string; tipo: TipoConteudo; titulo: string; texto: string }[];
-};
+} & (
+  | { versao_esquema: 1; guia?: never }
+  | { versao_esquema: 2; guia: Guia }
+);
 
 const limiteTamanhoPacote = 1024 * 1024;
 

@@ -5,7 +5,15 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use url::Url;
 
-const VERSAO_ESQUEMA_SUPORTADA: u32 = 1;
+mod guia;
+
+pub use guia::{
+    Alerta, Conquista, Etapa, Guia, ItemDeLista, ListaDeVerificacao, PreRequisito, Spoiler,
+    TipoAlerta, TipoPreRequisito,
+};
+
+const ESQUEMA_CATALOGO: u64 = 1;
+const ESQUEMA_GUIA: u64 = 2;
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -14,6 +22,8 @@ pub struct Pacote {
     pub manifesto: Manifesto,
     pub jogo: Jogo,
     pub conteudos: Vec<Conteudo>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub guia: Option<Guia>,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -72,13 +82,22 @@ pub fn validar_pacote(arquivo: &str) -> Result<Pacote, String> {
         .get("versao_esquema")
         .and_then(Value::as_u64)
         .ok_or("Informe a versão do esquema como um número inteiro sem sinal.")?;
-    if versao_esquema != u64::from(VERSAO_ESQUEMA_SUPORTADA) {
-        return Err(format!(
-            "Versão de esquema {versao_esquema} incompatível. Esta versão do aplicativo aceita o esquema {VERSAO_ESQUEMA_SUPORTADA}."
-        ));
+    match versao_esquema {
+        ESQUEMA_CATALOGO if objeto.contains_key("guia") => {
+            return Err("O campo guia exige a versão 2 do esquema.".into());
+        }
+        ESQUEMA_CATALOGO | ESQUEMA_GUIA => {}
+        _ => {
+            return Err(format!(
+                "Versão de esquema {versao_esquema} incompatível. Esta versão do aplicativo aceita os esquemas {ESQUEMA_CATALOGO} e {ESQUEMA_GUIA}."
+            ));
+        }
     }
 
     validar_objetos(&objeto)?;
+    if versao_esquema == ESQUEMA_GUIA {
+        guia::validar_objetos(&objeto)?;
+    }
     let pacote: Pacote = serde_json::from_str(arquivo).map_err(mensagem_de_leitura)?;
     let manifesto = &pacote.manifesto;
     validar_identificador("identificador do pacote", &manifesto.identificador)?;
@@ -117,6 +136,10 @@ pub fn validar_pacote(arquivo: &str) -> Result<Pacote, String> {
         }
         exigir_texto("título do conteúdo", &conteudo.titulo)?;
         exigir_texto("texto do conteúdo", &conteudo.texto)?;
+    }
+
+    if let Some(guia) = &pacote.guia {
+        guia.validar()?;
     }
 
     Ok(pacote)

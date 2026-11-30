@@ -1,0 +1,116 @@
+{
+  "versao_esquema": 2,
+  "manifesto": {
+    "identificador": "casa-da-platina-estacao-dos-ventos",
+    "versao_pacote": "1.0.0",
+    "fonte": {
+      "nome": "Exemplo de pacote com roteiro de platina",
+      "autoria": "Casa da Platina"
+    },
+    "licenca": {
+      "identificador": "GPL-3.0-only",
+      "endereco": "https://www.gnu.org/licenses/gpl-3.0.html"
+    }
+  },
+  "jogo": {
+    "identificador": "estacao-dos-ventos",
+    "titulo": "Estação dos Ventos",
+    "descricao": "Uma aventura fictícia em que você recupera os registros das estações meteorológicas de um vale isolado.",
+    "plataformas": ["PC"]
+  },
+  "conteudos": [],
+  "guia": {
+    "etapas": [
+      {
+        "identificador": "preparar-a-travessia",
+        "titulo": "Preparar a travessia",
+        "texto": "Reúna os registros na estação do vale antes de usar o teleférico.",
+        "conquistas": ["arquivo-completo"],
+        "listas": ["registros-do-vale"],
+        "alertas": [
+          {
+            "identificador": "caderno-perdivel",
+            "tipo": "perdivel",
+            "texto": "Recolha o caderno na gaveta da oficina antes de embarcar. Ele conta para Arquivo completo.",
+            "spoiler": {
+              "revelar_na_etapa": "ler-os-registros",
+              "texto": "O nome assinado no caderno é o mesmo da pessoa que responde ao rádio."
+            }
+          },
+          {
+            "identificador": "partida-do-teleferico",
+            "tipo": "ponto_de_nao_retorno",
+            "texto": "Confirme os dois itens da lista antes de acionar o teleférico. Depois de embarcar, a estação do vale fica inacessível."
+          }
+        ]
+      },
+      {
+        "identificador": "ler-os-registros",
+        "titulo": "Ler os registros",
+        "texto": "Abra o terminal no posto de chegada e leia os registros recuperados.",
+        "conquistas": ["arquivo-completo"],
+        "pre_requisitos": [
+          { "tipo": "etapa", "identificador": "preparar-a-travessia" },
+          { "tipo": "item_de_lista", "identificador": "caderno-da-oficina" }
+        ],
+        "spoiler": {
+          "revelar_na_etapa": "ler-os-registros",
+          "texto": "O terminal revela que a operadora do rádio era a antiga responsável pela estação."
+        }
+      },
+      {
+        "identificador": "calibrar-a-antena",
+        "titulo": "Calibrar a antena",
+        "texto": "Na estação da serra, ajuste a antena até o sinal estabilizar.",
+        "dlc": "Eco da Serra",
+        "conquistas": ["sinal-na-serra"],
+        "listas": ["estacao-da-serra"],
+        "pre_requisitos": [
+          { "tipo": "conquista", "identificador": "arquivo-completo" }
+        ]
+      }
+    ],
+    "conquistas": [
+      {
+        "identificador": "arquivo-completo",
+        "titulo": "Arquivo completo",
+        "texto": "Reúna os dois registros do vale e leia o terminal do posto de chegada.",
+        "listas": ["registros-do-vale"]
+      },
+      {
+        "identificador": "sinal-na-serra",
+        "titulo": "Sinal na serra",
+        "texto": "Conclua a calibração da antena da serra.",
+        "dlc": "Eco da Serra",
+        "listas": ["estacao-da-serra"]
+      }
+    ],
+    "listas": [
+      {
+        "identificador": "registros-do-vale",
+        "titulo": "Registros do vale",
+        "itens": [
+          {
+            "identificador": "caderno-da-oficina",
+            "texto": "Recolher o caderno da gaveta na oficina."
+          },
+          {
+            "identificador": "folha-de-medicoes",
+            "texto": "Recolher a folha de medições no quadro da estação."
+          }
+        ]
+      },
+      {
+        "identificador": "estacao-da-serra",
+        "titulo": "Estação da serra",
+        "dlc": "Eco da Serra",
+        "itens": [
+          {
+            "identificador": "sinal-estavel",
+            "texto": "Ajustar a antena até o indicador de sinal ficar estável."
+          }
+        ]
+      }
+    ]
+  }
+}

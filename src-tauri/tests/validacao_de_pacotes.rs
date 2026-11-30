@@ -18,6 +18,8 @@ fn aceita_exemplo_ficticio_com_metadados_e_conteudos() {
     assert_eq!(pacote.jogo.plataformas, ["PC", "Nintendo Switch"]);
     assert_eq!(pacote.conteudos[0].tipo, TipoConteudo::Nota);
     assert_eq!(pacote.conteudos[1].tipo, TipoConteudo::Referencia);
+    assert!(pacote.guia.is_none());
+    assert!(serde_json::to_value(pacote).unwrap().get("guia").is_none());
 }
 
 #[test]
@@ -37,8 +39,8 @@ fn rejeita_json_malformado_e_esquema_incompativel() {
     assert!(erro.contains("JSON inválido"));
     assert!(erro.contains("Linha"));
 
-    let erro = validar_pacote(r#"{"versao_esquema":2}"#).unwrap_err();
-    assert!(erro.contains("Versão de esquema 2 incompatível"));
+    let erro = validar_pacote(r#"{"versao_esquema":3}"#).unwrap_err();
+    assert!(erro.contains("Versão de esquema 3 incompatível"));
 
     let erro = validar_pacote(r#"{"versao_esquema":"1"}"#).unwrap_err();
     assert!(erro.contains("número inteiro"));
