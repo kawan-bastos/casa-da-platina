@@ -1,0 +1,240 @@
+use std::{env, io::Read, num::NonZeroU32, time::Duration};
+
+use reqwest::{blocking::Client, header, redirect, retry};
+use serde::{de::DeserializeOwned, Deserialize, Serialize};
+use serde_json::{json, Value};
+use url::{Host, Url};
+
+use crate::steam_local::{conquistas_validas, id_steam64_valido, ConquistaSteam, JogoSteam};
+
+const VARIAVEL_PROXY: &str = "CASA_DA_PLATINA_STEAM_URL_PROXY";
+const LIMITE_RESPOSTA: u64 = 10 * 1024 * 1024;
+const PERFIL_INVALIDO: &str = "Informe um SteamID64 ou uma URL de perfil da Comunidade Steam.";
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct ErroSteam {
+    pub codigo: &'static str,
+    pub mensagem: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tentar_novamente_em_segundos: Option<u64>,
+}
+
+impl ErroSteam {
+    pub(crate) fn novo(codigo: &'static str, mensagem: impl Into<String>) -> Self {
+        Self {
+            codigo,
+            mensagem: mensagem.into(),
+            tentar_novamente_em_segundos: None,
+        }
+    }
+}
+
+impl From<&'static str> for ErroSteam {
+    fn from(mensagem: &'static str) -> Self {
+        Self::novo("dados_locais", mensagem)
+    }
+}
+
+impl From<String> for ErroSteam {
+    fn from(mensagem: String) -> Self {
+        Self::novo("dados_locais", mensagem)
+    }
+}
+
+#[derive(Deserialize)]
+struct RespostaDoProxy<Dados> {
+    dados: Dados,
+}
+
+#[derive(Deserialize)]
+struct PerfilDoProxy {
+    #[serde(rename = "idSteam64")]
+    id_steam64: String,
+}
+
+#[derive(Deserialize)]
+struct FalhaDoProxy {
+    erro: CodigoDoProxy,
+}
+
+#[derive(Deserialize)]
+struct CodigoDoProxy {
+    codigo: String,
+}
+
+pub struct ProxySteam {
+    endereco: Url,
+    cliente: Client,
+}
+
+impl ProxySteam {
+    pub fn esta_configurado() -> bool {
+        env::var_os(VARIAVEL_PROXY).is_some_and(|valor| !valor.to_string_lossy().trim().is_empty())
+    }
+
+    pub fn do_ambiente() -> Result<Self, ErroSteam> {
+        match env::var(VARIAVEL_PROXY) {
+            Ok(endereco) if !endereco.trim().is_empty() => Self::novo(&endereco),
+            Err(env::VarError::NotUnicode(_)) => Err(erro_endereco()),
+            _ => Err(ErroSteam::novo(
+                "proxy_nao_configurado",
+                "O endereço do proxy Steam ainda não foi configurado.",
+            )),
+        }
+    }
+
+    pub fn novo(endereco: &str) -> Result<Self, ErroSteam> {
+        let endereco = Url::parse(endereco.trim()).map_err(|_| erro_endereco())?;
+        let eh_loopback = match endereco.host() {
+            Some(Host::Ipv4(ip)) => ip.is_loopback(),
+            Some(Host::Ipv6(ip)) => ip.is_loopback(),
+            _ => false,
+        };
+        if !endereco.has_host()
+            || !(endereco.scheme() == "https" || (endereco.scheme() == "http" && eh_loopback))
+            || !endereco.username().is_empty()
+            || endereco.password().is_some()
+            || endereco.path() != "/"
+            || endereco.query().is_some()
+            || endereco.fragment().is_some()
+        {
+            return Err(erro_endereco());
+        }
+        let cliente = Client::builder()
+            .timeout(Duration::from_secs(12))
+            .connect_timeout(Duration::from_secs(4))
+            .redirect(redirect::Policy::none())
+            .retry(retry::never())
+            .no_proxy()
+            .build()
+            .map_err(|_| {
+                ErroSteam::novo(
+                    "servico_indisponivel",
+                    "Não foi possível preparar a conexão com o proxy Steam.",
+                )
+            })?;
+        Ok(Self { endereco, cliente })
+    }
+
+    pub(crate) fn resolver_perfil(&self, perfil: &str) -> Result<String, ErroSteam> {
+        let perfil = perfil.trim();
+        if perfil.is_empty() || perfil.len() > 128 {
+            return Err(ErroSteam::novo("perfil_invalido", PERFIL_INVALIDO));
+        }
+        let resposta: PerfilDoProxy = self.consultar("/v1/perfil", &json!({ "perfil": perfil }))?;
+        if !id_steam64_valido(&resposta.id_steam64) {
+            return Err(resposta_invalida());
+        }
+        Ok(resposta.id_steam64)
+    }
+
+    pub(crate) fn biblioteca(&self, id_steam64: &str) -> Result<Vec<JogoSteam>, ErroSteam> {
+        self.consultar("/v1/biblioteca", &json!({ "idSteam64": id_steam64 }))
+    }
+
+    pub(crate) fn conquistas(
+        &self,
+        id_steam64: &str,
+        id_aplicativo: NonZeroU32,
+    ) -> Result<Vec<ConquistaSteam>, ErroSteam> {
+        let conquistas = self.consultar::<Vec<ConquistaSteam>>(
+            "/v1/conquistas",
+            &json!({ "idSteam64": id_steam64, "idAplicativo": id_aplicativo }),
+        )?;
+        if !conquistas_validas(&conquistas) {
+            return Err(resposta_invalida());
+        }
+        Ok(conquistas)
+    }
+
+    fn consultar<Dados: DeserializeOwned>(
+        &self,
+        caminho: &str,
+        dados: &Value,
+    ) -> Result<Dados, ErroSteam> {
+        let mut endereco = self.endereco.clone();
+        endereco.set_path(caminho);
+        let resposta = self
+            .cliente
+            .post(endereco)
+            .json(dados)
+            .send()
+            .map_err(|_| erro_conexao())?;
+        let estado = resposta.status().as_u16();
+        let espera = resposta
+            .headers()
+            .get(header::RETRY_AFTER)
+            .and_then(|valor| valor.to_str().ok())
+            .and_then(|valor| valor.parse::<u64>().ok())
+            .filter(|segundos| *segundos <= 9_007_199_254_740_991);
+
+        let mut corpo = Vec::new();
+        if estado != 200 {
+            let _ = resposta.take(2_049).read_to_end(&mut corpo);
+            return Err(interpretar_falha(estado, espera, &corpo));
+        }
+
+        if resposta
+            .content_length()
+            .is_some_and(|tamanho| tamanho > LIMITE_RESPOSTA)
+        {
+            return Err(resposta_invalida());
+        }
+        resposta
+            .take(LIMITE_RESPOSTA + 1)
+            .read_to_end(&mut corpo)
+            .map_err(|_| erro_conexao())?;
+        if corpo.len() as u64 > LIMITE_RESPOSTA {
+            return Err(resposta_invalida());
+        }
+        let decodificada: RespostaDoProxy<Dados> =
+            serde_json::from_slice(&corpo).map_err(|_| resposta_invalida())?;
+        Ok(decodificada.dados)
+    }
+}
+
+fn interpretar_falha(estado: u16, espera: Option<u64>, corpo: &[u8]) -> ErroSteam {
+    let falha = serde_json::from_slice::<FalhaDoProxy>(corpo).ok();
+    let codigo = falha
+        .as_ref()
+        .map(|falha| falha.erro.codigo.as_str())
+        .unwrap_or_default();
+    let (codigo, mensagem) = match (estado, codigo) {
+        (400, "perfil_invalido") => ("perfil_invalido", PERFIL_INVALIDO),
+        (400, "aplicativo_invalido") => ("aplicativo_invalido", "O AppID da Steam é inválido."),
+        (404, "perfil_nao_encontrado") => ("perfil_nao_encontrado", "A Steam não encontrou um perfil para essa URL."),
+        (422, "dados_indisponiveis") => ("dados_indisponiveis", "A Steam não disponibilizou esses dados. Confira se o perfil e os detalhes de jogos estão públicos."),
+        (429, "limite_requisicoes") => ("limite_requisicoes", "A Steam limitou as consultas. Aguarde para tentar novamente."),
+        (429, _) => ("limite_proxy", "O proxy Steam limitou as consultas. Aguarde para tentar novamente."),
+        (503, "credencial_indisponivel") => ("credencial_indisponivel", "O proxy Steam não está autorizado a consultar a Steam."),
+        (502, "resposta_invalida") => return resposta_invalida(),
+        (500..=599, _) => ("servico_indisponivel", "O serviço de integração Steam está indisponível agora."),
+        _ => return resposta_invalida(),
+    };
+    ErroSteam {
+        codigo,
+        mensagem: mensagem.into(),
+        tentar_novamente_em_segundos: espera,
+    }
+}
+
+fn erro_endereco() -> ErroSteam {
+    ErroSteam::novo(
+        "proxy_invalido",
+        "Configure um endereço HTTPS para o proxy Steam. HTTP é aceito em um IP local de loopback.",
+    )
+}
+
+fn erro_conexao() -> ErroSteam {
+    ErroSteam::novo(
+        "sem_conexao",
+        "Não foi possível conectar ao proxy Steam. Verifique a conexão e tente novamente.",
+    )
+}
+
+pub(crate) fn resposta_invalida() -> ErroSteam {
+    ErroSteam::novo(
+        "resposta_invalida",
+        "O proxy Steam enviou uma resposta que não pôde ser utilizada.",
+    )
+}

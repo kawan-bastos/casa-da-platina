@@ -6,17 +6,22 @@ use casa_da_platina::{
     catalogo_local::CatalogoLocal,
     pacotes::Pacote,
     progresso_local::{AlteracaoProgresso, ProgressoDoJogo, ProgressoLocal},
+    sincronizacao_steam::{self, ResultadoSteam},
+    steam_local::{ImportacaoSteam, SteamLocal},
+    steam_proxy::{ErroSteam, ProxySteam},
 };
+use serde::Serialize;
 use tauri::{AppHandle, Manager};
 
-async fn executar_com_dados_locais<Saida, Operacao>(
+async fn executar_com_dados_locais<Saida, Erro, Operacao>(
     aplicativo: AppHandle,
     erro_execucao: &'static str,
     operacao: Operacao,
-) -> Result<Saida, String>
+) -> Result<Saida, Erro>
 where
     Saida: Send + 'static,
-    Operacao: FnOnce(&Path) -> Result<Saida, String> + Send + 'static,
+    Erro: From<&'static str> + Send + 'static,
+    Operacao: FnOnce(&Path) -> Result<Saida, Erro> + Send + 'static,
 {
     let pasta_dados = aplicativo
         .path()
@@ -25,7 +30,7 @@ where
 
     tauri::async_runtime::spawn_blocking(move || operacao(&pasta_dados))
         .await
-        .map_err(|_| erro_execucao)?
+        .map_err(|_| Erro::from(erro_execucao))?
 }
 
 async fn executar_no_catalogo<Saida, Operacao>(
@@ -88,6 +93,72 @@ async fn atualizar_progresso(
     .await
 }
 
+#[derive(Serialize)]
+struct SituacaoSteam {
+    proxy_configurado: bool,
+    importacao: Option<ImportacaoSteam>,
+}
+
+#[tauri::command]
+async fn ler_steam(aplicativo: AppHandle) -> Result<SituacaoSteam, ErroSteam> {
+    executar_com_dados_locais(
+        aplicativo,
+        "Não foi possível concluir a leitura da Steam.",
+        |pasta| {
+            Ok(SituacaoSteam {
+                proxy_configurado: ProxySteam::esta_configurado(),
+                importacao: SteamLocal::abrir(pasta)?.ler()?.importacao,
+            })
+        },
+    )
+    .await
+}
+
+#[tauri::command]
+async fn vincular_steam(
+    aplicativo: AppHandle,
+    perfil: String,
+) -> Result<ResultadoSteam, ErroSteam> {
+    executar_com_dados_locais(
+        aplicativo,
+        "Não foi possível concluir o vínculo com a Steam.",
+        move |pasta| sincronizacao_steam::vincular(pasta, &ProxySteam::do_ambiente()?, &perfil),
+    )
+    .await
+}
+
+#[tauri::command]
+async fn atualizar_steam(
+    aplicativo: AppHandle,
+    somente_conquistas_pendentes: bool,
+) -> Result<ResultadoSteam, ErroSteam> {
+    executar_com_dados_locais(
+        aplicativo,
+        "Não foi possível concluir a atualização da Steam.",
+        move |pasta| {
+            sincronizacao_steam::atualizar(
+                pasta,
+                &ProxySteam::do_ambiente()?,
+                somente_conquistas_pendentes,
+            )
+        },
+    )
+    .await
+}
+
+#[tauri::command]
+async fn desvincular_steam(aplicativo: AppHandle) -> Result<(), ErroSteam> {
+    executar_com_dados_locais(
+        aplicativo,
+        "Não foi possível concluir a desvinculação da Steam.",
+        |pasta| {
+            SteamLocal::abrir(pasta)?.desvincular()?;
+            Ok(())
+        },
+    )
+    .await
+}
+
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
@@ -95,7 +166,11 @@ fn main() {
             instalar_pacote,
             remover_pacote,
             ler_progresso,
-            atualizar_progresso
+            atualizar_progresso,
+            ler_steam,
+            vincular_steam,
+            atualizar_steam,
+            desvincular_steam
         ])
         .run(tauri::generate_context!())
         .expect("Não foi possível iniciar o aplicativo Casa da Platina.");

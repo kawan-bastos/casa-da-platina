@@ -9,6 +9,7 @@ const BASE_ID_STEAM64: u64 = 76_561_197_960_265_728;
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]
 pub struct JogoSteam {
+    #[serde(alias = "idAplicativo")]
     pub id_aplicativo: NonZeroU32,
     pub nome: Option<String>,
 }
@@ -42,25 +43,13 @@ pub struct ImportacaoSteam {
 
 impl ImportacaoSteam {
     fn validar(&self) -> Result<(), String> {
-        let intervalo_id = BASE_ID_STEAM64 + 1..=BASE_ID_STEAM64 + u64::from(u32::MAX);
-        if self.id_steam64.len() != 17
-            || !self
-                .id_steam64
-                .bytes()
-                .all(|digito| digito.is_ascii_digit())
-            || !self
-                .id_steam64
-                .parse::<u64>()
-                .is_ok_and(|id| intervalo_id.contains(&id))
-        {
+        if !id_steam64_valido(&self.id_steam64) {
             return Err("O SteamID64 dos dados importados é inválido.".into());
         }
 
-        let mut jogos = HashSet::new();
-        for jogo in &self.biblioteca.jogos {
-            if !jogos.insert(jogo.id_aplicativo) {
-                return Err("A biblioteca Steam contém AppIDs repetidos.".into());
-            }
+        let jogos = ids_da_biblioteca(&self.biblioteca.jogos);
+        if jogos.len() != self.biblioteca.jogos.len() {
+            return Err("A biblioteca Steam contém AppIDs repetidos.".into());
         }
 
         let mut jogos_com_conquistas = HashSet::new();
@@ -73,19 +62,31 @@ impl ImportacaoSteam {
                 );
             }
 
-            let mut identificadores = HashSet::new();
-            for conquista in &jogo.conquistas {
-                if conquista.identificador.trim().is_empty()
-                    || !identificadores.insert(conquista.identificador.as_str())
-                {
-                    return Err(
-                        "A Steam retornou uma conquista sem identificador ou repetida.".into(),
-                    );
-                }
+            if !conquistas_validas(&jogo.conquistas) {
+                return Err("A Steam retornou uma conquista sem identificador ou repetida.".into());
             }
         }
         Ok(())
     }
+}
+
+pub(crate) fn ids_da_biblioteca(jogos: &[JogoSteam]) -> HashSet<NonZeroU32> {
+    jogos.iter().map(|jogo| jogo.id_aplicativo).collect()
+}
+
+pub(crate) fn conquistas_validas(conquistas: &[ConquistaSteam]) -> bool {
+    let mut identificadores = HashSet::new();
+    conquistas.iter().all(|conquista| {
+        !conquista.identificador.trim().is_empty()
+            && identificadores.insert(conquista.identificador.as_str())
+    })
+}
+
+pub(crate) fn id_steam64_valido(valor: &str) -> bool {
+    let intervalo = BASE_ID_STEAM64 + 1..=BASE_ID_STEAM64 + u64::from(u32::MAX);
+    valor.len() == 17
+        && valor.bytes().all(|digito| digito.is_ascii_digit())
+        && valor.parse::<u64>().is_ok_and(|id| intervalo.contains(&id))
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -140,6 +141,16 @@ impl SteamLocal {
             revisao,
             importacao,
         })
+    }
+
+    pub(crate) fn revisao_vigente(&self, revisao: i64) -> Result<bool, String> {
+        self.conexao
+            .query_row(
+                "SELECT revisao = ?1 FROM importacao_steam WHERE chave = 1",
+                [revisao],
+                |linha| linha.get(0),
+            )
+            .map_err(|_| ERRO_LEITURA.into())
     }
 
     // A escrita só vale para a revisão lida antes da consulta de rede.
