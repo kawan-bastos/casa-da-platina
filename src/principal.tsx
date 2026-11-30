@@ -6,7 +6,7 @@ function Aplicativo() {
   return (
     <main>
       <h1>Casa da Platina</h1>
-      <p>Todas as conquistas. Nenhuma barreira.</p>
+      <p>Eu so quero Platinar.</p>
     </main>
   );
 }
