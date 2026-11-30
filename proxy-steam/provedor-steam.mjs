@@ -12,6 +12,7 @@ const mensagens = {
   perfil_nao_encontrado: 'A Steam não encontrou um perfil para essa URL.',
   credencial_indisponivel: 'O servidor não está autorizado a consultar a Steam.',
   dados_indisponiveis: 'A Steam não disponibilizou esses dados. Confira se o perfil e os detalhes de jogos estão públicos.',
+  limite_proxy: 'O serviço de integração Steam está recebendo muitas consultas. Aguarde para tentar novamente.',
   limite_requisicoes: 'A Steam limitou as consultas. Aguarde para tentar novamente.',
   servico_indisponivel: 'Não foi possível consultar a Steam agora. Tente novamente mais tarde.',
   resposta_invalida: 'A Steam enviou uma resposta que não pôde ser utilizada.',
@@ -148,7 +149,7 @@ async function lerJson(resposta, sinal) {
   }
 }
 
-export function criarProvedorSteam({ chave, requisitar = fetch }) {
+export function criarProvedorSteam({ chave, requisitar = fetch, controlar = (_consulta, executar) => executar() }) {
   if (typeof chave !== 'string' || !chave.length || chave.length > 256 || /[^!-~]/.test(chave)) {
     throw new ErroSteam('credencial_indisponivel');
   }
@@ -180,39 +181,43 @@ export function criarProvedorSteam({ chave, requisitar = fetch }) {
       const perfil = interpretarPerfil(entrada);
       if (perfil.idSteam64) return perfil;
 
-      const retorno = await consultar('/ISteamUser/ResolveVanityURL/v1/', {
-        vanityurl: perfil.identificadorPersonalizado,
-        url_type: '1',
+      const nome = perfil.identificadorPersonalizado;
+      return controlar({ operacao: 'perfil', perfil: nome }, async () => {
+        const retorno = await consultar('/ISteamUser/ResolveVanityURL/v1/', { vanityurl: nome, url_type: '1' });
+        const dados = retorno?.response;
+        if (dados?.success === RESULTADO_SEM_CORRESPONDENCIA) throw new ErroSteam('perfil_nao_encontrado');
+        if (dados?.success !== 1 || !ehIdSteam64(dados.steamid)) {
+          throw new ErroSteam('resposta_invalida');
+        }
+        return { idSteam64: dados.steamid };
       });
-      const dados = retorno?.response;
-      if (dados?.success === RESULTADO_SEM_CORRESPONDENCIA) throw new ErroSteam('perfil_nao_encontrado');
-      if (dados?.success !== 1 || !ehIdSteam64(dados.steamid)) {
-        throw new ErroSteam('resposta_invalida');
-      }
-      return { idSteam64: dados.steamid };
     },
 
     async listarBiblioteca(idSteam64) {
       exigirIdSteam64(idSteam64);
-      const retorno = await consultar('/IPlayerService/GetOwnedGames/v1/', {
-        input_json: JSON.stringify({
-          steamid: JSON.rawJSON(idSteam64),
-          include_appinfo: true,
-          include_played_free_games: true,
-        }),
+      return controlar({ operacao: 'biblioteca', perfil: idSteam64 }, async () => {
+        const retorno = await consultar('/IPlayerService/GetOwnedGames/v1/', {
+          input_json: JSON.stringify({
+            steamid: JSON.rawJSON(idSteam64),
+            include_appinfo: true,
+            include_played_free_games: true,
+          }),
+        });
+        return lerBiblioteca(retorno);
       });
-      return lerBiblioteca(retorno);
     },
 
     async listarConquistas(idSteam64, idAplicativo) {
       exigirIdSteam64(idSteam64);
       if (!ehIdAplicativo(idAplicativo)) throw new ErroSteam('aplicativo_invalido');
-      const retorno = await consultar('/ISteamUserStats/GetPlayerAchievements/v1/', {
-        steamid: idSteam64,
-        appid: String(idAplicativo),
-        l: 'pt-BR',
+      return controlar({ operacao: 'conquistas', perfil: idSteam64, idAplicativo }, async () => {
+        const retorno = await consultar('/ISteamUserStats/GetPlayerAchievements/v1/', {
+          steamid: idSteam64,
+          appid: String(idAplicativo),
+          l: 'pt-BR',
+        });
+        return lerConquistas(retorno, idSteam64);
       });
-      return lerConquistas(retorno, idSteam64);
     },
   };
 }
