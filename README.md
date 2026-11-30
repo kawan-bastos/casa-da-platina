@@ -11,7 +11,7 @@
 
 **Casa da Platina** é um projeto de aplicativo gratuito e de código aberto para acompanhar platinas e 100% de conquistas em jogos. A proposta é reunir guias, mapas interativos, checklists, alertas de perdíveis, vídeos e progresso pessoal em uma experiência única, sem anúncios, assinaturas ou recursos premium na versão oficial.
 
-> O projeto está em desenvolvimento inicial. A base para Windows abre uma janela com o nome e o slogan do aplicativo. As funcionalidades abaixo estão planejadas.
+> A v0.2.0 para Windows oferece um catálogo local com busca por título, filtros por plataforma e conteúdo, páginas de jogos e instalação e remoção de pacotes JSON. Os jogos instalados podem ser consultados offline.
 
 ## Por que o projeto existe?
 
@@ -21,7 +21,7 @@ O foco é ajudar a concluir jogos, não construir uma rede social, ranking compe
 
 ## Funcionalidades planejadas
 
-- Catálogo de jogos e páginas individuais de conquistas.
+- Páginas individuais de conquistas.
 - Roteiros de conclusão organizados por etapas, regiões e missões.
 - Alertas de conquistas perdíveis e controle de spoilers.
 - Checklists de colecionáveis, objetivos e missões.
@@ -30,7 +30,7 @@ O foco é ajudar a concluir jogos, não construir uma rede social, ranking compe
 - Importação opcional da biblioteca e conquistas públicas da Steam via SteamID ou URL de perfil, condicionada à validação da integração oficial.
 - Uso sem cadastro; progresso armazenado no dispositivo.
 - Pacotes de conteúdo atualizáveis e backup local.
-- Interface em português brasileiro, com infraestrutura para traduções.
+- Infraestrutura para traduções da interface.
 
 ## Experiência do jogador
 
@@ -48,17 +48,17 @@ A tela inicial será uma central de progresso, com acesso rápido aos jogos em a
 | Curadoria responsável | Conteúdos externos respeitarão as licenças, autorizações e créditos aplicáveis. |
 | Independência | Integrações substituíveis; funcionalidades locais não dependerão do serviço Steam. |
 
-## Tecnologias propostas
+## Tecnologias em uso e planejadas
 
 | Camada | Tecnologia |
 | --- | --- |
-| Interface | React, TypeScript, Vite, Tailwind CSS |
+| Interface | React, TypeScript, Vite e CSS |
 | Desktop | Tauri, Rust para operações nativas |
-| Armazenamento | SQLite, migrações versionadas |
+| Armazenamento | SQLite para o catálogo local |
 | Mapas | Leaflet, coordenadas não geográficas e recursos licenciados |
 | Conteúdo | JSON validado, pacotes versionados |
 | Integração Steam | Steam Web API; proxy opcional em Cloudflare Workers, sujeito à validação |
-| Testes | Vitest, React Testing Library, Playwright, testes Rust |
+| Testes | Testes Rust e verificação na janela nativa |
 | Automação | GitHub Actions |
 | Distribuição | GitHub Releases |
 
@@ -66,8 +66,8 @@ A prioridade é Windows. Linux e macOS poderão ser incorporados após validaç�
 
 ## Roadmap inicial
 
-- [ ] `v0.1.0` — Fundação e protótipo navegável.
-- [ ] `v0.2.0` — Catálogo e distribuição de conteúdo.
+- [x] `v0.1.0` — Fundação do aplicativo para Windows.
+- [x] `v0.2.0` — Catálogo e gerenciamento local de pacotes de jogos.
 - [ ] `v0.3.0` — Conquistas, roteiros, checklists e perdíveis.
 - [ ] `v0.4.0` — Integração opcional com Steam.
 - [ ] `v0.5.0` — Motor de mapas interativos.
@@ -81,7 +81,46 @@ O primeiro jogo candidato é **The Witcher 3: Wild Hunt**. A seleção depende d
 
 ## Instalação
 
-Ainda não existe uma versão pública para instalação. Quando houver builds disponíveis, serão publicados na seção Releases deste repositório, com instruções e notas de versão.
+O executável e o instalador da v0.2.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
+
+## Catálogo e pacotes de jogos
+
+O catálogo começa vazio em uma instalação nova. Para experimentá-lo, use os arquivos fictícios em `exemplos/pacotes`.
+
+| Pacote | Plataformas | Conteúdo adicional |
+| --- | --- | --- |
+| [Farol da Neblina](exemplos/pacotes/farol-da-neblina.json) | PC e Nintendo Switch | Nota e referência |
+| [Metrô da Aurora](exemplos/pacotes/metro-da-aurora.json) | PlayStation 5 | Lista vazia |
+
+### Instalar e remover pacotes
+
+1. Na janela **Casa da Platina**, clique em **Instalar pacote** e escolha um arquivo `.json` no computador.
+2. Aguarde a confirmação. O jogo aparece no catálogo e seu cartão abre a página com a descrição, as plataformas, o conteúdo e os dados do pacote.
+3. Para remover, abra a página do jogo, clique em **Remover pacote** e confirme na janela que aparece.
+
+Para experimentar a busca, digite `metro`. Após limpar a busca, filtre por **Nintendo Switch** para ver o Farol da Neblina. Para ver o Metrô da Aurora, selecione **Todas as plataformas** e **Sem conteúdo adicional**. Os dois jogos entram no mesmo catálogo pela instalação de seus respectivos arquivos.
+
+O aplicativo valida o pacote antes de gravá-lo. Arquivos inválidos e colisões de identificadores geram um aviso e preservam os jogos já instalados. Para trocar a versão de um pacote, remova a versão instalada e selecione o novo arquivo.
+
+No Windows, os pacotes instalados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\catalogo.sqlite`. O catálogo é lido desse banco ao abrir o aplicativo e continua disponível depois de fechar e reabrir a janela, inclusive offline.
+
+### Criar um pacote
+
+Copie um dos exemplos e salve sua versão como um arquivo `.json` em UTF-8 com até 1 MiB (1.048.576 bytes). Cada arquivo representa um jogo.
+
+| Campo | Como preencher |
+| --- | --- |
+| `versao_esquema` | Use o número inteiro `1`, que identifica o formato aceito pela v0.2.0. |
+| `manifesto.identificador` | Escolha um identificador único e estável para o pacote, como `meu-projeto-jogo-exemplo`. |
+| `manifesto.versao_pacote` | Use uma versão semântica como `1.0.0` e incremente-a quando alterar o pacote. |
+| `manifesto.fonte` | Informe `nome` e `autoria`. O campo opcional `endereco` pode indicar a fonte original. |
+| `manifesto.licenca` | Informe o `identificador` da licença aplicável ao conteúdo distribuído. O campo opcional `endereco` pode indicar os termos da licença. |
+| `jogo` | Preencha `identificador`, `titulo`, `descricao` e `plataformas`. Use um identificador único para o jogo e liste uma ou mais plataformas sem repetição. |
+| `conteudos` | Use `[]` para cadastrar só o jogo. Cada item de conteúdo tem `identificador`, `tipo` (`nota` ou `referencia`), `titulo` e `texto`. |
+
+Use letras minúsculas de `a` a `z` e números nos identificadores do pacote, do jogo e dos conteúdos. Separe partes com hífens simples, como `jogo-exemplo`. Mantenha os mesmos identificadores ao revisar o mesmo pacote, jogo ou item de conteúdo. Dentro de um pacote, cada item de conteúdo precisa de um identificador diferente.
+
+Preencha os textos obrigatórios e use os nomes de campos do exemplo. Os endereços opcionais devem começar com `http://` ou `https://` e estar livres de credenciais. Para validar sua versão, tente instalá-la no catálogo e confira se os dados e os créditos aparecem na página do jogo.
 
 ## Desenvolvimento no Windows
 
@@ -110,7 +149,7 @@ O primeiro comando instala a versão do pnpm indicada em `package.json`. O segun
 pnpm.cmd tauri dev
 ```
 
-O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. Confira se a tela mostra o nome e a frase “Todas as conquistas. Nenhuma barreira.” Para encerrar a execução, feche a janela ou pressione `Ctrl+C` no terminal.
+O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. Confira se aparece o **Catálogo de jogos**. Para encerrar a execução, feche a janela ou pressione `Ctrl+C` no terminal.
 
 ### Compilar para produção
 
@@ -118,25 +157,27 @@ O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa d
 pnpm.cmd tauri build -- --locked
 ```
 
-O comando verifica os tipos com o TypeScript, compila a interface com o Vite e gera o executável e o instalador NSIS. A opção `--locked` exige que o Cargo use o `Cargo.lock` existente. Ao concluir, confira os arquivos no PowerShell:
+O comando verifica os tipos com o TypeScript, compila a interface com o Vite e gera o executável e o instalador NSIS. A opção `--locked` exige que o Cargo use o `Cargo.lock` existente. Ao concluir, confira os arquivos pelo PowerShell.
 
 ```powershell
 Get-Item .\src-tauri\target\release\casa-da-platina.exe
-Get-ChildItem .\src-tauri\target\release\bundle\nsis\*-setup.exe
+Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.2.0_x64-setup.exe'
 ```
 
-Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. A mesma tela deve abrir com o servidor do Vite desligado.
+Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O catálogo abre com o servidor do Vite desligado.
 
-### Verificação da base inicial
+### Verificação da v0.2.0
 
 Validação local em Windows x64 com Node.js `24.22.3`, pnpm `10.34.9` e Rust `1.100.1` (MSVC).
 
-| Comando | Resultado |
+| Verificação | Resultado |
 | --- | --- |
 | `pnpm.cmd install --frozen-lockfile` | Dependências conferidas com o lockfile. |
-| `pnpm.cmd tauri dev` | Janela nativa aberta com o nome e o slogan. |
-| `pnpm.cmd tauri build -- --locked` | Executável e instalador `Casa da Platina_0.1.0_x64-setup.exe` gerados. |
-| `& .\src-tauri\target\release\casa-da-platina.exe` | Janela nativa aberta com o nome e o slogan, com o Vite desligado. |
+| `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` | Formatação Rust conferida. |
+| `cargo test --manifest-path src-tauri/Cargo.toml --locked --offline` | 14 testes passaram, incluindo validação, duplicatas, concorrência, persistência e remoção. |
+| Fluxo na janela nativa com dados de teste isolados | Os dois arquivos de exemplo foram instalados no mesmo aplicativo. Busca, filtros, detalhes, avisos de importação, reabertura e remoção foram conferidos. |
+| `pnpm.cmd tauri build -- --locked` | Verificação TypeScript e compilação Vite concluídas. Executável e instalador `Casa da Platina_0.2.0_x64-setup.exe` gerados. |
+| Executável extraído do instalador | Versão `0.2.0` conferida. O catálogo abriu com o Vite desligado e continuou disponível após recarregar a página com a rede da WebView simulada como indisponível. |
 
 ## Como contribuir
 
