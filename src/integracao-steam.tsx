@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { BibliotecaImportada, dataSteam } from './biblioteca-steam';
 import { Confirmacao } from './confirmacao';
 import type { Pacote } from './pacotes';
@@ -13,7 +13,21 @@ type Consulta = 'vincular' | 'atualizar' | 'automatica';
 type Acao = Exclude<Consulta, 'automatica'> | 'desvincular' | 'preferencia';
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string };
 
+function acompanharConexao(notificar: () => void) {
+  window.addEventListener('online', notificar);
+  window.addEventListener('offline', notificar);
+  return () => {
+    window.removeEventListener('online', notificar);
+    window.removeEventListener('offline', notificar);
+  };
+}
+
+function lerConexao() {
+  return navigator.onLine;
+}
+
 export function IntegracaoSteam({ visivel, pacotes }: { visivel: boolean; pacotes: Pacote[] }) {
+  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const [estado, definirEstado] = useState<Estado>({ tipo: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [perfil, definirPerfil] = useState('');
@@ -55,15 +69,11 @@ export function IntegracaoSteam({ visivel, pacotes }: { visivel: boolean; pacote
 
   const consultar = useCallback(async (tipo: Consulta, perfilInformado = '') => {
     if (estado.tipo !== 'pronto' || emAndamento.current || consultaAutomatica.current
-        || !estado.situacao.proxy_configurado || Date.now() < pausaAte) return;
+        || !estado.situacao.proxy_configurado || !lerConexao() || Date.now() < pausaAte) return;
     const automatica = tipo === 'automatica';
     const geracao = geracaoDasConsultas.current;
     if (automatica) {
       if (!estado.situacao.importacao?.atualizacao_automatica) return;
-      if (!navigator.onLine) {
-        definirProximaAutomatica(Date.now() + intervaloDaAtualizacaoAutomatica);
-        return;
-      }
       consultaAutomatica.current = true;
       definirAtualizandoAutomaticamente(true);
     } else {
@@ -113,9 +123,9 @@ export function IntegracaoSteam({ visivel, pacotes }: { visivel: boolean; pacote
 
   const automaticaAtiva = estado.tipo === 'pronto' && estado.situacao.proxy_configurado && estado.situacao.importacao?.atualizacao_automatica;
   useEffect(() => {
-    if (!automaticaAtiva || acao || atualizandoAutomaticamente) return;
+    if (!conectado || !automaticaAtiva || acao || atualizandoAutomaticamente) return;
     return agendarSteam(Math.max(proximaAutomatica, pausaAte), () => void consultar('automatica'));
-  }, [acao, automaticaAtiva, atualizandoAutomaticamente, consultar, pausaAte, proximaAutomatica]);
+  }, [acao, automaticaAtiva, atualizandoAutomaticamente, conectado, consultar, pausaAte, proximaAutomatica]);
 
   function enviarPerfil(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -163,7 +173,7 @@ export function IntegracaoSteam({ visivel, pacotes }: { visivel: boolean; pacote
   );
 
   const { importacao, proxy_configurado: configurado } = estado.situacao;
-  const consultaBloqueada = acao !== null || atualizandoAutomaticamente || !configurado || pausaAte > 0;
+  const consultaBloqueada = acao !== null || atualizandoAutomaticamente || !configurado || !conectado || pausaAte > 0;
 
   return (
     <div className="integracao-steam">
@@ -171,6 +181,10 @@ export function IntegracaoSteam({ visivel, pacotes }: { visivel: boolean; pacote
       {aviso && <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>}
       <section className="painel painel-steam" aria-labelledby="titulo-perfil-steam">
         <h2 id="titulo-perfil-steam">{importacao ? 'Perfil vinculado' : 'Vincular perfil'}</h2>
+        {!conectado && <p role="status">
+          Sem conexão de rede. Vincular ou atualizar o perfil exige internet.
+          {importacao && ' A biblioteca e as conquistas salvas continuam disponíveis.'}
+        </p>}
         {!configurado && <p>O proxy Steam ainda não está configurado nesta instalação.</p>}
         {importacao ? (
           <>
@@ -188,11 +202,11 @@ export function IntegracaoSteam({ visivel, pacotes }: { visivel: boolean; pacote
             </div>
             <label className="consentimento-steam">
               <input type="checkbox" checked={importacao.atualizacao_automatica} aria-describedby="descricao-automatica-steam"
-                disabled={acao !== null || (!configurado && !importacao.atualizacao_automatica)}
+                disabled={acao !== null}
                 onChange={(evento) => void alterarVinculo('preferencia', evento.currentTarget.checked)} />
               Atualizar conquistas automaticamente
             </label>
-            <p id="descricao-automatica-steam">Enquanto o aplicativo estiver aberto, consulte conquistas dos jogos da biblioteca com pacote instalado no catálogo.</p>
+            <p id="descricao-automatica-steam">Com o aplicativo aberto, conexão de rede e proxy configurado, consulte conquistas dos jogos da biblioteca com pacote instalado.</p>
             {atualizandoAutomaticamente && <p role="status">Atualizando conquistas em segundo plano…</p>}
           </>
         ) : (
