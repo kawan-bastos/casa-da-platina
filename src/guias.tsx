@@ -1,7 +1,7 @@
 import { useMemo, useRef, useSyncExternalStore, type RefObject } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
-import { caminhoDoJogo } from './destinos-do-inicio';
+import { caminhoDoCatalogo, caminhoDoJogo } from './destinos-do-inicio';
 import { BuscaDoInicio, classeDaCapa, Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import type { Guia, Pacote } from './pacotes';
@@ -100,14 +100,11 @@ type Propriedades = {
   catalogo: EstadoCatalogo;
   opcoes: OpcoesDosGuias;
   aoMudar: (opcoes: OpcoesDosGuias) => void;
-  aoInstalar: () => void;
   aoRecarregarCatalogo: () => void;
-  ocupado: boolean;
-  instalando: boolean;
   titulo: RefObject<HTMLHeadingElement | null>;
 };
 
-export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoInstalar, aoRecarregarCatalogo, ocupado, instalando, titulo }: Propriedades) {
+export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo, titulo }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
   const guias = useMemo(() => pacotes.filter((pacote): pacote is PacoteComGuia => Boolean(pacote.guia)), [pacotes]);
   const { fichas, plataformas } = useMemo(() => prepararGuias(guias), [guias]);
@@ -149,7 +146,6 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoInstalar, aoRecarr
   const pagina = Math.min(opcoes.pagina, paginas);
   const inicioDaPagina = (pagina - 1) * opcoes.porPagina;
   const fimDaPagina = Math.min(inicioDaPagina + opcoes.porPagina, encontrados.length);
-  const textoInstalacao = instalando ? 'Instalando pacote…' : 'Instalar pacote';
 
   function filtrar(alteracoes: Partial<OpcoesDosGuias>) {
     aoMudar({ ...opcoes, ...alteracoes, pagina: 1 });
@@ -169,11 +165,6 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoInstalar, aoRecarr
     <>
       <div className="barra-inicio">
         <BuscaDoInicio pacotes={pacotes} podeBuscar={carregado} />
-        {carregado && guias.length > 0 && (
-          <button type="button" className="acao-barra-inicio" disabled={ocupado} onClick={aoInstalar}>
-            <Icone nome="baixar" />{textoInstalacao}
-          </button>
-        )}
       </div>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias instalados continuam disponíveis.</p>}
 
@@ -231,9 +222,8 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoInstalar, aoRecarr
 
       {carregado && guias.length === 0 && (
         <section className="estado-vazio">
-          <h2>Nenhum guia instalado</h2>
-          <p>Instale um pacote de jogo que inclua um roteiro de platina.</p>
-          <button className="botao botao-principal" type="button" disabled={ocupado} onClick={aoInstalar}>{textoInstalacao}</button>
+          <h2>Nenhum guia disponível</h2>
+          <a className="botao botao-principal" href={caminhoDoCatalogo}>Explorar jogos</a>
         </section>
       )}
 

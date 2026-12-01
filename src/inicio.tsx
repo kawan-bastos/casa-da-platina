@@ -3,8 +3,10 @@ import { caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { buscarNoInicio } from './busca';
 import { resumirJornadas, type EstadoCatalogo, type ObjetivoPendente } from './dados-do-inicio';
-import { caminhoDoCatalogo, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoJogo, caminhoDoProgressoInicial, type DestinoDoJogo } from './destinos-do-inicio';
+import { caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoJogo,
+  caminhoDoProgressoInicial, type DestinoDoJogo } from './destinos-do-inicio';
 import { acompanharConexao, caminhoDaSteam, lerConexao } from './integracao-steam';
+import { CapaDoJogoOnline, caminhoDoJogoOnline, mensagemDaConsulta, plataformasDoJogo, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import trofeuPlatina from './recursos/trofeu-platina.png';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
@@ -21,7 +23,6 @@ const desenhos = {
   backup: 'M20 7v12H4V7m-2-4h20v4H2V3Zm7 10h6',
   armazenamento: 'M4 5h16l2 10v4H2v-4L4 5ZM2 15h20m-5 2h2',
   busca: 'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-2 5 5',
-  baixar: 'M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4',
   avancar: 'M3 12h17m-6-6 6 6-6 6',
   retomar: 'M8 5v14l11-7L8 5Z',
 };
@@ -92,12 +93,17 @@ export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () 
   );
 }
 
-export function BuscaDoInicio({ pacotes, podeBuscar }: { pacotes: Pacote[]; podeBuscar: boolean }) {
+export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false }: {
+  pacotes: Pacote[];
+  podeBuscar: boolean;
+  buscarNoCatalogo?: boolean;
+}) {
   const [texto, definirTexto] = useState('');
   const campo = useRef<HTMLInputElement>(null);
   const resultados = useRef<HTMLUListElement>(null);
   const buscando = Boolean(texto.trim()) && podeBuscar;
   const encontrados = useMemo(() => buscarNoInicio(pacotes, texto), [pacotes, texto]);
+  const oferecerCatalogo = buscarNoCatalogo && texto.trim().length >= 2;
 
   useEffect(() => {
     function focarBusca(evento: KeyboardEvent) {
@@ -125,14 +131,16 @@ export function BuscaDoInicio({ pacotes, podeBuscar }: { pacotes: Pacote[]; pode
         <Icone nome="busca" />
         <input ref={campo} type="search" aria-label="Buscar jogos, guias e conquistas"
           aria-keyshortcuts="Control+K" placeholder="Buscar jogos, guias e conquistas…"
-          disabled={!podeBuscar} value={texto} onChange={(evento) => definirTexto(evento.currentTarget.value)} />
+          disabled={!podeBuscar} maxLength={120} value={texto} onChange={(evento) => definirTexto(evento.currentTarget.value)} />
         {podeBuscar && <kbd aria-hidden="true">Ctrl + K</kbd>}
       </form>
       {buscando && (
         <div className="resultados-busca-inicio">
-          <p role="status">{encontrados.length === 0 ? 'Nenhum resultado local.' : encontrados.length === 1
-            ? '1 resultado local' : `${encontrados.length} resultados locais`}</p>
-          {encontrados.length > 0 && (
+          {(encontrados.length > 0 || !oferecerCatalogo) && (
+            <p role="status">{encontrados.length === 0 ? 'Nenhum resultado local.' : encontrados.length === 1
+              ? '1 resultado local' : `${encontrados.length} resultados locais`}</p>
+          )}
+          {(encontrados.length > 0 || oferecerCatalogo) && (
             <ul ref={resultados}>
               {encontrados.slice(0, limiteDaBusca).map((resultado) => {
                 const { tipo, titulo, jogo } = resultado;
@@ -147,6 +155,7 @@ export function BuscaDoInicio({ pacotes, podeBuscar }: { pacotes: Pacote[]; pode
                   </li>
                 );
               })}
+              {oferecerCatalogo && <li><a href={caminhoDoCatalogoComBusca(texto)}>Buscar no catálogo <Icone nome="avancar" /></a></li>}
             </ul>
           )}
           {encontrados.length > limiteDaBusca && <p>Digite mais letras para encontrar um resultado específico.</p>}
@@ -179,13 +188,11 @@ function MetaDoInicio({ objetivo }: { objetivo: ObjetivoPendente }) {
 
 type Propriedades = {
   catalogo: EstadoCatalogo;
-  instalando: boolean;
-  ocupado: boolean;
-  aoInstalar: () => void;
+  selecao: ReturnType<typeof usePaginaDoCatalogo>;
   aoRecarregar: () => void;
 };
 
-export function Inicio({ catalogo, instalando, ocupado, aoInstalar, aoRecarregar }: Propriedades) {
+export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : pacotesVazios;
   const ordenados = useMemo(() => [...pacotes].sort((primeiro, segundo) => ordemDeTitulos.compare(primeiro.jogo.titulo, segundo.jogo.titulo)), [pacotes]);
   const guias = useMemo(() => ordenados.filter(({ guia }) => guia), [ordenados]);
@@ -196,53 +203,71 @@ export function Inicio({ catalogo, instalando, ocupado, aoInstalar, aoRecarregar
 
   const resumo = useMemo(() => guias.length && jornadas?.tipo === 'pronto'
     ? resumirJornadas(guias, jornadas.progressos) : resumoVazio, [guias, jornadas]);
-  const destaque = guias[0] ?? ordenados[0];
+  const [destaqueDoCatalogo, ...outrosJogos] = selecao.primeiraPagina;
+  const destaque = destaqueDoCatalogo ? undefined : (guias[0] ?? ordenados[0]);
   const pacotesCarregados = catalogo.estado === 'pronto';
   const progressoDisponivel = pacotesCarregados && (guias.length === 0 || jornadas?.tipo === 'pronto');
   const progressoCarregando = catalogo.estado === 'carregando' || (guias.length > 0 && !jornadas);
-  const textoInstalacao = instalando ? 'Instalando pacote…' : 'Instalar pacote';
 
   return (
     <>
       <div className="barra-inicio">
-        <BuscaDoInicio pacotes={ordenados} podeBuscar={pacotesCarregados} />
-        {pacotesCarregados && pacotes.length > 0 && (
-          <button className="acao-barra-inicio" type="button" disabled={ocupado} onClick={aoInstalar}>
-            <Icone nome="baixar" />{textoInstalacao}
-          </button>
-        )}
+        <BuscaDoInicio pacotes={ordenados} podeBuscar={conectado || pacotesCarregados} buscarNoCatalogo={conectado} />
       </div>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os conteúdos instalados e o progresso local continuam disponíveis.</p>}
       <div className="grade-inicio">
         <div className="centro-inicio">
-          <section className={`destaque-inicio ${classeDaCapa(destaque?.jogo.identificador ?? 'arquipelago-do-ambar')}`}
+          <section className={`destaque-inicio ${destaque ? classeDaCapa(destaque.jogo.identificador) : 'destaque-jogo-online'}`}
             aria-labelledby="titulo-destaque-inicio">
             <div className="texto-destaque-inicio">
-              {destaque && <span className="rotulo-inicio">{destaque.guia ? 'Guia de platina' : 'Jogo em destaque'}</span>}
-              <h2 id="titulo-destaque-inicio">{destaque?.jogo.titulo ?? (catalogo.estado === 'erro' ? 'Catálogo indisponível' : 'Sua jornada começa aqui')}</h2>
-              {destaque ? (
+              {destaque?.guia && <span className="rotulo-inicio">Guia no dispositivo</span>}
+              <h2 id="titulo-destaque-inicio">{destaqueDoCatalogo?.titulo ?? destaque?.jogo.titulo ?? 'Explore o catálogo'}</h2>
+              {destaqueDoCatalogo ? (
+                <>
+                  <p>{plataformasDoJogo(destaqueDoCatalogo)}</p>
+                  <a className="botao botao-principal" href={caminhoDoJogoOnline(destaqueDoCatalogo.identificador)}>
+                    Ver jogo<Icone nome="avancar" />
+                  </a>
+                </>
+              ) : destaque ? (
                 <>
                   <p>{destaque.jogo.descricao}</p>
                   <a className="botao botao-principal" href={caminhoDoJogo(destaque.jogo.identificador, destaque.guia ? { secao: 'roteiro' } : undefined)}>
                     {destaque.guia ? 'Ver guia de platina' : 'Ver jogo'}<Icone nome="avancar" />
                   </a>
                 </>
-              ) : catalogo.estado === 'carregando' ? <p role="status">Carregando jogos instalados…</p>
-                : catalogo.estado === 'erro' ? (
+              ) : !conectado ? <p>Conecte-se para descobrir novos jogos.</p>
+                : selecao.carregando ? <p role="status">Carregando jogos…</p>
+                : selecao.erro != null ? (
                   <>
-                    <p role="alert">{catalogo.mensagem}</p>
-                    <button className="botao botao-secundario" type="button" onClick={aoRecarregar}>Tentar novamente</button>
+                    <p role="alert">{mensagemDaConsulta(selecao.erro)}</p>
+                    <button className="botao botao-secundario" type="button" onClick={() => void selecao.tentarNovamente()}>Tentar novamente</button>
                   </>
                 ) : (
-                  <>
-                    <p>Instale um pacote de jogo para acessar guias, mapas e checklists e acompanhar seu progresso.</p>
-                    <button className="botao botao-principal" type="button" disabled={ocupado} onClick={aoInstalar}>
-                      {textoInstalacao}
-                    </button>
-                  </>
+                  <a className="botao botao-principal" href={caminhoDoCatalogo}>Abrir catálogo<Icone nome="avancar" /></a>
                 )}
             </div>
+            {destaqueDoCatalogo?.id_capa && <CapaDoJogoOnline key={destaqueDoCatalogo.id_capa} identificador={destaqueDoCatalogo.id_capa} />}
           </section>
+
+          {outrosJogos.length > 0 && (
+            <section className="secao-inicio" aria-labelledby="titulo-jogos-selecionados">
+              <header className="titulo-secao-inicio">
+                <h2 id="titulo-jogos-selecionados">Jogos selecionados</h2>
+                <a className="ligacao-inicio" href={caminhoDoCatalogo}>Ver catálogo <Icone nome="avancar" /></a>
+              </header>
+              <ul className="jogos-selecionados-inicio">
+                {outrosJogos.map((jogo) => (
+                  <li key={jogo.identificador}>
+                    <a href={caminhoDoJogoOnline(jogo.identificador)}>
+                      <strong>{jogo.titulo}</strong>
+                      <small>{plataformasDoJogo(jogo)}</small>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <nav className="atalhos-inicio" aria-label="Atalhos">
             {atalhosDeConteudo.map(({ icone, titulo, descricao, filtro, secao }) => {
@@ -291,31 +316,34 @@ export function Inicio({ catalogo, instalando, ocupado, aoInstalar, aoRecarregar
               : progressoDisponivel ? 'Salve uma etapa em um guia para retomá-la aqui.' : 'O progresso está indisponível.'}</p>}
           </section>
 
-          <section className="secao-inicio" aria-labelledby="titulo-guias-inicio">
+          {guias.length > 0 && <section className="secao-inicio" aria-labelledby="titulo-guias-inicio">
             <header className="titulo-secao-inicio">
-              <h2 id="titulo-guias-inicio">Guias em destaque</h2>
-              {guias.length > 0 && <a className="ligacao-inicio" href={caminhoDoCatalogoFiltrado('guia')}>Ver todos <Icone nome="avancar" /></a>}
+              <h2 id="titulo-guias-inicio">Seus guias</h2>
+              <a className="ligacao-inicio" href={caminhoDoCatalogoFiltrado('guia')}>Ver todos <Icone nome="avancar" /></a>
             </header>
-            {guias.length > 0 ? (
-              <ul className="guias-inicio">
-                {guias.slice(0, 6).map(({ jogo }) => (
-                  <li key={jogo.identificador}>
-                    <a className={classeDaCapa(jogo.identificador) || undefined}
-                      href={caminhoDoJogo(jogo.identificador, { secao: 'roteiro' })}>
-                      <strong>{jogo.titulo}</strong>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="mensagem-inicio">{pacotesCarregados ? 'Nenhum pacote instalado inclui um guia.' : 'Os guias dependem do catálogo local.'}</p>}
-          </section>
+            <ul className="guias-inicio">
+              {guias.slice(0, 6).map(({ jogo }) => (
+                <li key={jogo.identificador}>
+                  <a className={classeDaCapa(jogo.identificador) || undefined}
+                    href={caminhoDoJogo(jogo.identificador, { secao: 'roteiro' })}>
+                    <strong>{jogo.titulo}</strong>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>}
         </div>
 
         <aside className="paineis-inicio" aria-label="Resumo da jornada">
           <section className="painel-inicio" aria-labelledby="meu-progresso">
             <h2 id="meu-progresso" tabIndex={-1}>Meu progresso</h2>
             {progressoCarregando && <p className="texto-auxiliar-inicio" role="status">Carregando progresso local…</p>}
-            {jornadas?.tipo === 'erro' ? (
+            {catalogo.estado === 'erro' ? (
+              <div className="erro-progresso-inicio">
+                <p role="alert">{catalogo.mensagem}</p>
+                <button className="botao botao-secundario" type="button" onClick={aoRecarregar}>Tentar novamente</button>
+              </div>
+            ) : jornadas?.tipo === 'erro' ? (
               <div className="erro-progresso-inicio">
                 <p role="alert">{jornadas.mensagem}</p>
                 <button className="botao botao-secundario" type="button" onClick={() => {

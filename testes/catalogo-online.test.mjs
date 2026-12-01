@@ -39,6 +39,7 @@ test('busca a edição Remastered, reutiliza o token e confirma a referência St
     plataformas: ['PC (Microsoft Windows)'],
     id_capa: 'copiloto',
     id_aplicativo_steam: 292030,
+    slug: remastered.slug,
   });
   assert.deepEqual(await provedor.jogo(900001), jogo);
   assert.equal(consultas.filter((url) => url === 'https://id.twitch.tv/oauth2/token').length, 1);
@@ -71,6 +72,47 @@ test('retorna vazio e mantém o título consultado como texto da busca', async (
   assert.deepEqual(await provedor.buscar('Título"; limit 500;'), []);
 });
 
+test('primeira lista preserva a curadoria e as próximas páginas excluem os jogos selecionados', async () => {
+  const portal = { id: 900002, name: 'Portal 2', slug: 'portal-2', platforms: [{ id: 6, name: 'PC (Microsoft Windows)' }] };
+  const outros = Array.from({ length: 13 }, (_, indice) => ({ id: 800000 - indice, name: `Jogo ${indice + 1}` }));
+  const provedor = criarProvedorIgdb({ ...credenciais, requisitar: async (url, { body }) => {
+    if (url.startsWith('https://id.twitch.tv/')) return Response.json(token);
+    if (/where slug = \(/.test(body)) {
+      assert.match(body, /"hades--1","baldurs-gate-iii"/);
+      return Response.json([portal, remastered]);
+    }
+    assert.match(body, /sort id desc; where first_release_date > 0 .* & slug != \(/);
+    if (body.endsWith('offset 0; limit 13;')) return Response.json(outros);
+    assert.match(body, /offset 12; limit 13;$/);
+    return Response.json(outros.slice(12));
+  } });
+  const selecao = await provedor.listar({ termo: '', plataforma: null, pagina: 0 });
+  assert.deepEqual(selecao.jogos.map(({ identificador }) => identificador), [remastered.id, portal.id]);
+  assert.equal(selecao.proxima_pagina, 1);
+  const primeira = await provedor.listar({ termo: '', plataforma: null, pagina: 1 });
+  assert.equal(primeira.jogos.length, 12);
+  assert.equal(primeira.proxima_pagina, 2);
+  const ultima = await provedor.listar({ termo: '', plataforma: null, pagina: 2 });
+  assert.deepEqual(ultima.jogos.map(({ identificador }) => identificador), [outros[12].id]);
+  assert.equal(ultima.proxima_pagina, null);
+});
+
+test('busca com plataforma retorna a mesma edição da seleção e recusa filtros inválidos', async () => {
+  const provedor = criarProvedorIgdb({ ...credenciais, requisitar: async (url, { body }) => {
+    if (url.startsWith('https://id.twitch.tv/')) return Response.json(token);
+    if (body.includes('where slug = (')) return Response.json([remastered]);
+    if (body.includes('where slug = "the-witcher-3-wild-hunt-remastered" & platforms = 6;')) return Response.json([remastered]);
+    assert.match(body, /search "Portal 2"; where platforms = 130; offset 0; limit 13;$/);
+    return Response.json([]);
+  } });
+  const selecao = await provedor.listar({ termo: '', plataforma: null, pagina: 0 });
+  const resultado = await provedor.listar({ termo: 'The Witcher 3', plataforma: 6, pagina: 0 });
+  assert.deepEqual(resultado.jogos, selecao.jogos);
+  assert.deepEqual(await provedor.listar({ termo: 'Portal 2', plataforma: 130, pagina: 0 }), { jogos: [], proxima_pagina: null });
+  await assert.rejects(provedor.listar({ termo: '', plataforma: '6', pagina: 0 }), { codigo: 'busca_invalida' });
+  await assert.rejects(provedor.listar({ termo: '', plataforma: null, pagina: 101 }), { codigo: 'busca_invalida' });
+});
+
 test('o serviço local diferencia erro do provedor, bloqueia origens web e mantém a capa sem cache', async (contexto) => {
   const imagem = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
   const servidor = criarServidorIgdb({ ...credenciais, exibirCapas: true, requisitar: async (url) => {
@@ -90,6 +132,9 @@ test('o serviço local diferencia erro do provedor, bloqueia origens web e mant�
   const falha = await requisitar('/v1/busca', { termo: 'The Witcher 3' });
   assert.equal(falha.status, 503);
   assert.deepEqual(await falha.json(), { codigo: 'servico_indisponivel' });
+  const filtroIncompleto = await requisitar('/v1/catalogo', { termo: '', pagina: 0 });
+  assert.equal(filtroIncompleto.status, 400);
+  assert.deepEqual(await filtroIncompleto.json(), { codigo: 'dados_invalidos' });
   const bloqueada = await requisitar('/v1/busca', { termo: 'The Witcher 3' }, { Origin: 'https://exemplo.invalid' });
   assert.equal(bloqueada.status, 403);
   const capaInvalida = await requisitar('/v1/capa', { identificador: '../outra' });

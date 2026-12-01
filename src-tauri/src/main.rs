@@ -234,7 +234,7 @@ fn main() {
         .manage(comandos_de_backup::RestauracaoPendente::default())
         .invoke_handler(tauri::generate_handler![
             listar_pacotes,
-            catalogo_online::buscar_jogos_online,
+            catalogo_online::listar_jogos_online,
             catalogo_online::ler_jogo_online,
             catalogo_online::ler_capa_online,
             ler_armazenamento_de_pacotes,

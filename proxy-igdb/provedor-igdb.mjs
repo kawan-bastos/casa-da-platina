@@ -7,6 +7,16 @@ const slugDoPiloto = 'the-witcher-3-wild-hunt-remastered';
 const pcWindows = 6;
 const aplicativoSteamDoPiloto = 292030;
 const nomesDoPiloto = /^(?:the )?witcher 3(?: wild hunt)?(?: remastered)?$|^wild hunt$/i;
+const selecaoEditorial = [slugDoPiloto, 'portal-2', 'elden-ring', 'hades--1', 'baldurs-gate-iii', 'celeste'];
+const filtroDePlataformas = new Set([pcWindows, 48, 130, 167, 169]);
+const jogosPorPagina = 12;
+
+function normalizarTermo(termo) {
+  if (typeof termo !== 'string' || termo.length > 120) throw new ErroIgdb('busca_invalida', 400);
+  const texto = termo.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+  if (termo.trim() && [...texto].length < 2) throw new ErroIgdb('busca_invalida', 400);
+  return texto;
+}
 
 export class ErroIgdb extends Error {
   constructor(codigo, estado) {
@@ -57,6 +67,7 @@ function apresentarJogo(jogo, exibirCapas) {
     plataformas: [...new Set(plataformas.map((plataforma) => lerTexto(plataforma?.name, 100)).filter(Boolean))].slice(0, 24),
     id_capa: exibirCapas && idDeCapaValido(jogo.cover?.image_id) ? jogo.cover.image_id : null,
     id_aplicativo_steam: steam,
+    slug: typeof jogo.slug === 'string' && /^[a-z0-9][a-z0-9-]{0,199}$/.test(jogo.slug) ? jogo.slug : null,
   };
 }
 
@@ -113,7 +124,7 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
     return autenticacao;
   }
 
-  async function consultarJogos(consulta, limite, slugEsperado) {
+  async function consultarJogos(consulta, limite) {
     if (emAndamento >= 4) throw new ErroIgdb('limite_requisicoes', 429);
     emAndamento += 1;
     let autorizacao;
@@ -128,11 +139,8 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
         headers: { 'Client-ID': cliente, Authorization: `Bearer ${autorizacao}`, Accept: 'application/json' },
         body: `${campos} ${consulta} limit ${limite};`,
       }, async (resposta) => JSON.parse(await lerResposta(resposta, 512 * 1024)));
-      if (!Array.isArray(resposta) || resposta.length > limite
-          || (slugEsperado && resposta.some((jogo) => jogo?.slug !== slugEsperado))) {
-        throw new ErroIgdb('resposta_invalida', 502);
-      }
-      return resposta.map((jogo) => apresentarJogo(jogo, exibirCapas));
+      if (!Array.isArray(resposta) || resposta.length > limite) throw new ErroIgdb('resposta_invalida', 502);
+      return resposta;
     } catch (erro) {
       if (autorizacao && erro.codigo === 'credencial_indisponivel' && token?.valor === autorizacao) token = undefined;
       throw erro;
@@ -141,13 +149,61 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
     }
   }
 
+  async function buscarEdicaoDoPiloto(plataforma) {
+    const filtro = plataforma ? ` & platforms = ${plataforma}` : '';
+    const registros = await consultarJogos(`where slug = "${slugDoPiloto}"${filtro};`, 1);
+    if (registros.some((jogo) => jogo?.slug !== slugDoPiloto)) throw new ErroIgdb('resposta_invalida', 502);
+    return registros.filter((jogo) => !plataforma
+      || (Array.isArray(jogo.platforms) && jogo.platforms.some((item) => item?.id === plataforma)));
+  }
+
+  async function listar({ termo, plataforma, pagina }) {
+    const texto = normalizarTermo(termo);
+    if ((plataforma !== null && !filtroDePlataformas.has(plataforma))
+        || !Number.isSafeInteger(pagina) || pagina < 0 || pagina > 100) {
+      throw new ErroIgdb('busca_invalida', 400);
+    }
+    if (nomesDoPiloto.test(texto)) {
+      const registros = pagina === 0 ? await buscarEdicaoDoPiloto(plataforma) : [];
+      return { jogos: registros.map((jogo) => apresentarJogo(jogo, exibirCapas)), proxima_pagina: null };
+    }
+
+    const inicioSemFiltros = !texto && plataforma === null;
+    const slugs = selecaoEditorial.map((slug) => `"${slug}"`).join(',');
+    if (inicioSemFiltros && pagina === 0) {
+      const registros = await consultarJogos(`where slug = (${slugs});`, selecaoEditorial.length);
+      const porSlug = new Map(registros.map((jogo) => [jogo?.slug, jogo]));
+      const jogos = selecaoEditorial.flatMap((slug) => {
+        const registro = porSlug.get(slug);
+        return registro ? [apresentarJogo(registro, exibirCapas)] : [];
+      });
+      return { jogos, proxima_pagina: 1 };
+    }
+
+    const condicoes = [];
+    if (plataforma !== null) condicoes.push(`platforms = ${plataforma}`);
+    if (!texto) {
+      condicoes.push(`first_release_date > 0 & first_release_date <= ${Math.floor(Date.now() / 1000)}`);
+      if (inicioSemFiltros) condicoes.push(`slug != (${slugs})`);
+    }
+    const filtro = condicoes.length ? `where ${condicoes.join(' & ')};` : '';
+    const ordem = texto ? `search "${texto}";` : 'sort id desc;';
+    const deslocamento = Math.max(0, pagina - (inicioSemFiltros ? 1 : 0)) * jogosPorPagina;
+    const registros = await consultarJogos(`${ordem} ${filtro} offset ${deslocamento};`, jogosPorPagina + 1);
+    return {
+      jogos: registros.slice(0, jogosPorPagina).map((jogo) => apresentarJogo(jogo, exibirCapas)),
+      proxima_pagina: registros.length > jogosPorPagina && pagina < 100 ? pagina + 1 : null,
+    };
+  }
+
   return {
-    buscar(termo) {
-      const texto = typeof termo === 'string' && termo.length <= 120
-        ? termo.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim() : '';
-      if ([...texto].length < 2) throw new ErroIgdb('busca_invalida', 400);
-      if (nomesDoPiloto.test(texto)) return consultarJogos(`where slug = "${slugDoPiloto}";`, 1, slugDoPiloto);
-      return consultarJogos(`search "${texto}";`, 12);
+    listar,
+    async buscar(termo) {
+      const texto = normalizarTermo(termo);
+      if (!texto) throw new ErroIgdb('busca_invalida', 400);
+      const registros = nomesDoPiloto.test(texto)
+        ? await buscarEdicaoDoPiloto(null) : await consultarJogos(`search "${texto}";`, jogosPorPagina);
+      return registros.map((jogo) => apresentarJogo(jogo, exibirCapas));
     },
     async jogo(identificador) {
       if (!Number.isSafeInteger(identificador) || identificador <= 0 || identificador > 0xffffffff) {
@@ -155,8 +211,8 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
       }
       const [jogo] = await consultarJogos(`where id = ${identificador};`, 1);
       if (!jogo) throw new ErroIgdb('jogo_nao_encontrado', 404);
-      if (jogo.identificador !== identificador) throw new ErroIgdb('resposta_invalida', 502);
-      return jogo;
+      if (jogo.id !== identificador) throw new ErroIgdb('resposta_invalida', 502);
+      return apresentarJogo(jogo, exibirCapas);
     },
     capa(identificador) {
       if (!exibirCapas || !idDeCapaValido(identificador)) throw new ErroIgdb('capa_indisponivel', 404);

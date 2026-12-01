@@ -4,6 +4,7 @@ use reqwest::{blocking::Client, header::CONTENT_TYPE, redirect, retry};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use tauri::ipc::Response;
+use url::{Host, Url};
 
 const SERVICO_LOCAL: &str = "http://127.0.0.1:47831";
 const LIMITE_DE_RESPOSTA: u64 = 512 * 1024;
@@ -16,6 +17,13 @@ pub(crate) struct JogoOnline {
     plataformas: Vec<String>,
     id_capa: Option<String>,
     id_aplicativo_steam: Option<u32>,
+    slug: Option<String>,
+}
+
+#[derive(Deserialize, Serialize)]
+pub(crate) struct PaginaDoCatalogo {
+    jogos: Vec<JogoOnline>,
+    proxima_pagina: Option<u32>,
 }
 
 #[derive(Deserialize)]
@@ -23,7 +31,33 @@ struct ErroDoServico {
     codigo: String,
 }
 
+fn endereco_do_catalogo() -> Result<Url, &'static str> {
+    let configurado = option_env!("CASA_DA_PLATINA_CATALOGO_URL");
+    let padrao = if cfg!(debug_assertions) {
+        Some(SERVICO_LOCAL)
+    } else {
+        None
+    };
+    let endereco = configurado.or(padrao).ok_or("servico_indisponivel")?;
+    let endereco = Url::parse(endereco.trim()).map_err(|_| "servico_indisponivel")?;
+    let loopback = matches!(endereco.host(), Some(Host::Ipv4(ip)) if ip.is_loopback());
+    if !endereco.has_host()
+        || !(endereco.scheme() == "https" || (endereco.scheme() == "http" && loopback))
+        || !endereco.username().is_empty()
+        || endereco.password().is_some()
+        || endereco.path() != "/"
+        || endereco.query().is_some()
+        || endereco.fragment().is_some()
+    {
+        return Err("servico_indisponivel");
+    }
+    Ok(endereco)
+}
+
 fn consultar(rota: &str, corpo: Value, formato: &str) -> Result<Vec<u8>, &'static str> {
+    let endereco = endereco_do_catalogo()?
+        .join(rota)
+        .map_err(|_| "servico_indisponivel")?;
     let cliente = Client::builder()
         .timeout(Duration::from_secs(14))
         .connect_timeout(Duration::from_secs(2))
@@ -32,17 +66,13 @@ fn consultar(rota: &str, corpo: Value, formato: &str) -> Result<Vec<u8>, &'stati
         .retry(retry::never())
         .build()
         .map_err(|_| "servico_indisponivel")?;
-    let resposta = cliente
-        .post(format!("{SERVICO_LOCAL}{rota}"))
-        .json(&corpo)
-        .send()
-        .map_err(|erro| {
-            if erro.is_connect() {
-                "servico_local_inativo"
-            } else {
-                "servico_indisponivel"
-            }
-        })?;
+    let resposta = cliente.post(endereco).json(&corpo).send().map_err(|erro| {
+        if erro.is_connect() {
+            "servico_local_inativo"
+        } else {
+            "servico_indisponivel"
+        }
+    })?;
 
     let estado = resposta.status();
     let formato_esperado = if estado.is_success() {
@@ -93,12 +123,27 @@ where
 }
 
 #[tauri::command]
-pub(crate) async fn buscar_jogos_online(termo: String) -> Result<Vec<JogoOnline>, &'static str> {
+pub(crate) async fn listar_jogos_online(
+    termo: String,
+    plataforma: Option<u32>,
+    pagina: u32,
+) -> Result<PaginaDoCatalogo, &'static str> {
     let termo = termo.trim();
-    if termo.chars().count() < 2 || termo.encode_utf16().count() > 120 {
+    if termo.encode_utf16().count() > 120 || pagina > 100 {
         return Err("busca_invalida");
     }
-    consultar_dados("/v1/busca", json!({ "termo": termo })).await
+    let resultado: PaginaDoCatalogo = consultar_dados(
+        "/v1/catalogo",
+        json!({ "termo": termo, "plataforma": plataforma, "pagina": pagina }),
+    )
+    .await?;
+    if resultado
+        .proxima_pagina
+        .is_some_and(|proxima| proxima != pagina + 1 || proxima > 100)
+    {
+        return Err("resposta_invalida");
+    }
+    Ok(resultado)
 }
 
 #[tauri::command]

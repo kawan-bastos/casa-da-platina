@@ -188,25 +188,6 @@
   font: 0.76rem system-ui, sans-serif;
   white-space: nowrap;
 }
-.acao-barra-inicio {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 2.55rem;
-  margin-inline-start: auto;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid var(--linha-inicio);
-  border-radius: 0.55rem;
-  background: #14212b;
-  color: #e5f1fb;
-  font-size: 0.82rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-.acao-barra-inicio:hover:enabled { background: #223440; }
-.acao-barra-inicio:disabled { cursor: wait; opacity: 0.68; }
-.acao-barra-inicio svg { color: var(--ciano-inicio); }
-
 .resultados-busca-inicio {
   padding: 0.6rem;
   margin-top: 0.38rem;
@@ -275,6 +256,34 @@
   text-decoration: none;
 }
 .destaque-inicio .botao:hover:enabled { background: #146587; }
+
+.destaque-jogo-online { flex-wrap: wrap; justify-content: space-between; gap: 1rem; background: #101c27; }
+.destaque-jogo-online .texto-destaque-inicio { flex: 1 1 14rem; width: auto; }
+.destaque-jogo-online .capa-catalogo-online { max-width: min(100%, 20rem); max-height: 12rem; }
+
+.jogos-selecionados-inicio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jogos-selecionados-inicio a {
+  display: grid;
+  gap: 0.22rem;
+  height: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--linha-inicio);
+  border-radius: 0.6rem;
+  background: #111c25;
+  text-decoration: none;
+}
+
+.jogos-selecionados-inicio a:hover { border-color: #6093ae; }
+.jogos-selecionados-inicio strong { font-size: 0.88rem; }
+.jogos-selecionados-inicio small { color: var(--texto-inicio); font-size: 0.74rem; }
 
 .atalhos-inicio { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.58rem; }
 .atalhos-inicio a, .guias-inicio a {

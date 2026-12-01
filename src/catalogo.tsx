@@ -43,10 +43,9 @@ type Propriedades = {
   aoFiltrar: (filtros: Filtros) => void;
   aoSelecionarArquivo: () => void;
   instalando: boolean;
-  buscaCompartilhada?: boolean;
 };
 
-export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, instalando, buscaCompartilhada }: Propriedades) {
+export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, instalando }: Propriedades) {
   if (pacotes.length === 0) {
     return (
       <section className="estado-vazio" aria-labelledby="titulo-catalogo-vazio">
@@ -80,7 +79,7 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
   return (
     <>
       <div className="filtros" role="search" aria-label="Filtros de jogos instalados">
-        {!buscaCompartilhada && <label className="campo campo-busca">
+        <label className="campo campo-busca">
           Buscar por título
           <input
             type="search"
@@ -88,7 +87,7 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
             value={filtros.titulo}
             onChange={(evento) => aoFiltrar({ ...filtros, titulo: evento.currentTarget.value })}
           />
-        </label>}
+        </label>
         <label className="campo">
           Plataforma
           <select
@@ -141,9 +140,7 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
                   href={`${caminhoDosJogos}${jogo.identificador}`}
                   aria-labelledby={`cartao-${jogo.identificador}`}
                 >
-                    {buscaCompartilhada
-                      ? <h3 id={`cartao-${jogo.identificador}`}>{jogo.titulo}<span aria-hidden="true">↗</span></h3>
-                      : <h2 id={`cartao-${jogo.identificador}`}>{jogo.titulo}<span aria-hidden="true">↗</span></h2>}
+                  <h2 id={`cartao-${jogo.identificador}`}>{jogo.titulo}<span aria-hidden="true">↗</span></h2>
                   <p className="descricao-cartao">{jogo.descricao}</p>
                   <ul className="plataformas" aria-label="Plataformas">
                     {jogo.plataformas.map((plataforma) => <li key={plataforma}>{plataforma.trim()}</li>)}

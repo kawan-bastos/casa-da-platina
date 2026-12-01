@@ -4,23 +4,27 @@ import { Armazenamento, caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { BackupERecuperacao } from './backup-e-recuperacao';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
-import { BuscaDoCatalogo, identificadorDoJogoOnline, PaginaDoJogoOnline, useBuscaDoCatalogo } from './catalogo-online';
+import { CatalogoOnline, PaginaDoJogoOnline } from './catalogo-online';
 import type { EstadoCatalogo } from './dados-do-inicio';
-import { caminhoDoCatalogo, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoProgressoInicial, caminhoDosGuias, destinoDoJogo, filtrosDoAtalho } from './destinos-do-inicio';
+import { buscaDoCatalogoNoCaminho, caminhoDoCatalogo, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoProgressoInicial,
+  caminhoDosGuias, destinoDoJogo, filtrosDoAtalho } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { Inicio, NavegacaoDoInicio } from './inicio';
 import { GuiasDePlatina, opcoesIniciaisDosGuias } from './guias';
 import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
+import { caminhoDoJogoOnline, lerRotaDoJogoOnline, pacoteDaEdicao, usePaginaDoCatalogo } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
 import './estilos.css';
 
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: string };
 type PacoteParaRemover = Pick<ReferenciaDePacote, 'identificador' | 'identificador_jogo' | 'titulo'>;
+const semPacotes: Pacote[] = [];
 
 function jogoDaPagina(caminho: string) {
   const [pagina] = caminho.split('?');
-  return pagina.startsWith(caminhoDosJogos) ? pagina.slice(caminhoDosJogos.length) : '';
+  const trecho = pagina.startsWith(caminhoDosJogos) ? pagina.slice(caminhoDosJogos.length) : '';
+  return trecho.includes('/') ? '' : trecho;
 }
 
 function linkDeVoltaDoJogo(caminho: string) {
@@ -32,11 +36,12 @@ function Aplicativo() {
   const [catalogo, definirCatalogo] = useState<EstadoCatalogo>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
-  const caminhoAnterior = useRef(caminho);
   const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
   const paginaGuias = caminho === caminhoDosGuias;
-  const identificadorOnline = identificadorDoJogoOnline(caminho);
-  const paginaCatalogo = caminho === caminhoDoCatalogo || caminho === caminhoDoCatalogoFiltrado('todos');
+  const rotaOnline = lerRotaDoJogoOnline(caminho);
+  const identificadorOnline = rotaOnline?.identificador;
+  const termoDoCaminho = buscaDoCatalogoNoCaminho(caminho);
+  const paginaCatalogo = caminho === caminhoDoCatalogo || caminho === caminhoDoCatalogoFiltrado('todos') || termoDoCaminho !== undefined;
   const paginaCatalogoOnline = paginaCatalogo || identificadorOnline !== undefined;
   const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline;
   const identificadorJogo = jogoDaPagina(caminho);
@@ -46,8 +51,12 @@ function Aplicativo() {
   const [revisaoDoCatalogo, definirRevisaoDoCatalogo] = useState(0);
   const [geracaoDoProgresso, definirGeracaoDoProgresso] = useState(0);
   const [filtros, definirFiltros] = useState(() => paginaGuias ? filtrosIniciais : filtrosDoAtalho(caminho) ?? filtrosIniciais);
-  const buscaOnline = useBuscaDoCatalogo();
-  const limparBuscaOnline = buscaOnline.limpar;
+  const [textoDoCatalogo, definirTextoDoCatalogo] = useState(termoDoCaminho ?? '');
+  const [consulta, definirConsulta] = useState<{ termo: string; plataforma: number | null }>({ termo: termoDoCaminho ?? '', plataforma: null });
+  const comFiltroOnline = Boolean(consulta.termo || consulta.plataforma);
+  const selecao = usePaginaDoCatalogo(paginaInicio || (paginaCatalogo && !comFiltroOnline));
+  const busca = usePaginaDoCatalogo(paginaCatalogo && comFiltroOnline, consulta.termo, consulta.plataforma);
+  const lista = comFiltroOnline ? busca : selecao;
   const [opcoesDosGuias, definirOpcoesDosGuias] = useState(opcoesIniciaisDosGuias);
   const [ocupacao, definirOcupacao] = useState<'instalando' | 'atualizando' | 'removendo' | null>(null);
   const [aviso, definirAviso] = useState<Aviso | null>(null);
@@ -55,9 +64,14 @@ function Aplicativo() {
   const pacoteParaAtualizar = useRef<Pacote | null>(null);
   const campoArquivo = useRef<HTMLInputElement>(null);
   const tituloPagina = useRef<HTMLHeadingElement>(null);
-  const pacoteDaPagina = catalogo.estado === 'pronto' ? catalogo.pacotes.find(({ jogo }) => jogo.identificador === identificadorJogo) : undefined;
+  const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
+  const pacoteDaPagina = pacotes.find(({ jogo }) => jogo.identificador === identificadorJogo);
+  const jogosConhecidos = [...selecao.jogos, ...busca.jogos];
+  const jogoEncontrado = jogosConhecidos.find((jogo) => jogo.identificador === identificadorOnline);
+  const jogoCorrespondente = pacoteDaPagina && jogosConhecidos.find((jogo) => pacoteDaEdicao(jogo, pacotes) === pacoteDaPagina);
   const destino = destinoDoJogo(caminho);
-  const abriuSecao = Boolean(destino && (destino.secao === 'mapa' ? pacoteDaPagina?.mapas?.length : pacoteDaPagina?.guia));
+  const pacoteDaSecao = pacoteDaPagina ?? (jogoEncontrado && pacoteDaEdicao(jogoEncontrado, pacotes));
+  const abriuSecao = Boolean(destino && (destino.secao === 'mapa' ? pacoteDaSecao?.mapas?.length : pacoteDaSecao?.guia));
 
   useEffect(() => {
     let vigente = true;
@@ -80,19 +94,27 @@ function Aplicativo() {
       const proximoCaminho = window.location.hash;
       const proximoJogo = jogoDaPagina(proximoCaminho);
       const filtroDoAtalho = filtrosDoAtalho(proximoCaminho);
-      const voltandoAoCatalogo = proximoCaminho === caminhoDoCatalogoFiltrado('todos')
-        && identificadorDoJogoOnline(caminhoAnterior.current) !== undefined;
-      if (filtroDoAtalho && proximoCaminho !== caminhoDosGuias && !voltandoAoCatalogo) {
+      if (filtroDoAtalho && proximoCaminho !== caminhoDosGuias) {
         definirFiltros(filtroDoAtalho);
-        limparBuscaOnline();
       }
-      caminhoAnterior.current = proximoCaminho;
+      const termo = buscaDoCatalogoNoCaminho(proximoCaminho);
+      if (termo !== undefined) {
+        definirTextoDoCatalogo(termo);
+        definirConsulta({ termo, plataforma: null });
+      }
       definirCaminho(proximoCaminho);
       definirAviso((atual) => atual?.identificadorJogo === proximoJogo ? atual : null);
     }
     window.addEventListener('hashchange', atualizarPagina);
     return () => { window.removeEventListener('hashchange', atualizarPagina); };
-  }, [limparBuscaOnline]);
+  }, []);
+
+  const destinoCanonico = rotaOnline?.antiga ? rotaOnline.identificador : jogoCorrespondente?.identificador;
+  useEffect(() => {
+    if (destinoCanonico === undefined || window.location.hash !== caminho) return;
+    const trechoDaConsulta = caminho.indexOf('?');
+    window.location.replace(caminhoDoJogoOnline(destinoCanonico) + (trechoDaConsulta >= 0 ? caminho.slice(trechoDaConsulta) : ''));
+  }, [caminho, destinoCanonico]);
 
   useEffect(() => {
     if (abriuSecao) return;
@@ -113,9 +135,8 @@ function Aplicativo() {
     definirTentativa((atual) => atual + 1);
   }
 
-  function mudarFiltros(proximos: typeof filtros) {
-    if (proximos.titulo !== filtros.titulo) limparBuscaOnline();
-    definirFiltros(proximos);
+  function filtrarCatalogo(texto: string, plataforma: number | null) {
+    definirConsulta({ termo: texto.trim(), plataforma });
   }
 
   function selecionarArquivo() {
@@ -202,17 +223,25 @@ function Aplicativo() {
   }
 
   const paginaDeJogo = catalogo.estado === 'pronto' && Boolean(identificadorJogo);
-  const caminhoDeVolta = paginaDeJogo ? linkDeVoltaDoJogo(caminho) : caminhoDoCatalogo;
+  const caminhoDeVolta = paginaDeJogo || identificadorOnline !== undefined ? linkDeVoltaDoJogo(caminho) : caminhoDoCatalogo;
+
+  function renderizarDetalhes(pacote: Pacote) {
+    return <DetalhesDoJogo key={`${caminho}:${pacote.manifesto.versao_pacote}:${geracaoDoProgresso}`} destino={destino}
+      pacote={pacote} ocupado={ocupacao !== null} atualizando={ocupacao === 'atualizando'}
+      aoAtualizar={() => selecionarAtualizacao(pacote)}
+      aoRemover={() => definirPacoteParaRemover({
+        identificador: pacote.manifesto.identificador, identificador_jogo: pacote.jogo.identificador, titulo: pacote.jogo.titulo,
+      })} />;
+  }
+
   let titulo = 'Catálogo de jogos';
   let conteudoPrincipal: ReactNode;
   if (paginaInicio) {
     titulo = 'Início';
-    conteudoPrincipal = <Inicio catalogo={catalogo} instalando={ocupacao === 'instalando'}
-      ocupado={ocupacao !== null} aoInstalar={selecionarArquivo} aoRecarregar={recarregarCatalogo} />;
+    conteudoPrincipal = <Inicio catalogo={catalogo} selecao={selecao} aoRecarregar={recarregarCatalogo} />;
   } else if (paginaGuias) {
     conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={definirOpcoesDosGuias}
-      titulo={tituloPagina} ocupado={ocupacao !== null} instalando={ocupacao === 'instalando'}
-      aoInstalar={selecionarArquivo} aoRecarregarCatalogo={recarregarCatalogo} />;
+      titulo={tituloPagina} aoRecarregarCatalogo={recarregarCatalogo} />;
   } else if (paginaSteam) {
     titulo = 'Integração Steam';
   } else if (paginaBackup) {
@@ -223,10 +252,20 @@ function Aplicativo() {
     conteudoPrincipal = <Armazenamento key={`armazenamento:${revisaoDoCatalogo}`} ocupado={ocupacao !== null}
       aoRemover={definirPacoteParaRemover} />;
   } else if (identificadorOnline !== undefined) {
-    const encontrado = buscaOnline.estado?.tipo === 'pronto'
-      ? buscaOnline.estado.dados.find((jogo) => jogo.identificador === identificadorOnline) : undefined;
-    conteudoPrincipal = <PaginaDoJogoOnline key={identificadorOnline} identificador={identificadorOnline}
-      encontrado={encontrado} titulo={tituloPagina} />;
+    conteudoPrincipal = <PaginaDoJogoOnline key={`jogo-online:${identificadorOnline}`} identificador={identificadorOnline}
+      encontrado={jogoEncontrado} titulo={tituloPagina} caminhoDeVolta={caminhoDeVolta} renderizarConteudo={(jogo) => {
+        const pacote = pacoteDaEdicao(jogo, pacotes);
+        if (!pacote) return null;
+        return <section className="conteudo-local-jogo-online" aria-label="Conteúdo disponível neste dispositivo">
+          {aviso?.identificadorJogo === pacote.jogo.identificador && (
+            <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
+          )}
+          {renderizarDetalhes(pacote)}
+        </section>;
+      }} />;
+  } else if (paginaCatalogo) {
+    conteudoPrincipal = <CatalogoOnline texto={textoDoCatalogo} aoEditar={definirTextoDoCatalogo} termoAplicado={consulta.termo}
+      plataforma={consulta.plataforma} aoBuscar={filtrarCatalogo} lista={lista} pacotes={pacotes} />;
   } else if (catalogo.estado === 'carregando') {
     conteudoPrincipal = <p className="estado-abertura" role="status">Carregando catálogo…</p>;
   } else if (catalogo.estado === 'erro') {
@@ -243,22 +282,16 @@ function Aplicativo() {
     const pacote = pacoteDaPagina;
     titulo = pacote?.jogo.titulo ?? 'Jogo indisponível';
     conteudoPrincipal = pacote ? (
-      <DetalhesDoJogo key={`${caminho}:${pacote.manifesto.versao_pacote}:${geracaoDoProgresso}`} destino={destino}
-        pacote={pacote} ocupado={ocupacao !== null} atualizando={ocupacao === 'atualizando'}
-        aoAtualizar={() => selecionarAtualizacao(pacote)}
-        aoRemover={() => definirPacoteParaRemover({
-          identificador: pacote.manifesto.identificador, identificador_jogo: pacote.jogo.identificador, titulo: pacote.jogo.titulo,
-        })} />
+      renderizarDetalhes(pacote)
     ) : <p className="estado-abertura">Este jogo não está instalado neste computador.</p>;
   } else {
     conteudoPrincipal = (
       <Catalogo
         pacotes={catalogo.pacotes}
         filtros={filtros}
-        aoFiltrar={mudarFiltros}
+        aoFiltrar={definirFiltros}
         aoSelecionarArquivo={selecionarArquivo}
         instalando={ocupacao === 'instalando'}
-        buscaCompartilhada={paginaCatalogo}
       />
     );
   }
@@ -303,23 +336,7 @@ function Aplicativo() {
           {!paginaSteam && !paginaBackup && aviso?.identificadorJogo === identificadorJogo && (
             <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
           )}
-          {paginaCatalogo ? (
-            <>
-              <BuscaDoCatalogo texto={filtros.titulo} busca={buscaOnline}
-                aoEditar={(texto) => mudarFiltros({ ...filtros, titulo: texto })} />
-              <section className="catalogo-instalado" aria-labelledby="titulo-jogos-instalados">
-                <div className="cabecalho-jogos-instalados">
-                  <h2 id="titulo-jogos-instalados">Jogos instalados</h2>
-                  {catalogo.estado === 'pronto' && catalogo.pacotes.length > 0 && (
-                    <button className="botao botao-secundario" type="button" disabled={ocupacao !== null} onClick={selecionarArquivo}>
-                      {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
-                    </button>
-                  )}
-                </div>
-                {conteudoPrincipal}
-              </section>
-            </>
-          ) : conteudoPrincipal}
+          {conteudoPrincipal}
           <IntegracaoSteam key={`steam:${geracaoDoProgresso}`} visivel={paginaSteam}
             pacotes={catalogo.estado === 'pronto' ? catalogo.pacotes : []} />
         </main>

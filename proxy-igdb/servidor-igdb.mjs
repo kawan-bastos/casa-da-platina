@@ -4,12 +4,13 @@ import { criarProvedorIgdb, ErroIgdb } from './provedor-igdb.mjs';
 export const portaDoCatalogo = 47831;
 const limiteDoCorpo = 1024;
 const rotas = new Map([
-  ['/v1/busca', { operacao: 'buscar', campo: 'termo' }],
-  ['/v1/jogo', { operacao: 'jogo', campo: 'identificador' }],
-  ['/v1/capa', { operacao: 'capa', campo: 'identificador' }],
+  ['/v1/catalogo', { operacao: 'listar', campos: ['termo', 'plataforma', 'pagina'] }],
+  ['/v1/busca', { operacao: 'buscar', campos: ['termo'] }],
+  ['/v1/jogo', { operacao: 'jogo', campos: ['identificador'] }],
+  ['/v1/capa', { operacao: 'capa', campos: ['identificador'] }],
 ]);
 
-async function lerCampo(requisicao, campo) {
+async function lerCorpo(requisicao, campos) {
   const tipo = requisicao.headers['content-type']?.split(';', 1)[0].trim().toLowerCase();
   if (tipo !== 'application/json') throw new ErroIgdb('formato_invalido', 415);
   if (Number(requisicao.headers['content-length']) > limiteDoCorpo) throw new ErroIgdb('corpo_grande', 413);
@@ -22,7 +23,9 @@ async function lerCampo(requisicao, campo) {
   }
   try {
     const corpo = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(trechos, tamanho)));
-    if (corpo && Object.keys(corpo).length === 1 && Object.hasOwn(corpo, campo)) return corpo[campo];
+    if (corpo && Object.keys(corpo).length === campos.length && campos.every((campo) => Object.hasOwn(corpo, campo))) {
+      return campos.length === 1 ? corpo[campos[0]] : corpo;
+    }
   } catch {
     throw new ErroIgdb('dados_invalidos', 400);
   }
@@ -56,7 +59,7 @@ export function criarServidorIgdb(opcoes) {
       if (ocupadas >= 8) throw new ErroIgdb('limite_requisicoes', 429);
       ocupadas += 1;
       reservada = true;
-      const valor = await lerCampo(requisicao, rota.campo);
+      const valor = await lerCorpo(requisicao, rota.campos);
       const dados = await provedor[rota.operacao](valor);
       if (!resposta.destroyed) responder(resposta, 200, dados, rota.operacao === 'capa');
     } catch (erro) {

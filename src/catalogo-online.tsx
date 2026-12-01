@@ -1,84 +1,52 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type Ref } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import { invoke } from '@tauri-apps/api/core';
-import { caminhoDoCatalogo } from './destinos-do-inicio';
+import { normalizarTextoDeBusca } from './busca';
+import { caminhoDoJogo, caminhoDosGuias } from './destinos-do-inicio';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
+import { CapaDoJogoOnline, caminhoDoJogoOnline, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo,
+  type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
+import type { Pacote } from './pacotes';
 import './catalogo-online.css';
-
-type JogoOnline = {
-  identificador: number;
-  titulo: string;
-  edicao: string | null;
-  plataformas: string[];
-  id_capa: string | null;
-  id_aplicativo_steam: number | null;
-};
 
 type Consulta<Dados> =
   | { tipo: 'carregando' }
   | { tipo: 'erro'; erro: unknown }
   | { tipo: 'pronto'; dados: Dados };
 
-const caminhoDosJogosOnline = '#/catalogo/igdb/';
-
-export function identificadorDoJogoOnline(caminho: string) {
-  if (!caminho.startsWith(caminhoDosJogosOnline)) return;
-  const trecho = caminho.slice(caminhoDosJogosOnline.length);
-  const identificador = Number(trecho);
-  if (/^[1-9][0-9]*$/.test(trecho) && identificador <= 0xffffffff) return identificador;
-}
-
-function mensagemDaConsulta(erro: unknown) {
-  switch (erro) {
-    case 'busca_invalida': return 'Digite pelo menos duas letras ou números.';
-    case 'servico_local_inativo': return 'O serviço local do Catálogo está desligado. Você pode continuar usando os jogos instalados.';
-    case 'credencial_indisponivel': return 'O serviço local não conseguiu autenticar na IGDB. Tente novamente depois de conferir a configuração.';
-    case 'limite_requisicoes': return 'Muitas consultas em sequência. Aguarde um momento e tente novamente.';
-    case 'jogo_nao_encontrado': return 'Este jogo não foi encontrado na IGDB.';
-    default: return 'Não foi possível consultar a IGDB agora. Tente novamente em instantes.';
-  }
-}
-
-export function useBuscaDoCatalogo() {
-  const [estado, definirEstado] = useState<Consulta<JogoOnline[]> | null>(null);
-  const pedidoAtual = useRef(0);
-  const termoEnviado = useRef('');
-
-  const limpar = useCallback(() => {
-    pedidoAtual.current += 1;
-    termoEnviado.current = '';
-    definirEstado(null);
-  }, []);
-
-  async function buscar(texto: string) {
-    const termo = texto.trim();
-    if (!lerConexao() || termo.length < 2 || (termo === termoEnviado.current && estado?.tipo === 'carregando')) return;
-    const pedido = ++pedidoAtual.current;
-    termoEnviado.current = termo;
-    definirEstado({ tipo: 'carregando' });
-    try {
-      const dados = await invoke<JogoOnline[]>('buscar_jogos_online', { termo });
-      if (pedido === pedidoAtual.current) definirEstado({ tipo: 'pronto', dados });
-    } catch (erro) {
-      if (pedido === pedidoAtual.current) definirEstado({ tipo: 'erro', erro });
-    }
-  }
-
-  return { estado, buscar, limpar };
-}
+const plataformasDoFiltro = [
+  { identificador: 6, rotulo: 'PC (Windows)', nomesLocais: /^(?:pc(?: microsoft)?(?: windows)?|windows)$/ },
+  { identificador: 167, rotulo: 'PlayStation 5', nomesLocais: /^(?:ps5|playstation 5)$/ },
+  { identificador: 48, rotulo: 'PlayStation 4', nomesLocais: /^(?:ps4|playstation 4)$/ },
+  { identificador: 169, rotulo: 'Xbox Series X|S', nomesLocais: /^xbox series(?: x(?: s)?| s)?$/ },
+  { identificador: 130, rotulo: 'Nintendo Switch', nomesLocais: /^(?:nintendo )?switch$/ },
+];
 
 type PropriedadesDaBusca = {
   texto: string;
   aoEditar: (texto: string) => void;
-  busca: ReturnType<typeof useBuscaDoCatalogo>;
+  termoAplicado: string;
+  plataforma: number | null;
+  aoBuscar: (texto: string, plataforma: number | null) => void;
+  lista: ReturnType<typeof usePaginaDoCatalogo>;
+  pacotes: Pacote[];
 };
 
-export function BuscaDoCatalogo({ texto, aoEditar, busca }: PropriedadesDaBusca) {
-  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
+export function CatalogoOnline({ texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes }: PropriedadesDaBusca) {
   const campo = useRef<HTMLInputElement>(null);
-  const { estado, buscar } = busca;
-  const carregando = estado?.tipo === 'carregando';
-  const resultados = estado?.tipo === 'pronto' ? estado.dados : [];
+  const resultados = useRef<HTMLUListElement>(null);
+  const novoCartao = useRef<number | null>(null);
+  const { jogos, carregando, conectado, erro, temMais, tentarNovamente, carregarMais } = lista;
+  const termoNormalizado = normalizarTextoDeBusca(termoAplicado);
+  const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
+  const associados = new Set(jogos.map((jogo) => pacoteDaEdicao(jogo, pacotes)?.jogo.identificador));
+  const instaladosSemDuplicar = pacotes.filter((pacote) => (
+    normalizarTextoDeBusca(pacote.jogo.titulo).includes(termoNormalizado)
+      && (!filtroLocal || pacote.jogo.plataformas.some((nome) => filtroLocal.test(
+        normalizarTextoDeBusca(nome).replace(/[^a-z0-9]+/g, ' ').trim(),
+      )))
+      && !associados.has(pacote.jogo.identificador)
+  ));
 
   useEffect(() => {
     function focarBusca(evento: KeyboardEvent) {
@@ -91,73 +59,116 @@ export function BuscaDoCatalogo({ texto, aoEditar, busca }: PropriedadesDaBusca)
     return () => { window.removeEventListener('keydown', focarBusca); };
   }, []);
 
+  useEffect(() => {
+    if (carregando || novoCartao.current === null || erro) return;
+    const destino = resultados.current?.children.item(novoCartao.current) ?? resultados.current?.lastElementChild;
+    destino?.querySelector('a')?.focus();
+    novoCartao.current = null;
+  }, [jogos, carregando, erro]);
+
+  function verMais() {
+    novoCartao.current = jogos.length;
+    carregarMais();
+  }
+
   return (
-    <section className="secao-catalogo-online" aria-labelledby="titulo-catalogo-online">
-      <h2 id="titulo-catalogo-online">Buscar jogos online</h2>
-      <form className="formulario-catalogo-online" role="search" aria-labelledby="titulo-catalogo-online"
-        onSubmit={(evento) => { evento.preventDefault(); void buscar(texto); }}>
+    <>
+      <form className="formulario-catalogo-online" role="search" aria-label="Buscar no catálogo"
+        onSubmit={(evento) => {
+          evento.preventDefault();
+          novoCartao.current = null;
+          aoBuscar(texto, plataforma);
+        }}>
         <label className="campo">
           Título do jogo
           <span className="campo-catalogo-online">
             <Icone nome="busca" />
             <input ref={campo} type="search" maxLength={120} value={texto}
-              onChange={(evento) => aoEditar(evento.currentTarget.value)} placeholder="Ex.: The Witcher 3" />
+              onChange={(evento) => {
+                const termo = evento.currentTarget.value;
+                aoEditar(termo);
+                if (!termo && termoAplicado) {
+                  novoCartao.current = null;
+                  aoBuscar('', plataforma);
+                }
+              }} placeholder="Digite o nome de um jogo" />
             <kbd aria-hidden="true">Ctrl + K</kbd>
           </span>
         </label>
-        <button className="botao botao-principal" type="submit"
-          aria-disabled={!conectado || carregando || texto.trim().length < 2}>
-          Buscar na IGDB
-        </button>
+        <label className="campo">
+          Plataforma
+          <select value={plataforma ?? ''} onChange={(evento) => {
+            novoCartao.current = null;
+            aoBuscar(termoAplicado, Number(evento.currentTarget.value) || null);
+          }}>
+            <option value="">Todas as plataformas</option>
+            {plataformasDoFiltro.map(({ identificador, rotulo }) => <option key={identificador} value={identificador}>{rotulo}</option>)}
+          </select>
+        </label>
+        <button className="botao botao-principal" type="submit">Buscar</button>
       </form>
-      <p className="situacao-catalogo-online" role="status">
-        {!conectado ? 'Sem conexão. Você pode continuar usando os jogos instalados.'
-          : carregando ? 'Buscando jogos na IGDB…'
-          : estado?.tipo === 'pronto' ? resultados.length === 0 ? 'Nenhum jogo encontrado na IGDB.'
-            : `${resultados.length} ${resultados.length === 1 ? 'resultado da IGDB' : 'resultados da IGDB'}`
-          : null}
-      </p>
-      {conectado && estado?.tipo === 'erro' && <p className="aviso aviso-erro" role="alert">{mensagemDaConsulta(estado.erro)}</p>}
-      {resultados.length > 0 && (
-        <ul className="lista-jogos lista-catalogo-online" aria-label="Resultados da IGDB">
-          {resultados.map((jogo) => (
-            <li key={jogo.identificador}>
-              <a className="cartao-jogo cartao-catalogo-online" href={`${caminhoDosJogosOnline}${jogo.identificador}`}>
-                <h3>{jogo.titulo}</h3>
-                <p>{jogo.edicao ? `${jogo.edicao} · ` : ''}{jogo.id_aplicativo_steam ? 'PC (Windows) · Steam'
-                  : jogo.plataformas.join(' · ') || 'Plataforma não informada'}</p>
-                <span className="link-catalogo-online">Abrir página <Icone nome="avancar" /></span>
-              </a>
-            </li>
-          ))}
-        </ul>
+
+      <section className="secao-catalogo-online" aria-labelledby="titulo-resultados-catalogo">
+        <h2 id="titulo-resultados-catalogo">{termoAplicado ? 'Resultados da busca' : 'Jogos para explorar'}</h2>
+        <p className="situacao-catalogo-online" role="status">
+          {!conectado ? 'Sem conexão. Os conteúdos e o progresso salvos continuam disponíveis.'
+            : carregando ? (jogos.length ? 'Carregando mais jogos…' : 'Carregando jogos…')
+            : erro ? null
+            : jogos.length ? `${jogos.length} ${jogos.length === 1 ? 'jogo exibido' : 'jogos exibidos'}`
+              : 'Nenhum jogo encontrado.'}
+        </p>
+        {conectado && erro != null && (
+          <div className="mensagem-do-catalogo">
+            <p className="aviso aviso-erro" role="alert">{mensagemDaConsulta(erro)}</p>
+            <button className="botao botao-secundario" type="button" onClick={() => void tentarNovamente()}>Tentar novamente</button>
+          </div>
+        )}
+        {jogos.length > 0 && (
+          <ul ref={resultados} className="lista-jogos lista-catalogo-online" aria-label="Jogos do catálogo">
+            {jogos.map((jogo) => (
+              <li key={jogo.identificador}>
+                <a className="cartao-jogo cartao-catalogo-online" href={caminhoDoJogoOnline(jogo.identificador)}>
+                  <h3>{jogo.titulo}</h3>
+                  <p>{plataformasDoJogo(jogo)}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {conectado && temMais && erro == null && (
+          <button className="botao botao-secundario carregar-mais-catalogo" type="button"
+            aria-disabled={carregando} onClick={() => { if (!carregando) verMais(); }}>Carregar mais jogos</button>
+        )}
+      </section>
+
+      {instaladosSemDuplicar.length > 0 && (
+        <section className="catalogo-instalado" aria-labelledby="titulo-jogos-instalados">
+          <h2 id="titulo-jogos-instalados">Disponíveis neste dispositivo</h2>
+          <ul className="lista-jogos">
+            {instaladosSemDuplicar.map(({ jogo }) => (
+              <li key={jogo.identificador}>
+                <a className="cartao-jogo" href={caminhoDoJogo(jogo.identificador)}>
+                  <h3>{jogo.titulo}</h3>
+                  <p className="descricao-cartao">{jogo.plataformas.join(' · ')}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
-    </section>
+    </>
   );
 }
 
-function CapaDoJogoOnline({ identificador }: { identificador: string }) {
-  const [url, definirUrl] = useState<string | null>(null);
-  useEffect(() => {
-    let ativa = true;
-    let urlCriada: string | undefined;
-    invoke<ArrayBuffer>('ler_capa_online', { identificador }).then((dados) => {
-      if (!ativa) return;
-      urlCriada = URL.createObjectURL(new Blob([dados], { type: 'image/jpeg' }));
-      definirUrl(urlCriada);
-    }).catch(() => undefined);
-    return () => {
-      ativa = false;
-      if (urlCriada) URL.revokeObjectURL(urlCriada);
-    };
-  }, [identificador]);
+type PropriedadesDaPagina = {
+  identificador: number;
+  encontrado?: JogoOnline;
+  titulo: Ref<HTMLHeadingElement>;
+  caminhoDeVolta: string;
+  renderizarConteudo: (jogo: JogoOnline) => ReactNode;
+};
 
-  return url ? <img className="capa-catalogo-online" src={url} alt="" onError={() => definirUrl(null)} /> : null;
-}
-
-type PropriedadesDaPagina = { identificador: number; encontrado?: JogoOnline; titulo: Ref<HTMLHeadingElement> };
-
-export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: PropriedadesDaPagina) {
+export function PaginaDoJogoOnline({ identificador, encontrado, titulo, caminhoDeVolta, renderizarConteudo }: PropriedadesDaPagina) {
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const [consulta, definirConsulta] = useState<Consulta<JogoOnline> | null>(null);
   const [tentativa, definirTentativa] = useState(0);
@@ -175,7 +186,9 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
 
   return (
     <>
-      <a className="voltar-catalogo" href={caminhoDoCatalogo}>← Voltar ao catálogo</a>
+      <a className="voltar-catalogo" href={caminhoDeVolta}>
+        {caminhoDeVolta === caminhoDosGuias ? '← Voltar aos guias' : '← Voltar ao catálogo'}
+      </a>
       <div className="pagina-jogo-online painel">
         {jogo?.id_capa && <CapaDoJogoOnline key={jogo.id_capa} identificador={jogo.id_capa} />}
         <div className="texto-jogo-online">
@@ -184,15 +197,16 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
             <>
               <dl>
                 {jogo.edicao && <div><dt>Edição</dt><dd>{jogo.edicao}</dd></div>}
-                <div>
-                  <dt>{jogo.id_aplicativo_steam ? 'Plataforma' : 'Plataformas'}</dt>
-                  <dd>{jogo.id_aplicativo_steam ? 'PC (Windows) · Steam' : jogo.plataformas.join(', ') || 'Não informadas'}</dd>
-                </div>
-                {jogo.id_aplicativo_steam && <div><dt>Steam AppID</dt><dd>{jogo.id_aplicativo_steam}</dd></div>}
+                <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
+                {jogo.id_aplicativo_steam && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
               </dl>
-              <p className="fonte-catalogo-online">Dados fornecidos pela IGDB</p>
+              <section className="fonte-catalogo-online" aria-labelledby="fontes-jogo-online">
+                <h2 id="fontes-jogo-online">Fontes</h2>
+                <a href={jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/'}
+                  target="_blank" rel="noopener noreferrer">Dados do jogo na IGDB (abre em outra janela)</a>
+              </section>
             </>
-          ) : !conectado ? <p role="status">Sem conexão para abrir este jogo da IGDB.</p>
+          ) : !conectado ? <p role="status">Conecte-se para abrir este jogo do catálogo.</p>
             : consulta?.tipo === 'erro' ? (
               <>
                 <p role="alert">{mensagemDaConsulta(consulta.erro)}</p>
@@ -201,9 +215,10 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
                   definirTentativa((atual) => atual + 1);
                 }}>Tentar novamente</button>
               </>
-            ) : <p role="status">Carregando jogo da IGDB…</p>}
+            ) : <p role="status">Carregando jogo…</p>}
         </div>
       </div>
+      {jogo && renderizarConteudo(jogo)}
     </>
   );
 }

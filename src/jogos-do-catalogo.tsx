@@ -1,0 +1,127 @@
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { invoke } from '@tauri-apps/api/core';
+import { normalizarTextoDeBusca } from './busca';
+import { acompanharConexao, lerConexao } from './integracao-steam';
+import type { Pacote } from './pacotes';
+
+export type JogoOnline = {
+  identificador: number;
+  titulo: string;
+  edicao: string | null;
+  plataformas: string[];
+  id_capa: string | null;
+  id_aplicativo_steam: number | null;
+  slug: string | null;
+};
+
+type Pagina = { jogos: JogoOnline[]; proxima_pagina: number | null };
+type EstadoDaLista = Pagina & { chave: string; carregando: boolean; quantidadeInicial?: number; erro?: unknown };
+const listaVazia: Pagina = { jogos: [], proxima_pagina: null };
+const rotaDoJogoOnline = '#/jogos/igdb/';
+const rotaAntigaDoJogoOnline = '#/catalogo/igdb/';
+
+export function caminhoDoJogoOnline(identificador: number) {
+  return `${rotaDoJogoOnline}${identificador}`;
+}
+
+export function lerRotaDoJogoOnline(caminho: string) {
+  const rota = caminho.startsWith(rotaAntigaDoJogoOnline) ? rotaAntigaDoJogoOnline : rotaDoJogoOnline;
+  if (!caminho.startsWith(rota)) return;
+  const trecho = caminho.slice(rota.length).split('?')[0];
+  const identificador = Number(trecho);
+  if (/^[1-9][0-9]*$/.test(trecho) && identificador <= 0xffffffff) {
+    return { identificador, antiga: rota === rotaAntigaDoJogoOnline };
+  }
+}
+
+export function pacoteDaEdicao(jogo: JogoOnline, pacotes: Pacote[]) {
+  if (jogo.id_aplicativo_steam !== 292030 || jogo.slug !== 'the-witcher-3-wild-hunt-remastered') return;
+  const compativeis = pacotes.filter(({ jogo: local }) => local.id_aplicativo_steam === jogo.id_aplicativo_steam
+      && /^(?:the )?witcher 3 wild hunt remastered$/.test(normalizarTextoDeBusca(local.titulo).replace(/[^a-z0-9]+/g, ' ').trim())
+      && local.plataformas.some((plataforma) => /^(?:pc(?: microsoft)?(?: windows)?|windows)$/.test(
+        normalizarTextoDeBusca(plataforma).replace(/[^a-z0-9]+/g, ' ').trim(),
+      )));
+  if (compativeis.length === 1) return compativeis[0];
+}
+
+export function plataformasDoJogo(jogo: JogoOnline) {
+  return jogo.plataformas.map((nome) => nome === 'PC (Microsoft Windows)' ? 'PC (Windows)' : nome).join(' · ')
+    || 'Plataforma não informada';
+}
+
+export function mensagemDaConsulta(erro: unknown) {
+  switch (erro) {
+    case 'busca_invalida': return 'Digite pelo menos duas letras ou números.';
+    case 'limite_requisicoes': return 'Muitas consultas em sequência. Aguarde um momento e tente novamente.';
+    case 'jogo_nao_encontrado': return 'Este jogo não foi encontrado no catálogo.';
+    default: return 'Não foi possível carregar o catálogo. Tente novamente em instantes.';
+  }
+}
+
+export function usePaginaDoCatalogo(ativa: boolean, termo = '', plataforma: number | null = null) {
+  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
+  const chave = JSON.stringify([termo, plataforma]);
+  const [estado, definirEstado] = useState<EstadoDaLista>();
+  const pedidoAtual = useRef<{ chave: string } | null>(null);
+
+  const consultar = useCallback(async (pagina: number) => {
+    if (!lerConexao() || pedidoAtual.current?.chave === chave) return;
+    const pedido = { chave };
+    pedidoAtual.current = pedido;
+    definirEstado((anterior) => ({ ...(pagina > 0 && anterior?.chave === chave ? anterior : listaVazia),
+      chave, carregando: true, erro: undefined }));
+    try {
+      const resultado = await invoke<Pagina>('listar_jogos_online', { termo, plataforma, pagina });
+      if (pedidoAtual.current !== pedido) return;
+      definirEstado((anterior) => {
+        const jogos = pagina > 0 && anterior?.chave === chave ? anterior.jogos : [];
+        const unicos = new Map(jogos.map((jogo) => [jogo.identificador, jogo]));
+        for (const jogo of resultado.jogos) unicos.set(jogo.identificador, jogo);
+        return { chave, jogos: [...unicos.values()], proxima_pagina: resultado.proxima_pagina, carregando: false,
+          quantidadeInicial: pagina === 0 ? unicos.size : anterior?.quantidadeInicial };
+      });
+    } catch (erro) {
+      if (pedidoAtual.current === pedido) definirEstado((anterior) => ({
+        ...(anterior?.chave === chave ? anterior : listaVazia), chave, carregando: false, erro,
+      }));
+    } finally {
+      if (pedidoAtual.current === pedido) pedidoAtual.current = null;
+    }
+  }, [chave, plataforma, termo]);
+
+  const atual = estado?.chave === chave ? estado : undefined;
+  useEffect(() => {
+    if (ativa && conectado && !atual) void consultar(0);
+  }, [ativa, conectado, consultar, atual]);
+
+  return {
+    conectado,
+    jogos: atual?.jogos ?? listaVazia.jogos,
+    primeiraPagina: atual?.jogos.slice(0, atual.quantidadeInicial ?? 0) ?? listaVazia.jogos,
+    carregando: atual?.carregando ?? conectado,
+    erro: atual?.erro,
+    temMais: atual?.proxima_pagina != null,
+    tentarNovamente: () => consultar(atual?.proxima_pagina ?? 0),
+    carregarMais: () => { if (atual?.proxima_pagina != null) void consultar(atual.proxima_pagina); },
+  };
+}
+
+export function CapaDoJogoOnline({ identificador }: { identificador: string }) {
+  const [url, definirUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!lerConexao()) return;
+    let ativa = true;
+    let urlCriada: string | undefined;
+    invoke<ArrayBuffer>('ler_capa_online', { identificador }).then((dados) => {
+      if (!ativa) return;
+      urlCriada = URL.createObjectURL(new Blob([dados], { type: 'image/jpeg' }));
+      definirUrl(urlCriada);
+    }).catch(() => undefined);
+    return () => {
+      ativa = false;
+      if (urlCriada) URL.revokeObjectURL(urlCriada);
+    };
+  }, [identificador]);
+
+  return url ? <img className="capa-catalogo-online" src={url} alt="" onError={() => definirUrl(null)} /> : null;
+}
