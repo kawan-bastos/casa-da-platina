@@ -11,7 +11,7 @@
 
 **Casa da Platina** é um projeto de aplicativo gratuito e de código aberto para acompanhar platinas e 100% de conquistas em jogos. A proposta é reunir guias, mapas interativos, checklists, alertas de perdíveis, vídeos e progresso pessoal em uma experiência única, sem anúncios, assinaturas ou recursos premium na versão oficial.
 
-> A v0.4.0 para Windows inclui uma **integração opcional e experimental com a Steam**. O catálogo local e o Modo Platina continuam disponíveis offline. A configuração do proxy é opcional e os fluxos da integração foram verificados com respostas simuladas. [Usar a integração Steam](#integração-steam-experimental) · [Testar o Modo Platina](#testar-um-guia-na-janela-do-windows)
+> A v0.5.0 para Windows inclui **mapas interativos offline**, com camadas, busca e progresso compartilhado com o Modo Platina. O Arquipélago do Âmbar traz duas regiões fictícias para experimentar. A integração com a Steam continua opcional e experimental, com fluxos verificados por respostas simuladas. [Testar o mapa](#testar-um-mapa-na-janela-do-windows) · [Usar a integração Steam](#integração-steam-experimental)
 
 ## Por que o projeto existe?
 
@@ -21,7 +21,7 @@ O foco é ajudar a concluir jogos, não construir uma rede social, ranking compe
 
 ## Funcionalidades planejadas
 
-- Mapas interativos com filtros e progresso local, quando houver recursos licenciados disponíveis.
+- Expansão do catálogo de mapas com conteúdo de jogos cuja licença possa ser verificada.
 - Curadoria de guias externos e vídeos incorporados por meios autorizados.
 - Atualização de pacotes na interface, backup e restauração do progresso local.
 - Infraestrutura para traduções da interface.
@@ -64,8 +64,8 @@ A prioridade é Windows. Linux e macOS poderão ser incorporados após validaç�
 - [x] `v0.2.0` — Catálogo e gerenciamento local de pacotes de jogos.
 - [x] `v0.3.0` — Modo Platina com roteiros, progresso local, alertas e controle de spoilers.
 - [x] `v0.4.0` — Integração opcional e experimental com Steam, validada com respostas simuladas.
-- [ ] `v0.5.0` — Motor de mapas interativos.
-- [ ] `v0.6.0` — Progresso integrado, backup e funcionamento offline.
+- [x] `v0.5.0` — Mapas offline com camadas, busca, progresso compartilhado e controle de spoilers.
+- [ ] `v0.6.0` — Backup, restauração e ampliação do funcionamento offline.
 - [ ] `v0.7.0` — Experiência, desempenho e acessibilidade.
 - [ ] `v0.8.0` — Ferramentas de contribuição e conteúdo adicional.
 - [ ] `v0.9.0` — Beta público e preparação de lançamento.
@@ -89,7 +89,7 @@ O Farol da Neblina serve para testar a ausência de mapa. A página informa que 
 
 ## Instalação
 
-O executável e o instalador da v0.4.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
+O executável e o instalador NSIS x64 da v0.5.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
 
 ## Integração Steam experimental
 
@@ -125,6 +125,7 @@ O catálogo começa vazio em uma instalação nova. Para experimentá-lo, use os
 
 | Pacote | Plataformas | Conteúdo adicional |
 | --- | --- | --- |
+| [Arquipélago do Âmbar](exemplos/pacotes/arquipelago-do-ambar.json) | PC | Mapa com duas regiões, três camadas e guia de platina |
 | [Estação dos Ventos](exemplos/pacotes/estacao-dos-ventos.json) | PC | Guia de platina com jogo base e DLC |
 | [Farol da Neblina](exemplos/pacotes/farol-da-neblina.json) | PC e Nintendo Switch | Nota e referência |
 | [Metrô da Aurora](exemplos/pacotes/metro-da-aurora.json) | PlayStation 5 | Nenhum |
@@ -135,7 +136,7 @@ O catálogo começa vazio em uma instalação nova. Para experimentá-lo, use os
 2. Aguarde a confirmação. O jogo aparece no catálogo e seu cartão abre a página com a descrição, as plataformas, o conteúdo e os dados do pacote.
 3. Para remover, abra a página do jogo, clique em **Remover pacote** e confirme na janela que aparece.
 
-Para experimentar a busca, digite `metro`. Após limpar a busca, filtre por **Nintendo Switch** para ver o Farol da Neblina. Com **Todas as plataformas**, selecione **Sem conteúdo adicional** para ver Metrô da Aurora ou **Guia de platina** para ver Estação dos Ventos.
+Para experimentar a busca, digite `metro`. Após limpar a busca, filtre por **Nintendo Switch** para ver o Farol da Neblina. Com **Todas as plataformas**, selecione **Sem conteúdo adicional** para ver Metrô da Aurora ou **Mapa interativo** para ver o Arquipélago do Âmbar. O filtro **Guia de platina** inclui Arquipélago do Âmbar e Estação dos Ventos.
 
 O aplicativo valida o pacote antes de gravá-lo. Arquivos inválidos e colisões de identificadores geram um aviso e preservam os jogos já instalados. Para trocar a versão de um pacote, remova a versão instalada e selecione o novo arquivo.
 
@@ -147,15 +148,16 @@ Copie um dos exemplos e salve sua versão como um arquivo `.json` em UTF-8 com a
 
 | Campo | Como preencher |
 | --- | --- |
-| `versao_esquema` | Use o número inteiro `1` para pacotes de catálogo, compatíveis com a v0.2.0, ou `2` para pacotes com guia. |
+| `versao_esquema` | Use `1` para catálogo, `2` para pacotes com guia ou `3` para pacotes com mapas. Os esquemas `1` e `2` continuam aceitos. |
 | `manifesto.identificador` | Escolha um identificador único e estável para o pacote, como `meu-projeto-jogo-exemplo`. |
 | `manifesto.versao_pacote` | Use uma versão semântica como `1.0.0` e incremente-a quando alterar o pacote. |
 | `manifesto.fonte` | Informe `nome` e `autoria`. O campo opcional `endereco` pode indicar a fonte original. |
 | `manifesto.licenca` | Informe o `identificador` da licença aplicável ao conteúdo distribuído. O campo opcional `endereco` pode indicar os termos da licença. |
 | `jogo` | Preencha `identificador`, `titulo`, `descricao` e `plataformas`. Use um identificador único para o jogo e liste uma ou mais plataformas sem repetição. |
-| `jogo.id_aplicativo_steam` | Campo opcional da v0.4.0 nos esquemas `1` e `2`. Informe o AppID do jogo correspondente na Steam como número inteiro de `1` a `4294967295`. Para jogos sem correspondência e para versões anteriores do aplicativo, omita o campo. |
+| `jogo.id_aplicativo_steam` | Campo opcional. Informe o AppID do jogo correspondente na Steam como número inteiro de `1` a `4294967295`. Para jogos sem correspondência, omita o campo. |
 | `conteudos` | Cada nota ou referência tem `identificador`, `tipo` (`nota` ou `referencia`), `titulo` e `texto`. Use `[]` quando o pacote não tiver notas nem referências. |
-| `guia` | Inclua este objeto apenas nos pacotes do esquema `2`. |
+| `guia` | Obrigatório no esquema `2` e opcional no esquema `3`. |
+| `mapas` e `arquivos_de_mapa` | Campos do esquema `3`. Inclua os mapas e suas imagens no mesmo JSON. |
 
 Use letras minúsculas de `a` a `z` e números nos identificadores do pacote, do jogo e dos conteúdos. Separe partes com hífens simples, como `jogo-exemplo`. Mantenha os mesmos identificadores ao revisar o mesmo pacote, jogo ou item de conteúdo. Dentro de um pacote, cada item de conteúdo precisa de um identificador diferente.
 
@@ -192,6 +194,44 @@ No Windows, a etapa atual, a preferência de spoilers e as marcações ficam em 
 7. Instale e abra **Metrô da Aurora**. O cartão mostra a plataforma e a indicação **Sem conteúdo adicional**. A página do jogo exibe os metadados do pacote do esquema `1`.
 8. Para conferir a validação, use uma cópia de teste do pacote e troque uma referência em `guia.etapas[0].conquistas` por `conquista-ausente`. Ao tentar instalar a cópia, confira a mensagem de referência desconhecida e confirme que os jogos instalados continuam disponíveis.
 
+### Criar um pacote com mapa
+
+Copie o Arquipélago do Âmbar, use o esquema `3` e escolha identificadores próprios para o pacote e o jogo. Para atualizar um pacote existente, mantenha os identificadores do jogo e dos itens já vinculados ao progresso. O JSON inteiro, com as imagens incorporadas, deve caber em 1 MiB. [Pacote de exemplo](exemplos/pacotes/arquipelago-do-ambar.json)
+
+| Campo | Como preencher |
+| --- | --- |
+| `mapas` | Inclua pelo menos um mapa com `identificador`, `titulo` e uma ou mais `regioes`. Os identificadores dos mapas são únicos no pacote. |
+| `mapa.camadas` | Declare as camadas usadas pelos marcadores. Cada uma tem `identificador` e `titulo`. |
+| `mapa.regioes` | Cada região tem `identificador`, `titulo`, `imagem`, `largura`, `altura` e uma lista opcional de `marcadores`. As dimensões são inteiros e devem coincidir com o PNG. |
+| `regiao.marcadores` | Cada ponto tem `identificador`, `titulo`, `texto`, `camada`, `x` e `y`. Use o identificador de uma camada desse mapa. Regiões e camadas têm identificadores únicos dentro do mapa, assim como os marcadores, inclusive entre regiões. |
+| `marcador.conquistas` e `marcador.itens` | Listas opcionais de identificadores existentes no `guia`. O marcador fica concluído quando todos os seus vínculos estão marcados. Pontos sem vínculos servem para consulta. |
+| `marcador.spoiler` | Objeto opcional com `revelar_na_etapa`, que referencia uma etapa do guia, e `texto`. O ponto inteiro, com seu título e detalhes, só entra na carta, na busca e nos filtros quando o modo permite. Uma camada aparece se tiver algum marcador permitido na região. |
+| `arquivos_de_mapa` | Registre cada PNG com `caminho` único no formato `mapas/nome-da-imagem.png` e `conteudo_base64` com os bytes em Base64. Use PNG estático de até 4.096 pixels por lado. O campo `imagem` da região referencia esse caminho interno. |
+
+O ponto `(0, 0)` fica no canto superior esquerdo do PNG. `x` cresce para a direita e `y` para baixo. Valores decimais são aceitos. A faixa vai de `0` até `largura` em `x` e de `0` até `altura` em `y`, com as bordas incluídas. Mantenha o PNG e os títulos públicos livres de detalhes que só devem aparecer como spoilers.
+
+Para incorporar o PNG da primeira região, ajuste `imagem`, `largura`, `altura` e as coordenadas no JSON da sua cópia. Use o PowerShell para preencher os bytes em Base64. O caminho em `arquivos_de_mapa[0].caminho` deve coincidir com `imagem`.
+
+```powershell
+$arquivoPacote = (Resolve-Path -LiteralPath '.\meu-pacote.json').Path
+$arquivoImagem = (Resolve-Path -LiteralPath '.\minha-regiao.png').Path
+$pacote = Get-Content -Raw -Encoding utf8 -LiteralPath $arquivoPacote | ConvertFrom-Json
+$pacote.arquivos_de_mapa[0].conteudo_base64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($arquivoImagem))
+$textoPacote = $pacote | ConvertTo-Json -Depth 50
+[IO.File]::WriteAllText($arquivoPacote, $textoPacote, [Text.UTF8Encoding]::new($false))
+```
+
+Instale a cópia com **Instalar pacote**. Confira se a região e os marcadores aparecem nos pontos esperados. Em uma cópia de teste, experimente um `x` negativo, um item de checklist inexistente ou um caminho de imagem fora do formato. A instalação deve exibir o erro e manter o catálogo disponível. Os testes automatizados cobrem essas condições, além de imagens inválidas e vínculos repetidos.
+
+### Testar um mapa na janela do Windows
+
+1. Em um catálogo de teste sem marcações para esse jogo, clique em **Instalar pacote** e escolha `exemplos\pacotes\arquipelago-do-ambar.json`. Abra **Arquipélago do Âmbar** e clique em **Abrir mapa**. A **Ilha da Enseada** começa com três marcadores. Use `+`, `−`, arraste a carta e experimente **Enquadrar região**. Desmarque **Coletas** para ocultar o cais e marque a camada novamente.
+2. Busque `cais`, abra **Cais da Enseada** e marque **Recolher o diário da rota no cais**. O ponto recebe **Concluído**. Limpe a busca e ative **Ocultar concluídos**. O cais sai da carta e da lista. No **Modo Platina**, clique em **Iniciar roteiro** e confira o diário marcado no checklist de **Vistoriar a enseada**.
+3. No roteiro, abra **Luz da Enseada** e marque a conquista como concluída. Com **Ocultar concluídos** ativo, só o **Mirante da Marola** deve restar na Enseada. Feche e reabra o aplicativo. Ao abrir o mapa, cais e farol devem aparecer concluídos. O filtro começa desmarcado e pode ser ativado novamente.
+4. Troque para **Ilha do Pontal**, selecione **Sem spoilers** e busque `cartografos`. A busca retorna zero marcadores. Selecione **Baseado no progresso**, consulte **Atravessar o canal** no roteiro e confira que o resultado continua oculto. Clique em **Salvar como etapa atual**. A mesma busca passa a mostrar **Refúgio dos Cartógrafos**, com a camada **Exploração** e o trecho de spoiler nos detalhes.
+5. Volte a salvar **Vistoriar a enseada** como etapa atual. Em **Completo**, o refúgio segue disponível. Em **Sem spoilers**, o refúgio, seus detalhes e a camada **Exploração** do Pontal ficam ocultos.
+6. Com o mapa já instalado, feche o aplicativo e abra o executável de produção sem conexão externa e com o Vite desligado. As duas cartas, a busca e as marcações devem continuar disponíveis. Instale ou abra o **Farol da Neblina** para conferir o aviso de jogo sem mapa e o acesso às notas e referências.
+
 ## Desenvolvimento no Windows
 
 ### Pré-requisitos
@@ -223,7 +263,7 @@ O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa d
 
 ### Executar os testes
 
-Na raiz do repositório, confira a formatação Rust e execute os testes do catálogo, do progresso local e da integração Steam. Os testes Steam usam dados fictícios e servidores HTTP locais simulados.
+Na raiz do repositório, confira a formatação Rust e execute os testes do catálogo, dos mapas, do progresso local e da integração Steam. Os testes Steam usam dados fictícios e servidores HTTP locais simulados.
 
 ```powershell
 cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
@@ -231,7 +271,7 @@ cargo test --manifest-path src-tauri/Cargo.toml --locked
 node --test .\testes\*.test.mjs
 ```
 
-Com as dependências Rust já no cache, você pode acrescentar `--offline` ao comando de testes. [Teste manual do Modo Platina](#testar-um-guia-na-janela-do-windows) · [Teste manual da Steam](#testar-a-integração-na-janela-do-windows)
+Com as dependências Rust já no cache, você pode acrescentar `--offline` ao comando de testes. [Teste manual de mapas](#testar-um-mapa-na-janela-do-windows) · [Teste manual do Modo Platina](#testar-um-guia-na-janela-do-windows) · [Teste manual da Steam](#testar-a-integração-na-janela-do-windows)
 
 ### Compilar para produção
 
@@ -243,18 +283,35 @@ O comando verifica os tipos com o TypeScript, compila a interface com o Vite e g
 
 ```powershell
 Get-Item .\src-tauri\target\release\casa-da-platina.exe
-Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.4.0_x64-setup.exe'
+Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.5.0_x64-setup.exe'
 ```
 
 Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O catálogo abre com o servidor do Vite desligado.
 
-### Verificação do motor de mapas
+### Verificação da v0.5.0
+
+Validação local em Windows x64 com Node.js `24.22.3`, pnpm `10.34.9` e Rust `1.100.1` (MSVC).
+
+| Verificação | Resultado |
+| --- | --- |
+| `pnpm.cmd install --frozen-lockfile --offline` | Instalação em uma pasta temporária limpa, usando o cache local indicado por `--store-dir`. |
+| `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` | Formatação Rust conferida. |
+| `cargo test --manifest-path src-tauri/Cargo.toml --locked --offline` | 50 testes passaram, incluindo instalação dos três esquemas, validação de coordenadas e vínculos, recuperação de imagens e persistência local. |
+| `node --test .\testes\*.test.mjs` | 33 testes passaram, incluindo conclusão de marcadores, modos de spoiler e a integração Steam simulada. |
+| `pnpm.cmd tauri build -- --locked` | TypeScript, Vite e Rust concluídos. Executável e instalador NSIS x64 v0.5.0 gerados. |
+| Verificação do pacote NSIS | Integridade conferida com 7-Zip. O executável extraído é x64 e tem versão `0.5.0`. A única diferença em relação ao executável do build é o marcador de tipo de pacote acrescentado pelo Tauri. A licença do Leaflet veio incluída e corresponde ao arquivo do repositório. |
+| Criação de pacote | Os comandos do PowerShell foram executados em uma cópia do exemplo. A imagem incorporada preservou os bytes PNG e o JSON ficou dentro do limite de tamanho. |
+| Janela nativa v0.5.0 | Uma compilação com perfil isolado abriu a página de jogo ainda sem o pacote instalado. A janela ficou minimizada antes da repetição da instalação pela interface. A instalação do pacote foi exercitada na suíte Rust e os testes nativos do motor e do progresso estão descritos abaixo. |
+
+#### Verificação do motor de mapas
 
 O Leaflet 1.9.4 usa `CRS.Simple` para alinhar os marcadores aos pixels de cada região e `ImageOverlay` para exibir o PNG recuperado do catálogo local pelo Tauri. O React controla as camadas, a busca e os detalhes. O motor é carregado ao abrir o mapa, com aproximadamente 45 kB de JavaScript comprimido no build medido. A distribuição inclui o aviso BSD-2-Clause. [Referência do Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html) · [Licença incluída](public/licencas/leaflet.txt)
 
 Em 30 de novembro de 2026, o executável compilado exibiu as duas cartas do Arquipélago do Âmbar em uma janela Windows de 1.000 × 680, com a rede externa da WebView bloqueada e o acesso ao aplicativo local preservado. A verificação incluiu zoom, arraste, camadas, troca de região e detalhes. No catálogo isolado, o Farol da Neblina mostrou o aviso de ausência de mapa. Uma cópia com a imagem inválida manteve os marcadores disponíveis e exibiu uma opção de nova tentativa.
 
 A verificação de desempenho usou uma cópia do Arquipélago do Âmbar com 1.200 marcadores distribuídos em três camadas na Ilha da Enseada. O zoom e o arraste responderam sem travamento perceptível durante a verificação manual. A busca por `Marco 1200` reduziu a lista a um resultado. No enquadramento inicial, os pontos próximos se sobrepuseram. A observação foi visual, sem medição de quadros por segundo ou uso de memória.
+
+Em outro perfil de teste, marcar o diário no mapa atualizou o checklist. Marcar a conquista no roteiro atualizou o mapa e o filtro **Ocultar concluídos**. Os três modos de spoiler foram exercitados na janela nativa. Apenas consultar a etapa seguinte manteve o refúgio oculto. Salvar a etapa liberou o ponto, a camada, a busca e os detalhes. Após fechar e reabrir o aplicativo, as duas marcações, a etapa e o modo de spoilers foram conferidos no SQLite desse perfil.
 
 ### Verificação da v0.4.0
 
