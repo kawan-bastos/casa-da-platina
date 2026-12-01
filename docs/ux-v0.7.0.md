@@ -49,9 +49,42 @@ A ilustração orientou a posição da busca, do resumo, dos filtros e da pagina
 - A lista usou três colunas na janela de 1.340 × 792 e uma na área emulada de 620 × 540, sem rolagem horizontal. Com a preferência emulada de movimento reduzido, a tela permaneceu estática.
 - Passaram 37 testes de Node.js, 70 testes de Rust, a formatação Rust, a checagem TypeScript e a compilação Tauri de produção sem instalador.
 
+## Catálogo automático e jornada da v0.7.0
+
+**Escopo revisado em 1 de dezembro de 2026.** O aplicativo Windows abre em **Início**. Em um perfil limpo com internet, jogos reais já aparecem para explorar. O serviço do Catálogo atende o aplicativo com credenciais da aplicação. O jogador pode navegar, buscar e abrir um jogo sem conta no provedor, configuração de chaves ou importação de arquivos.
+
+| Tela | Critério de aceitação |
+| --- | --- |
+| Início | Mostrar jogos do catálogo automaticamente e destacar guias publicados pela Casa da Platina. Usar **Jogos populares** somente depois de verificar uma métrica adequada e atual. Com uma seleção editorial de jogos reais, usar **Jogos selecionados**. Manter os atalhos e a retomada com o progresso disponível. |
+| Catálogo de jogos | Abrir com uma primeira lista e carregar mais jogos durante a navegação. Aplicar busca por título e filtros de plataforma à mesma listagem. Informar carregamento, falta de conexão, falha do serviço e busca sem resultados com linguagem voltada ao jogador. Usar **Fontes** na página do jogo para a atribuição em local fixo e visível, conforme os termos aplicáveis. |
+| Página do jogo | Abrir o mesmo endereço e a mesma edição pelo Início, pela lista, pela busca ou por um guia em destaque. Exibir a plataforma e validar a referência externa antes de associar conquistas ou guias. Mostrar as definições Steam de The Witcher 3 para PC sem vínculo de perfil. Usar os títulos disponíveis na busca que já encontra conquistas, respeitando o controle de spoilers. As definições, as marcações manuais e os desbloqueios importados têm fontes e estados próprios. |
+| Guias de Platina | Listar e destacar guias publicados, vinculados a um jogo existente. Abrir o guia pela página desse jogo. Mostrar **Guia em criação** quando houver trabalho em andamento registrado e **Guia ainda indisponível** nos demais casos. Validar uma seção interna de The Witcher 3 e um segundo jogo sem guia publicado. Um link com indicação de abertura externa dá acesso à fonte enquanto a seção interna estiver pendente. |
+| Dados locais | Abrir offline os pacotes, guias disponíveis no dispositivo e o progresso salvo, conforme os dados existentes. Informar o que depende da conexão. Preservar marcações, etapas, preferências de spoilers, backups e importações Steam. Manter instalação, atualização e remoção de pacotes no fluxo de manutenção. |
+
+### Identidade, serviço e popularidade
+
+O protótipo (`68e0669`) oferece busca, leitura de detalhes e capas opcionais por um serviço local. A tela Início ainda lê somente pacotes instalados. O Catálogo abre a busca online em uma seção separada e tem dois caminhos de detalhes. O cliente Rust aponta para `127.0.0.1:47831`. Esses componentes podem ser reaproveitados no próximo marco com uma primeira lista automática, navegação por páginas e um único fluxo de busca e filtros. [Serviço de desenvolvimento](../proxy-igdb/servidor-igdb.mjs) · [Cliente nativo](../src-tauri/src/catalogo_online.rs) · [Navegação atual](../src/principal.tsx)
+
+Usar a família de rotas `#/jogos/<identificador>` para a página comum. Resolver identificadores dos pacotes e dos links do protótipo para essa página por vínculos verificados de edição e plataforma. Manter o identificador local existente de cada jogo associado como chave de progresso e backup. Usar um identificador estável para cada nova edição e conservar o vínculo com o ID do provedor. Se dois registros forem ambíguos, preservar os dados de ambos até confirmar a associação. O fluxo de aceite deve abrir links antigos e conferir as marcações e preferências depois de reabrir o app e restaurar um backup compatível. [Regras dos pacotes](../src-tauri/src/pacotes.rs) · [Progresso local](../src-tauri/src/progresso_local.rs) · [Backup](../src-tauri/src/backup_local.rs)
+
+O loopback atende ao desenvolvimento. Para a versão do jogador, configurar no build o endereço HTTPS de um serviço acessível com credenciais mantidas do lado do serviço. A primeira abertura deve funcionar em outra máquina ou perfil sem configuração de integração. O ambiente de teste pode usar o serviço local com respostas simuladas ou com credenciais autorizadas. A publicação de um serviço externo depende de autorização.
+
+A FAQ da IGDB admite cache local. O acordo da Twitch exige caminho claro até a fonte, atualização dos dados e retirada nos casos previstos. Para o piloto, manter dados do provedor em memória com prazo limitado, exibir somente capas com uso autorizado e conservar o progresso salvo localmente. Antes de persistir metadados ou imagens para uso offline, conferir os prazos e as regras aplicáveis ao serviço e à distribuição. [Autenticação e limites da IGDB](https://api-docs.igdb.com/#getting-started) · [FAQ da IGDB](https://api-docs.igdb.com/#faq) · [Termos da Twitch](https://legal.twitch.com/legal/developer-agreement)
+
+O PopScore da IGDB documenta visitas às páginas dos jogos e pico de jogadores da Steam em 24 horas, entre outros sinais. Para a primeira seleção multiplataforma, usar visitas às páginas da IGDB se a resposta autenticada confirmar o tipo da métrica, a data de cálculo e a correspondência entre `game_id` e as edições exibidas. Atribuir a métrica em **Fontes** e informar sua base ao lado do título da seção. Se a origem, a data ou a cobertura forem insuficientes, usar **Jogos selecionados** para uma seleção editorial de títulos reais que o catálogo possa resolver. [PopScore e endpoints de popularidade](https://api-docs.igdb.com/#popscore)
+
+### Marcos e aceite no Windows
+
+1. **Escopo e viabilidade.** Registrar os critérios, conferir as fontes, o provedor, as chaves de identidade e os bloqueios. Revisar antes de implementar a primeira lista.
+2. **Catálogo automático.** Partir de perfil limpo, sem pacotes instalados. Abrir Início, conferir jogos visíveis, navegar e carregar mais jogos no Catálogo, filtrar por plataforma e buscar The Witcher 3. Verificar que cada caminho abre a mesma página da edição validada.
+3. **Conquistas e guias.** Integrar as definições Steam e publicar o guia em mudanças separadas para revisão. Abrir The Witcher 3 sem perfil Steam e checar a busca e a marcação manual. Abrir o guia pelo jogo e o destaque pelo Início. Usar Portal 2 como segundo jogo, com **Guia ainda indisponível**. Simular indisponibilidade de rede, reiniciar e retomar o progresso salvo e o conteúdo que estiver no dispositivo.
+4. **Acabamento e verificação.** Aplicar as referências aprovadas de Início e Guias com grafite, prata e ciano reservado a ações e estados. Revisar as demais telas afetadas pela jornada e seguir a aprovação das referências para as abas restantes. Conferir foco, teclado, contraste, janela menor, movimento reduzido, estados de rede e tempos comparáveis com a linha de base. Rodar os testes e compilar para Windows. As ferramentas para criar, revisar e publicar mais guias ficam na v0.8.0.
+
+Cada mudança fica em um commit local para revisão. A próxima começa após a aprovação da anterior.
+
 ## Piloto do Catálogo com The Witcher 3
 
-**Avaliação em 1 de dezembro de 2026.** Uma busca no Catálogo do Windows deve levar à página do jogo, às definições de conquistas da Steam e a uma pequena seção de guia dentro do aplicativo, sem importação manual de pacotes.
+**Avaliação em 1 de dezembro de 2026.** The Witcher 3 valida a descoberta automática, a busca, a seleção da edição, as conquistas e uma seção de guia dentro do aplicativo.
 
 ### Edição e identificadores
 
@@ -59,6 +92,7 @@ A ilustração orientou a posição da busca, do resumo, dos filtros e da pagina
 | --- | --- | --- |
 | IGDB | `1942`, The Witcher 3: Wild Hunt (2015) | A documentação da API usa esse ID para o jogo original. O registro público de Remastered (2026) tem o slug `the-witcher-3-wild-hunt-remastered`. O seu ID numérico e a associação com a Steam ainda dependem da consulta autenticada. [Exemplo oficial do ID 1942](https://api-docs.igdb.com/#expander) · [Registro público de Remastered](https://www.igdb.com/games/the-witcher-3-wild-hunt-remastered) |
 | Steam | AppID `292030`, The Witcher 3: Wild Hunt — Remastered no PC | A loja e a Comunidade Steam usam esse AppID. A CD PROJEKT RED confirma a atualização para Remastered na Steam e a inclusão das duas expansões. Usar o AppID para consultar conquistas mesmo quando a busca partir do título original, sem depender da instalação do jogo. [Loja Steam](https://store.steampowered.com/app/292030/) · [Conquistas públicas](https://steamcommunity.com/achievements/292030) · [Comunicado de lançamento](https://www.thewitcher.com/us/en/news/52054/the-witcher-3-the-wild-hunt-remastered-is-available-now) |
+| Portal 2 | AppID `620` para PC. Registro público IGDB `portal-2`. | Segundo jogo para verificar navegação e estado sem guia publicado. A associação autenticada do ID numérico da IGDB fica pendente junto com a do piloto. [Loja Steam](https://store.steampowered.com/app/620/Portal_2/) · [Registro público na IGDB](https://www.igdb.com/games/portal-2) |
 
 A busca deve reconhecer **The Witcher 3: Wild Hunt** e preferir o resultado Remastered para PC quando a resposta confirmar a associação com o AppID. Confirmar a associação por metadados de referência externa do provedor ou pelo endereço oficial da loja, com plataforma compatível. O título semelhante, por si só, é insuficiente para unir uma expansão, o jogo original, uma edição completa ou um registro de console ao piloto. [Campos de Game e External Game](https://api-docs.igdb.com/#external-game)
 
@@ -68,7 +102,7 @@ A busca deve reconhecer **The Witcher 3: Wild Hunt** e preferir o resultado Rema
 - Reusar os padrões do proxy Node.js e da comunicação nativa para uma operação de busca restrita em execução local. Solicitar nome, slug, tipo de jogo, edição quando informada, plataformas e `cover.image_id`. Habilitar a capa fornecida pelo provedor conforme os direitos aplicáveis àquele uso, com estado sem capa quando o campo ou a autorização estiverem ausentes. A IGDB documenta a entrega pelo seu domínio de imagens, recomenda o proxy para aplicações com WebView e fixa 4 requisições por segundo e até 8 em aberto. Proteger o token e o segredo no processo local do serviço e manter a atribuição à IGDB visível junto aos dados. [Solicitações e limites](https://api-docs.igdb.com/#requests) · [Proxy](https://api-docs.igdb.com/#cors-proxy) · [Imagens](https://api-docs.igdb.com/#images)
 - A FAQ da IGDB admite cache local, enquanto os termos gerais da Twitch condicionam armazenamento, atualização, atribuição e exclusão de dados. A proposta inicial é manter metadados e capas de terceiros em memória, com prazo limitado à sessão e às regras aplicáveis. A persistência desses dados depende de confirmar a permissão aplicável à operação e separar sua retenção da do progresso do jogador. [FAQ da IGDB](https://api-docs.igdb.com/#faq) · [Contrato de desenvolvedor da Twitch, seções VI, VII, IX e Anexo 1](https://legal.twitch.com/en/legal/developer-agreement/)
 
-#### Testar a busca no Windows
+#### Testar o protótipo do serviço no Windows
 
 Na raiz do projeto, abra um PowerShell para o serviço local. Informe as credenciais da aplicação Twitch pelos prompts. O serviço escuta em `127.0.0.1:47831` e utiliza o token somente em memória.
 
@@ -99,17 +133,21 @@ A prévia local dos detalhes usa a arte publicada pela CD PROJEKT RED no anúnci
 
 ### Sondagens ao vivo
 
-Requisições feitas com `fetch` do Node.js, por HTTPS e sem chave, token ou SteamID de jogador.
+Requisições feitas com `fetch` do Node.js, por HTTPS e sem chave, token ou SteamID de jogador. As variáveis de credenciais da IGDB e da Steam estavam ausentes no processo, no usuário e no sistema. Os sites públicos da IGDB, da Steam e da CD PROJEKT RED forneceram referências para identificar os jogos, sem validar a associação devolvida pela API autenticada.
 
 | Consulta | Resultado observado |
 | --- | --- |
 | `POST https://api.igdb.com/v4/games`, busca por `The Witcher 3` | HTTP `401`. Faltam o Client ID e o segredo de uma aplicação Twitch confidencial para obter o token e verificar a resposta autenticada. |
+| `POST /v4/games`, lista inicial e filtro pelos slugs de Remastered e Portal 2 | HTTP `401` nas duas chamadas. A primeira página real, seus identificadores e as referências de plataforma e loja dependem das credenciais da aplicação. |
+| `POST /v4/popularity_types` e `POST /v4/popularity_primitives` | HTTP `401` em ambos. O contrato documenta o sinal, e a classificação real fica pendente de confirmação do tipo e da série com dados autenticados. |
 | `GET https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid=292030&l=brazilian` | HTTP `400` sem chave. A documentação exige chave e o processo de teste estava sem `CASA_DA_PLATINA_STEAM_CHAVE`. A resposta com a chave registrada para a aplicação permanece pendente. |
 | `GET https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=292030` | HTTP `200`. A resposta trouxe 78 entradas agregadas com `name` e `percent` na amostra inspecionada. Esse retorno serve para confirmar estatísticas públicas e deixa títulos localizados, descrições e desbloqueios individuais para as respectivas fontes. |
 
+O serviço HTTPS da versão do jogador ainda precisa ser definido e testado em um perfil limpo. Os testes simulados permitem revisar o fluxo enquanto a configuração autorizada do serviço e a validação ao vivo estiverem pendentes.
+
 ### Guia curto e comportamento local
 
-O primeiro checklist proposto cobre **Conferir a carta de Gwent de Zoltan Chivay**, no Remastered 5.02 para PC. A nota oficial em português vincula essa carta à Árvore do Enforcado, em Velen, e descreve a correção na versão 5.02. O teste dentro do jogo fica pendente para confirmar o fluxo em um save compatível. [Notas oficiais da versão 5.02](https://www.thewitcher.com/br/pt-br/news/52181/o-patch-5-02-de-the-witcher-3-wild-hunt-remastered-ja-esta-disponivel) · [Publicação para o AppID 292030](https://store.steampowered.com/news/app/292030/view/680768104678031438)
+O primeiro checklist proposto cobre **Conferir a carta de Gwent de Zoltan Chivay**, no Remastered 5.02 para PC. A nota oficial em português confirma a localização embaixo da Árvore do Enforcado, em Velen, e descreve a correção na versão 5.02. Para publicar a seção interna, conferir o fluxo dentro do jogo com um save compatível em que a carta esteja ausente e revisar a redação e a procedência do conteúdo. Enquanto essa verificação estiver pendente, a nota oficial pode servir como link externo de referência. [Notas oficiais da versão 5.02](https://www.thewitcher.com/br/pt-br/news/52181/o-patch-5-02-de-the-witcher-3-wild-hunt-remastered-ja-esta-disponivel) · [Publicação para o AppID 292030](https://store.steampowered.com/news/app/292030/view/680768104678031438)
 
 A redação pode ser própria e curta. Confira se a carta já aparece na sua coleção. Se estiver faltando na edição indicada, procure junto à Árvore do Enforcado em Velen. Marque o item na Casa da Platina ao confirmar a carta na coleção. O piloto cobre essa carta, com fonte e versão à vista. As diretrizes do estúdio restringem a incorporação de conteúdo de fãs em produtos de terceiros. Usar a nota como referência para os fatos, com atribuição e aviso de independência, e manter cartas ilustradas, mapas, imagens extraídas e textos de terceiros fora do pacote do guia. [Diretrizes de conteúdo de fãs, seção 2](https://www.cdprojektred.com/pt-br/fan-content)
 
