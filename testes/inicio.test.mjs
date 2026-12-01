@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test as testar } from 'node:test';
 import { buscarNoInicio } from '../src/busca.ts';
-import { resumirJornadas, resumirProgressoDoGuia } from '../src/dados-do-inicio.ts';
+import { percentualDoProgresso, resumirJornadas, resumirProgressoDoGuia } from '../src/dados-do-inicio.ts';
 
 const arquipelago = JSON.parse(readFileSync(new URL('../exemplos/pacotes/arquipelago-do-ambar.json', import.meta.url), 'utf8'));
 // Exercita o painel com um checklist vinculado à conquista.
@@ -22,7 +22,10 @@ testar('ignora marcações e etapas de versões anteriores ausentes do guia atua
   const resumo = resumirJornadas([arquipelago], [{
     ...semMarcacoes, etapa_atual: 'etapa-retirada', conquistas_concluidas: ['conquista-retirada'], itens_concluidos: ['item-retirado'],
   }]);
-  assert.deepEqual(resumo, { guiasConcluidos: 0, emAndamento: [], pendentes: [] });
+  assert.equal(resumo.guiasConcluidos, 0);
+  assert.deepEqual(resumo.emAndamento, []);
+  assert.deepEqual(resumo.pendentes, []);
+  assert.deepEqual(resumo.porJogo.get(arquipelago.jogo.identificador), { marcados: 0, total: 3 });
 });
 
 testar('mantém conquistas e checklists independentes e reconhece o fim do guia', () => {
@@ -30,7 +33,7 @@ testar('mantém conquistas e checklists independentes e reconhece o fim do guia'
     ...semMarcacoes, etapa_atual: 'atravessar-o-canal', itens_concluidos: ['diario-da-rota'],
   }]);
   assert.equal(emCurso.guiasConcluidos, 0);
-  assert.equal(emCurso.emAndamento[0].conquistasMarcadas, 0);
+  assert.equal(percentualDoProgresso(emCurso.emAndamento[0].objetivos), 33);
   assert.equal(emCurso.emAndamento[0].etapa.titulo, 'Atravessar o canal');
   assert.equal(emCurso.pendentes[0].conquista.titulo, 'Luz da Enseada');
   assert.equal(emCurso.pendentes[0].itensMarcados, 1);
@@ -39,7 +42,15 @@ testar('mantém conquistas e checklists independentes e reconhece o fim do guia'
     ...semMarcacoes, etapa_atual: 'atravessar-o-canal',
     itens_concluidos: ['diario-da-rota', 'boia-de-sinalizacao'], conquistas_concluidas: ['luz-da-enseada'],
   }]);
-  assert.deepEqual(concluido, { guiasConcluidos: 1, emAndamento: [], pendentes: [] });
+  assert.equal(concluido.guiasConcluidos, 1);
+  assert.deepEqual(concluido.emAndamento, []);
+  assert.deepEqual(concluido.pendentes, []);
+  assert.equal(percentualDoProgresso(concluido.porJogo.get(arquipelago.jogo.identificador)), 100);
+});
+
+testar('deixa a barra ausente sem objetivos e reserva 100% para a conclusão', () => {
+  assert.equal(percentualDoProgresso({ marcados: 0, total: 0 }), null);
+  assert.equal(percentualDoProgresso({ marcados: 199, total: 200 }), 99);
 });
 
 testar('classifica o guia pelo progresso manual válido, mesmo sem etapa salva', () => {

@@ -10,6 +10,7 @@ export type JogoOnline = {
   edicao: string | null;
   plataformas: string[];
   id_capa: string | null;
+  id_arte: string | null;
   id_aplicativo_steam: number | null;
   slug: string | null;
 };
@@ -106,13 +107,33 @@ export function usePaginaDoCatalogo(ativa: boolean, termo = '', plataforma: numb
   };
 }
 
-export function CapaDoJogoOnline({ identificador }: { identificador: string }) {
+const imagensEmAndamento = new Map<string, Promise<ArrayBuffer>>();
+
+function baixarImagem(identificador: string, panoramica: boolean) {
+  const chave = `${panoramica}:${identificador}`;
+  const pendente = imagensEmAndamento.get(chave);
+  if (pendente) return pendente;
+  const consulta = invoke<ArrayBuffer>('ler_capa_online', { identificador, panoramica })
+    .finally(() => imagensEmAndamento.delete(chave));
+  imagensEmAndamento.set(chave, consulta);
+  return consulta;
+}
+
+export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online', panoramica = false, alternativa }: {
+  identificador: string;
+  classe?: string;
+  panoramica?: boolean;
+  alternativa?: string | null;
+}) {
   const [url, definirUrl] = useState<string | null>(null);
   useEffect(() => {
     if (!lerConexao()) return;
     let ativa = true;
     let urlCriada: string | undefined;
-    invoke<ArrayBuffer>('ler_capa_online', { identificador }).then((dados) => {
+    baixarImagem(identificador, panoramica).catch((erro) => {
+      if (ativa && alternativa) return baixarImagem(alternativa, false);
+      throw erro;
+    }).then((dados) => {
       if (!ativa) return;
       urlCriada = URL.createObjectURL(new Blob([dados], { type: 'image/jpeg' }));
       definirUrl(urlCriada);
@@ -121,7 +142,7 @@ export function CapaDoJogoOnline({ identificador }: { identificador: string }) {
       ativa = false;
       if (urlCriada) URL.revokeObjectURL(urlCriada);
     };
-  }, [identificador]);
+  }, [identificador, panoramica, alternativa]);
 
-  return url ? <img className="capa-catalogo-online" src={url} alt="" onError={() => definirUrl(null)} /> : null;
+  return url ? <img className={classe} src={url} alt="" decoding="async" onError={() => definirUrl(null)} /> : null;
 }

@@ -28,6 +28,8 @@ As duas capas retratam Arquipélago do Âmbar e Estação dos Ventos, jogos fict
 
 O resumo usa conquistas e checklists marcados pelo jogador nos pacotes instalados. Um guia conta como concluído quando tem objetivos e todos os seus itens e conquistas estão marcados. As barras nas próximas conquistas contam somente itens de checklists vinculados, com a unidade indicada junto à barra. O Início utiliza os títulos públicos das conquistas na busca e deixa as revelações dos pacotes sob o controle de spoilers no guia.
 
+No catálogo automático, o destaque usa a arte panorâmica da edição como fundo, com uma camada escura sobre a área do título. Os cartões preferem a capa e exibem a arte panorâmica quando a capa estiver ausente. O serviço só envia imagens quando `CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS` está habilitada para uso autorizado. Em **Continue de onde parou** e nos cartões com guia, o percentual representa as conquistas e os itens de checklist marcados no guia. Jogos sem guia disponível exibem essa situação. A prévia Windows usa respostas simuladas e imagens públicas da Steam fora dos arquivos do aplicativo. [Arte e tamanhos da IGDB](https://api-docs.igdb.com/#images)
+
 ### Verificação do Início no Windows
 
 - A compilação de produção em perfil isolado abriu com o catálogo vazio e exibiu a ação de instalar um pacote. Com os dois pacotes de exemplo e as etapas salvas no perfil de teste, a tela mostrou dois jogos instalados e em progresso, os guias e suas conquistas pendentes.

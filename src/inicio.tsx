@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { buscarNoInicio } from './busca';
-import { resumirJornadas, type EstadoCatalogo, type ObjetivoPendente } from './dados-do-inicio';
+import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ObjetivoPendente, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoJogo,
   caminhoDoProgressoInicial, type DestinoDoJogo } from './destinos-do-inicio';
 import { acompanharConexao, caminhoDaSteam, lerConexao } from './integracao-steam';
-import { CapaDoJogoOnline, caminhoDoJogoOnline, mensagemDaConsulta, plataformasDoJogo, type usePaginaDoCatalogo } from './jogos-do-catalogo';
+import { CapaDoJogoOnline, caminhoDoJogoOnline, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo,
+  type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import trofeuPlatina from './recursos/trofeu-platina.png';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
@@ -165,6 +166,24 @@ export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false }:
   );
 }
 
+function BarraDoInicio({ progresso, rotulo }: { progresso: ProgressoMedido; rotulo: string }) {
+  const percentual = percentualDoProgresso(progresso);
+  if (percentual === null) return null;
+  return (
+    <span className="linha-progresso-inicio">
+      <progress value={progresso.marcados} max={progresso.total} aria-label={rotulo}
+        aria-valuetext={`${percentual}%, ${progresso.marcados} de ${progresso.total}`} />
+      <strong aria-hidden="true">{percentual}%</strong>
+    </span>
+  );
+}
+
+function ArteDoDestaque({ jogo, classe }: { jogo: JogoOnline; classe: string }) {
+  const arte = jogo.id_arte ?? jogo.id_capa;
+  return arte && <CapaDoJogoOnline key={arte} identificador={arte} classe={classe}
+    panoramica={Boolean(jogo.id_arte)} alternativa={jogo.id_arte ? jogo.id_capa : undefined} />;
+}
+
 function MetaDoInicio({ objetivo }: { objetivo: ObjetivoPendente }) {
   const { pacote, conquista, itensMarcados, totalDeItens } = objetivo;
   return (
@@ -176,7 +195,7 @@ function MetaDoInicio({ objetivo }: { objetivo: ObjetivoPendente }) {
           <small className="descricao-meta-inicio">{conquista.texto}</small>
           {totalDeItens > 0 && (
             <span className="barra-meta-inicio">
-              <progress value={itensMarcados} max={totalDeItens} aria-label={`Itens vinculados a ${conquista.titulo}`} />
+              <BarraDoInicio progresso={{ marcados: itensMarcados, total: totalDeItens }} rotulo={`Itens vinculados a ${conquista.titulo}`} />
               <small>Itens vinculados · {itensMarcados} de {totalDeItens}</small>
             </span>
           )}
@@ -204,6 +223,14 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   const resumo = useMemo(() => guias.length && jornadas?.tipo === 'pronto'
     ? resumirJornadas(guias, jornadas.progressos) : resumoVazio, [guias, jornadas]);
   const [destaqueDoCatalogo, ...outrosJogos] = selecao.primeiraPagina;
+  const edicoesPorPacote = new Map<string, JogoOnline>();
+  const pacotesPorEdicao = new Map<number, Pacote>();
+  for (const jogo of selecao.primeiraPagina) {
+    const pacote = pacoteDaEdicao(jogo, pacotes);
+    if (!pacote) continue;
+    edicoesPorPacote.set(pacote.jogo.identificador, jogo);
+    pacotesPorEdicao.set(jogo.identificador, pacote);
+  }
   const destaque = destaqueDoCatalogo ? undefined : (guias[0] ?? ordenados[0]);
   const pacotesCarregados = catalogo.estado === 'pronto';
   const progressoDisponivel = pacotesCarregados && (guias.length === 0 || jornadas?.tipo === 'pronto');
@@ -247,27 +274,8 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
                   <a className="botao botao-principal" href={caminhoDoCatalogo}>Abrir catálogo<Icone nome="avancar" /></a>
                 )}
             </div>
-            {destaqueDoCatalogo?.id_capa && <CapaDoJogoOnline key={destaqueDoCatalogo.id_capa} identificador={destaqueDoCatalogo.id_capa} />}
+            {destaqueDoCatalogo && <ArteDoDestaque jogo={destaqueDoCatalogo} classe="arte-de-fundo-inicio" />}
           </section>
-
-          {outrosJogos.length > 0 && (
-            <section className="secao-inicio" aria-labelledby="titulo-jogos-selecionados">
-              <header className="titulo-secao-inicio">
-                <h2 id="titulo-jogos-selecionados">Jogos selecionados</h2>
-                <a className="ligacao-inicio" href={caminhoDoCatalogo}>Ver catálogo <Icone nome="avancar" /></a>
-              </header>
-              <ul className="jogos-selecionados-inicio">
-                {outrosJogos.map((jogo) => (
-                  <li key={jogo.identificador}>
-                    <a href={caminhoDoJogoOnline(jogo.identificador)}>
-                      <strong>{jogo.titulo}</strong>
-                      <small>{plataformasDoJogo(jogo)}</small>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
 
           <nav className="atalhos-inicio" aria-label="Atalhos">
             {atalhosDeConteudo.map(({ icone, titulo, descricao, filtro, secao }) => {
@@ -290,18 +298,21 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
             </header>
             {resumo.emAndamento.length > 0 ? (
               <ul className="jornadas-inicio" id="jornadas-inicio">
-                {resumo.emAndamento.slice(0, mostrarJornadas ? undefined : 1).map(({ pacote, etapa, conquistasMarcadas, totalDeConquistas }) => {
+                {resumo.emAndamento.slice(0, mostrarJornadas ? undefined : 1).map(({ pacote, etapa, objetivos }) => {
                   const capa = classeDaCapa(pacote.jogo.identificador);
+                  const edicao = edicoesPorPacote.get(pacote.jogo.identificador);
                   return (
                     <li key={pacote.jogo.identificador} className={capa || undefined}>
-                      {capa && <span className="miniatura-inicio" aria-hidden="true" />}
-                      <div>
+                      {edicao?.id_capa ? <CapaDoJogoOnline identificador={edicao.id_capa} classe="miniatura-inicio" />
+                        : capa && <span className="miniatura-inicio" aria-hidden="true" />}
+                      {edicao && <ArteDoDestaque jogo={edicao} classe="fundo-da-jornada-inicio" />}
+                      <div className="texto-da-jornada-inicio">
                         <h3>{pacote.jogo.titulo}</h3>
                         {etapa && <p>{etapa.titulo}</p>}
-                        {totalDeConquistas > 0 && (
+                        {objetivos.total > 0 && (
                           <div className="barra-jornada-inicio">
-                            <progress value={conquistasMarcadas} max={totalDeConquistas} aria-label={`Conquistas marcadas em ${pacote.jogo.titulo}`} />
-                            <small>Conquistas · {conquistasMarcadas} de {totalDeConquistas}</small>
+                            <small>Progresso do guia</small>
+                            <BarraDoInicio progresso={objetivos} rotulo={`Progresso do guia de ${pacote.jogo.titulo}`} />
                           </div>
                         )}
                       </div>
@@ -316,20 +327,56 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
               : progressoDisponivel ? 'Salve uma etapa em um guia para retomá-la aqui.' : 'O progresso está indisponível.'}</p>}
           </section>
 
+          {outrosJogos.length > 0 && (
+            <section className="secao-inicio" aria-labelledby="titulo-jogos-selecionados">
+              <header className="titulo-secao-inicio">
+                <h2 id="titulo-jogos-selecionados">Jogos selecionados</h2>
+                <a className="ligacao-inicio" href={caminhoDoCatalogo}>Ver catálogo <Icone nome="avancar" /></a>
+              </header>
+              <ul className="jogos-selecionados-inicio">
+                {outrosJogos.map((jogo) => {
+                  const pacote = pacotesPorEdicao.get(jogo.identificador);
+                  const progresso = pacote && resumo.porJogo.get(pacote.jogo.identificador);
+                  const imagem = jogo.id_capa ?? jogo.id_arte;
+                  return (
+                    <li key={jogo.identificador}>
+                      <a className="cartao-ilustrado-inicio" href={caminhoDoJogoOnline(jogo.identificador)}>
+                        {imagem && <CapaDoJogoOnline identificador={imagem} classe="capa-do-cartao-inicio" panoramica={!jogo.id_capa} />}
+                        <span className="legenda-do-cartao-inicio">
+                          <strong>{jogo.titulo}</strong>
+                          {progresso?.total ? <BarraDoInicio progresso={progresso} rotulo={`Progresso do guia de ${jogo.titulo}`} />
+                            : <small>{pacote?.guia ? 'Guia no dispositivo' : 'Guia indisponível'}</small>}
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
           {guias.length > 0 && <section className="secao-inicio" aria-labelledby="titulo-guias-inicio">
             <header className="titulo-secao-inicio">
               <h2 id="titulo-guias-inicio">Seus guias</h2>
               <a className="ligacao-inicio" href={caminhoDoCatalogoFiltrado('guia')}>Ver todos <Icone nome="avancar" /></a>
             </header>
             <ul className="guias-inicio">
-              {guias.slice(0, 6).map(({ jogo }) => (
-                <li key={jogo.identificador}>
-                  <a className={classeDaCapa(jogo.identificador) || undefined}
-                    href={caminhoDoJogo(jogo.identificador, { secao: 'roteiro' })}>
-                    <strong>{jogo.titulo}</strong>
-                  </a>
-                </li>
-              ))}
+              {guias.slice(0, 6).map(({ jogo }) => {
+                const progresso = resumo.porJogo.get(jogo.identificador);
+                const capa = edicoesPorPacote.get(jogo.identificador)?.id_capa;
+                return (
+                  <li key={jogo.identificador}>
+                    <a className={`cartao-ilustrado-inicio ${classeDaCapa(jogo.identificador)}`}
+                      href={caminhoDoJogo(jogo.identificador, { secao: 'roteiro' })}>
+                      {capa && <CapaDoJogoOnline identificador={capa} classe="capa-do-cartao-inicio" />}
+                      <span className="legenda-do-cartao-inicio">
+                        <strong>{jogo.titulo}</strong>
+                        {progresso?.total ? <BarraDoInicio progresso={progresso} rotulo={`Progresso do guia de ${jogo.titulo}`} /> : null}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </section>}
         </div>

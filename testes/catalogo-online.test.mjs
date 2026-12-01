@@ -11,6 +11,10 @@ const remastered = {
   platforms: [{ id: 6, name: 'PC (Microsoft Windows)' }],
   external_games: [{ platform: 6, uid: '292030', external_game_source: { name: 'Steam' } }],
   cover: { image_id: 'copiloto' },
+  artworks: [
+    { image_id: 'retrato', width: 600, height: 900 },
+    { image_id: 'panorama', width: 1920, height: 1080 },
+  ],
 };
 const credenciais = { cliente: 'clienteDeTeste', segredo: 'segredoDeTeste' };
 const token = { access_token: 'tokenDeTeste', expires_in: 3600 };
@@ -38,6 +42,7 @@ test('busca a edição Remastered, reutiliza o token e confirma a referência St
     edicao: 'Remastered',
     plataformas: ['PC (Microsoft Windows)'],
     id_capa: 'copiloto',
+    id_arte: 'panorama',
     id_aplicativo_steam: 292030,
     slug: remastered.slug,
   });
@@ -60,6 +65,7 @@ test('recusa edição original no piloto e só associa a Steam com referência e
     const [jogo] = await provedor.buscar('Wild Hunt');
     assert.equal(jogo.id_aplicativo_steam, idEsperado);
     assert.equal(jogo.id_capa, null);
+    assert.equal(jogo.id_arte, null);
   }
 });
 
@@ -117,7 +123,8 @@ test('o serviço local diferencia erro do provedor, bloqueia origens web e mant�
   const imagem = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
   const servidor = criarServidorIgdb({ ...credenciais, exibirCapas: true, requisitar: async (url) => {
     if (url.startsWith('https://id.twitch.tv/')) return Response.json(token);
-    if (url === 'https://images.igdb.com/igdb/image/upload/t_cover_big/copiloto.jpg') {
+    if (url === 'https://images.igdb.com/igdb/image/upload/t_cover_big/copiloto.jpg'
+        || url === 'https://images.igdb.com/igdb/image/upload/t_720p/panorama.jpg') {
       return new Response(imagem, { headers: { 'Content-Type': 'image/jpeg' } });
     }
     return new Response('diagnóstico reservado', { status: 503 });
@@ -142,6 +149,9 @@ test('o serviço local diferencia erro do provedor, bloqueia origens web e mant�
   const capa = await requisitar('/v1/capa', { identificador: 'copiloto' });
   assert.equal(capa.headers.get('cache-control'), 'no-store');
   assert.deepEqual(Buffer.from(await capa.arrayBuffer()), imagem);
+  const arte = await requisitar('/v1/arte', { identificador: 'panorama' });
+  assert.equal(arte.headers.get('content-type'), 'image/jpeg');
+  assert.deepEqual(Buffer.from(await arte.arrayBuffer()), imagem);
 });
 
 test('credenciais indisponíveis não expõem a resposta de autenticação', async () => {

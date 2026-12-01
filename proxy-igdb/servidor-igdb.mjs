@@ -7,7 +7,8 @@ const rotas = new Map([
   ['/v1/catalogo', { operacao: 'listar', campos: ['termo', 'plataforma', 'pagina'] }],
   ['/v1/busca', { operacao: 'buscar', campos: ['termo'] }],
   ['/v1/jogo', { operacao: 'jogo', campos: ['identificador'] }],
-  ['/v1/capa', { operacao: 'capa', campos: ['identificador'] }],
+  ['/v1/capa', { operacao: 'capa', campos: ['identificador'], imagem: true }],
+  ['/v1/arte', { operacao: 'arte', campos: ['identificador'], imagem: true }],
 ]);
 
 async function lerCorpo(requisicao, campos) {
@@ -61,7 +62,7 @@ export function criarServidorIgdb(opcoes) {
       reservada = true;
       const valor = await lerCorpo(requisicao, rota.campos);
       const dados = await provedor[rota.operacao](valor);
-      if (!resposta.destroyed) responder(resposta, 200, dados, rota.operacao === 'capa');
+      if (!resposta.destroyed) responder(resposta, 200, dados, rota.imagem);
     } catch (erro) {
       if (!resposta.destroyed) {
         const falha = erro instanceof ErroIgdb ? erro : new ErroIgdb('servico_indisponivel', 503);

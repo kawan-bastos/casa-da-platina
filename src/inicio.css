@@ -257,33 +257,69 @@
 }
 .destaque-inicio .botao:hover:enabled { background: #146587; }
 
-.destaque-jogo-online { flex-wrap: wrap; justify-content: space-between; gap: 1rem; background: #101c27; }
-.destaque-jogo-online .texto-destaque-inicio { flex: 1 1 14rem; width: auto; }
-.destaque-jogo-online .capa-catalogo-online { max-width: min(100%, 20rem); max-height: 12rem; }
+.destaque-jogo-online { position: relative; isolation: isolate; overflow: hidden; background: #101c27; }
+.destaque-jogo-online::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #071019fc 0%, #09131df0 27%, #09131d9e 52%, #09131d30 74%, transparent 100%);
+  content: '';
+}
+.arte-de-fundo-inicio, .capa-do-cartao-inicio, .fundo-da-jornada-inicio {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.arte-de-fundo-inicio { object-position: 76% 40%; }
 
 .jogos-selecionados-inicio {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
   gap: 0.55rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.jogos-selecionados-inicio a {
+.cartao-ilustrado-inicio {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
-  gap: 0.22rem;
+  align-content: end;
   height: 100%;
-  padding: 0.7rem 0.75rem;
+  min-height: clamp(9.3rem, 12vw, 12rem);
+  padding: 0.6rem;
   border: 1px solid var(--linha-inicio);
-  border-radius: 0.6rem;
-  background: #111c25;
+  border-radius: 0.72rem;
+  background: var(--arte-inicio, none) var(--posicao-arte-inicio, center) / cover no-repeat, #182831;
   text-decoration: none;
 }
+.cartao-ilustrado-inicio::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #080f16 0%, #080f16ed 23%, #080f168a 49%, transparent 77%);
+  content: '';
+}
+.capa-do-cartao-inicio { object-position: center 37%; }
+.legenda-do-cartao-inicio { display: grid; gap: 0.32rem; min-width: 0; }
+.legenda-do-cartao-inicio > strong { font-size: 0.89rem; line-height: 1.2; }
+.legenda-do-cartao-inicio > small {
+  justify-self: start;
+  padding: 0.17rem 0.4rem;
+  border-radius: 0.3rem;
+  color: var(--texto-inicio);
+  background: #111e29;
+  font-size: 0.72rem;
+}
 
-.jogos-selecionados-inicio a:hover { border-color: #6093ae; }
-.jogos-selecionados-inicio strong { font-size: 0.88rem; }
-.jogos-selecionados-inicio small { color: var(--texto-inicio); font-size: 0.74rem; }
+.cartao-ilustrado-inicio:hover { border-color: #6093ae; }
 
 .atalhos-inicio { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.58rem; }
 .atalhos-inicio a, .guias-inicio a {
@@ -344,22 +380,37 @@
 }
 .jornadas-inicio { display: grid; gap: 0.5rem; }
 .jornadas-inicio li {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   align-items: center;
   gap: 0.7rem;
   min-height: 5.5rem;
-  padding: 0.55rem 0.68rem;
+  padding: 0.55rem 0.8rem;
   border: 1px solid var(--linha-inicio);
   border-radius: 0.7rem;
   background: linear-gradient(100deg, #111c25 24%, #101923ed 60%, #101923f2 100%),
     var(--arte-inicio, none) var(--posicao-arte-inicio, center) / cover no-repeat, #111c25;
 }
-.jornadas-inicio li:has(.miniatura-inicio) { grid-template-columns: minmax(3rem, 21%) minmax(0, 1fr) max-content; padding-left: 0.45rem; }
+.jornadas-inicio li:has(.miniatura-inicio) { grid-template-columns: minmax(3rem, 21%) minmax(0, 1fr) max-content; padding-left: 0; }
+.jornadas-inicio li:has(.fundo-da-jornada-inicio)::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #0b131b 20%, #0b131be8 46%, #0b131b8c 100%);
+  content: '';
+}
 .miniatura-inicio {
+  display: block;
   align-self: stretch;
+  width: 100%;
+  height: 100%;
   min-height: 4.25rem;
-  border-radius: 0.45rem;
+  max-height: 6.5rem;
+  border-radius: 0 0.45rem 0.45rem 0;
+  object-fit: cover;
   background: var(--arte-inicio) var(--posicao-arte-inicio) / cover no-repeat, #18232c;
 }
 .jornadas-inicio h3 { font-size: 0.94rem; line-height: 1.2; }
@@ -369,9 +420,16 @@
 .barra-jornada-inicio, .barra-meta-inicio { display: grid; gap: 0.2rem; }
 .barra-jornada-inicio { margin-top: 0.35rem; }
 .barra-jornada-inicio small, .barra-meta-inicio small { color: var(--texto-inicio); font-size: 0.72rem; }
+.linha-progresso-inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  align-items: center;
+}
+.linha-progresso-inicio strong { color: #edf7fb; font-size: 0.76rem; font-variant-numeric: tabular-nums; }
 .estrutura-inicio progress {
   width: 100%;
-  height: 0.4rem;
+  height: 0.48rem;
   appearance: none;
   border: 0;
   border-radius: 1rem;
@@ -379,20 +437,10 @@
   background: #2f4656;
 }
 .estrutura-inicio progress::-webkit-progress-bar { border-radius: 1rem; background: #2f4656; }
-.estrutura-inicio progress::-webkit-progress-value { border-radius: 1rem; background: #7bdbff; }
+.estrutura-inicio progress::-webkit-progress-value { border-radius: 1rem; background: linear-gradient(90deg, #179bd4, #23c7f3); }
 
 .guias-inicio { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.75rem), 1fr)); gap: 0.65rem; }
 .guias-inicio li { min-width: 0; }
-.guias-inicio a {
-  display: grid;
-  align-content: end;
-  min-height: clamp(7rem, 10.2vw, 10.5rem);
-  height: 100%;
-  padding: 0.6rem;
-  background: linear-gradient(0deg, #080d12 0%, #0a1118ec 24%, #0b141b45 63%, #0b141b1f),
-    var(--arte-inicio, none) var(--posicao-arte-inicio, center) / cover no-repeat, #22333f;
-}
-.guias-inicio strong { font-size: 0.89rem; line-height: 1.2; }
 
 .painel-inicio {
   min-width: 0;
@@ -466,11 +514,12 @@
   .campo-busca-inicio kbd { display: none; }
   .paineis-inicio { grid-template-columns: minmax(0, 1fr); }
   .atalhos-inicio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .jornadas-inicio li, .jornadas-inicio li:has(.miniatura-inicio) { grid-template-columns: minmax(0, 1fr); }
+  .jornadas-inicio li, .jornadas-inicio li:has(.miniatura-inicio) { grid-template-columns: minmax(0, 1fr); padding-left: 0.8rem; }
   .miniatura-inicio { display: none; }
   .jornadas-inicio .botao { justify-self: start; }
   .texto-destaque-inicio { width: 100%; }
   .destaque-inicio {
     background-image: linear-gradient(90deg, #071019ef, #09131dc7), var(--arte-inicio, none);
   }
+  .destaque-jogo-online::after { background: linear-gradient(90deg, #071019f2, #09131d96); }
 }

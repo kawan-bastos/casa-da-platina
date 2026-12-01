@@ -16,6 +16,7 @@ pub(crate) struct JogoOnline {
     edicao: Option<String>,
     plataformas: Vec<String>,
     id_capa: Option<String>,
+    id_arte: Option<String>,
     id_aplicativo_steam: Option<u32>,
     slug: Option<String>,
 }
@@ -160,7 +161,10 @@ pub(crate) async fn ler_jogo_online(identificador: u32) -> Result<JogoOnline, &'
 }
 
 #[tauri::command]
-pub(crate) async fn ler_capa_online(identificador: String) -> Result<Response, &'static str> {
+pub(crate) async fn ler_capa_online(
+    identificador: String,
+    panoramica: Option<bool>,
+) -> Result<Response, &'static str> {
     if identificador.is_empty()
         || identificador.len() > 40
         || !identificador
@@ -169,9 +173,14 @@ pub(crate) async fn ler_capa_online(identificador: String) -> Result<Response, &
     {
         return Err("capa_indisponivel");
     }
+    let rota = if panoramica.unwrap_or(false) {
+        "/v1/arte"
+    } else {
+        "/v1/capa"
+    };
     let dados = tauri::async_runtime::spawn_blocking(move || {
         consultar(
-            "/v1/capa",
+            rota,
             json!({ "identificador": identificador }),
             "image/jpeg",
         )

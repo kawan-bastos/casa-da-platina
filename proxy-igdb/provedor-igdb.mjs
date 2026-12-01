@@ -1,7 +1,7 @@
 const jogosIgdb = 'https://api.igdb.com/v4/games';
 const tokenTwitch = 'https://id.twitch.tv/oauth2/token';
-const imagensIgdb = 'https://images.igdb.com/igdb/image/upload/t_cover_big/';
-const campos = 'fields name,slug,version_title,platforms.name,cover.image_id,'
+const imagensIgdb = 'https://images.igdb.com/igdb/image/upload/';
+const campos = 'fields name,slug,version_title,platforms.name,cover.image_id,artworks.image_id,artworks.width,artworks.height,'
   + 'external_games.uid,external_games.platform,external_games.url,external_games.external_game_source.name,websites.url;';
 const slugDoPiloto = 'the-witcher-3-wild-hunt-remastered';
 const pcWindows = 6;
@@ -59,6 +59,9 @@ function apresentarJogo(jogo, exibirCapas) {
   const sites = Array.isArray(jogo.websites) ? jogo.websites : [];
   const steam = remastered && plataformas.some((plataforma) => plataforma?.id === pcWindows)
     && (referencias.some(referenciaSteamDoPiloto) || sites.some(referenciaSteamDoPiloto)) ? aplicativoSteamDoPiloto : null;
+  const arte = exibirCapas && Array.isArray(jogo.artworks) ? jogo.artworks.find((imagem) => (
+    idDeCapaValido(imagem?.image_id) && imagem.height > 0 && imagem.width >= imagem.height * 1.5
+  )) : undefined;
 
   return {
     identificador: jogo.id,
@@ -66,6 +69,7 @@ function apresentarJogo(jogo, exibirCapas) {
     edicao: lerTexto(jogo.version_title, 100) || (remastered ? 'Remastered' : null),
     plataformas: [...new Set(plataformas.map((plataforma) => lerTexto(plataforma?.name, 100)).filter(Boolean))].slice(0, 24),
     id_capa: exibirCapas && idDeCapaValido(jogo.cover?.image_id) ? jogo.cover.image_id : null,
+    id_arte: arte?.image_id ?? null,
     id_aplicativo_steam: steam,
     slug: typeof jogo.slug === 'string' && /^[a-z0-9][a-z0-9-]{0,199}$/.test(jogo.slug) ? jogo.slug : null,
   };
@@ -196,6 +200,18 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
     };
   }
 
+  function carregarImagem(identificador, tamanho) {
+    if (!exibirCapas || !idDeCapaValido(identificador)) throw new ErroIgdb('capa_indisponivel', 404);
+    return enviar(`${imagensIgdb}${tamanho}/${identificador}.jpg`, { headers: { Accept: 'image/jpeg' } }, async (resposta) => {
+      const dados = await lerResposta(resposta, 512 * 1024);
+      if (resposta.headers.get('content-type')?.split(';')[0] !== 'image/jpeg'
+          || dados[0] !== 0xff || dados[1] !== 0xd8 || dados[2] !== 0xff) {
+        throw new ErroIgdb('resposta_invalida', 502);
+      }
+      return dados;
+    }, 'capa_indisponivel');
+  }
+
   return {
     listar,
     async buscar(termo) {
@@ -215,15 +231,10 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
       return apresentarJogo(jogo, exibirCapas);
     },
     capa(identificador) {
-      if (!exibirCapas || !idDeCapaValido(identificador)) throw new ErroIgdb('capa_indisponivel', 404);
-      return enviar(`${imagensIgdb}${identificador}.jpg`, { headers: { Accept: 'image/jpeg' } }, async (resposta) => {
-        const dados = await lerResposta(resposta, 512 * 1024);
-        if (resposta.headers.get('content-type')?.split(';')[0] !== 'image/jpeg'
-            || dados[0] !== 0xff || dados[1] !== 0xd8 || dados[2] !== 0xff) {
-          throw new ErroIgdb('resposta_invalida', 502);
-        }
-        return dados;
-      }, 'capa_indisponivel');
+      return carregarImagem(identificador, 't_cover_big');
+    },
+    arte(identificador) {
+      return carregarImagem(identificador, 't_720p');
     },
   };
 }
