@@ -1,15 +1,9 @@
 import { invoke } from '@tauri-apps/api/core';
+import type { ReferenciaDePacote } from './pacotes';
 
 export const caminhoDoBackup = '#/backup';
 
 export type OrigemDoBackup = 'arquivo' | 'copia_de_recuperacao';
-
-export type ReferenciaDePacote = {
-  identificador: string;
-  identificador_jogo: string;
-  titulo: string;
-  versao_pacote: string;
-};
 
 export type ResumoDoBackup = {
   jogos_com_progresso: number;

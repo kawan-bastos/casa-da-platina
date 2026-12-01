@@ -1,12 +1,13 @@
 import { StrictMode, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Armazenamento, caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { BackupERecuperacao } from './backup-e-recuperacao';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
 import { mensagemDeErro } from './mensagem-de-erro';
-import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote } from './pacotes';
+import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
 import './estilos.css';
 
 type EstadoCatalogo =
@@ -15,6 +16,7 @@ type EstadoCatalogo =
   | { estado: 'pronto'; pacotes: Pacote[] };
 
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: string };
+type PacoteParaRemover = Pick<ReferenciaDePacote, 'identificador' | 'identificador_jogo' | 'titulo'>;
 
 function jogoDaPagina(caminho: string) {
   return caminho.startsWith(caminhoDosJogos) ? caminho.slice(caminhoDosJogos.length) : '';
@@ -27,11 +29,13 @@ function Aplicativo() {
   const identificadorJogo = jogoDaPagina(caminho);
   const paginaSteam = caminho === caminhoDaSteam;
   const paginaBackup = caminho === caminhoDoBackup;
+  const paginaArmazenamento = caminho === caminhoDoArmazenamento;
+  const [revisaoDoCatalogo, definirRevisaoDoCatalogo] = useState(0);
   const [geracaoDoProgresso, definirGeracaoDoProgresso] = useState(0);
   const [filtros, definirFiltros] = useState(filtrosIniciais);
   const [ocupacao, definirOcupacao] = useState<'instalando' | 'atualizando' | 'removendo' | null>(null);
   const [aviso, definirAviso] = useState<Aviso | null>(null);
-  const [pacoteParaRemover, definirPacoteParaRemover] = useState<Pacote | null>(null);
+  const [pacoteParaRemover, definirPacoteParaRemover] = useState<PacoteParaRemover | null>(null);
   const pacoteParaAtualizar = useRef<Pacote | null>(null);
   const campoArquivo = useRef<HTMLInputElement>(null);
   const tituloPagina = useRef<HTMLHeadingElement>(null);
@@ -64,11 +68,11 @@ function Aplicativo() {
   }, []);
 
   useEffect(() => {
-    if (paginaSteam || paginaBackup || catalogo.estado !== 'carregando') {
+    if (paginaSteam || paginaBackup || paginaArmazenamento || catalogo.estado !== 'carregando') {
       tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [catalogo.estado, caminho, paginaBackup, paginaSteam]);
+  }, [catalogo.estado, caminho, paginaArmazenamento, paginaBackup, paginaSteam]);
 
   function selecionarArquivo() {
     pacoteParaAtualizar.current = null;
@@ -82,6 +86,7 @@ function Aplicativo() {
 
   function atualizarListaDoCatalogo(pacotes: Pacote[]) {
     definirCatalogo({ estado: 'pronto', pacotes });
+    definirRevisaoDoCatalogo((atual) => atual + 1);
     definirFiltros((atuais) => atuais.plataforma && !pacotes.some((pacote) => temPlataforma(pacote, atuais.plataforma))
       ? { ...atuais, plataforma: '' }
       : atuais);
@@ -120,17 +125,25 @@ function Aplicativo() {
   }
 
   async function confirmarRemocao() {
-    if (!pacoteParaRemover || ocupacao || catalogo.estado !== 'pronto') return;
-    const { manifesto, jogo } = pacoteParaRemover;
+    if (!pacoteParaRemover || ocupacao) return;
+    const { identificador, identificador_jogo, titulo } = pacoteParaRemover;
 
     definirAviso(null);
     definirOcupacao('removendo');
     try {
-      await removerPacote(manifesto.identificador);
-      const restantes = catalogo.pacotes.filter((pacote) => pacote.manifesto.identificador !== manifesto.identificador);
-      atualizarListaDoCatalogo(restantes);
-      definirAviso({ tipo: 'sucesso', mensagem: `${jogo.titulo} foi removido.`, identificadorJogo: '' });
-      window.location.replace('#/');
+      const resultado = await removerPacote(identificador);
+      if (catalogo.estado === 'pronto') {
+        atualizarListaDoCatalogo(catalogo.pacotes.filter((pacote) => pacote.manifesto.identificador !== identificador));
+      } else {
+        definirCatalogo({ estado: 'carregando' });
+        definirTentativa((atual) => atual + 1);
+        definirRevisaoDoCatalogo((atual) => atual + 1);
+      }
+      const mensagem = resultado.catalogo_compactado
+        ? `O pacote de ${titulo} foi removido. Seu progresso está salvo.`
+        : `O pacote de ${titulo} foi removido. O espaço está disponível para novos pacotes dentro do catálogo.`;
+      definirAviso({ tipo: 'sucesso', mensagem, identificadorJogo: '' });
+      if (jogoDaPagina(window.location.hash) === identificador_jogo) window.location.replace('#/');
     } catch (erro: unknown) {
       definirAviso({
         tipo: 'erro',
@@ -151,6 +164,9 @@ function Aplicativo() {
   } else if (paginaBackup) {
     titulo = 'Backup e recuperação';
     conteudoPrincipal = <BackupERecuperacao aoRestaurar={() => definirGeracaoDoProgresso((atual) => atual + 1)} />;
+  } else if (paginaArmazenamento) {
+    titulo = 'Armazenamento';
+    conteudoPrincipal = <Armazenamento key={revisaoDoCatalogo} ocupado={ocupacao !== null} aoRemover={definirPacoteParaRemover} />;
   } else if (catalogo.estado === 'carregando') {
     conteudoPrincipal = <p className="estado-abertura" role="status">Carregando catálogo…</p>;
   } else if (catalogo.estado === 'erro') {
@@ -173,7 +189,9 @@ function Aplicativo() {
       <DetalhesDoJogo key={`${pacote.jogo.identificador}:${pacote.manifesto.versao_pacote}:${geracaoDoProgresso}`}
         pacote={pacote} ocupado={ocupacao !== null} atualizando={ocupacao === 'atualizando'}
         aoAtualizar={() => selecionarAtualizacao(pacote)}
-        aoRemover={() => definirPacoteParaRemover(pacote)} />
+        aoRemover={() => definirPacoteParaRemover({
+          identificador: pacote.manifesto.identificador, identificador_jogo: pacote.jogo.identificador, titulo: pacote.jogo.titulo,
+        })} />
     ) : <p className="estado-abertura">Este jogo não está instalado neste computador.</p>;
   } else {
     conteudoPrincipal = (
@@ -198,7 +216,8 @@ function Aplicativo() {
           <div className="cabecalho-acoes">
             <a className="botao botao-secundario" aria-current={paginaSteam ? 'page' : undefined} href={caminhoDaSteam}>Steam</a>
             <a className="botao botao-secundario" aria-current={paginaBackup ? 'page' : undefined} href={caminhoDoBackup}>Backup</a>
-            {!paginaSteam && !paginaBackup && catalogo.estado === 'pronto' && catalogo.pacotes.length > 0 && (
+            <a className="botao botao-secundario" aria-current={paginaArmazenamento ? 'page' : undefined} href={caminhoDoArmazenamento}>Armazenamento</a>
+            {!paginaSteam && !paginaBackup && catalogo.estado === 'pronto' && (catalogo.pacotes.length > 0 || paginaArmazenamento) && (
               <button className="botao botao-principal" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
                 {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
               </button>
@@ -209,7 +228,7 @@ function Aplicativo() {
       <input ref={campoArquivo} type="file" accept=".json,application/json" hidden onChange={aoSelecionarArquivo} />
 
       <main className="largura pagina">
-        {(paginaDeJogo || paginaSteam || paginaBackup) && <a className="voltar-catalogo" href="#/">← Voltar ao catálogo</a>}
+        {(paginaDeJogo || paginaSteam || paginaBackup || paginaArmazenamento) && <a className="voltar-catalogo" href="#/">← Voltar ao catálogo</a>}
         <h1 ref={tituloPagina} tabIndex={-1}>{titulo}</h1>
         {!paginaSteam && !paginaBackup && aviso?.identificadorJogo === identificadorJogo && (
           <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
@@ -220,7 +239,7 @@ function Aplicativo() {
 
       {pacoteParaRemover && (
         <ConfirmacaoDeRemocao
-          tituloDoJogo={pacoteParaRemover.jogo.titulo}
+          tituloDoJogo={pacoteParaRemover.titulo}
           aoCancelar={() => definirPacoteParaRemover(null)}
           aoConfirmar={confirmarRemocao}
           removendo={ocupacao === 'removendo'}

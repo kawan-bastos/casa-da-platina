@@ -100,6 +100,20 @@ export type Pacote = {
   | { versao_esquema: 3; guia?: Guia; mapas: Mapa[] }
 );
 
+export type ReferenciaDePacote = {
+  identificador: string;
+  identificador_jogo: string;
+  titulo: string;
+  versao_pacote: string;
+};
+
+export type PacoteNoArmazenamento = ReferenciaDePacote & { tamanho_bytes: number };
+
+export type ArmazenamentoDePacotes = {
+  pacotes: PacoteNoArmazenamento[];
+  tamanho_catalogo_bytes: number;
+};
+
 const limiteTamanhoPacote = 1024 * 1024;
 
 export async function listarPacotes(): Promise<Pacote[]> {
@@ -107,6 +121,10 @@ export async function listarPacotes(): Promise<Pacote[]> {
     throw new Error('Abra a versão de desktop para acessar o catálogo local.');
   }
   return invoke<Pacote[]>('listar_pacotes');
+}
+
+export function lerArmazenamentoDePacotes(): Promise<ArmazenamentoDePacotes> {
+  return invoke<ArmazenamentoDePacotes>('ler_armazenamento_de_pacotes');
 }
 
 async function lerArquivoDoPacote(arquivo: File): Promise<string> {
@@ -132,8 +150,8 @@ export async function atualizarPacote(identificador: string, arquivo: File): Pro
   return invoke<Pacote>('atualizar_pacote', { identificador, arquivo: await lerArquivoDoPacote(arquivo) });
 }
 
-export function removerPacote(identificador: string): Promise<void> {
-  return invoke<void>('remover_pacote', { identificador });
+export function removerPacote(identificador: string): Promise<{ catalogo_compactado: boolean }> {
+  return invoke<{ catalogo_compactado: boolean }>('remover_pacote', { identificador });
 }
 
 export function lerImagemDeMapa(pacote: string, mapa: string, regiao: string): Promise<ArrayBuffer> {

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   descartarPreviaBackup, existeCopiaDeRecuperacao, exportarBackup, prepararRestauracaoBackup,
-  restaurarBackup, type OrigemDoBackup, type PreviaDaRestauracao, type ReferenciaDePacote,
+  restaurarBackup, type OrigemDoBackup, type PreviaDaRestauracao,
   type ResumoDoBackup,
 } from './backup';
 import { Confirmacao } from './confirmacao';
 import { mensagemDeErro } from './mensagem-de-erro';
+import type { ReferenciaDePacote } from './pacotes';
 import './backup-e-recuperacao.css';
 
 type Acao = 'exportando' | 'conferindo' | 'restaurando';

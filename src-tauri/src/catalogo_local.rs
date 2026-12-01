@@ -24,6 +24,24 @@ pub struct ReferenciaDePacote {
     pub versao_pacote: String,
 }
 
+#[derive(Serialize)]
+pub struct PacoteNoArmazenamento {
+    #[serde(flatten)]
+    pub referencia: ReferenciaDePacote,
+    pub tamanho_bytes: u64,
+}
+
+#[derive(Serialize)]
+pub struct ArmazenamentoDePacotes {
+    pub pacotes: Vec<PacoteNoArmazenamento>,
+    pub tamanho_catalogo_bytes: u64,
+}
+
+#[derive(Debug, Serialize)]
+pub struct ResultadoDaRemocao {
+    pub catalogo_compactado: bool,
+}
+
 impl CatalogoLocal {
     pub fn abrir(pasta_dados: &Path) -> Result<Self, String> {
         fs::create_dir_all(pasta_dados)
@@ -96,28 +114,30 @@ impl CatalogoLocal {
     }
 
     pub fn listar_referencias(&self) -> Result<Vec<ReferenciaDePacote>, String> {
-        let mut consulta = self
+        Ok(ler_pacotes_com_tamanho(&self.conexao)?
+            .into_iter()
+            .map(|pacote| pacote.referencia)
+            .collect())
+    }
+
+    pub fn ler_armazenamento(&self) -> Result<ArmazenamentoDePacotes, String> {
+        let transacao = self
             .conexao
-            .prepare(
-                "SELECT identificador, identificador_jogo,
-                        json_extract(ltrim(arquivo_json, char(65279)), '$.jogo.titulo'),
-                        json_extract(ltrim(arquivo_json, char(65279)), '$.manifesto.versao_pacote')
-                 FROM pacotes ORDER BY identificador_jogo",
+            .unchecked_transaction()
+            .map_err(|_| ERRO_LISTAGEM)?;
+        let pacotes = ler_pacotes_com_tamanho(&transacao)?;
+        let tamanho_catalogo_bytes = transacao
+            .query_row(
+                "SELECT page_count * page_size FROM pragma_page_count(), pragma_page_size()",
+                [],
+                |linha| Ok(linha.get::<_, i64>(0)? as u64),
             )
-            .map_err(|_| ERRO_LISTAGEM)?;
-        let referencias = consulta
-            .query_map([], |linha| {
-                Ok(ReferenciaDePacote {
-                    identificador: linha.get(0)?,
-                    identificador_jogo: linha.get(1)?,
-                    titulo: linha.get(2)?,
-                    versao_pacote: linha.get(3)?,
-                })
-            })
-            .map_err(|_| ERRO_LISTAGEM)?;
-        referencias
-            .collect::<Result<_, _>>()
-            .map_err(|_| ERRO_LISTAGEM.into())
+            .map_err(|_| "Não foi possível medir o tamanho do catálogo.")?;
+        transacao.commit().map_err(|_| ERRO_LISTAGEM)?;
+        Ok(ArmazenamentoDePacotes {
+            pacotes,
+            tamanho_catalogo_bytes,
+        })
     }
 
     pub fn ler_imagem_de_mapa(
@@ -139,7 +159,7 @@ impl CatalogoLocal {
         ler_pacote_instalado(&arquivo)?.ler_imagem_de_mapa(mapa, regiao)
     }
 
-    pub fn remover(&self, identificador: &str) -> Result<(), String> {
+    pub fn remover(&self, identificador: &str) -> Result<ResultadoDaRemocao, String> {
         let removidos = self
             .conexao
             .execute(
@@ -151,8 +171,40 @@ impl CatalogoLocal {
             return Err("O pacote selecionado não está instalado.".into());
         }
 
-        Ok(())
+        // A remoção já foi confirmada. Se a compactação falhar, as páginas ficam livres no catálogo.
+        let catalogo_compactado = self.conexao.execute_batch("VACUUM;").is_ok();
+        Ok(ResultadoDaRemocao {
+            catalogo_compactado,
+        })
     }
+}
+
+fn ler_pacotes_com_tamanho(conexao: &Connection) -> Result<Vec<PacoteNoArmazenamento>, String> {
+    let mut consulta = conexao
+        .prepare(
+            "SELECT identificador, identificador_jogo,
+                    json_extract(ltrim(arquivo_json, char(65279)), '$.jogo.titulo'),
+                    json_extract(ltrim(arquivo_json, char(65279)), '$.manifesto.versao_pacote'),
+                    length(CAST(arquivo_json AS BLOB))
+             FROM pacotes ORDER BY identificador_jogo",
+        )
+        .map_err(|_| ERRO_LISTAGEM)?;
+    let referencias = consulta
+        .query_map([], |linha| {
+            Ok(PacoteNoArmazenamento {
+                referencia: ReferenciaDePacote {
+                    identificador: linha.get(0)?,
+                    identificador_jogo: linha.get(1)?,
+                    titulo: linha.get(2)?,
+                    versao_pacote: linha.get(3)?,
+                },
+                tamanho_bytes: linha.get::<_, i64>(4)? as u64,
+            })
+        })
+        .map_err(|_| ERRO_LISTAGEM)?;
+    referencias
+        .collect::<Result<_, _>>()
+        .map_err(|_| ERRO_LISTAGEM.into())
 }
 
 fn validar_arquivo(arquivo: &str) -> Result<Pacote, String> {

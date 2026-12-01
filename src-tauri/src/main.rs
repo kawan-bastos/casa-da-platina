@@ -5,7 +5,7 @@ mod comandos_de_backup;
 use std::path::Path;
 
 use casa_da_platina::{
-    catalogo_local::CatalogoLocal,
+    catalogo_local::{ArmazenamentoDePacotes, CatalogoLocal, ResultadoDaRemocao},
     pacotes::Pacote,
     progresso_local::{AlteracaoProgresso, ProgressoDoJogo, ProgressoLocal},
     sincronizacao_steam::{self, ResultadoSteam},
@@ -57,6 +57,13 @@ async fn listar_pacotes(aplicativo: AppHandle) -> Result<Vec<Pacote>, String> {
 }
 
 #[tauri::command]
+async fn ler_armazenamento_de_pacotes(
+    aplicativo: AppHandle,
+) -> Result<ArmazenamentoDePacotes, String> {
+    executar_no_catalogo(aplicativo, CatalogoLocal::ler_armazenamento).await
+}
+
+#[tauri::command]
 async fn instalar_pacote(aplicativo: AppHandle, arquivo: String) -> Result<Pacote, String> {
     executar_no_catalogo(aplicativo, move |catalogo| catalogo.instalar(&arquivo)).await
 }
@@ -74,7 +81,10 @@ async fn atualizar_pacote(
 }
 
 #[tauri::command]
-async fn remover_pacote(aplicativo: AppHandle, identificador: String) -> Result<(), String> {
+async fn remover_pacote(
+    aplicativo: AppHandle,
+    identificador: String,
+) -> Result<ResultadoDaRemocao, String> {
     executar_no_catalogo(aplicativo, move |catalogo| catalogo.remover(&identificador)).await
 }
 
@@ -210,6 +220,7 @@ fn main() {
         .manage(comandos_de_backup::RestauracaoPendente::default())
         .invoke_handler(tauri::generate_handler![
             listar_pacotes,
+            ler_armazenamento_de_pacotes,
             instalar_pacote,
             atualizar_pacote,
             remover_pacote,
