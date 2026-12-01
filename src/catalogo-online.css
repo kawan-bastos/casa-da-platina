@@ -76,9 +76,11 @@
 
 .capa-catalogo-online {
   display: block;
-  width: min(100%, 11.25rem);
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  max-width: min(100%, 24rem);
+  max-height: 15rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
   border: 1px solid #3a5568;
   border-radius: 0.65rem;
 }
