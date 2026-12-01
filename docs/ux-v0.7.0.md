@@ -1,0 +1,53 @@
+# Inventário e linha de base da v0.7.0
+
+O ponto de partida é a v0.6.0, no commit `48baaa9`. A entrada do aplicativo abre o Catálogo de jogos. Nesta versão, a navegação principal também oferece Steam, Backup e Armazenamento. Os detalhes de cada jogo reúnem os fluxos de mapa, roteiro e progresso.
+
+## Cobertura da interface
+
+| Superfície na v0.6.0 | Fluxos e estados para revisar | Situação da referência visual |
+| --- | --- | --- |
+| Início (nova entrada para a v0.7.0) | Abrir o catálogo e os conteúdos disponíveis, retomar um roteiro salvo e consultar o progresso local. Conferir carregamento, perfil sem pacotes, erro de leitura e acesso sem internet. | Recebida. `Dashboard Casa da Platina em Destaque.png`. |
+| Catálogo de jogos (`#/`) | Buscar por título, combinar filtros de plataforma e conteúdo, limpar filtros, abrir um jogo e instalar pacote JSON. Conferir catálogo vazio, busca sem resultados, falha de leitura, pacote inválido ou duplicado e reabertura offline. | Pendente. |
+| Detalhes do jogo (`#/jogos/<identificador>`) | Consultar descrição, plataformas, notas, referências e metadados do pacote. Atualizar ou remover conteúdo, voltar ao catálogo e abrir um favorito antigo de jogo removido. Conferir erro, progresso preservado após atualização ou reinstalação e ausência de conteúdo. | Pendente. |
+| Modo Platina, dentro dos detalhes | Iniciar e retomar roteiro, alternar etapas, salvar etapa atual, marcar conquistas e itens de checklist, consultar alertas e alternar os três modos de spoiler. Conferir progresso de jogo base e DLC, falha de leitura ou gravação e persistência offline. | Pendente. |
+| Mapas interativos, dentro dos detalhes | Abrir e fechar mapa, trocar região, ajustar zoom, enquadrar, filtrar camadas, buscar marcadores, abrir detalhes e marcar vínculos com o roteiro. Conferir carregamento, pacote sem mapa, nenhum marcador, carta indisponível, nova tentativa e imagem local offline. | Pendente. |
+| Integração Steam (`#/steam`) | Vincular perfil público, filtrar biblioteca, abrir jogo instalado, atualizar a importação, ativar ou pausar atualizações automáticas e desvincular. Conferir perfil privado, importação vazia, proxy indisponível, limite de consultas e uso offline dos dados já importados. | Pendente. |
+| Backup e recuperação (`#/backup`) | Exportar e abrir backup, revisar a prévia, cancelar ou confirmar a substituição do progresso e abrir a cópia de recuperação. Conferir arquivo inválido, pacotes ausentes ou em outra versão e falha de gravação. | Pendente. |
+| Armazenamento (`#/armazenamento`) | Consultar os tamanhos do catálogo e dos pacotes, abrir detalhes, remover um pacote e verificar a atualização dos totais. Conferir lista vazia, erro de leitura, nova tentativa e funcionamento offline. | Pendente. |
+
+Os diálogos principais são a confirmação de remoção (nos detalhes e no Armazenamento), a confirmação de desvinculação da Steam e a confirmação de restauração do backup. Há seletores nativos do Windows para instalar ou atualizar um pacote, abrir um backup e exportá-lo. Em cada revisão, confira se o diálogo tem nome acessível, se o foco inicial é previsível, se `Tab` e `Shift+Tab` mantêm o foco dentro da confirmação e se `Esc` devolve o foco ao acionador, quando ele continua disponível.
+
+A imagem de Início fornece a hierarquia do destaque, dos atalhos, da retomada e do painel de progresso. A interface exibirá os recursos e dados disponíveis no aplicativo. A Biblioteca Steam é uma seção da Integração Steam, e checklists e progresso manual ficam no Modo Platina. Comunidade, Downloads, Configurações e um perfil local separado aparecem na referência, mas ainda não são telas da v0.6.0. A ordem de revisão segue uma tela por vez, com sua referência e a aprovação da entrega anterior.
+
+## Linha de base no Windows
+
+Medição em 1 de dezembro de 2026, em Windows 11 Enterprise x64, versão 25H2 (build 26200.9278), com AMD Ryzen 7 5700 (16 processadores lógicos), 15,9 GiB de memória física detectada e WebView2 158.0.4370.45. Compilação Tauri de produção otimizada com Rust 1.100.1 MSVC, Node.js 24.22.3 e pnpm 10.34.9, sem empacotamento NSIS. A configuração de teste manteve a janela em 1.000 × 680 e trocou o identificador e o título para isolar os dados. O perfil continha somente o pacote fictício Arquipélago do Âmbar, sem marcações e sem perfil Steam vinculado. O Vite ficou desligado. A Steam estava aberta em segundo plano.
+
+### Procedimento
+
+1. Gere o executável da versão a comparar com `pnpm.cmd tauri build --no-bundle --config $configuracaoDeTeste -- --locked --offline`, usando um identificador Tauri de teste. Abra a janela, instale [Arquipélago do Âmbar](../exemplos/pacotes/arquipelago-do-ambar.json), feche a janela e reutilize o perfil do aplicativo e da WebView2 nas repetições.
+2. Use a depuração da WebView2 em loopback para ler os tempos da página. Faça uma abertura de aquecimento, seguida de cinco inícios de processo com pausa de dois segundos. Meça desde a solicitação de início do executável até a primeira pintura de conteúdo registrada pela WebView2. Registre também quando a lista do catálogo aparece no DOM, consultada em intervalos de aproximadamente 25 ms. Essa segunda medida inclui o atraso de observação.
+3. Deixe o Catálogo visível por cinco segundos sem interação. Colete dois instantâneos da árvore de processos do aplicativo (executável e descendentes WebView2), com cerca de 30 segundos entre eles. Divida a variação acumulada de tempo de CPU pelo intervalo e pelos 16 processadores lógicos. No último instantâneo, some a memória residente e os bytes privados. A soma de memória residente pode contar páginas compartilhadas mais de uma vez.
+4. Em uma nova sessão, abra os detalhes do Arquipélago do Âmbar, acione **Abrir mapa**, troque de **Ilha da Enseada** para **Ilha do Pontal** e use **Voltar ao catálogo**. Meça desde o evento de acionamento até o quadro após a carta terminar de carregar, ou após a lista reaparecer no caso do catálogo.
+
+### Resultados
+
+| Medida | Resultado na v0.6.0 |
+| --- | --- |
+| Início do processo até a primeira pintura de conteúdo | Mediana de **679 ms**. Amostras de 648, 721, 672, 702 e 679 ms. |
+| Início do processo até a primeira observação da lista do Catálogo | Mediana de **707 ms**. Amostras de 659, 741, 707, 727 e 705 ms. |
+| CPU em repouso no Catálogo | **0,062%** da capacidade total em 31,32 s, com o executável e seis processos WebView2. |
+| Memória em repouso no Catálogo | **198,2 MiB** de bytes privados e **398,2 MiB** de memória residente somada. |
+| Abrir mapa até a carta da Ilha da Enseada | **509 ms**. |
+| Trocar para a Ilha do Pontal | **44 ms**. |
+| Voltar dos detalhes ao Catálogo | **10 ms**. |
+
+Os tempos dos fluxos interativos vêm de uma amostra por ação em uma sessão. A primeira abertura do mapa inclui o carregamento do Leaflet e da carta local. As medições de início usam o perfil e os caches já aquecidos. A execução com um jogo aberto e a comparação entre versões ficam para a verificação da v0.7.0. Na comparação, registre a prontidão da nova tela Início e o tempo para acessar o Catálogo separadamente, pois o Catálogo era a entrada da v0.6.0.
+
+## Verificações executadas nesta etapa
+
+- `node --test .\testes\*.test.mjs` passou com 33 testes.
+- `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` passou.
+- `cargo test --manifest-path src-tauri/Cargo.toml --locked --offline` passou com 69 testes. Dois pontos de entrada de subprocessos ficaram fora da execução direta e foram acionados pelos testes de interrupção.
+- A compilação Tauri de produção com o identificador de teste passou. Na janela nativa, o Catálogo vazio recebeu o pacote de exemplo pelo seletor do Windows. O jogo apareceu no Catálogo, as duas regiões do mapa carregaram e o retorno ao Catálogo funcionou. A troca de região usou as setas e `Enter` com o seletor aberto.
+- A matriz de teclado, contraste, janelas menores e estados offline será executada nas revisões de cada tela e repetida na verificação final.

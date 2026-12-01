@@ -70,6 +70,8 @@ A prioridade é Windows. Linux e macOS poderão ser incorporados após validaç�
 - [ ] `v0.9.0` — Beta público e preparação de lançamento.
 - [ ] `v1.0.0` — Primeiro release estável para Windows.
 
+Acompanhe a cobertura das telas e as medições da v0.7.0 no [inventário e linha de base](docs/ux-v0.7.0.md).
+
 ### Mapa piloto de The Witcher 3
 
 **Situação em 30 de novembro de 2026.** O mapa de **The Witcher 3: Wild Hunt** fica pendente. As fontes consultadas não confirmam a permissão para adaptar e redistribuir as cartas do jogo em um pacote offline do aplicativo. O Arquipélago do Âmbar é o exemplo com mapa da v0.5.0. [Pacote fictício](exemplos/pacotes/arquipelago-do-ambar.json)
