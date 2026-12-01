@@ -1,12 +1,14 @@
 use std::{fs, path::Path, time::Duration};
 
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 
 use crate::pacotes::validar_identificador;
 
 const ERRO_LEITURA: &str = "Não foi possível ler o progresso do jogo.";
 const ERRO_GRAVACAO: &str = "Não foi possível salvar o progresso do jogo.";
+const ERRO_PREPARACAO: &str = "Não foi possível preparar o banco de dados do progresso.";
+const VERSAO_ESQUEMA: i64 = 1;
 
 #[derive(Debug, Default, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -71,27 +73,12 @@ impl ProgressoLocal {
     pub fn abrir(pasta_dados: &Path) -> Result<Self, String> {
         fs::create_dir_all(pasta_dados)
             .map_err(|_| "Não foi possível criar a pasta de dados do progresso.")?;
-        let conexao = Connection::open(pasta_dados.join("progresso.sqlite"))
+        let mut conexao = Connection::open(pasta_dados.join("progresso.sqlite"))
             .map_err(|_| "Não foi possível abrir o banco de dados do progresso.")?;
         conexao
             .busy_timeout(Duration::from_secs(5))
-            .and_then(|_| {
-                conexao.execute_batch(
-                    "CREATE TABLE IF NOT EXISTS roteiros (
-                        identificador_jogo TEXT PRIMARY KEY NOT NULL,
-                        etapa_atual TEXT,
-                        modo_spoilers TEXT NOT NULL DEFAULT 'sem_spoilers'
-                            CHECK (modo_spoilers IN ('sem_spoilers', 'baseado_no_progresso', 'completo'))
-                    );
-                    CREATE TABLE IF NOT EXISTS marcacoes (
-                        identificador_jogo TEXT NOT NULL,
-                        tipo TEXT NOT NULL CHECK (tipo IN ('conquista', 'item_de_lista')),
-                        identificador TEXT NOT NULL,
-                        PRIMARY KEY (identificador_jogo, tipo, identificador)
-                    );",
-                )
-            })
-            .map_err(|_| "Não foi possível preparar o banco de dados do progresso.")?;
+            .map_err(|_| ERRO_PREPARACAO)?;
+        migrar(&mut conexao)?;
 
         Ok(Self { conexao })
     }
@@ -180,6 +167,51 @@ impl ProgressoLocal {
         self.conexao
             .execute(comando, params![identificador_jogo, tipo, identificador])
     }
+}
+
+fn ler_versao(conexao: &Connection) -> Result<i64, String> {
+    conexao
+        .pragma_query_value(None, "user_version", |linha| linha.get(0))
+        .map_err(|_| ERRO_PREPARACAO.into())
+}
+
+fn migrar(conexao: &mut Connection) -> Result<(), String> {
+    if ler_versao(conexao)? == VERSAO_ESQUEMA {
+        return Ok(());
+    }
+
+    let transacao = conexao
+        .transaction_with_behavior(TransactionBehavior::Immediate)
+        .map_err(|_| ERRO_PREPARACAO)?;
+    match ler_versao(&transacao)? {
+        0 => {
+            // A v0.5.0 já usava essas tabelas, mas não registrava uma versão do esquema.
+            transacao
+                .execute_batch(
+                    "CREATE TABLE IF NOT EXISTS roteiros (
+                        identificador_jogo TEXT PRIMARY KEY NOT NULL,
+                        etapa_atual TEXT,
+                        modo_spoilers TEXT NOT NULL DEFAULT 'sem_spoilers'
+                            CHECK (modo_spoilers IN ('sem_spoilers', 'baseado_no_progresso', 'completo'))
+                    );
+                    CREATE TABLE IF NOT EXISTS marcacoes (
+                        identificador_jogo TEXT NOT NULL,
+                        tipo TEXT NOT NULL CHECK (tipo IN ('conquista', 'item_de_lista')),
+                        identificador TEXT NOT NULL,
+                        PRIMARY KEY (identificador_jogo, tipo, identificador)
+                    );",
+                )
+                .and_then(|_| transacao.pragma_update(None, "user_version", 1))
+                .map_err(|_| ERRO_PREPARACAO)?;
+        }
+        VERSAO_ESQUEMA => {}
+        versao => {
+            return Err(format!(
+                "A versão {versao} do banco de progresso é incompatível com este aplicativo."
+            ));
+        }
+    }
+    transacao.commit().map_err(|_| ERRO_PREPARACAO.into())
 }
 
 fn ler_marcacoes(
