@@ -11,7 +11,7 @@
 
 **Casa da Platina** é um projeto de aplicativo gratuito e de código aberto para acompanhar platinas e 100% de conquistas em jogos. A proposta é reunir guias, mapas interativos, checklists, alertas de perdíveis, vídeos e progresso pessoal em uma experiência única, sem anúncios, assinaturas ou recursos premium na versão oficial.
 
-> A v0.5.0 para Windows inclui **mapas interativos offline**, com camadas, busca e progresso compartilhado com o Modo Platina. O Arquipélago do Âmbar traz duas regiões fictícias para experimentar. A integração com a Steam continua opcional e experimental, com fluxos verificados por respostas simuladas. [Testar o mapa](#testar-um-mapa-na-janela-do-windows) · [Usar a integração Steam](#integração-steam-experimental)
+> A v0.6.0 para Windows permite usar guias, mapas e checklists offline, exportar e restaurar o progresso e atualizar ou remover pacotes preservando as marcações. A integração opcional com a Steam continua experimental e foi verificada com um proxy simulado. [Uso offline e recuperação](#uso-offline-e-recuperação) · [Atualização de pacotes](#atualizar-um-pacote)
 
 ## Por que o projeto existe?
 
@@ -23,7 +23,6 @@ O foco é ajudar a concluir jogos, não construir uma rede social, ranking compe
 
 - Expansão do catálogo de mapas com conteúdo de jogos cuja licença possa ser verificada.
 - Curadoria de guias externos e vídeos incorporados por meios autorizados.
-- Atualização de pacotes na interface, backup e restauração do progresso local.
 - Infraestrutura para traduções da interface.
 
 ## Experiência do jogador
@@ -65,7 +64,7 @@ A prioridade é Windows. Linux e macOS poderão ser incorporados após validaç�
 - [x] `v0.3.0` — Modo Platina com roteiros, progresso local, alertas e controle de spoilers.
 - [x] `v0.4.0` — Integração opcional e experimental com Steam, validada com respostas simuladas.
 - [x] `v0.5.0` — Mapas offline com camadas, busca, progresso compartilhado e controle de spoilers.
-- [ ] `v0.6.0` — Backup, restauração e ampliação do funcionamento offline.
+- [x] `v0.6.0` — Uso offline, backup e recuperação, atualizações seguras e gerenciamento de armazenamento.
 - [ ] `v0.7.0` — Experiência, desempenho e acessibilidade.
 - [ ] `v0.8.0` — Ferramentas de contribuição e conteúdo adicional.
 - [ ] `v0.9.0` — Beta público e preparação de lançamento.
@@ -89,7 +88,63 @@ O Farol da Neblina serve para testar a ausência de mapa. A página informa que 
 
 ## Instalação
 
-O executável e o instalador NSIS x64 da v0.5.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
+O executável e o instalador NSIS x64 da v0.6.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
+
+## Uso offline e recuperação
+
+O executável Windows abre o catálogo e os pacotes instalados sem internet. Os guias, as imagens dos mapas, os checklists e as marcações estão no dispositivo. Você pode marcar conquistas, salvar a etapa atual, fechar o aplicativo e retomar de onde parou. Na tela **Steam**, a biblioteca e as conquistas já salvas ficam acessíveis. Vincular ou atualizar um perfil exige conexão e um proxy configurado. [Testar mapas e progresso](#testar-um-mapa-na-janela-do-windows)
+
+### Onde os dados ficam
+
+No Windows, o perfil padrão fica em `%LOCALAPPDATA%\com.casadaplatina.app`.
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `catalogo.sqlite` | Pacotes instalados com metadados, guias, mapas e imagens incorporadas. |
+| `progresso.sqlite` | Marcações manuais de conquistas e checklists, etapas atuais, modos de spoilers e preferência de atualização automática da Steam. Os marcadores do mapa usam os vínculos do pacote com as conquistas e os itens salvos. |
+| `steam.sqlite` | Cache local com SteamID64, biblioteca, conquistas importadas e datas de consulta. |
+| `recuperacao-do-progresso.json` | Cópia do progresso e das preferências imediatamente anteriores à última restauração que chegou a gravar a cópia. |
+
+A v0.6.0 abre os bancos da v0.5.0 no mesmo perfil. Ao abrir o progresso, o aplicativo registra e migra seu esquema no SQLite. Ao abrir o cache da Steam, move a preferência de atualização automática para o banco de progresso. Os identificadores das marcações, das etapas e dos pacotes continuam disponíveis para os vínculos existentes.
+
+### Exportar e restaurar
+
+O backup é um arquivo JSON local de até 64 MiB. A versão `1` tem o identificador de formato `casa-da-platina-backup` e uma soma SHA-256 dos dados. O arquivo contém apenas as marcações manuais, as etapas atuais, os modos de spoilers, a preferência de atualização automática da Steam e a lista dos pacotes instalados no momento da exportação. Cada referência inclui o identificador do pacote, o identificador do jogo, o título e a versão. Marcações de jogos que já tiveram o pacote removido ficam associadas ao identificador do jogo.
+
+Guarde os arquivos dos pacotes separadamente para reinstalar seus guias e mapas. A biblioteca e as conquistas importadas podem ser consultadas novamente após vincular um perfil Steam. O backup exclui o SteamID, o cache da integração, as credenciais e as configurações do proxy.
+
+1. Abra **Backup → Exportar backup**. Escolha uma pasta e um nome novo para o arquivo. O aplicativo mostra o caminho quando termina de salvar.
+2. Em **Backup → Abrir backup**, selecione o arquivo. O aplicativo confere o formato, a versão, a integridade e os dados. A prévia mostra os totais do progresso, a preferência da Steam, os pacotes ausentes e os que estão instalados em outra versão.
+3. Selecione **Restaurar estes dados** e confira a confirmação. **Restaurar e substituir** aplica as marcações, etapas e preferências da prévia no lugar das atuais. **Cancelar** volta à prévia.
+4. Antes da troca, o aplicativo grava a cópia de recuperação. Se a gravação da cópia falhar, o progresso atual é preservado. Se a restauração for interrompida antes de confirmar a transação SQLite, reabra o aplicativo para usar os dados anteriores.
+5. Para recuperar o estado anterior a uma restauração já aplicada, abra **Backup → Abrir cópia de recuperação**, confira a prévia e confirme. O arquivo de recuperação passa a guardar o estado que estava ativo antes dessa nova restauração.
+6. Para abrir o conteúdo associado a um pacote ausente, escolha o arquivo correspondente em **Instalar pacote**. Quando a prévia tiver apenas o identificador do jogo, procure um pacote com aquele `jogo.identificador`. As marcações reaparecem nos itens com os mesmos identificadores.
+
+### Testar backup em um perfil isolado
+
+Use uma compilação de teste para restaurar em um perfil vazio sem tocar no perfil padrão. Na raiz do repositório, depois de preparar as dependências, execute os comandos abaixo. Um novo identificador abre outro perfil a cada execução. [Preparar o ambiente](#desenvolvimento-no-windows)
+
+```powershell
+$perfilDeTeste = "com.casadaplatina.teste.recuperacao.$([guid]::NewGuid().ToString('N'))"
+$configuracaoDeTeste = Join-Path $env:TEMP "$perfilDeTeste.json"
+$configuracao = @{ identifier = $perfilDeTeste } | ConvertTo-Json -Compress
+[IO.File]::WriteAllText($configuracaoDeTeste, $configuracao, [Text.UTF8Encoding]::new($false))
+pnpm.cmd tauri build --debug --no-bundle --config $configuracaoDeTeste -- --locked
+& .\src-tauri\target\debug\casa-da-platina.exe
+```
+
+1. Instale o Arquipélago do Âmbar, marque o diário no mapa, marque **Luz da Enseada**, salve **Atravessar o canal** como etapa atual e escolha **Baseado no progresso**. Exporte o backup para fora da pasta do perfil e feche a janela.
+2. Repita o bloco de PowerShell para abrir um segundo perfil de teste. O catálogo deve começar vazio. Para testar sem internet, use o executável com o Vite desligado e sem acesso à rede externa.
+3. Gere um arquivo inválido com os comandos abaixo e escolha-o em **Abrir backup**. A tela deve rejeitar o arquivo e manter o perfil vazio.
+
+   ```powershell
+   $arquivoCorrompido = Join-Path $env:TEMP "backup-corrompido-$([guid]::NewGuid().ToString('N')).json"
+   [IO.File]::WriteAllText($arquivoCorrompido, '{', [Text.UTF8Encoding]::new($false))
+   $arquivoCorrompido
+   ```
+
+4. Escolha o backup válido. **Pacotes ausentes** deve listar o Arquipélago do Âmbar. Abra a confirmação, cancele e confira que a prévia continua disponível. Em seguida, confirme a restauração e confira a mensagem de sucesso e o botão **Abrir cópia de recuperação**.
+5. Instale o Arquipélago do Âmbar. O roteiro deve oferecer **Retomar roteiro** na etapa salva e o mapa deve mostrar cais e farol concluídos. Feche e reabra o executável para conferir a persistência.
 
 ## Integração Steam experimental
 
@@ -104,10 +159,10 @@ pnpm.cmd tauri dev
 
 ### Privacidade e limites
 
-- Ao vincular, o aplicativo envia ao proxy o SteamID64 ou a URL informada. Durante as consultas, envia o SteamID64 e, para conquistas, o AppID. Os dados importados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\steam.sqlite`. O cache contém o SteamID64, os AppIDs e nomes dos jogos recebidos, os identificadores, nomes e estados das conquistas, as datas das consultas e a preferência de atualização automática.
+- Ao vincular, o aplicativo envia ao proxy o SteamID64 ou a URL informada. Durante as consultas, envia o SteamID64 e, para conquistas, o AppID. Os dados importados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\steam.sqlite`. O cache contém o SteamID64, os AppIDs e nomes dos jogos recebidos, os identificadores, nomes e estados das conquistas e as datas das consultas. A preferência de atualização automática fica em `progresso.sqlite`.
 - O proxy deste repositório descarta as respostas após atender às requisições em andamento. Limita as consultas usando contadores em memória por origem e perfil. A retenção da infraestrutura de hospedagem precisa ser definida pelo operador antes de disponibilizar um serviço. [Configuração do proxy](proxy-steam/README.md#configuração-e-limites)
 - A importação depende da visibilidade do perfil e dos detalhes de jogos. Alguns jogos ou conquistas podem ficar fora da resposta. Quando a consulta fica indisponível, o aplicativo mantém os dados salvos e mostra as datas das últimas consultas bem-sucedidas. [Privacidade do perfil Steam](https://help.steampowered.com/pt-br/faqs/view/588C-C67D-0251-C276) · [Jogos privados na Steam](https://help.steampowered.com/pt-br/faqs/view/1150-C06F-4D62-4966)
-- As conquistas Steam aparecem apenas para jogos consultados pelo AppID e são exibidas separadamente das marcações do Modo Platina. A opção **Atualizar conquistas automaticamente** é desativada por padrão. Quando ativada, o aplicativo aberto verifica até dez jogos por ciclo, entre os que têm pacote instalado e estão sem consulta de conquistas bem-sucedida nos últimos 30 minutos. Os ciclos são espaçados em pelo menos 30 minutos enquanto o aplicativo está aberto. A atualização manual consulta novamente a biblioteca. Em caso de limite, a interface respeita o prazo indicado pelo proxy.
+- As conquistas Steam aparecem apenas para jogos consultados pelo AppID e são exibidas separadamente das marcações do Modo Platina. A opção **Atualizar conquistas automaticamente** é desativada por padrão. Quando ativada, o aplicativo aberto verifica até dez jogos por ciclo, entre os que têm pacote instalado e estão sem consulta de conquistas bem-sucedida nos últimos 30 minutos. Os ciclos são espaçados em pelo menos 30 minutos. Se a rede ficar indisponível, o aplicativo pausa as consultas e volta a agendá-las na reconexão. A atualização manual consulta novamente a biblioteca. Em caso de limite, a interface respeita o prazo indicado pelo proxy.
 - A validação autenticada com a Valve exige uma chave configurada privadamente e um perfil de teste autorizado. A hospedagem e a configuração do serviço dependem da autorização do mantenedor. Os dados são fornecidos conforme disponibilizados pela Steam e estão sujeitos à disponibilidade e às condições da API. [Viabilidade e verificações](docs/viabilidade-steam.md) · [Termos da Steam Web API](https://steamcommunity.com/dev/apiterms)
 
 ### Testar a integração na janela do Windows
@@ -130,17 +185,38 @@ O catálogo começa vazio em uma instalação nova. Para experimentá-lo, use os
 | [Farol da Neblina](exemplos/pacotes/farol-da-neblina.json) | PC e Nintendo Switch | Nota e referência |
 | [Metrô da Aurora](exemplos/pacotes/metro-da-aurora.json) | PlayStation 5 | Nenhum |
 
-### Instalar e remover pacotes
+### Instalar, remover e reinstalar pacotes
 
 1. Na janela **Casa da Platina**, clique em **Instalar pacote** e escolha um arquivo `.json` no computador.
 2. Aguarde a confirmação. O jogo aparece no catálogo e seu cartão abre a página com a descrição, as plataformas, o conteúdo e os dados do pacote.
-3. Para remover, abra a página do jogo, clique em **Remover pacote** e confirme na janela que aparece.
+3. Para conferir o espaço ocupado, abra **Armazenamento**. Cada pacote exibe o tamanho do seu conteúdo. A tela também mostra o tamanho do arquivo SQLite do catálogo, que inclui a estrutura compartilhada.
+4. Use **Remover pacote** na tela de armazenamento ou na página do jogo e confirme. O aplicativo libera o conteúdo do pacote e compacta o catálogo quando possível. Se a compactação falhar, o espaço interno pode ser reutilizado em novas instalações.
+5. Para conferir a reinstalação, marque o diário no mapa do Arquipélago do Âmbar, remova o pacote e confira que ele saiu da lista. Instale-o novamente. O diário deve voltar marcado no mapa e no checklist.
 
 Para experimentar a busca, digite `metro`. Após limpar a busca, filtre por **Nintendo Switch** para ver o Farol da Neblina. Com **Todas as plataformas**, selecione **Sem conteúdo adicional** para ver Metrô da Aurora ou **Mapa interativo** para ver o Arquipélago do Âmbar. O filtro **Guia de platina** inclui Arquipélago do Âmbar e Estação dos Ventos.
 
-O aplicativo valida o pacote antes de gravá-lo. Arquivos inválidos e colisões de identificadores geram um aviso e preservam os jogos já instalados. Para trocar a versão de um pacote, remova a versão instalada e selecione o novo arquivo.
+O aplicativo valida o pacote antes de gravá-lo. Arquivos inválidos e colisões de identificadores geram um aviso e preservam os jogos já instalados.
 
 No Windows, os pacotes instalados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\catalogo.sqlite`. O catálogo é lido desse banco ao abrir o aplicativo e continua disponível depois de fechar e reabrir a janela, inclusive offline.
+
+### Atualizar um pacote
+
+Na página do jogo, use **Atualizar pacote** e selecione um arquivo com os mesmos identificadores de pacote e jogo e uma versão semântica mais nova. Preserve os identificadores das etapas, conquistas e itens para manter os vínculos com o progresso salvo. Um item ausente na nova versão mantém sua marcação gravada e a recupera se voltar com o mesmo identificador.
+
+O aplicativo valida o arquivo inteiro, incluindo imagens e vínculos, antes de trocar a versão instalada em uma transação SQLite. Se o arquivo for recusado ou a operação for interrompida antes de confirmar a transação, reabra o aplicativo e confira a versão anterior na página do jogo. O progresso continua disponível. Corrija o arquivo da nova versão e repita a atualização.
+
+Para testar, instale o Arquipélago do Âmbar `1.0.0`, faça marcações e salve **Atravessar o canal** como etapa atual. Na raiz do repositório, crie uma cópia atualizada com estes comandos.
+
+```powershell
+$arquivoAtualizado = Join-Path $env:TEMP "arquipelago-1.1.0-$([guid]::NewGuid().ToString('N')).json"
+$pacote = Get-Content -Raw -Encoding UTF8 '.\exemplos\pacotes\arquipelago-do-ambar.json' | ConvertFrom-Json
+$pacote.manifesto.versao_pacote = '1.1.0'
+$pacote.guia.etapas[1].titulo = 'Cruzar o canal'
+[IO.File]::WriteAllText($arquivoAtualizado, ($pacote | ConvertTo-Json -Depth 50), [Text.UTF8Encoding]::new($false))
+$arquivoAtualizado
+```
+
+Em **Atualizar pacote**, tente abrir primeiro um JSON inválido e confira que a versão `1.0.0` continua disponível. Depois selecione `$arquivoAtualizado`. A página deve mostrar `1.1.0` e a etapa salva deve aparecer como **Cruzar o canal**. Confira as marcações no roteiro e no mapa após reiniciar.
 
 ### Criar um pacote
 
@@ -263,7 +339,7 @@ O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa d
 
 ### Executar os testes
 
-Na raiz do repositório, confira a formatação Rust e execute os testes do catálogo, dos mapas, do progresso local e da integração Steam. Os testes Steam usam dados fictícios e servidores HTTP locais simulados.
+Na raiz do repositório, confira a formatação Rust e execute os testes do catálogo, dos mapas, do progresso, da recuperação e da integração Steam. Os testes usam perfis temporários e, na integração Steam, servidores HTTP simulados.
 
 ```powershell
 cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
@@ -283,10 +359,27 @@ O comando verifica os tipos com o TypeScript, compila a interface com o Vite e g
 
 ```powershell
 Get-Item .\src-tauri\target\release\casa-da-platina.exe
-Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.5.0_x64-setup.exe'
+Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.6.0_x64-setup.exe'
 ```
 
 Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O catálogo abre com o servidor do Vite desligado.
+
+### Verificação da v0.6.0
+
+Validação local em Windows x64 com Node.js `24.22.3`, pnpm `10.34.9` e Rust `1.100.1` (MSVC).
+
+| Verificação | Resultado |
+| --- | --- |
+| `pnpm.cmd install --frozen-lockfile --offline` | Os 75 pacotes foram instalados em uma pasta temporária limpa com `--store-dir` apontando para o cache `.pnpm-store` do projeto. |
+| `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` | Formatação Rust conferida. |
+| `cargo test --manifest-path src-tauri/Cargo.toml --locked --offline` | 69 testes passaram. Abriram um perfil fictício no formato v0.5.0, restauraram um backup em perfil limpo, rejeitaram arquivos inválidos e recuperaram os dados anteriores após interromper subprocessos durante a restauração e a atualização de pacote. |
+| `node --test .\testes\*.test.mjs` | 33 testes passaram, incluindo os vínculos do mapa, spoilers e a Steam simulada. |
+| Compilação Windows com perfil isolado | A v0.6.0 foi compilada com o comando de teste deste README. O catálogo, o roteiro, os mapas e as marcações funcionaram com a rede externa da WebView2 bloqueada e persistiram ao reiniciar. A atualização inválida foi recusada. A cópia gerada pelo comando de atualização foi instalada, removida e reinstalada com o progresso preservado. A Steam pausou e retomou as consultas a um proxy local simulado. |
+| Seletores nativos de backup | Uma compilação de desenvolvimento em perfis isolados, com a rede externa bloqueada, exportou um backup pelo seletor do Windows, rejeitou uma cópia corrompida e restaurou em perfil limpo. Foram conferidos o cancelamento da confirmação, a lista de pacotes ausentes e a cópia de recuperação. |
+| `pnpm.cmd tauri build -- --locked` | TypeScript, Vite e Rust concluídos. Executável e instalador NSIS x64 v0.6.0 gerados. |
+| Verificação do instalador NSIS | O 7-Zip testou e extraiu o instalador. O executável original e o extraído são x64 e têm versão `0.6.0`. A licença do Leaflet coincide com a do repositório. |
+
+A consulta autenticada à Valve depende de uma chave de aplicação configurada privadamente e de um perfil autorizado. A verificação desta versão usou respostas simuladas. [Viabilidade da integração Steam](docs/viabilidade-steam.md)
 
 ### Verificação da v0.5.0
 
