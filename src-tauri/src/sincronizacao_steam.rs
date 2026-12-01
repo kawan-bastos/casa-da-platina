@@ -45,7 +45,7 @@ pub fn vincular(
         ));
     }
     let id_steam64 = proxy.resolver_perfil(perfil)?;
-    conferir_revisao(&banco, estado.revisao)?;
+    conferir_revisao(&banco, estado.revisao, estado.atualizacao_automatica)?;
     let biblioteca = consultar_biblioteca(proxy, &id_steam64)?;
     let importacao = ImportacaoSteam {
         id_steam64,
@@ -111,7 +111,7 @@ fn concluir(
     mut importacao: ImportacaoSteam,
     somente_conquistas_pendentes: bool,
 ) -> Result<ResultadoSteam, ErroSteam> {
-    conferir_revisao(banco, revisao)?;
+    conferir_revisao(banco, revisao, importacao.atualizacao_automatica)?;
     let jogos_da_biblioteca = ids_da_biblioteca(&importacao.biblioteca.jogos);
     if jogos_da_biblioteca.len() != importacao.biblioteca.jogos.len() {
         return Err(resposta_invalida());
@@ -151,7 +151,7 @@ fn concluir(
     let mut falhas_de_conquistas = Vec::new();
     let mut alterada = !somente_conquistas_pendentes;
     for id_aplicativo in jogos_para_consultar {
-        conferir_revisao(banco, revisao)?;
+        conferir_revisao(banco, revisao, importacao.atualizacao_automatica)?;
         match proxy.conquistas(&importacao.id_steam64, id_aplicativo) {
             Ok(conquistas) => {
                 conquistas_por_jogo.insert(
@@ -190,7 +190,7 @@ fn concluir(
             return Err(vinculo_alterado());
         }
     } else {
-        conferir_revisao(banco, revisao)?;
+        conferir_revisao(banco, revisao, importacao.atualizacao_automatica)?;
     }
     Ok(ResultadoSteam {
         importacao,
@@ -198,8 +198,12 @@ fn concluir(
     })
 }
 
-fn conferir_revisao(banco: &SteamLocal, revisao: i64) -> Result<(), ErroSteam> {
-    if !banco.revisao_vigente(revisao)? {
+fn conferir_revisao(
+    banco: &SteamLocal,
+    revisao: i64,
+    atualizacao_automatica: bool,
+) -> Result<(), ErroSteam> {
+    if !banco.revisao_vigente(revisao, atualizacao_automatica)? {
         return Err(vinculo_alterado());
     }
     Ok(())

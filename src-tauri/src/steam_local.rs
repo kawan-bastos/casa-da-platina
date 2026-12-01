@@ -153,17 +153,23 @@ impl SteamLocal {
         })
     }
 
-    pub(crate) fn revisao_vigente(&self, revisao: i64) -> Result<bool, String> {
+    pub(crate) fn revisao_vigente(
+        &self,
+        revisao: i64,
+        atualizacao_automatica: bool,
+    ) -> Result<bool, String> {
         self.conexao
             .query_row(
-                "SELECT revisao = ?1 FROM cache_steam.importacao_steam WHERE chave = 1",
-                [revisao],
+                "SELECT revisao = ?1 AND COALESCE(
+                    (SELECT atualizacao_automatica FROM main.preferencias_steam WHERE chave = 1), 0
+                 ) = ?2 FROM cache_steam.importacao_steam WHERE chave = 1",
+                params![revisao, atualizacao_automatica],
                 |linha| linha.get(0),
             )
             .map_err(|_| ERRO_LEITURA.into())
     }
 
-    // A escrita só vale para a revisão lida antes da consulta de rede.
+    // Confere a revisão do cache e a preferência, que também pode mudar por uma restauração.
     pub fn salvar(&self, revisao: i64, importacao: &ImportacaoSteam) -> Result<bool, String> {
         importacao.validar()?;
         let dados_json = serde_json::to_string(&DadosEmCache {
@@ -176,8 +182,10 @@ impl SteamLocal {
             .conexao
             .execute(
                 "UPDATE cache_steam.importacao_steam SET revisao = revisao + 1, dados_json = ?2
-                 WHERE chave = 1 AND revisao = ?1",
-                params![revisao, dados_json],
+                 WHERE chave = 1 AND revisao = ?1 AND COALESCE(
+                    (SELECT atualizacao_automatica FROM main.preferencias_steam WHERE chave = 1), 0
+                 ) = ?3",
+                params![revisao, dados_json, importacao.atualizacao_automatica],
             )
             .map_err(|_| ERRO_GRAVACAO)?;
         Ok(registros == 1)

@@ -1,6 +1,7 @@
 use std::{fs, path::Path, time::Duration};
 
 use rusqlite::{params, Connection, OptionalExtension};
+use serde::{Deserialize, Serialize};
 
 use crate::pacotes::{ler_pacote_instalado, validar_pacote, Pacote};
 
@@ -9,6 +10,15 @@ const ERRO_LISTAGEM: &str = "Não foi possível ler os pacotes instalados.";
 
 pub struct CatalogoLocal {
     conexao: Connection,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ReferenciaDePacote {
+    pub identificador: String,
+    pub identificador_jogo: String,
+    pub titulo: String,
+    pub versao_pacote: String,
 }
 
 impl CatalogoLocal {
@@ -74,6 +84,31 @@ impl CatalogoLocal {
                     .map_err(|erro| format!("Um pacote armazenado está inválido. {erro}"))
             })
             .collect()
+    }
+
+    pub fn listar_referencias(&self) -> Result<Vec<ReferenciaDePacote>, String> {
+        let mut consulta = self
+            .conexao
+            .prepare(
+                "SELECT identificador, identificador_jogo,
+                        json_extract(ltrim(arquivo_json, char(65279)), '$.jogo.titulo'),
+                        json_extract(ltrim(arquivo_json, char(65279)), '$.manifesto.versao_pacote')
+                 FROM pacotes ORDER BY identificador_jogo",
+            )
+            .map_err(|_| ERRO_LISTAGEM)?;
+        let referencias = consulta
+            .query_map([], |linha| {
+                Ok(ReferenciaDePacote {
+                    identificador: linha.get(0)?,
+                    identificador_jogo: linha.get(1)?,
+                    titulo: linha.get(2)?,
+                    versao_pacote: linha.get(3)?,
+                })
+            })
+            .map_err(|_| ERRO_LISTAGEM)?;
+        referencias
+            .collect::<Result<_, _>>()
+            .map_err(|_| ERRO_LISTAGEM.into())
     }
 
     pub fn ler_imagem_de_mapa(

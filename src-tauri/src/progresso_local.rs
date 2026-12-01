@@ -20,7 +20,7 @@ pub enum ModoSpoilers {
 }
 
 impl ModoSpoilers {
-    fn codigo(&self) -> &'static str {
+    pub(crate) fn codigo(&self) -> &'static str {
         match self {
             Self::SemSpoilers => "sem_spoilers",
             Self::BaseadoNoProgresso => "baseado_no_progresso",
@@ -28,7 +28,7 @@ impl ModoSpoilers {
         }
     }
 
-    fn do_codigo(codigo: &str) -> Result<Self, String> {
+    pub(crate) fn do_codigo(codigo: &str) -> Result<Self, String> {
         match codigo {
             "sem_spoilers" => Ok(Self::SemSpoilers),
             "baseado_no_progresso" => Ok(Self::BaseadoNoProgresso),
