@@ -220,7 +220,8 @@ function Aplicativo() {
     conteudoPrincipal = <BackupERecuperacao aoRestaurar={() => definirGeracaoDoProgresso((atual) => atual + 1)} />;
   } else if (paginaArmazenamento) {
     titulo = 'Armazenamento';
-    conteudoPrincipal = <Armazenamento key={revisaoDoCatalogo} ocupado={ocupacao !== null} aoRemover={definirPacoteParaRemover} />;
+    conteudoPrincipal = <Armazenamento key={`armazenamento:${revisaoDoCatalogo}`} ocupado={ocupacao !== null}
+      aoRemover={definirPacoteParaRemover} />;
   } else if (identificadorOnline !== undefined) {
     const encontrado = buscaOnline.estado?.tipo === 'pronto'
       ? buscaOnline.estado.dados.find((jogo) => jogo.identificador === identificadorOnline) : undefined;
@@ -319,7 +320,8 @@ function Aplicativo() {
               </section>
             </>
           ) : conteudoPrincipal}
-          <IntegracaoSteam key={geracaoDoProgresso} visivel={paginaSteam} pacotes={catalogo.estado === 'pronto' ? catalogo.pacotes : []} />
+          <IntegracaoSteam key={`steam:${geracaoDoProgresso}`} visivel={paginaSteam}
+            pacotes={catalogo.estado === 'pronto' ? catalogo.pacotes : []} />
         </main>
       </div>
       <input ref={campoArquivo} type="file" accept=".json,application/json" hidden onChange={aoSelecionarArquivo} />
