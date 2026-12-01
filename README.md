@@ -71,7 +71,21 @@ A prioridade é Windows. Linux e macOS poderão ser incorporados após validaç�
 - [ ] `v0.9.0` — Beta público e preparação de lançamento.
 - [ ] `v1.0.0` — Primeiro release estável para Windows.
 
-O primeiro jogo candidato é **The Witcher 3: Wild Hunt**. A seleção depende da disponibilidade de fontes verificáveis e recursos com licenças compatíveis.
+### Mapa piloto de The Witcher 3
+
+**Situação em 30 de novembro de 2026.** O mapa de **The Witcher 3: Wild Hunt** fica pendente. As fontes consultadas não confirmam a permissão para adaptar e redistribuir as cartas do jogo em um pacote offline do aplicativo. O Arquipélago do Âmbar é o exemplo com mapa da v0.5.0. [Pacote fictício](exemplos/pacotes/arquipelago-do-ambar.json)
+
+| Recurso | Procedência, autoria e permissão | Fontes |
+| --- | --- | --- |
+| Imagens das regiões | Os repositórios comunitários identificam a cartografia como propriedade da CD PROJEKT RED e creditam DesignGears e hhrhhr pela extração. O repositório das imagens informa que elas foram usadas sem permissão específica. | [Créditos das imagens](https://github.com/witcher3map/witcher3map-maps/blob/df7fa74609df7587afc324e569d2574cf5b4f1ec/README.md) · [Créditos do projeto original](https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/README.md) |
+| Dados de marcadores | O projeto de untamed0, com mcarver e outros colaboradores, e a versão de root-BB (BaHTsIzBEdEvi), com contribuições de Gerignak e outros, declaram `CC BY-NC-SA 4.0`. O The Witcher Map conserva essa licença para os dados convertidos dos mesmos projetos. A declaração comunitária cobre os direitos que os autores podem licenciar. A procedência de coordenadas e textos que venham do jogo precisa ser confirmada para o conjunto escolhido. | [Dados de White Orchard no original](https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/assets/scripts/custom/mapdata-white_orchard.js) · [Créditos da versão de root-BB](https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/README.md) · [Procedência dos dados convertidos](https://thewitchermap.com/about/) |
+| Ícones e logotipo | O projeto comunitário atribui esses recursos à CD PROJEKT RED e informa uso sem permissão específica. As artes e logotipos do centro de imprensa têm autorização limitada a usos editoriais ou promocionais nas condições da seção 4.2, com os avisos intactos e sem modificações. | [Créditos do projeto original](https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/README.md) · [Termos do centro de imprensa](https://regulations.cdprojektred.com/en/press_regulations) |
+
+As diretrizes da CD PROJEKT RED restringem o uso comercial e a incorporação de conteúdo de fãs em produtos de terceiros, além de exigir aviso visível de independência. Para liberar o piloto, ainda falta comprovar a autorização para converter e redistribuir a arte e confirmar o escopo dos direitos sobre os dados selecionados. [Diretrizes de conteúdo de fãs](https://www.cdprojektred.com/pt-br/fan-content) · [Contrato de Usuário](https://regulations.cdprojektred.com/pt-br/user_agreement) · [Regras de The Witcher 3](https://regulations.cdprojektred.com/pt-br/witcher3)
+
+Se as contribuições comunitárias forem reaproveitadas sob `CC BY-NC-SA 4.0`, o pacote terá de preservar os créditos e avisos fornecidos, apontar para a fonte e a licença, identificar as alterações e respeitar as condições de uso não comercial e compartilhamento das adaptações. A licença das contribuições comunitárias e as permissões da arte devem ser registradas separadamente da licença do código do aplicativo. [Seções 2 a 4 da licença CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en)
+
+O Farol da Neblina serve para testar a ausência de mapa. A página informa que o pacote está sem mapa e mantém as notas e referências acessíveis. [Verificação do motor de mapas](#verificação-do-motor-de-mapas)
 
 ## Instalação
 
