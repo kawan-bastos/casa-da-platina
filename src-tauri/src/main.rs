@@ -1,5 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod comandos_de_backup;
+
 use std::path::Path;
 
 use casa_da_platina::{
@@ -192,6 +194,8 @@ async fn desvincular_steam(aplicativo: AppHandle) -> Result<(), ErroSteam> {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .manage(comandos_de_backup::RestauracaoPendente::default())
         .invoke_handler(tauri::generate_handler![
             listar_pacotes,
             instalar_pacote,
@@ -203,7 +207,12 @@ fn main() {
             vincular_steam,
             atualizar_steam,
             definir_atualizacao_automatica_steam,
-            desvincular_steam
+            desvincular_steam,
+            comandos_de_backup::exportar_backup,
+            comandos_de_backup::preparar_restauracao_backup,
+            comandos_de_backup::descartar_previa_backup,
+            comandos_de_backup::restaurar_backup,
+            comandos_de_backup::existe_copia_de_recuperacao
         ])
         .run(tauri::generate_context!())
         .expect("Não foi possível iniciar o aplicativo Casa da Platina.");

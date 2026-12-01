@@ -1,0 +1,32 @@
+.pagina-de-backup {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+}
+
+.pagina-de-backup .aviso { margin-bottom: 0; }
+.painel-de-backup h2 { margin-bottom: 0.6rem; }
+.painel-de-backup h3 { font-size: 0.94rem; }
+
+.acoes-de-backup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.totais-do-backup {
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  margin: 1rem 0 0;
+}
+
+.pacotes-do-backup {
+  border-top: 1px solid var(--borda);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.pacotes-do-backup p { margin-top: 0.4rem; }
+.pacotes-do-backup ul { margin: 0.5rem 0 0; padding-left: 1.3rem; font-size: 0.9rem; }
+.pacotes-do-backup li + li { margin-top: 0.4rem; }
+.pacotes-do-backup small { display: block; color: var(--texto-secundario); }
