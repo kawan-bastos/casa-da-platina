@@ -68,6 +68,28 @@ A busca deve reconhecer **The Witcher 3: Wild Hunt** e preferir o resultado Rema
 - Reusar os padrões do proxy Node.js e da comunicação nativa para uma operação de busca restrita em execução local. Solicitar nome, slug, tipo de jogo, edição quando informada, plataformas e `cover.image_id`. Habilitar a capa fornecida pelo provedor conforme os direitos aplicáveis àquele uso, com estado sem capa quando o campo ou a autorização estiverem ausentes. A IGDB documenta a entrega pelo seu domínio de imagens, recomenda o proxy para aplicações com WebView e fixa 4 requisições por segundo e até 8 em aberto. Proteger o token e o segredo no processo local do serviço e manter a atribuição à IGDB visível junto aos dados. [Solicitações e limites](https://api-docs.igdb.com/#requests) · [Proxy](https://api-docs.igdb.com/#cors-proxy) · [Imagens](https://api-docs.igdb.com/#images)
 - A FAQ da IGDB admite cache local, enquanto os termos gerais da Twitch condicionam armazenamento, atualização, atribuição e exclusão de dados. A proposta inicial é manter metadados e capas de terceiros em memória, com prazo limitado à sessão e às regras aplicáveis. A persistência desses dados depende de confirmar a permissão aplicável à operação e separar sua retenção da do progresso do jogador. [FAQ da IGDB](https://api-docs.igdb.com/#faq) · [Contrato de desenvolvedor da Twitch, seções VI, VII, IX e Anexo 1](https://legal.twitch.com/en/legal/developer-agreement/)
 
+#### Testar a busca no Windows
+
+Na raiz do projeto, abra um PowerShell para o serviço local. Informe as credenciais da aplicação Twitch pelos prompts. O serviço escuta em `127.0.0.1:47831` e utiliza o token somente em memória.
+
+```powershell
+$env:CASA_DA_PLATINA_IGDB_CLIENTE = Read-Host 'Client ID da aplicação Twitch'
+$segredoIgdb = Read-Host 'Client Secret da aplicação Twitch' -AsSecureString
+$env:CASA_DA_PLATINA_IGDB_SEGREDO = [pscredential]::new('igdb', $segredoIgdb).GetNetworkCredential().Password
+try {
+    node .\proxy-igdb\iniciar.mjs
+} finally {
+    Remove-Item Env:CASA_DA_PLATINA_IGDB_CLIENTE, Env:CASA_DA_PLATINA_IGDB_SEGREDO -ErrorAction SilentlyContinue
+    $segredoIgdb.Dispose()
+}
+```
+
+Para testar capas autorizadas para seu uso, defina `$env:CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS = '1'` no terminal do serviço antes de iniciá-lo. Por padrão a página abre com os metadados do jogo.
+
+Em outro PowerShell, na raiz do projeto, execute `pnpm.cmd tauri dev`. Abra **Catálogo de jogos**, digite `The Witcher 3` e pressione Enter ou use **Buscar na IGDB**. As buscas pelo nome do piloto consultam o registro de slug `the-witcher-3-wild-hunt-remastered`. A página mostra Steam e AppID `292030` quando o registro informa Windows e uma referência compatível. Use **Voltar ao catálogo** para retornar à busca. Os resultados e as imagens ficam em memória, e a seção **Jogos instalados** continua disponível quando a busca online está indisponível.
+
+Na revisão com IGDB simulada, o executável Windows abriu a edição Remastered para PC, exibiu uma capa de teste e preservou a consulta ao voltar. A janela também mostrou carregamento, ausência de resultados, falha do provedor e modo offline, com acesso ao jogo instalado durante a desconexão simulada. A consulta direta a `/v4/games` retornou HTTP `401` sem credenciais. A seleção do registro real, a associação com a Steam e a capa real seguem pendentes de uma consulta autenticada e, no caso da capa, da autorização de uso aplicável.
+
 ### Conquistas Steam
 
 - `ISteamUserStats/GetSchemaForGame/v2` recebe AppID e chave da aplicação, com idioma opcional. É o caminho documentado para as definições sem SteamID do jogador. A validação autenticada deve confirmar se a chave disponível no host público retorna títulos, descrições e identificadores estáveis do AppID `292030`, inclusive como trata definições ocultas. As definições ficam separadas da marcação manual e dos desbloqueios importados. [Métodos Steamworks](https://partner.steamgames.com/doc/webapi/isteamuserstats#GetSchemaForGame) · [Hosts e tipos de chave](https://partner.steamgames.com/doc/webapi_overview#addresses)

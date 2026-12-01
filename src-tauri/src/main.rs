@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod catalogo_online;
 mod comandos_de_backup;
 
 use std::path::Path;
@@ -233,6 +234,9 @@ fn main() {
         .manage(comandos_de_backup::RestauracaoPendente::default())
         .invoke_handler(tauri::generate_handler![
             listar_pacotes,
+            catalogo_online::buscar_jogos_online,
+            catalogo_online::ler_jogo_online,
+            catalogo_online::ler_capa_online,
             ler_armazenamento_de_pacotes,
             instalar_pacote,
             atualizar_pacote,

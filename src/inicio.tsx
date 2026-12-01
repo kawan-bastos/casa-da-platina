@@ -3,7 +3,7 @@ import { caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { buscarNoInicio } from './busca';
 import { resumirJornadas, type EstadoCatalogo, type ObjetivoPendente } from './dados-do-inicio';
-import { caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoJogo, caminhoDoProgressoInicial, type DestinoDoJogo } from './destinos-do-inicio';
+import { caminhoDoCatalogo, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoJogo, caminhoDoProgressoInicial, type DestinoDoJogo } from './destinos-do-inicio';
 import { acompanharConexao, caminhoDaSteam, lerConexao } from './integracao-steam';
 import type { Pacote } from './pacotes';
 import trofeuPlatina from './recursos/trofeu-platina.png';
@@ -56,7 +56,7 @@ export function classeDaCapa(identificador: string) {
   }
 }
 
-export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () => void; pagina?: 'inicio' | 'guias' }) {
+export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () => void; pagina?: 'inicio' | 'guias' | 'catalogo' }) {
   function irAoProgresso() {
     document.getElementById('meu-progresso')?.focus();
   }
@@ -77,7 +77,8 @@ export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () 
         {pagina === 'inicio'
           ? <button type="button" onClick={irAoProgresso}><Icone nome="progresso" />Meu progresso</button>
           : <a href={caminhoDoProgressoInicial}><Icone nome="progresso" />Meu progresso</a>}
-        <a href={caminhoDoCatalogoFiltrado('todos')}><Icone nome="catalogo" />Catálogo de jogos</a>
+        <a href={pagina === 'catalogo' ? caminhoDoCatalogo : caminhoDoCatalogoFiltrado('todos')}
+          aria-current={pagina === 'catalogo' ? 'page' : undefined}><Icone nome="catalogo" />Catálogo de jogos</a>
         <div className="divisao-inicio" />
         <a href={caminhoDoArmazenamento}><Icone nome="armazenamento" />Armazenamento</a>
         <a href={caminhoDoBackup}><Icone nome="backup" />Backup</a>

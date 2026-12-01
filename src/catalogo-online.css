@@ -1,0 +1,101 @@
+.pagina-catalogo-online {
+  max-width: 82rem;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.secao-catalogo-online, .catalogo-instalado {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.secao-catalogo-online {
+  margin-bottom: 1.75rem;
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border: 1px solid var(--borda);
+  border-radius: 0.85rem;
+  background: linear-gradient(140deg, #142530, #101922 70%);
+}
+
+.formulario-catalogo-online {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.7rem;
+}
+
+.campo-catalogo-online {
+  position: relative;
+  display: block;
+}
+
+.campo-catalogo-online > svg, .campo-catalogo-online kbd {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.campo-catalogo-online > svg { left: 0.75rem; color: var(--azul-claro); }
+.campo .campo-catalogo-online input { padding-inline: 2.5rem 5.25rem; }
+.campo-catalogo-online kbd {
+  right: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  color: #d8e8f2;
+  background: #223440;
+  font: inherit;
+}
+
+.formulario-catalogo-online .botao { min-height: 2.75rem; }
+.formulario-catalogo-online .botao[aria-disabled='true'] { background: #294557; color: #d8e8f2; cursor: default; }
+.situacao-catalogo-online { color: var(--texto-secundario); font-size: 0.9rem; }
+.situacao-catalogo-online:empty { margin-top: -0.85rem; }
+.secao-catalogo-online .aviso { margin: 0; }
+.lista-jogos.lista-catalogo-online { gap: 0.65rem; }
+.cartao-jogo.cartao-catalogo-online { background: #0f1b24; }
+.cartao-jogo.cartao-catalogo-online:hover { background: #172834; }
+.cartao-catalogo-online h3 { font-size: 1.1rem; }
+.cartao-catalogo-online p { color: var(--texto-secundario); font-size: 0.875rem; }
+.link-catalogo-online { display: flex; align-items: center; gap: 0.3rem; color: var(--azul-claro); font-size: 0.85rem; }
+.link-catalogo-online svg { width: 1rem; height: 1rem; }
+
+.cabecalho-jogos-instalados { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
+.catalogo-instalado .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.catalogo-instalado .cartao-jogo h3 { display: flex; justify-content: space-between; gap: 0.75rem; }
+.catalogo-instalado .cartao-jogo h3 span { color: var(--azul-claro); }
+
+.pagina-jogo-online.painel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: clamp(1.1rem, 3vw, 2rem);
+  padding: clamp(1rem, 3vw, 2.1rem);
+  background: radial-gradient(ellipse at 15% 10%, #18303f, transparent 65%), var(--painel);
+}
+
+.capa-catalogo-online {
+  display: block;
+  width: min(100%, 11.25rem);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid #3a5568;
+  border-radius: 0.65rem;
+}
+
+.texto-jogo-online { flex: 1 1 16rem; min-width: 0; }
+.texto-jogo-online h1 { margin-bottom: 1rem; }
+.texto-jogo-online dl { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-block: 0 1rem; }
+.texto-jogo-online dt, .fonte-catalogo-online { color: var(--texto-secundario); font-size: 0.875rem; }
+.texto-jogo-online dd { margin: 0.2rem 0 0; font-weight: 650; }
+.texto-jogo-online .botao { margin-top: 0.8rem; }
+
+@media (max-width: 46rem) {
+  .formulario-catalogo-online, .catalogo-instalado .filtros { grid-template-columns: 1fr; }
+  .formulario-catalogo-online .botao { justify-self: start; }
+}
+
+@media (max-width: 25rem) {
+  .campo .campo-catalogo-online input { padding-right: 0.75rem; }
+  .campo-catalogo-online kbd { display: none; }
+}
