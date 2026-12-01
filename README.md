@@ -65,12 +65,14 @@ A prioridade é Windows. Linux e macOS poderão ser incorporados após validaç�
 - [x] `v0.4.0` — Integração opcional e experimental com Steam, validada com respostas simuladas.
 - [x] `v0.5.0` — Mapas offline com camadas, busca, progresso compartilhado e controle de spoilers.
 - [x] `v0.6.0` — Uso offline, backup e recuperação, atualizações seguras e gerenciamento de armazenamento.
-- [ ] `v0.7.0` — Experiência, desempenho e acessibilidade.
+- [ ] `v0.7.0` — Experiência, desempenho, acessibilidade e piloto do Catálogo com The Witcher 3.
 - [ ] `v0.8.0` — Ferramentas de contribuição e conteúdo adicional.
 - [ ] `v0.9.0` — Beta público e preparação de lançamento.
 - [ ] `v1.0.0` — Primeiro release estável para Windows.
 
 Acompanhe a cobertura das telas e as medições da v0.7.0 no [inventário e linha de base](docs/ux-v0.7.0.md).
+
+O [piloto do Catálogo com The Witcher 3](docs/ux-v0.7.0.md#piloto-do-catálogo-com-the-witcher-3) reúne as verificações de edição, busca, conquistas e guia para o fluxo sem importação manual.
 
 ### Mapa piloto de The Witcher 3
 
