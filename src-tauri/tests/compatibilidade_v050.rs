@@ -136,7 +136,7 @@ fn abre_perfil_da_v050_e_preserva_os_vinculos_do_mapa_apos_reabrir() {
         assert_eq!(progresso.modo_spoilers, ModoSpoilers::BaseadoNoProgresso);
         assert_eq!(progresso.conquistas_concluidas, farol.conquistas);
         assert_eq!(progresso.itens_concluidos, cais.itens);
-        assert_eq!(versao_do_progresso(pasta.path()), 1);
+        assert_eq!(versao_do_progresso(pasta.path()), 2);
     }
 
     ProgressoLocal::abrir(pasta.path())
@@ -163,6 +163,74 @@ fn abre_perfil_da_v050_e_preserva_os_vinculos_do_mapa_apos_reabrir() {
         Some("Jogo de teste")
     );
     assert!(importacao.conquistas_por_jogo[0].conquistas[0].concluida);
+
+    let progresso = Connection::open(pasta.path().join("progresso.sqlite")).unwrap();
+    let preferencia: bool = progresso
+        .query_row(
+            "SELECT atualizacao_automatica FROM preferencias_steam",
+            [],
+            |linha| linha.get(0),
+        )
+        .unwrap();
+    assert!(preferencia);
+    let steam = Connection::open(pasta.path().join("steam.sqlite")).unwrap();
+    let dados_json: String = steam
+        .query_row("SELECT dados_json FROM importacao_steam", [], |linha| {
+            linha.get(0)
+        })
+        .unwrap();
+    assert!(!dados_json.contains("atualizacao_automatica"));
+}
+
+#[test]
+fn desfaz_a_migracao_da_preferencia_se_nao_conseguir_gravar_o_cache() {
+    let pasta = tempdir().unwrap();
+    criar_perfil_v050(pasta.path());
+    let steam = Connection::open(pasta.path().join("steam.sqlite")).unwrap();
+    steam
+        .execute_batch(
+            "CREATE TRIGGER bloquear_migracao BEFORE UPDATE OF dados_json ON importacao_steam
+         BEGIN SELECT RAISE(ABORT, 'Falha simulada'); END;",
+        )
+        .unwrap();
+
+    assert!(SteamLocal::abrir(pasta.path()).is_err());
+    let progresso = Connection::open(pasta.path().join("progresso.sqlite")).unwrap();
+    let preferencia_gravada: bool = progresso
+        .query_row(
+            "SELECT EXISTS (SELECT 1 FROM preferencias_steam)",
+            [],
+            |linha| linha.get(0),
+        )
+        .unwrap();
+    assert!(!preferencia_gravada);
+    let versao_cache: i64 = steam
+        .pragma_query_value(None, "user_version", |linha| linha.get(0))
+        .unwrap();
+    assert_eq!(versao_cache, 0);
+    let manual = ProgressoLocal::abrir(pasta.path())
+        .unwrap()
+        .ler(JOGO)
+        .unwrap();
+    assert_eq!(manual.etapa_atual.as_deref(), Some(ETAPA));
+
+    steam
+        .execute_batch("DROP TRIGGER bloquear_migracao;")
+        .unwrap();
+    let estado = SteamLocal::abrir(pasta.path()).unwrap().ler().unwrap();
+    assert!(estado.importacao.unwrap().atualizacao_automatica);
+}
+
+#[test]
+fn abre_o_banco_de_progresso_que_ja_tinha_o_esquema_um() {
+    let pasta = tempdir().unwrap();
+    criar_perfil_v050(pasta.path());
+    let conexao = Connection::open(pasta.path().join("progresso.sqlite")).unwrap();
+    conexao.pragma_update(None, "user_version", 1).unwrap();
+
+    let banco = ProgressoLocal::abrir(pasta.path()).unwrap();
+    assert_eq!(banco.ler(JOGO).unwrap().etapa_atual.as_deref(), Some(ETAPA));
+    assert_eq!(versao_do_progresso(pasta.path()), 2);
 }
 
 #[test]

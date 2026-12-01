@@ -49,7 +49,7 @@ pub fn vincular(
     let biblioteca = consultar_biblioteca(proxy, &id_steam64)?;
     let importacao = ImportacaoSteam {
         id_steam64,
-        atualizacao_automatica: false,
+        atualizacao_automatica: estado.atualizacao_automatica,
         biblioteca,
         conquistas_por_jogo: Vec::new(),
     };
@@ -65,6 +65,7 @@ pub fn atualizar(
     let EstadoSteam {
         revisao,
         importacao,
+        ..
     } = banco.ler()?;
     let mut importacao = importacao.ok_or_else(|| {
         ErroSteam::novo(

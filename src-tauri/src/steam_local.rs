@@ -1,11 +1,15 @@
-use std::{collections::HashSet, fs, num::NonZeroU32, path::Path, time::Duration};
+use std::{collections::HashSet, num::NonZeroU32, path::Path};
 
 use rusqlite::{params, Connection, Transaction, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 
+use crate::progresso_local;
+
 const ERRO_LEITURA: &str = "Não foi possível ler os dados locais da Steam.";
 const ERRO_GRAVACAO: &str = "Não foi possível salvar os dados locais da Steam.";
+const ERRO_PREPARACAO: &str = "Não foi possível preparar o cache local da Steam.";
 const BASE_ID_STEAM64: u64 = 76_561_197_960_265_728;
+const VERSAO_CACHE: i64 = 1;
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]
 pub struct JogoSteam {
@@ -41,6 +45,13 @@ pub struct ImportacaoSteam {
     pub atualizacao_automatica: bool,
     pub biblioteca: BibliotecaSteam,
     pub conquistas_por_jogo: Vec<ConquistasDoJogoSteam>,
+}
+
+#[derive(Serialize)]
+struct DadosEmCache<'a> {
+    id_steam64: &'a str,
+    biblioteca: &'a BibliotecaSteam,
+    conquistas_por_jogo: &'a [ConquistasDoJogoSteam],
 }
 
 impl ImportacaoSteam {
@@ -94,6 +105,7 @@ pub(crate) fn id_steam64_valido(valor: &str) -> bool {
 #[derive(Debug, PartialEq, Eq)]
 pub struct EstadoSteam {
     pub revisao: i64,
+    pub atualizacao_automatica: bool,
     pub importacao: Option<ImportacaoSteam>,
 }
 
@@ -103,44 +115,40 @@ pub struct SteamLocal {
 
 impl SteamLocal {
     pub fn abrir(pasta_dados: &Path) -> Result<Self, String> {
-        fs::create_dir_all(pasta_dados)
-            .map_err(|_| "Não foi possível criar a pasta de dados locais da Steam.")?;
-        let conexao = Connection::open(pasta_dados.join("steam.sqlite"))
-            .map_err(|_| "Não foi possível abrir o banco de dados locais da Steam.")?;
+        let mut conexao = progresso_local::abrir_conexao(pasta_dados)?;
+        let caminho = pasta_dados.join("steam.sqlite");
+        let arquivo = caminho.to_str().ok_or(ERRO_PREPARACAO)?;
         conexao
-            .busy_timeout(Duration::from_secs(5))
-            .and_then(|_| conexao.pragma_update(None, "secure_delete", true))
-            .and_then(|_| {
-                conexao.execute_batch(
-                    "CREATE TABLE IF NOT EXISTS importacao_steam (
-                        chave INTEGER PRIMARY KEY CHECK (chave = 1),
-                        revisao INTEGER NOT NULL CHECK (revisao >= 0),
-                        dados_json TEXT
-                    );
-                    INSERT INTO importacao_steam (chave, revisao) VALUES (1, 0)
-                    ON CONFLICT (chave) DO NOTHING;",
-                )
-            })
-            .map_err(|_| "Não foi possível preparar o banco de dados locais da Steam.")?;
+            .execute("ATTACH DATABASE ?1 AS cache_steam", [arquivo])
+            .and_then(|_| conexao.pragma_update(Some("cache_steam"), "secure_delete", true))
+            .map_err(|_| ERRO_PREPARACAO)?;
+        migrar_cache(&mut conexao)?;
         Ok(Self { conexao })
     }
 
     pub fn ler(&self) -> Result<EstadoSteam, String> {
-        let (revisao, dados_json): (i64, Option<String>) = self
+        let (revisao, dados_json, atualizacao_automatica): (i64, Option<String>, bool) = self
             .conexao
             .query_row(
-                "SELECT revisao, dados_json FROM importacao_steam WHERE chave = 1",
+                "SELECT cache.revisao, cache.dados_json, COALESCE(preferencia.atualizacao_automatica, 0)
+                 FROM cache_steam.importacao_steam AS cache
+                 LEFT JOIN main.preferencias_steam AS preferencia USING (chave)
+                 WHERE cache.chave = 1",
                 [],
-                |linha| Ok((linha.get(0)?, linha.get(1)?)),
+                |linha| Ok((linha.get(0)?, linha.get(1)?, linha.get(2)?)),
             )
             .map_err(|_| ERRO_LEITURA)?;
-        let importacao = dados_json
+        let mut importacao: Option<ImportacaoSteam> = dados_json
             .as_deref()
             .map(serde_json::from_str)
             .transpose()
             .map_err(|_| "Os dados locais da Steam estão inválidos.")?;
+        if let Some(importacao) = &mut importacao {
+            importacao.atualizacao_automatica = atualizacao_automatica;
+        }
         Ok(EstadoSteam {
             revisao,
+            atualizacao_automatica,
             importacao,
         })
     }
@@ -148,7 +156,7 @@ impl SteamLocal {
     pub(crate) fn revisao_vigente(&self, revisao: i64) -> Result<bool, String> {
         self.conexao
             .query_row(
-                "SELECT revisao = ?1 FROM importacao_steam WHERE chave = 1",
+                "SELECT revisao = ?1 FROM cache_steam.importacao_steam WHERE chave = 1",
                 [revisao],
                 |linha| linha.get(0),
             )
@@ -158,11 +166,16 @@ impl SteamLocal {
     // A escrita só vale para a revisão lida antes da consulta de rede.
     pub fn salvar(&self, revisao: i64, importacao: &ImportacaoSteam) -> Result<bool, String> {
         importacao.validar()?;
-        let dados_json = serde_json::to_string(importacao).map_err(|_| ERRO_GRAVACAO)?;
+        let dados_json = serde_json::to_string(&DadosEmCache {
+            id_steam64: &importacao.id_steam64,
+            biblioteca: &importacao.biblioteca,
+            conquistas_por_jogo: &importacao.conquistas_por_jogo,
+        })
+        .map_err(|_| ERRO_GRAVACAO)?;
         let registros = self
             .conexao
             .execute(
-                "UPDATE importacao_steam SET revisao = revisao + 1, dados_json = ?2
+                "UPDATE cache_steam.importacao_steam SET revisao = revisao + 1, dados_json = ?2
                  WHERE chave = 1 AND revisao = ?1",
                 params![revisao, dados_json],
             )
@@ -177,32 +190,95 @@ impl SteamLocal {
     ) -> Result<Option<ImportacaoSteam>, String> {
         let transacao = Transaction::new_unchecked(&self.conexao, TransactionBehavior::Immediate)
             .map_err(|_| ERRO_GRAVACAO)?;
-        let EstadoSteam {
-            revisao,
-            importacao,
-        } = self.ler()?;
-        let Some(mut importacao) =
-            importacao.filter(|importacao| importacao.id_steam64 == id_steam64)
+        let Some(mut importacao) = self
+            .ler()?
+            .importacao
+            .filter(|importacao| importacao.id_steam64 == id_steam64)
         else {
             return Ok(None);
         };
         if importacao.atualizacao_automatica != ativada {
+            gravar_preferencia(&transacao, ativada)?;
+            transacao
+                .execute(
+                    "UPDATE cache_steam.importacao_steam SET revisao = revisao + 1 WHERE chave = 1",
+                    [],
+                )
+                .map_err(|_| ERRO_GRAVACAO)?;
             importacao.atualizacao_automatica = ativada;
-            if !self.salvar(revisao, &importacao)? {
-                return Err(ERRO_GRAVACAO.into());
-            }
         }
         transacao.commit().map_err(|_| ERRO_GRAVACAO)?;
         Ok(Some(importacao))
     }
 
     pub fn desvincular(&self) -> Result<(), String> {
-        self.conexao
+        let transacao = Transaction::new_unchecked(&self.conexao, TransactionBehavior::Immediate)
+            .map_err(|_| ERRO_GRAVACAO)?;
+        gravar_preferencia(&transacao, false)?;
+        transacao
             .execute(
-                "UPDATE importacao_steam SET revisao = revisao + 1, dados_json = NULL WHERE chave = 1",
+                "UPDATE cache_steam.importacao_steam SET revisao = revisao + 1, dados_json = NULL
+                 WHERE chave = 1",
                 [],
             )
             .map_err(|_| "Não foi possível excluir os dados locais da Steam.")?;
-        Ok(())
+        transacao.commit().map_err(|_| ERRO_GRAVACAO.into())
     }
+}
+
+fn gravar_preferencia(conexao: &Connection, ativada: bool) -> Result<(), String> {
+    conexao
+        .execute(
+            "INSERT INTO main.preferencias_steam (chave, atualizacao_automatica) VALUES (1, ?1)
+             ON CONFLICT (chave) DO UPDATE SET atualizacao_automatica = excluded.atualizacao_automatica",
+            [ativada],
+        )
+        .map(|_| ())
+        .map_err(|_| ERRO_GRAVACAO.into())
+}
+
+fn ler_versao_do_cache(conexao: &Connection) -> Result<i64, String> {
+    conexao
+        .pragma_query_value(Some("cache_steam"), "user_version", |linha| linha.get(0))
+        .map_err(|_| ERRO_PREPARACAO.into())
+}
+
+fn migrar_cache(conexao: &mut Connection) -> Result<(), String> {
+    if ler_versao_do_cache(conexao)? == VERSAO_CACHE {
+        return Ok(());
+    }
+    let transacao = conexao
+        .transaction_with_behavior(TransactionBehavior::Immediate)
+        .map_err(|_| ERRO_PREPARACAO)?;
+    match ler_versao_do_cache(&transacao)? {
+        0 => transacao
+            .execute_batch(
+                "CREATE TABLE IF NOT EXISTS cache_steam.importacao_steam (
+                    chave INTEGER PRIMARY KEY CHECK (chave = 1),
+                    revisao INTEGER NOT NULL CHECK (revisao >= 0),
+                    dados_json TEXT
+                );
+                INSERT INTO cache_steam.importacao_steam (chave, revisao) VALUES (1, 0)
+                ON CONFLICT (chave) DO NOTHING;
+                INSERT INTO main.preferencias_steam (chave, atualizacao_automatica)
+                SELECT chave, json_extract(dados_json, '$.atualizacao_automatica')
+                FROM cache_steam.importacao_steam
+                WHERE CASE WHEN json_valid(dados_json)
+                    THEN json_type(dados_json, '$.atualizacao_automatica') IN ('true', 'false') END
+                ON CONFLICT (chave) DO NOTHING;
+                UPDATE cache_steam.importacao_steam
+                SET dados_json = json_remove(dados_json, '$.atualizacao_automatica')
+                WHERE CASE WHEN json_valid(dados_json)
+                    THEN json_type(dados_json, '$.atualizacao_automatica') IN ('true', 'false') END;
+                PRAGMA cache_steam.user_version = 1;",
+            )
+            .map_err(|_| ERRO_PREPARACAO)?,
+        VERSAO_CACHE => {}
+        versao => {
+            return Err(format!(
+                "A versão {versao} do cache da Steam é incompatível."
+            ))
+        }
+    }
+    transacao.commit().map_err(|_| ERRO_PREPARACAO.into())
 }

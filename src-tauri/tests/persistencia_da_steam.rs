@@ -46,20 +46,25 @@ fn importacao_de_exemplo() -> ImportacaoSteam {
 #[test]
 fn le_cache_antigo_com_atualizacao_automatica_desativada_e_persiste_a_preferencia() {
     let pasta = tempdir().unwrap();
-    let banco = SteamLocal::abrir(pasta.path()).unwrap();
+    drop(SteamLocal::abrir(pasta.path()).unwrap());
     let importacao = importacao_de_exemplo();
     let mut legado = serde_json::to_value(&importacao).unwrap();
     legado
         .as_object_mut()
         .unwrap()
         .remove("atualizacao_automatica");
-    rusqlite::Connection::open(pasta.path().join("steam.sqlite"))
-        .unwrap()
+    let legado_em_disco = rusqlite::Connection::open(pasta.path().join("steam.sqlite")).unwrap();
+    legado_em_disco
+        .pragma_update(None, "user_version", 0)
+        .unwrap();
+    legado_em_disco
         .execute(
             "UPDATE importacao_steam SET dados_json = ?1 WHERE chave = 1",
             [legado.to_string()],
         )
         .unwrap();
+    drop(legado_em_disco);
+    let banco = SteamLocal::abrir(pasta.path()).unwrap();
     assert_eq!(banco.ler().unwrap().importacao, Some(importacao.clone()));
     assert!(banco
         .definir_atualizacao_automatica("76561202255233022", true)
@@ -103,6 +108,7 @@ fn persiste_importacao_ao_reabrir_sem_duplicar_dados_em_atualizacoes_repetidas()
         banco.ler().unwrap(),
         EstadoSteam {
             revisao: 2,
+            atualizacao_automatica: false,
             importacao: Some(importacao),
         }
     );

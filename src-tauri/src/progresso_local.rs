@@ -8,7 +8,7 @@ use crate::pacotes::validar_identificador;
 const ERRO_LEITURA: &str = "Não foi possível ler o progresso do jogo.";
 const ERRO_GRAVACAO: &str = "Não foi possível salvar o progresso do jogo.";
 const ERRO_PREPARACAO: &str = "Não foi possível preparar o banco de dados do progresso.";
-const VERSAO_ESQUEMA: i64 = 1;
+const VERSAO_ESQUEMA: i64 = 2;
 
 #[derive(Debug, Default, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -71,16 +71,9 @@ pub struct ProgressoLocal {
 
 impl ProgressoLocal {
     pub fn abrir(pasta_dados: &Path) -> Result<Self, String> {
-        fs::create_dir_all(pasta_dados)
-            .map_err(|_| "Não foi possível criar a pasta de dados do progresso.")?;
-        let mut conexao = Connection::open(pasta_dados.join("progresso.sqlite"))
-            .map_err(|_| "Não foi possível abrir o banco de dados do progresso.")?;
-        conexao
-            .busy_timeout(Duration::from_secs(5))
-            .map_err(|_| ERRO_PREPARACAO)?;
-        migrar(&mut conexao)?;
-
-        Ok(Self { conexao })
+        Ok(Self {
+            conexao: abrir_conexao(pasta_dados)?,
+        })
     }
 
     pub fn ler(&self, identificador_jogo: &str) -> Result<ProgressoDoJogo, String> {
@@ -169,6 +162,18 @@ impl ProgressoLocal {
     }
 }
 
+pub(crate) fn abrir_conexao(pasta_dados: &Path) -> Result<Connection, String> {
+    fs::create_dir_all(pasta_dados)
+        .map_err(|_| "Não foi possível criar a pasta de dados do progresso.")?;
+    let mut conexao = Connection::open(pasta_dados.join("progresso.sqlite"))
+        .map_err(|_| "Não foi possível abrir o banco de dados do progresso.")?;
+    conexao
+        .busy_timeout(Duration::from_secs(5))
+        .map_err(|_| ERRO_PREPARACAO)?;
+    migrar(&mut conexao)?;
+    Ok(conexao)
+}
+
 fn ler_versao(conexao: &Connection) -> Result<i64, String> {
     conexao
         .pragma_query_value(None, "user_version", |linha| linha.get(0))
@@ -183,33 +188,41 @@ fn migrar(conexao: &mut Connection) -> Result<(), String> {
     let transacao = conexao
         .transaction_with_behavior(TransactionBehavior::Immediate)
         .map_err(|_| ERRO_PREPARACAO)?;
-    match ler_versao(&transacao)? {
-        0 => {
-            // A v0.5.0 já usava essas tabelas, mas não registrava uma versão do esquema.
-            transacao
-                .execute_batch(
-                    "CREATE TABLE IF NOT EXISTS roteiros (
-                        identificador_jogo TEXT PRIMARY KEY NOT NULL,
-                        etapa_atual TEXT,
-                        modo_spoilers TEXT NOT NULL DEFAULT 'sem_spoilers'
-                            CHECK (modo_spoilers IN ('sem_spoilers', 'baseado_no_progresso', 'completo'))
-                    );
-                    CREATE TABLE IF NOT EXISTS marcacoes (
-                        identificador_jogo TEXT NOT NULL,
-                        tipo TEXT NOT NULL CHECK (tipo IN ('conquista', 'item_de_lista')),
-                        identificador TEXT NOT NULL,
-                        PRIMARY KEY (identificador_jogo, tipo, identificador)
-                    );",
-                )
-                .and_then(|_| transacao.pragma_update(None, "user_version", 1))
-                .map_err(|_| ERRO_PREPARACAO)?;
-        }
-        VERSAO_ESQUEMA => {}
-        versao => {
-            return Err(format!(
-                "A versão {versao} do banco de progresso é incompatível com este aplicativo."
-            ));
-        }
+    let versao = ler_versao(&transacao)?;
+    if !(0..=VERSAO_ESQUEMA).contains(&versao) {
+        return Err(format!(
+            "A versão {versao} do banco de progresso é incompatível com este aplicativo."
+        ));
+    }
+    if versao == 0 {
+        // A v0.5.0 já usava essas tabelas, mas não registrava uma versão do esquema.
+        transacao
+            .execute_batch(
+                "CREATE TABLE IF NOT EXISTS roteiros (
+                    identificador_jogo TEXT PRIMARY KEY NOT NULL,
+                    etapa_atual TEXT,
+                    modo_spoilers TEXT NOT NULL DEFAULT 'sem_spoilers'
+                        CHECK (modo_spoilers IN ('sem_spoilers', 'baseado_no_progresso', 'completo'))
+                );
+                CREATE TABLE IF NOT EXISTS marcacoes (
+                    identificador_jogo TEXT NOT NULL,
+                    tipo TEXT NOT NULL CHECK (tipo IN ('conquista', 'item_de_lista')),
+                    identificador TEXT NOT NULL,
+                    PRIMARY KEY (identificador_jogo, tipo, identificador)
+                );",
+            )
+            .map_err(|_| ERRO_PREPARACAO)?;
+    }
+    if versao < 2 {
+        transacao
+            .execute_batch(
+                "CREATE TABLE preferencias_steam (
+                    chave INTEGER PRIMARY KEY CHECK (chave = 1),
+                    atualizacao_automatica INTEGER NOT NULL CHECK (atualizacao_automatica IN (0, 1))
+                );
+                PRAGMA user_version = 2;",
+            )
+            .map_err(|_| ERRO_PREPARACAO)?;
     }
     transacao.commit().map_err(|_| ERRO_PREPARACAO.into())
 }

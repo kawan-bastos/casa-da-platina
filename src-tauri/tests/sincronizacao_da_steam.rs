@@ -359,10 +359,10 @@ fn revogar_atualizacao_automatica_interrompe_lote_em_andamento_e_preserva_cache(
         ],
         |proxy| {
             sincronizacao_steam::vincular(pasta.path(), proxy, PERFIL).unwrap();
+            sincronizacao_steam::definir_atualizacao_automatica(pasta.path(), ID, true).unwrap();
             let banco = SteamLocal::abrir(pasta.path()).unwrap();
             let estado = banco.ler().unwrap();
             let mut importacao = estado.importacao.unwrap();
-            importacao.atualizacao_automatica = true;
             for jogo in &mut importacao.conquistas_por_jogo {
                 jogo.atualizadas_em = 0;
             }
@@ -381,6 +381,33 @@ fn revogar_atualizacao_automatica_interrompe_lote_em_andamento_e_preserva_cache(
                     .codigo,
                 "atualizacao_automatica_desativada"
             );
+        },
+    );
+}
+
+#[test]
+fn preserva_a_preferencia_sem_cache_e_a_redefine_ao_desvincular() {
+    let pasta = tempdir().unwrap();
+    com_proxy(
+        vec![perfil(), biblioteca(&[440]), perfil(), biblioteca(&[440])],
+        |proxy| {
+            sincronizacao_steam::vincular(pasta.path(), proxy, PERFIL).unwrap();
+            sincronizacao_steam::definir_atualizacao_automatica(pasta.path(), ID, true).unwrap();
+            std::fs::remove_file(pasta.path().join("steam.sqlite")).unwrap();
+
+            let banco = SteamLocal::abrir(pasta.path()).unwrap();
+            let estado = banco.ler().unwrap();
+            assert!(estado.importacao.is_none());
+            assert!(estado.atualizacao_automatica);
+
+            let resultado = sincronizacao_steam::vincular(pasta.path(), proxy, PERFIL).unwrap();
+            assert!(resultado.importacao.atualizacao_automatica);
+            assert_eq!(banco.ler().unwrap().importacao, Some(resultado.importacao));
+
+            banco.desvincular().unwrap();
+            let estado = SteamLocal::abrir(pasta.path()).unwrap().ler().unwrap();
+            assert!(estado.importacao.is_none());
+            assert!(!estado.atualizacao_automatica);
         },
     );
 }
