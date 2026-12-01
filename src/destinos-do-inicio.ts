@@ -2,6 +2,8 @@ import { caminhoDosJogos, filtrosIniciais, type Filtros } from './catalogo';
 
 export const caminhoDoInicio = '#/inicio';
 export const caminhoDoCatalogo = '#/';
+export const caminhoDosGuias = `${caminhoDoCatalogo}?conteudo=guia`;
+export const caminhoDoProgressoInicial = '#/inicio?secao=progresso';
 
 type FiltroDeAtalho = 'todos' | 'guia' | 'mapas' | 'checklists';
 export type DestinoDoJogo =
@@ -9,7 +11,7 @@ export type DestinoDoJogo =
   | { secao: 'conquistas'; conquista?: string };
 
 export function caminhoDoCatalogoFiltrado(conteudo: FiltroDeAtalho) {
-  return `${caminhoDoCatalogo}?conteudo=${conteudo}`;
+  return conteudo === 'guia' ? caminhoDosGuias : `${caminhoDoCatalogo}?conteudo=${conteudo}`;
 }
 
 export function filtrosDoAtalho(caminho: string): Filtros | null {
@@ -22,11 +24,13 @@ export function filtrosDoAtalho(caminho: string): Filtros | null {
     : null;
 }
 
-export function caminhoDoJogo(jogo: string, destino?: DestinoDoJogo) {
+export function caminhoDoJogo(jogo: string, destino?: DestinoDoJogo, origem?: 'guias') {
   const pagina = `${caminhoDosJogos}${jogo}`;
-  if (!destino) return pagina;
-  const consulta = new URLSearchParams({ abrir: destino.secao });
-  if (destino.secao === 'conquistas' && destino.conquista) consulta.set('conquista', destino.conquista);
+  if (!destino && !origem) return pagina;
+  const consulta = new URLSearchParams();
+  if (destino) consulta.set('abrir', destino.secao);
+  if (destino?.secao === 'conquistas' && destino.conquista) consulta.set('conquista', destino.conquista);
+  if (origem) consulta.set('origem', origem);
   return `${pagina}?${consulta}`;
 }
 

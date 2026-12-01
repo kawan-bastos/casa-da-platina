@@ -3,12 +3,11 @@ import { caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { buscarNoInicio } from './busca';
 import { resumirJornadas, type EstadoCatalogo, type ObjetivoPendente } from './dados-do-inicio';
-import { caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
+import { caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoJogo, caminhoDoProgressoInicial, type DestinoDoJogo } from './destinos-do-inicio';
 import { acompanharConexao, caminhoDaSteam, lerConexao } from './integracao-steam';
-import { mensagemDeErro } from './mensagem-de-erro';
 import type { Pacote } from './pacotes';
-import { lerProgressoDosJogos, type ProgressoDoJogo } from './progresso';
 import trofeuPlatina from './recursos/trofeu-platina.png';
+import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './inicio.css';
 
 const desenhos = {
@@ -29,7 +28,7 @@ const desenhos = {
 
 type NomeDoIcone = keyof typeof desenhos;
 
-function Icone({ nome }: { nome: NomeDoIcone }) {
+export function Icone({ nome }: { nome: NomeDoIcone }) {
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
@@ -49,7 +48,7 @@ const ordemDeTitulos = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const limiteDaBusca = 8;
 const resumoVazio = resumirJornadas([], []);
 
-function classeDaCapa(identificador: string) {
+export function classeDaCapa(identificador: string) {
   switch (identificador) {
     case 'arquipelago-do-ambar': return 'arte-arquipelago';
     case 'estacao-dos-ventos': return 'arte-estacao';
@@ -57,7 +56,7 @@ function classeDaCapa(identificador: string) {
   }
 }
 
-export function NavegacaoDoInicio({ aoPular }: { aoPular: () => void }) {
+export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () => void; pagina?: 'inicio' | 'guias' }) {
   function irAoProgresso() {
     document.getElementById('meu-progresso')?.focus();
   }
@@ -69,12 +68,15 @@ export function NavegacaoDoInicio({ aoPular }: { aoPular: () => void }) {
         <span className="simbolo-inicio"><Icone nome="trofeu" /></span>
         <span><small>Casa da</small><strong>Platina</strong></span>
       </a>
-      <nav aria-label="Navegação do Início">
-        <a href={caminhoDoInicio} aria-current="page"><Icone nome="inicio" />Início</a>
+      <nav aria-label="Navegação principal">
+        <a href={caminhoDoInicio} aria-current={pagina === 'inicio' ? 'page' : undefined}><Icone nome="inicio" />Início</a>
         {atalhosDeConteudo.map(({ icone, titulo, filtro }) => (
-          <a key={filtro} href={caminhoDoCatalogoFiltrado(filtro)}><Icone nome={icone} />{titulo}</a>
+          <a key={filtro} href={caminhoDoCatalogoFiltrado(filtro)}
+            aria-current={pagina === 'guias' && filtro === 'guia' ? 'page' : undefined}><Icone nome={icone} />{titulo}</a>
         ))}
-        <button type="button" onClick={irAoProgresso}><Icone nome="progresso" />Meu progresso</button>
+        {pagina === 'inicio'
+          ? <button type="button" onClick={irAoProgresso}><Icone nome="progresso" />Meu progresso</button>
+          : <a href={caminhoDoProgressoInicial}><Icone nome="progresso" />Meu progresso</a>}
         <a href={caminhoDoCatalogoFiltrado('todos')}><Icone nome="catalogo" />Catálogo de jogos</a>
         <div className="divisao-inicio" />
         <a href={caminhoDoArmazenamento}><Icone nome="armazenamento" />Armazenamento</a>
@@ -89,7 +91,7 @@ export function NavegacaoDoInicio({ aoPular }: { aoPular: () => void }) {
   );
 }
 
-function BuscaDoInicio({ pacotes, podeBuscar }: { pacotes: Pacote[]; podeBuscar: boolean }) {
+export function BuscaDoInicio({ pacotes, podeBuscar }: { pacotes: Pacote[]; podeBuscar: boolean }) {
   const [texto, definirTexto] = useState('');
   const campo = useRef<HTMLInputElement>(null);
   const resultados = useRef<HTMLUListElement>(null);
@@ -115,7 +117,7 @@ function BuscaDoInicio({ pacotes, podeBuscar }: { pacotes: Pacote[]; podeBuscar:
         campo.current?.focus();
       }
     }}>
-      <form className="campo-busca-inicio" role="search" aria-label="Busca do Início" onSubmit={(evento) => {
+      <form className="campo-busca-inicio" role="search" aria-label="Busca geral" onSubmit={(evento) => {
         evento.preventDefault();
         resultados.current?.querySelector('a')?.focus();
       }}>
@@ -182,34 +184,15 @@ type Propriedades = {
   aoRecarregar: () => void;
 };
 
-type EstadoDasJornadas =
-  | { tipo: 'pronto'; progressos: ProgressoDoJogo[] }
-  | { tipo: 'erro'; mensagem: string };
-
 export function Inicio({ catalogo, instalando, ocupado, aoInstalar, aoRecarregar }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : pacotesVazios;
   const ordenados = useMemo(() => [...pacotes].sort((primeiro, segundo) => ordemDeTitulos.compare(primeiro.jogo.titulo, segundo.jogo.titulo)), [pacotes]);
   const guias = useMemo(() => ordenados.filter(({ guia }) => guia), [ordenados]);
-  const [tentativa, definirTentativa] = useState(0);
-  const [leitura, definirLeitura] = useState<{ guias: Pacote[]; tentativa: number; estado: EstadoDasJornadas } | null>(null);
+  const { estado: jornadas, recarregar: recarregarProgresso } = useProgressoDosGuias(guias);
   const [mostrarJornadas, definirMostrarJornadas] = useState(false);
   const [mostrarMetas, definirMostrarMetas] = useState(false);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
 
-  useEffect(() => {
-    if (guias.length === 0) return;
-    let vigente = true;
-    lerProgressoDosJogos(guias.map(({ jogo }) => jogo.identificador)).then(
-      (progressos) => { if (vigente) definirLeitura({ guias, tentativa, estado: { tipo: 'pronto', progressos } }); },
-      (erro: unknown) => {
-        if (vigente) definirLeitura({ guias, tentativa,
-          estado: { tipo: 'erro', mensagem: mensagemDeErro(erro, 'Não foi possível carregar o progresso local.') } });
-      },
-    );
-    return () => { vigente = false; };
-  }, [guias, tentativa]);
-
-  const jornadas = leitura?.guias === guias && leitura.tentativa === tentativa ? leitura.estado : null;
   const resumo = useMemo(() => guias.length && jornadas?.tipo === 'pronto'
     ? resumirJornadas(guias, jornadas.progressos) : resumoVazio, [guias, jornadas]);
   const destaque = guias[0] ?? ordenados[0];
@@ -336,7 +319,7 @@ export function Inicio({ catalogo, instalando, ocupado, aoInstalar, aoRecarregar
                 <p role="alert">{jornadas.mensagem}</p>
                 <button className="botao botao-secundario" type="button" onClick={() => {
                   document.getElementById('meu-progresso')?.focus();
-                  definirTentativa((atual) => atual + 1);
+                  recarregarProgresso();
                 }}>Tentar novamente</button>
               </div>
             ) : (

@@ -5,9 +5,10 @@ import { caminhoDoBackup } from './backup';
 import { BackupERecuperacao } from './backup-e-recuperacao';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import type { EstadoCatalogo } from './dados-do-inicio';
-import { caminhoDoCatalogo, caminhoDoInicio, destinoDoJogo, filtrosDoAtalho } from './destinos-do-inicio';
+import { caminhoDoCatalogo, caminhoDoInicio, caminhoDoProgressoInicial, caminhoDosGuias, destinoDoJogo, filtrosDoAtalho } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { Inicio, NavegacaoDoInicio } from './inicio';
+import { GuiasDePlatina, opcoesIniciaisDosGuias } from './guias';
 import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
 import { mensagemDeErro } from './mensagem-de-erro';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
@@ -21,18 +22,26 @@ function jogoDaPagina(caminho: string) {
   return pagina.startsWith(caminhoDosJogos) ? pagina.slice(caminhoDosJogos.length) : '';
 }
 
+function linkDeVoltaDoJogo(caminho: string) {
+  const consulta = new URLSearchParams(caminho.split('?')[1]);
+  return consulta.get('origem') === 'guias' ? caminhoDosGuias : caminhoDoCatalogo;
+}
+
 function Aplicativo() {
   const [catalogo, definirCatalogo] = useState<EstadoCatalogo>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
-  const paginaInicio = caminho === '' || caminho === caminhoDoInicio;
+  const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
+  const paginaGuias = caminho === caminhoDosGuias;
+  const comNavegacaoLateral = paginaInicio || paginaGuias;
   const identificadorJogo = jogoDaPagina(caminho);
   const paginaSteam = caminho === caminhoDaSteam;
   const paginaBackup = caminho === caminhoDoBackup;
   const paginaArmazenamento = caminho === caminhoDoArmazenamento;
   const [revisaoDoCatalogo, definirRevisaoDoCatalogo] = useState(0);
   const [geracaoDoProgresso, definirGeracaoDoProgresso] = useState(0);
-  const [filtros, definirFiltros] = useState(() => filtrosDoAtalho(caminho) ?? filtrosIniciais);
+  const [filtros, definirFiltros] = useState(() => paginaGuias ? filtrosIniciais : filtrosDoAtalho(caminho) ?? filtrosIniciais);
+  const [opcoesDosGuias, definirOpcoesDosGuias] = useState(opcoesIniciaisDosGuias);
   const [ocupacao, definirOcupacao] = useState<'instalando' | 'atualizando' | 'removendo' | null>(null);
   const [aviso, definirAviso] = useState<Aviso | null>(null);
   const [pacoteParaRemover, definirPacoteParaRemover] = useState<PacoteParaRemover | null>(null);
@@ -64,7 +73,7 @@ function Aplicativo() {
       const proximoCaminho = window.location.hash;
       const proximoJogo = jogoDaPagina(proximoCaminho);
       const filtroDoAtalho = filtrosDoAtalho(proximoCaminho);
-      if (filtroDoAtalho) definirFiltros(filtroDoAtalho);
+      if (filtroDoAtalho && proximoCaminho !== caminhoDosGuias) definirFiltros(filtroDoAtalho);
       definirCaminho(proximoCaminho);
       definirAviso((atual) => atual?.identificadorJogo === proximoJogo ? atual : null);
     }
@@ -74,14 +83,16 @@ function Aplicativo() {
 
   useEffect(() => {
     if (abriuSecao) return;
-    if (paginaInicio) {
+    if (caminho === caminhoDoProgressoInicial) {
+      document.getElementById('meu-progresso')?.focus();
+    } else if (paginaInicio) {
       if (caminho) tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
-    } else if (paginaSteam || paginaBackup || paginaArmazenamento || catalogo.estado !== 'carregando') {
+    } else if (paginaGuias || paginaSteam || paginaBackup || paginaArmazenamento || catalogo.estado !== 'carregando') {
       tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [abriuSecao, catalogo.estado, caminho, paginaArmazenamento, paginaBackup, paginaInicio, paginaSteam]);
+  }, [abriuSecao, catalogo.estado, caminho, paginaArmazenamento, paginaBackup, paginaGuias, paginaInicio, paginaSteam]);
 
   function recarregarCatalogo() {
     tituloPagina.current?.focus({ preventScroll: true });
@@ -158,7 +169,8 @@ function Aplicativo() {
         ? `O pacote de ${titulo} foi removido. Seu progresso está salvo.`
         : `O pacote de ${titulo} foi removido. O espaço está disponível para novos pacotes dentro do catálogo.`;
       definirAviso({ tipo: 'sucesso', mensagem, identificadorJogo: '' });
-      if (jogoDaPagina(window.location.hash) === identificador_jogo) window.location.replace(caminhoDoCatalogo);
+      const paginaAtual = window.location.hash;
+      if (jogoDaPagina(paginaAtual) === identificador_jogo) window.location.replace(linkDeVoltaDoJogo(paginaAtual));
     } catch (erro: unknown) {
       definirAviso({
         tipo: 'erro',
@@ -172,12 +184,17 @@ function Aplicativo() {
   }
 
   const paginaDeJogo = catalogo.estado === 'pronto' && Boolean(identificadorJogo);
+  const caminhoDeVolta = paginaDeJogo ? linkDeVoltaDoJogo(caminho) : caminhoDoCatalogo;
   let titulo = 'Catálogo de jogos';
   let conteudoPrincipal: ReactNode;
   if (paginaInicio) {
     titulo = 'Início';
     conteudoPrincipal = <Inicio catalogo={catalogo} instalando={ocupacao === 'instalando'}
       ocupado={ocupacao !== null} aoInstalar={selecionarArquivo} aoRecarregar={recarregarCatalogo} />;
+  } else if (paginaGuias) {
+    conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={definirOpcoesDosGuias}
+      titulo={tituloPagina} ocupado={ocupacao !== null} instalando={ocupacao === 'instalando'}
+      aoInstalar={selecionarArquivo} aoRecarregarCatalogo={recarregarCatalogo} />;
   } else if (paginaSteam) {
     titulo = 'Integração Steam';
   } else if (paginaBackup) {
@@ -223,8 +240,10 @@ function Aplicativo() {
 
   return (
     <>
-      <div className={paginaInicio ? 'estrutura-inicio' : undefined}>
-        {paginaInicio ? <NavegacaoDoInicio aoPular={() => tituloPagina.current?.focus()} /> : (
+      <div className={comNavegacaoLateral ? 'estrutura-inicio' : undefined}>
+        {comNavegacaoLateral ? (
+          <NavegacaoDoInicio pagina={paginaGuias ? 'guias' : 'inicio'} aoPular={() => tituloPagina.current?.focus()} />
+        ) : (
           <header className="cabecalho">
             <div className="largura cabecalho-conteudo">
               <a className="marca" href={caminhoDoInicio}>
@@ -245,9 +264,13 @@ function Aplicativo() {
           </header>
         )}
 
-        <main className={paginaInicio ? 'pagina-inicio' : 'largura pagina'}>
-          {(paginaDeJogo || paginaSteam || paginaBackup || paginaArmazenamento) && <a className="voltar-catalogo" href={caminhoDoCatalogo}>← Voltar ao catálogo</a>}
-          <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>{titulo}</h1>
+        <main className={paginaGuias ? 'pagina-inicio pagina-guias' : paginaInicio ? 'pagina-inicio' : 'largura pagina'}>
+          {(paginaDeJogo || paginaSteam || paginaBackup || paginaArmazenamento) && (
+            <a className="voltar-catalogo" href={caminhoDeVolta}>
+              {caminhoDeVolta === caminhoDosGuias ? '← Voltar aos guias' : '← Voltar ao catálogo'}
+            </a>
+          )}
+          {!paginaGuias && <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>{titulo}</h1>}
           {!paginaSteam && !paginaBackup && aviso?.identificadorJogo === identificadorJogo && (
             <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
           )}

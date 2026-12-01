@@ -7,6 +7,7 @@ O ponto de partida é a v0.6.0, no commit `48baaa9`. A entrada do aplicativo abr
 | Superfície na v0.6.0 | Fluxos e estados para revisar | Situação da referência visual |
 | --- | --- | --- |
 | Início (nova entrada para a v0.7.0) | Abrir o catálogo e os conteúdos disponíveis, retomar um roteiro salvo e consultar o progresso local. Conferir carregamento, perfil sem pacotes, erro de leitura e acesso sem internet. | Recebida. `Dashboard Casa da Platina em Destaque.png`. |
+| Guias de Platina (`#/?conteudo=guia`) | Buscar guias, combinar plataforma, perdíveis e situação, ordenar e paginar. Abrir os detalhes, iniciar ou retomar um roteiro e voltar à mesma listagem. Conferir catálogo vazio, filtros sem resultados, falha de leitura e acesso offline. | Recebida. Ilustração de Guias de Platina. |
 | Catálogo de jogos (`#/`) | Buscar por título, combinar filtros de plataforma e conteúdo, limpar filtros, abrir um jogo e instalar pacote JSON. Conferir catálogo vazio, busca sem resultados, falha de leitura, pacote inválido ou duplicado e reabertura offline. | Pendente. |
 | Detalhes do jogo (`#/jogos/<identificador>`) | Consultar descrição, plataformas, notas, referências e metadados do pacote. Atualizar ou remover conteúdo, voltar ao catálogo e abrir um favorito antigo de jogo removido. Conferir erro, progresso preservado após atualização ou reinstalação e ausência de conteúdo. | Pendente. |
 | Modo Platina, dentro dos detalhes | Iniciar e retomar roteiro, alternar etapas, salvar etapa atual, marcar conquistas e itens de checklist, consultar alertas e alternar os três modos de spoiler. Conferir progresso de jogo base e DLC, falha de leitura ou gravação e persistência offline. | Pendente. |
@@ -33,6 +34,20 @@ O resumo usa conquistas e checklists marcados pelo jogador nos pacotes instalado
 - Pelo teclado, `Ctrl+K` moveu o foco para a busca, `Enter` permitiu acessar o resultado **Luz da Enseada** e **Continuar guia** abriu **Atravessar o canal**, a etapa salva. Com a rede externa da WebView2 bloqueada e o estado offline simulado, a busca e a carta local da **Ilha da Enseada** continuaram disponíveis.
 - No tamanho de 1.340 × 792 e na área de conteúdo emulada de 620 × 540, a tela ficou sem rolagem horizontal. Em 620 × 540, a navegação passou para o topo e os painéis foram movidos para baixo. Com a preferência por movimento reduzido emulada, a tela não apresentou animações.
 - Passaram 36 testes de Node.js, 70 testes de Rust, a formatação Rust, a checagem TypeScript e a compilação Tauri de produção sem instalador. A comparação de consumo com a v0.6.0 fica para a verificação final.
+
+## Revisão de Guias de Platina
+
+O atalho de guias abre uma listagem dedicada no endereço já usado pela configuração de guias do Catálogo. A navegação lateral e a busca geral do Início reaparecem aqui. A busca da seção encontra títulos e plataformas dos guias instalados, e **Meus guias** filtra a lista pela situação do progresso manual. O retorno dos detalhes preserva busca, filtros, ordem e tamanho da página durante a sessão.
+
+A ilustração orientou a posição da busca, do resumo, dos filtros e da paginação. Os cartões reusam as capas locais do Arquipélago do Âmbar e da Estação dos Ventos, e os demais usam títulos e descrições. A lista emprega plataformas declaradas e alertas de perdíveis presentes no pacote. A ordenação é alfabética e os cartões oferecem acesso ao roteiro e aos detalhes. Favoritos, estimativas de tempo, dificuldade, gênero e datas de publicação ainda não fazem parte do catálogo.
+
+### Verificação de Guias de Platina no Windows
+
+- Em perfil isolado, a tela mostrou o primeiro acesso sem guias e devolveu o foco para **Instalar pacote** ao cancelar o seletor com `Esc`. O catálogo ignorou um pacote instalado sem roteiro na contagem de guias.
+- Com os dois guias de exemplo, **Concluídos** mostrou somente a Estação dos Ventos. A busca por **ambar pc** encontrou apenas o Arquipélago do Âmbar. **Continuar guia** abriu **Atravessar o canal** e a volta preservou a busca. A ordenação **Título Z–A** inverteu os cartões e a busca permaneceu disponível com o estado offline da WebView2 simulado.
+- Após simular um registro inválido no perfil descartável, **Guias indisponíveis** informou a falha. Ao retirar o registro e acionar **Tentar novamente**, a primeira página exibiu 6 de 8 guias de teste. A segunda exibiu os dois restantes. Alterar o tamanho da página por teclado voltou à primeira com os oito guias. Os filtros de PlayStation e perdíveis combinados mostraram o estado sem resultados.
+- A lista usou três colunas na janela de 1.340 × 792 e uma na área emulada de 620 × 540, sem rolagem horizontal. Com a preferência emulada de movimento reduzido, a tela permaneceu estática.
+- Passaram 37 testes de Node.js, 70 testes de Rust, a formatação Rust, a checagem TypeScript e a compilação Tauri de produção sem instalador.
 
 ## Linha de base no Windows
 

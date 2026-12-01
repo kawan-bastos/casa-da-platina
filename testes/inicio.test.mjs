@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test as testar } from 'node:test';
 import { buscarNoInicio } from '../src/busca.ts';
-import { resumirJornadas } from '../src/dados-do-inicio.ts';
+import { resumirJornadas, resumirProgressoDoGuia } from '../src/dados-do-inicio.ts';
 
 const arquipelago = JSON.parse(readFileSync(new URL('../exemplos/pacotes/arquipelago-do-ambar.json', import.meta.url), 'utf8'));
 // Exercita o painel com um checklist vinculado à conquista.
@@ -40,4 +40,15 @@ testar('mantém conquistas e checklists independentes e reconhece o fim do guia'
     itens_concluidos: ['diario-da-rota', 'boia-de-sinalizacao'], conquistas_concluidas: ['luz-da-enseada'],
   }]);
   assert.deepEqual(concluido, { guiasConcluidos: 1, emAndamento: [], pendentes: [] });
+});
+
+testar('classifica o guia pelo progresso manual válido, mesmo sem etapa salva', () => {
+  const { guia } = arquipelago;
+  assert.equal(resumirProgressoDoGuia(guia, semMarcacoes).situacao, 'nao-iniciado');
+  assert.equal(resumirProgressoDoGuia(guia, {
+    ...semMarcacoes, itens_concluidos: ['diario-da-rota'],
+  }).situacao, 'em-andamento');
+  assert.equal(resumirProgressoDoGuia(guia, {
+    ...semMarcacoes, conquistas_concluidas: ['luz-da-enseada'], itens_concluidos: ['diario-da-rota', 'boia-de-sinalizacao'],
+  }).situacao, 'concluido');
 });

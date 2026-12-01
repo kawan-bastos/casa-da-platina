@@ -1,0 +1,252 @@
+.pagina-guias { --borda-guias: #2c4354; }
+
+.cabecalho-guias {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 1fr);
+  align-items: start;
+  gap: clamp(0.9rem, 2vw, 1.35rem);
+  margin-bottom: 0.9rem;
+}
+
+.introducao-guias {
+  padding: 1rem 0 0.1rem;
+  background: linear-gradient(90deg, #0b141c 2%, #0b141cbe 58%, #0b141c29),
+    url('./recursos/arquipelago-do-ambar.jpg') 68% 51% / cover no-repeat, #12212c;
+  background-clip: content-box;
+  border-radius: 0.6rem;
+}
+
+.introducao-guias h1 {
+  margin: 0;
+  padding: 0.7rem 0.85rem 0;
+  font-size: clamp(1.7rem, 3.15vw, 2.7rem);
+  letter-spacing: -0.035em;
+}
+.introducao-guias h1:focus-visible { outline: 2px solid var(--foco-inicio); outline-offset: -2px; }
+.introducao-guias > p { padding: 0.15rem 0.85rem 0.95rem; color: #e1edf5; font-size: 0.95rem; line-height: 1.45; }
+
+.busca-dos-guias { display: grid; gap: 0.28rem; padding: 0.4rem 0.75rem 0.65rem; color: #d8e6f1; font-size: 0.81rem; font-weight: 600; }
+.campo-de-busca-guia {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.65rem;
+  border: 1px solid #486074;
+  border-radius: 0.55rem;
+  color: #b8d5e7;
+  background: #101b25;
+}
+.campo-de-busca-guia:has(input:focus-visible) { outline: 2px solid var(--foco-inicio); outline-offset: 2px; }
+.campo-de-busca-guia input {
+  min-width: 0;
+  width: 100%;
+  min-height: 2.45rem;
+  border: 0;
+  color: #f1f5f9;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.campo-de-busca-guia input:focus-visible { outline: none; }
+.campo-de-busca-guia input::placeholder { color: #bbcedb; }
+
+.resumo-dos-guias {
+  padding: 0.85rem 0.85rem 0.75rem;
+  border: 1px solid var(--borda-guias);
+  border-radius: 0.75rem;
+  background: linear-gradient(150deg, #122633, #0d1821 78%);
+}
+.resumo-dos-guias h2 { padding-bottom: 0.45rem; border-bottom: 1px solid #355266; font-size: 1.05rem; }
+.indicadores-dos-guias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.28rem;
+  margin-top: 0.55rem;
+}
+.indicadores-dos-guias button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.22rem;
+  min-width: 0;
+  min-height: 3.65rem;
+  padding: 0.3rem 0.2rem;
+  border: 1px solid transparent;
+  border-radius: 0.42rem;
+  color: #d3e3ee;
+  background: transparent;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+.indicadores-dos-guias button + button { border-left-color: #2b4557; }
+.indicadores-dos-guias button strong { color: #f0f5fa; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.indicadores-dos-guias button:disabled { cursor: default; }
+.indicadores-dos-guias button[aria-pressed='true']:enabled { border-color: #3a7897; color: #e3f7ff; background: #123048; }
+.indicadores-dos-guias button:hover:enabled { background: #20384a; }
+.resumo-dos-guias > p, .erro-dos-guias { margin-top: 0.45rem; font-size: 0.8rem; color: #cadce9; }
+.erro-dos-guias p { color: #ffd2d9; }
+
+.filtros-dos-guias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  padding: 0.6rem 0 0.9rem;
+}
+.plataformas-de-guias { display: flex; flex-wrap: wrap; align-items: center; gap: 0.42rem; }
+.plataformas-de-guias > span { margin-right: 0.17rem; color: #d0e0ed; font-size: 0.85rem; font-weight: 650; }
+.plataformas-de-guias button {
+  min-height: 2.12rem;
+  padding: 0.34rem 0.8rem;
+  border: 1px solid #416074;
+  border-radius: 1.2rem;
+  color: #e3ecf5;
+  background: #101c26;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.plataformas-de-guias button:hover, .filtro-perdiveis-guias:hover { background: #203447; }
+.plataformas-de-guias button[aria-pressed='true'] {
+  border-color: #5ab3df;
+  color: #effaff;
+  background: #104465;
+}
+.filtro-perdiveis-guias {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.12rem;
+  padding: 0.34rem 0.72rem;
+  border: 1px solid #416074;
+  border-radius: 1.2rem;
+  color: #e3ecf5;
+  background: #101c26;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.filtro-perdiveis-guias input { margin: 0; accent-color: #75c8ed; }
+.filtro-perdiveis-guias:has(input:checked) { border-color: #5ab3df; background: #104465; }
+.controle-de-guias { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #dae8f2; font-size: 0.83rem; }
+.filtros-dos-guias > .controle-de-guias { margin-inline-start: auto; }
+.controle-de-guias select {
+  max-width: 100%;
+  min-height: 2.12rem;
+  padding: 0.3rem 0.56rem;
+  border: 1px solid #416074;
+  border-radius: 0.52rem;
+  color: #f0f5f9;
+  background: #14212c;
+}
+.controle-de-guias select:focus-visible { outline: 2px solid var(--foco-inicio); outline-offset: 3px; }
+
+.titulo-da-lista-guias:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.titulo-da-lista-guias:focus { margin-bottom: 0.5rem; outline: 2px solid var(--foco-inicio); outline-offset: 3px; }
+.cartoes-de-guias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cartoes-de-guias li { min-width: 0; }
+.cartao-guia {
+  display: grid;
+  height: 100%;
+  min-width: 0;
+  padding: 0.68rem;
+  border: 1px solid var(--borda-guias);
+  border-radius: 0.8rem;
+  background: linear-gradient(147deg, #142332 0%, #101924 81%);
+}
+.cartao-guia-com-capa { grid-template-columns: minmax(4.35rem, 32%) minmax(0, 1fr); gap: 0.7rem; }
+.capa-do-guia {
+  min-height: 10.5rem;
+  align-self: stretch;
+  border-radius: 0.52rem;
+  background: var(--arte-inicio) var(--posicao-arte-inicio, center) / cover no-repeat, #223442;
+}
+.capa-do-guia.arte-arquipelago { --posicao-arte-inicio: 83% 44%; }
+.corpo-do-cartao-guia { display: flex; flex-direction: column; min-width: 0; }
+.cabecalho-do-cartao-guia { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 0.4rem; }
+.cabecalho-do-cartao-guia h2 { font-size: 1.05rem; line-height: 1.22; letter-spacing: -0.013em; }
+.situacao-do-guia {
+  padding: 0.14rem 0.45rem;
+  border: 1px solid #456277;
+  border-radius: 1rem;
+  color: #d7eaff;
+  background: #101e28;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+.situacao-do-guia.concluido { border-color: #41765e; color: #b8ecd3; background: #132b26; }
+.plataformas-do-guia { margin: 0.38rem 0 0; color: #d7e8f5; font-size: 0.78rem; }
+.dados-do-guia { margin: 0.3rem 0 0; color: #c7d8e5; font-size: 0.78rem; }
+.dados-do-guia strong { display: inline-block; margin-inline-start: 0.42rem; color: #ffd4b2; font-weight: 650; }
+.descricao-do-guia {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  min-height: 0;
+  margin-top: 0.38rem;
+  padding-top: 0.32rem;
+  border-top: 1px solid #304656;
+  color: #d5e3ee;
+  font-size: 0.82rem;
+  line-height: 1.36;
+}
+.acoes-do-guia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.65rem;
+}
+.acoes-do-guia a {
+  gap: 0.35rem;
+  min-height: 2.08rem;
+  padding: 0.33rem 0.54rem;
+  border-radius: 0.58rem;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+.acoes-do-guia .botao-principal { color: #f1f9ff; background: #0b5077; border-color: #4b9ac4; }
+.acoes-do-guia .botao-principal:hover { background: #185f83; }
+.acoes-do-guia svg { width: 0.96rem; height: 0.96rem; }
+
+.rodape-dos-guias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  padding-top: 1rem;
+  color: #c7d9e6;
+  font-size: 0.83rem;
+}
+.paginas-de-guias { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; }
+.paginas-de-guias .botao { min-height: 2.1rem; padding: 0.28rem 0.58rem; font-size: 0.79rem; }
+.paginas-de-guias .botao:disabled { cursor: default; }
+
+@media (max-width: 54rem) {
+  .cabecalho-guias { grid-template-columns: minmax(0, 1fr); }
+  .introducao-guias { padding-top: 0; }
+}
+@media (max-width: 37rem) {
+  .filtros-dos-guias > .controle-de-guias { margin-inline-start: 0; }
+}
+@media (max-width: 24rem) {
+  .cartao-guia-com-capa { grid-template-columns: minmax(0, 1fr); }
+  .capa-do-guia { min-height: 6rem; }
+  .acoes-do-guia { justify-content: flex-start; }
+}
