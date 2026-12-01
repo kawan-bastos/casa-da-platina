@@ -17,7 +17,22 @@ O ponto de partida é a v0.6.0, no commit `48baaa9`. A entrada do aplicativo abr
 
 Os diálogos principais são a confirmação de remoção (nos detalhes e no Armazenamento), a confirmação de desvinculação da Steam e a confirmação de restauração do backup. Há seletores nativos do Windows para instalar ou atualizar um pacote, abrir um backup e exportá-lo. Em cada revisão, confira se o diálogo tem nome acessível, se o foco inicial é previsível, se `Tab` e `Shift+Tab` mantêm o foco dentro da confirmação e se `Esc` devolve o foco ao acionador, quando ele continua disponível.
 
-A imagem de Início fornece a hierarquia do destaque, dos atalhos, da retomada e do painel de progresso. A interface exibirá os recursos e dados disponíveis no aplicativo. A Biblioteca Steam é uma seção da Integração Steam, e checklists e progresso manual ficam no Modo Platina. Comunidade, Downloads, Configurações e um perfil local separado aparecem na referência, mas ainda não são telas da v0.6.0. A ordem de revisão segue uma tela por vez, com sua referência e a aprovação da entrega anterior.
+A imagem do Início fornece a hierarquia do destaque, dos atalhos, da retomada e do painel de progresso. A Biblioteca Steam é uma seção da Integração Steam, e checklists e progresso manual ficam no Modo Platina. A ordem de revisão segue uma tela por vez, com sua referência e a aprovação da entrega anterior.
+
+## Revisão do Início
+
+A captura da primeira proposta mostrava títulos grandes e ícones repetidos no conteúdo. A revisão aproxima as proporções da ilustração, preserva os ícones de navegação e dos quatro atalhos e dá destaque ao troféu platina no painel de progresso. Capas maiores ajudam a identificar os guias e a retomada. Em janelas estreitas, os painéis passam para baixo do conteúdo principal e a navegação passa para o topo.
+
+As duas capas retratam Arquipélago do Âmbar e Estação dos Ventos, jogos fictícios dos pacotes de exemplo. Junto com o troféu, somam cerca de 299 kB de arquivos locais compactados e dispensam serviços, dependências ou licenças de imagens de jogos comerciais. Pacotes com outros identificadores ganham cartões tipográficos. Os exemplos aparecem ao instalar seus pacotes.
+
+O resumo usa conquistas e checklists marcados pelo jogador nos pacotes instalados. Um guia conta como concluído quando tem objetivos e todos os seus itens e conquistas estão marcados. As barras nas próximas conquistas contam somente itens de checklists vinculados, com a unidade indicada junto à barra. O Início utiliza os títulos públicos das conquistas na busca e deixa as revelações dos pacotes sob o controle de spoilers no guia.
+
+### Verificação do Início no Windows
+
+- A compilação de produção em perfil isolado abriu com o catálogo vazio e exibiu a ação de instalar um pacote. Com os dois pacotes de exemplo e as etapas salvas no perfil de teste, a tela mostrou dois jogos instalados e em progresso, os guias e suas conquistas pendentes.
+- Pelo teclado, `Ctrl+K` moveu o foco para a busca, `Enter` permitiu acessar o resultado **Luz da Enseada** e **Continuar guia** abriu **Atravessar o canal**, a etapa salva. Com a rede externa da WebView2 bloqueada e o estado offline simulado, a busca e a carta local da **Ilha da Enseada** continuaram disponíveis.
+- No tamanho de 1.340 × 792 e na área de conteúdo emulada de 620 × 540, a tela ficou sem rolagem horizontal. Em 620 × 540, a navegação passou para o topo e os painéis foram movidos para baixo. Com a preferência por movimento reduzido emulada, a tela não apresentou animações.
+- Passaram 36 testes de Node.js, 70 testes de Rust, a formatação Rust, a checagem TypeScript e a compilação Tauri de produção sem instalador. A comparação de consumo com a v0.6.0 fica para a verificação final.
 
 ## Linha de base no Windows
 

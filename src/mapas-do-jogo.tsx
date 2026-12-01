@@ -13,21 +13,27 @@ const tamanhoDaPagina = 40;
 
 type ContextoDoMapa = { pacote: string; guia?: Guia; controle: ControleDoProgresso };
 
-export function MapasDoJogo({ mapas, ...contexto }: ContextoDoMapa & { mapas?: Mapa[] }) {
-  const [aberto, definirAberto] = useState(false);
+export function MapasDoJogo({ mapas, abrirAoEntrar = false, ...contexto }: ContextoDoMapa & { mapas?: Mapa[]; abrirAoEntrar?: boolean }) {
+  const [aberto, definirAberto] = useState(abrirAoEntrar);
+  const focarAoEntrar = useRef(abrirAoEntrar);
   const [identificadorMapa, definirMapa] = useState('');
   const secao = useRef<HTMLElement>(null);
+  const titulo = useRef<HTMLHeadingElement>(null);
   const mapa = mapas?.find((entrada) => entrada.identificador === identificadorMapa) ?? mapas?.[0];
 
   useEffect(() => {
     if (aberto) secao.current?.scrollIntoView({ block: 'start' });
+    if (focarAoEntrar.current) {
+      focarAoEntrar.current = false;
+      titulo.current?.focus();
+    }
   }, [aberto]);
 
   return (
     <section ref={secao} className="painel mapas-do-jogo" aria-labelledby="titulo-mapas">
       <div className="cabecalho-mapas">
         <div>
-          <h2 id="titulo-mapas">Mapas interativos</h2>
+          <h2 id="titulo-mapas" ref={titulo} tabIndex={-1}>Mapas interativos</h2>
           {!mapa && <p>Este pacote não inclui um mapa. Os demais conteúdos continuam disponíveis na página do jogo.</p>}
           {mapa && (!aberto || mapas?.length === 1) && (
             <p>{mapa.titulo}{mapas && mapas.length > 1 ? ` e mais ${mapas.length - 1}` : ''}</p>

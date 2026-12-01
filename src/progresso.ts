@@ -19,6 +19,10 @@ export function lerProgresso(identificadorJogo: string): Promise<ProgressoDoJogo
   return invoke<ProgressoDoJogo>('ler_progresso', { identificadorJogo });
 }
 
+export function lerProgressoDosJogos(identificadores: string[]): Promise<ProgressoDoJogo[]> {
+  return invoke<ProgressoDoJogo[]>('ler_progresso_dos_jogos', { identificadores });
+}
+
 export function atualizarProgresso(identificadorJogo: string, alteracao: AlteracaoProgresso): Promise<void> {
   return invoke<void>('atualizar_progresso', { identificadorJogo, alteracao });
 }

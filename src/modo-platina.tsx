@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { DestinoDoJogo } from './destinos-do-inicio';
 import type { Guia } from './pacotes';
 import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
 import { RoteiroDePlatina } from './roteiro-de-platina';
@@ -52,20 +53,29 @@ function ResumoDoProgresso({ guia, progresso }: { guia: Guia; progresso: Progres
   );
 }
 
-export function ModoPlatina({ guia, controle }: { guia: Guia; controle: ControleDoProgresso }) {
-  const [etapaConsultada, definirEtapaConsultada] = useState<string | null>(null);
+export function ModoPlatina({ guia, controle, destino }: { guia: Guia; controle: ControleDoProgresso; destino?: DestinoDoJogo }) {
+  const [etapaConsultada, definirEtapaConsultada] = useState<string | null | undefined>(destino ? undefined : null);
+  const [destinoInicial, definirDestinoInicial] = useState(destino);
+  const titulo = useRef<HTMLHeadingElement>(null);
   const { estado, gravando, aviso: erroAoSalvar, recarregar } = controle;
   const aviso = erroAoSalvar?.origem === 'roteiro' ? erroAoSalvar.mensagem : null;
   const salvar = (alteracao: AlteracaoProgresso) => controle.salvar(alteracao, 'roteiro');
 
   const progresso = estado.estado === 'pronto' ? estado.progresso : null;
   const etapaSalva = guia.etapas.find((etapa) => etapa.identificador === progresso?.etapa_atual);
-  const etapa = guia.etapas.find((entrada) => entrada.identificador === etapaConsultada);
+  const etapa = etapaConsultada === undefined
+    ? etapaSalva ?? guia.etapas[0]
+    : guia.etapas.find((entrada) => entrada.identificador === etapaConsultada);
   const acaoDoRoteiro = etapa ? 'Fechar roteiro' : etapaSalva ? 'Retomar roteiro' : 'Iniciar roteiro';
+
+  useEffect(() => {
+    if (destino && estado.estado === 'erro') titulo.current?.focus();
+  }, [destino, estado.estado]);
 
   async function alternarRoteiro() {
     if (etapa) {
       definirEtapaConsultada(null);
+      definirDestinoInicial(undefined);
       return;
     }
     const inicial = etapaSalva ?? guia.etapas[0];
@@ -76,7 +86,7 @@ export function ModoPlatina({ guia, controle }: { guia: Guia; controle: Controle
 
   return (
     <section className="painel modo-platina" aria-labelledby="titulo-modo-platina">
-      <h2 id="titulo-modo-platina">Modo Platina</h2>
+      <h2 id="titulo-modo-platina" ref={titulo} tabIndex={-1}>Modo Platina</h2>
       {estado.estado === 'carregando' && <p role="status">Carregando progresso…</p>}
       {estado.estado === 'erro' && (
         <div className="acoes-roteiro">
@@ -99,7 +109,7 @@ export function ModoPlatina({ guia, controle }: { guia: Guia; controle: Controle
           {etapa && (
             <RoteiroDePlatina
               guia={guia} etapa={etapa} progresso={progresso} gravando={gravando} aviso={aviso}
-              aoConsultar={definirEtapaConsultada} aoSalvar={salvar}
+              aoConsultar={definirEtapaConsultada} aoSalvar={salvar} destino={destinoInicial}
             />
           )}
         </>

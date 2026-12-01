@@ -13,7 +13,7 @@ type Consulta = 'vincular' | 'atualizar' | 'automatica';
 type Acao = Exclude<Consulta, 'automatica'> | 'desvincular' | 'preferencia';
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string };
 
-function acompanharConexao(notificar: () => void) {
+export function acompanharConexao(notificar: () => void) {
   window.addEventListener('online', notificar);
   window.addEventListener('offline', notificar);
   return () => {
@@ -22,7 +22,7 @@ function acompanharConexao(notificar: () => void) {
   };
 }
 
-function lerConexao() {
+export function lerConexao() {
   return navigator.onLine;
 }
 

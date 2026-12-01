@@ -27,7 +27,7 @@ O foco é ajudar a concluir jogos, não construir uma rede social, ranking compe
 
 ## Experiência do jogador
 
-A tela inicial será uma central de progresso, com acesso rápido aos jogos em andamento, guias, mapas, checklists e conquistas pendentes. A identidade visual combinará grafite escuro, prata e azul-ciano moderado, com tipografia clara, artes de jogos autorizadas e efeitos luminosos discretos. O roadmap pertence à documentação do projeto, não à home do aplicativo.
+Em desenvolvimento para a v0.7.0, o Início reúne guias em andamento, atalhos para mapas e checklists, busca local com `Ctrl+K` e conquistas pendentes. O resumo mostra os jogos instalados e os guias concluídos pelas marcações locais. [Revisão do Início](docs/ux-v0.7.0.md#revisão-do-início)
 
 ## Princípios
 
@@ -337,7 +337,7 @@ O primeiro comando instala a versão do pnpm indicada em `package.json`. O segun
 pnpm.cmd tauri dev
 ```
 
-O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. Confira se aparece o **Catálogo de jogos**. Para encerrar a execução, feche a janela ou pressione `Ctrl+C` no terminal.
+O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. Confira se aparece o **Início** e se **Catálogo de jogos** abre a lista de pacotes locais. Para encerrar a execução, feche a janela ou pressione `Ctrl+C` no terminal.
 
 ### Executar os testes
 
@@ -364,7 +364,7 @@ Get-Item .\src-tauri\target\release\casa-da-platina.exe
 Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.6.0_x64-setup.exe'
 ```
 
-Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O catálogo abre com o servidor do Vite desligado.
+Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O Início e o Catálogo abrem com o servidor do Vite desligado.
 
 ### Verificação da v0.6.0
 

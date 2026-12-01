@@ -1,7 +1,7 @@
 import { normalizarTextoDeBusca } from './busca';
 import { nomesDosConteudos, type Pacote, type TipoConteudo } from './pacotes';
 
-type FiltroConteudo = '' | 'com-conteudo' | 'sem-conteudo' | 'guia' | 'mapas' | TipoConteudo;
+type FiltroConteudo = '' | 'com-conteudo' | 'sem-conteudo' | 'guia' | 'mapas' | 'checklists' | TipoConteudo;
 
 export type Filtros = { titulo: string; plataforma: string; conteudo: FiltroConteudo };
 
@@ -30,6 +30,8 @@ function correspondeAoConteudo(pacote: Pacote, filtro: FiltroConteudo) {
       return Boolean(pacote.guia);
     case 'mapas':
       return Boolean(pacote.mapas);
+    case 'checklists':
+      return Boolean(pacote.guia?.listas.length);
     default:
       return pacote.conteudos.some(({ tipo }) => tipo === filtro);
   }
@@ -107,6 +109,7 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
             <option value="sem-conteudo">Sem conteúdo adicional</option>
             <option value="guia">Guia de platina</option>
             <option value="mapas">Mapa interativo</option>
+            <option value="checklists">Checklists</option>
             <option value="nota">Notas</option>
             <option value="referencia">Referências</option>
           </select>

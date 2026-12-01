@@ -117,6 +117,19 @@ async fn ler_progresso(
 }
 
 #[tauri::command]
+async fn ler_progresso_dos_jogos(
+    aplicativo: AppHandle,
+    identificadores: Vec<String>,
+) -> Result<Vec<ProgressoDoJogo>, String> {
+    executar_com_dados_locais(
+        aplicativo,
+        "Não foi possível concluir a leitura do progresso.",
+        move |pasta| ProgressoLocal::abrir(pasta)?.ler_lote(&identificadores),
+    )
+    .await
+}
+
+#[tauri::command]
 async fn atualizar_progresso(
     aplicativo: AppHandle,
     identificador_jogo: String,
@@ -226,6 +239,7 @@ fn main() {
             remover_pacote,
             ler_imagem_de_mapa,
             ler_progresso,
+            ler_progresso_dos_jogos,
             atualizar_progresso,
             ler_steam,
             vincular_steam,

@@ -1,4 +1,5 @@
 import { Confirmacao } from './confirmacao';
+import type { DestinoDoJogo } from './destinos-do-inicio';
 import { MapasDoJogo } from './mapas-do-jogo';
 import { ModoPlatina } from './modo-platina';
 import { nomesDosConteudos, type Pacote, type TipoConteudo } from './pacotes';
@@ -10,9 +11,10 @@ type PropriedadesDosDetalhes = {
   aoRemover: () => void;
   ocupado: boolean;
   atualizando: boolean;
+  destino?: DestinoDoJogo;
 };
 
-export function DetalhesDoJogo({ pacote, aoAtualizar, aoRemover, ocupado, atualizando }: PropriedadesDosDetalhes) {
+export function DetalhesDoJogo({ pacote, aoAtualizar, aoRemover, ocupado, atualizando, destino }: PropriedadesDosDetalhes) {
   const { manifesto, jogo, conteudos, guia, mapas } = pacote;
   const tipos = Object.keys(nomesDosConteudos) as TipoConteudo[];
   const progresso = useProgressoDoJogo(jogo.identificador, Boolean(guia));
@@ -24,8 +26,8 @@ export function DetalhesDoJogo({ pacote, aoAtualizar, aoRemover, ocupado, atuali
         {jogo.plataformas.map((plataforma) => <li key={plataforma}>{plataforma.trim()}</li>)}
       </ul>
 
-      <MapasDoJogo pacote={manifesto.identificador} mapas={mapas} guia={guia} controle={progresso} />
-      {guia && <ModoPlatina guia={guia} controle={progresso} />}
+      <MapasDoJogo pacote={manifesto.identificador} mapas={mapas} guia={guia} controle={progresso} abrirAoEntrar={destino?.secao === 'mapa'} />
+      {guia && <ModoPlatina guia={guia} controle={progresso} destino={destino?.secao === 'mapa' ? undefined : destino} />}
 
       <div className="detalhes-jogo">
         {((!guia && !mapas) || conteudos.length > 0) && (

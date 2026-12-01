@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import type { DestinoDoJogo } from './destinos-do-inicio';
 import type { Conquista, Etapa, Guia, ListaDeVerificacao, PreRequisito, TipoAlerta } from './pacotes';
 import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
@@ -25,6 +26,7 @@ type PropriedadesDoRoteiro = {
   aviso: string | null;
   aoConsultar: (identificador: string) => void;
   aoSalvar: ControlesDoRoteiro['aoSalvar'];
+  destino?: DestinoDoJogo;
 };
 
 function RotuloDlc({ dlc }: { dlc: string | null }) {
@@ -62,10 +64,11 @@ function ListasDeVerificacao({ listas, controles }: { listas: ListaDeVerificacao
   );
 }
 
-function ConquistasDoGuia({ conquistas, listas, controles }: {
+function ConquistasDoGuia({ conquistas, listas, controles, conquistaEmFoco }: {
   conquistas: Conquista[];
   listas: ListaDeVerificacao[];
   controles: ControlesDoRoteiro;
+  conquistaEmFoco?: string;
 }) {
   return (
     <ul className="conquistas-do-guia">
@@ -74,8 +77,8 @@ function ConquistasDoGuia({ conquistas, listas, controles }: {
         const relacionadas = listas.filter((lista) => conquista.listas.includes(lista.identificador));
         return (
           <li key={conquista.identificador}>
-            <details className="conquista-do-guia">
-              <summary>{conquista.titulo} <RotuloDlc dlc={conquista.dlc} />{concluida && <span className="conquista-concluida">Concluída</span>}</summary>
+            <details className="conquista-do-guia" open={conquistaEmFoco === conquista.identificador || undefined}>
+              <summary data-destino-inicial={conquistaEmFoco === conquista.identificador || undefined}>{conquista.titulo} <RotuloDlc dlc={conquista.dlc} />{concluida && <span className="conquista-concluida">Concluída</span>}</summary>
               <div className="corpo-conquista">
                 <p>{conquista.texto}</p>
                 <DetalheComSpoiler texto={controles.textoDoSpoiler(conquista.spoiler)} />
@@ -118,9 +121,11 @@ function dadosDoPreRequisito(requisito: PreRequisito, guia: Guia, etapaSalva: nu
   }
 }
 
-export function RoteiroDePlatina({ guia, etapa, progresso, gravando, aviso, aoConsultar, aoSalvar }: PropriedadesDoRoteiro) {
+export function RoteiroDePlatina({ guia, etapa, progresso, gravando, aviso, aoConsultar, aoSalvar, destino }: PropriedadesDoRoteiro) {
   const corpoRoteiro = useRef<HTMLDivElement>(null);
   const tituloEtapas = useRef<HTMLHeadingElement>(null);
+  const indiceConquistas = useRef<HTMLDetailsElement>(null);
+  const indiceChecklists = useRef<HTMLDetailsElement>(null);
   const controles = {
     conquistas: new Set(progresso.conquistas_concluidas),
     itens: new Set(progresso.itens_concluidos),
@@ -134,9 +139,18 @@ export function RoteiroDePlatina({ guia, etapa, progresso, gravando, aviso, aoCo
   const listas = guia.listas.filter((lista) => etapa.listas.includes(lista.identificador));
 
   useEffect(() => {
+    if (destino?.secao === 'conquistas' && indiceConquistas.current) {
+      const conquista = indiceConquistas.current.querySelector<HTMLElement>('[data-destino-inicial]');
+      (conquista ?? indiceConquistas.current.querySelector('summary'))?.focus();
+      return;
+    }
+    if (destino?.secao === 'checklists' && indiceChecklists.current) {
+      indiceChecklists.current.querySelector('summary')?.focus();
+      return;
+    }
     corpoRoteiro.current?.scrollIntoView({ block: 'start' });
     tituloEtapas.current?.focus({ preventScroll: true });
-  }, []);
+  }, [destino]);
 
   return (
     <div id="roteiro-de-platina" className="roteiro-de-platina">
@@ -221,13 +235,14 @@ export function RoteiroDePlatina({ guia, etapa, progresso, gravando, aviso, aoCo
       </div>
 
       {guia.conquistas.length > 0 && (
-        <details className="indice-do-guia">
+        <details className="indice-do-guia" ref={indiceConquistas} open={destino?.secao === 'conquistas' || undefined}>
           <summary>Todas as conquistas do guia</summary>
-          <ConquistasDoGuia conquistas={guia.conquistas} listas={guia.listas} controles={controles} />
+          <ConquistasDoGuia conquistas={guia.conquistas} listas={guia.listas} controles={controles}
+            conquistaEmFoco={destino?.secao === 'conquistas' ? destino.conquista : undefined} />
         </details>
       )}
       {guia.listas.length > 0 && (
-        <details className="indice-do-guia">
+        <details className="indice-do-guia" ref={indiceChecklists} open={destino?.secao === 'checklists' || undefined}>
           <summary>Todos os checklists do guia</summary>
           <ListasDeVerificacao listas={guia.listas} controles={controles} />
         </details>

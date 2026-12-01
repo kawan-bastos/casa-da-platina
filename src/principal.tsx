@@ -4,41 +4,44 @@ import { Armazenamento, caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { BackupERecuperacao } from './backup-e-recuperacao';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
+import type { EstadoCatalogo } from './dados-do-inicio';
+import { caminhoDoCatalogo, caminhoDoInicio, destinoDoJogo, filtrosDoAtalho } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
+import { Inicio, NavegacaoDoInicio } from './inicio';
 import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
 import { mensagemDeErro } from './mensagem-de-erro';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
 import './estilos.css';
 
-type EstadoCatalogo =
-  | { estado: 'carregando' }
-  | { estado: 'erro'; mensagem: string }
-  | { estado: 'pronto'; pacotes: Pacote[] };
-
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: string };
 type PacoteParaRemover = Pick<ReferenciaDePacote, 'identificador' | 'identificador_jogo' | 'titulo'>;
 
 function jogoDaPagina(caminho: string) {
-  return caminho.startsWith(caminhoDosJogos) ? caminho.slice(caminhoDosJogos.length) : '';
+  const [pagina] = caminho.split('?');
+  return pagina.startsWith(caminhoDosJogos) ? pagina.slice(caminhoDosJogos.length) : '';
 }
 
 function Aplicativo() {
   const [catalogo, definirCatalogo] = useState<EstadoCatalogo>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
+  const paginaInicio = caminho === '' || caminho === caminhoDoInicio;
   const identificadorJogo = jogoDaPagina(caminho);
   const paginaSteam = caminho === caminhoDaSteam;
   const paginaBackup = caminho === caminhoDoBackup;
   const paginaArmazenamento = caminho === caminhoDoArmazenamento;
   const [revisaoDoCatalogo, definirRevisaoDoCatalogo] = useState(0);
   const [geracaoDoProgresso, definirGeracaoDoProgresso] = useState(0);
-  const [filtros, definirFiltros] = useState(filtrosIniciais);
+  const [filtros, definirFiltros] = useState(() => filtrosDoAtalho(caminho) ?? filtrosIniciais);
   const [ocupacao, definirOcupacao] = useState<'instalando' | 'atualizando' | 'removendo' | null>(null);
   const [aviso, definirAviso] = useState<Aviso | null>(null);
   const [pacoteParaRemover, definirPacoteParaRemover] = useState<PacoteParaRemover | null>(null);
   const pacoteParaAtualizar = useRef<Pacote | null>(null);
   const campoArquivo = useRef<HTMLInputElement>(null);
   const tituloPagina = useRef<HTMLHeadingElement>(null);
+  const pacoteDaPagina = catalogo.estado === 'pronto' ? catalogo.pacotes.find(({ jogo }) => jogo.identificador === identificadorJogo) : undefined;
+  const destino = destinoDoJogo(caminho);
+  const abriuSecao = Boolean(destino && (destino.secao === 'mapa' ? pacoteDaPagina?.mapas?.length : pacoteDaPagina?.guia));
 
   useEffect(() => {
     let vigente = true;
@@ -60,6 +63,8 @@ function Aplicativo() {
     function atualizarPagina() {
       const proximoCaminho = window.location.hash;
       const proximoJogo = jogoDaPagina(proximoCaminho);
+      const filtroDoAtalho = filtrosDoAtalho(proximoCaminho);
+      if (filtroDoAtalho) definirFiltros(filtroDoAtalho);
       definirCaminho(proximoCaminho);
       definirAviso((atual) => atual?.identificadorJogo === proximoJogo ? atual : null);
     }
@@ -68,11 +73,21 @@ function Aplicativo() {
   }, []);
 
   useEffect(() => {
-    if (paginaSteam || paginaBackup || paginaArmazenamento || catalogo.estado !== 'carregando') {
+    if (abriuSecao) return;
+    if (paginaInicio) {
+      if (caminho) tituloPagina.current?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    } else if (paginaSteam || paginaBackup || paginaArmazenamento || catalogo.estado !== 'carregando') {
       tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [catalogo.estado, caminho, paginaArmazenamento, paginaBackup, paginaSteam]);
+  }, [abriuSecao, catalogo.estado, caminho, paginaArmazenamento, paginaBackup, paginaInicio, paginaSteam]);
+
+  function recarregarCatalogo() {
+    tituloPagina.current?.focus({ preventScroll: true });
+    definirCatalogo({ estado: 'carregando' });
+    definirTentativa((atual) => atual + 1);
+  }
 
   function selecionarArquivo() {
     pacoteParaAtualizar.current = null;
@@ -143,7 +158,7 @@ function Aplicativo() {
         ? `O pacote de ${titulo} foi removido. Seu progresso está salvo.`
         : `O pacote de ${titulo} foi removido. O espaço está disponível para novos pacotes dentro do catálogo.`;
       definirAviso({ tipo: 'sucesso', mensagem, identificadorJogo: '' });
-      if (jogoDaPagina(window.location.hash) === identificador_jogo) window.location.replace('#/');
+      if (jogoDaPagina(window.location.hash) === identificador_jogo) window.location.replace(caminhoDoCatalogo);
     } catch (erro: unknown) {
       definirAviso({
         tipo: 'erro',
@@ -159,7 +174,11 @@ function Aplicativo() {
   const paginaDeJogo = catalogo.estado === 'pronto' && Boolean(identificadorJogo);
   let titulo = 'Catálogo de jogos';
   let conteudoPrincipal: ReactNode;
-  if (paginaSteam) {
+  if (paginaInicio) {
+    titulo = 'Início';
+    conteudoPrincipal = <Inicio catalogo={catalogo} instalando={ocupacao === 'instalando'}
+      ocupado={ocupacao !== null} aoInstalar={selecionarArquivo} aoRecarregar={recarregarCatalogo} />;
+  } else if (paginaSteam) {
     titulo = 'Integração Steam';
   } else if (paginaBackup) {
     titulo = 'Backup e recuperação';
@@ -174,19 +193,16 @@ function Aplicativo() {
       <section className="estado-vazio">
         <h2>Catálogo indisponível</h2>
         <p role="alert">{catalogo.mensagem}</p>
-        <button className="botao botao-secundario" type="button" onClick={() => {
-          definirCatalogo({ estado: 'carregando' });
-          definirTentativa((atual) => atual + 1);
-        }}>
+        <button className="botao botao-secundario" type="button" onClick={recarregarCatalogo}>
           Tentar novamente
         </button>
       </section>
     );
   } else if (paginaDeJogo) {
-    const pacote = catalogo.pacotes.find(({ jogo }) => jogo.identificador === identificadorJogo);
+    const pacote = pacoteDaPagina;
     titulo = pacote?.jogo.titulo ?? 'Jogo indisponível';
     conteudoPrincipal = pacote ? (
-      <DetalhesDoJogo key={`${pacote.jogo.identificador}:${pacote.manifesto.versao_pacote}:${geracaoDoProgresso}`}
+      <DetalhesDoJogo key={`${caminho}:${pacote.manifesto.versao_pacote}:${geracaoDoProgresso}`} destino={destino}
         pacote={pacote} ocupado={ocupacao !== null} atualizando={ocupacao === 'atualizando'}
         aoAtualizar={() => selecionarAtualizacao(pacote)}
         aoRemover={() => definirPacoteParaRemover({
@@ -207,35 +223,39 @@ function Aplicativo() {
 
   return (
     <>
-      <header className="cabecalho">
-        <div className="largura cabecalho-conteudo">
-          <a className="marca" href="#/">
-            <span className="emblema" aria-hidden="true" />
-            Casa da Platina
-          </a>
-          <div className="cabecalho-acoes">
-            <a className="botao botao-secundario" aria-current={paginaSteam ? 'page' : undefined} href={caminhoDaSteam}>Steam</a>
-            <a className="botao botao-secundario" aria-current={paginaBackup ? 'page' : undefined} href={caminhoDoBackup}>Backup</a>
-            <a className="botao botao-secundario" aria-current={paginaArmazenamento ? 'page' : undefined} href={caminhoDoArmazenamento}>Armazenamento</a>
-            {!paginaSteam && !paginaBackup && catalogo.estado === 'pronto' && (catalogo.pacotes.length > 0 || paginaArmazenamento) && (
-              <button className="botao botao-principal" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
-                {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
-              </button>
-            )}
-          </div>
-        </div>
-      </header>
-      <input ref={campoArquivo} type="file" accept=".json,application/json" hidden onChange={aoSelecionarArquivo} />
-
-      <main className="largura pagina">
-        {(paginaDeJogo || paginaSteam || paginaBackup || paginaArmazenamento) && <a className="voltar-catalogo" href="#/">← Voltar ao catálogo</a>}
-        <h1 ref={tituloPagina} tabIndex={-1}>{titulo}</h1>
-        {!paginaSteam && !paginaBackup && aviso?.identificadorJogo === identificadorJogo && (
-          <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
+      <div className={paginaInicio ? 'estrutura-inicio' : undefined}>
+        {paginaInicio ? <NavegacaoDoInicio aoPular={() => tituloPagina.current?.focus()} /> : (
+          <header className="cabecalho">
+            <div className="largura cabecalho-conteudo">
+              <a className="marca" href={caminhoDoInicio}>
+                <span className="emblema" aria-hidden="true" />
+                Casa da Platina
+              </a>
+              <div className="cabecalho-acoes">
+                <a className="botao botao-secundario" aria-current={paginaSteam ? 'page' : undefined} href={caminhoDaSteam}>Steam</a>
+                <a className="botao botao-secundario" aria-current={paginaBackup ? 'page' : undefined} href={caminhoDoBackup}>Backup</a>
+                <a className="botao botao-secundario" aria-current={paginaArmazenamento ? 'page' : undefined} href={caminhoDoArmazenamento}>Armazenamento</a>
+                {!paginaSteam && !paginaBackup && catalogo.estado === 'pronto' && (catalogo.pacotes.length > 0 || paginaArmazenamento) && (
+                  <button className="botao botao-principal" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
+                    {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
+                  </button>
+                )}
+              </div>
+            </div>
+          </header>
         )}
-        {conteudoPrincipal}
-        <IntegracaoSteam key={geracaoDoProgresso} visivel={paginaSteam} pacotes={catalogo.estado === 'pronto' ? catalogo.pacotes : []} />
-      </main>
+
+        <main className={paginaInicio ? 'pagina-inicio' : 'largura pagina'}>
+          {(paginaDeJogo || paginaSteam || paginaBackup || paginaArmazenamento) && <a className="voltar-catalogo" href={caminhoDoCatalogo}>← Voltar ao catálogo</a>}
+          <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>{titulo}</h1>
+          {!paginaSteam && !paginaBackup && aviso?.identificadorJogo === identificadorJogo && (
+            <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
+          )}
+          {conteudoPrincipal}
+          <IntegracaoSteam key={geracaoDoProgresso} visivel={paginaSteam} pacotes={catalogo.estado === 'pronto' ? catalogo.pacotes : []} />
+        </main>
+      </div>
+      <input ref={campoArquivo} type="file" accept=".json,application/json" hidden onChange={aoSelecionarArquivo} />
 
       {pacoteParaRemover && (
         <ConfirmacaoDeRemocao

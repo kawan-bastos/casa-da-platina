@@ -1,0 +1,39 @@
+import { caminhoDosJogos, filtrosIniciais, type Filtros } from './catalogo';
+
+export const caminhoDoInicio = '#/inicio';
+export const caminhoDoCatalogo = '#/';
+
+type FiltroDeAtalho = 'todos' | 'guia' | 'mapas' | 'checklists';
+export type DestinoDoJogo =
+  | { secao: 'mapa' | 'roteiro' | 'checklists' }
+  | { secao: 'conquistas'; conquista?: string };
+
+export function caminhoDoCatalogoFiltrado(conteudo: FiltroDeAtalho) {
+  return `${caminhoDoCatalogo}?conteudo=${conteudo}`;
+}
+
+export function filtrosDoAtalho(caminho: string): Filtros | null {
+  const [pagina, consulta] = caminho.split('?');
+  if (pagina !== caminhoDoCatalogo) return null;
+  const conteudo = new URLSearchParams(consulta).get('conteudo');
+  if (conteudo === 'todos') return filtrosIniciais;
+  return conteudo === 'guia' || conteudo === 'mapas' || conteudo === 'checklists'
+    ? { ...filtrosIniciais, conteudo }
+    : null;
+}
+
+export function caminhoDoJogo(jogo: string, destino?: DestinoDoJogo) {
+  const pagina = `${caminhoDosJogos}${jogo}`;
+  if (!destino) return pagina;
+  const consulta = new URLSearchParams({ abrir: destino.secao });
+  if (destino.secao === 'conquistas' && destino.conquista) consulta.set('conquista', destino.conquista);
+  return `${pagina}?${consulta}`;
+}
+
+export function destinoDoJogo(caminho: string): DestinoDoJogo | undefined {
+  if (!caminho.startsWith(caminhoDosJogos)) return;
+  const consulta = new URLSearchParams(caminho.split('?')[1]);
+  const secao = consulta.get('abrir');
+  if (secao === 'mapa' || secao === 'roteiro' || secao === 'checklists') return { secao };
+  if (secao === 'conquistas') return { secao, conquista: consulta.get('conquista') ?? undefined };
+}

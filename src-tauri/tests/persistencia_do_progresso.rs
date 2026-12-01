@@ -30,6 +30,28 @@ fn usa_o_modo_sem_spoilers_em_um_jogo_sem_progresso() {
 }
 
 #[test]
+fn le_os_jogos_solicitados_na_ordem_com_padrao_para_os_ausentes() {
+    let pasta = tempdir().unwrap();
+    let banco = ProgressoLocal::abrir(pasta.path()).unwrap();
+    banco
+        .atualizar(
+            JOGO,
+            AlteracaoProgresso::EtapaAtual {
+                identificador: Some(ETAPA.into()),
+            },
+        )
+        .unwrap();
+
+    let progressos = banco.ler_lote(&["outro-jogo".into(), JOGO.into()]).unwrap();
+    assert_eq!(
+        progressos,
+        [ProgressoDoJogo::default(), banco.ler(JOGO).unwrap()]
+    );
+    assert!(banco.ler_lote(&[]).unwrap().is_empty());
+    assert!(banco.ler_lote(&["jogo inválido".into()]).is_err());
+}
+
+#[test]
 fn marca_e_desmarca_conquistas_e_itens_separadamente() {
     let pasta = tempdir().unwrap();
     let identificador = "registro";

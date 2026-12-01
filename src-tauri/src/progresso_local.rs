@@ -1,6 +1,6 @@
 use std::{fs, path::Path, time::Duration};
 
-use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
+use rusqlite::{params, Connection, OptionalExtension, Transaction, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 
 use crate::pacotes::validar_identificador;
@@ -77,27 +77,49 @@ impl ProgressoLocal {
     }
 
     pub fn ler(&self, identificador_jogo: &str) -> Result<ProgressoDoJogo, String> {
-        validar_identificador("identificador do jogo", identificador_jogo)?;
+        let transacao = self.iniciar_leitura()?;
+        let progresso = Self::ler_na_transacao(&transacao, identificador_jogo)?;
+        transacao.commit().map_err(|_| ERRO_LEITURA)?;
+        Ok(progresso)
+    }
 
-        let transacao = self
-            .conexao
+    pub fn ler_lote(&self, identificadores: &[String]) -> Result<Vec<ProgressoDoJogo>, String> {
+        let transacao = self.iniciar_leitura()?;
+        let progressos = identificadores
+            .iter()
+            .map(|identificador| Self::ler_na_transacao(&transacao, identificador))
+            .collect::<Result<Vec<_>, _>>()?;
+        transacao.commit().map_err(|_| ERRO_LEITURA)?;
+        Ok(progressos)
+    }
+
+    fn iniciar_leitura(&self) -> Result<Transaction<'_>, String> {
+        self.conexao
             .unchecked_transaction()
-            .map_err(|_| ERRO_LEITURA)?;
+            .map_err(|_| ERRO_LEITURA.into())
+    }
+
+    fn ler_na_transacao(
+        transacao: &Transaction<'_>,
+        identificador_jogo: &str,
+    ) -> Result<ProgressoDoJogo, String> {
+        validar_identificador("identificador do jogo", identificador_jogo)?;
         let roteiro = transacao
-            .query_row(
+            .prepare_cached(
                 "SELECT etapa_atual, modo_spoilers FROM roteiros WHERE identificador_jogo = ?1",
-                [identificador_jogo],
-                |linha| Ok((linha.get(0)?, linha.get::<_, String>(1)?)),
             )
+            .map_err(|_| ERRO_LEITURA)?
+            .query_row([identificador_jogo], |linha| {
+                Ok((linha.get(0)?, linha.get::<_, String>(1)?))
+            })
             .optional()
             .map_err(|_| ERRO_LEITURA)?;
         let (etapa_atual, modo_spoilers) = match roteiro {
             Some((etapa, codigo)) => (etapa, ModoSpoilers::do_codigo(&codigo)?),
             None => (None, ModoSpoilers::default()),
         };
-        let conquistas_concluidas = ler_marcacoes(&transacao, identificador_jogo, "conquista")?;
-        let itens_concluidos = ler_marcacoes(&transacao, identificador_jogo, "item_de_lista")?;
-        transacao.commit().map_err(|_| ERRO_LEITURA)?;
+        let conquistas_concluidas = ler_marcacoes(transacao, identificador_jogo, "conquista")?;
+        let itens_concluidos = ler_marcacoes(transacao, identificador_jogo, "item_de_lista")?;
 
         Ok(ProgressoDoJogo {
             etapa_atual,
@@ -233,7 +255,7 @@ fn ler_marcacoes(
     tipo: &str,
 ) -> Result<Vec<String>, String> {
     let mut consulta = conexao
-        .prepare(
+        .prepare_cached(
             "SELECT identificador FROM marcacoes
              WHERE identificador_jogo = ?1 AND tipo = ?2 ORDER BY identificador",
         )
