@@ -109,7 +109,7 @@ export async function listarPacotes(): Promise<Pacote[]> {
   return invoke<Pacote[]>('listar_pacotes');
 }
 
-export async function instalarPacote(arquivo: File): Promise<Pacote> {
+async function lerArquivoDoPacote(arquivo: File): Promise<string> {
   if (arquivo.size > limiteTamanhoPacote) {
     throw new Error('O arquivo do pacote deve ter no máximo 1 MiB (1.048.576 bytes).');
   }
@@ -117,14 +117,19 @@ export async function instalarPacote(arquivo: File): Promise<Pacote> {
   const dados = await arquivo.arrayBuffer().catch(() => {
     throw new Error('Não foi possível ler o arquivo selecionado.');
   });
-  let texto: string;
   try {
-    texto = new TextDecoder('utf-8', { fatal: true }).decode(dados);
+    return new TextDecoder('utf-8', { fatal: true }).decode(dados);
   } catch {
     throw new Error('O arquivo do pacote precisa estar codificado em UTF-8.');
   }
+}
 
-  return invoke<Pacote>('instalar_pacote', { arquivo: texto });
+export async function instalarPacote(arquivo: File): Promise<Pacote> {
+  return invoke<Pacote>('instalar_pacote', { arquivo: await lerArquivoDoPacote(arquivo) });
+}
+
+export async function atualizarPacote(identificador: string, arquivo: File): Promise<Pacote> {
+  return invoke<Pacote>('atualizar_pacote', { identificador, arquivo: await lerArquivoDoPacote(arquivo) });
 }
 
 export function removerPacote(identificador: string): Promise<void> {

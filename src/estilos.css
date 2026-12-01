@@ -278,6 +278,7 @@ h2 { font-size: 1.2rem; line-height: 1.3; }
 }
 
 .detalhes-jogo > :only-child { grid-column: 1 / -1; }
+.acoes-do-pacote { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 
 .painel h2 { margin-bottom: 1rem; }
 .painel p, .metadados dt { color: var(--texto-secundario); font-size: 0.9rem; }

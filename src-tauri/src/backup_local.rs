@@ -400,20 +400,13 @@ fn gravar_arquivo(destino: &Path, dados: &DadosDoBackup, substituir: bool) -> Re
 
 #[cfg(test)]
 mod testes {
-    use std::{
-        env, fs, io,
-        path::PathBuf,
-        process::{Command, Stdio},
-        thread,
-        time::{Duration, Instant},
-    };
-
     use super::*;
     use crate::progresso_local::{AlteracaoProgresso, ProgressoDoJogo, ProgressoLocal};
+    use crate::testes_de_interrupcao::{
+        aguardar_interrupcao, interromper_subprocesso, pasta_do_subprocesso,
+    };
 
-    const PASTA_DO_PROCESSO: &str = "CASA_DA_PLATINA_TESTE_RESTAURACAO_INTERROMPIDA";
     const BACKUP: &str = "vazio.json";
-    const MARCADOR: &str = "transacao-nao-confirmada";
     const JOGO: &str = "jogo-de-teste";
 
     #[test]
@@ -442,38 +435,11 @@ mod testes {
             banco.ler(JOGO).unwrap()
         };
 
-        let mut processo = Command::new(env::current_exe().unwrap())
-            .args([
-                "--ignored",
-                "--exact",
-                "backup_local::testes::processo_de_restauracao",
-            ])
-            .env(PASTA_DO_PROCESSO, pasta.path())
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()
-            .unwrap();
-        let marcador = pasta.path().join(MARCADOR);
-        let limite = Instant::now() + Duration::from_secs(10);
-        while !marcador.exists()
-            && Instant::now() < limite
-            && processo.try_wait().unwrap().is_none()
-        {
-            thread::sleep(Duration::from_millis(20));
-        }
-        let diario_existe = pasta.path().join("progresso.sqlite-journal").exists();
-        let encerramento = processo.kill();
-        let saida = processo.wait_with_output().unwrap();
-        assert!(
-            marcador.exists(),
-            "{}\n{}",
-            String::from_utf8_lossy(&saida.stdout),
-            String::from_utf8_lossy(&saida.stderr)
+        interromper_subprocesso(
+            pasta.path(),
+            "backup_local::testes::processo_de_restauracao",
+            "progresso.sqlite",
         );
-        encerramento.unwrap();
-        assert!(diario_existe);
-        assert!(!saida.status.success());
         let reaberto = ProgressoLocal::abrir(pasta.path()).unwrap();
         assert_eq!(reaberto.ler(JOGO).unwrap(), antes);
     }
@@ -481,7 +447,7 @@ mod testes {
     #[test]
     #[ignore = "Executado como subprocesso do teste de interrupção."]
     fn processo_de_restauracao() {
-        let Some(pasta) = env::var_os(PASTA_DO_PROCESSO).map(PathBuf::from) else {
+        let Some(pasta) = pasta_do_subprocesso() else {
             return;
         };
         let backup = BackupValidado::abrir(&pasta.join(BACKUP)).unwrap();
@@ -490,8 +456,6 @@ mod testes {
             .transaction_with_behavior(TransactionBehavior::Immediate)
             .unwrap();
         substituir_dados(&transacao, &backup.dados).unwrap();
-        transacao.cache_flush().unwrap();
-        fs::write(pasta.join(MARCADOR), b"").unwrap();
-        let _ = io::stdin().read_exact(&mut [0]);
+        aguardar_interrupcao(&pasta, &transacao);
     }
 }

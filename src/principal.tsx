@@ -6,7 +6,7 @@ import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './cat
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
 import { mensagemDeErro } from './mensagem-de-erro';
-import { instalarPacote, listarPacotes, removerPacote, type Pacote } from './pacotes';
+import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote } from './pacotes';
 import './estilos.css';
 
 type EstadoCatalogo =
@@ -29,9 +29,10 @@ function Aplicativo() {
   const paginaBackup = caminho === caminhoDoBackup;
   const [geracaoDoProgresso, definirGeracaoDoProgresso] = useState(0);
   const [filtros, definirFiltros] = useState(filtrosIniciais);
-  const [ocupacao, definirOcupacao] = useState<'instalando' | 'removendo' | null>(null);
+  const [ocupacao, definirOcupacao] = useState<'instalando' | 'atualizando' | 'removendo' | null>(null);
   const [aviso, definirAviso] = useState<Aviso | null>(null);
   const [pacoteParaRemover, definirPacoteParaRemover] = useState<Pacote | null>(null);
+  const pacoteParaAtualizar = useRef<Pacote | null>(null);
   const campoArquivo = useRef<HTMLInputElement>(null);
   const tituloPagina = useRef<HTMLHeadingElement>(null);
 
@@ -70,25 +71,48 @@ function Aplicativo() {
   }, [catalogo.estado, caminho, paginaBackup, paginaSteam]);
 
   function selecionarArquivo() {
+    pacoteParaAtualizar.current = null;
     campoArquivo.current?.click();
+  }
+
+  function selecionarAtualizacao(pacote: Pacote) {
+    pacoteParaAtualizar.current = pacote;
+    campoArquivo.current?.click();
+  }
+
+  function atualizarListaDoCatalogo(pacotes: Pacote[]) {
+    definirCatalogo({ estado: 'pronto', pacotes });
+    definirFiltros((atuais) => atuais.plataforma && !pacotes.some((pacote) => temPlataforma(pacote, atuais.plataforma))
+      ? { ...atuais, plataforma: '' }
+      : atuais);
   }
 
   async function aoSelecionarArquivo(evento: ChangeEvent<HTMLInputElement>) {
     const arquivo = evento.currentTarget.files?.item(0);
+    const anterior = pacoteParaAtualizar.current;
+    pacoteParaAtualizar.current = null;
     evento.currentTarget.value = '';
     if (!arquivo || ocupacao || catalogo.estado !== 'pronto') return;
 
+    const jogoDoAviso = anterior?.jogo.identificador ?? identificadorJogo;
     definirAviso(null);
-    definirOcupacao('instalando');
+    definirOcupacao(anterior ? 'atualizando' : 'instalando');
     try {
-      const pacote = await instalarPacote(arquivo);
-      definirCatalogo({ estado: 'pronto', pacotes: [...catalogo.pacotes, pacote] });
-      definirAviso({ tipo: 'sucesso', mensagem: `${pacote.jogo.titulo} foi instalado.`, identificadorJogo });
+      const pacote = anterior ? await atualizarPacote(anterior.manifesto.identificador, arquivo) : await instalarPacote(arquivo);
+      const pacotes = anterior
+        ? catalogo.pacotes.map((instalado) => instalado.manifesto.identificador === pacote.manifesto.identificador ? pacote : instalado)
+        : [...catalogo.pacotes, pacote];
+      atualizarListaDoCatalogo(pacotes);
+      const mensagem = anterior
+        ? `${pacote.jogo.titulo} foi atualizado para a versão ${pacote.manifesto.versao_pacote}.`
+        : `${pacote.jogo.titulo} foi instalado.`;
+      definirAviso({ tipo: 'sucesso', mensagem, identificadorJogo: jogoDoAviso });
     } catch (erro: unknown) {
+      const mensagemPadrao = anterior ? 'Não foi possível atualizar o pacote.' : 'Não foi possível instalar o pacote.';
       definirAviso({
         tipo: 'erro',
-        mensagem: mensagemDeErro(erro, 'Não foi possível instalar o pacote.'),
-        identificadorJogo,
+        mensagem: mensagemDeErro(erro, mensagemPadrao),
+        identificadorJogo: jogoDoAviso,
       });
     } finally {
       definirOcupacao(null);
@@ -104,10 +128,7 @@ function Aplicativo() {
     try {
       await removerPacote(manifesto.identificador);
       const restantes = catalogo.pacotes.filter((pacote) => pacote.manifesto.identificador !== manifesto.identificador);
-      definirCatalogo({ estado: 'pronto', pacotes: restantes });
-      if (filtros.plataforma && !restantes.some((pacote) => temPlataforma(pacote, filtros.plataforma))) {
-        definirFiltros({ ...filtros, plataforma: '' });
-      }
+      atualizarListaDoCatalogo(restantes);
       definirAviso({ tipo: 'sucesso', mensagem: `${jogo.titulo} foi removido.`, identificadorJogo: '' });
       window.location.replace('#/');
     } catch (erro: unknown) {
@@ -149,7 +170,9 @@ function Aplicativo() {
     const pacote = catalogo.pacotes.find(({ jogo }) => jogo.identificador === identificadorJogo);
     titulo = pacote?.jogo.titulo ?? 'Jogo indisponível';
     conteudoPrincipal = pacote ? (
-      <DetalhesDoJogo key={`${pacote.jogo.identificador}-${geracaoDoProgresso}`} pacote={pacote} ocupado={ocupacao !== null}
+      <DetalhesDoJogo key={`${pacote.jogo.identificador}:${pacote.manifesto.versao_pacote}:${geracaoDoProgresso}`}
+        pacote={pacote} ocupado={ocupacao !== null} atualizando={ocupacao === 'atualizando'}
+        aoAtualizar={() => selecionarAtualizacao(pacote)}
         aoRemover={() => definirPacoteParaRemover(pacote)} />
     ) : <p className="estado-abertura">Este jogo não está instalado neste computador.</p>;
   } else {

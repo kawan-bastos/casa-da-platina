@@ -4,9 +4,15 @@ import { ModoPlatina } from './modo-platina';
 import { nomesDosConteudos, type Pacote, type TipoConteudo } from './pacotes';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 
-type PropriedadesDosDetalhes = { pacote: Pacote; aoRemover: () => void; ocupado: boolean };
+type PropriedadesDosDetalhes = {
+  pacote: Pacote;
+  aoAtualizar: () => void;
+  aoRemover: () => void;
+  ocupado: boolean;
+  atualizando: boolean;
+};
 
-export function DetalhesDoJogo({ pacote, aoRemover, ocupado }: PropriedadesDosDetalhes) {
+export function DetalhesDoJogo({ pacote, aoAtualizar, aoRemover, ocupado, atualizando }: PropriedadesDosDetalhes) {
   const { manifesto, jogo, conteudos, guia, mapas } = pacote;
   const tipos = Object.keys(nomesDosConteudos) as TipoConteudo[];
   const progresso = useProgressoDoJogo(jogo.identificador, Boolean(guia));
@@ -73,9 +79,14 @@ export function DetalhesDoJogo({ pacote, aoRemover, ocupado }: PropriedadesDosDe
               </dd>
             </div>
           </dl>
-          <button className="botao botao-remocao" type="button" disabled={ocupado} onClick={aoRemover}>
-            Remover pacote
-          </button>
+          <div className="acoes-do-pacote">
+            <button className="botao botao-secundario" type="button" disabled={ocupado} onClick={aoAtualizar}>
+              {atualizando ? 'Atualizando pacote…' : 'Atualizar pacote'}
+            </button>
+            <button className="botao botao-remocao" type="button" disabled={ocupado} onClick={aoRemover}>
+              Remover pacote
+            </button>
+          </div>
         </section>
       </div>
     </>

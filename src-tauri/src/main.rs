@@ -62,6 +62,18 @@ async fn instalar_pacote(aplicativo: AppHandle, arquivo: String) -> Result<Pacot
 }
 
 #[tauri::command]
+async fn atualizar_pacote(
+    aplicativo: AppHandle,
+    identificador: String,
+    arquivo: String,
+) -> Result<Pacote, String> {
+    executar_no_catalogo(aplicativo, move |catalogo| {
+        catalogo.atualizar(&identificador, &arquivo)
+    })
+    .await
+}
+
+#[tauri::command]
 async fn remover_pacote(aplicativo: AppHandle, identificador: String) -> Result<(), String> {
     executar_no_catalogo(aplicativo, move |catalogo| catalogo.remover(&identificador)).await
 }
@@ -199,6 +211,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             listar_pacotes,
             instalar_pacote,
+            atualizar_pacote,
             remover_pacote,
             ler_imagem_de_mapa,
             ler_progresso,
