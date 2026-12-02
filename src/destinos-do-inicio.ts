@@ -1,5 +1,5 @@
 import { caminhoDosJogos, filtrosIniciais, type Filtros } from './catalogo';
-import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
+import { caminhoDoPiloto, guiaPublicado, partesDoGuia, type ParteDoGuia } from './guia-publicado';
 import type { Pacote } from './pacotes';
 
 export const caminhoDoInicio = '#/inicio';
@@ -30,6 +30,7 @@ export function textoDeVoltaDoJogo(caminho: string) {
 type FiltroDeAtalho = 'todos' | 'guia' | 'mapas' | 'checklists';
 export type DestinoDoJogo =
   | { secao: 'mapa' | 'roteiro' | 'checklists' }
+  | { secao: 'guia'; parte?: ParteDoGuia }
   | { secao: 'conquistas'; conquista?: string };
 
 export function caminhoDoCatalogoFiltrado(conteudo: FiltroDeAtalho) {
@@ -64,10 +65,15 @@ export function caminhoDaFicha(jogo: Pacote['jogo'], destino?: DestinoDoJogo, or
     : caminhoDoJogo(jogo.identificador, destino, origem);
 }
 
+export function destinoParaAbrirGuia(jogo: Pacote['jogo']): DestinoDoJogo {
+  return { secao: jogo === guiaPublicado.jogo ? 'guia' : 'roteiro' };
+}
+
 function caminhoComDestino(pagina: string, destino?: DestinoDoJogo, origem?: OrigemDaFicha) {
   if (!destino && !origem) return pagina;
   const consulta = new URLSearchParams();
   if (destino) consulta.set('abrir', destino.secao);
+  if (destino?.secao === 'guia' && destino.parte) consulta.set('parte', destino.parte);
   if (destino?.secao === 'conquistas' && destino.conquista) consulta.set('conquista', destino.conquista);
   if (origem) consulta.set('origem', origem);
   return `${pagina}?${consulta}`;
@@ -75,8 +81,12 @@ function caminhoComDestino(pagina: string, destino?: DestinoDoJogo, origem?: Ori
 
 export function destinoDoJogo(caminho: string): DestinoDoJogo | undefined {
   if (!caminho.startsWith(caminhoDosJogos)) return;
-  const consulta = new URLSearchParams(caminho.split('?')[1]);
+  const [pagina, parametros] = caminho.split('?');
+  const consulta = new URLSearchParams(parametros);
   const secao = consulta.get('abrir');
+  if (secao === 'guia' && pagina === caminhoDoPiloto) {
+    return { secao, parte: partesDoGuia.find(({ identificador }) => identificador === consulta.get('parte'))?.identificador };
+  }
   if (secao === 'mapa' || secao === 'roteiro' || secao === 'checklists') return { secao };
   if (secao === 'conquistas') return { secao, conquista: consulta.get('conquista') ?? undefined };
 }

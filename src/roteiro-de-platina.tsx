@@ -38,7 +38,10 @@ function DetalheComSpoiler({ texto }: { texto: string | null }) {
   return <p className="detalhe-com-spoiler"><strong>Spoiler</strong>{texto}</p>;
 }
 
-function ListasDeVerificacao({ listas, controles }: { listas: ListaDeVerificacao[]; controles: ControlesDoRoteiro }) {
+export function ListasDeVerificacao({ listas, controles }: {
+  listas: ListaDeVerificacao[];
+  controles: Pick<ControlesDoRoteiro, 'itens' | 'gravando' | 'aoSalvar' | 'textoDoSpoiler'>;
+}) {
   return (
     <div className="listas-do-guia">
       {listas.map((lista) => (

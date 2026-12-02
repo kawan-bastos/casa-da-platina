@@ -280,7 +280,7 @@ function Aplicativo() {
       aoRemover={definirPacoteParaRemover} />;
   } else if (paginaPiloto && jogoEncontrado && temConquistasSteam(jogoEncontrado)) {
     conteudoPrincipal = <FichaDoPiloto key={geracaoDoProgresso} jogo={jogoEncontrado}
-      titulo={tituloPagina} caminho={caminho} caminhoDeVolta={caminhoDeVolta} destino={destino}
+      titulo={tituloPagina} caminhoDeVolta={caminhoDeVolta} destino={destino}
       conquistaSelecionada={conquistaSelecionada} definicoes={definicoesSteam} temPacote={Boolean(pacoteDoPiloto)}
       busca={<BuscaDoInicio key={caminho} pacotes={[guiaPublicado, ...pacotes]} podeBuscar buscarNoCatalogo conquistasSteam={conquistasSteam} />}
       pacoteInstalado={mostrarPacoteDoPiloto && pacoteDoPiloto ? (

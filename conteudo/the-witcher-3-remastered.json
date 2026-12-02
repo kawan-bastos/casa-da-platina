@@ -26,13 +26,16 @@
       {
         "identificador": "conferir-carta-de-zoltan",
         "titulo": "Carta de Gwent de Zoltan Chivay",
-        "texto": "Confira se a carta de Zoltan Chivay já está na sua coleção de Gwent. Se ela estiver faltando, vá até a Árvore do Enforcado, em Velen, e procure a carta ao pé da árvore. A localização foi confirmada pela CD PROJEKT RED nas notas do patch 5.02 da edição Remastered.",
+        "texto": "Abra sua coleção de Gwent e procure a carta de Zoltan Chivay. Marque o segundo item quando tiver a carta na coleção.",
         "dlc": null,
         "conquistas": [],
         "listas": ["carta-de-zoltan"],
         "pre_requisitos": [],
         "alertas": [],
-        "spoiler": null
+        "spoiler": {
+          "revelar_na_etapa": "conferir-carta-de-zoltan",
+          "texto": "Ainda falta a carta? No patch 5.02 para PC, procure ao pé da Árvore do Enforcado, em Velen."
+        }
       }
     ],
     "conquistas": [],

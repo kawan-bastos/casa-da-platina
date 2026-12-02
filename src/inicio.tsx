@@ -5,7 +5,7 @@ import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
 import { caminhoDasConquistasSteam, type DefinicoesCarregadas } from './conquistas-steam';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ObjetivoPendente, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio,
-  caminhoDoMeuProgresso, type DestinoDoJogo } from './destinos-do-inicio';
+  caminhoDoMeuProgresso, destinoParaAbrirGuia, type DestinoDoJogo } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { acompanharConexao, caminhoDaSteam, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, temConquistasSteam,
@@ -150,7 +150,7 @@ export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false, c
             <ul ref={resultados}>
               {encontrados.slice(0, limiteDaBusca).map((resultado) => {
                 const { tipo, titulo, jogo } = resultado;
-                const destino: DestinoDoJogo | undefined = tipo === 'Guia' ? { secao: 'roteiro' }
+                const destino: DestinoDoJogo | undefined = tipo === 'Guia' ? destinoParaAbrirGuia(jogo)
                   : tipo === 'Conquista' ? { secao: 'conquistas', conquista: resultado.identificador } : undefined;
                 return (
                   <li key={`${jogo.identificador}:${tipo}:${tipo === 'Conquista' ? resultado.identificador : ''}`}>
@@ -257,7 +257,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Pro
     const capa = edicoesPorPacote.get(jogo.identificador)?.id_capa;
     return (
       <li key={jogo.identificador}>
-        <a className={`cartao-ilustrado-inicio ${classeDaCapa(jogo.identificador)}`} href={caminhoDaFicha(jogo, { secao: 'roteiro' })}>
+        <a className={`cartao-ilustrado-inicio ${classeDaCapa(jogo.identificador)}`} href={caminhoDaFicha(jogo, destinoParaAbrirGuia(jogo))}>
           {capa && <CapaDoJogoOnline identificador={capa} classe="capa-do-cartao-inicio" />}
           <span className="legenda-do-cartao-inicio">
             <strong>{jogo.titulo}</strong>
@@ -292,7 +292,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Pro
               ) : (
                 <>
                   <p>{guiaPublicado.jogo.descricao}</p>
-                  <a className="botao botao-principal" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro' })}>
+                  <a className="botao botao-principal" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia' })}>
                     Ver guia de platina<Icone nome="avancar" />
                   </a>
                   {conectado && selecao.carregando && <p role="status">Carregando jogos…</p>}

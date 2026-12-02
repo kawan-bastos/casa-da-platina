@@ -1,7 +1,7 @@
 import { useMemo, useRef, useSyncExternalStore, type RefObject } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
-import { caminhoDaFicha } from './destinos-do-inicio';
+import { caminhoDaFicha, destinoParaAbrirGuia } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { BuscaDoInicio, classeDaCapa, Icone } from './inicio';
 import type { DefinicoesCarregadas } from './conquistas-steam';
@@ -93,7 +93,8 @@ function CartaoDoGuia({ ficha, situacao, capaPublicada }: { ficha: FichaDoGuia; 
           <footer className="acoes-do-guia">
             <a className="botao botao-secundario" href={caminhoDaFicha(jogo, undefined, 'guias')}
               aria-label={`Detalhes do jogo ${jogo.titulo}`}>Detalhes</a>
-            <a className="botao botao-principal" href={caminhoDaFicha(jogo, { secao: 'roteiro' }, 'guias')}
+            <a className="botao botao-principal" href={caminhoDaFicha(jogo,
+              situacao === 'em-andamento' ? { secao: 'roteiro' } : destinoParaAbrirGuia(jogo), 'guias')}
               aria-label={`${acao} de ${jogo.titulo}`}>{acao}<Icone nome="avancar" /></a>
           </footer>
         </div>

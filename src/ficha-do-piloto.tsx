@@ -2,7 +2,7 @@ import type { ReactNode, Ref } from 'react';
 import { caminhoDasConquistasSteam, ConquistasSteam, useMarcacoesSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, origemDaFicha, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
-import { GuiaDoPiloto } from './guia-do-piloto';
+import { focarAoReabrirGuia, GuiaDoPiloto, IndiceDoGuia, tituloDaEtapaPublicada } from './guia-do-piloto';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { Icone } from './inicio';
 import { CapaDoJogoOnline, plataformasDoJogo, type DadosDoJogoOnline } from './jogos-do-catalogo';
@@ -13,7 +13,6 @@ import './ficha-do-piloto.css';
 type Propriedades = {
   jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 };
   titulo: Ref<HTMLHeadingElement>;
-  caminho: string;
   caminhoDeVolta: string;
   destino?: DestinoDoJogo;
   conquistaSelecionada: string | null;
@@ -23,11 +22,12 @@ type Propriedades = {
   temPacote: boolean;
 };
 
-function AtalhoDeProgresso({ href, rotulo, icone, progresso, estado }: {
-  href: string; rotulo: string; icone: 'trofeu' | 'lista'; progresso?: ProgressoMedido; estado: string;
+function AtalhoDeProgresso({ href, rotulo, icone, progresso, estado, alvoAoReabrir }: {
+  href: string; rotulo: string; icone: 'trofeu' | 'lista'; progresso?: ProgressoMedido; estado: string; alvoAoReabrir?: string;
 }) {
   return (
-    <a className="linha-progresso-ficha" href={href}>
+    <a className="linha-progresso-ficha" href={href}
+      onClick={alvoAoReabrir ? (evento) => focarAoReabrirGuia(evento, alvoAoReabrir) : undefined}>
       <Icone nome={icone} />
       <span>
         {rotulo}
@@ -42,19 +42,24 @@ function AtalhoDeProgresso({ href, rotulo, icone, progresso, estado }: {
 const etapaEmDestaque = guiaPublicado.guia.etapas[0];
 const itensDoGuia = guiaPublicado.guia.listas.flatMap(({ itens }) => itens);
 
-export function FichaDoPiloto({ jogo, titulo, caminho, caminhoDeVolta, destino, conquistaSelecionada,
+export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquistaSelecionada,
   definicoes, busca, temPacote, pacoteInstalado }: Propriedades) {
   const origem = origemDaFicha(caminhoDeVolta);
   const geral = caminhoDaFicha(guiaPublicado.jogo, undefined, origem);
   const conquistas = caminhoDasConquistasSteam({ origem });
-  const guia = caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro' }, origem);
+  const guia = caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia' }, origem);
+  const roteiro = caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro' }, origem);
   const checklist = caminhoDaFicha(guiaPublicado.jogo, { secao: 'checklists' }, origem);
   const caminhoDoPacote = `${caminhoDoPiloto}?conteudo=instalado${origem ? `&origem=${origem}` : ''}`;
   const destinoPublicado = destino?.secao === 'mapa' ? undefined : destino;
   const secao = conquistaSelecionada !== null ? 'conquistas' : pacoteInstalado || destinoPublicado ? 'guia' : 'geral';
+  const mostraGuiaPublicado = secao === 'guia' && !pacoteInstalado;
+  const parteAtiva = destinoPublicado?.secao === 'guia' ? destinoPublicado.parte ?? 'preparacao' : 'roteiro';
   const dados = definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
   const marcacoes = useMarcacoesSteam(jogo.id_aplicativo_steam, dados);
   const progressoGuia = useProgressoDoJogo(guiaPublicado.jogo.identificador, true);
+  const podeRetomar = progressoGuia.estado.estado === 'pronto'
+    && progressoGuia.estado.progresso.etapa_atual === etapaEmDestaque.identificador;
   const progressoSteam = dados?.length && marcacoes.progresso.estado.estado === 'pronto'
     ? { marcados: marcacoes.totalMarcadas, total: dados.length } : undefined;
   const itensMarcados = progressoGuia.estado.estado === 'pronto' ? new Set(progressoGuia.estado.progresso.itens_concluidos) : undefined;
@@ -85,7 +90,10 @@ export function FichaDoPiloto({ jogo, titulo, caminho, caminhoDeVolta, destino, 
           <div className="identidade-ficha">
             <span>PC · Steam</span>
             <h1 ref={titulo} tabIndex={-1}>{nome}{edicaoNoTitulo && <> <span>{edicaoNoTitulo}</span></>}</h1>
-            <a className="botao botao-principal" href={guia}><Icone nome="livro" /> Abrir guia <Icone nome="avancar" /></a>
+            <a className="botao botao-principal" href={podeRetomar ? roteiro : guia}
+              onClick={podeRetomar ? (evento) => focarAoReabrirGuia(evento, tituloDaEtapaPublicada) : undefined}>
+              <Icone nome="livro" /> {podeRetomar ? 'Retomar roteiro' : 'Abrir guia'} <Icone nome="avancar" />
+            </a>
           </div>
         </header>
         <nav className="abas-ficha" aria-label="Seções do jogo">
@@ -103,7 +111,8 @@ export function FichaDoPiloto({ jogo, titulo, caminho, caminhoDeVolta, destino, 
           )}
           {secao === 'guia' && (pacoteInstalado || (
             <>
-              <GuiaDoPiloto key={caminho} destino={destinoPublicado} progresso={progressoGuia} />
+              <IndiceDoGuia parteAtiva={parteAtiva} origem={origem} compacto />
+              <GuiaDoPiloto destino={destinoPublicado} progresso={progressoGuia} />
               {temPacote && <p><a className="ligacao-inicio" href={caminhoDoPacote}>Ver pacote instalado</a></p>}
             </>
           ))}
@@ -118,13 +127,16 @@ export function FichaDoPiloto({ jogo, titulo, caminho, caminhoDeVolta, destino, 
             <div className="progresso-ficha">
               <img src={trofeuPlatina} alt="" width="96" height="116" />
               <div>
-                <AtalhoDeProgresso href={conquistas} rotulo="Conquistas marcadas" icone="trofeu" progresso={progressoSteam}
-                  estado={dados?.length === 0 ? 'Sem conquistas' : '—'} />
-                <AtalhoDeProgresso href={checklist} rotulo="Checklist do guia" icone="lista" progresso={progressoChecklist} estado="—" />
+                {!mostraGuiaPublicado && (
+                  <AtalhoDeProgresso href={conquistas} rotulo="Conquistas marcadas" icone="trofeu" progresso={progressoSteam}
+                    estado={dados?.length === 0 ? 'Sem conquistas' : '—'} />
+                )}
+                <AtalhoDeProgresso href={checklist} rotulo="Checklist do guia" icone="lista" progresso={progressoChecklist} estado="—"
+                  alvoAoReabrir={tituloDaEtapaPublicada} />
               </div>
             </div>
           </section>
-          <section className="painel painel-ficha" aria-labelledby="informacoes-ficha">
+          {mostraGuiaPublicado ? <IndiceDoGuia parteAtiva={parteAtiva} origem={origem} /> : <section className="painel painel-ficha" aria-labelledby="informacoes-ficha">
             <h2 id="informacoes-ficha"><Icone nome="informacao" /> Informações do jogo</h2>
             <dl className="informacoes-ficha">
               <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
@@ -141,7 +153,7 @@ export function FichaDoPiloto({ jogo, titulo, caminho, caminhoDeVolta, destino, 
               </a>
               <a href={fonteDoGuia} target="_blank" rel="noopener noreferrer">Notas da CD PROJEKT RED (abre em outra janela)</a>
             </details>
-          </section>
+          </section>}
         </aside>
       </div>
     </>
