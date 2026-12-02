@@ -154,7 +154,7 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
   }
 
   async function buscarEdicaoDoPiloto(plataforma) {
-    const filtro = plataforma ? ` & platforms = ${plataforma}` : '';
+    const filtro = plataforma ? ` & platforms = [${plataforma}]` : '';
     const registros = await consultarJogos(`where slug = "${slugDoPiloto}"${filtro};`, 1);
     if (registros.some((jogo) => jogo?.slug !== slugDoPiloto)) throw new ErroIgdb('resposta_invalida', 502);
     return registros.filter((jogo) => !plataforma
@@ -185,7 +185,7 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
     }
 
     const condicoes = [];
-    if (plataforma !== null) condicoes.push(`platforms = ${plataforma}`);
+    if (plataforma !== null) condicoes.push(`platforms = [${plataforma}]`);
     if (!texto) {
       condicoes.push(`first_release_date > 0 & first_release_date <= ${Math.floor(Date.now() / 1000)}`);
       if (inicioSemFiltros) condicoes.push(`slug != (${slugs})`);

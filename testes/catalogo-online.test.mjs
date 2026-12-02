@@ -107,8 +107,8 @@ test('busca com plataforma retorna a mesma edição da seleção e recusa filtro
   const provedor = criarProvedorIgdb({ ...credenciais, requisitar: async (url, { body }) => {
     if (url.startsWith('https://id.twitch.tv/')) return Response.json(token);
     if (body.includes('where slug = (')) return Response.json([remastered]);
-    if (body.includes('where slug = "the-witcher-3-wild-hunt-remastered" & platforms = 6;')) return Response.json([remastered]);
-    assert.match(body, /search "Portal 2"; where platforms = 130; offset 0; limit 13;$/);
+    if (body.includes('where slug = "the-witcher-3-wild-hunt-remastered" & platforms = [6];')) return Response.json([remastered]);
+    assert.match(body, /search "Portal 2"; where platforms = \[130\]; offset 0; limit 13;$/);
     return Response.json([]);
   } });
   const selecao = await provedor.listar({ termo: '', plataforma: null, pagina: 0 });
