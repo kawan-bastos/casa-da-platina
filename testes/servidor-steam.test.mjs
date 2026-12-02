@@ -153,6 +153,32 @@ testar('distingue lista vazia, definições indisponíveis e resposta com identi
   await verificarErro(await consultar(), 502, 'resposta_invalida');
 });
 
+testar('consulta as notas públicas do piloto e exclui anúncios de outra edição ou só de console', async (contexto) => {
+  const data = Date.UTC(2026, 10, 26) / 1000;
+  const nota = {
+    gid: '32234567891234', appid: 292030, feedname: 'steam_community_announcements', feed_type: 1,
+    title: 'Patch 5.02 for Remastered on PC', date: data,
+    contents: '[p]Patch 5.02 is live on Steam.[/p][list][*][p]Fixed [b]a loading issue[/b].[/p][/list]',
+  };
+  const { enviar, chamadas } = await abrirProxy(contexto, { responder: (url) => {
+    assert.equal(url.pathname, '/ISteamNews/GetNewsForApp/v2/');
+    assert.equal(url.searchParams.get('appid'), '292030');
+    return Response.json({ appnews: { appid: 292030, newsitems: [
+      { ...nota, title: 'Patch 5.02 for Remastered on Nintendo Switch', contents: '[p]Available on Switch only.[/p]' },
+      { ...nota, feed_type: 0 },
+      { ...nota, title: 'Patch 4.04 for Wild Hunt' },
+      nota,
+    ] } });
+  } });
+  const resposta = await enviar('/v1/atualizacoes', { idAplicativo: 292030 });
+  assert.equal(resposta.status, 200);
+  assert.equal(chamadas[0].opcoes.headers['x-webapi-key'], undefined);
+  assert.deepEqual((await resposta.json()).dados, [
+    { identificador: nota.gid, versao: '5.02', publicada_em: '2026-11-26', trecho: 'Fixed a loading issue.' },
+  ]);
+  await verificarErro(await enviar('/v1/atualizacoes', { idAplicativo: 620 }), 400, 'aplicativo_invalido');
+});
+
 testar('rejeita corpos grandes com ou sem tamanho declarado', async (contexto) => {
   const { enviar, chamadas } = await abrirProxy(contexto);
   await verificarErro(await enviar('/v1/perfil', { perfil: 'x'.repeat(2_048) }), 413, 'corpo_grande');

@@ -143,6 +143,39 @@ function lerDefinicoes(retorno, idAplicativo) {
   });
 }
 
+function lerAtualizacoes(retorno, idAplicativo) {
+  const noticias = retorno?.appnews;
+  if (noticias?.appid !== idAplicativo || !Array.isArray(noticias.newsitems)) {
+    throw new ErroSteam('resposta_invalida');
+  }
+  return noticias.newsitems.flatMap((noticia) => {
+    if (noticia?.appid !== idAplicativo || noticia.feedname !== 'steam_community_announcements'
+        || noticia.feed_type !== 1 || typeof noticia.gid !== 'string' || !/^\d{1,20}$/.test(noticia.gid)
+        || !Number.isSafeInteger(noticia.date) || noticia.date < Date.UTC(2026, 8, 29) / 1000
+        || noticia.date > Date.now() / 1000) return [];
+    const titulo = typeof noticia.title === 'string' ? noticia.title.trim() : '';
+    const versao = /^(?:patch|hotfix|update|atualização)\s+((?:[5-9]|[1-9]\d)\.\d{1,3}[a-z]?)(?=\s|[!–—:]|$)/i.exec(titulo)?.[1]?.toLowerCase();
+    if (!versao || typeof noticia.contents !== 'string') return [];
+
+    const paragrafos = noticia.contents
+      .replace(/\[(?:img|previewyoutube|video)\b[^\]]*\][\s\S]*?\[\/(?:img|previewyoutube|video)\]/gi, '')
+      .split(/\[\/(?:p|h[1-6])\]|\[\*\]|\r?\n/gi)
+      .map((parte) => parte.replace(/\[[^\]]+\]|<[^>]+>/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const abertura = [titulo, ...paragrafos.slice(0, 2)].join(' ');
+    if (!/remastered|remasterizad[ao]/i.test(abertura)) return [];
+    const mencionaConsole = /\b(?:switch|playstation|ps[45]|xbox|consoles?)\b/i.test(abertura);
+    const incluiPc = /\b(?:pc|steam|windows|all platforms|todas as plataformas)\b/i.test(abertura);
+    if (mencionaConsole && !incluiPc) return [];
+
+    const detalhe = paragrafos.find((parte) => /^(?:fixed|added|improved|implemented|corrected|corrigimos|adicionamos|melhoramos)\b/i.test(parte))
+      ?? paragrafos.find((parte) => /\b(?:patch|hotfix|update)\b/i.test(parte));
+    return [{
+      identificador: noticia.gid, versao, publicada_em: new Date(noticia.date * 1000).toISOString().slice(0, 10),
+      trecho: detalhe && detalhe.length > 145 ? detalhe.slice(0, 145).trimEnd() + '…' : detalhe ?? null,
+    }];
+  });
+}
+
 function lerEspera(cabecalho) {
   if (!cabecalho) return undefined;
   if (/^[0-9]+$/.test(cabecalho)) {
@@ -190,7 +223,7 @@ export function criarProvedorSteam({ chave, requisitar = fetch, controlar = (_co
     throw new ErroSteam('credencial_indisponivel');
   }
 
-  async function consultar(caminho, parametros) {
+  async function consultar(caminho, parametros, publica = false) {
     const endereco = new URL(caminho, ORIGEM_STEAM);
     endereco.search = new URLSearchParams(parametros).toString();
     const sinal = AbortSignal.timeout(TEMPO_LIMITE_MS);
@@ -198,7 +231,7 @@ export function criarProvedorSteam({ chave, requisitar = fetch, controlar = (_co
     try {
       resposta = await requisitar(endereco, {
         method: 'GET',
-        headers: { accept: 'application/json', 'x-webapi-key': chave },
+        headers: publica ? { accept: 'application/json' } : { accept: 'application/json', 'x-webapi-key': chave },
         redirect: 'error',
         signal: sinal,
       });
@@ -268,6 +301,16 @@ export function criarProvedorSteam({ chave, requisitar = fetch, controlar = (_co
           if (erro.codigo === 'dados_indisponiveis') throw new ErroSteam('definicoes_indisponiveis');
           throw erro;
         }
+      });
+    },
+
+    async listarAtualizacoes(idAplicativo) {
+      if (idAplicativo !== APPID_DO_PILOTO) throw new ErroSteam('aplicativo_invalido');
+      return controlar({ operacao: 'atualizacoes', idAplicativo }, async () => {
+        const retorno = await consultar('/ISteamNews/GetNewsForApp/v2/', {
+          appid: String(idAplicativo), count: '80', maxlength: '0', feeds: 'steam_community_announcements',
+        }, true);
+        return lerAtualizacoes(retorno, idAplicativo);
       });
     },
   };

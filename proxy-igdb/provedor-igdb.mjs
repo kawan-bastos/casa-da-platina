@@ -2,7 +2,7 @@ const jogosIgdb = 'https://api.igdb.com/v4/games';
 const tokenTwitch = 'https://id.twitch.tv/oauth2/token';
 const imagensIgdb = 'https://images.igdb.com/igdb/image/upload/';
 const campos = 'fields name,slug,version_title,platforms.name,cover.image_id,artworks.image_id,artworks.width,artworks.height,'
-  + 'external_games.uid,external_games.platform,external_games.url,external_games.external_game_source.name,websites.url;';
+  + 'screenshots.image_id,external_games.uid,external_games.platform,external_games.url,external_games.external_game_source.name,websites.url;';
 const slugDoPiloto = 'the-witcher-3-wild-hunt-remastered';
 const pcWindows = 6;
 const aplicativoSteamDoPiloto = 292030;
@@ -62,6 +62,8 @@ function apresentarJogo(jogo, exibirCapas) {
   const arte = exibirCapas && Array.isArray(jogo.artworks) ? jogo.artworks.find((imagem) => (
     idDeCapaValido(imagem?.image_id) && imagem.height > 0 && imagem.width >= imagem.height * 1.5
   )) : undefined;
+  const capturas = exibirCapas && steam && Array.isArray(jogo.screenshots)
+    ? [...new Set(jogo.screenshots.map((captura) => captura?.image_id).filter(idDeCapaValido))].slice(0, 4) : [];
 
   return {
     identificador: jogo.id,
@@ -70,6 +72,7 @@ function apresentarJogo(jogo, exibirCapas) {
     plataformas: [...new Set(plataformas.map((plataforma) => lerTexto(plataforma?.name, 100)).filter(Boolean))].slice(0, 24),
     id_capa: exibirCapas && idDeCapaValido(jogo.cover?.image_id) ? jogo.cover.image_id : null,
     id_arte: arte?.image_id ?? null,
+    ids_capturas: capturas,
     id_aplicativo_steam: steam,
     slug: typeof jogo.slug === 'string' && /^[a-z0-9][a-z0-9-]{0,199}$/.test(jogo.slug) ? jogo.slug : null,
   };

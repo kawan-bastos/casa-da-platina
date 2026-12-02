@@ -15,6 +15,7 @@ const remastered = {
     { image_id: 'retrato', width: 600, height: 900 },
     { image_id: 'panorama', width: 1920, height: 1080 },
   ],
+  screenshots: [{ image_id: 'sc1' }, { image_id: '../ruim' }, { image_id: 'sc1' }, { image_id: 'sc2' }],
 };
 const credenciais = { cliente: 'clienteDeTeste', segredo: 'segredoDeTeste' };
 const token = { access_token: 'tokenDeTeste', expires_in: 3600 };
@@ -43,6 +44,7 @@ test('busca a edição Remastered, reutiliza o token e confirma a referência St
     plataformas: ['PC (Microsoft Windows)'],
     id_capa: 'copiloto',
     id_arte: 'panorama',
+    ids_capturas: ['sc1', 'sc2'],
     id_aplicativo_steam: 292030,
     slug: remastered.slug,
   });
@@ -66,6 +68,7 @@ test('recusa edição original no piloto e só associa a Steam com referência e
     assert.equal(jogo.id_aplicativo_steam, idEsperado);
     assert.equal(jogo.id_capa, null);
     assert.equal(jogo.id_arte, null);
+    assert.deepEqual(jogo.ids_capturas, []);
   }
 });
 

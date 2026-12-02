@@ -97,7 +97,7 @@ export function criarControleDeConsultas({
       }
       if (emAndamento.size >= concorrencia) throw new ErroSteam('limite_proxy', 1);
 
-      const chavePerfil = operacao === 'definicoes' ? chaveDoContador('aplicativo', idAplicativo)
+      const chavePerfil = operacao === 'definicoes' || operacao === 'atualizacoes' ? chaveDoContador('aplicativo', idAplicativo)
         : operacao === 'perfil' ? chaveDoContador('url', perfil.toLowerCase()) : chaveDoContador('id', perfil);
       const espera = Math.max(perfis.espera(chavePerfil, instante), cota.espera('global', instante));
       if (espera) throw new ErroSteam('limite_proxy', espera);

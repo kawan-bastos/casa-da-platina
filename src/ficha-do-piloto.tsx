@@ -4,10 +4,12 @@ import type { ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, origemDaFicha, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
 import { focarAoReabrirGuia, GuiaDoPiloto, IndiceDoGuia, tituloDaEtapaPublicada } from './guia-do-piloto';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
+import { HistoricoDoPiloto } from './historico-do-piloto';
 import { Icone } from './inicio';
 import { CapaDoJogoOnline, plataformasDoJogo, type DadosDoJogoOnline } from './jogos-do-catalogo';
 import trofeuPlatina from './recursos/trofeu-platina.png';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
+import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
 import './ficha-do-piloto.css';
 
 type Propriedades = {
@@ -82,7 +84,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
         </a>
         {busca}
       </div>
-      <div className="ficha-piloto">
+      <div className={secao === 'geral' ? 'ficha-piloto ficha-piloto-com-historico' : 'ficha-piloto'}>
         <header className="painel destaque-ficha">
           {jogo.id_arte ? (
             <CapaDoJogoOnline classe="arte-ficha" identificador={jogo.id_arte} panoramica alternativa={jogo.id_capa} />
@@ -102,13 +104,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           ))}
         </nav>
         <div className="conteudo-ficha">
-          {secao === 'geral' && (
-            <a className="ficha-atalho atalho-checklist-ficha" href={checklist}>
-              <span className="icone-ficha-atalho"><Icone nome="lista" /></span>
-              <span><small>Checklist do guia</small><strong>{etapaEmDestaque.titulo}</strong></span>
-              <span className="acao-checklist-ficha">Abrir checklist <Icone nome="avancar" /></span>
-            </a>
-          )}
+          {secao === 'geral' && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length} />}
           {secao === 'guia' && (pacoteInstalado || (
             <>
               <IndiceDoGuia parteAtiva={parteAtiva} origem={origem} compacto />
@@ -122,7 +118,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           </div>
         </div>
         <aside className="lateral-ficha" aria-label="Resumo do jogo">
-          <section className="painel painel-ficha" aria-labelledby="progresso-ficha">
+          {secao !== 'geral' && <section className="painel painel-ficha" aria-labelledby="progresso-ficha">
             <h2 id="progresso-ficha"><Icone nome="trofeu" /> Meu progresso</h2>
             <div className="progresso-ficha">
               <img src={trofeuPlatina} alt="" width="96" height="116" />
@@ -135,16 +131,27 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
                   alvoAoReabrir={tituloDaEtapaPublicada} />
               </div>
             </div>
-          </section>
+          </section>}
           {mostraGuiaPublicado ? <IndiceDoGuia parteAtiva={parteAtiva} origem={origem} /> : <section className="painel painel-ficha" aria-labelledby="informacoes-ficha">
             <h2 id="informacoes-ficha"><Icone nome="informacao" /> Informações do jogo</h2>
             <dl className="informacoes-ficha">
-              <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
+              {secao === 'geral' ? (
+                <>
+                  <div><dt>Plataforma</dt><dd>PC · Steam</dd></div>
+                  <div><dt>Gênero</dt><dd>RPG de ação</dd></div>
+                  <div><dt>Modo</dt><dd>Um jogador</dd></div>
+                  <div><dt>Desenvolvedora</dt><dd>CD PROJEKT RED</dd></div>
+                  <div><dt>Idioma</dt><dd>Português do Brasil</dd></div>
+                </>
+              ) : <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>}
               {jogo.edicao && <div><dt>Edição</dt><dd>{jogo.edicao}</dd></div>}
-              <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>
+              {secao !== 'geral' && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
             </dl>
             <details className="fontes-ficha">
               <summary>Fontes <small>IGDB · Steam · CD PROJEKT RED</small></summary>
+              <a href="https://store.steampowered.com/app/292030/" target="_blank" rel="noopener noreferrer">
+                Ficha oficial na Loja Steam (abre em outra janela)
+              </a>
               <a href={`https://www.igdb.com/games/${encodeURIComponent(jogo.slug ?? '')}`} target="_blank" rel="noopener noreferrer">
                 Dados do jogo na IGDB (abre em outra janela)
               </a>
@@ -154,7 +161,19 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
               <a href={fonteDoGuia} target="_blank" rel="noopener noreferrer">Notas da CD PROJEKT RED (abre em outra janela)</a>
             </details>
           </section>}
+          {secao === 'geral' && (
+            <section className="painel painel-ficha resumo-guia-visao-jogo" aria-labelledby="titulo-guia-visao-jogo">
+              <h2 id="titulo-guia-visao-jogo"><Icone nome="trofeu" /> Guia de Platina</h2>
+              <div>
+                <span className="icone-ficha-atalho"><Icone nome="lista" /></span>
+                <div><small>Checklist do guia</small><p>{etapaEmDestaque.titulo}</p></div>
+              </div>
+              <a className="botao botao-principal" href={guia}><Icone nome="livro" /> Abrir guia <Icone nome="avancar" /></a>
+              <a className="ligacao-inicio" href={checklist}>Abrir checklist <Icone nome="avancar" /></a>
+            </section>
+          )}
         </aside>
+        {secao === 'geral' && <HistoricoDoPiloto idAplicativo={jogo.id_aplicativo_steam} />}
       </div>
     </>
   );

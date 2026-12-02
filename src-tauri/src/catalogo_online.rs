@@ -17,6 +17,8 @@ pub(crate) struct JogoOnline {
     plataformas: Vec<String>,
     id_capa: Option<String>,
     id_arte: Option<String>,
+    #[serde(default)]
+    ids_capturas: Vec<String>,
     id_aplicativo_steam: Option<u32>,
     slug: Option<String>,
 }

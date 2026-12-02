@@ -13,6 +13,7 @@ const rotas = new Map([
     consultar: (provedor, corpo) => provedor.listarConquistas(corpo.idSteam64, corpo.idAplicativo),
   }],
   ['/v1/definicoes-conquistas', { campos: ['idAplicativo'], consultar: (provedor, corpo) => provedor.listarDefinicoes(corpo.idAplicativo) }],
+  ['/v1/atualizacoes', { campos: ['idAplicativo'], consultar: (provedor, corpo) => provedor.listarAtualizacoes(corpo.idAplicativo) }],
 ]);
 
 const estadosDosErrosSteam = {

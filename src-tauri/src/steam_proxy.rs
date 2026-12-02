@@ -29,6 +29,14 @@ pub struct DefinicaoConquistaSteam {
     icone: Option<String>,
 }
 
+#[derive(Deserialize, Serialize)]
+pub struct AtualizacaoSteam {
+    identificador: String,
+    versao: String,
+    publicada_em: String,
+    trecho: Option<String>,
+}
+
 fn arquivo_de_icone_valido(arquivo: &str) -> bool {
     arquivo.strip_suffix(".jpg").is_some_and(|hash| {
         hash.len() == 40
@@ -226,6 +234,22 @@ impl ProxySteam {
                 .filter(|arquivo| arquivo_de_icone_valido(arquivo));
         }
         Ok(definicoes)
+    }
+
+    pub fn atualizacoes_do_jogo(
+        &self,
+        id_aplicativo: u32,
+    ) -> Result<Vec<AtualizacaoSteam>, ErroSteam> {
+        if id_aplicativo != 292030 {
+            return Err(ErroSteam::novo(
+                "aplicativo_invalido",
+                "O histórico ainda não está disponível para este jogo.",
+            ));
+        }
+        self.consultar(
+            "/v1/atualizacoes",
+            &json!({ "idAplicativo": id_aplicativo }),
+        )
     }
 
     fn consultar<Dados: DeserializeOwned>(

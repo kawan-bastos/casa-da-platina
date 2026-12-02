@@ -11,6 +11,7 @@ export type DadosDoJogoOnline = {
   plataformas: string[];
   id_capa: string | null;
   id_arte: string | null;
+  ids_capturas?: string[];
   id_aplicativo_steam: number | null;
   slug: string | null;
 };
@@ -130,13 +131,12 @@ function baixarImagem(identificador: string, panoramica: boolean) {
   return consulta;
 }
 
-export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online', panoramica = false, alternativa }: {
+export function useImagemDoJogoOnline({ identificador, panoramica = false, alternativa }: {
   identificador: string;
-  classe?: string;
   panoramica?: boolean;
   alternativa?: string | null;
 }) {
-  const [url, definirUrl] = useState<string | null>(null);
+  const [resultado, definirResultado] = useState<{ identificador: string; url: string | null }>();
   useEffect(() => {
     let ativa = true;
     let carregando = false;
@@ -151,9 +151,9 @@ export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online
         });
         if (!ativa) return;
         urlCriada = URL.createObjectURL(new Blob([dados], { type: 'image/jpeg' }));
-        definirUrl(urlCriada);
+        definirResultado({ identificador, url: urlCriada });
       } catch {
-        // A imagem é opcional. Uma nova conexão permite tentar novamente.
+        if (ativa) definirResultado({ identificador, url: null });
       } finally {
         carregando = false;
       }
@@ -167,5 +167,16 @@ export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online
     };
   }, [identificador, panoramica, alternativa]);
 
-  return url ? <img className={classe} src={url} alt="" decoding="async" onError={() => definirUrl(null)} /> : null;
+  const url = resultado?.identificador === identificador ? resultado.url : undefined;
+  return { url, indicarFalha: () => definirResultado({ identificador, url: null }) };
+}
+
+export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online', panoramica = false, alternativa }: {
+  identificador: string;
+  classe?: string;
+  panoramica?: boolean;
+  alternativa?: string | null;
+}) {
+  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador, panoramica, alternativa });
+  return url ? <img className={classe} src={url} alt="" decoding="async" onError={indicarFalha} /> : null;
 }

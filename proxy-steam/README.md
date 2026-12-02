@@ -27,8 +27,11 @@ Envie `POST` com `Content-Type: application/json` e apenas os campos da operaç�
 | `/v1/biblioteca` | `idSteam64` textual | Lista de objetos com `idAplicativo` numérico e `nome`, que pode ser `null` |
 | `/v1/conquistas` | `idSteam64` textual e `idAplicativo` numérico | Lista de objetos com `identificador`, `concluida` e `nome`, que pode ser `null` |
 | `/v1/definicoes-conquistas` | `idAplicativo` numérico, AppID `292030` no piloto | Lista de objetos com `identificador`, `oculta`, `titulo`, `descricao` e `icone`. Os três últimos campos podem ser `null`. O ícone usa o nome JPEG retornado pela Steam para esse AppID. |
+| `/v1/atualizacoes` | `idAplicativo` numérico, AppID `292030` no piloto | Lista de notas de atualização da edição Remastered publicadas no feed oficial da Steam. Cada nota contém `identificador`, `versao`, `publicada_em` e `trecho` textual opcional. |
 
 A consulta de definições usa `ISteamUserStats/GetSchemaForGame/v2` com o AppID, o idioma `brazilian` e a chave mantida no proxy. [Métodos da Steamworks](https://partner.steamgames.com/doc/webapi/ISteamUserStats#GetSchemaForGame)
+
+O histórico consulta `ISteamNews/GetNewsForApp/v2` sem enviar a chave no pedido ao feed. A ficha preserva as notas verificadas quando a consulta fica indisponível. [Feed da Steamworks](https://partner.steamgames.com/doc/webapi/ISteamNews#GetNewsForApp)
 
 Falhas retornam `{ "erro": { "codigo": "…", "mensagem": "…" } }`. A API informa prazos de espera pelo cabeçalho `Retry-After`, em segundos. HTTP `422` usa `dados_indisponiveis` quando os dados do perfil estão inacessíveis ou ausentes e `definicoes_indisponiveis` quando as definições do jogo estão inacessíveis ou ausentes. Uma lista vazia confirmada chega com HTTP `200`.
 

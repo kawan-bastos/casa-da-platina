@@ -11,7 +11,7 @@ use casa_da_platina::{
     progresso_local::{AlteracaoProgresso, ProgressoDoJogo, ProgressoLocal},
     sincronizacao_steam::{self, ResultadoSteam},
     steam_local::{ImportacaoSteam, SteamLocal},
-    steam_proxy::{DefinicaoConquistaSteam, ErroSteam, ProxySteam},
+    steam_proxy::{AtualizacaoSteam, DefinicaoConquistaSteam, ErroSteam, ProxySteam},
 };
 use serde::Serialize;
 use tauri::{ipc::Response, AppHandle, Manager};
@@ -183,6 +183,19 @@ async fn ler_definicoes_conquistas_steam(
 }
 
 #[tauri::command]
+async fn ler_atualizacoes_steam(id_aplicativo: u32) -> Result<Vec<AtualizacaoSteam>, ErroSteam> {
+    tauri::async_runtime::spawn_blocking(move || {
+        ProxySteam::do_ambiente()?.atualizacoes_do_jogo(id_aplicativo)
+    })
+    .await
+    .map_err(|_| ErroSteam {
+        codigo: "servico_indisponivel",
+        mensagem: "Não foi possível consultar as atualizações da Steam.".into(),
+        tentar_novamente_em_segundos: None,
+    })?
+}
+
+#[tauri::command]
 async fn vincular_steam(
     aplicativo: AppHandle,
     perfil: String,
@@ -262,6 +275,7 @@ fn main() {
             atualizar_progresso,
             ler_steam,
             ler_definicoes_conquistas_steam,
+            ler_atualizacoes_steam,
             vincular_steam,
             atualizar_steam,
             definir_atualizacao_automatica_steam,

@@ -15,6 +15,12 @@ export type ConquistasDoJogoSteam = {
   atualizadas_em: number;
   conquistas: ConquistaSteam[];
 };
+export type AtualizacaoSteam = {
+  identificador: string;
+  versao: string;
+  publicada_em: string;
+  trecho: string | null;
+};
 export type ImportacaoSteam = {
   id_steam64: string;
   atualizacao_automatica: boolean;
@@ -34,6 +40,10 @@ export function lerSteam() {
 
 export function lerDefinicoesConquistasSteam(idAplicativo: number) {
   return invoke<DefinicaoConquistaSteam[]>('ler_definicoes_conquistas_steam', { idAplicativo });
+}
+
+export function lerAtualizacoesSteam(idAplicativo: number) {
+  return invoke<AtualizacaoSteam[]>('ler_atualizacoes_steam', { idAplicativo });
 }
 
 export function vincularSteam(perfil: string) {

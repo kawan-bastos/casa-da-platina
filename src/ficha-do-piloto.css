@@ -17,6 +17,11 @@
   gap: 1rem 1.125rem;
 }
 
+.ficha-piloto-com-historico {
+  grid-template-areas: "destaque lateral" "abas lateral" "conteudo lateral" "historico lateral";
+  grid-template-rows: auto auto auto 1fr;
+}
+
 .destaque-ficha.painel {
   grid-area: destaque;
   position: relative;
@@ -115,11 +120,7 @@
 }
 
 .ficha-atalho:hover { background: #152734; border-color: #426377; }
-.ficha-atalho small { display: block; margin-top: 0.2rem; color: var(--texto-inicio); }
 .ficha-atalho > svg:last-child { color: var(--ciano-inicio); }
-.atalho-checklist-ficha { padding-block: 0.85rem; margin-bottom: 1.125rem; }
-.atalho-checklist-ficha small { margin: 0 0 0.2rem; }
-.atalho-checklist-ficha strong { font-size: 1.125rem; }
 
 .icone-ficha-atalho {
   display: grid;
@@ -130,20 +131,6 @@
   border-radius: 0.55rem;
   color: #bde5ff;
   background: #122331;
-}
-
-.atalho-checklist-ficha .icone-ficha-atalho { width: 5rem; height: 3.85rem; }
-.atalho-checklist-ficha .icone-ficha-atalho svg { width: 2.3rem; height: 2.3rem; }
-.acao-checklist-ficha {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid #385a70;
-  border-radius: 0.5rem;
-  color: var(--ciano-inicio);
-  font-size: 0.875rem;
-  font-weight: 650;
 }
 
 .lateral-ficha { grid-area: lateral; display: grid; gap: 1rem; margin-top: 1.25rem; }
@@ -199,6 +186,10 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "destaque" "abas" "conteudo" "lateral";
   }
+  .ficha-piloto-com-historico {
+    grid-template-areas: "destaque" "abas" "conteudo" "lateral" "historico";
+    grid-template-rows: auto;
+  }
   .lateral-ficha { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: 0; }
 }
 
@@ -207,7 +198,4 @@
   .abas-ficha a { flex: 1 1 auto; justify-content: center; }
   .abas-ficha svg { width: 1rem; height: 1rem; }
   .ficha-atalho { gap: 0.65rem; padding-inline: 0.75rem; }
-  .atalho-checklist-ficha { grid-template-columns: auto minmax(0, 1fr); }
-  .atalho-checklist-ficha .icone-ficha-atalho { width: 3.25rem; height: 3.25rem; }
-  .acao-checklist-ficha { grid-column: 2; justify-self: start; }
 }
