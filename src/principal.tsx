@@ -5,14 +5,14 @@ import { caminhoDoBackup } from './backup';
 import { BackupERecuperacao } from './backup-e-recuperacao';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import { CatalogoOnline, PaginaDoJogoOnline } from './catalogo-online';
-import { ConquistasSteam, useDefinicoesSteam } from './conquistas-steam';
+import { useDefinicoesSteam } from './conquistas-steam';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDoCatalogo, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoProgressoInicial,
   caminhoDosGuias, destinoDoJogo, filtrosDoAtalho } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
-import { GuiaDoPiloto } from './guia-do-piloto';
-import { caminhoDoPiloto } from './guia-publicado';
-import { Inicio, NavegacaoDoInicio } from './inicio';
+import { FichaDoPiloto } from './ficha-do-piloto';
+import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
+import { BuscaDoInicio, Inicio, NavegacaoDoInicio } from './inicio';
 import { GuiasDePlatina, opcoesIniciaisDosGuias } from './guias';
 import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao, temConquistasSteam, usePaginaDoCatalogo } from './jogos-do-catalogo';
@@ -277,29 +277,22 @@ function Aplicativo() {
     titulo = 'Armazenamento';
     conteudoPrincipal = <Armazenamento key={`armazenamento:${revisaoDoCatalogo}`} ocupado={ocupacao !== null}
       aoRemover={definirPacoteParaRemover} />;
+  } else if (paginaPiloto && jogoEncontrado && temConquistasSteam(jogoEncontrado)) {
+    conteudoPrincipal = <FichaDoPiloto key={geracaoDoProgresso} jogo={jogoEncontrado}
+      titulo={tituloPagina} caminho={caminho} caminhoDeVolta={caminhoDeVolta} destino={destino}
+      conquistaSelecionada={conquistaSelecionada} definicoes={definicoesSteam} temPacote={Boolean(pacoteDoPiloto)}
+      busca={<BuscaDoInicio key={caminho} pacotes={[guiaPublicado, ...pacotes]} podeBuscar buscarNoCatalogo conquistasSteam={conquistasSteam} />}
+      pacoteInstalado={mostrarPacoteDoPiloto && pacoteDoPiloto ? (
+        <section className="conteudo-local-jogo-online" aria-label="Conteúdo disponível neste dispositivo">
+          {aviso?.identificadorJogo === pacoteDoPiloto.jogo.identificador && (
+            <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
+          )}
+          {renderizarDetalhes(pacoteDoPiloto)}
+        </section>
+      ) : undefined} />;
   } else if (paginaDoCatalogo) {
     conteudoPrincipal = <PaginaDoJogoOnline key={pagina} identificador={identificadorOnline}
-      encontrado={jogoEncontrado} titulo={tituloPagina} caminhoDeVolta={caminhoDeVolta} renderizarConteudo={(jogo) => {
-        const consultaDoPacote = new URLSearchParams({ conteudo: 'instalado' });
-        if (caminhoDeVolta === caminhoDosGuias) consultaDoPacote.set('origem', 'guias');
-        return <>
-          {guiaDoPiloto && <GuiaDoPiloto key={`${caminho}:${geracaoDoProgresso}`} destino={destino?.secao === 'mapa' ? undefined : destino} />}
-          {guiaDoPiloto && pacoteDoPiloto && <p className="conteudo-local-jogo-online">
-            <a className="ligacao-inicio" href={`${caminhoDoPiloto}?${consultaDoPacote}`}>Ver pacote instalado</a>
-          </p>}
-          {mostrarPacoteDoPiloto && pacoteDoPiloto && (
-            <section className="conteudo-local-jogo-online" aria-label="Conteúdo disponível neste dispositivo">
-              {aviso?.identificadorJogo === pacoteDoPiloto.jogo.identificador && (
-                <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
-              )}
-              {renderizarDetalhes(pacoteDoPiloto)}
-            </section>
-          )}
-          {temConquistasSteam(jogo) && (
-            <ConquistasSteam key={geracaoDoProgresso} jogo={jogo} definicoes={definicoesSteam} conquistaSelecionada={conquistaSelecionada} />
-          )}
-        </>;
-      }} />;
+      encontrado={jogoEncontrado} titulo={tituloPagina} caminhoDeVolta={caminhoDeVolta} />;
   } else if (paginaCatalogo) {
     conteudoPrincipal = <CatalogoOnline campo={campoBuscaCatalogo} texto={textoDoCatalogo} aoEditar={definirTextoDoCatalogo} termoAplicado={consulta.termo}
       plataforma={consulta.plataforma} aoBuscar={filtrarCatalogo} lista={lista} pacotes={pacotes} />;
@@ -360,7 +353,7 @@ function Aplicativo() {
           </header>
         )}
 
-        <main className={paginaCatalogoOnline ? 'pagina-inicio pagina-catalogo-online'
+        <main className={paginaPiloto ? 'pagina-inicio pagina-ficha' : paginaCatalogoOnline ? 'pagina-inicio pagina-catalogo-online'
           : paginaGuias ? 'pagina-inicio pagina-guias' : paginaInicio ? 'pagina-inicio' : 'largura pagina'}>
           {(paginaDeJogo || paginaSteam || paginaBackup || paginaArmazenamento) && (
             <a className="voltar-catalogo" href={caminhoDeVolta}>

@@ -28,6 +28,10 @@ const desenhos = {
   busca: 'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-2 5 5',
   avancar: 'M3 12h17m-6-6 6 6-6 6',
   retomar: 'M8 5v14l11-7L8 5Z',
+  livro: 'M12 6v15m0-15C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2Z',
+  resumo: 'M9 5h12M9 12h12M9 19h12M3 4h2v2H3zM3 11h2v2H3zM3 18h2v2H3z',
+  cartas: 'm5 6-3 1 3 13 3-1m3-16 10 3-4 15-10-3 4-15Zm2 6 1 5 4-3',
+  informacao: 'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20Zm0-11v6m0-10h.01',
 };
 
 type NomeDoIcone = keyof typeof desenhos;

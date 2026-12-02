@@ -1,0 +1,200 @@
+.barra-ficha {
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.barra-ficha .voltar-catalogo { margin-bottom: 0; padding-block: 0.55rem; }
+.barra-ficha .busca-inicio { flex-basis: min(100%, 18rem); }
+
+.ficha-piloto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(17rem, 25vw, 24rem);
+  grid-template-areas: "destaque lateral" "abas lateral" "conteudo lateral";
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  gap: 1rem 1.125rem;
+}
+
+.destaque-ficha.painel {
+  grid-area: destaque;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(15rem, 19vw, 19rem);
+  padding: clamp(1rem, 2.1vw, 2rem);
+  overflow: hidden;
+  background: #0d1923;
+}
+
+.destaque-ficha::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #06111bf7 8%, #06111be8 36%, #06111b66 69%, #06111b0a 100%);
+  content: '';
+}
+
+.arte-ficha, .capa-ficha {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+}
+
+.capa-ficha { width: 48%; object-position: 50% 36%; }
+.identidade-ficha { max-width: 26rem; }
+.identidade-ficha > span {
+  display: inline-block;
+  padding: 0.18rem 0.7rem;
+  border: 1px solid #42768d;
+  border-radius: 0.55rem;
+  background: #0c1b25;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.identidade-ficha h1 {
+  max-width: 18ch;
+  margin-block: 0.55rem 1.125rem;
+  font-size: clamp(1.75rem, 2.55vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.identidade-ficha h1 span { display: block; margin-top: 0.2rem; color: #d3e0ec; font-size: 0.8em; font-weight: 500; }
+.identidade-ficha h1:focus-visible,
+.fontes-ficha summary:focus-visible { outline: 2px solid var(--foco-inicio); outline-offset: 4px; }
+.identidade-ficha .botao { gap: 0.6rem; border-color: #54a9cc; background: #075578; color: #f2faff; text-decoration: none; }
+.identidade-ficha .botao:hover { background: #126889; }
+
+.abas-ficha {
+  grid-area: abas;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding-inline: 0.45rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background: #0d1821;
+}
+
+.abas-ficha a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.5rem clamp(0.55rem, 1.5vw, 1.4rem);
+  border-bottom: 2px solid transparent;
+  border-radius: 0.35rem 0.35rem 0 0;
+  color: #e5eef6;
+  text-decoration: none;
+}
+
+.abas-ficha a[aria-current] { border-color: var(--ciano-inicio); background: #123043; font-weight: 650; }
+.abas-ficha a:hover { background: #182b38; }
+.conteudo-ficha { grid-area: conteudo; min-width: 0; }
+.conteudo-ficha .conteudo-local-jogo-online { margin-top: 0; }
+
+.ficha-atalho {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background: #0e1a24;
+  color: #f0f6fc;
+  text-decoration: none;
+}
+
+.ficha-atalho:hover { background: #152734; border-color: #426377; }
+.ficha-atalho small { display: block; margin-top: 0.2rem; color: var(--texto-inicio); }
+.ficha-atalho > svg:last-child { color: var(--ciano-inicio); }
+.atalho-checklist-ficha { padding-block: 0.85rem; margin-bottom: 1.125rem; }
+.atalho-checklist-ficha strong { font-size: 1.125rem; }
+
+.icone-ficha-atalho, .seta-ficha-atalho {
+  display: grid;
+  place-items: center;
+  width: 3.55rem;
+  height: 2.85rem;
+  border: 1px solid #2f485a;
+  border-radius: 0.55rem;
+  color: #bde5ff;
+  background: #122331;
+}
+
+.atalho-checklist-ficha .icone-ficha-atalho { width: 5rem; height: 3.85rem; }
+.atalho-checklist-ficha .icone-ficha-atalho svg { width: 2.3rem; height: 2.3rem; }
+.seta-ficha-atalho { width: 2.55rem; height: 2.45rem; color: var(--ciano-inicio); }
+
+.lateral-ficha { grid-area: lateral; display: grid; gap: 1rem; margin-top: 1.25rem; }
+.lateral-ficha .painel-ficha { padding: 1rem; background: #101e28; }
+.painel-ficha h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--borda);
+  font-size: 1.15rem;
+}
+
+.painel-ficha h2 svg { color: #bde5ff; }
+.progresso-ficha { display: grid; grid-template-columns: minmax(3.75rem, 0.65fr) minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.progresso-ficha img { display: block; width: 100%; max-width: 7.5rem; height: auto; margin-inline: auto; }
+.linha-progresso-ficha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.2rem;
+  color: #dce8f1;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.linha-progresso-ficha + .linha-progresso-ficha { border-top: 1px solid var(--borda); }
+.linha-progresso-ficha:hover { color: var(--ciano-inicio); background: #182b38; }
+.linha-progresso-ficha svg { width: 1rem; height: 1rem; color: #bde5ff; }
+.linha-progresso-ficha strong { display: block; color: #f0f6fc; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.linha-progresso-ficha progress { display: block; width: 100%; height: 0.45rem; margin-top: 0.2rem; accent-color: var(--ciano-inicio); }
+
+.informacoes-ficha { margin: 0; font-size: 0.9rem; }
+.informacoes-ficha > div {
+  display: grid;
+  grid-template-columns: minmax(4.75rem, 0.62fr) minmax(0, 1fr);
+  gap: 0.55rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.informacoes-ficha dt { color: var(--texto-inicio); }
+.informacoes-ficha dd { margin: 0; font-weight: 650; text-align: end; }
+.fontes-ficha { margin-top: 0.35rem; }
+.fontes-ficha summary { padding: 0.6rem 0.15rem 0.35rem; color: var(--ciano-inicio); cursor: pointer; }
+.fontes-ficha summary small { margin-inline-start: 0.35rem; color: var(--texto-inicio); }
+.fontes-ficha a { display: block; margin-top: 0.55rem; color: var(--azul-claro); font-size: 0.85rem; }
+
+@media (max-width: 62rem) {
+  .ficha-piloto {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "destaque" "abas" "conteudo" "lateral";
+  }
+  .lateral-ficha { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: 0; }
+}
+
+@media (max-width: 35rem) {
+  .destaque-ficha::after { background: linear-gradient(90deg, #06111bf7 8%, #06111bcd 63%, #06111b65 100%); }
+  .abas-ficha a { flex: 1 1 auto; justify-content: center; }
+  .abas-ficha svg { width: 1rem; height: 1rem; }
+  .ficha-atalho { gap: 0.65rem; padding-inline: 0.75rem; }
+  .atalho-checklist-ficha .icone-ficha-atalho { width: 3.25rem; height: 3.25rem; }
+}

@@ -1,10 +1,9 @@
 import type { DestinoDoJogo } from './destinos-do-inicio';
 import { fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { ModoPlatina } from './modo-platina';
-import { useProgressoDoJogo } from './usar-progresso-do-jogo';
+import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 
-export function GuiaDoPiloto({ destino }: { destino?: DestinoDoJogo }) {
-  const progresso = useProgressoDoJogo(guiaPublicado.jogo.identificador, true);
+export function GuiaDoPiloto({ destino, progresso }: { destino?: DestinoDoJogo; progresso: ControleDoProgresso }) {
   return (
     <div className="conteudo-local-jogo-online">
       <ModoPlatina guia={guiaPublicado.guia} controle={progresso} destino={destino} tituloDaSecao="Guia de platina">

@@ -1,56 +1,81 @@
-.definicoes-conquistas-steam {
-  margin-top: 1rem;
-}
-
-.cabecalho-conquistas-steam,
-.controles-conquistas-steam {
+.cabecalho-conquistas-steam {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.75rem;
 }
 
-.definicoes-conquistas-steam .cabecalho-conquistas-steam h2,
-.cabecalho-conquistas-steam p,
+.definicoes-conquistas-steam .cabecalho-conquistas-steam h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cabecalho-conquistas-steam h2 svg { color: #bde5ff; }
 .lista-conquistas-steam h3,
 .lista-conquistas-steam p {
   margin: 0;
 }
 
-.cabecalho-conquistas-steam p,
 .lista-conquistas-steam p {
   margin-top: .25rem;
   color: var(--texto-secundario);
 }
 
-.resumo-conquistas-steam {
-  display: grid;
-  gap: .25rem;
-  min-width: 10rem;
-}
-
-.resumo-conquistas-steam progress,
-.definicoes-conquistas-steam input[type="checkbox"] {
-  accent-color: var(--ciano-inicio);
-}
-
-.resumo-conquistas-steam progress {
-  width: 100%;
-}
-
-.controles-conquistas-steam {
-  justify-content: flex-start;
-  align-items: end;
-  margin-top: 1.25rem;
-  gap: .75rem 1.25rem;
-}
-
-.controles-conquistas-steam .campo {
-  flex: 1 1 16rem;
-  max-width: 26rem;
+.busca-conquistas-steam {
+  display: flex;
+  flex: 1 1 12rem;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 19rem;
   min-width: 0;
+  padding-inline: 0.65rem;
+  border: 1px solid #3a5265;
+  border-radius: 0.55rem;
+  background: #101d28;
+  color: #cbdde9;
 }
+
+.busca-conquistas-steam input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding-inline: 0.2rem;
+  border: 0;
+  background: transparent;
+  color: #f1f6fb;
+}
+
+.busca-conquistas-steam input::placeholder { color: #c2d2df; opacity: 1; }
+.definicoes-conquistas-steam .busca-conquistas-steam input:focus-visible { outline: none; }
+.busca-conquistas-steam:focus-within { outline: 2px solid var(--foco-inicio); outline-offset: 2px; }
+.definicoes-conquistas-steam input[type="checkbox"] { accent-color: var(--ciano-inicio); }
+.total-conquistas-janela-estreita { display: none; }
+
+.lista-previa-steam {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ver-todas-conquistas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  text-decoration: none;
+}
+
+.previa-conquistas-steam > p { color: var(--texto-inicio); }
+.definicoes-conquistas-steam > .botao { margin-top: 0.65rem; }
 
 .lista-conquistas-steam {
   padding: 0;
@@ -85,4 +110,8 @@
   align-items: center;
   gap: .55rem;
   min-height: 2.75rem;
+}
+
+@media (max-width: 62rem) {
+  .total-conquistas-janela-estreita { display: block; margin-top: 0.5rem; }
 }

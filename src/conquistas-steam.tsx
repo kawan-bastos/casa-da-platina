@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { normalizarTextoDeBusca } from './busca';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { caminhoDoPiloto } from './guia-publicado';
+import { Icone } from './inicio';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import { lerDefinicoesConquistasSteam, lerErroSteam, type DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
@@ -9,7 +10,9 @@ import './conquistas-steam.css';
 
 export type DefinicoesCarregadas = { jogo: DadosDoJogoOnline; dados: DefinicaoConquistaSteam[] };
 
-export const idTituloConquistasSteam = 'titulo-conquistas-steam';
+const idTituloConquistasSteam = 'titulo-conquistas-steam';
+const conquistaDeGwent = 'CARD_COLLECTOR';
+const ordemDaPrevia = new Map([['PASSED_THE_TRIAL', 0], [conquistaDeGwent, 1]]);
 
 type EstadoDasDefinicoes =
   | { tipo: 'carregando'; jogo: DadosDoJogoOnline }
@@ -51,29 +54,40 @@ export function useDefinicoesSteam() {
   return { estado, consultar };
 }
 
+export function useMarcacoesSteam(idAplicativo: number, dados?: DefinicaoConquistaSteam[]) {
+  const progresso = useProgressoDoJogo(`conquistas-steam-${idAplicativo}`, Boolean(dados?.length));
+  const estado = progresso.estado;
+  const marcadas = new Set(estado.estado === 'pronto' ? estado.progresso.conquistas_concluidas : []);
+  const totalMarcadas = dados?.filter(({ identificador }) => marcadas.has(chaveDaConquista(identificador))).length ?? 0;
+  return { progresso, marcadas, totalMarcadas };
+}
+
 type Propriedades = {
   jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 };
   definicoes: ReturnType<typeof useDefinicoesSteam>;
   conquistaSelecionada: string | null;
+  marcacoes: ReturnType<typeof useMarcacoesSteam>;
+  resumida: boolean;
+  origem?: 'guias';
 };
 
-export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conquistaSelecionada }: Propriedades) {
+export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conquistaSelecionada, marcacoes, resumida, origem }: Propriedades) {
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const titulo = useRef<HTMLHeadingElement>(null);
   const [revelarOcultas, definirRevelarOcultas] = useState(false);
   const [busca, definirBusca] = useState('');
   const dados = estado?.tipo === 'pronto' ? estado.dados : undefined;
-  const progresso = useProgressoDoJogo(`conquistas-steam-${jogo.id_aplicativo_steam}`, Boolean(dados?.length));
-  const estadoDoProgresso = progresso.estado;
-  const progressoLido = estadoDoProgresso.estado === 'pronto';
-  const marcadas = new Set(progressoLido ? estadoDoProgresso.progresso.conquistas_concluidas : []);
-  const totalMarcadas = dados?.filter(({ identificador }) => marcadas.has(chaveDaConquista(identificador))).length ?? 0;
+  const { progresso, marcadas } = marcacoes;
+  const progressoLido = progresso.estado.estado === 'pronto';
   const temOcultas = dados?.some(({ oculta }) => oculta);
   const termo = normalizarTextoDeBusca(busca);
   const visiveis = dados?.filter(({ oculta, titulo, descricao, identificador }) => {
-    if (oculta && !revelarOcultas) return false;
+    if (oculta && (resumida || !revelarOcultas)) return false;
     return !termo || normalizarTextoDeBusca(`${titulo ?? identificador} ${descricao ?? ''}`).includes(termo);
   });
+  const previa = resumida && !termo && visiveis ? [...visiveis].sort(
+    (primeira, segunda) => (ordemDaPrevia.get(primeira.identificador) ?? 2) - (ordemDaPrevia.get(segunda.identificador) ?? 2),
+  ) : visiveis;
 
   useEffect(() => {
     if (!estado && conectado) void consultar(jogo);
@@ -90,19 +104,26 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
   }, [conquistaSelecionada, dados]);
 
   return (
-    <section className="painel definicoes-conquistas-steam" aria-labelledby={idTituloConquistasSteam}>
+    <section className={resumida ? 'definicoes-conquistas-steam previa-conquistas-steam' : 'painel definicoes-conquistas-steam'}
+      aria-labelledby={idTituloConquistasSteam}>
       <header className="cabecalho-conquistas-steam">
-        <div>
-          <h2 id={idTituloConquistasSteam} ref={titulo} tabIndex={-1}>Conquistas Steam</h2>
-          <p>Marque suas conquistas. O progresso é salvo neste dispositivo.</p>
-        </div>
-        {progressoLido && dados && (
-          <div className="resumo-conquistas-steam">
-            <span role="status"><strong>{totalMarcadas} de {dados.length}</strong> marcadas</span>
-            <progress value={totalMarcadas} max={dados.length} aria-label="Progresso das conquistas Steam" />
+        <h2 id={idTituloConquistasSteam} ref={titulo} tabIndex={-1}><Icone nome="trofeu" /> Conquistas Steam</h2>
+        {Boolean(dados?.length) && (
+          <div className="busca-conquistas-steam">
+            <Icone nome="busca" />
+            <input type="search" aria-label="Buscar conquistas Steam" value={busca} maxLength={120} placeholder="Buscar conquistas…"
+              onChange={(evento) => definirBusca(evento.currentTarget.value)} />
           </div>
         )}
       </header>
+      {!resumida && (
+        <>
+          <p>As marcações são salvas neste dispositivo.</p>
+          {progressoLido && Boolean(dados?.length) && (
+            <p className="total-conquistas-janela-estreita" role="status">{marcacoes.totalMarcadas} de {dados?.length} marcadas</p>
+          )}
+        </>
+      )}
       {!dados && !conectado ? (
         <p role="status">Conecte-se à internet para carregar as conquistas. Suas marcações ficam salvas neste dispositivo.</p>
       ) : estado?.tipo === 'erro' ? (
@@ -113,20 +134,36 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
       ) : !dados ? <p role="status">Carregando conquistas da Steam…</p>
         : dados.length === 0 ? <p role="status">A Steam não retornou conquistas para este jogo.</p>
         : (
-          <>
-            <div className="controles-conquistas-steam">
-              <label className="campo">
-                Buscar conquistas Steam
-                <input type="search" value={busca} maxLength={120} placeholder="Nome ou descrição"
-                  onChange={(evento) => definirBusca(evento.currentTarget.value)} />
-              </label>
-              {temOcultas && (
-                <label className="revelar-conquistas-steam">
-                  <input type="checkbox" checked={revelarOcultas} onChange={(evento) => definirRevelarOcultas(evento.currentTarget.checked)} />
-                  Revelar conquistas ocultas
-                </label>
+          resumida ? (
+            <>
+              {previa?.length ? (
+                <ul className="lista-previa-steam">
+                  {previa.slice(0, 2).map((conquista) => (
+                    <li key={conquista.identificador}>
+                      <a className="ficha-atalho" href={caminhoDasConquistasSteam({ conquista, origem })}>
+                        <span className="icone-ficha-atalho">
+                          <Icone nome={conquista.identificador === conquistaDeGwent ? 'cartas' : 'trofeu'} />
+                        </span>
+                        <strong>{conquista.titulo ?? conquista.identificador}</strong>
+                        <Icone nome="avancar" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.' : 'As conquistas deste jogo estão ocultas.'}</p>}
+              {Boolean(visiveis && visiveis.length > 2) && (
+                <a className="ligacao-inicio ver-todas-conquistas" href={caminhoDasConquistasSteam({ origem })}>
+                  {termo ? 'Ver todos os resultados' : 'Ver todas as conquistas'} <Icone nome="avancar" />
+                </a>
               )}
-            </div>
+            </>
+          ) : <>
+            {temOcultas && (
+              <label className="revelar-conquistas-steam">
+                <input type="checkbox" checked={revelarOcultas} onChange={(evento) => definirRevelarOcultas(evento.currentTarget.checked)} />
+                Revelar conquistas ocultas
+              </label>
+            )}
             {progresso.estado.estado === 'carregando' && <p role="status">Carregando suas marcações…</p>}
             {progresso.estado.estado === 'erro' && (
               <>
