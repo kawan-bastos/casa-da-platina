@@ -1,0 +1,147 @@
+.pagina-meu-progresso .barra-inicio { position: relative; z-index: 2; margin-bottom: 1.4rem; }
+
+.grade-meu-progresso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(17rem, 25vw, 25rem);
+  align-items: start;
+  gap: 1rem 1.25rem;
+}
+
+.grade-meu-progresso h1 { margin-bottom: 0.85rem; font-size: clamp(1.8rem, 2.65vw, 2.6rem); }
+.grade-meu-progresso :is(h1, h2[tabindex]):focus-visible { outline: 2px solid var(--foco-inicio); outline-offset: 3px; }
+.grade-meu-progresso .aviso .botao,
+.grade-meu-progresso div.painel > .botao { margin-top: 0.65rem; }
+
+.retomada-do-progresso.painel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(15.5rem, 19vw, 19rem);
+  padding: clamp(1rem, 2vw, 2rem);
+  background: var(--arte-inicio, none) var(--posicao-arte-inicio, center) / cover #10202b;
+}
+
+.retomada-do-progresso::after {
+  background: linear-gradient(90deg, #061019f5, #061019bb 54%, #06101950), linear-gradient(0deg, #06101999, transparent 70%);
+}
+
+.retomada-do-progresso p { color: #e4eef6; font-size: 1rem; }
+.retomada-do-progresso h2 { margin: 0.3rem 0; font-size: clamp(1.45rem, 2.3vw, 2.2rem); letter-spacing: -0.025em; }
+.acoes-da-retomada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.85rem 1rem;
+  margin-top: 1rem;
+}
+
+.acoes-da-retomada > :not(a) { flex: 1 1 min(100%, 15rem); max-width: 32rem; min-width: 0; }
+.acoes-da-retomada > div > span:first-child { display: block; margin-bottom: 0.3rem; font-size: 0.9rem; }
+.acoes-da-retomada progress { min-height: 0.65rem; }
+.acoes-da-retomada .botao,
+.retomada-vazia .botao { gap: 0.5rem; text-decoration: none; }
+.acoes-da-retomada .botao { background: #075578; border-color: #5aaacb; color: #f2faff; }
+.acoes-da-retomada .botao:hover { background: #126889; }
+.retomada-vazia .botao { margin-top: 0.85rem; }
+
+.meus-roteiros { margin-top: 1.25rem; }
+.meus-roteiros h2,
+.lateral-meu-progresso h2 { display: flex; align-items: center; gap: 0.65rem; font-size: 1.25rem; }
+.meus-roteiros h2 svg,
+.lateral-meu-progresso h2 svg { color: #cee9fa; }
+
+.filtros-meus-roteiros {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-block: 0.75rem;
+  padding: 0.15rem;
+  gap: 0.15rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.65rem;
+  background: #111e28;
+}
+
+.filtros-meus-roteiros button {
+  min-height: 2.5rem;
+  padding-inline: 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  color: #e3edf5;
+  background: transparent;
+  cursor: pointer;
+}
+
+.filtros-meus-roteiros button[aria-pressed='true'] { border-color: #4ca5ca; background: #0b4363; font-weight: 650; }
+.filtros-meus-roteiros button:hover { background: #1c394c; }
+.lista-meus-roteiros, .checklist-meu-progresso { padding: 0; margin: 0; list-style: none; }
+.lista-meus-roteiros { display: grid; gap: 0.65rem; }
+.lista-meus-roteiros a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.7rem;
+  background: #0f1b24;
+  color: #eef6fc;
+  text-decoration: none;
+}
+
+.lista-meus-roteiros a:has(.imagem-meus-roteiros) { grid-template-columns: minmax(0, 30%) minmax(0, 1fr) auto; }
+.lista-meus-roteiros a:hover { background: #162936; border-color: #426377; }
+.lista-meus-roteiros a > svg { color: var(--ciano-inicio); }
+.lista-meus-roteiros h3 { font-size: 1.1rem; }
+.lista-meus-roteiros p { color: var(--texto-inicio); font-size: 0.9rem; }
+.lista-meus-roteiros .linha-progresso-inicio { max-width: 17rem; margin-top: 0.35rem; }
+.imagem-meus-roteiros {
+  display: block;
+  width: 100%;
+  height: clamp(3.25rem, 6vw, 5.2rem);
+  border-radius: 0.5rem;
+  background: var(--arte-inicio) var(--posicao-arte-inicio, center) / cover;
+  object-fit: cover;
+  object-position: center 37%;
+}
+
+.vazio-meus-roteiros { color: var(--texto-inicio); }
+.lateral-meu-progresso { display: grid; gap: 1rem; padding-top: 0.25rem; }
+.lateral-meu-progresso .painel { padding: 1rem; background: #101e28; }
+.resumo-meu-progresso, .checklist-meu-progresso {
+  padding-inline: 0.7rem;
+  margin: 0;
+  border: 1px solid var(--borda);
+  border-radius: 0.55rem;
+  background: #0b161f;
+}
+
+.resumo-meu-progresso > div, .checklist-meu-progresso label {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block: 0.5rem;
+}
+
+.resumo-meu-progresso > div + div, .checklist-meu-progresso li + li { border-top: 1px solid var(--borda); }
+.resumo-meu-progresso dt { flex: 1; color: #deebf4; }
+.resumo-meu-progresso dt svg { vertical-align: middle; margin-inline-end: 0.25rem; color: #bde5ff; }
+.resumo-meu-progresso dt small { display: block; color: var(--texto-inicio); }
+.resumo-meu-progresso dd { margin: 0; font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.checklist-meu-progresso label { cursor: pointer; }
+.checklist-meu-progresso input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ciano-inicio); }
+.checklist-meu-progresso input[aria-disabled='true'] { cursor: wait; }
+.lateral-meu-progresso .aviso { margin: 0.75rem 0 0; }
+
+@media (max-width: 62rem) {
+  .grade-meu-progresso { grid-template-columns: minmax(0, 1fr); }
+  .lateral-meu-progresso { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; }
+}
+
+@media (max-width: 35rem) {
+  .lista-meus-roteiros a { gap: 0.55rem; padding-inline: 0.65rem; }
+  .lista-meus-roteiros a:has(.imagem-meus-roteiros) { grid-template-columns: minmax(0, 23%) minmax(0, 1fr) auto; }
+  .acoes-da-retomada { align-items: start; }
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type Ref, type RefObject } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
-import { caminhoDoJogo, caminhoDosGuias } from './destinos-do-inicio';
+import { caminhoDoJogo, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
@@ -205,7 +205,7 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo, caminhoD
   return (
     <>
       <a className="voltar-catalogo" href={caminhoDeVolta}>
-        {caminhoDeVolta === caminhoDosGuias ? '← Voltar aos guias' : '← Voltar ao catálogo'}
+        {textoDeVoltaDoJogo(caminhoDeVolta)}
       </a>
       <div className="pagina-jogo-online painel">
         {jogo?.id_capa && <CapaDoJogoOnline key={jogo.id_capa} identificador={jogo.id_capa} />}

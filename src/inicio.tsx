@@ -5,7 +5,7 @@ import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
 import { caminhoDasConquistasSteam, type DefinicoesCarregadas } from './conquistas-steam';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ObjetivoPendente, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio,
-  caminhoDoProgressoInicial, type DestinoDoJogo } from './destinos-do-inicio';
+  caminhoDoMeuProgresso, type DestinoDoJogo } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { acompanharConexao, caminhoDaSteam, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, temConquistasSteam,
@@ -64,11 +64,7 @@ export function classeDaCapa(identificador: string) {
   }
 }
 
-export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () => void; pagina?: 'inicio' | 'guias' | 'catalogo' }) {
-  function irAoProgresso() {
-    document.getElementById('meu-progresso')?.focus();
-  }
-
+export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () => void; pagina?: 'inicio' | 'guias' | 'catalogo' | 'progresso' }) {
   return (
     <aside className="lateral-inicio">
       <button className="pular-navegacao" type="button" onClick={aoPular}>Ir para o conteúdo</button>
@@ -82,9 +78,7 @@ export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () 
           <a key={filtro} href={caminhoDoCatalogoFiltrado(filtro)}
             aria-current={pagina === 'guias' && filtro === 'guia' ? 'page' : undefined}><Icone nome={icone} />{titulo}</a>
         ))}
-        {pagina === 'inicio'
-          ? <button type="button" onClick={irAoProgresso}><Icone nome="progresso" />Meu progresso</button>
-          : <a href={caminhoDoProgressoInicial}><Icone nome="progresso" />Meu progresso</a>}
+        <a href={caminhoDoMeuProgresso} aria-current={pagina === 'progresso' ? 'page' : undefined}><Icone nome="progresso" />Meu progresso</a>
         <a href={pagina === 'catalogo' ? caminhoDoCatalogo : caminhoDoCatalogoFiltrado('todos')}
           aria-current={pagina === 'catalogo' ? 'page' : undefined}><Icone nome="catalogo" />Catálogo de jogos</a>
         <div className="divisao-inicio" />
@@ -185,7 +179,7 @@ export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false, c
   );
 }
 
-function BarraDoInicio({ progresso, rotulo }: { progresso: ProgressoMedido; rotulo: string }) {
+export function BarraDoInicio({ progresso, rotulo }: { progresso: ProgressoMedido; rotulo: string }) {
   const percentual = percentualDoProgresso(progresso);
   if (percentual === null) return null;
   return (
@@ -413,7 +407,10 @@ export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Pro
 
         <aside className="paineis-inicio" aria-label="Resumo da jornada">
           <section className="painel-inicio" aria-labelledby="meu-progresso">
-            <h2 id="meu-progresso" tabIndex={-1}>Meu progresso</h2>
+            <header className="titulo-secao-inicio">
+              <h2 id="meu-progresso" tabIndex={-1}>Meu progresso</h2>
+              <a className="ligacao-inicio" href={caminhoDoMeuProgresso}>Ver detalhes <Icone nome="avancar" /></a>
+            </header>
             {progressoCarregando && <p className="texto-auxiliar-inicio" role="status">Carregando progresso local…</p>}
             {catalogo.estado === 'erro' ? (
               <div className="erro-progresso-inicio">

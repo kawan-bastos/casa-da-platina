@@ -6,6 +6,26 @@ export const caminhoDoInicio = '#/inicio';
 export const caminhoDoCatalogo = '#/';
 export const caminhoDosGuias = `${caminhoDoCatalogo}?conteudo=guia`;
 export const caminhoDoProgressoInicial = '#/inicio?secao=progresso';
+export const caminhoDoMeuProgresso = '#/progresso';
+
+const origensDaFicha = { guias: caminhoDosGuias, progresso: caminhoDoMeuProgresso } as const;
+export type OrigemDaFicha = keyof typeof origensDaFicha;
+
+export function origemDaFicha(caminho: string): OrigemDaFicha | undefined {
+  if (caminho === caminhoDosGuias) return 'guias';
+  if (caminho === caminhoDoMeuProgresso) return 'progresso';
+}
+
+export function linkDeVoltaDoJogo(caminho: string) {
+  const origem = new URLSearchParams(caminho.split('?')[1]).get('origem');
+  return origem === 'guias' || origem === 'progresso' ? origensDaFicha[origem] : caminhoDoCatalogo;
+}
+
+export function textoDeVoltaDoJogo(caminho: string) {
+  if (caminho === caminhoDosGuias) return '← Voltar aos guias';
+  if (caminho === caminhoDoMeuProgresso) return '← Voltar ao meu progresso';
+  return '← Voltar ao catálogo';
+}
 
 type FiltroDeAtalho = 'todos' | 'guia' | 'mapas' | 'checklists';
 export type DestinoDoJogo =
@@ -35,16 +55,16 @@ export function filtrosDoAtalho(caminho: string): Filtros | null {
     : null;
 }
 
-export function caminhoDoJogo(jogo: string, destino?: DestinoDoJogo, origem?: 'guias') {
+export function caminhoDoJogo(jogo: string, destino?: DestinoDoJogo, origem?: OrigemDaFicha) {
   return caminhoComDestino(`${caminhoDosJogos}${jogo}`, destino, origem);
 }
 
-export function caminhoDaFicha(jogo: Pacote['jogo'], destino?: DestinoDoJogo, origem?: 'guias') {
+export function caminhoDaFicha(jogo: Pacote['jogo'], destino?: DestinoDoJogo, origem?: OrigemDaFicha) {
   return jogo === guiaPublicado.jogo ? caminhoComDestino(caminhoDoPiloto, destino, origem)
     : caminhoDoJogo(jogo.identificador, destino, origem);
 }
 
-function caminhoComDestino(pagina: string, destino?: DestinoDoJogo, origem?: 'guias') {
+function caminhoComDestino(pagina: string, destino?: DestinoDoJogo, origem?: OrigemDaFicha) {
   if (!destino && !origem) return pagina;
   const consulta = new URLSearchParams();
   if (destino) consulta.set('abrir', destino.secao);

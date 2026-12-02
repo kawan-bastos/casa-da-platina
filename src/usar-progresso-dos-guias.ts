@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { mensagemDeErro } from './mensagem-de-erro';
 import type { Pacote } from './pacotes';
-import { lerProgressoDosJogos, type ProgressoDoJogo } from './progresso';
+import { aplicarAlteracaoAoProgresso, lerProgressoDosJogos, type AlteracaoProgresso, type ProgressoDoJogo } from './progresso';
 
 type Leitura =
   | { tipo: 'pronto'; progressos: ProgressoDoJogo[] }
@@ -27,8 +27,20 @@ export function useProgressoDosGuias(guias: readonly Pacote[]) {
     return () => { vigente = false; };
   }, [guias, tentativa]);
 
+  function registrarAlteracaoConfirmada(identificadorDoJogo: string, alteracao: AlteracaoProgresso) {
+    definirLeitura((atual) => {
+      if (atual?.estado.tipo !== 'pronto') return atual;
+      const indice = atual.guias.findIndex(({ jogo }) => jogo.identificador === identificadorDoJogo);
+      if (indice < 0) return atual;
+      const progressos = atual.estado.progressos.map((progresso, posicao) =>
+        posicao === indice ? aplicarAlteracaoAoProgresso(progresso, alteracao) : progresso);
+      return { ...atual, estado: { tipo: 'pronto', progressos } };
+    });
+  }
+
   return {
     estado: guias.length === 0 ? semGuias : leitura?.guias === guias && leitura.tentativa === tentativa ? leitura.estado : null,
     recarregar: () => definirTentativa((atual) => atual + 1),
+    registrarAlteracaoConfirmada,
   };
 }

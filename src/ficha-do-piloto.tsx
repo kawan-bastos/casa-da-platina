@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 import { caminhoDasConquistasSteam, ConquistasSteam, useMarcacoesSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
-import { caminhoDaFicha, caminhoDosGuias, type DestinoDoJogo } from './destinos-do-inicio';
+import { caminhoDaFicha, origemDaFicha, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
 import { GuiaDoPiloto } from './guia-do-piloto';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { Icone } from './inicio';
@@ -44,12 +44,12 @@ const itensDoGuia = guiaPublicado.guia.listas.flatMap(({ itens }) => itens);
 
 export function FichaDoPiloto({ jogo, titulo, caminho, caminhoDeVolta, destino, conquistaSelecionada,
   definicoes, busca, temPacote, pacoteInstalado }: Propriedades) {
-  const origem = caminhoDeVolta === caminhoDosGuias ? 'guias' : undefined;
+  const origem = origemDaFicha(caminhoDeVolta);
   const geral = caminhoDaFicha(guiaPublicado.jogo, undefined, origem);
   const conquistas = caminhoDasConquistasSteam({ origem });
   const guia = caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro' }, origem);
   const checklist = caminhoDaFicha(guiaPublicado.jogo, { secao: 'checklists' }, origem);
-  const caminhoDoPacote = `${caminhoDoPiloto}?conteudo=instalado${origem ? '&origem=guias' : ''}`;
+  const caminhoDoPacote = `${caminhoDoPiloto}?conteudo=instalado${origem ? `&origem=${origem}` : ''}`;
   const destinoPublicado = destino?.secao === 'mapa' ? undefined : destino;
   const secao = conquistaSelecionada !== null ? 'conquistas' : pacoteInstalado || destinoPublicado ? 'guia' : 'geral';
   const dados = definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
@@ -73,7 +73,7 @@ export function FichaDoPiloto({ jogo, titulo, caminho, caminhoDeVolta, destino, 
     <>
       <div className="barra-inicio barra-ficha">
         <a className="voltar-catalogo" href={caminhoDeVolta}>
-          {origem ? '← Voltar aos guias' : '← Voltar ao catálogo'}
+          {textoDeVoltaDoJogo(caminhoDeVolta)}
         </a>
         {busca}
       </div>

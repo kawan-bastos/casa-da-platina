@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { normalizarTextoDeBusca } from './busca';
+import type { OrigemDaFicha } from './destinos-do-inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { caminhoDoPiloto } from './guia-publicado';
 import { Icone } from './inicio';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
+import { identificadorDoProgressoSteam } from './progresso';
 import { lerDefinicoesConquistasSteam, lerErroSteam, type DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import './conquistas-steam.css';
@@ -24,7 +26,7 @@ function chaveDaConquista(identificador: string) {
   return 'steam-' + Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export function caminhoDasConquistasSteam({ conquista, origem }: { conquista?: DefinicaoConquistaSteam; origem?: 'guias' }) {
+export function caminhoDasConquistasSteam({ conquista, origem }: { conquista?: DefinicaoConquistaSteam; origem?: OrigemDaFicha }) {
   const consulta = new URLSearchParams({ 'conquista-steam': conquista ? chaveDaConquista(conquista.identificador) : '' });
   if (origem) consulta.set('origem', origem);
   return `${caminhoDoPiloto}?${consulta}`;
@@ -55,7 +57,7 @@ export function useDefinicoesSteam() {
 }
 
 export function useMarcacoesSteam(idAplicativo: number, dados?: DefinicaoConquistaSteam[]) {
-  const progresso = useProgressoDoJogo(`conquistas-steam-${idAplicativo}`, Boolean(dados?.length));
+  const progresso = useProgressoDoJogo(identificadorDoProgressoSteam(idAplicativo), Boolean(dados?.length));
   const estado = progresso.estado;
   const marcadas = new Set(estado.estado === 'pronto' ? estado.progresso.conquistas_concluidas : []);
   const totalMarcadas = dados?.filter(({ identificador }) => marcadas.has(chaveDaConquista(identificador))).length ?? 0;
@@ -68,7 +70,7 @@ type Propriedades = {
   conquistaSelecionada: string | null;
   marcacoes: ReturnType<typeof useMarcacoesSteam>;
   resumida: boolean;
-  origem?: 'guias';
+  origem?: OrigemDaFicha;
 };
 
 export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conquistaSelecionada, marcacoes, resumida, origem }: Propriedades) {

@@ -7,8 +7,9 @@ import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './cat
 import { CatalogoOnline, PaginaDoJogoOnline } from './catalogo-online';
 import { useDefinicoesSteam } from './conquistas-steam';
 import type { EstadoCatalogo } from './dados-do-inicio';
-import { buscaDoCatalogoNoCaminho, caminhoDoCatalogo, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoProgressoInicial,
-  caminhoDosGuias, destinoDoJogo, filtrosDoAtalho } from './destinos-do-inicio';
+import { buscaDoCatalogoNoCaminho, caminhoDoCatalogo, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoMeuProgresso,
+  caminhoDoProgressoInicial, caminhoDosGuias, destinoDoJogo, filtrosDoAtalho, linkDeVoltaDoJogo,
+  textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
@@ -17,6 +18,7 @@ import { GuiasDePlatina, opcoesIniciaisDosGuias } from './guias';
 import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao, temConquistasSteam, usePaginaDoCatalogo } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
+import { MeuProgresso } from './meu-progresso';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
 import './estilos.css';
 
@@ -30,17 +32,13 @@ function jogoDaPagina(caminho: string) {
   return trecho.includes('/') ? '' : trecho;
 }
 
-function linkDeVoltaDoJogo(caminho: string) {
-  const consulta = new URLSearchParams(caminho.split('?')[1]);
-  return consulta.get('origem') === 'guias' ? caminhoDosGuias : caminhoDoCatalogo;
-}
-
 function Aplicativo() {
   const [catalogo, definirCatalogo] = useState<EstadoCatalogo>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
   const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
   const paginaGuias = caminho === caminhoDosGuias;
+  const paginaProgresso = caminho === caminhoDoMeuProgresso;
   const rotaOnline = lerRotaDoJogoOnline(caminho);
   const identificadorOnline = rotaOnline?.identificador;
   const [pagina, parametros] = caminho.split('?');
@@ -50,7 +48,7 @@ function Aplicativo() {
   const termoDoCaminho = buscaDoCatalogoNoCaminho(caminho);
   const paginaCatalogo = caminho === caminhoDoCatalogo || caminho === caminhoDoCatalogoFiltrado('todos') || termoDoCaminho !== undefined;
   const paginaCatalogoOnline = paginaCatalogo || paginaDoCatalogo;
-  const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline;
+  const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso;
   const identificadorJogo = jogoDaPagina(caminho);
   const paginaSteam = caminho === caminhoDaSteam;
   const paginaBackup = caminho === caminhoDoBackup;
@@ -63,7 +61,7 @@ function Aplicativo() {
   const [textoDoCatalogo, definirTextoDoCatalogo] = useState(termoDoCaminho ?? '');
   const [consulta, definirConsulta] = useState<{ termo: string; plataforma: number | null }>({ termo: termoDoCaminho ?? '', plataforma: null });
   const comFiltroOnline = Boolean(consulta.termo || consulta.plataforma);
-  const selecao = usePaginaDoCatalogo(paginaInicio || (paginaCatalogo && !comFiltroOnline) || paginaPiloto || paginaGuias);
+  const selecao = usePaginaDoCatalogo(paginaInicio || (paginaCatalogo && !comFiltroOnline) || paginaPiloto || paginaGuias || paginaProgresso);
   const busca = usePaginaDoCatalogo(paginaCatalogo && comFiltroOnline, consulta.termo, consulta.plataforma);
   const lista = comFiltroOnline ? busca : selecao;
   const [opcoesDosGuias, definirOpcoesDosGuias] = useState(opcoesIniciaisDosGuias);
@@ -148,11 +146,11 @@ function Aplicativo() {
     } else if (paginaInicio) {
       if (caminho) tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
-    } else if (paginaCatalogoOnline || paginaGuias || paginaSteam || paginaBackup || paginaArmazenamento || catalogo.estado !== 'carregando') {
+    } else if (comNavegacaoLateral || paginaSteam || paginaBackup || paginaArmazenamento || catalogo.estado !== 'carregando') {
       tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [abriuSecao, catalogo.estado, caminho, paginaArmazenamento, paginaBackup, paginaCatalogo, paginaCatalogoOnline, paginaGuias, paginaInicio, paginaSteam]);
+  }, [abriuSecao, catalogo.estado, caminho, comNavegacaoLateral, paginaArmazenamento, paginaBackup, paginaCatalogo, paginaInicio, paginaSteam]);
 
   function recarregarCatalogo() {
     tituloPagina.current?.focus({ preventScroll: true });
@@ -268,6 +266,9 @@ function Aplicativo() {
     conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={definirOpcoesDosGuias}
       capaPublicada={jogosConhecidos.find(temConquistasSteam)?.id_capa ?? undefined}
       titulo={tituloPagina} aoRecarregarCatalogo={recarregarCatalogo} conquistasSteam={conquistasSteam} />;
+  } else if (paginaProgresso) {
+    conteudoPrincipal = <MeuProgresso key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
+      aoRecarregarCatalogo={recarregarCatalogo} conquistasSteam={conquistasSteam} jogoDoPiloto={jogosConhecidos.find(temConquistasSteam)} />;
   } else if (paginaSteam) {
     titulo = 'Integração Steam';
   } else if (paginaBackup) {
@@ -330,7 +331,7 @@ function Aplicativo() {
     <>
       <div className={comNavegacaoLateral ? 'estrutura-inicio' : undefined}>
         {comNavegacaoLateral ? (
-          <NavegacaoDoInicio pagina={paginaCatalogoOnline ? 'catalogo' : paginaGuias ? 'guias' : 'inicio'}
+          <NavegacaoDoInicio pagina={paginaProgresso ? 'progresso' : paginaCatalogoOnline ? 'catalogo' : paginaGuias ? 'guias' : 'inicio'}
             aoPular={() => (paginaInicio ? document.getElementById('busca-geral') : tituloPagina.current)?.focus()} />
         ) : (
           <header className="cabecalho">
@@ -354,13 +355,13 @@ function Aplicativo() {
         )}
 
         <main className={paginaPiloto ? 'pagina-inicio pagina-ficha' : paginaCatalogoOnline ? 'pagina-inicio pagina-catalogo-online'
-          : paginaGuias ? 'pagina-inicio pagina-guias' : paginaInicio ? 'pagina-inicio' : 'largura pagina'}>
+          : paginaGuias ? 'pagina-inicio pagina-guias' : paginaInicio || paginaProgresso ? 'pagina-inicio' : 'largura pagina'}>
           {(paginaDeJogo || paginaSteam || paginaBackup || paginaArmazenamento) && (
             <a className="voltar-catalogo" href={caminhoDeVolta}>
-              {caminhoDeVolta === caminhoDosGuias ? '← Voltar aos guias' : '← Voltar ao catálogo'}
+              {textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
           )}
-          {!paginaGuias && !paginaDoCatalogo && (
+          {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>{titulo}</h1>
           )}
           {!paginaSteam && !paginaBackup && aviso?.identificadorJogo === identificadorJogo && (
