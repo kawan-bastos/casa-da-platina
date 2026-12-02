@@ -118,9 +118,10 @@
 .ficha-atalho small { display: block; margin-top: 0.2rem; color: var(--texto-inicio); }
 .ficha-atalho > svg:last-child { color: var(--ciano-inicio); }
 .atalho-checklist-ficha { padding-block: 0.85rem; margin-bottom: 1.125rem; }
+.atalho-checklist-ficha small { margin: 0 0 0.2rem; }
 .atalho-checklist-ficha strong { font-size: 1.125rem; }
 
-.icone-ficha-atalho, .seta-ficha-atalho {
+.icone-ficha-atalho {
   display: grid;
   place-items: center;
   width: 3.55rem;
@@ -133,7 +134,17 @@
 
 .atalho-checklist-ficha .icone-ficha-atalho { width: 5rem; height: 3.85rem; }
 .atalho-checklist-ficha .icone-ficha-atalho svg { width: 2.3rem; height: 2.3rem; }
-.seta-ficha-atalho { width: 2.55rem; height: 2.45rem; color: var(--ciano-inicio); }
+.acao-checklist-ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #385a70;
+  border-radius: 0.5rem;
+  color: var(--ciano-inicio);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
 
 .lateral-ficha { grid-area: lateral; display: grid; gap: 1rem; margin-top: 1.25rem; }
 .lateral-ficha .painel-ficha { padding: 1rem; background: #101e28; }
@@ -196,5 +207,7 @@
   .abas-ficha a { flex: 1 1 auto; justify-content: center; }
   .abas-ficha svg { width: 1rem; height: 1rem; }
   .ficha-atalho { gap: 0.65rem; padding-inline: 0.75rem; }
+  .atalho-checklist-ficha { grid-template-columns: auto minmax(0, 1fr); }
   .atalho-checklist-ficha .icone-ficha-atalho { width: 3.25rem; height: 3.25rem; }
+  .acao-checklist-ficha { grid-column: 2; justify-self: start; }
 }

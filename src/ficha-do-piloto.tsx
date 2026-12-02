@@ -96,9 +96,9 @@ export function FichaDoPiloto({ jogo, titulo, caminho, caminhoDeVolta, destino, 
         <div className="conteudo-ficha">
           {secao === 'geral' && (
             <a className="ficha-atalho atalho-checklist-ficha" href={checklist}>
-              <span className="icone-ficha-atalho"><Icone nome="cartas" /></span>
-              <span><strong>{etapaEmDestaque.titulo}</strong><small>Checklist de coleta</small></span>
-              <span className="seta-ficha-atalho"><Icone nome="avancar" /></span>
+              <span className="icone-ficha-atalho"><Icone nome="lista" /></span>
+              <span><small>Checklist do guia</small><strong>{etapaEmDestaque.titulo}</strong></span>
+              <span className="acao-checklist-ficha">Abrir checklist <Icone nome="avancar" /></span>
             </a>
           )}
           {secao === 'guia' && (pacoteInstalado || (

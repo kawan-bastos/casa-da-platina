@@ -140,12 +140,15 @@
 .lista-conquistas-steam h3 { font-size: 1rem; }
 .lista-conquistas-steam p, .conquistas-protegidas > span:last-child { font-size: 0.875rem; }
 .conquistas-protegidas > span:last-child { color: var(--texto-inicio); }
-.lista-conquistas-steam .icone-ficha-atalho { width: 3.5rem; height: 3.5rem; }
+.lista-conquistas-steam .icone-ficha-atalho,
+.lista-previa-steam .icone-conquista-steam { width: 3.5rem; height: 3.5rem; }
+.icone-conquista-steam { position: relative; overflow: hidden; }
 .icone-conquista-steam img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 0.48rem;
   object-fit: contain;
 }
 
@@ -177,7 +180,9 @@
 
 @media (max-width: 36rem) {
   .lista-conquistas-steam li { grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.75rem; padding-inline: 0.75rem; }
-  .lista-conquistas-steam .icone-ficha-atalho { grid-row: span 2; width: 3rem; height: 3rem; }
+  .lista-conquistas-steam .icone-ficha-atalho { grid-row: span 2; }
+  .lista-conquistas-steam .icone-ficha-atalho,
+  .lista-previa-steam .icone-conquista-steam { width: 3rem; height: 3rem; }
   .lista-conquistas-steam label,
   .conquistas-protegidas > span:last-child { grid-column: 2; }
 }
