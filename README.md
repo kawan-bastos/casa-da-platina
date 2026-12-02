@@ -339,7 +339,7 @@ O primeiro comando instala a versão do pnpm indicada em `package.json`. O segun
 pnpm.cmd tauri dev
 ```
 
-O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. Confira se aparece o **Início** e se **Catálogo de jogos** abre a lista de pacotes locais. Para encerrar a execução, feche a janela ou pressione `Ctrl+C` no terminal.
+O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. O guia incluído na compilação e os pacotes instalados ficam disponíveis localmente. Para conferir o catálogo online e as conquistas de The Witcher 3, inicie os dois serviços de desenvolvimento e use um perfil Windows de teste. Para encerrar a execução, feche a janela ou pressione `Ctrl+C` no terminal. [Roteiro de validação da v0.7.0](docs/ux-v0.7.0.md#validação-com-dados-reais)
 
 ### Executar os testes
 

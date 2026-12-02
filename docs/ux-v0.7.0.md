@@ -116,23 +116,7 @@ A busca deve reconhecer **The Witcher 3: Wild Hunt** e preferir o resultado Rema
 
 #### Testar o serviço no Windows
 
-Na raiz do projeto, abra um PowerShell para o serviço local. Informe as credenciais da aplicação Twitch pelos prompts. O serviço escuta em `127.0.0.1:47831` e utiliza o token somente em memória.
-
-```powershell
-$env:CASA_DA_PLATINA_IGDB_CLIENTE = Read-Host 'Client ID da aplicação Twitch'
-$segredoIgdb = Read-Host 'Client Secret da aplicação Twitch' -AsSecureString
-$env:CASA_DA_PLATINA_IGDB_SEGREDO = [pscredential]::new('igdb', $segredoIgdb).GetNetworkCredential().Password
-try {
-    node .\proxy-igdb\iniciar.mjs
-} finally {
-    Remove-Item Env:CASA_DA_PLATINA_IGDB_CLIENTE, Env:CASA_DA_PLATINA_IGDB_SEGREDO -ErrorAction SilentlyContinue
-    $segredoIgdb.Dispose()
-}
-```
-
-Para testar capas autorizadas para seu uso, defina `$env:CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS = '1'` no terminal do serviço antes de iniciá-lo. Por padrão a página abre com os metadados do jogo.
-
-Em outro PowerShell, na raiz do projeto, execute `pnpm.cmd tauri dev`. Confira o destaque no **Início** e abra **Catálogo de jogos** para ver a seleção e carregar mais jogos. Digite `The Witcher 3` e pressione Enter ou use **Buscar**. As buscas pelo nome do piloto consultam o registro de slug `the-witcher-3-wild-hunt-remastered`. A página mostra Steam e AppID `292030` quando o registro informa Windows e uma referência compatível. Use **Voltar ao catálogo** para retornar à busca. Os resultados e as imagens ficam em memória, e a seção **Disponíveis neste dispositivo** permite abrir jogos instalados.
+O [roteiro de validação com dados reais](#validação-com-dados-reais) reúne os comandos para iniciar o serviço do Catálogo e testar a seleção, a busca e os detalhes. O serviço local escuta em `127.0.0.1:47831` e usa o token somente em memória.
 
 Na revisão com IGDB simulada, o executável Windows abriu a edição Remastered para PC e preservou a consulta ao voltar. A janela também mostrou carregamento, ausência de resultados, falha do provedor e modo offline, com acesso ao jogo instalado durante a desconexão simulada. A consulta direta a `/v4/games` retornou HTTP `401` sem credenciais. A seleção do registro real, a associação com a Steam e a capa do catálogo dependem de uma consulta autenticada e, no caso da capa, da autorização de uso aplicável.
 
@@ -234,3 +218,112 @@ Em uma amostra adicional com o processo de The Witcher 3 aberto (DirectX 12), a 
 ### Pendências para distribuição
 
 Faltam a validação autenticada da IGDB e da Steam e a confirmação das duas origens HTTPS que o executável do jogador usará. A identidade e a versão do instalador desta revisão são próprias do teste local. A marcação da v0.7.0 no roteiro de versões permanece aberta.
+
+### Validação com dados reais
+
+O Início preenche a seleção editorial com jogos retornados pelo serviço da IGDB. O mesmo catálogo carrega páginas adicionais e busca por título ou plataforma. A associação do piloto usa a edição Remastered para Windows e a referência Steam `292030`. O guia incluído na compilação abre nessa página e salva seu checklist separadamente das conquistas Steam. Após reiniciar offline, o guia, os pacotes instalados e o progresso local continuam disponíveis. O catálogo online, as capas e a lista de conquistas precisam carregar em uma sessão conectada.
+
+#### Preparar os serviços locais
+
+Execute os comandos em terminais separados, na raiz do projeto. A IGDB usa o Client ID e o Client Secret de uma aplicação Twitch do tipo **Confidential**. A operação `GetSchemaForGame` usa uma chave de usuário da Steam Web API associada à aplicação. Os segredos são inseridos nos prompts protegidos dos serviços. Para revisar capas, habilite `CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS` somente se o uso estiver autorizado. [Credenciais da IGDB](https://api-docs.igdb.com/#account-creation) · [Registro de chave Steam](https://steamcommunity.com/dev/apikey) · [Método GetSchemaForGame](https://partner.steamgames.com/doc/webapi/ISteamUserStats#GetSchemaForGame)
+
+1. Na Twitch, tenha a autenticação em dois fatores ativa. No console de desenvolvedores, registre a Casa da Platina, selecione **Confidential** e informe `http://localhost` como URL de redirecionamento para o teste local. Abra **Manage**, anote o Client ID e use **New Secret** para gerar o segredo da nova aplicação. [Console da Twitch](https://dev.twitch.tv/console/apps) · [Registro de uma aplicação](https://dev.twitch.tv/docs/authentication/register-app/)
+2. Na Steam, entre na página de registro da Web API e solicite uma chave de usuário associada à Casa da Platina. A Valve pede um domínio para associar à chave. [Registro na Comunidade Steam](https://steamcommunity.com/dev/apikey) · [Tipos de chave Steam](https://partner.steamgames.com/doc/webapi_overview/auth#user-keys)
+
+Se houver um simulador nas portas `47831` ou `8787`, encerre-o pelo terminal em que foi iniciado.
+
+No terminal do Catálogo, inicie o serviço em `127.0.0.1:47831`.
+
+```powershell
+$segredo = Read-Host 'Client Secret da aplicação Twitch' -AsSecureString
+try {
+    $env:CASA_DA_PLATINA_IGDB_CLIENTE = Read-Host 'Client ID da aplicação Twitch'
+    $env:CASA_DA_PLATINA_IGDB_SEGREDO = [pscredential]::new('igdb', $segredo).GetNetworkCredential().Password
+    node .\proxy-igdb\iniciar.mjs
+} finally {
+    Remove-Item Env:CASA_DA_PLATINA_IGDB_CLIENTE, Env:CASA_DA_PLATINA_IGDB_SEGREDO -ErrorAction SilentlyContinue
+    $segredo.Dispose()
+}
+```
+
+No terminal da Steam, inicie o serviço em `127.0.0.1:8787`.
+
+```powershell
+$chave = Read-Host 'Chave da Steam Web API da aplicação' -AsSecureString
+try {
+    $env:CASA_DA_PLATINA_STEAM_CHAVE = [pscredential]::new('steam', $chave).GetNetworkCredential().Password
+    node .\proxy-steam\iniciar.mjs
+} finally {
+    Remove-Item Env:CASA_DA_PLATINA_STEAM_CHAVE -ErrorAction SilentlyContinue
+    $chave.Dispose()
+}
+```
+
+#### Conferir os serviços e abrir um perfil limpo
+
+Em um terceiro terminal, confira as respostas dos serviços. O resultado esperado é uma seleção inicial com jogos, a mesma edição de The Witcher 3 no Início e na busca, e uma lista Steam com títulos. A verificação usa apenas AppID, sem vínculo de perfil.
+
+```powershell
+$catalogo = 'http://127.0.0.1:47831'
+$steam = 'http://127.0.0.1:8787'
+$inicio = Invoke-RestMethod "$catalogo/v1/catalogo" -Method Post -ContentType 'application/json' `
+    -Body '{"termo":"","plataforma":null,"pagina":0}'
+$busca = Invoke-RestMethod "$catalogo/v1/catalogo" -Method Post -ContentType 'application/json' `
+    -Body '{"termo":"The Witcher 3","plataforma":6,"pagina":0}'
+$selecaoDoPiloto = @($inicio.jogos | Where-Object { $_.slug -eq 'the-witcher-3-wild-hunt-remastered' })
+$piloto = @($busca.jogos | Where-Object { $_.slug -eq 'the-witcher-3-wild-hunt-remastered' })
+if ($selecaoDoPiloto.Count -ne 1 -or $piloto.Count -ne 1 -or
+    $piloto[0].id_aplicativo_steam -ne 292030 -or $selecaoDoPiloto[0].id_aplicativo_steam -ne 292030 -or
+    $selecaoDoPiloto[0].identificador -ne $piloto[0].identificador) {
+    throw 'O Início e a busca precisam identificar a mesma edição Remastered na Steam para Windows.'
+}
+$definicoes = Invoke-RestMethod "$steam/v1/definicoes-conquistas" -Method Post -ContentType 'application/json' `
+    -Body '{"idAplicativo":292030}'
+if (!($definicoes.dados | Where-Object { $_.titulo })) {
+    throw 'A Steam precisa retornar definições com título para o piloto.'
+}
+[pscustomobject]@{
+    JogosNoInicio = @($inicio.jogos).Count
+    IdIGDBDoPiloto = $piloto[0].identificador
+    AppIDSteam = $piloto[0].id_aplicativo_steam
+    Conquistas = @($definicoes.dados).Count
+}
+```
+
+Prepare as dependências conforme o README. Use um identificador de teste exclusivo para abrir a janela sem importar pacotes ou progresso de outro perfil. Use o mesmo arquivo de configuração ao reabrir para conferir a persistência.
+
+```powershell
+pnpm.cmd install --frozen-lockfile
+$configuracao = Join-Path $env:TEMP "casa-da-platina-validacao-$PID.json"
+@{ productName = 'Casa da Platina Revisao'; version = '0.7.0'; identifier = "com.casadaplatina.teste.validacao$PID" } |
+    ConvertTo-Json | Set-Content -LiteralPath $configuracao -Encoding ASCII
+$env:CASA_DA_PLATINA_CATALOGO_URL = $catalogo
+$env:CASA_DA_PLATINA_STEAM_URL_PROXY = $steam
+pnpm.cmd tauri dev --config $configuracao
+```
+
+1. Abra **Início** e confirme que os jogos aparecem sem digitar uma busca. Abra The Witcher 3 pelo destaque, pelo Catálogo e pela busca. Confira que os três caminhos abrem a página `#/jogos/steam/292030`.
+2. Em **Conquistas Steam**, confira títulos e descrições reais, marque uma conquista visível e busque pelo título no Início. Em **Guias em destaque**, abra a seção de Gwent, salve a etapa e marque um item do checklist.
+3. Abra Portal 2 pelo Catálogo e confirme **Guia ainda indisponível**. Feche o aplicativo, encerre os dois serviços com `Ctrl+C` e abra novamente com o mesmo arquivo de configuração. O Início deve retomar o guia e o checklist. Ao restaurar os serviços, confira a marcação Steam depois que a lista recarregar.
+
+#### Rodar os testes e compilar a revisão
+
+```powershell
+node --test .\testes\*.test.mjs
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo test --manifest-path src-tauri/Cargo.toml --locked
+pnpm.cmd tauri build --config $configuracao -- --locked
+```
+
+O instalador local usa os endereços definidos no terminal da compilação. Para testar a distribuição, compile com as origens HTTPS autorizadas e repita a primeira abertura em outro perfil Windows sem serviços locais nem configuração no processo do jogador.
+
+#### Histórico do piloto
+
+| Commit | Mudança |
+| --- | --- |
+| `23ea74b` | Define o catálogo automático como escopo da v0.7.0 |
+| `3099b97` | Preenche o Início e o Catálogo com jogos automaticamente |
+| `1d44578` | Ajusta o Início com arte de fundo, capas e progresso |
+| `55e4507` | Mostra conquistas Steam no piloto de The Witcher 3 |
+| `ccd843d` | Publica a primeira seção do guia de The Witcher 3 |
+| `23d1d53` | Prepara a revisão da v0.7.0 para o Windows |
