@@ -9,6 +9,8 @@ import './conquistas-steam.css';
 
 export type DefinicoesCarregadas = { jogo: DadosDoJogoOnline; dados: DefinicaoConquistaSteam[] };
 
+export const idTituloConquistasSteam = 'titulo-conquistas-steam';
+
 type EstadoDasDefinicoes =
   | { tipo: 'carregando'; jogo: DadosDoJogoOnline }
   | { tipo: 'erro'; jogo: DadosDoJogoOnline; mensagem: string }
@@ -19,8 +21,10 @@ function chaveDaConquista(identificador: string) {
   return 'steam-' + Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export function caminhoDaConquistaSteam(conquista: DefinicaoConquistaSteam) {
-  return caminhoDoPiloto + '?conquista-steam=' + chaveDaConquista(conquista.identificador);
+export function caminhoDasConquistasSteam({ conquista, origem }: { conquista?: DefinicaoConquistaSteam; origem?: 'guias' }) {
+  const consulta = new URLSearchParams({ 'conquista-steam': conquista ? chaveDaConquista(conquista.identificador) : '' });
+  if (origem) consulta.set('origem', origem);
+  return `${caminhoDoPiloto}?${consulta}`;
 }
 
 export function useDefinicoesSteam() {
@@ -55,6 +59,7 @@ type Propriedades = {
 
 export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conquistaSelecionada }: Propriedades) {
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
+  const titulo = useRef<HTMLHeadingElement>(null);
   const [revelarOcultas, definirRevelarOcultas] = useState(false);
   const [busca, definirBusca] = useState('');
   const dados = estado?.tipo === 'pronto' ? estado.dados : undefined;
@@ -75,16 +80,20 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
   }, [conectado, consultar, estado, jogo]);
 
   useEffect(() => {
+    if (conquistaSelecionada !== null) titulo.current?.focus();
+  }, [conquistaSelecionada]);
+
+  useEffect(() => {
     if (!dados || !conquistaSelecionada || !/^steam-(?:[0-9a-f]{2}){1,128}$/.test(conquistaSelecionada)) return;
     const quadro = requestAnimationFrame(() => document.getElementById(conquistaSelecionada)?.focus());
     return () => cancelAnimationFrame(quadro);
   }, [conquistaSelecionada, dados]);
 
   return (
-    <section className="painel definicoes-conquistas-steam" aria-labelledby="titulo-conquistas-steam">
+    <section className="painel definicoes-conquistas-steam" aria-labelledby={idTituloConquistasSteam}>
       <header className="cabecalho-conquistas-steam">
         <div>
-          <h2 id="titulo-conquistas-steam">Conquistas Steam</h2>
+          <h2 id={idTituloConquistasSteam} ref={titulo} tabIndex={-1}>Conquistas Steam</h2>
           <p>Marque suas conquistas. O progresso é salvo neste dispositivo.</p>
         </div>
         {progressoLido && dados && (

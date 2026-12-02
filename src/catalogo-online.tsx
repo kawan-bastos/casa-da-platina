@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref, type RefObject } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
+import { caminhoDasConquistasSteam, idTituloConquistasSteam } from './conquistas-steam';
 import { caminhoDaFicha, caminhoDoJogo, caminhoDosGuias } from './destinos-do-inicio';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
 import { Icone } from './inicio';
@@ -24,6 +25,7 @@ const plataformasDoFiltro = [
 ];
 
 type PropriedadesDaBusca = {
+  campo: RefObject<HTMLInputElement | null>;
   texto: string;
   aoEditar: (texto: string) => void;
   termoAplicado: string;
@@ -33,8 +35,7 @@ type PropriedadesDaBusca = {
   pacotes: Pacote[];
 };
 
-export function CatalogoOnline({ texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes }: PropriedadesDaBusca) {
-  const campo = useRef<HTMLInputElement>(null);
+export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes }: PropriedadesDaBusca) {
   const resultados = useRef<HTMLUListElement>(null);
   const novoCartao = useRef<number | null>(null);
   const { jogos, carregando, conectado, erro, temMais, tentarNovamente, carregarMais } = lista;
@@ -61,7 +62,7 @@ export function CatalogoOnline({ texto, aoEditar, termoAplicado, plataforma, aoB
     }
     window.addEventListener('keydown', focarBusca);
     return () => { window.removeEventListener('keydown', focarBusca); };
-  }, []);
+  }, [campo]);
 
   useEffect(() => {
     if (carregando || novoCartao.current === null || erro) return;
@@ -185,6 +186,7 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo, caminhoD
   const [consulta, definirConsulta] = useState<Consulta<JogoOnline> | null>(null);
   const [tentativa, definirTentativa] = useState(0);
   const jogo = encontrado ?? (consulta?.tipo === 'pronto' ? consulta.dados : undefined);
+  const origem = caminhoDeVolta === caminhoDosGuias ? 'guias' : undefined;
 
   useEffect(() => {
     if (encontrado || !conectado || identificador === undefined) return;
@@ -219,10 +221,22 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo, caminhoD
                 <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
                 {jogo.id_aplicativo_steam && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
               </dl>
-              {temConquistasSteam(jogo)
-                ? <a className="botao botao-principal" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro' },
-                  caminhoDeVolta === caminhoDosGuias ? 'guias' : undefined)}>Abrir seção do guia</a>
-                : <p>Guia ainda indisponível.</p>}
+              {temConquistasSteam(jogo) ? (
+                <div className="acoes-jogo-online">
+                  <a className="botao botao-principal" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro' }, origem)}>
+                    Abrir guia de platina
+                  </a>
+                  <a className="botao botao-secundario" href={caminhoDasConquistasSteam({ origem })}
+                    onClick={(evento) => {
+                      if (evento.currentTarget.hash !== window.location.hash
+                        || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+                      evento.preventDefault();
+                      document.getElementById(idTituloConquistasSteam)?.focus();
+                    }}>
+                    Ver conquistas Steam
+                  </a>
+                </div>
+              ) : <p>Guia ainda indisponível.</p>}
               <section className="fonte-catalogo-online" aria-labelledby="fontes-jogo-online">
                 <h2 id="fontes-jogo-online">Fontes</h2>
                 <a href={jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/'}

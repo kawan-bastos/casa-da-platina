@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
-import { caminhoDaConquistaSteam, type DefinicoesCarregadas } from './conquistas-steam';
+import { caminhoDasConquistasSteam, type DefinicoesCarregadas } from './conquistas-steam';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ObjetivoPendente, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio,
   caminhoDoProgressoInicial, type DestinoDoJogo } from './destinos-do-inicio';
@@ -165,7 +165,7 @@ export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false, c
               })}
               {conquistasSteam && conquistasEncontradas.slice(0, Math.max(0, limiteDaBusca - encontrados.length)).map((conquista) => (
                 <li key={conquista.identificador}>
-                  <a href={caminhoDaConquistaSteam(conquista)}>
+                  <a href={caminhoDasConquistasSteam({ conquista })}>
                     <span><strong>{conquista.titulo}</strong><small>{conquistasSteam.jogo.titulo}</small></span>
                     <span className="tipo-busca-inicio">Conquista Steam</span>
                   </a>

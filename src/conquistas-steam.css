@@ -73,6 +73,7 @@
   font-size: 1rem;
 }
 
+#titulo-conquistas-steam:focus,
 .lista-conquistas-steam li:focus {
   outline: 2px solid var(--foco-inicio);
   outline-offset: 3px;
