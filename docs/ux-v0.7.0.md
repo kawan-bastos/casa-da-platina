@@ -92,7 +92,7 @@ Os resultados usam `#/jogos/igdb/<id>`. Os links `#/catalogo/igdb/<id>` do prot�
 
 O endereço é definido durante a compilação pela variável `CASA_DA_PLATINA_CATALOGO_URL`. Em desenvolvimento o padrão é `http://127.0.0.1:47831`. Uma revisão local compilada pode indicar o endereço do simulador. A compilação para distribuição depende de um endereço HTTPS acessível e da configuração privada do serviço. O cliente aceita somente uma origem HTTP de loopback ou uma origem HTTPS validada e consulta rotas fixas. As credenciais ficam no serviço.
 
-Na revisão nativa com respostas simuladas e perfil sem pacotes, seis jogos apareceram automaticamente. O destaque, a navegação e a busca abriram o mesmo endereço de The Witcher 3. A revisão navegou por mais duas páginas, aplicou filtros de plataforma, verificou o foco após carregar jogos e conferiu os estados vazio, de falha e offline. Início e Catálogo ficaram sem rolagem horizontal na janela de 1.340 × 792 e na largura emulada de 620. Com um pacote de teste compatível, a página exibiu o guia salvo sem duplicar o título no Catálogo. Após reabrir sem conexão, o link local manteve as marcações, a etapa e a preferência de spoilers. O registro real e o serviço de distribuição seguem pendentes de verificação autenticada.
+Na revisão nativa com respostas simuladas e perfil sem pacotes, seis jogos apareceram automaticamente. O destaque, a navegação e a busca abriram o mesmo endereço de The Witcher 3. A revisão navegou por mais duas páginas, aplicou filtros de plataforma, verificou o foco após carregar jogos e conferiu os estados vazio, de falha e offline. Início e Catálogo ficaram sem rolagem horizontal na janela de 1.340 × 792 e na largura emulada de 620. Com um pacote de teste compatível, a página exibiu o guia salvo sem duplicar o título no Catálogo. Após reabrir sem conexão, o link local manteve as marcações, a etapa e a preferência de spoilers. [Validação com os provedores reais](#validação-autenticada-local)
 
 ## Piloto do Catálogo com The Witcher 3
 
@@ -124,10 +124,10 @@ A prévia local dos detalhes usa a arte publicada pela CD PROJEKT RED no anúnci
 
 ### Conquistas Steam
 
-- `ISteamUserStats/GetSchemaForGame/v2` recebe AppID e chave da aplicação, com idioma opcional. É o caminho documentado para as definições sem SteamID do jogador. A validação autenticada deve confirmar se a chave disponível no host público retorna títulos, descrições e identificadores estáveis do AppID `292030`, inclusive como trata definições ocultas. As definições ficam separadas da marcação manual e dos desbloqueios importados. [Métodos Steamworks](https://partner.steamgames.com/doc/webapi/isteamuserstats#GetSchemaForGame) · [Hosts e tipos de chave](https://partner.steamgames.com/doc/webapi_overview#addresses)
+- `ISteamUserStats/GetSchemaForGame/v2` recebe AppID e chave da aplicação, com idioma opcional. É o caminho documentado para as definições sem SteamID do jogador. As definições ficam separadas da marcação manual e dos desbloqueios importados. [Métodos Steamworks](https://partner.steamgames.com/doc/webapi/isteamuserstats#GetSchemaForGame) · [Hosts e tipos de chave](https://partner.steamgames.com/doc/webapi_overview#addresses)
 - Abra The Witcher 3 Remastered pelo Início ou pelo Catálogo com a edição Steam para PC confirmada. A seção **Conquistas Steam** consulta as definições pelo proxy configurado em `CASA_DA_PLATINA_STEAM_URL_PROXY`, sem exigir vínculo de perfil. A busca pelo nome ou pela descrição fica na seção. Depois do primeiro carregamento, a busca geral do Início e dos Guias encontra os títulos públicos e abre a conquista na página do jogo. A opção **Revelar conquistas ocultas** vale na seção durante a visita.
 - Cada marcação manual usa o AppID e uma representação hexadecimal do identificador Steam original em `progresso.sqlite`. As definições permanecem em memória durante a sessão. Depois de abrir a lista, é possível marcar offline. Ao reiniciar, a lista precisa de conexão para carregar e exibir as marcações salvas. A importação do perfil continua usando `GetPlayerAchievements/v1` e `steam.sqlite`. [Contrato do proxy](../proxy-steam/README.md#contrato-http) · [Termos da Steam Web API](https://steamcommunity.com/dev/apiterms)
-- A prévia Windows, em perfil isolado e com respostas simuladas, confirmou marcação pelo teclado e offline, persistência após fechar e reabrir, busca sem revelar spoilers, recuperação após falha e preservação do progresso quando a lista vem vazia. Portal 2 abriu sem a seção de conquistas do piloto. A consulta autenticada à Steam permanece pendente.
+- A prévia Windows, em perfil isolado e com respostas simuladas, confirmou marcação pelo teclado e offline, persistência após fechar e reabrir, busca sem revelar spoilers, recuperação após falha e preservação do progresso quando a lista vem vazia. Portal 2 abriu sem a seção de conquistas do piloto.
 
 ### Sondagens ao vivo
 
@@ -141,7 +141,15 @@ Requisições feitas com `fetch` do Node.js, por HTTPS e sem chave, token ou Ste
 | `GET https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid=292030&l=brazilian` | HTTP `400` sem chave. A documentação exige chave e o processo de teste estava sem `CASA_DA_PLATINA_STEAM_CHAVE`. A resposta com a chave registrada para a aplicação permanece pendente. |
 | `GET https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=292030` | HTTP `200`. A resposta trouxe 78 entradas agregadas com `name` e `percent` na amostra inspecionada. Esse retorno serve para confirmar estatísticas públicas e deixa títulos localizados, descrições e desbloqueios individuais para as respectivas fontes. |
 
-O serviço HTTPS da versão do jogador ainda precisa ser definido e testado em um perfil limpo. Os testes simulados permitem revisar o fluxo enquanto a configuração autorizada do serviço e a validação ao vivo estiverem pendentes.
+### Validação autenticada local
+
+No reteste autenticado do Catálogo, a seleção trouxe os seis jogos, e a busca com filtro **PC (Windows)** encontrou The Witcher 3 Remastered (IGDB `415005`, Steam `292030`) e Portal 2 (IGDB `72`).
+
+A chamada autenticada à Steam respondeu HTTP `200` com 78 conquistas em `game.availableGameStats.achievements`. Como o retorno veio sem `gameName`, a leitura do aplicativo descartava a lista. Com a correção, o proxy retornou 78 títulos, 52 descrições e 26 conquistas ocultas. [Método GetSchemaForGame](https://partner.steamgames.com/doc/webapi/ISteamUserStats#GetSchemaForGame)
+
+Na compilação Windows ligada aos serviços locais autenticados, The Witcher 3 abriu pelo Início e pela busca com filtro de Windows. A lista mostrou 52 conquistas com o modo sem revelações e incluiu **Passou no Teste**. A busca geral encontrou a conquista e focou sua linha. A marcação manual e um item do guia persistiram separadamente após recarregar a janela. Portal 2 exibiu **Guia ainda indisponível**. O perfil estava sem pacotes instalados e sem conta Steam vinculada. A consulta de capas permaneceu desativada nessa rodada.
+
+O serviço HTTPS da versão do jogador ainda precisa ser definido e testado em um perfil limpo.
 
 ### Guia curto e comportamento local
 
@@ -217,7 +225,7 @@ Em uma amostra adicional com o processo de The Witcher 3 aberto (DirectX 12), a 
 
 ### Pendências para distribuição
 
-Faltam a validação autenticada da IGDB e da Steam e a confirmação das duas origens HTTPS que o executável do jogador usará. A identidade e a versão do instalador desta revisão são próprias do teste local. A marcação da v0.7.0 no roteiro de versões permanece aberta.
+O Catálogo e as conquistas passaram na validação autenticada local. Para distribuição, faltam as duas origens HTTPS que o executável do jogador usará e a verificação em um perfil limpo ligado a esses serviços. A identidade e a versão do instalador desta revisão são próprias do teste local. A marcação da v0.7.0 no roteiro de versões permanece aberta.
 
 ### Validação com dados reais
 

@@ -111,11 +111,14 @@ function lerConquistas(retorno, idSteam64) {
 
 function lerDefinicoes(retorno) {
   const jogo = retorno?.game;
-  if (!jogo || typeof jogo.gameName !== 'string' || !jogo.gameName.trim()) {
+  if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) {
     throw new ErroSteam('definicoes_indisponiveis');
   }
   const estatisticas = jogo.availableGameStats;
-  if (estatisticas == null) return [];
+  if (estatisticas == null) {
+    if (typeof jogo.gameName === 'string' && jogo.gameName.trim()) return [];
+    throw new ErroSteam('definicoes_indisponiveis');
+  }
   if (typeof estatisticas !== 'object' || Array.isArray(estatisticas)) throw new ErroSteam('resposta_invalida');
   const conquistas = estatisticas.achievements ?? [];
   if (!Array.isArray(conquistas) || conquistas.length > 1000) throw new ErroSteam('resposta_invalida');

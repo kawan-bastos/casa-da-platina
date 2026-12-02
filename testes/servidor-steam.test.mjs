@@ -20,7 +20,7 @@ function respostaSteam(endereco) {
       return Response.json({ playerstats: { success: true, achievements: [{ apiname: 'TESTE', achieved: 1, unlocktime: 42 }] } });
     case '/ISteamUserStats/GetSchemaForGame/v2/':
       assert.deepEqual(Object.fromEntries(endereco.searchParams), { appid: '292030', l: 'brazilian' });
-      return Response.json({ game: { gameName: 'Jogo de teste', availableGameStats: { achievements: [
+      return Response.json({ game: { availableGameStats: { achievements: [
         { name: 'Teste.Um', displayName: 'Nome público', description: 'Descrição pública', hidden: 0, achieved: 1 },
         { name: 'TESTE.UM', displayName: 'Nome oculto', hidden: 1, icon: 'https://exemplo.test/fonte' },
       ] } } });
@@ -121,6 +121,7 @@ testar('distingue lista vazia, definições indisponíveis e resposta com identi
   const respostas = [
     Response.json({ game: { gameName: 'Jogo de teste' } }),
     new Response(null, { status: 400 }),
+    Response.json({ game: {} }),
     Response.json({ game: { gameName: 'Jogo de teste', availableGameStats: { achievements: [conquista, conquista] } } }),
   ];
   const { enviar } = await abrirProxy(contexto, { responder: () => respostas.shift() });
@@ -128,6 +129,7 @@ testar('distingue lista vazia, definições indisponíveis e resposta com identi
   const vazia = await consultar();
   assert.equal(vazia.status, 200);
   assert.deepEqual(await vazia.json(), { dados: [] });
+  await verificarErro(await consultar(), 422, 'definicoes_indisponiveis');
   await verificarErro(await consultar(), 422, 'definicoes_indisponiveis');
   await verificarErro(await consultar(), 502, 'resposta_invalida');
 });
