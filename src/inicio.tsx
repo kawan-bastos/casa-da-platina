@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
-import { buscarNoInicio } from './busca';
+import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
+import { caminhoDaConquistaSteam, type DefinicoesCarregadas } from './conquistas-steam';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ObjetivoPendente, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoJogo,
   caminhoDoProgressoInicial, type DestinoDoJogo } from './destinos-do-inicio';
@@ -94,16 +95,21 @@ export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () 
   );
 }
 
-export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false }: {
+export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false, conquistasSteam }: {
   pacotes: Pacote[];
   podeBuscar: boolean;
   buscarNoCatalogo?: boolean;
+  conquistasSteam?: DefinicoesCarregadas;
 }) {
   const [texto, definirTexto] = useState('');
   const campo = useRef<HTMLInputElement>(null);
   const resultados = useRef<HTMLUListElement>(null);
   const buscando = Boolean(texto.trim()) && podeBuscar;
   const encontrados = useMemo(() => buscarNoInicio(pacotes, texto), [pacotes, texto]);
+  const termo = normalizarTextoDeBusca(texto);
+  const conquistasEncontradas = termo && conquistasSteam ? conquistasSteam.dados.filter(({ oculta, titulo }) =>
+    !oculta && titulo && normalizarTextoDeBusca(titulo).includes(termo)) : [];
+  const total = encontrados.length + conquistasEncontradas.length;
   const oferecerCatalogo = buscarNoCatalogo && texto.trim().length >= 2;
 
   useEffect(() => {
@@ -137,11 +143,11 @@ export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false }:
       </form>
       {buscando && (
         <div className="resultados-busca-inicio">
-          {(encontrados.length > 0 || !oferecerCatalogo) && (
-            <p role="status">{encontrados.length === 0 ? 'Nenhum resultado local.' : encontrados.length === 1
-              ? '1 resultado local' : `${encontrados.length} resultados locais`}</p>
+          {(total > 0 || !oferecerCatalogo) && (
+            <p role="status">{total === 0 ? 'Nenhum resultado nesta busca.' : total === 1
+              ? '1 resultado' : `${total} resultados`}</p>
           )}
-          {(encontrados.length > 0 || oferecerCatalogo) && (
+          {(total > 0 || oferecerCatalogo) && (
             <ul ref={resultados}>
               {encontrados.slice(0, limiteDaBusca).map((resultado) => {
                 const { tipo, titulo, jogo } = resultado;
@@ -156,10 +162,18 @@ export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false }:
                   </li>
                 );
               })}
+              {conquistasSteam && conquistasEncontradas.slice(0, Math.max(0, limiteDaBusca - encontrados.length)).map((conquista) => (
+                <li key={conquista.identificador}>
+                  <a href={caminhoDaConquistaSteam(conquistasSteam.jogo, conquista)}>
+                    <span><strong>{conquista.titulo}</strong><small>{conquistasSteam.jogo.titulo}</small></span>
+                    <span className="tipo-busca-inicio">Conquista Steam</span>
+                  </a>
+                </li>
+              ))}
               {oferecerCatalogo && <li><a href={caminhoDoCatalogoComBusca(texto)}>Buscar no catálogo <Icone nome="avancar" /></a></li>}
             </ul>
           )}
-          {encontrados.length > limiteDaBusca && <p>Digite mais letras para encontrar um resultado específico.</p>}
+          {total > limiteDaBusca && <p>Digite mais letras para encontrar um resultado específico.</p>}
         </div>
       )}
     </div>
@@ -209,9 +223,10 @@ type Propriedades = {
   catalogo: EstadoCatalogo;
   selecao: ReturnType<typeof usePaginaDoCatalogo>;
   aoRecarregar: () => void;
+  conquistasSteam?: DefinicoesCarregadas;
 };
 
-export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
+export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : pacotesVazios;
   const ordenados = useMemo(() => [...pacotes].sort((primeiro, segundo) => ordemDeTitulos.compare(primeiro.jogo.titulo, segundo.jogo.titulo)), [pacotes]);
   const guias = useMemo(() => ordenados.filter(({ guia }) => guia), [ordenados]);
@@ -239,7 +254,8 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   return (
     <>
       <div className="barra-inicio">
-        <BuscaDoInicio pacotes={ordenados} podeBuscar={conectado || pacotesCarregados} buscarNoCatalogo={conectado} />
+        <BuscaDoInicio pacotes={ordenados} podeBuscar={conectado || pacotesCarregados || Boolean(conquistasSteam)}
+          buscarNoCatalogo={conectado} conquistasSteam={conquistasSteam} />
       </div>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os conteúdos instalados e o progresso local continuam disponíveis.</p>}
       <div className="grade-inicio">

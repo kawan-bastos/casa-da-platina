@@ -2,6 +2,7 @@ const ORIGEM_STEAM = 'https://api.steampowered.com';
 const LIMITE_BYTES_RESPOSTA = 8 * 1024 * 1024;
 const TEMPO_LIMITE_MS = 8_000;
 const MAIOR_UINT32 = 0xffffffff;
+const APPID_DO_PILOTO = 292030;
 // Base do SteamID64 de perfis individuais do universo público na instância padrão.
 const BASE_ID_STEAM64 = 76561197960265728n;
 const RESULTADO_SEM_CORRESPONDENCIA = 42;
@@ -12,6 +13,7 @@ const mensagens = {
   perfil_nao_encontrado: 'A Steam não encontrou um perfil para essa URL.',
   credencial_indisponivel: 'O servidor não está autorizado a consultar a Steam.',
   dados_indisponiveis: 'A Steam não disponibilizou esses dados. Confira se o perfil e os detalhes de jogos estão públicos.',
+  definicoes_indisponiveis: 'A Steam não disponibilizou as definições de conquistas deste jogo.',
   limite_proxy: 'O serviço de integração Steam está recebendo muitas consultas. Aguarde para tentar novamente.',
   limite_requisicoes: 'A Steam limitou as consultas. Aguarde para tentar novamente.',
   servico_indisponivel: 'Não foi possível consultar a Steam agora. Tente novamente mais tarde.',
@@ -104,6 +106,31 @@ function lerConquistas(retorno, idSteam64) {
     }
     identificadores.add(identificador);
     return { identificador, concluida: estado === 1, nome: lerNome(conquista.name) };
+  });
+}
+
+function lerDefinicoes(retorno) {
+  const jogo = retorno?.game;
+  if (!jogo || typeof jogo.gameName !== 'string' || !jogo.gameName.trim()) {
+    throw new ErroSteam('definicoes_indisponiveis');
+  }
+  const estatisticas = jogo.availableGameStats;
+  if (estatisticas == null) return [];
+  if (typeof estatisticas !== 'object' || Array.isArray(estatisticas)) throw new ErroSteam('resposta_invalida');
+  const conquistas = estatisticas.achievements ?? [];
+  if (!Array.isArray(conquistas) || conquistas.length > 1000) throw new ErroSteam('resposta_invalida');
+  const identificadores = new Set();
+  return conquistas.map((conquista) => {
+    const identificador = conquista?.name;
+    if (typeof identificador !== 'string' || !/^[!-~]{1,128}$/.test(identificador)
+        || identificadores.has(identificador) || (conquista.hidden !== 0 && conquista.hidden !== 1)) {
+      throw new ErroSteam('resposta_invalida');
+    }
+    identificadores.add(identificador);
+    const titulo = lerNome(conquista.displayName);
+    const descricao = lerNome(conquista.description);
+    if ((titulo?.length ?? 0) > 256 || (descricao?.length ?? 0) > 2048) throw new ErroSteam('resposta_invalida');
+    return { identificador, titulo, descricao, oculta: conquista.hidden === 1 };
   });
 }
 
@@ -217,6 +244,21 @@ export function criarProvedorSteam({ chave, requisitar = fetch, controlar = (_co
           l: 'pt-BR',
         });
         return lerConquistas(retorno, idSteam64);
+      });
+    },
+
+    async listarDefinicoes(idAplicativo) {
+      if (idAplicativo !== APPID_DO_PILOTO) throw new ErroSteam('aplicativo_invalido');
+      return controlar({ operacao: 'definicoes', idAplicativo }, async () => {
+        try {
+          const retorno = await consultar('/ISteamUserStats/GetSchemaForGame/v2/', {
+            appid: String(idAplicativo), l: 'brazilian',
+          });
+          return lerDefinicoes(retorno);
+        } catch (erro) {
+          if (erro.codigo === 'dados_indisponiveis') throw new ErroSteam('definicoes_indisponiveis');
+          throw erro;
+        }
       });
     },
   };

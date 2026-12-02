@@ -35,8 +35,12 @@ export function lerRotaDoJogoOnline(caminho: string) {
   }
 }
 
+export function temConquistasSteam(jogo: JogoOnline): jogo is JogoOnline & { id_aplicativo_steam: 292030 } {
+  return jogo.id_aplicativo_steam === 292030 && jogo.slug === 'the-witcher-3-wild-hunt-remastered';
+}
+
 export function pacoteDaEdicao(jogo: JogoOnline, pacotes: Pacote[]) {
-  if (jogo.id_aplicativo_steam !== 292030 || jogo.slug !== 'the-witcher-3-wild-hunt-remastered') return;
+  if (!temConquistasSteam(jogo)) return;
   const compativeis = pacotes.filter(({ jogo: local }) => local.id_aplicativo_steam === jogo.id_aplicativo_steam
       && /^(?:the )?witcher 3 wild hunt remastered$/.test(normalizarTextoDeBusca(local.titulo).replace(/[^a-z0-9]+/g, ' ').trim())
       && local.plataformas.some((plataforma) => /^(?:pc(?: microsoft)?(?: windows)?|windows)$/.test(

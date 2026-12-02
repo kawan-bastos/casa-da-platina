@@ -1,4 +1,4 @@
-use std::{env, io::Read, num::NonZeroU32, time::Duration};
+use std::{collections::HashSet, env, io::Read, num::NonZeroU32, time::Duration};
 
 use reqwest::{blocking::Client, header, redirect, retry};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
@@ -17,6 +17,14 @@ pub struct ErroSteam {
     pub mensagem: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tentar_novamente_em_segundos: Option<u64>,
+}
+
+#[derive(Deserialize, Serialize)]
+pub struct DefinicaoConquistaSteam {
+    identificador: String,
+    titulo: Option<String>,
+    descricao: Option<String>,
+    oculta: bool,
 }
 
 impl ErroSteam {
@@ -147,6 +155,44 @@ impl ProxySteam {
         Ok(conquistas)
     }
 
+    pub fn definicoes_de_conquistas(
+        &self,
+        id_aplicativo: u32,
+    ) -> Result<Vec<DefinicaoConquistaSteam>, ErroSteam> {
+        if id_aplicativo != 292030 {
+            return Err(ErroSteam::novo(
+                "aplicativo_invalido",
+                "As definições ainda não estão disponíveis para este jogo.",
+            ));
+        }
+        let definicoes: Vec<DefinicaoConquistaSteam> = self.consultar(
+            "/v1/definicoes-conquistas",
+            &json!({ "idAplicativo": id_aplicativo }),
+        )?;
+        let mut identificadores = HashSet::new();
+        if definicoes.len() > 1000
+            || definicoes.iter().any(|definicao| {
+                !(1..=128).contains(&definicao.identificador.len())
+                    || !definicao
+                        .identificador
+                        .bytes()
+                        .all(|byte| byte.is_ascii_graphic())
+                    || !identificadores.insert(&definicao.identificador)
+                    || definicao
+                        .titulo
+                        .as_ref()
+                        .is_some_and(|texto| texto.encode_utf16().count() > 256)
+                    || definicao
+                        .descricao
+                        .as_ref()
+                        .is_some_and(|texto| texto.encode_utf16().count() > 2048)
+            })
+        {
+            return Err(resposta_invalida());
+        }
+        Ok(definicoes)
+    }
+
     fn consultar<Dados: DeserializeOwned>(
         &self,
         caminho: &str,
@@ -204,6 +250,7 @@ fn interpretar_falha(estado: u16, espera: Option<u64>, corpo: &[u8]) -> ErroStea
         (400, "aplicativo_invalido") => ("aplicativo_invalido", "O AppID da Steam é inválido."),
         (404, "perfil_nao_encontrado") => ("perfil_nao_encontrado", "A Steam não encontrou um perfil para essa URL."),
         (422, "dados_indisponiveis") => ("dados_indisponiveis", "A Steam não disponibilizou esses dados. Confira se o perfil e os detalhes de jogos estão públicos."),
+        (422, "definicoes_indisponiveis") => ("definicoes_indisponiveis", "A Steam não disponibilizou as definições de conquistas deste jogo."),
         (429, "limite_requisicoes") => ("limite_requisicoes", "A Steam limitou as consultas. Aguarde para tentar novamente."),
         (429, _) => ("limite_proxy", "O proxy Steam limitou as consultas. Aguarde para tentar novamente."),
         (503, "credencial_indisponivel") => ("credencial_indisponivel", "O proxy Steam não está autorizado a consultar a Steam."),

@@ -12,6 +12,7 @@ const rotas = new Map([
     campos: ['idSteam64', 'idAplicativo'],
     consultar: (provedor, corpo) => provedor.listarConquistas(corpo.idSteam64, corpo.idAplicativo),
   }],
+  ['/v1/definicoes-conquistas', { campos: ['idAplicativo'], consultar: (provedor, corpo) => provedor.listarDefinicoes(corpo.idAplicativo) }],
 ]);
 
 const estadosDosErrosSteam = {
@@ -19,6 +20,7 @@ const estadosDosErrosSteam = {
   aplicativo_invalido: 400,
   perfil_nao_encontrado: 404,
   dados_indisponiveis: 422,
+  definicoes_indisponiveis: 422,
   limite_proxy: 429,
   limite_requisicoes: 429,
   resposta_invalida: 502,

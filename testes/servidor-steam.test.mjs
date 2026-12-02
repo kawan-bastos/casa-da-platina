@@ -18,6 +18,12 @@ function respostaSteam(endereco) {
       return Response.json({ response: { game_count: 1, games: [{ appid: ID_APLICATIVO, name: 'Jogo de teste', playtime_forever: 85 }] } });
     case '/ISteamUserStats/GetPlayerAchievements/v1/':
       return Response.json({ playerstats: { success: true, achievements: [{ apiname: 'TESTE', achieved: 1, unlocktime: 42 }] } });
+    case '/ISteamUserStats/GetSchemaForGame/v2/':
+      assert.deepEqual(Object.fromEntries(endereco.searchParams), { appid: '292030', l: 'brazilian' });
+      return Response.json({ game: { gameName: 'Jogo de teste', availableGameStats: { achievements: [
+        { name: 'Teste.Um', displayName: 'Nome público', description: 'Descrição pública', hidden: 0, achieved: 1 },
+        { name: 'TESTE.UM', displayName: 'Nome oculto', hidden: 1, icon: 'https://exemplo.test/fonte' },
+      ] } } });
     default:
       assert.fail('O provedor tentou usar uma rota inesperada.');
   }
@@ -65,12 +71,16 @@ async function verificarErro(resposta, estado, codigo) {
   assert.ok(!corpo.erro.mensagem.includes(CHAVE_SIMULADA));
 }
 
-testar('expõe apenas as três operações e devolve os campos selecionados', async (contexto) => {
+testar('expõe as operações previstas e consulta definições sem dados do perfil', async (contexto) => {
   const { enviar, chamadas } = await abrirProxy(contexto);
   const operacoes = [
     ['/v1/perfil', { perfil: 'https://steamcommunity.com/id/perfil-de-teste' }, { idSteam64: ID_STEAM64 }],
     ['/v1/biblioteca', { idSteam64: ID_STEAM64 }, [{ idAplicativo: ID_APLICATIVO, nome: 'Jogo de teste' }]],
     ['/v1/conquistas', { idSteam64: ID_STEAM64, idAplicativo: ID_APLICATIVO }, [{ identificador: 'TESTE', concluida: true, nome: null }]],
+    ['/v1/definicoes-conquistas', { idAplicativo: 292030 }, [
+      { identificador: 'Teste.Um', titulo: 'Nome público', descricao: 'Descrição pública', oculta: false },
+      { identificador: 'TESTE.UM', titulo: 'Nome oculto', descricao: null, oculta: true },
+    ]],
   ];
   for (const [rota, entrada, dados] of operacoes) {
     const resposta = await enviar(rota, entrada);
@@ -78,7 +88,7 @@ testar('expõe apenas as três operações e devolve os campos selecionados', as
     assert.equal(resposta.headers.get('cache-control'), 'no-store');
     assert.deepEqual(await resposta.json(), { dados });
   }
-  assert.equal(chamadas.length, 3);
+  assert.equal(chamadas.length, operacoes.length);
   for (const { endereco, opcoes } of chamadas) {
     assert.equal(endereco.origin, 'https://api.steampowered.com');
     assert.ok(!endereco.href.includes(CHAVE_SIMULADA));
@@ -101,7 +111,25 @@ testar('rejeita caminhos, métodos, formatos e identificadores fora do contrato'
   }
   await verificarErro(await enviar('/v1/perfil', { perfil: 'https://exemplo.test/id/perfil' }), 400, 'perfil_invalido');
   await verificarErro(await enviar('/v1/conquistas', { idSteam64: ID_STEAM64, idAplicativo: -1 }), 400, 'aplicativo_invalido');
+  await verificarErro(await enviar('/v1/definicoes-conquistas', { idAplicativo: 620 }), 400, 'aplicativo_invalido');
+  await verificarErro(await enviar('/v1/definicoes-conquistas', { idAplicativo: 292030, idSteam64: ID_STEAM64 }), 400, 'dados_invalidos');
   assert.equal(chamadas.length, 0);
+});
+
+testar('distingue lista vazia, definições indisponíveis e resposta com identificadores duplicados', async (contexto) => {
+  const conquista = { name: 'TESTE', displayName: 'Teste', hidden: 0 };
+  const respostas = [
+    Response.json({ game: { gameName: 'Jogo de teste' } }),
+    new Response(null, { status: 400 }),
+    Response.json({ game: { gameName: 'Jogo de teste', availableGameStats: { achievements: [conquista, conquista] } } }),
+  ];
+  const { enviar } = await abrirProxy(contexto, { responder: () => respostas.shift() });
+  const consultar = () => enviar('/v1/definicoes-conquistas', { idAplicativo: 292030 });
+  const vazia = await consultar();
+  assert.equal(vazia.status, 200);
+  assert.deepEqual(await vazia.json(), { dados: [] });
+  await verificarErro(await consultar(), 422, 'definicoes_indisponiveis');
+  await verificarErro(await consultar(), 502, 'resposta_invalida');
 });
 
 testar('rejeita corpos grandes com ou sem tamanho declarado', async (contexto) => {

@@ -7,7 +7,7 @@ type EstadoProgresso =
   | { estado: 'erro'; mensagem: string }
   | { estado: 'pronto'; progresso: ProgressoDoJogo };
 
-type OrigemDaAlteracao = 'mapa' | 'roteiro';
+type OrigemDaAlteracao = 'mapa' | 'roteiro' | 'steam';
 
 function atualizarMarcacao(marcados: string[], identificador: string, concluido: boolean) {
   if (!concluido) return marcados.filter((marcado) => marcado !== identificador);
@@ -33,7 +33,7 @@ function aplicarAlteracao(progresso: ProgressoDoJogo, alteracao: AlteracaoProgre
   }
 }
 
-export function useProgressoDoJogo(identificadorJogo: string, temGuia: boolean) {
+export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean) {
   const [estado, definirEstado] = useState<EstadoProgresso>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [gravando, definirGravando] = useState(false);
@@ -41,7 +41,7 @@ export function useProgressoDoJogo(identificadorJogo: string, temGuia: boolean) 
   const [aviso, definirAviso] = useState<{ origem: OrigemDaAlteracao; mensagem: string } | null>(null);
 
   useEffect(() => {
-    if (!temGuia) return;
+    if (!carregar) return;
     let vigente = true;
     lerProgresso(identificadorJogo).then(
       (progresso) => {
@@ -52,7 +52,7 @@ export function useProgressoDoJogo(identificadorJogo: string, temGuia: boolean) 
       },
     );
     return () => { vigente = false; };
-  }, [identificadorJogo, temGuia, tentativa]);
+  }, [identificadorJogo, carregar, tentativa]);
 
   function recarregar() {
     definirEstado({ estado: 'carregando' });

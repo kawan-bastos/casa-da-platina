@@ -3,6 +3,7 @@ import { normalizarTextoDeBusca } from './busca';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDoCatalogo, caminhoDoJogo } from './destinos-do-inicio';
 import { BuscaDoInicio, classeDaCapa, Icone } from './inicio';
+import type { DefinicoesCarregadas } from './conquistas-steam';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import type { Guia, Pacote } from './pacotes';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
@@ -102,9 +103,10 @@ type Propriedades = {
   aoMudar: (opcoes: OpcoesDosGuias) => void;
   aoRecarregarCatalogo: () => void;
   titulo: RefObject<HTMLHeadingElement | null>;
+  conquistasSteam?: DefinicoesCarregadas;
 };
 
-export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo, titulo }: Propriedades) {
+export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo, titulo, conquistasSteam }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
   const guias = useMemo(() => pacotes.filter((pacote): pacote is PacoteComGuia => Boolean(pacote.guia)), [pacotes]);
   const { fichas, plataformas } = useMemo(() => prepararGuias(guias), [guias]);
@@ -164,7 +166,7 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
   return (
     <>
       <div className="barra-inicio">
-        <BuscaDoInicio pacotes={pacotes} podeBuscar={carregado} />
+        <BuscaDoInicio pacotes={pacotes} podeBuscar={carregado || Boolean(conquistasSteam)} conquistasSteam={conquistasSteam} />
       </div>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias instalados continuam disponíveis.</p>}
 

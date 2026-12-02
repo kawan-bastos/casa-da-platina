@@ -3,6 +3,12 @@ import { mensagemDeErro } from './mensagem-de-erro';
 
 export type JogoSteam = { id_aplicativo: number; nome: string | null };
 export type ConquistaSteam = { identificador: string; concluida: boolean; nome: string | null };
+export type DefinicaoConquistaSteam = {
+  identificador: string;
+  titulo: string | null;
+  descricao: string | null;
+  oculta: boolean;
+};
 export type ConquistasDoJogoSteam = {
   id_aplicativo: number;
   atualizadas_em: number;
@@ -23,6 +29,10 @@ export type ResultadoSteam = {
 
 export function lerSteam() {
   return invoke<SituacaoSteam>('ler_steam');
+}
+
+export function lerDefinicoesConquistasSteam(idAplicativo: number) {
+  return invoke<DefinicaoConquistaSteam[]>('ler_definicoes_conquistas_steam', { idAplicativo });
 }
 
 export function vincularSteam(perfil: string) {
