@@ -9,15 +9,23 @@
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)
 ![Plataforma inicial](https://img.shields.io/badge/plataforma-Windows-blue)
 
-**Casa da Platina** é um projeto de aplicativo gratuito e de código aberto para acompanhar platinas e 100% de conquistas em jogos. A proposta é reunir guias, mapas interativos, checklists, alertas de perdíveis, vídeos e progresso pessoal em uma experiência única, sem anúncios, assinaturas ou recursos premium na versão oficial.
+**Casa da Platina** é um aplicativo gratuito e de código aberto para Windows, com um catálogo online de jogos. A proposta é ajudar quem quer platinar ou chegar a 100% de conquistas reunindo guias, mapas interativos, checklists, alertas de perdíveis, vídeos e progresso pessoal em um só lugar. A versão oficial será gratuita, sem anúncios, assinaturas ou recursos premium.
 
-> A v0.6.0 para Windows permite usar guias, mapas e checklists offline, exportar e restaurar o progresso e atualizar ou remover pacotes preservando as marcações. A integração opcional com a Steam continua experimental e foi verificada com um proxy simulado. [Uso offline e recuperação](#uso-offline-e-recuperação) · [Atualização de pacotes](#atualizar-um-pacote)
+> A v0.7.0 está em desenvolvimento. O catálogo automático e as conquistas de **The Witcher 3** foram testados com dados reais em desenvolvimento. A configuração dos serviços online para o instalador público e a validação em um perfil Windows limpo ainda estão pendentes. [Status da validação](docs/ux-v0.7.0.md#pendências-para-distribuição)
 
 ## Por que o projeto existe?
 
 Completar um jogo costuma exigir consultar vários sites, vídeos, mapas e listas de conquistas. O Casa da Platina pretende reduzir essa fragmentação, organizando os recursos necessários para que o jogador saiba o que fazer a seguir e acompanhe sua própria jornada sem perder atividades importantes.
 
 O foco é ajudar a concluir jogos, não construir uma rede social, ranking competitivo ou vitrine de perfis.
+
+## Desenvolvimento e aprendizado
+
+A Casa da Platina é meu primeiro projeto voltado para um público amplo. Ainda estou ganhando experiência em desenvolvimento e design, e o aplicativo também é meu projeto de estudo. Conforme aprendo, volto às decisões anteriores, corrijo problemas e melhoro as partes que já funcionam.
+
+O design e a maior parte do desenvolvimento do aplicativo vêm sendo feitos com o auxílio de inteligência artificial. Uso essas ferramentas para explorar ideias e construir o app enquanto aprendo a entender, revisar e testar as mudanças.
+
+Algumas telas das primeiras versões podem ter a aparência genérica de interfaces feitas com IA. Quero dar mais identidade à Casa da Platina com o tempo, refinando o visual, os textos e a navegação a partir do que eu aprender e do retorno de quem usar o aplicativo.
 
 ## Funcionalidades planejadas
 
@@ -27,19 +35,27 @@ O foco é ajudar a concluir jogos, não construir uma rede social, ranking compe
 
 ## Experiência do jogador
 
-Em desenvolvimento para a v0.7.0, o Início reúne guias em andamento, atalhos para mapas e checklists, busca local com `Ctrl+K` e conquistas pendentes. O resumo mostra os jogos instalados e os guias concluídos pelas marcações locais. [Revisão do Início](docs/ux-v0.7.0.md#revisão-do-início)
+Ao instalar e abrir a Casa da Platina com internet, o jogador encontra uma seleção de jogos no **Início**, junto com os guias publicados em destaque. O **Catálogo** já abre com jogos disponíveis e traz mais títulos conforme a pessoa navega ou pesquisa. O app consulta uma base de jogos existente pela internet e preenche essas telas automaticamente, sem exigir conta no provedor, chave de API ou importação de arquivos pelo jogador.
+
+Cada jogo tem uma página com informações, conquistas quando disponíveis e o estado do guia. Os guias serão publicados aos poucos e vinculados aos jogos que já estão no catálogo. Quando houver um guia publicado, o jogador pode abri-lo pela página do jogo. Os demais jogos mostram **Guia em criação** quando houver trabalho em andamento ou **Guia ainda indisponível**. Os créditos da fonte ficam nos detalhes do jogo, respeitando as condições de atribuição de cada provedor. [Revisão do Início](docs/ux-v0.7.0.md#revisão-do-início)
+
+### Conexão e infraestrutura
+
+O programa é instalado no computador. A experiência principal depende de internet para carregar o catálogo, buscar jogos e consultar os serviços de dados. O progresso e as preferências são salvos no dispositivo, e o jogador pode exportar um arquivo de backup.
+
+A meta é evitar servidor dedicado e custo fixo de infraestrutura. O aplicativo usa APIs externas. Quando uma delas exige uma credencial confidencial, um serviço gerenciado pode fazer a consulta e manter a chave fora do instalador. A configuração desses serviços para a distribuição pública ainda está em avaliação.
 
 ## Princípios
 
 | Princípio | Compromisso |
 | --- | --- |
 | Gratuito | Nenhuma funcionalidade da versão oficial será bloqueada por pagamento. |
-| Open source | Código original sob GPLv3; forks e contribuições são bem-vindos. |
-| Local-first | O aplicativo prioriza execução e armazenamento locais. |
-| Privacidade | Sem cadastro obrigatório, senha da Steam ou coleta desnecessária de dados. |
+| Open source | O código original usa a GPLv3 e aceita forks e contribuições. |
+| Catálogo online | O app carrega os jogos automaticamente pela internet. |
+| Privacidade | O catálogo pode ser usado sem cadastro. O progresso é salvo no dispositivo. A integração opcional com a Steam consulta apenas os dados públicos autorizados pelo jogador. |
 | Comunidade | Contribuições de código, traduções, guias e correções serão incentivadas. |
 | Curadoria responsável | Conteúdos externos respeitarão as licenças, autorizações e créditos aplicáveis. |
-| Independência | Integrações substituíveis; funcionalidades locais não dependerão do serviço Steam. |
+| Independência | As fontes de jogos e conquistas podem ser substituídas. O acesso ao catálogo independe de um perfil Steam vinculado. |
 
 ## Tecnologias em uso e planejadas
 
@@ -47,9 +63,10 @@ Em desenvolvimento para a v0.7.0, o Início reúne guias em andamento, atalhos p
 | --- | --- |
 | Interface | React, TypeScript, Vite e CSS |
 | Desktop | Tauri, Rust para operações nativas |
-| Armazenamento | SQLite para o catálogo e o progresso local |
+| Catálogo online | API da IGDB no piloto da v0.7.0, consultada pelo serviço do catálogo |
+| Armazenamento | SQLite para progresso, preferências e dados já salvos no dispositivo |
 | Mapas | Leaflet, coordenadas não geográficas e recursos licenciados |
-| Conteúdo | JSON validado, pacotes versionados |
+| Conteúdo | Pacotes versionados e validados para preparar, testar e distribuir guias e mapas |
 | Integração Steam | Steam Web API por um proxy independente e experimental em Node.js 24 |
 | Testes | Testes Rust e Node.js, além da verificação na janela nativa |
 | Automação | GitHub Actions |
@@ -57,22 +74,28 @@ Em desenvolvimento para a v0.7.0, o Início reúne guias em andamento, atalhos p
 
 A prioridade é Windows. Linux e macOS poderão ser incorporados após validação. Android e iOS serão avaliados posteriormente.
 
-## Roadmap inicial
+## Roadmap
+
+### Histórico do desenvolvimento
 
 - [x] `v0.1.0` — Fundação do aplicativo para Windows.
 - [x] `v0.2.0` — Catálogo e gerenciamento local de pacotes de jogos.
 - [x] `v0.3.0` — Modo Platina com roteiros, progresso local, alertas e controle de spoilers.
 - [x] `v0.4.0` — Integração opcional e experimental com Steam, validada com respostas simuladas.
-- [x] `v0.5.0` — Mapas offline com camadas, busca, progresso compartilhado e controle de spoilers.
-- [x] `v0.6.0` — Uso offline, backup e recuperação, atualizações seguras e gerenciamento de armazenamento.
-- [ ] `v0.7.0` — Catálogo automático, jornada com The Witcher 3, experiência, desempenho e acessibilidade no Windows.
-- [ ] `v0.8.0` — Ferramentas para criar, revisar e publicar mais guias e outros conteúdos.
-- [ ] `v0.9.0` — Beta público e preparação de lançamento.
-- [ ] `v1.0.0` — Primeiro release estável para Windows.
+- [x] `v0.5.0` — Mapas interativos com camadas, busca, progresso compartilhado e controle de spoilers.
+- [x] `v0.6.0` — Backup e recuperação, atualizações seguras e gerenciamento de armazenamento.
 
-Acompanhe a cobertura das telas e as medições da v0.7.0 no [inventário e linha de base](docs/ux-v0.7.0.md).
+### Em andamento
 
-O aceite da v0.7.0 exige jogos visíveis no **Início** e no **Catálogo** desde a primeira abertura com conexão. O destaque, a navegação no catálogo, a busca e o guia publicado devem levar à mesma página do jogo. The Witcher 3 é o piloto para verificar essa jornada até as conquistas e o guia. [Escopo e critérios da v0.7.0](docs/ux-v0.7.0.md#catálogo-automático-e-jornada-da-v070)
+- [ ] `v0.7.0` — Refinar a experiência, o design, a acessibilidade e o desempenho no Windows. Usar o catálogo online nos testes do Início, do Catálogo e da página do jogo. **The Witcher 3** é o piloto para verificar a jornada até as conquistas e o guia. [Escopo e critérios da v0.7.0](docs/ux-v0.7.0.md#catálogo-automático-e-jornada-da-v070)
+
+O refinamento visual pode avançar com dados reais no ambiente de desenvolvimento. Antes de distribuir o instalador, a primeira abertura precisa carregar o catálogo online em um perfil Windows limpo, com os serviços já configurados para uso público.
+
+### Próximas versões
+
+O escopo das versões `v0.8.0` em diante será definido conforme os testes, o uso do aplicativo e as prioridades do projeto. Versões como `v0.9.0`, `v0.10.0`, `v0.11.0` e `v0.12.0` ficam em aberto para novas entregas antes da primeira versão estável. Entre as possibilidades estão ampliar os guias e mapas, melhorar os fluxos existentes e facilitar a revisão e a publicação de conteúdo. Um beta público poderá ser aberto conforme a maturidade do aplicativo.
+
+- [ ] `v1.0.0` — Primeira versão estável para Windows, com o catálogo online e os principais fluxos verificados em uma instalação limpa.
 
 ### Mapa piloto de The Witcher 3
 
@@ -92,11 +115,11 @@ O Farol da Neblina serve para testar a ausência de mapa. A página informa que 
 
 ## Instalação
 
-O executável e o instalador NSIS x64 da v0.6.0 podem ser gerados localmente. Quando houver uma versão pública, ela será publicada na seção Releases deste repositório, com instruções e notas de versão. [Como compilar no Windows](#compilar-para-produção)
+O executável e o instalador NSIS x64 podem ser gerados para desenvolvimento e testes. A versão pública será distribuída na seção Releases deste repositório, com instruções e notas de versão. Mais adiante, a ideia é ter um site de apresentação com informações sobre o aplicativo, instruções e um link para download. [Como compilar no Windows](#compilar-para-produção)
 
-## Uso offline e recuperação
+## Progresso e recuperação
 
-O executável Windows abre o catálogo e os pacotes instalados sem internet. Os guias, as imagens dos mapas, os checklists e as marcações estão no dispositivo. Você pode marcar conquistas, salvar a etapa atual, fechar o aplicativo e retomar de onde parou. Na tela **Steam**, a biblioteca e as conquistas já salvas ficam acessíveis. Vincular ou atualizar um perfil exige conexão e um proxy configurado. [Testar mapas e progresso](#testar-um-mapa-na-janela-do-windows)
+O progresso é salvo no computador. Você pode marcar conquistas e itens de checklist, salvar a etapa atual, fechar o aplicativo e retomar de onde parou. Se a conexão cair, o app mantém as marcações e os conteúdos já gravados no dispositivo. Para carregar o catálogo online ou consultar dados atualizados da Steam, é preciso estar conectado. [Testar mapas e progresso](#testar-um-mapa-na-janela-do-windows)
 
 ### Onde os dados ficam
 
@@ -115,14 +138,14 @@ A v0.6.0 abre os bancos da v0.5.0 no mesmo perfil. Ao abrir o progresso, o aplic
 
 O backup é um arquivo JSON local de até 64 MiB. A versão `1` tem o identificador de formato `casa-da-platina-backup` e uma soma SHA-256 dos dados. O arquivo contém apenas as marcações manuais, as etapas atuais, os modos de spoilers, a preferência de atualização automática da Steam e a lista dos pacotes instalados no momento da exportação. Cada referência inclui o identificador do pacote, o identificador do jogo, o título e a versão. Marcações de jogos que já tiveram o pacote removido ficam associadas ao identificador do jogo.
 
-Guarde os arquivos dos pacotes separadamente para reinstalar seus guias e mapas. A biblioteca e as conquistas importadas podem ser consultadas novamente após vincular um perfil Steam. O backup exclui o SteamID, o cache da integração, as credenciais e as configurações do proxy.
+Se você instalou pacotes complementares ou de teste, guarde os arquivos separadamente para recuperar o conteúdo. A biblioteca e as conquistas importadas podem ser consultadas novamente após vincular um perfil Steam. O backup exclui o SteamID, o cache da integração, as credenciais e as configurações do proxy.
 
 1. Abra **Backup → Exportar backup**. Escolha uma pasta e um nome novo para o arquivo. O aplicativo mostra o caminho quando termina de salvar.
 2. Em **Backup → Abrir backup**, selecione o arquivo. O aplicativo confere o formato, a versão, a integridade e os dados. A prévia mostra os totais do progresso, a preferência da Steam, os pacotes ausentes e os que estão instalados em outra versão.
 3. Selecione **Restaurar estes dados** e confira a confirmação. **Restaurar e substituir** aplica as marcações, etapas e preferências da prévia no lugar das atuais. **Cancelar** volta à prévia.
 4. Antes da troca, o aplicativo grava a cópia de recuperação. Se a gravação da cópia falhar, o progresso atual é preservado. Se a restauração for interrompida antes de confirmar a transação SQLite, reabra o aplicativo para usar os dados anteriores.
 5. Para recuperar o estado anterior a uma restauração já aplicada, abra **Backup → Abrir cópia de recuperação**, confira a prévia e confirme. O arquivo de recuperação passa a guardar o estado que estava ativo antes dessa nova restauração.
-6. Para abrir o conteúdo associado a um pacote ausente, escolha o arquivo correspondente em **Instalar pacote**. Quando a prévia tiver apenas o identificador do jogo, procure um pacote com aquele `jogo.identificador`. As marcações reaparecem nos itens com os mesmos identificadores.
+6. Para recuperar o conteúdo de um pacote que você instalou manualmente, escolha o arquivo correspondente em **Armazenamento → Instalar pacote**. Quando a prévia tiver apenas o identificador do jogo, procure um pacote com aquele `jogo.identificador`. As marcações reaparecem nos itens com os mesmos identificadores.
 
 ### Testar backup em um perfil isolado
 
@@ -138,7 +161,7 @@ pnpm.cmd tauri build --debug --no-bundle --config $configuracaoDeTeste -- --lock
 ```
 
 1. Instale o Arquipélago do Âmbar, marque o diário no mapa, marque **Luz da Enseada**, salve **Atravessar o canal** como etapa atual e escolha **Baseado no progresso**. Exporte o backup para fora da pasta do perfil e feche a janela.
-2. Repita o bloco de PowerShell para abrir um segundo perfil de teste. O catálogo deve começar vazio. Para testar sem internet, use o executável com o Vite desligado e sem acesso à rede externa.
+2. Repita o bloco de PowerShell para abrir um segundo perfil de teste. O novo perfil começa sem progresso salvo ou pacotes de teste instalados. Para conferir a recuperação durante uma perda de conexão, use o executável com o Vite desligado e sem acesso à rede externa.
 3. Gere um arquivo inválido com os comandos abaixo e escolha-o em **Abrir backup**. A tela deve rejeitar o arquivo e manter o perfil vazio.
 
    ```powershell
@@ -154,7 +177,7 @@ pnpm.cmd tauri build --debug --no-bundle --config $configuracaoDeTeste -- --lock
 
 A tela **Steam** aceita o seu SteamID64 ou uma URL HTTPS da Comunidade Steam em `/profiles/<SteamID64>` ou `/id/<nome>`. O SteamID64 identifica o perfil consultado. O jogador autoriza a consulta dos dados públicos pela interface, sem login na Steam ou chave pessoal. A chave da aplicação é configurada privadamente pelo operador do proxy.
 
-Antes de abrir o aplicativo, configure no PowerShell a origem de um proxy Steam autorizado. Substitua o endereço de exemplo. Para testes locais, também é aceito `http://127.0.0.1:8787`. Se a variável estiver ausente, o catálogo, o Modo Platina e os dados Steam já importados continuam disponíveis. [Configuração e contrato do proxy](proxy-steam/README.md)
+Para testar a integração em desenvolvimento, configure no PowerShell a origem de um proxy Steam autorizado. Substitua o endereço de exemplo. Para testes locais, também é aceito `http://127.0.0.1:8787`. A configuração de desenvolvimento é feita pelo mantenedor. [Configuração e contrato do proxy](proxy-steam/README.md)
 
 ```powershell
 $env:CASA_DA_PLATINA_STEAM_URL_PROXY = 'https://proxy.exemplo.org'
@@ -178,9 +201,9 @@ pnpm.cmd tauri dev
 5. Desligue o proxy de teste e tente atualizar. A tela deve avisar que a conexão falhou e continuar mostrando os dados salvos. Abra o catálogo e confirme que o guia e o checklist continuam disponíveis.
 6. Na tela **Steam**, selecione **Desvincular perfil** e confirme. O perfil e os dados importados devem desaparecer. Volte ao Modo Platina e confira se as marcações feitas no primeiro passo continuam salvas.
 
-## Catálogo e pacotes de jogos
+## Pacotes de conteúdo para contribuições e testes
 
-O catálogo começa vazio em uma instalação nova. Para experimentá-lo, use os arquivos fictícios em `exemplos/pacotes`.
+Os pacotes em JSON servem para preparar e testar guias e mapas, manter conteúdo complementar e cadastrar um jogo em casos excepcionais, como um lançamento ainda ausente na base externa. O fluxo principal do jogador começa no catálogo online, preenchido automaticamente. Para testar o formato e os recursos do app, use os exemplos fictícios em `exemplos/pacotes`.
 
 | Pacote | Plataformas | Conteúdo adicional |
 | --- | --- | --- |
@@ -191,17 +214,17 @@ O catálogo começa vazio em uma instalação nova. Para experimentá-lo, use os
 
 ### Instalar, remover e reinstalar pacotes
 
-1. Na janela **Casa da Platina**, clique em **Instalar pacote** e escolha um arquivo `.json` no computador.
-2. Aguarde a confirmação. O jogo aparece no catálogo e seu cartão abre a página com a descrição, as plataformas, o conteúdo e os dados do pacote.
+1. Na janela **Casa da Platina**, abra **Armazenamento → Instalar pacote** e escolha um arquivo `.json` no computador.
+2. Aguarde a confirmação. O jogo aparece na seção **Disponíveis neste dispositivo** do Catálogo. O cartão abre a página com a descrição, as plataformas e o conteúdo do pacote.
 3. Para conferir o espaço ocupado, abra **Armazenamento**. Cada pacote exibe o tamanho do seu conteúdo. A tela também mostra o tamanho do arquivo SQLite do catálogo, que inclui a estrutura compartilhada.
 4. Use **Remover pacote** na tela de armazenamento ou na página do jogo e confirme. O aplicativo libera o conteúdo do pacote e compacta o catálogo quando possível. Se a compactação falhar, o espaço interno pode ser reutilizado em novas instalações.
 5. Para conferir a reinstalação, marque o diário no mapa do Arquipélago do Âmbar, remova o pacote e confira que ele saiu da lista. Instale-o novamente. O diário deve voltar marcado no mapa e no checklist.
 
-Para experimentar a busca, digite `metro`. Após limpar a busca, filtre por **Nintendo Switch** para ver o Farol da Neblina. Com **Todas as plataformas**, selecione **Sem conteúdo adicional** para ver Metrô da Aurora ou **Mapa interativo** para ver o Arquipélago do Âmbar. O filtro **Guia de platina** inclui Arquipélago do Âmbar e Estação dos Ventos.
+Para testar os filtros com os exemplos instalados, digite `metro`. Após limpar a busca, filtre por **Nintendo Switch** para ver o Farol da Neblina. Com **Todas as plataformas**, selecione **Sem conteúdo adicional** para ver Metrô da Aurora ou **Mapa interativo** para ver o Arquipélago do Âmbar. O filtro **Guia de platina** inclui Arquipélago do Âmbar e Estação dos Ventos.
 
 O aplicativo valida o pacote antes de gravá-lo. Arquivos inválidos e colisões de identificadores geram um aviso e preservam os jogos já instalados.
 
-No Windows, os pacotes instalados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\catalogo.sqlite`. O catálogo é lido desse banco ao abrir o aplicativo e continua disponível depois de fechar e reabrir a janela, inclusive offline.
+No Windows, os pacotes instalados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\catalogo.sqlite`. A seção **Disponíveis neste dispositivo** é lida desse banco ao abrir o aplicativo. A listagem geral de jogos é carregada pela internet.
 
 ### Atualizar um pacote
 
@@ -366,7 +389,7 @@ Get-Item .\src-tauri\target\release\casa-da-platina.exe
 Get-Item '.\src-tauri\target\release\bundle\nsis\Casa da Platina_0.6.0_x64-setup.exe'
 ```
 
-Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O Início e o Catálogo abrem com o servidor do Vite desligado.
+Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O executável inclui a interface do aplicativo. Para carregar os jogos no Início e no Catálogo, a compilação precisa apontar para os serviços online configurados. [Pendências para distribuição](docs/ux-v0.7.0.md#pendências-para-distribuição)
 
 ### Verificação da v0.6.0
 
