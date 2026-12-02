@@ -137,7 +137,7 @@ export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false, c
         resultados.current?.querySelector('a')?.focus();
       }}>
         <Icone nome="busca" />
-        <input ref={campo} type="search" aria-label="Buscar jogos, guias e conquistas"
+        <input ref={campo} id="busca-geral" type="search" aria-label="Buscar jogos, guias e conquistas"
           aria-keyshortcuts="Control+K" placeholder="Buscar jogos, guias e conquistas…"
           disabled={!podeBuscar} maxLength={120} value={texto} onChange={(evento) => definirTexto(evento.currentTarget.value)} />
         {podeBuscar && <kbd aria-hidden="true">Ctrl + K</kbd>}

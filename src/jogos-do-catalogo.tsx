@@ -138,19 +138,31 @@ export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online
 }) {
   const [url, definirUrl] = useState<string | null>(null);
   useEffect(() => {
-    if (!lerConexao()) return;
     let ativa = true;
+    let carregando = false;
     let urlCriada: string | undefined;
-    baixarImagem(identificador, panoramica).catch((erro) => {
-      if (ativa && alternativa) return baixarImagem(alternativa, false);
-      throw erro;
-    }).then((dados) => {
-      if (!ativa) return;
-      urlCriada = URL.createObjectURL(new Blob([dados], { type: 'image/jpeg' }));
-      definirUrl(urlCriada);
-    }).catch(() => undefined);
+    async function carregar() {
+      if (!lerConexao() || carregando || urlCriada) return;
+      carregando = true;
+      try {
+        const dados = await baixarImagem(identificador, panoramica).catch((erro: unknown) => {
+          if (ativa && lerConexao() && alternativa) return baixarImagem(alternativa, false);
+          throw erro;
+        });
+        if (!ativa) return;
+        urlCriada = URL.createObjectURL(new Blob([dados], { type: 'image/jpeg' }));
+        definirUrl(urlCriada);
+      } catch {
+        // A imagem é opcional. Uma nova conexão permite tentar novamente.
+      } finally {
+        carregando = false;
+      }
+    }
+    const parar = acompanharConexao(() => void carregar());
+    void carregar();
     return () => {
       ativa = false;
+      parar();
       if (urlCriada) URL.revokeObjectURL(urlCriada);
     };
   }, [identificador, panoramica, alternativa]);

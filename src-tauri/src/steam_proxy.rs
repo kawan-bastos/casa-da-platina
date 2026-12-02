@@ -1,4 +1,4 @@
-use std::{collections::HashSet, env, io::Read, num::NonZeroU32, time::Duration};
+use std::{borrow::Cow, collections::HashSet, env, io::Read, num::NonZeroU32, time::Duration};
 
 use reqwest::{blocking::Client, header, redirect, retry};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
@@ -8,6 +8,7 @@ use url::{Host, Url};
 use crate::steam_local::{conquistas_validas, id_steam64_valido, ConquistaSteam, JogoSteam};
 
 const VARIAVEL_PROXY: &str = "CASA_DA_PLATINA_STEAM_URL_PROXY";
+const ENDERECO_COMPILADO: Option<&str> = option_env!("CASA_DA_PLATINA_STEAM_URL_PROXY");
 const LIMITE_RESPOSTA: u64 = 10 * 1024 * 1024;
 const PERFIL_INVALIDO: &str = "Informe um SteamID64 ou uma URL de perfil da Comunidade Steam.";
 
@@ -75,20 +76,38 @@ pub struct ProxySteam {
     cliente: Client,
 }
 
+fn endereco_configurado(
+    em_execucao: Result<String, env::VarError>,
+    compilado: Option<&str>,
+) -> Result<Cow<'_, str>, ErroSteam> {
+    match em_execucao {
+        Ok(endereco) if !endereco.trim().is_empty() => Ok(Cow::Owned(endereco)),
+        Err(env::VarError::NotUnicode(_)) => Err(erro_endereco()),
+        _ => compilado
+            .filter(|endereco| !endereco.trim().is_empty())
+            .map(Cow::Borrowed)
+            .ok_or_else(|| {
+                ErroSteam::novo(
+                    "proxy_nao_configurado",
+                    "O endereço do proxy Steam ainda não foi configurado.",
+                )
+            }),
+    }
+}
+
 impl ProxySteam {
     pub fn esta_configurado() -> bool {
-        env::var_os(VARIAVEL_PROXY).is_some_and(|valor| !valor.to_string_lossy().trim().is_empty())
+        match env::var(VARIAVEL_PROXY) {
+            Err(env::VarError::NotUnicode(_)) => true,
+            configuracao => endereco_configurado(configuracao, ENDERECO_COMPILADO).is_ok(),
+        }
     }
 
     pub fn do_ambiente() -> Result<Self, ErroSteam> {
-        match env::var(VARIAVEL_PROXY) {
-            Ok(endereco) if !endereco.trim().is_empty() => Self::novo(&endereco),
-            Err(env::VarError::NotUnicode(_)) => Err(erro_endereco()),
-            _ => Err(ErroSteam::novo(
-                "proxy_nao_configurado",
-                "O endereço do proxy Steam ainda não foi configurado.",
-            )),
-        }
+        Self::novo(&endereco_configurado(
+            env::var(VARIAVEL_PROXY),
+            ENDERECO_COMPILADO,
+        )?)
     }
 
     pub fn novo(endereco: &str) -> Result<Self, ErroSteam> {
@@ -284,4 +303,32 @@ pub(crate) fn resposta_invalida() -> ErroSteam {
         "resposta_invalida",
         "O proxy Steam enviou uma resposta que não pôde ser utilizada.",
     )
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn usa_o_endereco_da_compilacao_sem_configuracao_do_jogador() {
+        let padrao = Some("https://steam.exemplo.test");
+        assert_eq!(
+            endereco_configurado(Err(env::VarError::NotPresent), padrao).unwrap(),
+            padrao.unwrap()
+        );
+        assert_eq!(
+            endereco_configurado(Ok(" ".into()), padrao).unwrap(),
+            padrao.unwrap()
+        );
+        assert_eq!(
+            endereco_configurado(Ok("http://127.0.0.1:8787".into()), padrao).unwrap(),
+            "http://127.0.0.1:8787"
+        );
+        assert_eq!(
+            endereco_configurado(Err(env::VarError::NotPresent), None)
+                .unwrap_err()
+                .codigo,
+            "proxy_nao_configurado"
+        );
+    }
 }

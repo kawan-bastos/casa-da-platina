@@ -329,7 +329,7 @@ function Aplicativo() {
       <div className={comNavegacaoLateral ? 'estrutura-inicio' : undefined}>
         {comNavegacaoLateral ? (
           <NavegacaoDoInicio pagina={paginaCatalogoOnline ? 'catalogo' : paginaGuias ? 'guias' : 'inicio'}
-            aoPular={() => tituloPagina.current?.focus()} />
+            aoPular={() => (paginaInicio ? document.getElementById('busca-geral') : tituloPagina.current)?.focus()} />
         ) : (
           <header className="cabecalho">
             <div className="largura cabecalho-conteudo">

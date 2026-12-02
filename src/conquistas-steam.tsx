@@ -35,8 +35,10 @@ export function useDefinicoesSteam() {
       const dados = await lerDefinicoesConquistasSteam(jogo.id_aplicativo_steam);
       definirEstado({ tipo: 'pronto', jogo, dados });
     } catch (erro: unknown) {
-      const { mensagem, tentar_novamente_em_segundos: espera } = lerErroSteam(erro, 'Não foi possível carregar as conquistas da Steam.');
-      definirEstado({ tipo: 'erro', jogo, mensagem: espera ? `${mensagem} Aguarde ${espera} s para tentar novamente.` : mensagem });
+      const { codigo, mensagem, tentar_novamente_em_segundos: espera } = lerErroSteam(erro, 'Não foi possível carregar as conquistas da Steam.');
+      const indisponivel = codigo === 'proxy_nao_configurado' || codigo === 'proxy_invalido';
+      definirEstado({ tipo: 'erro', jogo, mensagem: indisponivel ? 'As conquistas Steam estão indisponíveis agora.'
+        : espera ? `${mensagem} Aguarde ${espera} s para tentar novamente.` : mensagem });
     } finally {
       emAndamento.current = false;
     }

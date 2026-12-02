@@ -196,10 +196,41 @@ Medição em 1 de dezembro de 2026, em Windows 11 Enterprise x64, versão 25H2 (
 
 Os tempos dos fluxos interativos vêm de uma amostra por ação em uma sessão. A primeira abertura do mapa inclui o carregamento do Leaflet e da carta local. As medições de início usam o perfil e os caches já aquecidos. A execução com um jogo aberto e a comparação entre versões ficam para a verificação da v0.7.0. Na comparação, registre a prontidão da nova tela Início e o tempo para acessar o Catálogo separadamente, pois o Catálogo era a entrada da v0.6.0.
 
-## Verificações executadas nesta etapa
+## Verificações da linha de base
 
 - `node --test .\testes\*.test.mjs` passou com 33 testes.
 - `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` passou.
 - `cargo test --manifest-path src-tauri/Cargo.toml --locked --offline` passou com 69 testes. Dois pontos de entrada de subprocessos ficaram fora da execução direta e foram acionados pelos testes de interrupção.
 - A compilação Tauri de produção com o identificador de teste passou. Na janela nativa, o Catálogo vazio recebeu o pacote de exemplo pelo seletor do Windows. O jogo apareceu no Catálogo, as duas regiões do mapa carregaram e o retorno ao Catálogo funcionou. A troca de região usou as setas e `Enter` com o seletor aberto.
-- A matriz de teclado, contraste, janelas menores e estados offline será executada nas revisões de cada tela e repetida na verificação final.
+- A matriz de teclado, contraste, janelas menores e estados offline foi repetida na revisão abaixo.
+
+## Revisão no Windows da v0.7.0
+
+Os endereços dos serviços são definidos na compilação pelas variáveis `CASA_DA_PLATINA_CATALOGO_URL` e `CASA_DA_PLATINA_STEAM_URL_PROXY`. A variável Steam no processo do aplicativo continua disponível para testar outro proxy. A chave Steam e as credenciais da IGDB ficam nos respectivos serviços. [Configuração do proxy Steam](../proxy-steam/README.md) · [Autenticação da IGDB](https://api-docs.igdb.com/#authentication)
+
+- Gerado um instalador NSIS x64 com versão `0.7.0`, identidade isolada e endereços locais. O 7-Zip confirmou a integridade da extração e a licença do Leaflet extraída tem o mesmo SHA-256 da licença no projeto. A revisão usou o executável extraído e iniciou o processo sem as variáveis dos serviços.
+- Em perfil sem pacotes ou conta vinculada, os simuladores forneceram os jogos iniciais. A revisão passou por paginação, busca, resposta vazia, falha do provedor, edição do piloto e Portal 2. Depois de perder a conexão, a página do jogo voltou a mostrar a capa ao reconectar. Após reiniciar com os serviços desligados, o Início retomou o guia e o checklist. A marcação Steam permanecia no perfil, e a lista informou que precisa de conexão para carregar.
+- `Tab` e `Enter` ativaram **Ir para o conteúdo** e levaram o foco visível à busca. `Ctrl+K` focou o mesmo campo a partir da navegação. A paginação focou os cartões do Catálogo, e um resultado de conquista levou o foco à linha correspondente. Na saída do Armazenamento, o Início voltou a ocupar a área de conteúdo.
+- Início, Guias e página do piloto foram testados em larguras de 1.000, 620 e 380 px na WebView2, com movimento reduzido, sem rolagem horizontal. Nas amostras da página do jogo, as razões de contraste foram **15,89:1** para o título das conquistas, **9,24:1** para a descrição, **12,43:1** para o contorno de foco e **9,69:1** para o texto do botão de abrir o guia. [Referência de contraste da WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- Passaram 46 testes Node.js, 72 testes Rust e a compilação TypeScript, Vite e Tauri. Dois pontos de entrada de subprocessos Rust são chamados pelos testes de interrupção.
+
+### Comparação de desempenho
+
+Foram realizadas cinco aberturas após um aquecimento, com janela configurada em 1.000 × 680 e o pacote Arquipélago do Âmbar no perfil de medição. A v0.7.0 abriu no Início e carregou seis jogos com simuladores locais. A v0.6.0 abriu diretamente no Catálogo local. A lista inicial e o acesso ao Catálogo foram medidos separadamente para refletir essa diferença.
+
+| Medida | v0.6.0 | Revisão v0.7.0 |
+| --- | ---: | ---: |
+| Primeira pintura de conteúdo, mediana | 679 ms | 575 ms |
+| Primeira lista observada, mediana | 707 ms no Catálogo local | 807 ms no Início com simulador |
+| Acesso ao Catálogo a partir do Início já carregado, mediana | — | 22 ms |
+| CPU em repouso na árvore do app, percentual do total da máquina | 0,062% | 0,009% |
+| Memória residente da árvore do app | 398,2 MiB | 389,6 MiB |
+| Memória privada da árvore do app | 198,2 MiB | 276,9 MiB |
+
+A amostra da revisão usou 31,26 segundos em repouso no Catálogo. A memória privada ficou 78,7 MiB acima da linha de base. A comparação observa telas com conteúdos e serviços diferentes e serve como referência para repetir a medição com dados reais.
+
+Em uma amostra adicional com o processo de The Witcher 3 aberto (DirectX 12), a primeira pintura ocorreu em **673 ms**, a lista do Início apareceu em **879 ms** e o acesso ao Catálogo levou **34 ms**. Durante 31,60 segundos de repouso no Catálogo, a árvore do app usou **0,019%** da CPU total, **390,8 MiB** residentes e **266,8 MiB** privados. Os números registram o consumo da Casa da Platina com o jogo aberto em paralelo.
+
+### Pendências para distribuição
+
+Faltam a validação autenticada da IGDB e da Steam e a confirmação das duas origens HTTPS que o executável do jogador usará. A identidade e a versão do instalador desta revisão são próprias do teste local. A marcação da v0.7.0 no roteiro de versões permanece aberta.
