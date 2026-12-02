@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DestinoDoJogo } from './destinos-do-inicio';
 import type { Guia } from './pacotes';
 import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
@@ -53,7 +53,9 @@ function ResumoDoProgresso({ guia, progresso }: { guia: Guia; progresso: Progres
   );
 }
 
-export function ModoPlatina({ guia, controle, destino }: { guia: Guia; controle: ControleDoProgresso; destino?: DestinoDoJogo }) {
+export function ModoPlatina({ guia, controle, destino, tituloDaSecao = 'Modo Platina', children }: {
+  guia: Guia; controle: ControleDoProgresso; destino?: DestinoDoJogo; tituloDaSecao?: string; children?: ReactNode;
+}) {
   const [etapaConsultada, definirEtapaConsultada] = useState<string | null | undefined>(destino ? undefined : null);
   const [destinoInicial, definirDestinoInicial] = useState(destino);
   const titulo = useRef<HTMLHeadingElement>(null);
@@ -86,7 +88,8 @@ export function ModoPlatina({ guia, controle, destino }: { guia: Guia; controle:
 
   return (
     <section className="painel modo-platina" aria-labelledby="titulo-modo-platina">
-      <h2 id="titulo-modo-platina" ref={titulo} tabIndex={-1}>Modo Platina</h2>
+      <h2 id="titulo-modo-platina" ref={titulo} tabIndex={-1}>{tituloDaSecao}</h2>
+      {children}
       {estado.estado === 'carregando' && <p role="status">Carregando progresso…</p>}
       {estado.estado === 'erro' && (
         <div className="acoes-roteiro">

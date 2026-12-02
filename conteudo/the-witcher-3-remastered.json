@@ -1,0 +1,59 @@
+{
+  "versao_esquema": 2,
+  "manifesto": {
+    "identificador": "guia-casa-the-witcher-3-remastered",
+    "versao_pacote": "1.0.0",
+    "fonte": {
+      "nome": "Casa da Platina",
+      "autoria": "Casa da Platina",
+      "endereco": null
+    },
+    "licenca": {
+      "identificador": "GPL-3.0-only",
+      "endereco": null
+    }
+  },
+  "jogo": {
+    "identificador": "guia-casa-the-witcher-3-remastered-steam-292030",
+    "titulo": "The Witcher 3: Wild Hunt — Remastered",
+    "descricao": "Primeira seção do guia. Confira a carta de Gwent de Zoltan Chivay em Velen.",
+    "plataformas": ["PC (Windows)"],
+    "id_aplicativo_steam": 292030
+  },
+  "conteudos": [],
+  "guia": {
+    "etapas": [
+      {
+        "identificador": "conferir-carta-de-zoltan",
+        "titulo": "Carta de Gwent de Zoltan Chivay",
+        "texto": "Confira se a carta de Zoltan Chivay já está na sua coleção de Gwent. Se ela estiver faltando, vá até a Árvore do Enforcado, em Velen, e procure a carta ao pé da árvore. A localização foi confirmada pela CD PROJEKT RED nas notas do patch 5.02 da edição Remastered.",
+        "dlc": null,
+        "conquistas": [],
+        "listas": ["carta-de-zoltan"],
+        "pre_requisitos": [],
+        "alertas": [],
+        "spoiler": null
+      }
+    ],
+    "conquistas": [],
+    "listas": [
+      {
+        "identificador": "carta-de-zoltan",
+        "titulo": "Coleção de Gwent",
+        "dlc": null,
+        "itens": [
+          {
+            "identificador": "checar-colecao-de-gwent",
+            "texto": "Conferi minha coleção de Gwent.",
+            "spoiler": null
+          },
+          {
+            "identificador": "confirmar-carta-na-colecao",
+            "texto": "Confirmei a carta de Zoltan Chivay na coleção.",
+            "spoiler": null
+          }
+        ]
+      }
+    ]
+  }
+}

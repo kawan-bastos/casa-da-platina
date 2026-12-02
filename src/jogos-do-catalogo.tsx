@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
+import { caminhoDoPiloto, guiaPublicado, slugDoPiloto } from './guia-publicado';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import type { Pacote } from './pacotes';
 
-export type JogoOnline = {
-  identificador: number;
+export type DadosDoJogoOnline = {
   titulo: string;
   edicao: string | null;
   plataformas: string[];
@@ -14,6 +14,12 @@ export type JogoOnline = {
   id_aplicativo_steam: number | null;
   slug: string | null;
 };
+export type JogoOnline = DadosDoJogoOnline & { identificador: number };
+export const dadosDoPiloto: DadosDoJogoOnline = {
+  titulo: guiaPublicado.jogo.titulo, edicao: 'Remastered', plataformas: guiaPublicado.jogo.plataformas,
+  slug: slugDoPiloto, id_aplicativo_steam: guiaPublicado.jogo.id_aplicativo_steam,
+  id_capa: null, id_arte: null,
+};
 
 type Pagina = { jogos: JogoOnline[]; proxima_pagina: number | null };
 type EstadoDaLista = Pagina & { chave: string; carregando: boolean; quantidadeInicial?: number; erro?: unknown };
@@ -21,8 +27,9 @@ const listaVazia: Pagina = { jogos: [], proxima_pagina: null };
 const rotaDoJogoOnline = '#/jogos/igdb/';
 const rotaAntigaDoJogoOnline = '#/catalogo/igdb/';
 
-export function caminhoDoJogoOnline(identificador: number) {
-  return `${rotaDoJogoOnline}${identificador}`;
+export function caminhoDoJogoOnline(jogo: JogoOnline | number) {
+  if (typeof jogo === 'number') return `${rotaDoJogoOnline}${jogo}`;
+  return temConquistasSteam(jogo) ? caminhoDoPiloto : `${rotaDoJogoOnline}${jogo.identificador}`;
 }
 
 export function lerRotaDoJogoOnline(caminho: string) {
@@ -35,11 +42,11 @@ export function lerRotaDoJogoOnline(caminho: string) {
   }
 }
 
-export function temConquistasSteam(jogo: JogoOnline): jogo is JogoOnline & { id_aplicativo_steam: 292030 } {
-  return jogo.id_aplicativo_steam === 292030 && jogo.slug === 'the-witcher-3-wild-hunt-remastered';
+export function temConquistasSteam<T extends DadosDoJogoOnline>(jogo: T): jogo is T & { id_aplicativo_steam: 292030 } {
+  return jogo.id_aplicativo_steam === 292030 && jogo.slug === slugDoPiloto;
 }
 
-export function pacoteDaEdicao(jogo: JogoOnline, pacotes: Pacote[]) {
+export function pacoteDaEdicao(jogo: DadosDoJogoOnline, pacotes: Pacote[]) {
   if (!temConquistasSteam(jogo)) return;
   const compativeis = pacotes.filter(({ jogo: local }) => local.id_aplicativo_steam === jogo.id_aplicativo_steam
       && /^(?:the )?witcher 3 wild hunt remastered$/.test(normalizarTextoDeBusca(local.titulo).replace(/[^a-z0-9]+/g, ' ').trim())
@@ -49,7 +56,7 @@ export function pacoteDaEdicao(jogo: JogoOnline, pacotes: Pacote[]) {
   if (compativeis.length === 1) return compativeis[0];
 }
 
-export function plataformasDoJogo(jogo: JogoOnline) {
+export function plataformasDoJogo(jogo: DadosDoJogoOnline) {
   return jogo.plataformas.map((nome) => nome === 'PC (Microsoft Windows)' ? 'PC (Windows)' : nome).join(' · ')
     || 'Plataforma não informada';
 }

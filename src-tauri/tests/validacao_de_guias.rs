@@ -7,9 +7,26 @@ use tempfile::tempdir;
 
 const EXEMPLO: &str = include_str!("../../exemplos/pacotes/estacao-dos-ventos.json");
 const EXEMPLO_ANTIGO: &str = include_str!("../../exemplos/pacotes/metro-da-aurora.json");
+const GUIA_PUBLICADO: &str = include_str!("../../conteudo/the-witcher-3-remastered.json");
 
 fn exemplo_editavel() -> Value {
     serde_json::from_str(EXEMPLO).unwrap()
+}
+
+#[test]
+fn valida_a_secao_publicada_e_seu_vinculo_com_the_witcher_para_pc() {
+    let pacote = validar_pacote(GUIA_PUBLICADO).unwrap();
+    assert_eq!(
+        pacote.jogo.id_aplicativo_steam.map(|id| id.get()),
+        Some(292030)
+    );
+    assert_eq!(pacote.jogo.plataformas, ["PC (Windows)"]);
+    let guia = pacote.guia.unwrap();
+    assert_eq!(
+        guia.etapas[0].listas,
+        [guia.listas[0].identificador.clone()]
+    );
+    assert_eq!(guia.listas[0].itens.len(), 2);
 }
 
 #[test]

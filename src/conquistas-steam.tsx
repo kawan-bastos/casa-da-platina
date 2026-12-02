@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { acompanharConexao, lerConexao } from './integracao-steam';
-import { caminhoDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
+import { caminhoDoPiloto } from './guia-publicado';
+import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import { lerDefinicoesConquistasSteam, lerErroSteam, type DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import './conquistas-steam.css';
 
-export type DefinicoesCarregadas = { jogo: JogoOnline; dados: DefinicaoConquistaSteam[] };
+export type DefinicoesCarregadas = { jogo: DadosDoJogoOnline; dados: DefinicaoConquistaSteam[] };
 
 type EstadoDasDefinicoes =
-  | { tipo: 'carregando'; jogo: JogoOnline }
-  | { tipo: 'erro'; jogo: JogoOnline; mensagem: string }
+  | { tipo: 'carregando'; jogo: DadosDoJogoOnline }
+  | { tipo: 'erro'; jogo: DadosDoJogoOnline; mensagem: string }
   | ({ tipo: 'pronto' } & DefinicoesCarregadas);
 
 function chaveDaConquista(identificador: string) {
@@ -18,15 +19,15 @@ function chaveDaConquista(identificador: string) {
   return 'steam-' + Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export function caminhoDaConquistaSteam(jogo: JogoOnline, conquista: DefinicaoConquistaSteam) {
-  return caminhoDoJogoOnline(jogo.identificador) + '?conquista-steam=' + chaveDaConquista(conquista.identificador);
+export function caminhoDaConquistaSteam(conquista: DefinicaoConquistaSteam) {
+  return caminhoDoPiloto + '?conquista-steam=' + chaveDaConquista(conquista.identificador);
 }
 
 export function useDefinicoesSteam() {
   const [estado, definirEstado] = useState<EstadoDasDefinicoes>();
   const emAndamento = useRef(false);
 
-  const consultar = useCallback(async (jogo: JogoOnline & { id_aplicativo_steam: 292030 }) => {
+  const consultar = useCallback(async (jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 }) => {
     if (emAndamento.current || !lerConexao()) return;
     emAndamento.current = true;
     definirEstado({ tipo: 'carregando', jogo });
@@ -45,7 +46,7 @@ export function useDefinicoesSteam() {
 }
 
 type Propriedades = {
-  jogo: JogoOnline & { id_aplicativo_steam: 292030 };
+  jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 };
   definicoes: ReturnType<typeof useDefinicoesSteam>;
   conquistaSelecionada: string | null;
 };

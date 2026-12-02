@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
-import { caminhoDoJogo, caminhoDosGuias } from './destinos-do-inicio';
+import { caminhoDaFicha, caminhoDoJogo, caminhoDosGuias } from './destinos-do-inicio';
+import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
-import { CapaDoJogoOnline, caminhoDoJogoOnline, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo,
-  type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
+import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo,
+  temConquistasSteam, type DadosDoJogoOnline, type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import './catalogo-online.css';
 
@@ -40,12 +41,15 @@ export function CatalogoOnline({ texto, aoEditar, termoAplicado, plataforma, aoB
   const termoNormalizado = normalizarTextoDeBusca(termoAplicado);
   const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
   const associados = new Set(jogos.map((jogo) => pacoteDaEdicao(jogo, pacotes)?.jogo.identificador));
+  const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
+  const mostrarGuiaLocal = (!plataforma || plataforma === 6) && !jogos.some(temConquistasSteam)
+    && normalizarTextoDeBusca(guiaPublicado.jogo.titulo).includes(termoNormalizado);
   const instaladosSemDuplicar = pacotes.filter((pacote) => (
     normalizarTextoDeBusca(pacote.jogo.titulo).includes(termoNormalizado)
       && (!filtroLocal || pacote.jogo.plataformas.some((nome) => filtroLocal.test(
         normalizarTextoDeBusca(nome).replace(/[^a-z0-9]+/g, ' ').trim(),
       )))
-      && !associados.has(pacote.jogo.identificador)
+      && !associados.has(pacote.jogo.identificador) && !(mostrarGuiaLocal && pacote === pacoteDoPiloto)
   ));
 
   useEffect(() => {
@@ -127,7 +131,7 @@ export function CatalogoOnline({ texto, aoEditar, termoAplicado, plataforma, aoB
           <ul ref={resultados} className="lista-jogos lista-catalogo-online" aria-label="Jogos do catálogo">
             {jogos.map((jogo) => (
               <li key={jogo.identificador}>
-                <a className="cartao-jogo cartao-catalogo-online" href={caminhoDoJogoOnline(jogo.identificador)}>
+                <a className="cartao-jogo cartao-catalogo-online" href={caminhoDoJogoOnline(jogo)}>
                   <h3>{jogo.titulo}</h3>
                   <p>{plataformasDoJogo(jogo)}</p>
                 </a>
@@ -141,10 +145,18 @@ export function CatalogoOnline({ texto, aoEditar, termoAplicado, plataforma, aoB
         )}
       </section>
 
-      {instaladosSemDuplicar.length > 0 && (
+      {(mostrarGuiaLocal || instaladosSemDuplicar.length > 0) && (
         <section className="catalogo-instalado" aria-labelledby="titulo-jogos-instalados">
           <h2 id="titulo-jogos-instalados">Disponíveis neste dispositivo</h2>
           <ul className="lista-jogos">
+            {mostrarGuiaLocal && (
+              <li>
+                <a className="cartao-jogo" href={caminhoDoPiloto}>
+                  <h3>{guiaPublicado.jogo.titulo}</h3>
+                  <p className="descricao-cartao">Guia disponível offline · PC (Windows)</p>
+                </a>
+              </li>
+            )}
             {instaladosSemDuplicar.map(({ jogo }) => (
               <li key={jogo.identificador}>
                 <a className="cartao-jogo" href={caminhoDoJogo(jogo.identificador)}>
@@ -161,11 +173,11 @@ export function CatalogoOnline({ texto, aoEditar, termoAplicado, plataforma, aoB
 }
 
 type PropriedadesDaPagina = {
-  identificador: number;
-  encontrado?: JogoOnline;
+  identificador?: number;
+  encontrado?: DadosDoJogoOnline;
   titulo: Ref<HTMLHeadingElement>;
   caminhoDeVolta: string;
-  renderizarConteudo: (jogo: JogoOnline) => ReactNode;
+  renderizarConteudo: (jogo: DadosDoJogoOnline) => ReactNode;
 };
 
 export function PaginaDoJogoOnline({ identificador, encontrado, titulo, caminhoDeVolta, renderizarConteudo }: PropriedadesDaPagina) {
@@ -175,7 +187,7 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo, caminhoD
   const jogo = encontrado ?? (consulta?.tipo === 'pronto' ? consulta.dados : undefined);
 
   useEffect(() => {
-    if (encontrado || !conectado) return;
+    if (encontrado || !conectado || identificador === undefined) return;
     let vigente = true;
     invoke<JogoOnline>('ler_jogo_online', { identificador }).then(
       (dados) => { if (vigente) definirConsulta({ tipo: 'pronto', dados }); },
@@ -183,6 +195,13 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo, caminhoD
     );
     return () => { vigente = false; };
   }, [conectado, encontrado, identificador, tentativa]);
+
+  useEffect(() => {
+    if (identificador === undefined || !jogo || !temConquistasSteam(jogo)) return;
+    const consulta = new URLSearchParams(window.location.hash.split('?')[1]);
+    if (consulta.has('abrir')) consulta.set('conteudo', 'instalado');
+    window.location.replace(caminhoDoPiloto + (consulta.size ? '?' + consulta : ''));
+  }, [identificador, jogo]);
 
   return (
     <>
@@ -200,6 +219,10 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo, caminhoD
                 <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
                 {jogo.id_aplicativo_steam && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
               </dl>
+              {temConquistasSteam(jogo)
+                ? <a className="botao botao-principal" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro' },
+                  caminhoDeVolta === caminhoDosGuias ? 'guias' : undefined)}>Abrir seção do guia</a>
+                : <p>Guia ainda indisponível.</p>}
               <section className="fonte-catalogo-online" aria-labelledby="fontes-jogo-online">
                 <h2 id="fontes-jogo-online">Fontes</h2>
                 <a href={jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/'}
@@ -218,7 +241,7 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo, caminhoD
             ) : <p role="status">Carregando jogo…</p>}
         </div>
       </div>
-      {jogo && renderizarConteudo(jogo)}
+      {jogo && !(identificador !== undefined && temConquistasSteam(jogo)) && renderizarConteudo(jogo)}
     </>
   );
 }

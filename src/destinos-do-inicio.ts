@@ -1,4 +1,6 @@
 import { caminhoDosJogos, filtrosIniciais, type Filtros } from './catalogo';
+import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
+import type { Pacote } from './pacotes';
 
 export const caminhoDoInicio = '#/inicio';
 export const caminhoDoCatalogo = '#/';
@@ -34,7 +36,15 @@ export function filtrosDoAtalho(caminho: string): Filtros | null {
 }
 
 export function caminhoDoJogo(jogo: string, destino?: DestinoDoJogo, origem?: 'guias') {
-  const pagina = `${caminhoDosJogos}${jogo}`;
+  return caminhoComDestino(`${caminhoDosJogos}${jogo}`, destino, origem);
+}
+
+export function caminhoDaFicha(jogo: Pacote['jogo'], destino?: DestinoDoJogo, origem?: 'guias') {
+  return jogo === guiaPublicado.jogo ? caminhoComDestino(caminhoDoPiloto, destino, origem)
+    : caminhoDoJogo(jogo.identificador, destino, origem);
+}
+
+function caminhoComDestino(pagina: string, destino?: DestinoDoJogo, origem?: 'guias') {
   if (!destino && !origem) return pagina;
   const consulta = new URLSearchParams();
   if (destino) consulta.set('abrir', destino.secao);

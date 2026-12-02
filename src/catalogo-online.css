@@ -86,7 +86,7 @@
 .texto-jogo-online dl { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-block: 0 1rem; }
 .texto-jogo-online dt, .fonte-catalogo-online { color: var(--texto-secundario); font-size: 0.875rem; }
 .texto-jogo-online dd { margin: 0.2rem 0 0; font-weight: 650; }
-.texto-jogo-online .botao { margin-top: 0.8rem; }
+.texto-jogo-online .botao { margin-block: 0.15rem 0.8rem; text-decoration: none; }
 .fonte-catalogo-online h2 { margin-bottom: 0.25rem; font-size: 0.875rem; }
 .fonte-catalogo-online a { color: var(--azul-claro); text-underline-offset: 0.2rem; }
 .conteudo-local-jogo-online { margin-top: 1.25rem; }

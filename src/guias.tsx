@@ -1,10 +1,12 @@
 import { useMemo, useRef, useSyncExternalStore, type RefObject } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
-import { caminhoDoCatalogo, caminhoDoJogo } from './destinos-do-inicio';
+import { caminhoDaFicha } from './destinos-do-inicio';
+import { guiaPublicado } from './guia-publicado';
 import { BuscaDoInicio, classeDaCapa, Icone } from './inicio';
 import type { DefinicoesCarregadas } from './conquistas-steam';
 import { acompanharConexao, lerConexao } from './integracao-steam';
+import { CapaDoJogoOnline, dadosDoPiloto, pacoteDaEdicao } from './jogos-do-catalogo';
 import type { Guia, Pacote } from './pacotes';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './guias.css';
@@ -35,7 +37,7 @@ const nomesDasSituacoes: Record<Situacao, string> = {
 };
 
 const indicadores = [
-  { situacao: '', rotulo: 'Guias instalados' },
+  { situacao: '', rotulo: 'Disponíveis' },
   { situacao: 'em-andamento', rotulo: 'Em andamento' },
   { situacao: 'concluido', rotulo: 'Concluídos' },
 ] as const;
@@ -63,14 +65,17 @@ function prepararGuias(pacotes: PacoteComGuia[]) {
 
 type FichaDoGuia = ReturnType<typeof prepararGuias>['fichas'][number];
 
-function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDoGuia; situacao?: Situacao }) {
+function CartaoDoGuia({ ficha, situacao, capaPublicada }: { ficha: FichaDoGuia; situacao?: Situacao; capaPublicada?: string }) {
   const { pacote: { jogo, guia }, perdiveis } = ficha;
   const capa = classeDaCapa(jogo.identificador);
+  const imagem = jogo === guiaPublicado.jogo ? capaPublicada : undefined;
   const acao = situacao === 'em-andamento' ? 'Continuar guia' : 'Abrir guia';
   return (
     <li>
-      <article className={`cartao-guia ${capa ? 'cartao-guia-com-capa' : ''}`} aria-labelledby={`guia-${jogo.identificador}`}>
-        {capa && <div className={`capa-do-guia ${capa}`} aria-hidden="true" />}
+      <article className={`cartao-guia ${capa || imagem ? 'cartao-guia-com-capa' : ''}`} aria-labelledby={`guia-${jogo.identificador}`}>
+        {(capa || imagem) && <div className={`capa-do-guia ${capa}`} aria-hidden="true">
+          {imagem && <CapaDoJogoOnline identificador={imagem} />}
+        </div>}
         <div className="corpo-do-cartao-guia">
           <header className="cabecalho-do-cartao-guia">
             <h2 id={`guia-${jogo.identificador}`}>{jogo.titulo}</h2>
@@ -81,14 +86,14 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDoGuia; situacao?: Situ
           <p className="plataformas-do-guia">{jogo.plataformas.map((nome) => nome.trim()).join(' · ')}</p>
           <p className="dados-do-guia">
             {guia.etapas.length} {guia.etapas.length === 1 ? 'etapa' : 'etapas'}
-            {' · '}{guia.conquistas.length} {guia.conquistas.length === 1 ? 'conquista' : 'conquistas'}
+            {guia.conquistas.length > 0 && <> · {guia.conquistas.length} {guia.conquistas.length === 1 ? 'conquista' : 'conquistas'}</>}
             {perdiveis && <strong>Com perdíveis</strong>}
           </p>
           <p className="descricao-do-guia">{jogo.descricao}</p>
           <footer className="acoes-do-guia">
-            <a className="botao botao-secundario" href={caminhoDoJogo(jogo.identificador, undefined, 'guias')}
+            <a className="botao botao-secundario" href={caminhoDaFicha(jogo, undefined, 'guias')}
               aria-label={`Detalhes do jogo ${jogo.titulo}`}>Detalhes</a>
-            <a className="botao botao-principal" href={caminhoDoJogo(jogo.identificador, { secao: 'roteiro' }, 'guias')}
+            <a className="botao botao-principal" href={caminhoDaFicha(jogo, { secao: 'roteiro' }, 'guias')}
               aria-label={`${acao} de ${jogo.titulo}`}>{acao}<Icone nome="avancar" /></a>
           </footer>
         </div>
@@ -104,18 +109,20 @@ type Propriedades = {
   aoRecarregarCatalogo: () => void;
   titulo: RefObject<HTMLHeadingElement | null>;
   conquistasSteam?: DefinicoesCarregadas;
+  capaPublicada?: string;
 };
 
-export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo, titulo, conquistasSteam }: Propriedades) {
+export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo, titulo, conquistasSteam, capaPublicada }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
-  const guias = useMemo(() => pacotes.filter((pacote): pacote is PacoteComGuia => Boolean(pacote.guia)), [pacotes]);
+  const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
+  const fichasDaBusca = useMemo(() => [guiaPublicado, ...pacotes.filter((pacote) => pacote !== pacoteDoPiloto)], [pacotes, pacoteDoPiloto]);
+  const guias = useMemo(() => fichasDaBusca.filter((pacote): pacote is PacoteComGuia => Boolean(pacote.guia)), [fichasDaBusca]);
   const { fichas, plataformas } = useMemo(() => prepararGuias(guias), [guias]);
   const { estado: progresso, recarregar: recarregarProgresso } = useProgressoDosGuias(guias);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const campoDaBusca = useRef<HTMLInputElement>(null);
   const tituloDaLista = useRef<HTMLHeadingElement>(null);
-  const carregado = catalogo.estado === 'pronto';
-  const progressoDisponivel = carregado && progresso?.tipo === 'pronto';
+  const progressoDisponivel = progresso?.tipo === 'pronto';
 
   const resumo = useMemo(() => {
     const situacoes = new Map<string, Situacao>();
@@ -166,15 +173,15 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
   return (
     <>
       <div className="barra-inicio">
-        <BuscaDoInicio pacotes={pacotes} podeBuscar={carregado || Boolean(conquistasSteam)} conquistasSteam={conquistasSteam} />
+        <BuscaDoInicio pacotes={fichasDaBusca} podeBuscar conquistasSteam={conquistasSteam} />
       </div>
-      {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias instalados continuam disponíveis.</p>}
+      {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo continuam disponíveis.</p>}
 
       <div className="cabecalho-guias">
         <div className="introducao-guias">
           <h1 ref={titulo} tabIndex={-1}>Guias de Platina</h1>
           <p>Roteiros, conquistas e checklists para completar seus jogos.</p>
-          {carregado && guias.length > 0 && (
+          {guias.length > 0 && (
             <label className="busca-dos-guias">
               <span>Pesquisar guias</span>
               <span className="campo-de-busca-guia">
@@ -189,7 +196,7 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
           <h2 id="titulo-resumo-guias">Meus guias</h2>
           <div className="indicadores-dos-guias" role="group" aria-label="Filtrar pela situação do guia">
             {indicadores.map(({ situacao, rotulo }) => {
-              const quantidade = situacao === '' ? (carregado ? guias.length : '—')
+              const quantidade = situacao === '' ? guias.length
                 : progressoDisponivel ? (situacao === 'concluido' ? resumo.concluidos : resumo.emAndamento) : '—';
               return (
                 <button key={situacao} type="button" aria-pressed={situacaoSelecionada === situacao}
@@ -200,8 +207,8 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
               );
             })}
           </div>
-          {catalogo.estado === 'carregando' && <p role="status">Carregando guias…</p>}
-          {carregado && !progresso && <p role="status">Carregando progresso local…</p>}
+          {catalogo.estado === 'carregando' && <p role="status">Carregando guias instalados…</p>}
+          {!progresso && <p role="status">Carregando progresso local…</p>}
           {progresso?.tipo === 'erro' && (
             <div className="erro-dos-guias">
               <p role="alert">{progresso.mensagem}</p>
@@ -216,20 +223,13 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
 
       {catalogo.estado === 'erro' && (
         <section className="estado-vazio">
-          <h2>Guias indisponíveis</h2>
+          <h2>Pacotes instalados indisponíveis</h2>
           <p role="alert">{catalogo.mensagem}</p>
           <button className="botao botao-secundario" type="button" onClick={aoRecarregarCatalogo}>Tentar novamente</button>
         </section>
       )}
 
-      {carregado && guias.length === 0 && (
-        <section className="estado-vazio">
-          <h2>Nenhum guia disponível</h2>
-          <a className="botao botao-principal" href={caminhoDoCatalogo}>Explorar jogos</a>
-        </section>
-      )}
-
-      {carregado && guias.length > 0 && (
+      {guias.length > 0 && (
         <>
           <div className="filtros-dos-guias">
             <div className="plataformas-de-guias" role="group" aria-label="Plataforma">
@@ -262,7 +262,8 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
             ) : (
               <ul className="cartoes-de-guias">
                 {encontrados.slice(inicioDaPagina, fimDaPagina).map((ficha) => (
-                  <CartaoDoGuia key={ficha.pacote.jogo.identificador} ficha={ficha} situacao={resumo.situacoes.get(ficha.pacote.jogo.identificador)} />
+                  <CartaoDoGuia key={ficha.pacote.jogo.identificador} ficha={ficha}
+                    situacao={resumo.situacoes.get(ficha.pacote.jogo.identificador)} capaPublicada={capaPublicada} />
                 ))}
               </ul>
             )}
