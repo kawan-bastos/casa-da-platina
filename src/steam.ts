@@ -8,6 +8,7 @@ export type DefinicaoConquistaSteam = {
   titulo: string | null;
   descricao: string | null;
   oculta: boolean;
+  icone: string | null;
 };
 export type ConquistasDoJogoSteam = {
   id_aplicativo: number;

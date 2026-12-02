@@ -77,25 +77,76 @@
 .previa-conquistas-steam > p { color: var(--texto-inicio); }
 .definicoes-conquistas-steam > .botao { margin-top: 0.65rem; }
 
-.lista-conquistas-steam {
-  padding: 0;
-  margin: 1rem 0 0;
-  list-style: none;
-}
-
-.lista-conquistas-steam li {
+.controles-conquistas-steam {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: .25rem 1rem;
-  padding: .75rem 0;
-  border-top: 1px solid var(--borda);
+  gap: 0.55rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.filtros-conquistas-steam {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  padding: 0.15rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.7rem;
+  background: #0d1821;
+}
+
+.filtros-conquistas-steam button {
+  min-height: 2.4rem;
+  padding-inline: clamp(0.6rem, 1.4vw, 1.35rem);
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #e5eef6;
+  cursor: pointer;
+}
+
+.filtros-conquistas-steam button[aria-pressed="true"] {
+  border-color: #4fa9d0;
+  background: #0b4363;
+  font-weight: 650;
+}
+
+.filtros-conquistas-steam button:hover:enabled { background: #173648; }
+.filtros-conquistas-steam button:disabled { opacity: 0.62; cursor: default; }
+.conquistas-steam-completas > p { margin-block: 0.65rem; color: var(--texto-inicio); }
+
+.lista-conquistas-steam {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.lista-conquistas-steam li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 12rem;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: 4.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background: #0e1a24;
   overflow-wrap: anywhere;
 }
 
-.lista-conquistas-steam h3 {
-  font-size: 1rem;
+.lista-conquistas-steam h3 { font-size: 1rem; }
+.lista-conquistas-steam p, .conquistas-protegidas > span:last-child { font-size: 0.875rem; }
+.conquistas-protegidas > span:last-child { color: var(--texto-inicio); }
+.lista-conquistas-steam .icone-ficha-atalho { width: 3.5rem; height: 3.5rem; }
+.icone-conquista-steam img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.48rem;
+  object-fit: contain;
 }
 
 #titulo-conquistas-steam:focus,
@@ -104,7 +155,7 @@
   outline-offset: 3px;
 }
 
-.revelar-conquistas-steam,
+.controles-conquistas-steam label,
 .lista-conquistas-steam label {
   display: inline-flex;
   align-items: center;
@@ -112,6 +163,21 @@
   min-height: 2.75rem;
 }
 
+.controles-conquistas-steam input[type="checkbox"],
+.lista-conquistas-steam input[type="checkbox"] {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+
 @media (max-width: 62rem) {
-  .total-conquistas-janela-estreita { display: block; margin-top: 0.5rem; }
+  .total-conquistas-janela-estreita { display: block; }
+}
+
+@media (max-width: 36rem) {
+  .lista-conquistas-steam li { grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.75rem; padding-inline: 0.75rem; }
+  .lista-conquistas-steam .icone-ficha-atalho { grid-row: span 2; width: 3rem; height: 3rem; }
+  .lista-conquistas-steam label,
+  .conquistas-protegidas > span:last-child { grid-column: 2; }
 }

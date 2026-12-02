@@ -26,7 +26,7 @@ Envie `POST` com `Content-Type: application/json` e apenas os campos da operaç�
 | `/v1/perfil` | `perfil`, o SteamID64 textual ou a URL HTTPS do perfil | Objeto com `idSteam64` textual |
 | `/v1/biblioteca` | `idSteam64` textual | Lista de objetos com `idAplicativo` numérico e `nome`, que pode ser `null` |
 | `/v1/conquistas` | `idSteam64` textual e `idAplicativo` numérico | Lista de objetos com `identificador`, `concluida` e `nome`, que pode ser `null` |
-| `/v1/definicoes-conquistas` | `idAplicativo` numérico, AppID `292030` no piloto | Lista de objetos com `identificador`, `oculta`, `titulo` e `descricao`. Título e descrição podem ser `null`. |
+| `/v1/definicoes-conquistas` | `idAplicativo` numérico, AppID `292030` no piloto | Lista de objetos com `identificador`, `oculta`, `titulo`, `descricao` e `icone`. Os três últimos campos podem ser `null`. O ícone usa o nome JPEG retornado pela Steam para esse AppID. |
 
 A consulta de definições usa `ISteamUserStats/GetSchemaForGame/v2` com o AppID, o idioma `brazilian` e a chave mantida no proxy. [Métodos da Steamworks](https://partner.steamgames.com/doc/webapi/ISteamUserStats#GetSchemaForGame)
 

@@ -132,9 +132,12 @@ export function FichaDoPiloto({ jogo, titulo, caminho, caminhoDeVolta, destino, 
               <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>
             </dl>
             <details className="fontes-ficha">
-              <summary>Fontes <small>IGDB · CD PROJEKT RED</small></summary>
+              <summary>Fontes <small>IGDB · Steam · CD PROJEKT RED</small></summary>
               <a href={`https://www.igdb.com/games/${encodeURIComponent(jogo.slug ?? '')}`} target="_blank" rel="noopener noreferrer">
                 Dados do jogo na IGDB (abre em outra janela)
+              </a>
+              <a href={`https://steamcommunity.com/achievements/${jogo.id_aplicativo_steam}`} target="_blank" rel="noopener noreferrer">
+                Conquistas na Steam (abre em outra janela)
               </a>
               <a href={fonteDoGuia} target="_blank" rel="noopener noreferrer">Notas da CD PROJEKT RED (abre em outra janela)</a>
             </details>

@@ -109,7 +109,13 @@ function lerConquistas(retorno, idSteam64) {
   });
 }
 
-function lerDefinicoes(retorno) {
+function lerIconeDaConquista(endereco, idAplicativo) {
+  if (typeof endereco !== 'string') return null;
+  const partes = /^https:\/\/(steamcdn-a\.akamaihd\.net\/steamcommunity\/public|shared\.fastly\.steamstatic\.com\/community_assets)\/images\/apps\/([0-9]+)\/([a-f0-9]{40}\.jpg)$/.exec(endereco);
+  return partes?.[2] === String(idAplicativo) ? partes[3] : null;
+}
+
+function lerDefinicoes(retorno, idAplicativo) {
   const jogo = retorno?.game;
   if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) {
     throw new ErroSteam('definicoes_indisponiveis');
@@ -133,7 +139,7 @@ function lerDefinicoes(retorno) {
     const titulo = lerNome(conquista.displayName);
     const descricao = lerNome(conquista.description);
     if ((titulo?.length ?? 0) > 256 || (descricao?.length ?? 0) > 2048) throw new ErroSteam('resposta_invalida');
-    return { identificador, titulo, descricao, oculta: conquista.hidden === 1 };
+    return { identificador, titulo, descricao, oculta: conquista.hidden === 1, icone: lerIconeDaConquista(conquista.icon, idAplicativo) };
   });
 }
 
@@ -257,7 +263,7 @@ export function criarProvedorSteam({ chave, requisitar = fetch, controlar = (_co
           const retorno = await consultar('/ISteamUserStats/GetSchemaForGame/v2/', {
             appid: String(idAplicativo), l: 'brazilian',
           });
-          return lerDefinicoes(retorno);
+          return lerDefinicoes(retorno, idAplicativo);
         } catch (erro) {
           if (erro.codigo === 'dados_indisponiveis') throw new ErroSteam('definicoes_indisponiveis');
           throw erro;

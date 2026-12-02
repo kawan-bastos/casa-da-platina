@@ -14,7 +14,13 @@ export type DefinicoesCarregadas = { jogo: DadosDoJogoOnline; dados: DefinicaoCo
 
 const idTituloConquistasSteam = 'titulo-conquistas-steam';
 const conquistaDeGwent = 'CARD_COLLECTOR';
-const ordemDaPrevia = new Map([['PASSED_THE_TRIAL', 0], [conquistaDeGwent, 1]]);
+const ordemDosDestaques = new Map([['PASSED_THE_TRIAL', 0], [conquistaDeGwent, 1]]);
+const filtros = [
+  { valor: 'todas', rotulo: 'Todas' },
+  { valor: 'marcadas', rotulo: 'Marcadas' },
+  { valor: 'pendentes', rotulo: 'Pendentes' },
+] as const;
+type Filtro = (typeof filtros)[number]['valor'];
 
 type EstadoDasDefinicoes =
   | { tipo: 'carregando'; jogo: DadosDoJogoOnline }
@@ -73,23 +79,48 @@ type Propriedades = {
   origem?: OrigemDaFicha;
 };
 
+function IconeDaConquista({ arquivo, idAplicativo }: { arquivo: string | null; idAplicativo: number }) {
+  const [falhou, definirFalha] = useState(false);
+  return (
+    <span className="icone-ficha-atalho icone-conquista-steam">
+      {arquivo && !falhou ? (
+        <img src={`https://shared.fastly.steamstatic.com/community_assets/images/apps/${idAplicativo}/${arquivo}`}
+          alt="" width={56} height={56} loading="lazy" decoding="async" referrerPolicy="no-referrer"
+          onError={() => definirFalha(true)} />
+      ) : <Icone nome="trofeu" />}
+    </span>
+  );
+}
+
 export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conquistaSelecionada, marcacoes, resumida, origem }: Propriedades) {
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const titulo = useRef<HTMLHeadingElement>(null);
-  const [revelarOcultas, definirRevelarOcultas] = useState(false);
+  const filtroSelecionado = useRef<HTMLButtonElement>(null);
+  const [semSpoilers, definirSemSpoilers] = useState(true);
+  const [filtro, definirFiltro] = useState<Filtro>('todas');
   const [busca, definirBusca] = useState('');
   const dados = estado?.tipo === 'pronto' ? estado.dados : undefined;
   const { progresso, marcadas } = marcacoes;
   const progressoLido = progresso.estado.estado === 'pronto';
   const temOcultas = dados?.some(({ oculta }) => oculta);
   const termo = normalizarTextoDeBusca(busca);
-  const visiveis = dados?.filter(({ oculta, titulo, descricao, identificador }) => {
-    if (oculta && (resumida || !revelarOcultas)) return false;
+  const correspondentes = dados?.filter(({ identificador }) => resumida || filtro === 'todas'
+    || marcadas.has(chaveDaConquista(identificador)) === (filtro === 'marcadas'));
+  const visiveis = correspondentes?.filter(({ oculta, titulo, descricao, identificador }) => {
+    if (oculta && (resumida || semSpoilers)) return false;
     return !termo || normalizarTextoDeBusca(`${titulo ?? identificador} ${descricao ?? ''}`).includes(termo);
   });
-  const previa = resumida && !termo && visiveis ? [...visiveis].sort(
-    (primeira, segunda) => (ordemDaPrevia.get(primeira.identificador) ?? 2) - (ordemDaPrevia.get(segunda.identificador) ?? 2),
+  const ordenadas = !termo && visiveis ? [...visiveis].sort(
+    (primeira, segunda) => (ordemDosDestaques.get(primeira.identificador) ?? 2) - (ordemDosDestaques.get(segunda.identificador) ?? 2),
   ) : visiveis;
+  const protegidas = !resumida && semSpoilers && !termo ? correspondentes?.filter(({ oculta }) => oculta).length ?? 0 : 0;
+
+  async function marcarConquista(identificador: string, campo: HTMLInputElement) {
+    const salvou = await progresso.salvar({ tipo: 'conquista', identificador, concluida: campo.checked }, 'steam');
+    if (salvou && filtro !== 'todas' && (document.activeElement === campo || document.activeElement === document.body)) {
+      filtroSelecionado.current?.focus();
+    }
+  }
 
   useEffect(() => {
     if (!estado && conectado) void consultar(jogo);
@@ -106,7 +137,7 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
   }, [conquistaSelecionada, dados]);
 
   return (
-    <section className={resumida ? 'definicoes-conquistas-steam previa-conquistas-steam' : 'painel definicoes-conquistas-steam'}
+    <section className={resumida ? 'definicoes-conquistas-steam previa-conquistas-steam' : 'definicoes-conquistas-steam conquistas-steam-completas'}
       aria-labelledby={idTituloConquistasSteam}>
       <header className="cabecalho-conquistas-steam">
         <h2 id={idTituloConquistasSteam} ref={titulo} tabIndex={-1}><Icone nome="trofeu" /> Conquistas Steam</h2>
@@ -118,13 +149,8 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
           </div>
         )}
       </header>
-      {!resumida && (
-        <>
-          <p>As marcações são salvas neste dispositivo.</p>
-          {progressoLido && Boolean(dados?.length) && (
-            <p className="total-conquistas-janela-estreita" role="status">{marcacoes.totalMarcadas} de {dados?.length} marcadas</p>
-          )}
-        </>
+      {!resumida && progressoLido && Boolean(dados?.length) && (
+        <p className="total-conquistas-janela-estreita" role="status">{marcacoes.totalMarcadas} de {dados?.length} marcadas</p>
       )}
       {!dados && !conectado ? (
         <p role="status">Conecte-se à internet para carregar as conquistas. Suas marcações ficam salvas neste dispositivo.</p>
@@ -138,14 +164,12 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
         : (
           resumida ? (
             <>
-              {previa?.length ? (
+              {ordenadas?.length ? (
                 <ul className="lista-previa-steam">
-                  {previa.slice(0, 2).map((conquista) => (
+                  {ordenadas.slice(0, 2).map((conquista) => (
                     <li key={conquista.identificador}>
                       <a className="ficha-atalho" href={caminhoDasConquistasSteam({ conquista, origem })}>
-                        <span className="icone-ficha-atalho">
-                          <Icone nome={conquista.identificador === conquistaDeGwent ? 'cartas' : 'trofeu'} />
-                        </span>
+                        <IconeDaConquista key={conquista.icone} arquivo={conquista.icone} idAplicativo={jogo.id_aplicativo_steam} />
                         <strong>{conquista.titulo ?? conquista.identificador}</strong>
                         <Icone nome="avancar" />
                       </a>
@@ -160,12 +184,20 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
               )}
             </>
           ) : <>
-            {temOcultas && (
-              <label className="revelar-conquistas-steam">
-                <input type="checkbox" checked={revelarOcultas} onChange={(evento) => definirRevelarOcultas(evento.currentTarget.checked)} />
-                Revelar conquistas ocultas
-              </label>
-            )}
+            <div className="controles-conquistas-steam">
+              <div className="filtros-conquistas-steam" role="group" aria-label="Situação das conquistas">
+                {filtros.map(({ valor, rotulo }) => (
+                  <button type="button" key={valor} aria-pressed={filtro === valor} onClick={() => definirFiltro(valor)}
+                    ref={filtro === valor ? filtroSelecionado : undefined} disabled={valor !== 'todas' && !progressoLido}>{rotulo}</button>
+                ))}
+              </div>
+              {temOcultas && (
+                <label>
+                  <input type="checkbox" checked={semSpoilers} onChange={(evento) => definirSemSpoilers(evento.currentTarget.checked)} />
+                  Sem spoilers
+                </label>
+              )}
+            </div>
             {progresso.estado.estado === 'carregando' && <p role="status">Carregando suas marcações…</p>}
             {progresso.estado.estado === 'erro' && (
               <>
@@ -174,30 +206,38 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
               </>
             )}
             {progresso.aviso?.origem === 'steam' && <p role="alert">{progresso.aviso.mensagem}</p>}
-            {visiveis?.length ? (
+            {Boolean(ordenadas?.length || protegidas) ? (
               <ul className="lista-conquistas-steam">
-                {visiveis.map(({ identificador, titulo, descricao }) => {
+                {ordenadas?.map(({ identificador, titulo, descricao, icone }) => {
                   const chave = chaveDaConquista(identificador);
                   const nome = titulo ?? identificador;
+                  const marcada = marcadas.has(chave);
                   return (
                     <li key={chave} id={chave} tabIndex={-1}>
+                      <IconeDaConquista key={icone} arquivo={icone} idAplicativo={jogo.id_aplicativo_steam} />
                       <div>
                         <h3>{nome}</h3>
                         {descricao && <p>{descricao}</p>}
                       </div>
                       <label>
-                        <input type="checkbox" aria-label={`Concluída — ${nome}`} checked={marcadas.has(chave)}
+                        <input type="checkbox" aria-label={`Marcação manual de ${nome}`} checked={marcada}
                           disabled={!progressoLido} aria-disabled={progresso.gravando || undefined}
-                          onChange={(evento) => void progresso.salvar({
-                            tipo: 'conquista', identificador: chave, concluida: evento.currentTarget.checked,
-                          }, 'steam')} />
-                        Concluída
+                          onChange={(evento) => void marcarConquista(chave, evento.currentTarget)} />
+                        {progressoLido ? (marcada ? 'Marcada manualmente' : 'Pendente') : 'Marcação indisponível'}
                       </label>
                     </li>
                   );
                 })}
+                {protegidas > 0 && (
+                  <li className="conquistas-protegidas">
+                    <span className="icone-ficha-atalho"><Icone nome="cadeado" /></span>
+                    <h3>{protegidas === 1 ? '1 conquista oculta' : `${protegidas} conquistas ocultas`}</h3>
+                    <span>Detalhes ocultos</span>
+                  </li>
+                )}
               </ul>
-            ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.' : 'As conquistas deste jogo estão ocultas.'}</p>}
+            ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.'
+              : filtro === 'marcadas' ? 'Nenhuma conquista marcada.' : 'Nenhuma conquista pendente.'}</p>}
           </>
         )}
     </section>

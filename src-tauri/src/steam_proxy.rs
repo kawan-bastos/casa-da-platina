@@ -26,6 +26,16 @@ pub struct DefinicaoConquistaSteam {
     titulo: Option<String>,
     descricao: Option<String>,
     oculta: bool,
+    icone: Option<String>,
+}
+
+fn arquivo_de_icone_valido(arquivo: &str) -> bool {
+    arquivo.strip_suffix(".jpg").is_some_and(|hash| {
+        hash.len() == 40
+            && hash
+                .bytes()
+                .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+    })
 }
 
 impl ErroSteam {
@@ -184,7 +194,7 @@ impl ProxySteam {
                 "As definições ainda não estão disponíveis para este jogo.",
             ));
         }
-        let definicoes: Vec<DefinicaoConquistaSteam> = self.consultar(
+        let mut definicoes: Vec<DefinicaoConquistaSteam> = self.consultar(
             "/v1/definicoes-conquistas",
             &json!({ "idAplicativo": id_aplicativo }),
         )?;
@@ -208,6 +218,12 @@ impl ProxySteam {
             })
         {
             return Err(resposta_invalida());
+        }
+        for definicao in &mut definicoes {
+            definicao.icone = definicao
+                .icone
+                .take()
+                .filter(|arquivo| arquivo_de_icone_valido(arquivo));
         }
         Ok(definicoes)
     }

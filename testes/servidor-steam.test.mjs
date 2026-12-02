@@ -9,6 +9,7 @@ const ID_STEAM64 = '76561202255233023';
 const OUTRO_ID_STEAM64 = '76561202255233022';
 const ID_APLICATIVO = 440;
 const INICIO_DA_JANELA = Date.UTC(2026, 10, 30);
+const ICONE_SIMULADO = 'a'.repeat(40) + '.jpg';
 
 function respostaSteam(endereco) {
   switch (endereco.pathname) {
@@ -21,7 +22,8 @@ function respostaSteam(endereco) {
     case '/ISteamUserStats/GetSchemaForGame/v2/':
       assert.deepEqual(Object.fromEntries(endereco.searchParams), { appid: '292030', l: 'brazilian' });
       return Response.json({ game: { availableGameStats: { achievements: [
-        { name: 'Teste.Um', displayName: 'Nome público', description: 'Descrição pública', hidden: 0, achieved: 1 },
+        { name: 'Teste.Um', displayName: 'Nome público', description: 'Descrição pública', hidden: 0, achieved: 1,
+          icon: `https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/292030/${ICONE_SIMULADO}` },
         { name: 'TESTE.UM', displayName: 'Nome oculto', hidden: 1, icon: 'https://exemplo.test/fonte' },
       ] } } });
     default:
@@ -78,8 +80,8 @@ testar('expõe as operações previstas e consulta definições sem dados do per
     ['/v1/biblioteca', { idSteam64: ID_STEAM64 }, [{ idAplicativo: ID_APLICATIVO, nome: 'Jogo de teste' }]],
     ['/v1/conquistas', { idSteam64: ID_STEAM64, idAplicativo: ID_APLICATIVO }, [{ identificador: 'TESTE', concluida: true, nome: null }]],
     ['/v1/definicoes-conquistas', { idAplicativo: 292030 }, [
-      { identificador: 'Teste.Um', titulo: 'Nome público', descricao: 'Descrição pública', oculta: false },
-      { identificador: 'TESTE.UM', titulo: 'Nome oculto', descricao: null, oculta: true },
+      { identificador: 'Teste.Um', titulo: 'Nome público', descricao: 'Descrição pública', oculta: false, icone: ICONE_SIMULADO },
+      { identificador: 'TESTE.UM', titulo: 'Nome oculto', descricao: null, oculta: true, icone: null },
     ]],
   ];
   for (const [rota, entrada, dados] of operacoes) {
@@ -94,6 +96,23 @@ testar('expõe as operações previstas e consulta definições sem dados do per
     assert.ok(!endereco.href.includes(CHAVE_SIMULADA));
     assert.equal(opcoes.headers['x-webapi-key'], CHAVE_SIMULADA);
   }
+});
+
+testar('aproveita imagens da Steam apenas para o AppID consultado, sem aceitar outros caminhos', async (contexto) => {
+  const caminho = 'https://shared.fastly.steamstatic.com/community_assets/images/apps/';
+  const urls = [
+    `${caminho}292030/${ICONE_SIMULADO}`,
+    `${caminho}620/${ICONE_SIMULADO}`,
+    `${caminho}292030/${ICONE_SIMULADO}?redirecionar=1`,
+    `${caminho}292030/../${ICONE_SIMULADO}`,
+    undefined,
+  ];
+  const { enviar } = await abrirProxy(contexto, { responder: () => Response.json({
+    game: { availableGameStats: { achievements: urls.map((icon, indice) => ({ name: String(indice), hidden: 0, icon })) } },
+  }) });
+  const resposta = await enviar('/v1/definicoes-conquistas', { idAplicativo: 292030 });
+  assert.equal(resposta.status, 200);
+  assert.deepEqual((await resposta.json()).dados.map(({ icone }) => icone), [ICONE_SIMULADO, null, null, null, null]);
 });
 
 testar('rejeita caminhos, métodos, formatos e identificadores fora do contrato', async (contexto) => {
