@@ -64,16 +64,16 @@ function caminhoDoCartao(caminho: string, colecao?: ColecaoDoCatalogo) {
   return colecao ? `${caminho}?origem=colecao-${colecao}` : caminho;
 }
 
-function ListaDoCatalogo({ jogos, colecao, linha, referencia }: {
+function ListaDoCatalogo({ jogos, colecao, fileira, referencia }: {
   jogos: JogoOnline[];
   colecao?: ColecaoDoCatalogo;
-  linha?: boolean;
+  fileira?: Ref<HTMLDivElement>;
   referencia?: Ref<HTMLUListElement>;
 }) {
   if (!jogos.length) return null;
 
-  return (
-    <ul ref={referencia} className={`lista-de-cartoes-catalogo ${linha ? 'linha-de-cartoes-catalogo' : 'grade-do-catalogo'}`}>
+  const lista = (
+    <ul ref={referencia} className={`lista-de-cartoes-catalogo ${fileira ? 'linha-de-cartoes-catalogo' : 'grade-do-catalogo'}`}>
       {jogos.map((jogo) => (
         <li key={jogo.identificador}>
           <a className="cartao-da-descoberta" href={caminhoDoCartao(caminhoDoJogoOnline(jogo), colecao)}>
@@ -84,6 +84,7 @@ function ListaDoCatalogo({ jogos, colecao, linha, referencia }: {
       ))}
     </ul>
   );
+  return fileira ? <div ref={fileira} className="janela-da-fileira-catalogo">{lista}</div> : lista;
 }
 
 export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes, colecao }: PropriedadesDaBusca) {
@@ -96,7 +97,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   const mostrarDescoberta = !colecao && !mostrarTodos;
   const mostrarDisponiveisNoDispositivo = mostrarTodos || (mostrarDescoberta && (!conectado || erro != null));
   const jogosParaDescobrir = mostrarDescoberta ? primeiraPagina.slice(0, 7) : primeiraPagina;
-  const rolagem = useRolagemDaFileira(mostrarDescoberta ? jogosParaDescobrir.length : 0);
+  const fileira = useRolagemDaFileira(mostrarDescoberta ? jogosParaDescobrir.length : 0);
   const termoNormalizado = normalizarTextoDeBusca(termoAplicado);
   const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
   const associados = new Set(jogos.map((jogo) => pacoteDaEdicao(jogo, pacotes)?.jogo.identificador));
@@ -189,11 +190,6 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
             <section key={secao.colecao} className="secao-catalogo-online" aria-labelledby={`catalogo-${secao.colecao}`}>
               <header className="cabecalho-da-colecao-catalogo">
                 <h2 id={`catalogo-${secao.colecao}`}>{secao.titulo}</h2>
-                {mostrarDescoberta && secao.colecao === 'descobrir' && rolagem.disponivel && (
-                  <button className="link-da-colecao-catalogo controle-da-rolagem-catalogo" type="button"
-                    aria-label={rolagem.pausada ? 'Retomar rolagem automática' : 'Pausar rolagem automática'}
-                    onClick={rolagem.alternarPausa}>{rolagem.pausada ? 'Retomar' : 'Pausar'}</button>
-                )}
                 {mostrarDescoberta && (
                   <a className="link-da-colecao-catalogo" href={caminhoDaColecaoDoCatalogo(secao.colecao)}
                     aria-label={`Ver todos: ${secao.titulo}`}>Ver todos <Icone nome="avancar" /></a>
@@ -201,7 +197,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
               </header>
               {'aviso' in secao ? <p className="aviso-da-colecao-catalogo">{secao.aviso}</p>
                 : <ListaDoCatalogo jogos={jogosParaDescobrir} colecao={secaoAberta?.colecao}
-                    linha={mostrarDescoberta} referencia={mostrarDescoberta ? rolagem.fileira : undefined} />}
+                    fileira={mostrarDescoberta ? fileira : undefined} />}
             </section>
           ))}
           {mostrarDescoberta && (

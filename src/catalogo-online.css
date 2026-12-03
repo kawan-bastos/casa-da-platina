@@ -103,14 +103,6 @@
 .link-da-colecao-catalogo:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .link-da-colecao-catalogo svg { width: 1rem; height: 1rem; }
 .cabecalho-da-colecao-catalogo .link-da-colecao-catalogo { order: 2; }
-.controle-da-rolagem-catalogo {
-  padding: 0.15rem 0.3rem;
-  border: 0;
-  border-radius: 0.3rem;
-  color: var(--texto-secundario);
-  background: transparent;
-  cursor: pointer;
-}
 .volta-da-colecao-catalogo svg { rotate: 180deg; }
 .aviso-da-colecao-catalogo { font-size: 0.875rem; color: var(--texto-secundario); }
 
@@ -123,15 +115,17 @@
   list-style: none;
 }
 
+.janela-da-fileira-catalogo {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  margin: -4px;
+}
+
 .linha-de-cartoes-catalogo {
   --cartoes-visiveis: 5;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - (var(--cartoes-visiveis) - 1) * var(--espaco-entre-cartoes)) / var(--cartoes-visiveis));
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #37566a transparent;
-  padding: 4px;
-  margin: -4px;
 }
 
 .grade-do-catalogo { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }

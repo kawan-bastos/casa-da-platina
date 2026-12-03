@@ -1,104 +1,106 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
-const pixelsPorSegundo = 24;
-const intervaloEmMilissegundos = 2200;
+const pixelsPorSegundo = 32;
+const atrasoParaRetomar = 120;
+const pausaNasExtremidades = 550;
 
 export function useRolagemDaFileira(quantidade: number) {
-  const fileira = useRef<HTMLUListElement>(null);
-  const [disponivel, definirDisponibilidade] = useState(false);
-  const [pausada, definirPausa] = useState(false);
+  const fileira = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const lista = fileira.current;
-    if (!lista) {
-      definirDisponibilidade(false);
-      return;
-    }
+    const area = fileira.current;
+    const lista = area?.querySelector('ul');
+    if (!area || !lista) return;
 
-    const elemento = lista;
     const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)');
     let visivel = false;
     let tocando = false;
-    let quadro = 0;
-    let limite = 0;
-    let posicao = 0;
-    let sentido = 1;
-    let retomarEm = 0;
-    let instanteAnterior = 0;
+    let indoParaADireita = true;
+    let espera = 0;
+    let trecho: { animacao: Animation; inicio: number; destino: number } | undefined;
 
-    function rolar(instante: number) {
-      if (instante >= retomarEm) {
-        const decorrido = Math.min(instante - instanteAnterior, 50);
-        posicao = Math.max(0, Math.min(limite, posicao + sentido * pixelsPorSegundo * decorrido / 1000));
-        elemento.scrollLeft = Math.round(posicao);
-        if (posicao === 0 || posicao === limite) {
-          sentido = posicao === 0 ? 1 : -1;
-          retomarEm = instante + intervaloEmMilissegundos;
-        }
-      }
-      instanteAnterior = instante;
-      quadro = requestAnimationFrame(rolar);
+    const parar = () => {
+      window.clearTimeout(espera);
+      if (!trecho) return;
+      const { animacao, inicio, destino } = trecho;
+      const progresso = animacao.effect?.getComputedTiming().progress ?? 0;
+      const posicao = area.scrollLeft + inicio + (destino - inicio) * progresso;
+      animacao.cancel();
+      trecho = undefined;
+      // A rolagem nativa assume a posição visual ao interagir com os cartões.
+      area.scrollLeft = posicao;
+    };
+
+    const iniciar = () => {
+      const limite = lista.scrollWidth - lista.clientWidth;
+      if (limite <= 4 || !visivel || document.hidden || movimentoReduzido.matches || tocando
+        || area.matches(':hover, :focus-within')) return;
+
+      const inicio = area.scrollLeft;
+      if (inicio <= 1) indoParaADireita = true;
+      else if (inicio >= limite - 1) indoParaADireita = false;
+      const destino = indoParaADireita ? limite : 0;
+      area.scrollLeft = 0;
+      const animacao = lista.animate(
+        [{ transform: `translateX(${-inicio}px)` }, { transform: `translateX(${-destino}px)` }],
+        { duration: Math.abs(destino - inicio) / pixelsPorSegundo * 1000, fill: 'both' },
+      );
+      trecho = { animacao, inicio, destino };
+      animacao.onfinish = () => programar(pausaNasExtremidades);
+    };
+
+    function programar(atraso = atrasoParaRetomar) {
+      parar();
+      espera = window.setTimeout(iniciar, atraso);
     }
 
-    function atualizar() {
-      cancelAnimationFrame(quadro);
-      if (!visivel || document.hidden || movimentoReduzido.matches || pausada || limite <= 4 || tocando
-        || elemento.matches(':hover, :focus-within')) return;
-      posicao = elemento.scrollLeft;
-      if (posicao <= 1) sentido = 1;
-      if (posicao >= limite - 1) sentido = -1;
-      instanteAnterior = performance.now();
-      retomarEm = instanteAnterior + intervaloEmMilissegundos;
-      quadro = requestAnimationFrame(rolar);
-    }
-
-    function medir() {
-      limite = elemento.scrollWidth - elemento.clientWidth;
-      definirDisponibilidade(limite > 4 && !movimentoReduzido.matches);
-      atualizar();
-    }
-
+    const atualizar = () => programar();
     function iniciarToque(evento: PointerEvent) {
       if (evento.pointerType === 'mouse') return;
       tocando = true;
-      atualizar();
+      parar();
     }
 
     function encerrarToque() {
       if (!tocando) return;
       tocando = false;
-      atualizar();
+      programar(pausaNasExtremidades);
     }
 
-    const dimensoes = new ResizeObserver(medir);
-    dimensoes.observe(elemento);
+    function focarCartao(evento: FocusEvent) {
+      parar();
+      if (evento.target instanceof HTMLElement) {
+        evento.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      }
+    }
+
+    const dimensoes = new ResizeObserver(atualizar);
+    dimensoes.observe(area);
     const intersecao = new IntersectionObserver(([entrada]) => {
       visivel = entrada.intersectionRatio >= 0.25;
       atualizar();
     }, { threshold: 0.25 });
-    intersecao.observe(elemento);
-    medir();
+    intersecao.observe(area);
 
-    const interacoes = ['pointerenter', 'pointerleave', 'focusin', 'focusout'] as const;
-    for (const evento of interacoes) elemento.addEventListener(evento, atualizar);
-    elemento.addEventListener('pointerdown', iniciarToque);
-    window.addEventListener('pointerup', encerrarToque);
-    window.addEventListener('pointercancel', encerrarToque);
-    document.addEventListener('visibilitychange', atualizar);
-    movimentoReduzido.addEventListener('change', medir);
+    const eventos = new AbortController();
+    const opcoes = { signal: eventos.signal };
+    area.addEventListener('pointerenter', parar, opcoes);
+    area.addEventListener('pointerleave', atualizar, opcoes);
+    area.addEventListener('focusin', focarCartao, opcoes);
+    area.addEventListener('focusout', atualizar, opcoes);
+    area.addEventListener('pointerdown', iniciarToque, opcoes);
+    window.addEventListener('pointerup', encerrarToque, opcoes);
+    window.addEventListener('pointercancel', encerrarToque, opcoes);
+    document.addEventListener('visibilitychange', atualizar, opcoes);
+    movimentoReduzido.addEventListener('change', atualizar, opcoes);
 
     return () => {
-      cancelAnimationFrame(quadro);
+      parar();
       dimensoes.disconnect();
       intersecao.disconnect();
-      for (const evento of interacoes) elemento.removeEventListener(evento, atualizar);
-      elemento.removeEventListener('pointerdown', iniciarToque);
-      window.removeEventListener('pointerup', encerrarToque);
-      window.removeEventListener('pointercancel', encerrarToque);
-      document.removeEventListener('visibilitychange', atualizar);
-      movimentoReduzido.removeEventListener('change', medir);
+      eventos.abort();
     };
-  }, [quantidade, pausada]);
+  }, [quantidade]);
 
-  return { fileira, disponivel, pausada, alternarPausa: () => definirPausa((atual) => !atual) };
+  return fileira;
 }
