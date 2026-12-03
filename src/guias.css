@@ -150,7 +150,7 @@
   background: var(--arte-inicio, linear-gradient(148deg, #19394b, #102330 55%, #1b3343)) center / cover;
   color: #a5c7dc;
 }
-.cartao-guia > .arte-do-guia { height: clamp(7.5rem, 11vw, 9.5rem); flex: none; }
+.cartao-guia > .arte-do-guia { height: clamp(8.25rem, 12vw, 10.5rem); flex: none; }
 .arte-do-guia > svg { width: 2rem; height: 2rem; }
 .arte-do-guia img {
   position: absolute;
