@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
+import { BordaDoResumo } from './borda-do-resumo';
 import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
 import { caminhoDasConquistasSteam, type DefinicoesCarregadas } from './conquistas-steam';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio,
   caminhoDoMeuProgresso, destinoParaAbrirGuia, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
-import { FundoDoResumo } from './fundo-do-resumo';
 import { guiaPublicado } from './guia-publicado';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, temConquistasSteam,
@@ -338,7 +338,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
           )}
         </DestaqueDoJogo>
         <section className="painel-inicio painel-progresso-do-inicio" aria-labelledby="meu-progresso">
-          <FundoDoResumo />
+          <BordaDoResumo />
           <header className="titulo-secao-inicio">
             <h2 id="meu-progresso" tabIndex={-1}>Meu progresso</h2>
             <a className="ligacao-inicio" href={caminhoDoMeuProgresso}>Ver detalhes <Icone nome="avancar" /></a>

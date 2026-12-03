@@ -48,30 +48,27 @@ function prepararDesenho(gl: WebGLRenderingContext) {
   const posicao = gl.getAttribLocation(programa, 'posicao');
   gl.enableVertexAttribArray(posicao);
   gl.vertexAttribPointer(posicao, 2, gl.FLOAT, false, 0, 0);
-  const resolucao = gl.getUniformLocation(programa, 'resolucao');
+  const medidas = gl.getUniformLocation(programa, 'medidas');
   const tempo = gl.getUniformLocation(programa, 'tempo');
-  const cursor = gl.getUniformLocation(programa, 'cursor');
 
   return {
-    desenhar(largura: number, altura: number, segundos: number, x: number, y: number, intensidade: number) {
+    desenhar(largura: number, altura: number, escala: number, raio: number, segundos: number) {
       gl.viewport(0, 0, largura, altura);
-      gl.uniform2f(resolucao, largura, altura);
+      gl.uniform4f(medidas, largura, altura, escala, raio);
       gl.uniform1f(tempo, segundos);
-      gl.uniform3f(cursor, x, y, intensidade);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     liberar,
   };
 }
 
-export function FundoDoResumo() {
+export function BordaDoResumo() {
   const referencia = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = referencia.current;
-    const painel = canvas?.parentElement;
-    const gl = canvas?.getContext('webgl', { antialias: false, depth: false });
-    if (!canvas || !painel || !gl) return;
+    const gl = canvas?.getContext('webgl', { antialias: false, depth: false, premultipliedAlpha: false });
+    if (!canvas || !gl) return;
 
     const superficie = canvas;
     const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
@@ -80,12 +77,8 @@ export function FundoDoResumo() {
     let quadro = 0;
     let ultimoQuadro: number | null = null;
     let tempo = 0;
-    let x = 0;
-    let y = 0;
-    let intensidade = 0;
-    let alvoX = 0;
-    let alvoY = 0;
-    let alvoIntensidade = 0;
+    let escala = 1;
+    let raio = 0;
 
     function agendar() {
       if (!quadro && desenho && visivel && !document.hidden) quadro = requestAnimationFrame(renderizar);
@@ -107,15 +100,8 @@ export function FundoDoResumo() {
         return;
       }
       ultimoQuadro = agora;
-      if (!estatico) {
-        const passo = Math.min(intervalo, 100) / 1000;
-        const ajuste = 1 - Math.exp(-12 * passo);
-        tempo += passo * 0.86;
-        x += (alvoX - x) * ajuste;
-        y += (alvoY - y) * ajuste;
-        intensidade += (alvoIntensidade - intensidade) * ajuste;
-      }
-      desenho.desenhar(superficie.width, superficie.height, tempo, x, y, estatico ? 0 : intensidade);
+      if (!estatico) tempo += Math.min(intervalo, 100) * 0.000575;
+      desenho.desenhar(superficie.width, superficie.height, escala, raio, tempo);
       if (!superficie.hasAttribute('data-renderizado')) superficie.setAttribute('data-renderizado', '');
       if (!estatico) agendar();
     }
@@ -123,24 +109,14 @@ export function FundoDoResumo() {
     function redimensionar() {
       const { clientWidth: largura, clientHeight: altura } = superficie;
       if (!largura || !altura) return;
-      const escala = Math.min(devicePixelRatio, 1.5, Math.sqrt(limiteDePixels / (largura * altura)));
+      escala = Math.min(devicePixelRatio, 1.5, Math.sqrt(limiteDePixels / (largura * altura)));
+      raio = Number.parseFloat(getComputedStyle(superficie).borderTopLeftRadius);
       const pixelsX = Math.max(1, Math.floor(largura * escala));
       const pixelsY = Math.max(1, Math.floor(altura * escala));
       if (superficie.width !== pixelsX) superficie.width = pixelsX;
       if (superficie.height !== pixelsY) superficie.height = pixelsY;
       agendar();
     }
-
-    function moverCursor(evento: PointerEvent) {
-      if (reduzirMovimento.matches) return;
-      const { left, bottom, width, height } = superficie.getBoundingClientRect();
-      if (!width || !height) return;
-      alvoX = (evento.clientX - left) / width - 0.5;
-      alvoY = (bottom - evento.clientY) / height - 0.5;
-      alvoIntensidade = 1;
-    }
-
-    function retirarCursor() { alvoIntensidade = 0; }
 
     function atualizarVisibilidade() {
       if (visivel && !document.hidden) agendar();
@@ -167,8 +143,6 @@ export function FundoDoResumo() {
     tamanho.observe(superficie);
     intersecao.observe(superficie);
     redimensionar();
-    painel.addEventListener('pointermove', moverCursor, { passive: true });
-    painel.addEventListener('pointerleave', retirarCursor);
     superficie.addEventListener('webglcontextlost', perderContexto);
     superficie.addEventListener('webglcontextrestored', restaurarContexto);
     document.addEventListener('visibilitychange', atualizarVisibilidade);
@@ -178,8 +152,6 @@ export function FundoDoResumo() {
       pausar();
       tamanho.disconnect();
       intersecao.disconnect();
-      painel.removeEventListener('pointermove', moverCursor);
-      painel.removeEventListener('pointerleave', retirarCursor);
       superficie.removeEventListener('webglcontextlost', perderContexto);
       superficie.removeEventListener('webglcontextrestored', restaurarContexto);
       document.removeEventListener('visibilitychange', atualizarVisibilidade);
@@ -189,5 +161,5 @@ export function FundoDoResumo() {
     };
   }, []);
 
-  return <canvas className="fundo-do-resumo" ref={referencia} aria-hidden="true" />;
+  return <canvas className="borda-do-resumo" ref={referencia} aria-hidden="true" />;
 }
