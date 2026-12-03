@@ -27,7 +27,10 @@
     "active": true,
     "targets": ["nsis"],
     "icon": ["icones/aplicativo.ico"],
-    "resources": { "../public/licencas/leaflet.txt": "licencas/leaflet.txt" },
+    "resources": {
+      "../public/licencas/leaflet.txt": "licencas/leaflet.txt",
+      "../public/licencas/paper-shaders.txt": "licencas/paper-shaders.txt"
+    },
     "windows": {
       "nsis": {
         "languages": ["PortugueseBR"]

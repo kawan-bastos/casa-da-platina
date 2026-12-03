@@ -345,6 +345,18 @@
   background: linear-gradient(145deg, #14212b, #0d161e 74%);
 }
 .painel-inicio .titulo-secao-inicio { align-items: center; }
+.painel-progresso-do-inicio { position: relative; isolation: isolate; }
+.fundo-do-resumo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+.fundo-do-resumo[data-renderizado] { opacity: 0.68; }
 .resumo-inicio {
   display: grid;
   grid-template-columns: clamp(3.75rem, 6vw, 5.5rem) minmax(0, 1fr);
