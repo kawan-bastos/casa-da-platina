@@ -20,7 +20,8 @@ import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao
 import { mensagemDeErro } from './mensagem-de-erro';
 import { MeuProgresso } from './meu-progresso';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
-import { lerPaginaDeAbertura, lerPreferenciaDoTamanho, salvarPreferenciaDoTamanho } from './preferencias-gerais';
+import { lerMinimizarAoFechar, lerPaginaDeAbertura, lerPreferenciaDoTamanho, salvarMinimizarAoFechar,
+  salvarPreferenciaDoTamanho } from './preferencias-gerais';
 import { SaibaMais } from './saiba-mais';
 import './estilos.css';
 
@@ -42,6 +43,7 @@ function Aplicativo() {
   const [catalogo, definirCatalogo] = useState<EstadoCatalogo>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [lembrarTamanho, definirLembrarTamanho] = useState(() => Boolean(lerPreferenciaDoTamanho()));
+  const [minimizarAoFechar, definirMinimizarAoFechar] = useState(lerMinimizarAoFechar);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
   const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
   const paginaGuias = caminho === caminhoDosGuias;
@@ -295,10 +297,15 @@ function Aplicativo() {
   } else if (categoriaDasConfiguracoes) {
     conteudoPrincipal = (
       <Configuracoes categoria={categoriaDasConfiguracoes} titulo={tituloPagina}
-        geral={<ConfiguracoesGerais lembrarTamanho={lembrarTamanho} aoMudarLembranca={(lembrar) => {
-          salvarPreferenciaDoTamanho(lembrar);
-          definirLembrarTamanho(lembrar);
-        }} />}
+        geral={<ConfiguracoesGerais lembrarTamanho={lembrarTamanho} minimizarAoFechar={minimizarAoFechar}
+          aoMudarLembranca={(lembrar) => {
+            salvarPreferenciaDoTamanho(lembrar);
+            definirLembrarTamanho(lembrar);
+          }}
+          aoMudarMinimizacao={(minimizar) => {
+            salvarMinimizarAoFechar(minimizar);
+            definirMinimizarAoFechar(minimizar);
+          }} />}
         aoRestaurar={() => definirGeracaoDoProgresso((atual) => atual + 1)}
         armazenamento={(
           <section className="painel pacotes-locais-configuracoes" aria-labelledby="titulo-pacotes-locais">
@@ -384,7 +391,7 @@ function Aplicativo() {
     <>
       <div className={comNavegacaoLateral ? 'estrutura-inicio' : undefined}>
         <BarraDeNavegacao caminhoDeVolta={paginaDoCatalogo ? caminhoDeVolta : undefined}>
-          <ControlesDaJanela lembrarTamanho={lembrarTamanho} />
+          <ControlesDaJanela lembrarTamanho={lembrarTamanho} minimizarAoFechar={minimizarAoFechar} />
         </BarraDeNavegacao>
         {comNavegacaoLateral ? (
           <NavegacaoDoInicio caminhoAtivo={caminhoAtivoNaLateral} aoPular={() => areaPrincipal.current?.focus()} />

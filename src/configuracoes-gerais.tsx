@@ -1,14 +1,21 @@
 import { useState } from 'react';
+import { isTauri } from '@tauri-apps/api/core';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { InicializacaoComWindows } from './inicializacao-windows';
 import { lerPaginaDeAbertura, paginasDeAbertura, salvarPaginaDeAbertura } from './preferencias-gerais';
 
-export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca }: {
+export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimizarAoFechar, aoMudarMinimizacao }: {
   lembrarTamanho: boolean;
   aoMudarLembranca: (lembrar: boolean) => void;
+  minimizarAoFechar: boolean;
+  aoMudarMinimizacao: (minimizar: boolean) => void;
 }) {
   const [pagina, definirPagina] = useState(lerPaginaDeAbertura);
   const [erroAoSalvar, definirErroAoSalvar] = useState(false);
   const [erroDoTamanho, definirErroDoTamanho] = useState(false);
+  const [erroDaMinimizacao, definirErroDaMinimizacao] = useState(false);
+  const [erroAoSair, definirErroAoSair] = useState(false);
+  const aplicativoNativo = isTauri();
 
   function escolherPagina(identificador: string) {
     const selecionada = paginasDeAbertura.find((opcao) => opcao.identificador === identificador);
@@ -28,6 +35,24 @@ export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca }: {
       definirErroDoTamanho(false);
     } catch {
       definirErroDoTamanho(true);
+    }
+  }
+
+  function mudarMinimizacao(minimizar: boolean) {
+    try {
+      aoMudarMinimizacao(minimizar);
+      definirErroDaMinimizacao(false);
+    } catch {
+      definirErroDaMinimizacao(true);
+    }
+  }
+
+  async function sairDoAplicativo() {
+    definirErroAoSair(false);
+    try {
+      await getCurrentWindow().close();
+    } catch {
+      definirErroAoSair(true);
     }
   }
 
@@ -54,6 +79,25 @@ export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca }: {
             onChange={(evento) => mudarLembranca(evento.currentTarget.checked)} />
         </label>
         {erroDoTamanho && <p role="alert" className="aviso aviso-erro">Não foi possível salvar a preferência de tamanho.</p>}
+        <label className="preferencia-geral">
+          <span>
+            <span id="rotulo-minimizar-ao-fechar">Minimizar ao fechar</span>
+            <small id="descricao-minimizar-ao-fechar">
+              {aplicativoNativo ? 'O botão de fechar recolhe a janela para a barra de tarefas.' : 'Disponível no aplicativo para Windows.'}
+            </small>
+          </span>
+          <input className="interruptor-geral" type="checkbox" role="switch"
+            aria-labelledby="rotulo-minimizar-ao-fechar" aria-describedby="descricao-minimizar-ao-fechar"
+            checked={minimizarAoFechar} disabled={!aplicativoNativo}
+            onChange={(evento) => mudarMinimizacao(evento.currentTarget.checked)} />
+        </label>
+        {erroDaMinimizacao && <p role="alert" className="aviso aviso-erro">Não foi possível salvar a preferência de fechamento.</p>}
+        {aplicativoNativo && (
+          <button className="botao botao-secundario botao-sair-do-aplicativo" type="button" onClick={() => void sairDoAplicativo()}>
+            Sair do aplicativo
+          </button>
+        )}
+        {erroAoSair && <p role="alert" className="aviso aviso-erro">Não foi possível fechar o aplicativo.</p>}
       </section>
     </>
   );

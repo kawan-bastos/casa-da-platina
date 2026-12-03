@@ -2,6 +2,7 @@ import { caminhoDoCatalogo, caminhoDoInicio, caminhoDoMeuProgresso, caminhoDosGu
 
 const chaveDaPaginaDeAbertura = 'casa-da-platina:pagina-de-abertura';
 const chaveDoTamanhoDaJanela = 'casa-da-platina:tamanho-da-janela';
+const chaveDeMinimizarAoFechar = 'casa-da-platina:minimizar-ao-fechar';
 
 export type TamanhoDaJanela = { largura: number; altura: number };
 
@@ -42,4 +43,17 @@ export function lerPreferenciaDoTamanho() {
 export function salvarPreferenciaDoTamanho(ativa: boolean, tamanho: TamanhoDaJanela | null = null) {
   if (ativa) localStorage.setItem(chaveDoTamanhoDaJanela, JSON.stringify({ ativada: true, tamanho }));
   else localStorage.removeItem(chaveDoTamanhoDaJanela);
+}
+
+export function lerMinimizarAoFechar() {
+  try {
+    return localStorage.getItem(chaveDeMinimizarAoFechar) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function salvarMinimizarAoFechar(ativa: boolean) {
+  if (ativa) localStorage.setItem(chaveDeMinimizarAoFechar, 'true');
+  else localStorage.removeItem(chaveDeMinimizarAoFechar);
 }

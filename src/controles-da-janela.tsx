@@ -7,7 +7,10 @@ import './controles-da-janela.css';
 
 const janela = isTauri() ? getCurrentWindow() : null;
 
-export function ControlesDaJanela({ lembrarTamanho }: { lembrarTamanho: boolean }) {
+export function ControlesDaJanela({ lembrarTamanho, minimizarAoFechar }: {
+  lembrarTamanho: boolean;
+  minimizarAoFechar: boolean;
+}) {
   const [estado, definirEstado] = useState({ maximizada: false, telaCheia: false });
   const [erro, definirErro] = useState(false);
   const ultimaConsulta = useRef(0);
@@ -51,6 +54,7 @@ export function ControlesDaJanela({ lembrarTamanho }: { lembrarTamanho: boolean 
 
   const rotulo = estado.telaCheia ? 'Sair da tela cheia' : estado.maximizada ? 'Restaurar janela' : 'Maximizar janela';
   const simbolo = estado.telaCheia || estado.maximizada ? 'restaurarJanela' : 'maximizarJanela';
+  const rotuloAoFechar = minimizarAoFechar ? 'Minimizar ao fechar' : 'Fechar janela';
 
   return (
     <>
@@ -66,8 +70,10 @@ export function ControlesDaJanela({ lembrarTamanho }: { lembrarTamanho: boolean 
             if (await janela.isFullscreen()) await janela.setFullscreen(false);
             else await janela.toggleMaximize();
           })}><Icone nome={simbolo} /></button>
-        <button className="fechar-janela" type="button" title="Fechar janela" aria-label="Fechar janela"
-          onClick={() => void executar(() => janela.close())}><Icone nome="fecharJanela" /></button>
+        <button className="fechar-janela" type="button" title={rotuloAoFechar} aria-label={rotuloAoFechar}
+          onClick={() => void executar(() => minimizarAoFechar ? janela.minimize() : janela.close())}>
+          <Icone nome="fecharJanela" />
+        </button>
       </div>}
       {(erro || erroAoLembrarTamanho) && (
         <p className="erro-controles-da-janela" role="status">

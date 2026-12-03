@@ -130,6 +130,7 @@
 .interruptor-geral:checked::before { justify-self: end; }
 .interruptor-geral:disabled { opacity: 0.65; cursor: default; }
 .remover-entrada-inicializacao { margin-block-start: 0.65rem; }
+.botao-sair-do-aplicativo { margin-block-start: 0.75rem; }
 
 @container configuracoes (width < 43rem) {
   .corpo-das-configuracoes { grid-template-columns: minmax(0, 1fr); }
