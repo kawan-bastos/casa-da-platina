@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ConteudoDoBotaoDeRetomada } from './botao-de-retomada';
 import type { DestinoDoJogo } from './destinos-do-inicio';
 import type { Guia } from './pacotes';
 import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
@@ -69,6 +70,8 @@ export function ModoPlatina({ guia, controle, destino, tituloDaSecao = 'Modo Pla
     ? etapaSalva ?? guia.etapas[0]
     : guia.etapas.find((entrada) => entrada.identificador === etapaConsultada);
   const acaoDoRoteiro = etapa ? 'Fechar roteiro' : etapaSalva ? 'Retomar roteiro' : 'Iniciar roteiro';
+  const podeRetomar = !etapa && Boolean(etapaSalva);
+  const estiloDoBotao = etapa ? 'botao-secundario' : podeRetomar ? 'botao-de-retomada' : 'botao-principal';
 
   useEffect(() => {
     if (destino && estado.estado === 'erro') titulo.current?.focus();
@@ -101,10 +104,10 @@ export function ModoPlatina({ guia, controle, destino, tituloDaSecao = 'Modo Pla
         <>
           <div className="acoes-roteiro">
             <p role="status">{etapaSalva ? <>Etapa salva <strong>{etapaSalva.titulo}</strong></> : 'Roteiro ainda não iniciado'}</p>
-            <button className={`botao ${etapa ? 'botao-secundario' : 'botao-principal'}`} type="button"
+            <button className={`botao ${estiloDoBotao}`} type="button"
               aria-expanded={Boolean(etapa)} aria-controls={etapa ? 'roteiro-de-platina' : undefined}
               disabled={gravando} onClick={alternarRoteiro}>
-              {acaoDoRoteiro}
+              {podeRetomar ? <ConteudoDoBotaoDeRetomada rotulo={acaoDoRoteiro} /> : acaoDoRoteiro}
             </button>
           </div>
           {aviso && !etapa && <p className="aviso aviso-erro" role="alert">{aviso}</p>}

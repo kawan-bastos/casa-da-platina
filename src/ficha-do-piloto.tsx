@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from 'react';
+import { LinkDeRetomada } from './botao-de-retomada';
 import { caminhoDasConquistasSteam, ConquistasSteam, useMarcacoesSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
@@ -77,10 +78,12 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     <>
       <div className={secao === 'geral' ? 'ficha-piloto ficha-piloto-com-historico' : 'ficha-piloto'}>
         <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto="PC · Steam">
-          <a className="botao botao-principal" href={podeRetomar ? roteiro : guia}
-            onClick={podeRetomar ? (evento) => focarAoReabrirGuia(evento, tituloDaEtapaPublicada) : undefined}>
-            <Icone nome="livro" /> {podeRetomar ? 'Retomar roteiro' : 'Abrir guia'} <Icone nome="avancar" />
-          </a>
+          {podeRetomar ? (
+            <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro}
+              onClick={(evento) => focarAoReabrirGuia(evento, tituloDaEtapaPublicada)} />
+          ) : (
+            <a className="botao botao-principal" href={guia}><Icone nome="livro" /> Abrir guia <Icone nome="avancar" /></a>
+          )}
         </DestaqueDoJogo>
         <nav className="abas-ficha" aria-label="Seções do jogo">
           {abas.map(({ alvo, href, rotulo, icone }) => (

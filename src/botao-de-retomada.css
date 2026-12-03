@@ -1,0 +1,67 @@
+.botao.botao-de-retomada {
+  --espaco-da-seta-de-retomada: 0.85rem;
+  position: relative;
+  isolation: isolate;
+  max-inline-size: 100%;
+  overflow: hidden;
+  padding-inline: calc(1.25rem + var(--espaco-da-seta-de-retomada));
+  border: 1px solid #519fc3;
+  border-radius: 100vmax;
+  color: #daefff;
+  background: #102735;
+  text-decoration: none;
+}
+
+.acoes-do-guia .botao-de-retomada { --espaco-da-seta-de-retomada: 0.55rem; }
+
+.botao-de-retomada::before {
+  position: absolute;
+  z-index: -1;
+  inset: 50% auto auto 50%;
+  inline-size: calc(100% + 1rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #145c80;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.08);
+  pointer-events: none;
+  content: '';
+}
+
+.seta-do-botao-de-retomada {
+  position: absolute;
+  inset-block-start: 50%;
+  display: grid;
+  place-items: center;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.seta-que-entra { inset-inline-start: var(--espaco-da-seta-de-retomada); transform: translateX(-220%); }
+.seta-que-sai { inset-inline-end: var(--espaco-da-seta-de-retomada); }
+.seta-do-botao-de-retomada svg { width: 1rem; height: 1rem; }
+
+.botao.botao-de-retomada:is(:hover, :focus-visible):not(:disabled) {
+  border-color: #7bd6fb;
+  border-radius: 0.75rem;
+  color: #fff;
+}
+
+.botao-de-retomada:is(:hover, :focus-visible):not(:disabled)::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao-de-retomada { transition: border-color 260ms, border-radius 350ms, transform 180ms; }
+  .botao-de-retomada::before { transition: transform 620ms cubic-bezier(0.19, 1, 0.22, 1), opacity 260ms; }
+  .seta-do-botao-de-retomada, .rotulo-do-botao-de-retomada {
+    transition: transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .rotulo-do-botao-de-retomada { transform: translateX(-0.22rem); }
+  .botao-de-retomada:is(:hover, :focus-visible):not(:disabled) .rotulo-do-botao-de-retomada { transform: translateX(0.22rem); }
+  .botao-de-retomada:is(:hover, :focus-visible):not(:disabled) .seta-que-entra { transform: translateX(0); }
+  .botao-de-retomada:is(:hover, :focus-visible):not(:disabled) .seta-que-sai { transform: translateX(220%); }
+  .botao-de-retomada:active:not(:disabled) { transform: scale(0.97); }
+}

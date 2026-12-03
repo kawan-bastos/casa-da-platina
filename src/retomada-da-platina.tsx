@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import type { resumirJornadas } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDosGuias, type OrigemDaFicha } from './destinos-do-inicio';
@@ -36,9 +37,7 @@ function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Jornada; capa?
           <BarraDoInicio progresso={objetivos} rotulo={`${rotulo} de ${pacote.jogo.titulo}`} />
         </div>}
       </div>
-      <a className="botao botao-principal" href={caminhoDaFicha(pacote.jogo, { secao: 'roteiro' }, origem)}>
-        <Icone nome="retomar" /> Retomar guia <Icone nome="avancar" />
-      </a>
+      <LinkDeRetomada href={caminhoDaFicha(pacote.jogo, { secao: 'roteiro' }, origem)} />
     </div>
   );
 }

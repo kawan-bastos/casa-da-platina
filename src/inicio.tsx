@@ -38,7 +38,6 @@ const desenhos = {
   maximizarJanela: 'M5 5h14v14H5z',
   restaurarJanela: 'M8 8V4h12v12h-4M4 8h12v12H4z',
   fecharJanela: 'm5 5 14 14M19 5 5 19',
-  retomar: 'M8 5v14l11-7L8 5Z',
   livro: 'M12 6v15m0-15C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2Z',
   resumo: 'M9 5h12M9 12h12M9 19h12M3 4h2v2H3zM3 11h2v2H3zM3 18h2v2H3z',
   informacao: 'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20Zm0-11v6m0-10h.01',

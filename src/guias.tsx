@@ -1,4 +1,5 @@
 import { useMemo, useRef, useSyncExternalStore, type RefObject } from 'react';
+import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha, destinoParaAbrirGuia } from './destinos-do-inicio';
@@ -68,7 +69,6 @@ function CartaoDoGuia({ ficha, situacao, capaPublicada }: { ficha: FichaDoGuia; 
   const { pacote: { jogo, guia }, perdiveis } = ficha;
   const capa = classeDaCapa(jogo.identificador);
   const imagem = jogo === guiaPublicado.jogo ? capaPublicada : undefined;
-  const acao = situacao === 'em-andamento' ? 'Continuar guia' : 'Abrir guia';
   return (
     <li>
       <article className={`cartao-guia ${capa || imagem ? 'cartao-guia-com-capa' : ''}`} aria-labelledby={`guia-${jogo.identificador}`}>
@@ -92,9 +92,13 @@ function CartaoDoGuia({ ficha, situacao, capaPublicada }: { ficha: FichaDoGuia; 
           <footer className="acoes-do-guia">
             <a className="botao botao-secundario" href={caminhoDaFicha(jogo, undefined, 'guias')}
               aria-label={`Detalhes do jogo ${jogo.titulo}`}>Detalhes</a>
-            <a className="botao botao-principal" href={caminhoDaFicha(jogo,
-              situacao === 'em-andamento' ? { secao: 'roteiro' } : destinoParaAbrirGuia(jogo), 'guias')}
-              aria-label={`${acao} de ${jogo.titulo}`}>{acao}<Icone nome="avancar" /></a>
+            {situacao === 'em-andamento' ? (
+              <LinkDeRetomada rotulo="Continuar guia" href={caminhoDaFicha(jogo, { secao: 'roteiro' }, 'guias')}
+                aria-label={`Continuar guia de ${jogo.titulo}`} />
+            ) : (
+              <a className="botao botao-principal" href={caminhoDaFicha(jogo, destinoParaAbrirGuia(jogo), 'guias')}
+                aria-label={`Abrir guia de ${jogo.titulo}`}>Abrir guia<Icone nome="avancar" /></a>
+            )}
           </footer>
         </div>
       </article>
