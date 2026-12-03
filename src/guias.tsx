@@ -339,10 +339,10 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
 
       <section className="listagem-dos-guias" aria-labelledby="titulo-lista-guias">
         <h2 id="titulo-lista-guias" ref={tituloDaLista} tabIndex={-1}>Compare as platinas</h2>
-        <div className="filtros-dos-guias" role="search" aria-label="Filtros das platinas">
+        <div className="filtros-dos-guias" role="group" aria-label="Filtros das platinas">
           <label className="campo-de-busca-guia">
-            <Icone nome="busca" />
-            <input ref={campoDaBusca} type="search" aria-label="Buscar por jogo" placeholder="Buscar por jogo…"
+            <span>Filtrar lista</span>
+            <input ref={campoDaBusca} type="search" placeholder="Título ou plataforma"
               value={opcoes.busca} onChange={(evento) => filtrar({ busca: evento.currentTarget.value })} />
           </label>
           <select aria-label="Plataforma" value={opcoes.plataforma} onChange={(evento) => filtrar({ plataforma: evento.currentTarget.value })}>
