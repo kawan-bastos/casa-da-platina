@@ -36,21 +36,21 @@ function ConteudoDoBackup({ resumo }: { resumo: ResumoDoBackup }) {
       </dl>
       {resumo.pacotes_ausentes.length > 0 && (
         <div className="pacotes-do-backup">
-          <h3>Pacotes ausentes</h3>
+          <h4>Pacotes ausentes</h4>
           <p>Instale os pacotes desta lista para usar os guias e mapas associados ao progresso recuperado.</p>
           <ListaDePacotes pacotes={resumo.pacotes_ausentes} />
         </div>
       )}
       {resumo.pacotes_com_outra_versao.length > 0 && (
         <div className="pacotes-do-backup">
-          <h3>Pacotes instalados em outra versão</h3>
+          <h4>Pacotes instalados em outra versão</h4>
           <p>As versões registradas no backup estão abaixo. As marcações ficam ligadas aos identificadores dos itens.</p>
           <ListaDePacotes pacotes={resumo.pacotes_com_outra_versao} />
         </div>
       )}
       {resumo.jogos_sem_referencia_de_pacote.length > 0 && (
         <div className="pacotes-do-backup">
-          <h3>Jogos sem referência de pacote</h3>
+          <h4>Jogos sem referência de pacote</h4>
           <p>Procure um pacote pelo identificador do jogo. As marcações ficam salvas até a instalação.</p>
           <ul>{resumo.jogos_sem_referencia_de_pacote.map((jogo) => <li key={jogo}>{jogo}</li>)}</ul>
         </div>
@@ -159,7 +159,7 @@ export function BackupERecuperacao({ aoRestaurar }: { aoRestaurar: () => void })
     <div className="pagina-de-backup">
       {aviso && <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>}
       <section className="painel painel-de-backup" aria-labelledby="titulo-arquivo-de-backup">
-        <h2 id="titulo-arquivo-de-backup">Arquivo de backup</h2>
+        <h3 id="titulo-arquivo-de-backup">Arquivo de backup</h3>
         <p>Salve suas marcações, etapas e preferências em um arquivo local. Guarde os arquivos dos pacotes separadamente para reinstalar guias e mapas.</p>
         <div className="acoes-de-backup">
           <button type="button" className="botao botao-principal" disabled={acao !== null} onClick={() => void exportar()}>
@@ -173,7 +173,7 @@ export function BackupERecuperacao({ aoRestaurar }: { aoRestaurar: () => void })
       {acao === 'conferindo' && <p className="estado-abertura" role="status">Aguardando a seleção ou a validação do backup…</p>}
       {previa && (
         <section className="painel painel-de-backup" aria-labelledby="titulo-previa-backup">
-          <h2 id="titulo-previa-backup" ref={tituloDaPrevia} tabIndex={-1}>Prévia da restauração</h2>
+          <h3 id="titulo-previa-backup" ref={tituloDaPrevia} tabIndex={-1}>Prévia da restauração</h3>
           <p>{previa.nome_arquivo}</p>
           <ConteudoDoBackup resumo={previa.resumo} />
           <div className="acoes-de-backup">
@@ -188,12 +188,12 @@ export function BackupERecuperacao({ aoRestaurar }: { aoRestaurar: () => void })
       )}
       {restaurado && (
         <section className="painel painel-de-backup" aria-labelledby="titulo-dados-restaurados">
-          <h2 id="titulo-dados-restaurados">Dados restaurados</h2>
+          <h3 id="titulo-dados-restaurados">Dados restaurados</h3>
           <ConteudoDoBackup resumo={restaurado} />
         </section>
       )}
       <section className="painel painel-de-backup" aria-labelledby="titulo-copia-de-recuperacao">
-        <h2 id="titulo-copia-de-recuperacao">Cópia de recuperação</h2>
+        <h3 id="titulo-copia-de-recuperacao">Cópia de recuperação</h3>
         <p>{copiaDisponivel
           ? 'Use a cópia para recuperar o progresso e as preferências que estavam neste computador antes da restauração.'
           : 'O aplicativo cria uma cópia do seu progresso antes de aplicar uma restauração.'}</p>

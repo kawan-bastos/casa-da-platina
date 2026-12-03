@@ -1,8 +1,8 @@
 import { StrictMode, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BackupERecuperacao } from './backup-e-recuperacao';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import { CatalogoOnline, PaginaDoJogoOnline } from './catalogo-online';
+import { caminhoDaCategoria, categoriaNoCaminho, Configuracoes } from './configuracoes';
 import { useDefinicoesSteam } from './conquistas-steam';
 import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
@@ -54,7 +54,8 @@ function Aplicativo() {
   const colecaoAberta = colecao ?? (caminho === caminhoDoCatalogoFiltrado('todos') ? 'todos' : undefined);
   const paginaCatalogo = caminho === caminhoDoCatalogo || colecaoAberta !== undefined || termoDoCaminho !== undefined;
   const paginaCatalogoOnline = paginaCatalogo || paginaDoCatalogo;
-  const paginaConfiguracoes = caminho === caminhoDasConfiguracoes || caminho === '#/backup';
+  const categoriaDasConfiguracoes = categoriaNoCaminho(caminho);
+  const paginaConfiguracoes = categoriaDasConfiguracoes !== undefined;
   const tituloEmManutencao = titulosEmManutencao.get(caminho);
   const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso
     || paginaConfiguracoes || tituloEmManutencao !== undefined;
@@ -139,8 +140,8 @@ function Aplicativo() {
   const abrirPacoteNaPaginaCanonica = Boolean(pacoteDaPagina && pacoteDaPagina === pacoteDoPiloto);
   const destinoCanonico = abrirPacoteNaPaginaCanonica ? caminhoDoPiloto
     : rotaOnline?.antiga ? caminhoDoJogoOnline(rotaOnline.identificador)
-      : caminho === '#/backup' ? caminhoDasConfiguracoes
-        : caminho === '#/armazenamento' ? caminhoDoCatalogo : undefined;
+      : caminho === '#/backup' ? caminhoDaCategoria('backup')
+        : caminho === '#/armazenamento' ? caminhoDaCategoria('armazenamento') : undefined;
   useEffect(() => {
     if (!destinoCanonico || window.location.hash !== caminho) return;
     const consulta = new URLSearchParams(caminho.split('?')[1]);
@@ -149,7 +150,7 @@ function Aplicativo() {
   }, [abrirPacoteNaPaginaCanonica, caminho, destinoCanonico]);
 
   useEffect(() => {
-    if (abriuSecao) return;
+    if (abriuSecao || paginaConfiguracoes) return;
     if (caminho === caminhoDoProgressoInicial) {
       document.getElementById('meu-progresso')?.focus();
     } else if (paginaCatalogo && voltarParaBusca.current && !colecaoAberta) {
@@ -161,7 +162,7 @@ function Aplicativo() {
       tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [abriuSecao, catalogo.estado, caminho, colecaoAberta, comNavegacaoLateral, paginaCatalogo, paginaInicio, paginaSteam]);
+  }, [abriuSecao, catalogo.estado, caminho, colecaoAberta, comNavegacaoLateral, paginaCatalogo, paginaConfiguracoes, paginaInicio, paginaSteam]);
 
   function recarregarCatalogo() {
     tituloPagina.current?.focus({ preventScroll: true });
@@ -287,20 +288,28 @@ function Aplicativo() {
       aoRecarregarCatalogo={recarregarCatalogo} jogoDoPiloto={jogosConhecidos.find(temConquistasSteam)} jogos={selecao.primeiraPagina} />;
   } else if (paginaSteam) {
     titulo = 'Integração Steam';
-  } else if (paginaConfiguracoes) {
-    titulo = 'Configurações';
+  } else if (categoriaDasConfiguracoes) {
     conteudoPrincipal = (
-      <div className="conteudo-configuracoes">
-        <BackupERecuperacao aoRestaurar={() => definirGeracaoDoProgresso((atual) => atual + 1)} />
-        {catalogo.estado === 'pronto' && (
-          <section className="painel" aria-labelledby="titulo-pacotes-locais">
-            <h2 id="titulo-pacotes-locais">Pacotes locais</h2>
-            <button className="botao botao-secundario" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
-              {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
-            </button>
+      <Configuracoes categoria={categoriaDasConfiguracoes} titulo={tituloPagina}
+        aoRestaurar={() => definirGeracaoDoProgresso((atual) => atual + 1)}
+        armazenamento={(
+          <section className="painel pacotes-locais-configuracoes" aria-labelledby="titulo-pacotes-locais">
+            <h3 id="titulo-pacotes-locais">Pacotes locais</h3>
+            <p>Instale pacotes opcionais para adicionar guias, mapas e checklists ao dispositivo.</p>
+            {catalogo.estado === 'carregando' && <p role="status">Carregando pacotes…</p>}
+            {catalogo.estado === 'erro' && (
+              <>
+                <p role="alert">{catalogo.mensagem}</p>
+                <button className="botao botao-secundario" type="button" onClick={recarregarCatalogo}>Tentar novamente</button>
+              </>
+            )}
+            {catalogo.estado === 'pronto' && (
+              <button className="botao botao-secundario" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
+                {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
+              </button>
+            )}
           </section>
-        )}
-      </div>
+        )} />
     );
   } else if (tituloEmManutencao) {
     titulo = tituloEmManutencao;
@@ -397,7 +406,7 @@ function Aplicativo() {
               <span aria-hidden="true">← </span>{textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
           )}
-          {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && (
+          {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && !paginaConfiguracoes && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
               {paginaCatalogo && <Icone nome="catalogo" />}{titulo}
             </h1>
