@@ -79,7 +79,7 @@ const abasPrincipais = [
 
 const abasDoAplicativo = [
   { caminho: caminhoDasConfiguracoes, icone: 'configuracoes', titulo: 'Configurações' },
-  { caminho: caminhoDoSobreMais, icone: 'informacao', titulo: 'Sobre mais' },
+  { caminho: caminhoDoSobreMais, icone: 'informacao', titulo: 'Saiba Mais' },
 ] as const;
 
 const pacotesVazios: Pacote[] = [];

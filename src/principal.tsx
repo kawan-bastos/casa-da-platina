@@ -27,7 +27,7 @@ const semPacotes: Pacote[] = [];
 const titulosEmManutencao = new Map([
   [caminhoDosMapas, 'Mapas Interativos'],
   [caminhoDaComunidade, 'Comunidade'],
-  [caminhoDoSobreMais, 'Sobre mais'],
+  [caminhoDoSobreMais, 'Saiba Mais'],
 ]);
 
 function jogoDaPagina(caminho: string) {
