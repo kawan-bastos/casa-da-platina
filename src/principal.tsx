@@ -25,6 +25,11 @@ type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: st
 type PacoteParaRemover = Pick<ReferenciaDePacote, 'identificador' | 'identificador_jogo' | 'titulo'>;
 const semPacotes: Pacote[] = [];
 const ordemDeBusca = new Intl.Collator('pt-BR', { sensitivity: 'base' });
+const titulosEmManutencao = new Map([
+  [caminhoDosMapas, 'Mapas Interativos'],
+  [caminhoDaComunidade, 'Comunidade'],
+  [caminhoDoSobreMais, 'Sobre mais'],
+]);
 
 function jogoDaPagina(caminho: string) {
   const [pagina] = caminho.split('?');
@@ -48,11 +53,10 @@ function Aplicativo() {
   const termoDoCaminho = buscaDoCatalogoNoCaminho(caminho);
   const paginaCatalogo = caminho === caminhoDoCatalogo || caminho === caminhoDoCatalogoFiltrado('todos') || termoDoCaminho !== undefined;
   const paginaCatalogoOnline = paginaCatalogo || paginaDoCatalogo;
-  const paginaMapas = caminho === caminhoDosMapas;
   const paginaConfiguracoes = caminho === caminhoDasConfiguracoes || caminho === '#/backup';
-  const paginaSemConteudo = caminho === caminhoDaComunidade || caminho === caminhoDoSobreMais;
+  const tituloEmManutencao = titulosEmManutencao.get(caminho);
   const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso
-    || paginaMapas || paginaConfiguracoes || paginaSemConteudo;
+    || paginaConfiguracoes || tituloEmManutencao !== undefined;
   const caminhoAtivoNaLateral = paginaInicio ? caminhoDoInicio
     : paginaCatalogoOnline ? caminhoDoCatalogo : paginaConfiguracoes ? caminhoDasConfiguracoes : caminho;
   const identificadorJogo = jogoDaPagina(caminho);
@@ -60,7 +64,8 @@ function Aplicativo() {
   const [geracaoDoProgresso, definirGeracaoDoProgresso] = useState(0);
   const definicoesSteam = useDefinicoesSteam();
   const conquistasSteam = definicoesSteam.estado?.tipo === 'pronto' ? definicoesSteam.estado : undefined;
-  const [filtros, definirFiltros] = useState(() => paginaGuias ? filtrosIniciais : filtrosDoAtalho(caminho) ?? filtrosIniciais);
+  const [filtros, definirFiltros] = useState(() => paginaGuias || tituloEmManutencao
+    ? filtrosIniciais : filtrosDoAtalho(caminho) ?? filtrosIniciais);
   const [textoDoCatalogo, definirTextoDoCatalogo] = useState(termoDoCaminho ?? '');
   const [consulta, definirConsulta] = useState<{ termo: string; plataforma: number | null }>({ termo: termoDoCaminho ?? '', plataforma: null });
   const comFiltroOnline = Boolean(consulta.termo || consulta.plataforma);
@@ -117,7 +122,7 @@ function Aplicativo() {
         || Boolean(lerRotaDoJogoOnline(caminhoAnterior));
       const proximoJogo = jogoDaPagina(proximoCaminho);
       const filtroDoAtalho = filtrosDoAtalho(proximoCaminho);
-      if (filtroDoAtalho && proximoCaminho !== caminhoDosGuias) {
+      if (filtroDoAtalho && proximoCaminho !== caminhoDosGuias && !titulosEmManutencao.has(proximoCaminho)) {
         definirFiltros(filtroDoAtalho);
       }
       const termo = buscaDoCatalogoNoCaminho(proximoCaminho);
@@ -263,7 +268,7 @@ function Aplicativo() {
       })} />;
   }
 
-  let titulo = paginaMapas ? 'Mapas Interativos' : 'Catálogo de jogos';
+  let titulo = 'Catálogo de jogos';
   let conteudoPrincipal: ReactNode;
   if (paginaInicio) {
     titulo = 'Início';
@@ -292,8 +297,17 @@ function Aplicativo() {
         )}
       </div>
     );
-  } else if (paginaSemConteudo) {
-    titulo = caminho === caminhoDaComunidade ? 'Comunidade' : 'Sobre mais';
+  } else if (tituloEmManutencao) {
+    titulo = tituloEmManutencao;
+    conteudoPrincipal = (
+      <section className="painel aviso-de-manutencao" aria-labelledby="titulo-manutencao">
+        <Icone nome="informacao" />
+        <div>
+          <h2 id="titulo-manutencao">Em manutenção</h2>
+          <p>Estamos preparando esta seção para uma atualização futura. Fique de olho no sino para acompanhar as novidades quando as notificações forem liberadas.</p>
+        </div>
+      </section>
+    );
   } else if (paginaPiloto && jogoEncontrado && temConquistasSteam(jogoEncontrado)) {
     conteudoPrincipal = <FichaDoPiloto key={geracaoDoProgresso} jogo={jogoEncontrado}
       titulo={tituloPagina} caminhoDeVolta={caminhoDeVolta} destino={destino}
@@ -317,7 +331,7 @@ function Aplicativo() {
   } else if (catalogo.estado === 'erro') {
     conteudoPrincipal = (
       <section className="estado-vazio">
-        <h2>{paginaMapas ? 'Mapas indisponíveis' : 'Catálogo indisponível'}</h2>
+        <h2>Catálogo indisponível</h2>
         <p role="alert">{catalogo.mensagem}</p>
         <button className="botao botao-secundario" type="button" onClick={recarregarCatalogo}>
           Tentar novamente
@@ -383,20 +397,11 @@ function Aplicativo() {
             </a>
           )}
           {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && (
-            <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
+            <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio || caminho === caminhoDosMapas ? 'titulo-pagina-inicio' : undefined}>
               {titulo}
             </h1>
           )}
-          {(paginaMapas || paginaSemConteudo) && (
-            <section className="painel aviso-de-manutencao" aria-labelledby="titulo-manutencao">
-              <Icone nome="informacao" />
-              <div>
-                <h2 id="titulo-manutencao">Em manutenção</h2>
-                <p>Estamos preparando esta seção para uma atualização futura. Fique de olho no sino para acompanhar as novidades quando as notificações forem liberadas.</p>
-              </div>
-            </section>
-          )}
-          {!paginaSteam && !paginaSemConteudo && aviso?.identificadorJogo === identificadorJogo && (
+          {!paginaSteam && !tituloEmManutencao && aviso?.identificadorJogo === identificadorJogo && (
             <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
           )}
           {conteudoPrincipal}
