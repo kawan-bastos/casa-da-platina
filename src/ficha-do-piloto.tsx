@@ -1,12 +1,13 @@
 import type { ReactNode, Ref } from 'react';
 import { caminhoDasConquistasSteam, ConquistasSteam, useMarcacoesSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
+import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { focarAoReabrirGuia, GuiaDoPiloto, IndiceDoGuia, tituloDaEtapaPublicada } from './guia-do-piloto';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
 import { Icone } from './inicio';
-import { CapaDoJogoOnline, plataformasDoJogo, type DadosDoJogoOnline } from './jogos-do-catalogo';
+import { plataformasDoJogo, type DadosDoJogoOnline } from './jogos-do-catalogo';
 import trofeuPlatina from './recursos/trofeu-platina.png';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
@@ -67,8 +68,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const progressoChecklist = itensMarcados
     ? { marcados: itensDoGuia.filter(({ identificador }) => itensMarcados.has(identificador)).length, total: itensDoGuia.length }
     : undefined;
-  const edicaoNoTitulo = jogo.edicao && jogo.titulo.endsWith(jogo.edicao) ? jogo.edicao : null;
-  const nome = edicaoNoTitulo ? jogo.titulo.slice(0, -edicaoNoTitulo.length).trimEnd().replace(/\s+[—–-]$/, '') : jogo.titulo;
   const abas = [
     { alvo: 'geral', href: geral, rotulo: 'Visão geral', icone: 'resumo' },
     { alvo: 'conquistas', href: conquistas, rotulo: 'Conquistas', icone: 'trofeu' },
@@ -78,19 +77,12 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   return (
     <>
       <div className={secao === 'geral' ? 'ficha-piloto ficha-piloto-com-historico' : 'ficha-piloto'}>
-        <header className="painel destaque-ficha">
-          {jogo.id_arte ? (
-            <CapaDoJogoOnline classe="arte-ficha" identificador={jogo.id_arte} panoramica alternativa={jogo.id_capa} />
-          ) : jogo.id_capa && <CapaDoJogoOnline classe="capa-ficha" identificador={jogo.id_capa} />}
-          <div className="identidade-ficha">
-            <span>PC · Steam</span>
-            <h1 ref={titulo} tabIndex={-1}>{nome}{edicaoNoTitulo && <> <span>{edicaoNoTitulo}</span></>}</h1>
-            <a className="botao botao-principal" href={podeRetomar ? roteiro : guia}
-              onClick={podeRetomar ? (evento) => focarAoReabrirGuia(evento, tituloDaEtapaPublicada) : undefined}>
-              <Icone nome="livro" /> {podeRetomar ? 'Retomar roteiro' : 'Abrir guia'} <Icone nome="avancar" />
-            </a>
-          </div>
-        </header>
+        <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto="PC · Steam">
+          <a className="botao botao-principal" href={podeRetomar ? roteiro : guia}
+            onClick={podeRetomar ? (evento) => focarAoReabrirGuia(evento, tituloDaEtapaPublicada) : undefined}>
+            <Icone nome="livro" /> {podeRetomar ? 'Retomar roteiro' : 'Abrir guia'} <Icone nome="avancar" />
+          </a>
+        </DestaqueDoJogo>
         <nav className="abas-ficha" aria-label="Seções do jogo">
           {abas.map(({ alvo, href, rotulo, icone }) => (
             <a key={alvo} href={href} aria-current={alvo === secao ? 'location' : undefined}><Icone nome={icone} />{rotulo}</a>

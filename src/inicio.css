@@ -261,40 +261,7 @@
 .centro-inicio, .paineis-inicio { display: grid; align-content: start; gap: 1rem; min-width: 0; }
 .centro-inicio, .secao-inicio { grid-template-columns: minmax(0, 1fr); }
 .paineis-inicio { padding-top: clamp(0.2rem, 1vw, 1.45rem); }
-.destaque-inicio {
-  display: flex;
-  align-items: center;
-  min-height: clamp(13.25rem, 17vw, 18.25rem);
-  padding: clamp(1rem, 2vw, 2rem);
-  border: 1px solid var(--linha-inicio);
-  border-radius: 0.9rem;
-  background: linear-gradient(90deg, #071019f5 0%, #09131de8 24%, #09131db3 53%, #07101924 100%),
-    var(--arte-inicio, none) var(--posicao-arte-inicio, center) / cover no-repeat, #172a36;
-}
-.texto-destaque-inicio { width: min(78%, 25rem); }
-.rotulo-inicio {
-  display: inline-block;
-  padding: 0.17rem 0.55rem;
-  margin-bottom: 0.55rem;
-  border: 1px solid #579bbb;
-  border-radius: 0.46rem;
-  color: #d7f3ff;
-  background: #122735;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 0.68rem;
-  font-weight: 750;
-}
-.destaque-inicio h2 { max-width: 19ch; font-size: clamp(1.75rem, 2.65vw, 2.7rem); line-height: 1.06; letter-spacing: -0.037em; }
-.destaque-inicio p { margin-block: 0.65rem 0.9rem; font-size: 0.92rem; color: #e0edf6; }
-.destaque-inicio .botao {
-  gap: 0.55rem;
-  color: #f4fbff;
-  border-color: #4ba6d1;
-  background: #075278;
-  text-decoration: none;
-}
-.destaque-inicio .botao:hover:enabled { background: #146587; }
+.destaque-inicio { grid-column: 1 / -1; }
 
 .destaque-jogo-online { position: relative; isolation: isolate; overflow: hidden; background: #101c27; }
 .destaque-jogo-online::after {
@@ -555,7 +522,6 @@
   .divisao-inicio { display: none; }
   .perfil-inicio { justify-self: start; margin: 0; }
   .perfil-inicio small, .perfil-inicio > svg { display: none; }
-  .texto-destaque-inicio { width: min(86%, 25rem); }
 }
 
 @media (max-width: 29rem) {
@@ -565,9 +531,5 @@
   .jornadas-inicio li, .jornadas-inicio li:has(.miniatura-inicio) { grid-template-columns: minmax(0, 1fr); padding-left: 0.8rem; }
   .miniatura-inicio { display: none; }
   .jornadas-inicio .botao { justify-self: start; }
-  .texto-destaque-inicio { width: 100%; }
-  .destaque-inicio {
-    background-image: linear-gradient(90deg, #071019ef, #09131dc7), var(--arte-inicio, none);
-  }
   .destaque-jogo-online::after { background: linear-gradient(90deg, #071019f2, #09131d96); }
 }

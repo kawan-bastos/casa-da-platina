@@ -4,6 +4,7 @@ import { caminhoDoBackup } from './backup';
 import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
 import { caminhoDasConquistasSteam, type DefinicoesCarregadas } from './conquistas-steam';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ObjetivoPendente, type ProgressoMedido } from './dados-do-inicio';
+import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio,
   caminhoDoMeuProgresso, destinoParaAbrirGuia, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
@@ -285,11 +286,15 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   const { estado: jornadas, recarregar: recarregarProgresso } = useProgressoDosGuias(guias);
   const [mostrarJornadas, definirMostrarJornadas] = useState(false);
   const [mostrarMetas, definirMostrarMetas] = useState(false);
+  const [destaqueAtual, definirDestaqueAtual] = useState(0);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
 
   const resumo = useMemo(() => guias.length && jornadas?.tipo === 'pronto'
     ? resumirJornadas(guias, jornadas.progressos) : resumoVazio, [guias, jornadas]);
-  const [destaqueDoCatalogo, ...outrosJogos] = selecao.primeiraPagina;
+  const destaques = selecao.primeiraPagina;
+  const indiceDoDestaque = destaqueAtual % Math.max(1, destaques.length);
+  const destaqueDoCatalogo = destaques[indiceDoDestaque];
+  const outrosJogos = destaques.slice(1);
   const edicoesPorPacote = new Map<string, JogoOnline>();
   const pacotesPorEdicao = new Map<number, Pacote>();
   for (const jogo of selecao.primeiraPagina) {
@@ -301,6 +306,10 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   const pacotesCarregados = catalogo.estado === 'pronto';
   const progressoDisponivel = jornadas?.tipo === 'pronto';
   const progressoCarregando = !jornadas;
+
+  function mudarDestaque(passo: number) {
+    definirDestaqueAtual((atual) => (atual % destaques.length + passo + destaques.length) % destaques.length);
+  }
 
   function cartaoDeGuia({ jogo }: Pacote) {
     const progresso = resumo.porJogo.get(jogo.identificador);
@@ -325,36 +334,35 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
     <>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo e o progresso local continuam disponíveis.</p>}
       <div className="grade-inicio">
-        <div className="centro-inicio">
-          <section className="destaque-inicio destaque-jogo-online" aria-labelledby="titulo-destaque-inicio">
-            <div className="texto-destaque-inicio">
-              {!destaqueDoCatalogo && <span className="rotulo-inicio">Guia disponível offline</span>}
-              <h2 id="titulo-destaque-inicio">{destaqueDoCatalogo?.titulo ?? guiaPublicado.jogo.titulo}</h2>
-              {destaqueDoCatalogo ? (
-                <>
-                  <p>{plataformasDoJogo(destaqueDoCatalogo)}</p>
-                  <a className="botao botao-principal" href={caminhoDoJogoOnline(destaqueDoCatalogo)}>
-                    Ver jogo<Icone nome="avancar" />
-                  </a>
-                </>
-              ) : (
-                <>
-                  <p>{guiaPublicado.jogo.descricao}</p>
-                  <a className="botao botao-principal" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia' })}>
-                    Ver guia de platina<Icone nome="avancar" />
-                  </a>
-                  {conectado && selecao.carregando && <p role="status">Carregando jogos…</p>}
-                  {conectado && selecao.erro != null && (
-                    <>
-                      <p role="alert">{mensagemDaConsulta(selecao.erro)}</p>
-                      <button className="botao botao-secundario" type="button" onClick={() => void selecao.tentarNovamente()}>Tentar novamente</button>
-                    </>
-                  )}
-                </>
-              )}
+        <DestaqueDoJogo jogo={destaqueDoCatalogo ?? dadosDoPiloto} classe="destaque-inicio" nivel="h2"
+          contexto={destaqueDoCatalogo ? plataformasDoJogo(destaqueDoCatalogo) : 'Guia disponível offline'}
+          subtitulo={destaqueDoCatalogo && temConquistasSteam(destaqueDoCatalogo)
+            ? 'Em busca de Ciri, Geralt percorre um continente em guerra, investiga monstros e encontra tempo para uma partida de Gwent.'
+            : !destaqueDoCatalogo ? guiaPublicado.jogo.descricao : undefined}
+          controles={destaques.length > 1 && (
+            <div className="alternar-destaque-do-inicio" role="group" aria-label="Jogos em destaque">
+              <button type="button" aria-label="Destaque anterior" onClick={() => mudarDestaque(-1)}><Icone nome="chevron" /></button>
+              <output aria-label={`Destaque ${indiceDoDestaque + 1} de ${destaques.length}: ${destaqueDoCatalogo.titulo}`}>
+                {indiceDoDestaque + 1} / {destaques.length}
+              </output>
+              <button type="button" aria-label="Próximo destaque" onClick={() => mudarDestaque(1)}><Icone nome="chevron" /></button>
             </div>
-            {destaqueDoCatalogo && <ArteDoDestaque jogo={destaqueDoCatalogo} classe="arte-de-fundo-inicio" />}
-          </section>
+          )}>
+          <a className="botao botao-principal" href={destaqueDoCatalogo ? caminhoDoJogoOnline(destaqueDoCatalogo) : caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia' })}>
+            {destaqueDoCatalogo ? 'Ver jogo' : 'Ver guia de platina'} <Icone nome="avancar" />
+          </a>
+          {destaqueDoCatalogo && temConquistasSteam(destaqueDoCatalogo) && (
+            <a className="botao botao-secundario" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia' })}><Icone nome="livro" /> Abrir guia</a>
+          )}
+          {!destaqueDoCatalogo && conectado && selecao.carregando && <p role="status">Carregando jogos…</p>}
+          {!destaqueDoCatalogo && conectado && selecao.erro != null && (
+            <>
+              <p role="alert">{mensagemDaConsulta(selecao.erro)}</p>
+              <button className="botao botao-secundario" type="button" onClick={() => void selecao.tentarNovamente()}>Tentar novamente</button>
+            </>
+          )}
+        </DestaqueDoJogo>
+        <div className="centro-inicio">
 
           <nav className="atalhos-inicio" aria-label="Atalhos">
             {atalhosDeConteudo.map(({ icone, titulo, descricao, filtro, secao }) => {

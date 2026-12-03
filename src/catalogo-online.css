@@ -62,13 +62,10 @@
 .cartao-catalogo-online p { color: var(--texto-secundario); font-size: 0.875rem; }
 
 .pagina-jogo-online.painel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  gap: clamp(1.1rem, 3vw, 2rem);
-  padding: clamp(1rem, 3vw, 2.1rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
   background: radial-gradient(ellipse at 15% 10%, #18303f, transparent 65%), var(--painel);
 }
+.destaque-catalogo-online { margin-bottom: 1rem; }
 
 .capa-catalogo-online {
   display: block;
@@ -81,7 +78,6 @@
   border-radius: 0.65rem;
 }
 
-.texto-jogo-online { flex: 1 1 16rem; min-width: 0; }
 .texto-jogo-online h1 { margin-bottom: 1rem; }
 .texto-jogo-online dl { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-block: 0 1rem; }
 .texto-jogo-online dt, .fonte-catalogo-online { color: var(--texto-secundario); font-size: 0.875rem; }

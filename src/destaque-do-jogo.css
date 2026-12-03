@@ -1,0 +1,125 @@
+.destaque-de-jogo {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  align-items: end;
+  min-width: 0;
+  min-height: clamp(19rem, 27vw, 28rem);
+  padding: clamp(1.35rem, 3vw, 2.75rem);
+  overflow: hidden;
+  border: 1px solid #2a4354;
+  border-radius: 1.1rem;
+  background: linear-gradient(115deg, #0d1923, #1c3648);
+}
+
+.destaque-de-jogo::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #08121cf7 1%, #08121ce3 24%, #08121c7d 51%, #08121c14 75%),
+    linear-gradient(0deg, #08121ccb, #08121c14 60%);
+  content: '';
+}
+
+.fundo-destaque-de-jogo, .paisagem-destaque-de-jogo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fundo-destaque-de-jogo {
+  z-index: -3;
+  object-fit: cover;
+  filter: blur(1.65rem) brightness(0.72) saturate(0.85);
+  transform: scale(1.12);
+}
+.paisagem-destaque-de-jogo {
+  inset: 0 auto 0 29%;
+  z-index: -2;
+  width: auto;
+  max-width: 71%;
+  object-fit: contain;
+  object-position: left center;
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 80%, transparent);
+}
+.capa-destaque-de-jogo {
+  position: absolute;
+  inset: auto clamp(1.35rem, 3vw, 2.75rem) clamp(1.35rem, 3vw, 2.75rem) auto;
+  display: block;
+  width: clamp(7rem, 15cqi, 13.75rem);
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border: 1px solid #b8dcf454;
+  border-radius: 0.7rem;
+  background: #11202b;
+  box-shadow: 0 0.7rem 2rem #050b13aa;
+  pointer-events: none;
+}
+
+.texto-destaque-de-jogo { max-inline-size: min(68%, 34rem); }
+.destaque-de-jogo :is(h1, h2) {
+  color: #f4f8fc;
+  font-size: clamp(1.8rem, 4.4cqi, 3.55rem);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.destaque-de-jogo :is(h1, h2) > span { display: block; margin-top: 0.32rem; color: #ccdce8; font-size: 0.64em; font-weight: 550; }
+.destaque-de-jogo .quebra-destaque-de-jogo { display: none; }
+.destaque-de-jogo h1:focus-visible { outline: 2px solid var(--foco-inicio); outline-offset: 4px; }
+.contexto-destaque-de-jogo { margin-bottom: 0.55rem; color: #9ce3fa; font-size: 0.85rem; font-weight: 650; }
+.subtitulo-destaque-de-jogo { max-width: 42ch; margin-top: 0.8rem; color: #e0ebf4; font-size: 0.94rem; }
+.acoes-destaque-de-jogo { display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem; align-items: center; margin-top: 1.15rem; }
+.acoes-destaque-de-jogo .botao { gap: 0.55rem; border-color: #61a9ca; text-decoration: none; }
+.acoes-destaque-de-jogo .botao-principal { color: #eef8ff; background: #115779; }
+.acoes-destaque-de-jogo .botao-principal:hover { background: #1a6d90; }
+.acoes-destaque-de-jogo p { width: 100%; color: #d5e6f2; }
+
+.alternar-destaque-do-inicio {
+  position: absolute;
+  inset: 1rem 1rem auto auto;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.24rem;
+  border: 1px solid #395163;
+  border-radius: 0.6rem;
+  background: #0b1722eb;
+}
+.alternar-destaque-do-inicio button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  color: #f0f7fc;
+  background: transparent;
+  cursor: pointer;
+}
+.alternar-destaque-do-inicio button:hover { background: #2b4152; }
+.alternar-destaque-do-inicio button:first-child svg { scale: -1 1; }
+.alternar-destaque-do-inicio output { color: #d0e2ef; font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+.destaque-de-jogo:has(.alternar-destaque-do-inicio) { padding-top: 4.25rem; }
+
+@container (max-width: 36rem) {
+  .destaque-de-jogo .capa-destaque-de-jogo { display: none; }
+  .texto-destaque-de-jogo { max-inline-size: min(100%, 28rem); }
+  .paisagem-destaque-de-jogo { inset: 0 0 0 auto; max-width: 100%; object-position: right top; }
+}
+
+@container (min-width: 55rem) {
+  .destaque-de-jogo .quebra-destaque-de-jogo { display: initial; }
+}
+
+@media (max-width: 38rem) {
+  .destaque-de-jogo { min-height: 17rem; }
+  .destaque-de-jogo::after {
+    background: linear-gradient(0deg, #08121cf7 4%, #08121cba 50%, #08121c14 100%),
+      linear-gradient(90deg, #08121cbf, #08121c20);
+  }
+}

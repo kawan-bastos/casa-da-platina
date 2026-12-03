@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type Ref, type RefObject } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
+import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDoJogo } from './destinos-do-inicio';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
-import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo,
+import { caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo,
   temConquistasSteam, type DadosDoJogoOnline, type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import './catalogo-online.css';
@@ -201,38 +202,37 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
     window.location.replace(caminhoDoPiloto + (consulta.size ? '?' + consulta : ''));
   }, [identificador, jogo]);
 
-  return (
+  if (jogo) return (
     <>
-      <div className="pagina-jogo-online painel">
-        {jogo?.id_capa && <CapaDoJogoOnline key={jogo.id_capa} identificador={jogo.id_capa} />}
-        <div className="texto-jogo-online">
-          <h1 ref={titulo} tabIndex={-1}>{jogo?.titulo ?? 'Página do jogo'}</h1>
-          {jogo ? (
-            <>
-              <dl>
-                {jogo.edicao && <div><dt>Edição</dt><dd>{jogo.edicao}</dd></div>}
-                <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
-                {jogo.id_aplicativo_steam && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
-              </dl>
-              <p>Guia ainda indisponível.</p>
-              <section className="fonte-catalogo-online" aria-labelledby="fontes-jogo-online">
-                <h2 id="fontes-jogo-online">Fontes</h2>
-                <a href={jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/'}
-                  target="_blank" rel="noopener noreferrer">Dados do jogo na IGDB (abre em outra janela)</a>
-              </section>
-            </>
-          ) : !conectado ? <p role="status">Conecte-se para abrir este jogo do catálogo.</p>
-            : consulta?.tipo === 'erro' ? (
-              <>
-                <p role="alert">{mensagemDaConsulta(consulta.erro)}</p>
-                <button className="botao botao-secundario" type="button" onClick={() => {
-                  definirConsulta({ tipo: 'carregando' });
-                  definirTentativa((atual) => atual + 1);
-                }}>Tentar novamente</button>
-              </>
-            ) : <p role="status">Carregando jogo…</p>}
-        </div>
-      </div>
+      <DestaqueDoJogo jogo={jogo} classe="destaque-catalogo-online" tituloRef={titulo} contexto={plataformasDoJogo(jogo)} />
+      <section className="pagina-jogo-online painel texto-jogo-online" aria-label="Informações do jogo">
+        <dl>
+          {jogo.edicao && <div><dt>Edição</dt><dd>{jogo.edicao}</dd></div>}
+          <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
+          {jogo.id_aplicativo_steam && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
+        </dl>
+        <p>Guia ainda indisponível.</p>
+        <section className="fonte-catalogo-online" aria-labelledby="fontes-jogo-online">
+          <h2 id="fontes-jogo-online">Fontes</h2>
+          <a href={jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/'}
+            target="_blank" rel="noopener noreferrer">Dados do jogo na IGDB (abre em outra janela)</a>
+        </section>
+      </section>
     </>
+  );
+
+  return (
+    <div className="pagina-jogo-online painel texto-jogo-online">
+      <h1 ref={titulo} tabIndex={-1}>Página do jogo</h1>
+      {!conectado ? <p role="status">Conecte-se para abrir este jogo do catálogo.</p> : consulta?.tipo === 'erro' ? (
+        <>
+          <p role="alert">{mensagemDaConsulta(consulta.erro)}</p>
+          <button className="botao botao-secundario" type="button" onClick={() => {
+            definirConsulta({ tipo: 'carregando' });
+            definirTentativa((atual) => atual + 1);
+          }}>Tentar novamente</button>
+        </>
+      ) : <p role="status">Carregando jogo…</p>}
+    </div>
   );
 }

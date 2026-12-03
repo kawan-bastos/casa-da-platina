@@ -1,74 +1,19 @@
 .ficha-piloto {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(17rem, 25vw, 24rem);
-  grid-template-areas: "destaque lateral" "abas lateral" "conteudo lateral";
+  grid-template-areas: "destaque destaque" "abas lateral" "conteudo lateral";
   grid-template-rows: auto auto 1fr;
   align-items: start;
   gap: 1rem 1.125rem;
 }
 
 .ficha-piloto-com-historico {
-  grid-template-areas: "destaque lateral" "abas lateral" "conteudo lateral" "historico lateral";
+  grid-template-areas: "destaque destaque" "abas lateral" "conteudo lateral" "historico lateral";
   grid-template-rows: auto auto auto 1fr;
 }
 
-.destaque-ficha.painel {
-  grid-area: destaque;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: clamp(15rem, 19vw, 19rem);
-  padding: clamp(1rem, 2.1vw, 2rem);
-  overflow: hidden;
-  background: #0d1923;
-}
-
-.destaque-ficha::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(90deg, #06111bf7 8%, #06111be8 36%, #06111b66 69%, #06111b0a 100%);
-  content: '';
-}
-
-.arte-ficha, .capa-ficha {
-  position: absolute;
-  z-index: -2;
-  inset: 0 0 0 auto;
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: right center;
-  mask-image: linear-gradient(90deg, transparent, #000 30%);
-}
-
-.capa-ficha { max-width: 48%; }
-.identidade-ficha { max-width: 26rem; }
-.identidade-ficha > span {
-  display: inline-block;
-  padding: 0.18rem 0.7rem;
-  border: 1px solid #42768d;
-  border-radius: 0.55rem;
-  background: #0c1b25;
-  font-size: 0.9rem;
-  font-weight: 650;
-}
-
-.identidade-ficha h1 {
-  max-width: 18ch;
-  margin-block: 0.55rem 1.125rem;
-  font-size: clamp(1.75rem, 2.55vw, 2.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-
-.identidade-ficha h1 span { display: block; margin-top: 0.2rem; color: #d3e0ec; font-size: 0.8em; font-weight: 500; }
-.identidade-ficha h1:focus-visible,
+.destaque-ficha { grid-area: destaque; }
 .fontes-ficha summary:focus-visible { outline: 2px solid var(--foco-inicio); outline-offset: 4px; }
-.identidade-ficha .botao { gap: 0.6rem; border-color: #54a9cc; background: #075578; color: #f2faff; text-decoration: none; }
-.identidade-ficha .botao:hover { background: #126889; }
 
 .abas-ficha {
   grid-area: abas;
@@ -186,7 +131,6 @@
 }
 
 @media (max-width: 35rem) {
-  .destaque-ficha::after { background: linear-gradient(90deg, #06111bf7 8%, #06111bcd 63%, #06111b65 100%); }
   .abas-ficha a { flex: 1 1 auto; justify-content: center; }
   .abas-ficha svg { width: 1rem; height: 1rem; }
   .ficha-atalho { gap: 0.65rem; padding-inline: 0.75rem; }

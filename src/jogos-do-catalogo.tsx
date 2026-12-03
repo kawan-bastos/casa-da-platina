@@ -132,12 +132,14 @@ function baixarImagem(identificador: string, panoramica: boolean) {
 }
 
 export function useImagemDoJogoOnline({ identificador, panoramica = false, alternativa }: {
-  identificador: string;
+  identificador?: string | null;
   panoramica?: boolean;
   alternativa?: string | null;
 }) {
   const [resultado, definirResultado] = useState<{ identificador: string; url: string | null }>();
   useEffect(() => {
+    if (!identificador) return;
+    const id = identificador;
     let ativa = true;
     let carregando = false;
     let urlCriada: string | undefined;
@@ -145,15 +147,15 @@ export function useImagemDoJogoOnline({ identificador, panoramica = false, alter
       if (!lerConexao() || carregando || urlCriada) return;
       carregando = true;
       try {
-        const dados = await baixarImagem(identificador, panoramica).catch((erro: unknown) => {
+          const dados = await baixarImagem(id, panoramica).catch((erro: unknown) => {
           if (ativa && lerConexao() && alternativa) return baixarImagem(alternativa, false);
           throw erro;
         });
         if (!ativa) return;
         urlCriada = URL.createObjectURL(new Blob([dados], { type: 'image/jpeg' }));
-        definirResultado({ identificador, url: urlCriada });
+        definirResultado({ identificador: id, url: urlCriada });
       } catch {
-        if (ativa) definirResultado({ identificador, url: null });
+        if (ativa) definirResultado({ identificador: id, url: null });
       } finally {
         carregando = false;
       }
@@ -167,8 +169,8 @@ export function useImagemDoJogoOnline({ identificador, panoramica = false, alter
     };
   }, [identificador, panoramica, alternativa]);
 
-  const url = resultado?.identificador === identificador ? resultado.url : undefined;
-  return { url, indicarFalha: () => definirResultado({ identificador, url: null }) };
+  const url = resultado && resultado.identificador === identificador ? resultado.url : undefined;
+  return { url, indicarFalha: () => { if (identificador) definirResultado({ identificador, url: null }); } };
 }
 
 export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online', panoramica = false, alternativa }: {
