@@ -168,65 +168,7 @@
 .historico-de-navegacao button:disabled { color: #526171; cursor: default; }
 .historico-de-navegacao svg { width: 1.35rem; height: 1.35rem; stroke-width: 2.5; }
 .historico-de-navegacao .voltar-na-navegacao svg { scale: -1 1; }
-.busca-inicio { position: relative; flex: 0 1 47.25rem; min-width: 0; }
-.campo-busca-inicio {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.55rem;
-  padding-inline: 0.75rem;
-  border: 1px solid #3a5265;
-  border-radius: 0.55rem;
-  color: #d4e4f0;
-  background: linear-gradient(165deg, #182632, #0f1821 75%);
-}
-.campo-busca-inicio:focus-within { border-color: var(--foco-inicio); }
-.campo-busca-inicio input {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  padding: 0.55rem 0.15rem;
-  border: 0;
-  background: transparent;
-  color: #f1f5f9;
-}
-.campo-busca-inicio input::placeholder { color: var(--texto-inicio); opacity: 1; }
-.campo-busca-inicio input:disabled::placeholder { color: #a6b7c5; }
-.campo-busca-inicio input:focus-visible { outline: none; }
-.campo-busca-inicio:has(input:focus-visible) { outline: 2px solid var(--foco-inicio); outline-offset: 2px; }
-.campo-busca-inicio kbd {
-  padding: 0.18rem 0.4rem;
-  border-radius: 0.26rem;
-  color: #e0ebf5;
-  background: #293b4a;
-  font: 0.76rem system-ui, sans-serif;
-  white-space: nowrap;
-}
-.resultados-busca-inicio {
-  position: absolute;
-  inset: 100% 0 auto;
-  max-height: min(24rem, 52vh);
-  overflow: auto;
-  padding: 0.6rem;
-  margin-top: 0.38rem;
-  border: 1px solid #3c5466;
-  border-radius: 0.55rem;
-  background: #121e28;
-}
-.resultados-busca-inicio p { padding: 0.2rem 0.45rem; color: var(--texto-inicio); font-size: 0.84rem; }
-.resultados-busca-inicio ul, .guias-inicio { list-style: none; padding: 0; margin: 0; }
-.resultados-busca-inicio a {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.4rem 0.5rem;
-  text-decoration: none;
-  border-radius: 0.35rem;
-  font-size: 0.86rem;
-}
-.resultados-busca-inicio a:hover { background: #233643; }
-.resultados-busca-inicio small { display: block; color: var(--texto-inicio); }
-.tipo-busca-inicio { align-self: center; color: var(--ciano-inicio); font-size: 0.77rem; }
+.guias-inicio { list-style: none; padding: 0; margin: 0; }
 .aviso-offline-inicio {
   margin-bottom: 0.85rem;
   padding: 0.55rem 0.8rem;
@@ -426,8 +368,4 @@
   .lateral-inicio nav :is(a, button) { min-height: 2.2rem; font-size: 0.8rem; }
   .lateral-inicio nav svg { width: 1rem; height: 1rem; }
   .divisao-inicio { flex-basis: 100%; margin-block: 0.25rem; }
-}
-
-@media (max-width: 29rem) {
-  .campo-busca-inicio kbd { display: none; }
 }

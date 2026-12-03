@@ -58,10 +58,6 @@ export function caminhoDoCatalogoFiltrado(conteudo: FiltroDeAtalho) {
   return conteudo === 'guia' ? caminhoDosGuias : `${caminhoDoCatalogo}?conteudo=${conteudo}`;
 }
 
-export function caminhoDoCatalogoComBusca(termo: string) {
-  return `${caminhoDoCatalogo}?${new URLSearchParams({ busca: termo.trim() })}`;
-}
-
 export function buscaDoCatalogoNoCaminho(caminho: string) {
   const [pagina, consulta] = caminho.split('?');
   return pagina === caminhoDoCatalogo ? new URLSearchParams(consulta).get('busca')?.trim().slice(0, 120) : undefined;

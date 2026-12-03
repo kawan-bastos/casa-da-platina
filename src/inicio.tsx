@@ -1,12 +1,10 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { BordaDoResumo } from './borda-do-resumo';
-import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
-import { caminhoDasConquistasSteam, type DefinicoesCarregadas } from './conquistas-steam';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDaComunidade, caminhoDaFicha, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoInicio,
+import { caminhoDaComunidade, caminhoDaFicha, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoInicio,
   caminhoDoMeuProgresso, caminhoDosGuias, caminhoDosMapas, caminhoDoSobreMais,
-  destinoParaAbrirGuia, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
+  destinoParaAbrirGuia, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, temConquistasSteam,
@@ -80,7 +78,6 @@ const abasDoAplicativo = [
 
 const pacotesVazios: Pacote[] = [];
 const ordemDeTitulos = new Intl.Collator('pt-BR', { sensitivity: 'base' });
-const limiteDaBusca = 8;
 const resumoVazio = resumirJornadas([], []);
 
 export function classeDaCapa(identificador: string) {
@@ -114,91 +111,6 @@ export function NavegacaoDoInicio({ aoPular, caminhoAtivo }: { aoPular: () => vo
       </nav>
       <PerfilDoJogador />
     </aside>
-  );
-}
-
-export function BuscaDoInicio({ pacotes, podeBuscar, buscarNoCatalogo = false, conquistasSteam }: {
-  pacotes: Pacote[];
-  podeBuscar: boolean;
-  buscarNoCatalogo?: boolean;
-  conquistasSteam?: DefinicoesCarregadas;
-}) {
-  const [texto, definirTexto] = useState('');
-  const campo = useRef<HTMLInputElement>(null);
-  const resultados = useRef<HTMLUListElement>(null);
-  const buscando = Boolean(texto.trim()) && podeBuscar;
-  const encontrados = useMemo(() => buscarNoInicio(pacotes, texto), [pacotes, texto]);
-  const termo = normalizarTextoDeBusca(texto);
-  const conquistasEncontradas = termo && conquistasSteam ? conquistasSteam.dados.filter(({ oculta, titulo }) =>
-    !oculta && titulo && normalizarTextoDeBusca(titulo).includes(termo)) : [];
-  const total = encontrados.length + conquistasEncontradas.length;
-  const oferecerCatalogo = buscarNoCatalogo && texto.trim().length >= 2;
-
-  useEffect(() => {
-    function focarBusca(evento: KeyboardEvent) {
-      if (evento.ctrlKey && !evento.altKey && !evento.shiftKey && evento.key.toLowerCase() === 'k' && podeBuscar) {
-        evento.preventDefault();
-        campo.current?.focus();
-      }
-    }
-    window.addEventListener('keydown', focarBusca);
-    return () => { window.removeEventListener('keydown', focarBusca); };
-  }, [podeBuscar]);
-
-  return (
-    <div className="busca-inicio" onKeyDown={(evento) => {
-      if (evento.key === 'Escape' && texto) {
-        evento.preventDefault();
-        definirTexto('');
-        campo.current?.focus();
-      }
-    }}>
-      <form className="campo-busca-inicio" role="search" aria-label="Busca geral" onSubmit={(evento) => {
-        evento.preventDefault();
-        resultados.current?.querySelector('a')?.focus();
-      }}>
-        <Icone nome="busca" />
-        <input ref={campo} id="busca-geral" type="search" aria-label="Buscar jogos, guias e conquistas"
-          aria-keyshortcuts="Control+K" placeholder="Buscar jogos, guias e conquistas…"
-          disabled={!podeBuscar} maxLength={120} value={texto} onChange={(evento) => definirTexto(evento.currentTarget.value)} />
-        {podeBuscar && <kbd aria-hidden="true">Ctrl + K</kbd>}
-      </form>
-      {buscando && (
-        <div className="resultados-busca-inicio">
-          {(total > 0 || !oferecerCatalogo) && (
-            <p role="status">{total === 0 ? 'Nenhum resultado nesta busca.' : total === 1
-              ? '1 resultado' : `${total} resultados`}</p>
-          )}
-          {(total > 0 || oferecerCatalogo) && (
-            <ul ref={resultados}>
-              {encontrados.slice(0, limiteDaBusca).map((resultado) => {
-                const { tipo, titulo, jogo } = resultado;
-                const destino: DestinoDoJogo | undefined = tipo === 'Guia' ? destinoParaAbrirGuia(jogo)
-                  : tipo === 'Conquista' ? { secao: 'conquistas', conquista: resultado.identificador } : undefined;
-                return (
-                  <li key={`${jogo.identificador}:${tipo}:${tipo === 'Conquista' ? resultado.identificador : ''}`}>
-                    <a href={caminhoDaFicha(jogo, destino)}>
-                      <span><strong>{titulo}</strong>{tipo === 'Conquista' && <small>{jogo.titulo}</small>}</span>
-                      <span className="tipo-busca-inicio">{tipo}</span>
-                    </a>
-                  </li>
-                );
-              })}
-              {conquistasSteam && conquistasEncontradas.slice(0, Math.max(0, limiteDaBusca - encontrados.length)).map((conquista) => (
-                <li key={conquista.identificador}>
-                  <a href={caminhoDasConquistasSteam({ conquista })}>
-                    <span><strong>{conquista.titulo}</strong><small>{conquistasSteam.jogo.titulo}</small></span>
-                    <span className="tipo-busca-inicio">Conquista Steam</span>
-                  </a>
-                </li>
-              ))}
-              {oferecerCatalogo && <li><a href={caminhoDoCatalogoComBusca(texto)}>Buscar no catálogo <Icone nome="avancar" /></a></li>}
-            </ul>
-          )}
-          {total > limiteDaBusca && <p>Digite mais letras para encontrar um resultado específico.</p>}
-        </div>
-      )}
-    </div>
   );
 }
 
