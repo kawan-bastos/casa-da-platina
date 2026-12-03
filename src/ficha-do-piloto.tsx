@@ -78,12 +78,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     <>
       <div className={secao === 'geral' ? 'ficha-piloto ficha-piloto-com-historico' : 'ficha-piloto'}>
         <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto="PC · Steam">
-          {podeRetomar ? (
-            <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro}
-              onClick={(evento) => focarAoReabrirGuia(evento, tituloDaEtapaPublicada)} />
-          ) : (
-            <a className="botao botao-principal" href={guia}><Icone nome="livro" /> Abrir guia <Icone nome="avancar" /></a>
-          )}
+          {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
         </DestaqueDoJogo>
         <nav className="abas-ficha" aria-label="Seções do jogo">
           {abas.map(({ alvo, href, rotulo, icone }) => (
@@ -155,7 +150,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
                 <span className="icone-ficha-atalho"><Icone nome="lista" /></span>
                 <div><small>Checklist do guia</small><p>{etapaEmDestaque.titulo}</p></div>
               </div>
-              <a className="botao botao-principal" href={guia}><Icone nome="livro" /> Abrir guia <Icone nome="avancar" /></a>
               <a className="ligacao-inicio" href={checklist}>Abrir checklist <Icone nome="avancar" /></a>
             </section>
           )}

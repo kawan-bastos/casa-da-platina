@@ -114,8 +114,6 @@
 .resumo-guia-visao-jogo .icone-ficha-atalho { flex: none; }
 .resumo-guia-visao-jogo small { color: var(--texto-inicio); }
 .resumo-guia-visao-jogo > a { display: flex; align-items: center; gap: 0.5rem; }
-.resumo-guia-visao-jogo .botao { background: #075578; color: #f2faff; border-color: #54a9cc; text-decoration: none; }
-.resumo-guia-visao-jogo .botao:hover { background: #126889; }
 .resumo-guia-visao-jogo > .ligacao-inicio { justify-content: center; margin-top: 0.4rem; min-height: 2.5rem; }
 
 @media (max-width: 38rem) {

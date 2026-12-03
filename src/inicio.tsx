@@ -324,12 +324,10 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
               <button type="button" aria-label="Próximo destaque" onClick={() => mudarDestaque(1)}><Icone nome="chevron" /></button>
             </div>
           )}>
-          <a className="botao botao-principal" href={destaqueDoCatalogo ? caminhoDoJogoOnline(destaqueDoCatalogo) : caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia' })}>
-            {destaqueDoCatalogo ? 'Ver jogo' : 'Ver guia de platina'} <Icone nome="avancar" />
+          <a className="botao botao-principal ver-jogo-destaque"
+            href={destaqueDoCatalogo ? caminhoDoJogoOnline(destaqueDoCatalogo) : caminhoDaFicha(guiaPublicado.jogo)}>
+            <span>Ver jogo</span>
           </a>
-          {destaqueDoCatalogo && temConquistasSteam(destaqueDoCatalogo) && (
-            <a className="botao botao-secundario" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia' })}><Icone nome="livro" /> Abrir guia</a>
-          )}
           {!destaqueDoCatalogo && conectado && selecao.carregando && <p role="status">Carregando jogos…</p>}
           {!destaqueDoCatalogo && conectado && selecao.erro != null && (
             <>
