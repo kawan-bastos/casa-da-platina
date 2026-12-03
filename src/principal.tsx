@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useRef, useState, type ChangeEvent, type ReactNo
 import { createRoot } from 'react-dom/client';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import { CatalogoOnline, PaginaDoJogoOnline } from './catalogo-online';
+import { ConfiguracoesDesempenho } from './configuracoes-desempenho';
 import { ConfiguracoesGerais } from './configuracoes-gerais';
 import { caminhoDaCategoria, categoriaNoCaminho, Configuracoes } from './configuracoes';
 import { useDefinicoesSteam } from './conquistas-steam';
@@ -22,6 +23,7 @@ import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao
 import { mensagemDeErro } from './mensagem-de-erro';
 import { MeuProgresso } from './meu-progresso';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
+import { lerEfeitosVisuais, salvarEfeitosVisuais } from './preferencias-de-desempenho';
 import { lerMinimizarAoFechar, lerPaginaDeAbertura, lerPreferenciaDoTamanho, salvarMinimizarAoFechar,
   salvarPreferenciaDoTamanho } from './preferencias-gerais';
 import { SaibaMais } from './saiba-mais';
@@ -46,6 +48,7 @@ function Aplicativo() {
   const [tentativa, definirTentativa] = useState(0);
   const [lembrarTamanho, definirLembrarTamanho] = useState(() => Boolean(lerPreferenciaDoTamanho()));
   const [minimizarAoFechar, definirMinimizarAoFechar] = useState(lerMinimizarAoFechar);
+  const [efeitosVisuais, definirEfeitosVisuais] = useState(lerEfeitosVisuais);
   const [filtrosLembrados, definirFiltrosLembrados] = useState(lerFiltrosLembrados);
   const [erroAoLembrarFiltros, definirErroAoLembrarFiltros] = useState(false);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
@@ -320,7 +323,8 @@ function Aplicativo() {
   let conteudoPrincipal: ReactNode;
   if (paginaInicio) {
     titulo = 'Início';
-    conteudoPrincipal = <Inicio catalogo={catalogo} selecao={selecao} aoRecarregar={recarregarCatalogo} />;
+    conteudoPrincipal = <Inicio catalogo={catalogo} selecao={selecao} aoRecarregar={recarregarCatalogo}
+      efeitosReduzidos={efeitosVisuais === 'reduzido'} />;
   } else if (paginaGuias) {
     conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={alterarOpcoesDosGuias}
       selecao={selecao}
@@ -333,6 +337,10 @@ function Aplicativo() {
   } else if (categoriaDasConfiguracoes) {
     conteudoPrincipal = (
       <Configuracoes categoria={categoriaDasConfiguracoes} titulo={tituloPagina}
+        desempenho={<ConfiguracoesDesempenho efeitosVisuais={efeitosVisuais} aoMudarEfeitos={(efeitos) => {
+          salvarEfeitosVisuais(efeitos);
+          definirEfeitosVisuais(efeitos);
+        }} />}
         geral={<ConfiguracoesGerais lembrarTamanho={lembrarTamanho} minimizarAoFechar={minimizarAoFechar}
           lembrarFiltros={filtrosLembrados !== null} aoMudarLembrancaDosFiltros={mudarLembrancaDosFiltros}
           erroAoLembrarFiltros={erroAoLembrarFiltros}
@@ -427,7 +435,7 @@ function Aplicativo() {
 
   return (
     <>
-      <div className={comNavegacaoLateral ? 'estrutura-inicio' : undefined}>
+      <div className={comNavegacaoLateral ? 'estrutura-inicio' : undefined} data-efeitos-visuais={efeitosVisuais}>
         <BarraDeNavegacao caminhoDeVolta={paginaDoCatalogo ? caminhoDeVolta : undefined}>
           <ControlesDaJanela lembrarTamanho={lembrarTamanho} minimizarAoFechar={minimizarAoFechar} />
         </BarraDeNavegacao>

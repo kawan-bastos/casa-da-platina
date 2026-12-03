@@ -62,9 +62,9 @@ export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimiza
 
   return (
     <>
-      <section className="grupo-de-preferencias-gerais" aria-labelledby="titulo-ao-abrir">
+      <section className="grupo-de-preferencias" aria-labelledby="titulo-ao-abrir">
         <h3 id="titulo-ao-abrir">Ao abrir o aplicativo</h3>
-        <label className="preferencia-geral">
+        <label className="linha-de-preferencia">
           <span>Página de abertura</span>
           <select value={pagina.identificador} onChange={(evento) => escolherPagina(evento.currentTarget.value)}>
             {paginasDeAbertura.map(({ identificador, titulo }) => (
@@ -75,15 +75,15 @@ export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimiza
         {erroAoSalvar && <p role="alert" className="aviso aviso-erro">Não foi possível salvar a página de abertura neste dispositivo.</p>}
         <InicializacaoComWindows />
       </section>
-      <section className="grupo-de-preferencias-gerais" aria-labelledby="titulo-comportamento-da-janela">
+      <section className="grupo-de-preferencias" aria-labelledby="titulo-comportamento-da-janela">
         <h3 id="titulo-comportamento-da-janela">Comportamento da janela</h3>
-        <label className="preferencia-geral">
+        <label className="linha-de-preferencia">
           <span>Lembrar tamanho da janela</span>
           <input className="interruptor-geral" type="checkbox" role="switch" checked={lembrarTamanho}
             onChange={(evento) => mudarLembranca(evento.currentTarget.checked)} />
         </label>
         {erroDoTamanho && <p role="alert" className="aviso aviso-erro">Não foi possível salvar a preferência de tamanho.</p>}
-        <label className="preferencia-geral">
+        <label className="linha-de-preferencia">
           <span>
             <span id="rotulo-minimizar-ao-fechar">Minimizar ao fechar</span>
             <small id="descricao-minimizar-ao-fechar">
@@ -103,9 +103,9 @@ export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimiza
         )}
         {erroAoSair && <p role="alert" className="aviso aviso-erro">Não foi possível fechar o aplicativo.</p>}
       </section>
-      <section className="grupo-de-preferencias-gerais" aria-labelledby="titulo-navegacao-geral">
+      <section className="grupo-de-preferencias" aria-labelledby="titulo-navegacao-geral">
         <h3 id="titulo-navegacao-geral">Navegação</h3>
-        <label className="preferencia-geral">
+        <label className="linha-de-preferencia">
           <span>
             <span id="rotulo-lembrar-filtros">Lembrar filtros</span>
             <small id="descricao-lembrar-filtros">Guarda os filtros do Catálogo e dos Guias ao fechar o aplicativo.</small>
@@ -115,7 +115,7 @@ export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimiza
             checked={lembrarFiltros} onChange={(evento) => aoMudarLembrancaDosFiltros(evento.currentTarget.checked)} />
         </label>
         {erroAoLembrarFiltros && <p className="aviso aviso-erro" role="alert">Não foi possível guardar os filtros neste dispositivo.</p>}
-        <label className="preferencia-geral">
+        <label className="linha-de-preferencia">
           <span>Idioma</span>
           <select defaultValue="pt-BR">
             <option value="pt-BR">Português (Brasil)</option>

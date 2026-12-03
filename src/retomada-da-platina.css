@@ -72,6 +72,7 @@
   .fundo-da-retomada:has(img) { animation: aproximar-retomada 4.6s ease-out both; }
   @keyframes aproximar-retomada { from { transform: scale(1.1); } to { transform: scale(1.18); } }
 }
+[data-efeitos-visuais='reduzido'] .fundo-da-retomada:has(img) { animation: none; }
 @media (max-width: 37rem) {
   .cartao-da-retomada { grid-template-columns: minmax(0, 1fr); }
   .cartao-da-retomada:has(.capa-da-retomada) { grid-template-columns: auto minmax(0, 1fr); }

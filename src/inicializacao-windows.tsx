@@ -64,7 +64,7 @@ export function InicializacaoComWindows() {
 
   return (
     <>
-      <label className="preferencia-geral preferencia-de-inicializacao">
+      <label className="linha-de-preferencia preferencia-de-inicializacao">
         <span>
           <span id="titulo-inicializacao-windows">Inicializar com o Windows</span>
           <small id="descricao-inicializacao-windows">{descricao}</small>

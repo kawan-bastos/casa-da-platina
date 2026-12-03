@@ -63,13 +63,13 @@
 .pacotes-locais-configuracoes { display: grid; justify-items: start; gap: 0.75rem; max-width: 52rem; }
 .pacotes-locais-configuracoes h3 { font-size: 1.15rem; }
 
-.grupo-de-preferencias-gerais h3 {
+.grupo-de-preferencias h3 {
   padding-block-end: 0.55rem;
   border-block-end: 1px solid var(--linha-inicio);
   font-size: clamp(1.1rem, 1rem + 0.55vw, 1.55rem);
 }
 
-.preferencia-geral {
+.linha-de-preferencia {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(11rem, 33%);
   align-items: center;
@@ -79,7 +79,7 @@
   font-weight: 650;
 }
 
-.preferencia-geral select {
+.linha-de-preferencia select {
   justify-self: end;
   width: 100%;
   max-width: 20rem;
@@ -92,10 +92,10 @@
   font-weight: 400;
 }
 
-.grupo-de-preferencias-gerais .aviso { margin-block-start: 0.75rem; }
+.grupo-de-preferencias .aviso { margin-block-start: 0.75rem; }
 
-.preferencia-geral:has(> .interruptor-geral) { grid-template-columns: minmax(0, 1fr) auto; }
-.preferencia-geral small {
+.linha-de-preferencia:has(> .interruptor-geral) { grid-template-columns: minmax(0, 1fr) auto; }
+.linha-de-preferencia small {
   display: block;
   margin-block-start: 0.15rem;
   color: var(--texto-secundario);
@@ -143,6 +143,6 @@
 }
 
 @container configuracoes (width < 29rem) {
-  .preferencia-geral { grid-template-columns: minmax(0, 1fr); }
-  .preferencia-geral select { justify-self: start; }
+  .linha-de-preferencia { grid-template-columns: minmax(0, 1fr); }
+  .linha-de-preferencia select { justify-self: start; }
 }

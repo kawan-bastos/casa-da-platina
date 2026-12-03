@@ -67,6 +67,10 @@
 @media (prefers-reduced-motion: reduce) {
   .destaque-inicio :is(.cenario-destaque-de-jogo, .capa-destaque-de-jogo)[data-anterior] { display: none; }
 }
+[data-efeitos-visuais='reduzido'] .destaque-inicio .cenario-destaque-de-jogo { animation: none; }
+[data-efeitos-visuais='reduzido'] .destaque-inicio :is(.cenario-destaque-de-jogo, .capa-destaque-de-jogo, .paisagem-destaque-de-jogo) {
+  transition: none;
+}
 .capa-destaque-de-jogo {
   position: absolute;
   inset: auto clamp(1.35rem, 3vw, 2.75rem) clamp(1.35rem, 3vw, 2.75rem) auto;

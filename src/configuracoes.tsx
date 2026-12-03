@@ -32,14 +32,14 @@ export function categoriaNoCaminho(caminho: string): Categoria | undefined {
 
 const descricoesEmPreparacao = {
   aparencia: 'O tema escuro e o espaçamento padrão estão em uso. As opções de aparência estão em preparação.',
-  desempenho: 'Os efeitos visuais estão com a configuração padrão.',
   acessibilidade: 'As opções de tamanho do texto e movimento da interface estão em preparação.',
 };
 
-export function Configuracoes({ categoria, titulo, geral, armazenamento, aoRestaurar }: {
+export function Configuracoes({ categoria, titulo, geral, desempenho, armazenamento, aoRestaurar }: {
   categoria: Categoria;
   titulo: RefObject<HTMLHeadingElement | null>;
   geral: ReactNode;
+  desempenho: ReactNode;
   armazenamento: ReactNode;
   aoRestaurar: () => void;
 }) {
@@ -66,6 +66,7 @@ export function Configuracoes({ categoria, titulo, geral, armazenamento, aoResta
           <h2 id="titulo-da-categoria" ref={titulo} tabIndex={-1}>{selecionada.titulo}</h2>
           {categoria === 'backup' ? <BackupERecuperacao aoRestaurar={aoRestaurar} />
             : categoria === 'geral' ? geral
+            : categoria === 'desempenho' ? desempenho
             : categoria === 'armazenamento' ? armazenamento
             : categoria === 'atualizacoes' ? (
               <>

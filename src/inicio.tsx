@@ -180,9 +180,10 @@ type Propriedades = {
   catalogo: EstadoCatalogo;
   selecao: ReturnType<typeof usePaginaDoCatalogo>;
   aoRecarregar: () => void;
+  efeitosReduzidos: boolean;
 };
 
-export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
+export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : pacotesVazios;
   const ordenados = useMemo(() => [...pacotes].sort((primeiro, segundo) => ordemDeTitulos.compare(primeiro.jogo.titulo, segundo.jogo.titulo)), [pacotes]);
   const guiasLocais = useMemo(() => ordenados.filter(({ guia }) => guia), [ordenados]);
@@ -238,7 +239,8 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo e o progresso local continuam disponíveis.</p>}
       <div className="grade-inicio">
         <DestaqueDoJogo jogo={destaqueDoCatalogo ?? dadosDoPiloto} classe="destaque-inicio" nivel="h2"
-          aoTerminarAnimacao={destaques.length > 1 ? () => mudarDestaque(1) : undefined}
+          efeitosReduzidos={efeitosReduzidos}
+          aoTerminarAnimacao={!efeitosReduzidos && destaques.length > 1 ? () => mudarDestaque(1) : undefined}
           contexto={destaqueDoCatalogo ? plataformasDoJogo(destaqueDoCatalogo) : 'Guia disponível offline'}
           subtitulo={destaqueDoCatalogo && temConquistasSteam(destaqueDoCatalogo)
             ? 'Em busca de Ciri, Geralt percorre um continente em guerra, investiga monstros e encontra tempo para uma partida de Gwent.'
@@ -262,7 +264,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
           )}
         </DestaqueDoJogo>
         <section className="painel-inicio painel-progresso-do-inicio" aria-labelledby="meu-progresso">
-          <BordaDoResumo />
+          {!efeitosReduzidos && <BordaDoResumo />}
           <header className="titulo-secao-inicio">
             <h2 id="meu-progresso" tabIndex={-1}>Meu progresso</h2>
             <a className="ligacao-inicio" href={caminhoDoMeuProgresso}>Ver detalhes <Icone nome="avancar" /></a>

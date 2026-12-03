@@ -295,6 +295,7 @@
   isolation: isolate;
   padding-block: clamp(0.55rem, 1vw, 0.75rem);
 }
+[data-efeitos-visuais='reduzido'] .painel-progresso-do-inicio { border-color: #3c697e; }
 .borda-do-resumo {
   position: absolute;
   inset: -1px;

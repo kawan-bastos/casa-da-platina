@@ -31,6 +31,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .perfil-inicio { animation: brilho-do-perfil 3s linear infinite; }
 }
+[data-efeitos-visuais='reduzido'] .perfil-inicio { animation: none; }
 
 @keyframes brilho-do-perfil {
   to { --angulo-do-brilho-do-perfil: 395deg; }
