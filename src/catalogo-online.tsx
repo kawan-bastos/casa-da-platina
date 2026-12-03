@@ -10,6 +10,7 @@ import { acompanharConexao, lerConexao } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, useImagemDoJogoOnline,
   temConquistasSteam, type DadosDoJogoOnline, type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
+import { useRolagemDaFileira } from './rolagem-do-catalogo';
 import './catalogo-online.css';
 
 type Consulta<Dados> =
@@ -63,16 +64,16 @@ function caminhoDoCartao(caminho: string, colecao?: ColecaoDoCatalogo) {
   return colecao ? `${caminho}?origem=colecao-${colecao}` : caminho;
 }
 
-function ListaDoCatalogo({ jogos, colecao, linha, resultados }: {
+function ListaDoCatalogo({ jogos, colecao, linha, referencia }: {
   jogos: JogoOnline[];
   colecao?: ColecaoDoCatalogo;
   linha?: boolean;
-  resultados?: Ref<HTMLUListElement>;
+  referencia?: Ref<HTMLUListElement>;
 }) {
   if (!jogos.length) return null;
 
   return (
-    <ul ref={resultados} className={`lista-de-cartoes-catalogo ${linha ? 'linha-de-cartoes-catalogo' : 'grade-do-catalogo'}`}>
+    <ul ref={referencia} className={`lista-de-cartoes-catalogo ${linha ? 'linha-de-cartoes-catalogo' : 'grade-do-catalogo'}`}>
       {jogos.map((jogo) => (
         <li key={jogo.identificador}>
           <a className="cartao-da-descoberta" href={caminhoDoCartao(caminhoDoJogoOnline(jogo), colecao)}>
@@ -94,7 +95,8 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   const mostrarTodos = colecao === 'todos' || (!colecao && Boolean(termoAplicado || plataforma));
   const mostrarDescoberta = !colecao && !mostrarTodos;
   const mostrarDisponiveisNoDispositivo = mostrarTodos || (mostrarDescoberta && (!conectado || erro != null));
-  const jogosParaDescobrir = primeiraPagina;
+  const jogosParaDescobrir = mostrarDescoberta ? primeiraPagina.slice(0, 7) : primeiraPagina;
+  const rolagem = useRolagemDaFileira(mostrarDescoberta ? jogosParaDescobrir.length : 0);
   const termoNormalizado = normalizarTextoDeBusca(termoAplicado);
   const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
   const associados = new Set(jogos.map((jogo) => pacoteDaEdicao(jogo, pacotes)?.jogo.identificador));
@@ -187,14 +189,19 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
             <section key={secao.colecao} className="secao-catalogo-online" aria-labelledby={`catalogo-${secao.colecao}`}>
               <header className="cabecalho-da-colecao-catalogo">
                 <h2 id={`catalogo-${secao.colecao}`}>{secao.titulo}</h2>
+                {mostrarDescoberta && secao.colecao === 'descobrir' && rolagem.disponivel && (
+                  <button className="link-da-colecao-catalogo controle-da-rolagem-catalogo" type="button"
+                    aria-label={rolagem.pausada ? 'Retomar rolagem automática' : 'Pausar rolagem automática'}
+                    onClick={rolagem.alternarPausa}>{rolagem.pausada ? 'Retomar' : 'Pausar'}</button>
+                )}
                 {mostrarDescoberta && (
                   <a className="link-da-colecao-catalogo" href={caminhoDaColecaoDoCatalogo(secao.colecao)}
                     aria-label={`Ver todos: ${secao.titulo}`}>Ver todos <Icone nome="avancar" /></a>
                 )}
               </header>
               {'aviso' in secao ? <p className="aviso-da-colecao-catalogo">{secao.aviso}</p>
-                : <ListaDoCatalogo jogos={mostrarDescoberta ? jogosParaDescobrir.slice(0, 5) : jogosParaDescobrir}
-                    colecao={secaoAberta?.colecao} linha={mostrarDescoberta} />}
+                : <ListaDoCatalogo jogos={jogosParaDescobrir} colecao={secaoAberta?.colecao}
+                    linha={mostrarDescoberta} referencia={mostrarDescoberta ? rolagem.fileira : undefined} />}
             </section>
           ))}
           {mostrarDescoberta && (
@@ -219,7 +226,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
               }}>Limpar filtros</button>
             )}
           </header>
-          {jogos.length > 0 && <ListaDoCatalogo jogos={jogos} colecao={colecao} resultados={resultados} />}
+          {jogos.length > 0 && <ListaDoCatalogo jogos={jogos} colecao={colecao} referencia={resultados} />}
           {conectado && temMais && erro == null && (
             <button className="botao botao-secundario carregar-mais-catalogo" type="button"
               aria-disabled={carregando} onClick={() => { if (!carregando) verMais(); }}>Carregar mais jogos</button>

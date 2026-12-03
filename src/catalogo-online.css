@@ -103,6 +103,14 @@
 .link-da-colecao-catalogo:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .link-da-colecao-catalogo svg { width: 1rem; height: 1rem; }
 .cabecalho-da-colecao-catalogo .link-da-colecao-catalogo { order: 2; }
+.controle-da-rolagem-catalogo {
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  border-radius: 0.3rem;
+  color: var(--texto-secundario);
+  background: transparent;
+  cursor: pointer;
+}
 .volta-da-colecao-catalogo svg { rotate: 180deg; }
 .aviso-da-colecao-catalogo { font-size: 0.875rem; color: var(--texto-secundario); }
 
