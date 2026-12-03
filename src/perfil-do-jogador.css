@@ -1,0 +1,134 @@
+@property --angulo-do-brilho-do-perfil {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 35deg;
+}
+
+.perfil-inicio {
+  --preenchimento-do-perfil: #0b151e;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: auto;
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  color: inherit;
+  background: linear-gradient(var(--preenchimento-do-perfil), var(--preenchimento-do-perfil)) padding-box,
+    #304858 border-box;
+  text-align: start;
+  cursor: pointer;
+}
+
+.perfil-inicio:is(:hover, :focus-visible) {
+  --preenchimento-do-perfil: #11232f;
+  background: linear-gradient(var(--preenchimento-do-perfil), var(--preenchimento-do-perfil)) padding-box,
+    conic-gradient(from var(--angulo-do-brilho-do-perfil, 35deg), #3c596b 0 74%, #4ca3c7 83%, #caefff 90%,
+      #4ca3c7 95%, #3c596b 100%) border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .perfil-inicio:is(:hover, :focus-visible) { animation: brilho-do-perfil 3s linear infinite; }
+}
+
+@keyframes brilho-do-perfil {
+  to { --angulo-do-brilho-do-perfil: 395deg; }
+}
+
+.rotulo-do-perfil { min-width: 0; }
+.rotulo-do-perfil strong {
+  display: block;
+  overflow: hidden;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rotulo-do-perfil small { display: block; color: var(--texto-inicio); font-size: 0.72rem; white-space: nowrap; }
+.perfil-inicio > svg { width: 0.9rem; height: 0.9rem; margin-inline-start: auto; color: var(--ciano-inicio); }
+
+.avatar-do-jogador {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #3c6279;
+  border-radius: 50%;
+  color: #cdeaff;
+  background: #172e3d;
+}
+
+.avatar-do-jogador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.editor-do-perfil {
+  width: min(28rem, 100% - 2rem);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--borda);
+  border-radius: 0.9rem;
+  color: #f1f5f9;
+  background: var(--painel);
+}
+
+.editor-do-perfil::backdrop { background: rgb(4 9 14 / 78%); }
+.editor-do-perfil header p { margin-top: 0.25rem; color: var(--texto-secundario); font-size: 0.88rem; }
+.editor-do-perfil form { display: grid; gap: 1.1rem; margin-block: 1.25rem; }
+.editor-do-perfil label { display: grid; gap: 0.4rem; font-size: 0.9rem; font-weight: 650; }
+.nome-do-perfil input {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #344758;
+  border-radius: 0.5rem;
+  background: #0b151e;
+  color: inherit;
+}
+
+.foto-do-perfil { display: flex; align-items: start; gap: 0.8rem; }
+.foto-do-perfil .avatar-do-jogador { width: 3.5rem; }
+.foto-do-perfil svg { width: 1.65rem; height: 1.65rem; }
+.opcoes-da-foto { display: grid; gap: 0.4rem; min-width: 0; }
+.opcoes-da-foto strong { font-size: 0.9rem; }
+.escolher-foto-do-perfil {
+  justify-self: start;
+  min-height: 2.15rem;
+  padding: 0.35rem 0.65rem;
+}
+.opcoes-da-foto small { color: var(--texto-secundario); }
+.remover-foto-do-perfil {
+  justify-self: start;
+  padding: 0.2rem 0;
+  border: 0;
+  color: var(--azul-claro);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.85rem;
+}
+.erro-do-perfil { color: #fecaca; font-size: 0.9rem; }
+.acoes-do-perfil { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.65rem; }
+
+.steam-no-perfil {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--borda);
+  color: var(--azul-claro);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.steam-no-perfil:hover { text-decoration: underline; }
+.steam-no-perfil svg:last-child { margin-inline-start: auto; }
+
+@media (41rem < width < 75rem) {
+  .perfil-inicio > svg { display: none; }
+}
+
+@media (max-width: 41rem) {
+  .perfil-inicio { justify-self: start; margin: 0; }
+}

@@ -130,31 +130,6 @@
 }
 
 .divisao-inicio { height: 1px; margin-block: 0.5rem; background: #263c4b; }
-.perfil-inicio {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: auto;
-  padding: 0.55rem;
-  border: 1px solid var(--linha-inicio);
-  border-radius: 0.65rem;
-  background: #0b151e;
-  text-decoration: none;
-}
-.perfil-inicio:hover { border-color: #5d8ba4; background: #13232e; }
-.perfil-inicio small { display: block; color: var(--texto-inicio); font-size: 0.72rem; }
-.perfil-inicio strong { font-size: 0.9rem; }
-.perfil-inicio > svg { width: 1rem; height: 1rem; margin-left: auto; color: var(--ciano-inicio); }
-.icone-perfil-inicio {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 1.8rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  color: #cdeaff;
-  background: #213b4c;
-}
 
 .pagina-inicio { position: relative; min-width: 0; padding: 0.85rem clamp(0.875rem, 1.5vw, 1.5rem) 2rem; overflow-wrap: anywhere; }
 .estrutura-inicio > main { grid-area: principal; }
@@ -430,8 +405,6 @@
   .lateral-inicio nav :is(a, button) { min-height: 2.2rem; font-size: 0.8rem; }
   .lateral-inicio nav svg { width: 1rem; height: 1rem; }
   .divisao-inicio { display: none; }
-  .perfil-inicio { justify-self: start; margin: 0; }
-  .perfil-inicio small, .perfil-inicio > svg { display: none; }
 }
 
 @media (max-width: 29rem) {

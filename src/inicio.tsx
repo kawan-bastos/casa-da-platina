@@ -8,10 +8,11 @@ import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio,
   caminhoDoMeuProgresso, destinoParaAbrirGuia, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
-import { acompanharConexao, caminhoDaSteam, lerConexao } from './integracao-steam';
+import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, temConquistasSteam,
   type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
+import { PerfilDoJogador } from './perfil-do-jogador';
 import trofeuPlatina from './recursos/trofeu-platina.png';
 import { PainelDeRetomada } from './retomada-da-platina';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
@@ -26,6 +27,7 @@ const desenhos = {
   cartas: 'm3 6 6-2m-6 2q-1 .3-.7 1.4l3.1 12q.3 1 1.3.7l2.4-.6M10 3l5-.3q1 0 1.2 1L16.4 6m-6.4-3q-1 0-1 1.1l.8 13.8q.1 1 1.2 1l1.2-.1m3.5-13 5.7 2q1 .3.7 1.3l-4 11.4q-.3 1-1.3.7l-5.7-2q-1-.4-.7-1.4l4-11.4q.3-1 1.3-.6Z',
   progresso: 'M4 3v17h17M8 16v-4m5 4V9m5 7V5',
   steam: 'M5 17a4 4 0 1 0 4-4l-4-2m5.5 2.5 3-6A5 5 0 1 1 18 15l-5 3m5-11a2 2 0 1 0 .01 0Z',
+  jogador: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
   backup: 'M20 7v12H4V7m-2-4h20v4H2V3Zm7 10h6',
   armazenamento: 'M4 5h16l2 10v4H2v-4L4 5ZM2 15h20m-5 2h2',
   busca: 'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-2 5 5',
@@ -105,11 +107,7 @@ export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () 
         <a href={caminhoDoArmazenamento}><Icone nome="armazenamento" />Armazenamento</a>
         <a href={caminhoDoBackup}><Icone nome="backup" />Backup</a>
       </nav>
-      <a className="perfil-inicio" href={caminhoDaSteam}>
-        <span className="icone-perfil-inicio"><Icone nome="steam" /></span>
-        <span><strong>Steam</strong><small>Gerenciar integração</small></span>
-        <Icone nome="avancar" />
-      </a>
+      <PerfilDoJogador />
     </aside>
   );
 }
