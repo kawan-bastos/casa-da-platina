@@ -1,5 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[cfg(windows)]
+mod area_de_notificacao;
 mod catalogo_online;
 mod comandos_de_backup;
 mod inicializacao_windows;
@@ -309,6 +311,20 @@ fn abrir_endereco_no_navegador(_: &str) -> Result<(), &'static str> {
     Err("A abertura de links pelo aplicativo está disponível no Windows.")
 }
 
+#[tauri::command]
+fn recolher_para_area_de_notificacao(janela: tauri::WebviewWindow) -> Result<(), &'static str> {
+    #[cfg(windows)]
+    {
+        area_de_notificacao::recolher(&janela)
+            .map_err(|_| "Não foi possível recolher o aplicativo para a área de notificação.")
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = janela;
+        Err("A área de notificação está disponível no Windows.")
+    }
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -322,6 +338,7 @@ fn main() {
             instalar_pacote,
             atualizar_pacote,
             remover_pacote,
+            recolher_para_area_de_notificacao,
             abrir_guia_no_navegador,
             abrir_repositorio_no_navegador,
             inicializacao_windows::ler_inicializacao_windows,

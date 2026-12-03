@@ -87,7 +87,7 @@ export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimiza
           <span>
             <span id="rotulo-minimizar-ao-fechar">Minimizar ao fechar</span>
             <small id="descricao-minimizar-ao-fechar">
-              {aplicativoNativo ? 'O botão de fechar recolhe a janela para a barra de tarefas.' : 'Disponível no aplicativo para Windows.'}
+              {aplicativoNativo ? 'Ao fechar, o app continua em segundo plano na área de notificação do Windows.' : 'Disponível no aplicativo para Windows.'}
             </small>
           </span>
           <input className="interruptor-geral" type="checkbox" role="switch"

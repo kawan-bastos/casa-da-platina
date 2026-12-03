@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { isTauri } from '@tauri-apps/api/core';
+import { invoke, isTauri } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Icone } from './inicio';
 import { useTamanhoDaJanela } from './tamanho-da-janela';
@@ -54,7 +54,7 @@ export function ControlesDaJanela({ lembrarTamanho, minimizarAoFechar }: {
 
   const rotulo = estado.telaCheia ? 'Sair da tela cheia' : estado.maximizada ? 'Restaurar janela' : 'Maximizar janela';
   const simbolo = estado.telaCheia || estado.maximizada ? 'restaurarJanela' : 'maximizarJanela';
-  const rotuloAoFechar = minimizarAoFechar ? 'Minimizar ao fechar' : 'Fechar janela';
+  const rotuloAoFechar = minimizarAoFechar ? 'Recolher para a área de notificação' : 'Fechar janela';
 
   return (
     <>
@@ -71,7 +71,7 @@ export function ControlesDaJanela({ lembrarTamanho, minimizarAoFechar }: {
             else await janela.toggleMaximize();
           })}><Icone nome={simbolo} /></button>
         <button className="fechar-janela" type="button" title={rotuloAoFechar} aria-label={rotuloAoFechar}
-          onClick={() => void executar(() => minimizarAoFechar ? janela.minimize() : janela.close())}>
+          onClick={() => void executar(() => minimizarAoFechar ? invoke('recolher_para_area_de_notificacao') : janela.close())}>
           <Icone nome="fecharJanela" />
         </button>
       </div>}

@@ -77,7 +77,7 @@ A escolha em **Configurações → Geral → Página de abertura** é salva no p
 
 **Lembrar tamanho da janela** guarda nesse mesmo perfil as dimensões em modo normal. Ao reabrir, o tamanho é ajustado à área útil do monitor atual. Desativar a opção apaga a medida salva. Essa preferência fica fora do backup de progresso.
 
-**Minimizar ao fechar** começa desligado e fica salvo no perfil deste dispositivo, fora do backup de progresso. Com a opção ativa, o botão de fechar na barra superior recolhe a janela para a barra de tarefas. **Sair do aplicativo**, em **Configurações → Geral**, encerra o processo.
+**Minimizar ao fechar** começa desligado e fica salvo no perfil deste dispositivo, fora do backup de progresso. Com a opção ativa, o botão de fechar na barra superior recolhe a janela para a área de notificação do Windows. Clique no ícone da Casa da Platina para reabrir a janela. **Sair do aplicativo** encerra o processo e está disponível em **Configurações → Geral** e no menu do ícone.
 
 **Lembrar filtros** começa desligado. A preferência guarda no dispositivo a plataforma do Catálogo e, separadamente, os filtros, a ordem e os itens por página dos Guias. Ao reiniciar, cada lista abre na primeira página com a busca vazia. Um link com busca explícita continua abrindo o termo do link. Desligar a opção apaga os filtros salvos. Esses dados ficam fora do backup de progresso.
 
