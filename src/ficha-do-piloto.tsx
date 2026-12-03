@@ -107,8 +107,8 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           {secao === 'geral' && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length} />}
           {secao === 'guia' && (pacoteInstalado || (
             <>
-              <IndiceDoGuia parteAtiva={parteAtiva} origem={origem} compacto />
-              <GuiaDoPiloto destino={destinoPublicado} progresso={progressoGuia} />
+              <GuiaDoPiloto destino={destinoPublicado} progresso={progressoGuia}
+                indiceCompacto={<IndiceDoGuia parteAtiva={parteAtiva} origem={origem} compacto />} />
               {temPacote && <p><a className="ligacao-inicio" href={caminhoDoPacote}>Ver pacote instalado</a></p>}
             </>
           ))}

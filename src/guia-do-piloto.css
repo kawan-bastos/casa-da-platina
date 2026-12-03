@@ -7,7 +7,7 @@
   gap: 0.65rem 1rem;
 }
 
-.cabecalho-guia-publicado { padding-bottom: 0.85rem; border-bottom: 1px solid var(--borda); }
+.cabecalho-guia-publicado { padding-bottom: 1rem; }
 .cabecalho-guia-publicado p,
 .secao-guia-publicado p,
 .guia-publicado .disponibilidade-capitulo { color: var(--texto-inicio); }
@@ -29,14 +29,27 @@
 .guia-publicado :is(h2, h3, h4)[tabindex] { scroll-margin-top: 1rem; }
 .guia-publicado > .aviso { margin-block: 0.75rem 0; }
 .guia-publicado > .aviso .botao { margin-top: 0.5rem; }
-.secao-guia-publicado { padding-block: 0.9rem; border-bottom: 1px solid var(--borda); }
-.secao-guia-publicado h3 { margin-bottom: 0.65rem; font-size: 1.1rem; }
+.secao-guia-publicado + .secao-guia-publicado { border-top: 1px solid var(--borda); }
+.secao-guia-publicado { padding-block: 1.6rem; }
+.secao-guia-publicado h3 { margin-bottom: 0.9rem; font-size: 1.2rem; }
+.secao-guia-publicado p, .avisos-guia-publicado li { max-inline-size: 72ch; line-height: 1.65; }
 .secao-guia-publicado h3 svg, .cabecalho-guia-publicado h2 svg, .indice-guia-publicado h2 svg { color: #bde5ff; }
 
-.avisos-guia-publicado { padding-inline-start: 1.25rem; margin: 0; color: #dce8f1; line-height: 1.55; }
-.avisos-guia-publicado li + li { margin-top: 0.4rem; }
+.preparacao-guia-publicado {
+  margin-bottom: 0.65rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #345a70;
+  border-inline-start: 3px solid var(--ciano-inicio);
+  border-radius: 0.75rem;
+  background: #152b3a;
+}
+.preparacao-guia-publicado h3 svg { color: var(--ciano-inicio); }
+.avisos-de-preparacao { display: grid; gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+.preparacao-guia-publicado .avisos-de-preparacao p { margin-top: 0.2rem; color: #e2edf4; }
+.avisos-guia-publicado { padding-inline-start: 1.25rem; margin: 0; color: #dce8f1; }
+.avisos-guia-publicado li + li { margin-top: 0.65rem; }
 
-.capitulos-guia-publicado { display: grid; gap: 0.45rem; }
+.capitulos-guia-publicado { display: grid; gap: 0.65rem; }
 .capitulos-guia-publicado details {
   border: 1px solid var(--borda);
   border-radius: 0.65rem;
@@ -48,8 +61,8 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 2.75rem;
-  padding: 0.4rem 0.85rem;
+  min-height: 3rem;
+  padding: 0.55rem 0.9rem;
   border-radius: 0.55rem;
   color: #f0f6fc;
   font-weight: 650;
@@ -81,7 +94,18 @@
 }
 
 .capitulos-guia-publicado details[open] summary span { border-color: #60c2e8; }
-.conteudo-capitulo-publicado { display: grid; gap: 0.6rem; padding: 0.85rem 1rem; }
+.conteudo-capitulo-publicado { display: grid; gap: 0.75rem; padding: clamp(0.75rem, 2vw, 1.25rem); }
+.checklist-publicado {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(0.6rem, 1.6vw, 1rem);
+  padding-inline-start: clamp(0.55rem, 1.2vw, 0.9rem);
+  border-inline-start: 2px solid #54b6d5;
+}
+.icone-checklist-publicado { align-self: start; display: grid; place-items: center; color: #d6eeff; }
+.icone-checklist-publicado svg { width: 1.85rem; height: 1.85rem; }
+.conteudo-checklist-publicado { display: grid; gap: 0.8rem; }
+.cabecalho-checklist-publicado h4 { font-size: 1.1rem; line-height: 1.35; }
 .disponibilidade-capitulo { font-size: 0.82rem; }
 .guia-publicado .detalhe-com-spoiler {
   margin: 0;
@@ -89,7 +113,54 @@
   border-left: 2px solid #4c98bc;
   background: #12232f;
 }
-.guia-publicado input[type='checkbox'] { accent-color: var(--ciano-inicio); }
+.checklist-publicado .lista-do-guia {
+  padding: 0.15rem 0.8rem 0.2rem;
+  border-color: #355568;
+  border-radius: 0.55rem;
+  background: #0b1822;
+}
+.checklist-publicado .lista-do-guia legend { font-weight: 600; }
+.checklist-publicado .lista-do-guia > div + div { border-top: 1px solid var(--borda); }
+.checklist-publicado .marcacao-guia {
+  align-items: center;
+  gap: 0.8rem;
+  min-block-size: 2.85rem;
+  padding: 0.55rem 0.25rem;
+  color: #eff7fc;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.checklist-publicado .marcacao-guia:hover { background: #152a38; }
+.checklist-publicado .marcacao-guia input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  border: 1.5px solid #a8bdcc;
+  border-radius: 0.27rem;
+  background: #0b1923;
+  color: var(--ciano-inicio);
+  cursor: inherit;
+}
+.checklist-publicado .marcacao-guia input:checked {
+  border-color: currentColor;
+  background: #0c2b3b;
+}
+.checklist-publicado .marcacao-guia input:checked::before {
+  width: 0.4rem;
+  height: 0.64rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.07rem) rotate(45deg);
+  content: '';
+}
+
+@media (forced-colors: active) {
+  .checklist-publicado .marcacao-guia input { appearance: auto; display: block; }
+  .checklist-publicado .marcacao-guia input:checked::before { content: none; }
+}
 
 .expansoes-guia-publicado { margin-block: 0.55rem 0; }
 .expansoes-guia-publicado > div {
@@ -102,7 +173,7 @@
 }
 
 .expansoes-guia-publicado dd { margin: 0; color: var(--texto-inicio); font-size: 0.9rem; }
-.fontes-guia-publicado { display: grid; gap: 0.55rem; margin-block: 0.65rem 0; padding: 0; list-style: none; }
+.fontes-guia-publicado { display: grid; gap: 0.8rem; margin-block: 0.75rem 0; padding: 0; list-style: none; }
 .fontes-guia-publicado p { font-size: 0.875rem; }
 
 .indice-guia-publicado.painel { padding: 1rem; background: #101e28; }
@@ -130,7 +201,7 @@
 
 @media (max-width: 62rem) {
   .lateral-ficha .indice-guia-publicado { display: none; }
-  .indice-guia-compacto { display: block; margin-bottom: 0.9rem; }
+  .indice-guia-compacto { display: block; margin-block: 1rem 0.4rem; }
   .indice-guia-compacto ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
   .indice-guia-compacto li + li { border: 0; }
   .indice-guia-compacto a { border-inline-start: 0; border-bottom: 2px solid transparent; border-radius: 0.35rem 0.35rem 0 0; }

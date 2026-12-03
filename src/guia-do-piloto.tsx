@@ -67,14 +67,16 @@ function SecaoDoGuia({ parte, children }: { parte: ParteDoGuia; children: ReactN
   const { rotulo, icone } = partesDoGuia.find(({ identificador }) => identificador === parte)!;
   const id = idDaParte(parte);
   return (
-    <section className="secao-guia-publicado" aria-labelledby={id}>
+    <section className={parte === 'preparacao' ? 'secao-guia-publicado preparacao-guia-publicado' : 'secao-guia-publicado'} aria-labelledby={id}>
       <h3 id={id} tabIndex={-1}><Icone nome={icone} /> {rotulo}</h3>
       {children}
     </section>
   );
 }
 
-export function GuiaDoPiloto({ destino, progresso }: { destino?: DestinoDoJogo; progresso: ControleDoProgresso }) {
+export function GuiaDoPiloto({ destino, progresso, indiceCompacto }: {
+  destino?: DestinoDoJogo; progresso: ControleDoProgresso; indiceCompacto: ReactNode;
+}) {
   const { estado, gravando, aviso, recarregar, salvar } = progresso;
   const salvo = estado.estado === 'pronto' ? estado.progresso : undefined;
   const etapaSalva = salvo?.etapa_atual === etapaPublicada.identificador;
@@ -99,19 +101,26 @@ export function GuiaDoPiloto({ destino, progresso }: { destino?: DestinoDoJogo; 
         {salvo && <SeletorDeSpoilers modo={salvo.modo_spoilers} gravando={gravando}
           aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
       </header>
+      <SecaoDoGuia parte="preparacao">
+        <ul className="avisos-de-preparacao">
+          <li>
+            <strong>Dificuldade</strong>
+            <p>Para <em>Seguiu o Caminho</em>, comece em <strong>Marcha da Morte!</strong> e mantenha a dificuldade até o fim da campanha. Para <em>Superou o Desafio</em>, Sangue e Glória! também atende ao requisito.</p>
+          </li>
+          <li>
+            <strong>Perdíveis</strong>
+            <p>Guarde um save manual antes de torneios de Gwent e de avisos de avanço da história. Resolva os convites a aliados e as partidas disponíveis em missões antes de avançar.</p>
+          </li>
+        </ul>
+      </SecaoDoGuia>
+
+      {indiceCompacto}
       {estado.estado === 'carregando' && <p role="status">Carregando progresso local…</p>}
       {estado.estado === 'erro' && <div className="aviso aviso-erro" role="alert">
         <p>{estado.mensagem}</p>
         <button className="botao botao-secundario" type="button" onClick={() => { focarNoGuia(tituloDoGuia); recarregar(); }}>Tentar novamente</button>
       </div>}
       {aviso?.origem === 'roteiro' && <p className="aviso aviso-erro" role="alert">{aviso.mensagem}</p>}
-
-      <SecaoDoGuia parte="preparacao">
-        <ul className="avisos-guia-publicado">
-          <li><strong>Dificuldade</strong> · Para <em>Seguiu o Caminho</em>, comece em <strong>Marcha da Morte!</strong> e mantenha a dificuldade até o fim da campanha. Para <em>Superou o Desafio</em>, Sangue e Glória! também atende ao requisito.</li>
-          <li><strong>Perdíveis</strong> · Guarde um save manual antes de torneios de Gwent e de avisos de avanço da história. Resolva os convites a aliados e as partidas disponíveis em missões antes de avançar.</li>
-        </ul>
-      </SecaoDoGuia>
 
       <SecaoDoGuia parte="roteiro">
         <div className="capitulos-guia-publicado">
@@ -125,26 +134,31 @@ export function GuiaDoPiloto({ destino, progresso }: { destino?: DestinoDoJogo; 
           <details name="capitulos-do-piloto" open>
             <summary><span aria-hidden="true">2</span> Campanha e perdíveis</summary>
             <div className="conteudo-capitulo-publicado">
-              <div className="cabecalho-checklist-publicado">
-                <div>
-                  <h4 id={tituloDaEtapaPublicada} tabIndex={-1}>{etapaPublicada.titulo}</h4>
-                  <p className="disponibilidade-capitulo">Checklist publicado</p>
+              <div className="checklist-publicado">
+                <span className="icone-checklist-publicado"><Icone nome="cartas" /></span>
+                <div className="conteudo-checklist-publicado">
+                  <div className="cabecalho-checklist-publicado">
+                    <div>
+                      <h4 id={tituloDaEtapaPublicada} tabIndex={-1}>{etapaPublicada.titulo}</h4>
+                      <p className="disponibilidade-capitulo">Checklist de coleta</p>
+                    </div>
+                    {salvo && (etapaSalva ? <span className="etapa-atual">Etapa salva</span> : (
+                      <button className="botao botao-secundario" type="button" aria-disabled={gravando || undefined}
+                        onClick={async (evento) => {
+                          const botao = evento.currentTarget;
+                          const gravou = await salvar({ tipo: 'etapa_atual', identificador: etapaPublicada.identificador }, 'roteiro');
+                          if (gravou && (document.activeElement === botao || document.activeElement === document.body)) focarNoGuia(tituloDaEtapaPublicada);
+                        }}>Salvar como etapa atual</button>
+                    ))}
+                  </div>
+                  <p>{etapaPublicada.texto}</p>
+                  {detalheDaCarta && <p className="detalhe-com-spoiler"><strong>Localização da carta</strong>{detalheDaCarta}</p>}
+                  {salvo && <ListasDeVerificacao listas={listasDaEtapa} controles={{
+                    itens: new Set(salvo.itens_concluidos), gravando, aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),
+                    textoDoSpoiler: consultarSpoiler,
+                  }} />}
                 </div>
-                {salvo && (etapaSalva ? <span className="etapa-atual">Etapa salva</span> : (
-                  <button className="botao botao-secundario" type="button" aria-disabled={gravando || undefined}
-                    onClick={async (evento) => {
-                      const botao = evento.currentTarget;
-                      const gravou = await salvar({ tipo: 'etapa_atual', identificador: etapaPublicada.identificador }, 'roteiro');
-                      if (gravou && (document.activeElement === botao || document.activeElement === document.body)) focarNoGuia(tituloDaEtapaPublicada);
-                    }}>Salvar como etapa atual</button>
-                ))}
               </div>
-              <p>{etapaPublicada.texto}</p>
-              {detalheDaCarta && <p className="detalhe-com-spoiler"><strong>Localização da carta</strong>{detalheDaCarta}</p>}
-              {salvo && <ListasDeVerificacao listas={listasDaEtapa} controles={{
-                itens: new Set(salvo.itens_concluidos), gravando, aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),
-                textoDoSpoiler: consultarSpoiler,
-              }} />}
             </div>
           </details>
           <details name="capitulos-do-piloto">
