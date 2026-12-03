@@ -2,6 +2,7 @@ import { useEffect, type ReactNode, type RefObject } from 'react';
 import { BackupERecuperacao } from './backup-e-recuperacao';
 import { caminhoDasConfiguracoes } from './destinos-do-inicio';
 import { Icone } from './inicio';
+import { caminhoDaSteam } from './integracao-steam';
 import './configuracoes.css';
 
 const categorias = [
@@ -9,6 +10,7 @@ const categorias = [
   { identificador: 'aparencia', titulo: 'Aparência', icone: 'aparencia' },
   { identificador: 'desempenho', titulo: 'Desempenho', icone: 'desempenho' },
   { identificador: 'acessibilidade', titulo: 'Acessibilidade', icone: 'acessibilidade' },
+  { identificador: 'atualizacoes', titulo: 'Atualizações', icone: 'atualizacoes' },
   { identificador: 'backup', titulo: 'Backup e recuperação', icone: 'recuperacao' },
   { identificador: 'armazenamento', titulo: 'Armazenamento', icone: 'armazenamento' },
 ] as const;
@@ -64,6 +66,14 @@ export function Configuracoes({ categoria, titulo, armazenamento, aoRestaurar }:
           <h2 id="titulo-da-categoria" ref={titulo} tabIndex={-1}>{selecionada.titulo}</h2>
           {categoria === 'backup' ? <BackupERecuperacao aoRestaurar={aoRestaurar} />
             : categoria === 'armazenamento' ? armazenamento
+            : categoria === 'atualizacoes' ? (
+              <>
+                <p>A atualização automática do aplicativo está em planejamento.</p>
+                <a className="ligacao-inicio" href={caminhoDaSteam}>
+                  Configurar atualizações de conquistas da Steam <Icone nome="avancar" />
+                </a>
+              </>
+            )
             : <p>{descricoesEmPreparacao[categoria]}</p>}
         </section>
       </div>
