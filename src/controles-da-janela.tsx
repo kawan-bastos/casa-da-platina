@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Icone } from './inicio';
+import { Notificacoes } from './notificacoes';
 import { useTamanhoDaJanela } from './tamanho-da-janela';
 import './controles-da-janela.css';
 
@@ -59,9 +60,7 @@ export function ControlesDaJanela({ lembrarTamanho, minimizarAoFechar }: {
   return (
     <>
       <span className="arrastar-janela" data-tauri-drag-region={janela && !estado.telaCheia ? true : undefined} aria-hidden="true" />
-      <button className="botao-de-notificacoes" type="button" title="Notificações" aria-label="Notificações" disabled>
-        <Icone nome="sino" />
-      </button>
+      <Notificacoes />
       {janela && <div className="controles-da-janela" role="group" aria-label="Controles da janela">
         <button type="button" title="Minimizar janela" aria-label="Minimizar janela"
           onClick={() => void executar(() => janela.minimize())}><Icone nome="minimizarJanela" /></button>

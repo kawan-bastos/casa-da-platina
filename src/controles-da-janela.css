@@ -17,17 +17,6 @@ html {
   background: transparent;
 }
 
-.botao-de-notificacoes { position: relative; border-radius: 0.45rem; }
-.botao-de-notificacoes::after {
-  position: absolute;
-  inset: 0.52rem 0.67rem auto auto;
-  width: 0.43rem;
-  height: 0.43rem;
-  border-radius: 50%;
-  background: #15bdf5;
-  box-shadow: 0 0 0 2px #0a141d;
-  content: '';
-}
 .barra-inicio .botao-de-notificacoes svg { width: 1.45rem; height: 1.45rem; }
 
 .controles-da-janela {
@@ -58,5 +47,4 @@ html {
 @media (max-width: 41rem) {
   .arrastar-janela { min-width: 0.85rem; }
   .botao-de-notificacoes, .controles-da-janela button { width: 2.25rem; }
-  .botao-de-notificacoes::after { inset-inline-end: 0.4rem; }
 }
