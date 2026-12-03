@@ -256,6 +256,53 @@ async fn desvincular_steam(aplicativo: AppHandle) -> Result<(), ErroSteam> {
     .await
 }
 
+#[tauri::command]
+fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
+    let url = url::Url::parse(endereco).map_err(|_| "Endereço do guia inválido.")?;
+    if url.scheme() != "https"
+        || !matches!(
+            url.host_str(),
+            Some("www.powerpyx.com" | "www.playstationtrophies.org")
+        )
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.port().is_some()
+    {
+        return Err("Endereço do guia inválido.");
+    }
+    abrir_endereco_do_guia(&url)
+}
+
+#[cfg(windows)]
+fn abrir_endereco_do_guia(url: &url::Url) -> Result<(), &'static str> {
+    use std::ptr::null;
+    use windows_sys::Win32::UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL};
+
+    let operacao = [b'o' as u16, b'p' as u16, b'e' as u16, b'n' as u16, 0];
+    let endereco: Vec<u16> = url.as_str().encode_utf16().chain([0]).collect();
+    // Os buffers UTF-16 permanecem válidos até a chamada retornar.
+    let resultado = unsafe {
+        ShellExecuteW(
+            std::ptr::null_mut(),
+            operacao.as_ptr(),
+            endereco.as_ptr(),
+            null(),
+            null(),
+            SW_SHOWNORMAL,
+        )
+    };
+    if resultado as usize > 32 {
+        Ok(())
+    } else {
+        Err("Não foi possível abrir o navegador.")
+    }
+}
+
+#[cfg(not(windows))]
+fn abrir_endereco_do_guia(_: &url::Url) -> Result<(), &'static str> {
+    Err("A abertura de guias pelo aplicativo está disponível no Windows.")
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -269,6 +316,7 @@ fn main() {
             instalar_pacote,
             atualizar_pacote,
             remover_pacote,
+            abrir_guia_no_navegador,
             ler_imagem_de_mapa,
             ler_progresso,
             ler_progresso_dos_jogos,

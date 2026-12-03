@@ -1,4 +1,5 @@
-import { useMemo, useRef, useSyncExternalStore, type RefObject } from 'react';
+import { invoke, isTauri } from '@tauri-apps/api/core';
+import { useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { comparacoesComunitarias, type ComparacaoComunitaria } from './comparacoes-de-platina';
@@ -24,7 +25,7 @@ type FichaDaComparacao = {
   plataformas: string[];
   comentario: string;
   perdiveis: boolean | null;
-  capa?: string | null;
+  arte?: string | null;
   pacote?: PacoteComGuia;
   comparacao?: ComparacaoComunitaria;
 };
@@ -70,14 +71,14 @@ function tituloParaComparar(titulo: string) {
 }
 
 function prepararComparacoes(guias: PacoteComGuia[], jogos: readonly JogoOnline[]): FichaDaComparacao[] {
-  const capaDoPiloto = jogos.find(temConquistasSteam)?.id_capa;
+  const arteDoPiloto = jogos.find(temConquistasSteam)?.id_arte;
   const comunitarias = comparacoesComunitarias.map((comparacao) => ({
     identificador: `comunitaria:${comparacao.slug}`,
     titulo: comparacao.titulo,
     plataformas: ['PlayStation 4'],
     comentario: comparacao.comentario,
     perdiveis: comparacao.perdiveis,
-    capa: jogos.find((jogo) => jogo.slug === comparacao.slug)?.id_capa,
+    arte: jogos.find((jogo) => jogo.slug === comparacao.slug)?.id_arte,
     comparacao,
   }));
   const locais = guias.map((pacote) => {
@@ -90,7 +91,7 @@ function prepararComparacoes(guias: PacoteComGuia[], jogos: readonly JogoOnline[
       plataformas: jogo.plataformas,
       comentario: publicado ? '100% das conquistas na Steam. O guia já cobre a carta de Gwent de Zoltan Chivay.' : jogo.descricao,
       perdiveis: publicado || alertaDePerdivel ? true : null,
-      capa: publicado ? capaDoPiloto : jogos.find((entrada) => tituloParaComparar(entrada.titulo) === tituloParaComparar(jogo.titulo))?.id_capa,
+      arte: publicado ? arteDoPiloto : jogos.find((entrada) => tituloParaComparar(entrada.titulo) === tituloParaComparar(jogo.titulo))?.id_arte,
       pacote,
     };
   });
@@ -112,17 +113,12 @@ function naFaixa(estimativa: ComparacaoComunitaria['dificuldade'] | undefined, f
   return estimativa.minimo <= faixa.maximo && limite >= faixa.minimo;
 }
 
-function CapaDoGuia({ ficha }: { ficha: FichaDaComparacao }) {
-  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: ficha.capa });
+function ArteDoGuia({ ficha }: { ficha: FichaDaComparacao }) {
+  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: ficha.arte, panoramica: true });
   const classeLocal = classeDaCapa(ficha.identificador);
   return (
-    <div className={`capa-do-guia ${classeLocal}`} aria-hidden="true">
-      {url ? (
-        <>
-          <img className="fundo-da-capa-do-guia" src={url} alt="" decoding="async" />
-          <img className="imagem-da-capa-do-guia" src={url} alt="" decoding="async" onError={indicarFalha} />
-        </>
-      ) : !classeLocal && <Icone nome="trofeu" />}
+    <div className={`arte-do-guia ${classeLocal}`} data-jogo={ficha.comparacao?.slug} aria-hidden="true">
+      {url ? <img src={url} alt="" decoding="async" onError={indicarFalha} /> : !classeLocal && <Icone nome="trofeu" />}
     </div>
   );
 }
@@ -133,10 +129,20 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?
   const fonte = comparacao?.fonte;
   const retomar = situacao === 'em-andamento';
   const plataforma = pacote === guiaPublicado ? 'PC · Steam' : plataformas.map((nome) => nome.trim()).join(' · ');
+  const [erroAoAbrirFonte, definirErroAoAbrirFonte] = useState(false);
+
+  function abrirFonte(evento: MouseEvent<HTMLAnchorElement>) {
+    if (!isTauri() || (evento.type === 'auxclick' && evento.button !== 1)) return;
+    evento.preventDefault();
+    definirErroAoAbrirFonte(false);
+    void invoke('abrir_guia_no_navegador', { endereco: evento.currentTarget.href })
+      .catch(() => definirErroAoAbrirFonte(true));
+  }
+
   return (
     <li>
       <article className="cartao-guia" aria-labelledby={`guia-${ficha.identificador}`}>
-        <CapaDoGuia ficha={ficha} />
+        <ArteDoGuia ficha={ficha} />
         <div className="corpo-do-cartao-guia">
           <h3 id={`guia-${ficha.identificador}`}>{titulo}</h3>
           <p className="plataformas-do-guia">
@@ -152,12 +158,15 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?
             </dd></div>
           </dl>
           <p className="descricao-do-guia">{comentario}</p>
-          <footer className="acoes-do-guia">
+          <footer className={`acoes-do-guia${fonte ? ' acoes-do-guia-com-fonte' : ''}`}>
             {fonte && <a className="botao botao-guia" href={fonte.url} target="_blank" rel="noopener noreferrer"
-              aria-label={`Abrir guia externo de ${titulo} em ${fonte.nome} (outra janela)`}>
+              onClick={abrirFonte} onAuxClick={abrirFonte}
+              aria-label={`Abrir guia externo de ${titulo} no navegador`}>
               Abrir guia externo <Icone nome="avancar" />
             </a>}
-            {fonte && <small>Fonte: {fonte.nome}</small>}
+            {fonte && <small>Fonte: <a className="fonte-do-guia" href={fonte.url} target="_blank" rel="noopener noreferrer"
+              onClick={abrirFonte} onAuxClick={abrirFonte} aria-label={`Fonte de ${titulo}, ${fonte.nome} (abre no navegador)`}>{fonte.nome}</a></small>}
+            {erroAoAbrirFonte && <p className="erro-fonte-do-guia" role="alert">Não foi possível abrir o navegador.</p>}
             {jogo && (retomar
               ? <LinkDeRetomada href={caminhoDaFicha(jogo, { secao: 'roteiro' }, 'guias')} aria-label={`Retomar guia de ${titulo}`} />
               : <a className="botao botao-guia" href={caminhoDaFicha(jogo, destinoParaAbrirGuia(jogo), 'guias')}
@@ -177,7 +186,7 @@ function FaixaDeRetomada({ jornada, ficha }: { jornada: Jornada; ficha: FichaDaC
   const contagem = `${objetivos.marcados} de ${objetivos.total} ${checklist}`;
   return (
     <section className="faixa-de-retomada-guia" aria-labelledby="titulo-retomada-guias">
-      <CapaDoGuia ficha={ficha} />
+      <ArteDoGuia ficha={ficha} />
       <div className="texto-da-faixa-guia">
         <h2 id="titulo-retomada-guias">Continue de onde parou</h2>
         <p className="jogo-da-faixa-guia">{pacote.jogo.titulo}</p>
@@ -338,9 +347,9 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
             : encontrados.length ? `Exibindo ${inicioDaPagina + 1}–${fimDaPagina} de ${encontrados.length}` : '0 resultados'}</p>
         </div>
         {conectado && selecao.erro != null && (
-          <p className="aviso-capas-dos-guias" role="status">
-            Capas do catálogo indisponíveis.{' '}
-            <button className="ligacao-inicio" type="button" onClick={() => void selecao.tentarNovamente()}>Recarregar capas</button>
+          <p className="aviso-artes-dos-guias" role="status">
+            Artes do catálogo indisponíveis.{' '}
+            <button className="ligacao-inicio" type="button" onClick={() => void selecao.tentarNovamente()}>Recarregar artes</button>
           </p>
         )}
 
