@@ -94,7 +94,7 @@
 
 .grupo-de-preferencias-gerais .aviso { margin-block-start: 0.75rem; }
 
-.preferencia-geral.preferencia-de-inicializacao { grid-template-columns: minmax(0, 1fr) auto; }
+.preferencia-geral:has(> .interruptor-geral) { grid-template-columns: minmax(0, 1fr) auto; }
 .preferencia-geral small {
   display: block;
   margin-block-start: 0.15rem;

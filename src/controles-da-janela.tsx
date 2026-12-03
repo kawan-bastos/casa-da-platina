@@ -2,14 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { isTauri } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Icone } from './inicio';
+import { useTamanhoDaJanela } from './tamanho-da-janela';
 import './controles-da-janela.css';
 
 const janela = isTauri() ? getCurrentWindow() : null;
 
-export function ControlesDaJanela() {
+export function ControlesDaJanela({ lembrarTamanho }: { lembrarTamanho: boolean }) {
   const [estado, definirEstado] = useState({ maximizada: false, telaCheia: false });
   const [erro, definirErro] = useState(false);
   const ultimaConsulta = useRef(0);
+  const erroAoLembrarTamanho = useTamanhoDaJanela(janela, lembrarTamanho);
 
   const consultarEstado = useCallback(async () => {
     if (!janela) return;
@@ -67,7 +69,11 @@ export function ControlesDaJanela() {
         <button className="fechar-janela" type="button" title="Fechar janela" aria-label="Fechar janela"
           onClick={() => void executar(() => janela.close())}><Icone nome="fecharJanela" /></button>
       </div>}
-      {erro && <p className="erro-controles-da-janela" role="status">Não foi possível controlar a janela.</p>}
+      {(erro || erroAoLembrarTamanho) && (
+        <p className="erro-controles-da-janela" role="status">
+          {erro ? 'Não foi possível controlar a janela.' : 'Não foi possível lembrar o tamanho da janela.'}
+        </p>
+      )}
     </>
   );
 }

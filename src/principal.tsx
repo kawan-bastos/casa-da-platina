@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useRef, useState, type ChangeEvent, type ReactNo
 import { createRoot } from 'react-dom/client';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import { CatalogoOnline, PaginaDoJogoOnline } from './catalogo-online';
+import { ConfiguracoesGerais } from './configuracoes-gerais';
 import { caminhoDaCategoria, categoriaNoCaminho, Configuracoes } from './configuracoes';
 import { useDefinicoesSteam } from './conquistas-steam';
 import { ControlesDaJanela } from './controles-da-janela';
@@ -19,7 +20,7 @@ import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao
 import { mensagemDeErro } from './mensagem-de-erro';
 import { MeuProgresso } from './meu-progresso';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
-import { lerPaginaDeAbertura } from './preferencias-gerais';
+import { lerPaginaDeAbertura, lerPreferenciaDoTamanho, salvarPreferenciaDoTamanho } from './preferencias-gerais';
 import { SaibaMais } from './saiba-mais';
 import './estilos.css';
 
@@ -40,6 +41,7 @@ function jogoDaPagina(caminho: string) {
 function Aplicativo() {
   const [catalogo, definirCatalogo] = useState<EstadoCatalogo>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
+  const [lembrarTamanho, definirLembrarTamanho] = useState(() => Boolean(lerPreferenciaDoTamanho()));
   const [caminho, definirCaminho] = useState(() => window.location.hash);
   const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
   const paginaGuias = caminho === caminhoDosGuias;
@@ -293,6 +295,10 @@ function Aplicativo() {
   } else if (categoriaDasConfiguracoes) {
     conteudoPrincipal = (
       <Configuracoes categoria={categoriaDasConfiguracoes} titulo={tituloPagina}
+        geral={<ConfiguracoesGerais lembrarTamanho={lembrarTamanho} aoMudarLembranca={(lembrar) => {
+          salvarPreferenciaDoTamanho(lembrar);
+          definirLembrarTamanho(lembrar);
+        }} />}
         aoRestaurar={() => definirGeracaoDoProgresso((atual) => atual + 1)}
         armazenamento={(
           <section className="painel pacotes-locais-configuracoes" aria-labelledby="titulo-pacotes-locais">
@@ -378,7 +384,7 @@ function Aplicativo() {
     <>
       <div className={comNavegacaoLateral ? 'estrutura-inicio' : undefined}>
         <BarraDeNavegacao caminhoDeVolta={paginaDoCatalogo ? caminhoDeVolta : undefined}>
-          <ControlesDaJanela />
+          <ControlesDaJanela lembrarTamanho={lembrarTamanho} />
         </BarraDeNavegacao>
         {comNavegacaoLateral ? (
           <NavegacaoDoInicio caminhoAtivo={caminhoAtivoNaLateral} aoPular={() => areaPrincipal.current?.focus()} />

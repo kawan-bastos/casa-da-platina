@@ -1,6 +1,9 @@
 import { caminhoDoCatalogo, caminhoDoInicio, caminhoDoMeuProgresso, caminhoDosGuias } from './destinos-do-inicio';
 
 const chaveDaPaginaDeAbertura = 'casa-da-platina:pagina-de-abertura';
+const chaveDoTamanhoDaJanela = 'casa-da-platina:tamanho-da-janela';
+
+export type TamanhoDaJanela = { largura: number; altura: number };
 
 export const paginasDeAbertura = [
   { identificador: 'inicio', titulo: 'Início', caminho: caminhoDoInicio },
@@ -20,4 +23,23 @@ export function lerPaginaDeAbertura() {
 
 export function salvarPaginaDeAbertura(identificador: (typeof paginasDeAbertura)[number]['identificador']) {
   localStorage.setItem(chaveDaPaginaDeAbertura, identificador);
+}
+
+export function lerPreferenciaDoTamanho() {
+  try {
+    const dados: { ativada?: unknown; tamanho?: Partial<TamanhoDaJanela> } | null =
+      JSON.parse(localStorage.getItem(chaveDoTamanhoDaJanela) ?? 'null');
+    if (dados?.ativada !== true) return null;
+    const { largura, altura } = dados.tamanho ?? {};
+    const tamanho = typeof largura === 'number' && Number.isFinite(largura) && largura > 0
+      && typeof altura === 'number' && Number.isFinite(altura) && altura > 0 ? { largura, altura } : null;
+    return { tamanho };
+  } catch {
+    return null;
+  }
+}
+
+export function salvarPreferenciaDoTamanho(ativa: boolean, tamanho: TamanhoDaJanela | null = null) {
+  if (ativa) localStorage.setItem(chaveDoTamanhoDaJanela, JSON.stringify({ ativada: true, tamanho }));
+  else localStorage.removeItem(chaveDoTamanhoDaJanela);
 }

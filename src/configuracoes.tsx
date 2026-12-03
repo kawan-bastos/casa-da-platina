@@ -1,6 +1,5 @@
 import { useEffect, type ReactNode, type RefObject } from 'react';
 import { BackupERecuperacao } from './backup-e-recuperacao';
-import { ConfiguracoesGerais } from './configuracoes-gerais';
 import { caminhoDasConfiguracoes } from './destinos-do-inicio';
 import { Icone } from './inicio';
 import { caminhoDaSteam } from './integracao-steam';
@@ -37,9 +36,10 @@ const descricoesEmPreparacao = {
   acessibilidade: 'As opções de tamanho do texto e movimento da interface estão em preparação.',
 };
 
-export function Configuracoes({ categoria, titulo, armazenamento, aoRestaurar }: {
+export function Configuracoes({ categoria, titulo, geral, armazenamento, aoRestaurar }: {
   categoria: Categoria;
   titulo: RefObject<HTMLHeadingElement | null>;
+  geral: ReactNode;
   armazenamento: ReactNode;
   aoRestaurar: () => void;
 }) {
@@ -65,7 +65,7 @@ export function Configuracoes({ categoria, titulo, armazenamento, aoRestaurar }:
         <section className="categoria-das-configuracoes" aria-labelledby="titulo-da-categoria">
           <h2 id="titulo-da-categoria" ref={titulo} tabIndex={-1}>{selecionada.titulo}</h2>
           {categoria === 'backup' ? <BackupERecuperacao aoRestaurar={aoRestaurar} />
-            : categoria === 'geral' ? <ConfiguracoesGerais />
+            : categoria === 'geral' ? geral
             : categoria === 'armazenamento' ? armazenamento
             : categoria === 'atualizacoes' ? (
               <>
