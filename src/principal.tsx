@@ -8,7 +8,7 @@ import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoFiltrado,
   caminhoDoInicio, caminhoDoMeuProgresso, caminhoDoProgressoInicial, caminhoDosGuias, caminhoDosMapas, caminhoDoSobreMais,
-  destinoDoJogo, filtrosDoAtalho, linkDeVoltaDoJogo, textoDeVoltaDoJogo } from './destinos-do-inicio';
+  colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, linkDeVoltaDoJogo, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
@@ -51,7 +51,9 @@ function Aplicativo() {
   const parametrosDoJogo = new URLSearchParams(parametros);
   const paginaDoCatalogo = paginaPiloto || identificadorOnline !== undefined;
   const termoDoCaminho = buscaDoCatalogoNoCaminho(caminho);
-  const paginaCatalogo = caminho === caminhoDoCatalogo || caminho === caminhoDoCatalogoFiltrado('todos') || termoDoCaminho !== undefined;
+  const colecao = pagina === caminhoDoCatalogo ? colecaoDoCatalogoNosParametros(parametros) : undefined;
+  const colecaoAberta = colecao ?? (caminho === caminhoDoCatalogoFiltrado('todos') ? 'todos' : undefined);
+  const paginaCatalogo = caminho === caminhoDoCatalogo || colecaoAberta !== undefined || termoDoCaminho !== undefined;
   const paginaCatalogoOnline = paginaCatalogo || paginaDoCatalogo;
   const paginaConfiguracoes = caminho === caminhoDasConfiguracoes || caminho === '#/backup';
   const tituloEmManutencao = titulosEmManutencao.get(caminho);
@@ -128,7 +130,7 @@ function Aplicativo() {
       const termo = buscaDoCatalogoNoCaminho(proximoCaminho);
       if (termo !== undefined) {
         definirTextoDoCatalogo(termo);
-        const preservarPlataforma = voltarParaBusca.current;
+        const preservarPlataforma = voltarParaBusca.current || caminhoAnterior.split('?')[0] === caminhoDoCatalogo;
         definirConsulta((atual) => preservarPlataforma && atual.termo === termo ? atual : { termo, plataforma: null });
       }
       definirCaminho(proximoCaminho);
@@ -154,7 +156,7 @@ function Aplicativo() {
     if (abriuSecao) return;
     if (caminho === caminhoDoProgressoInicial) {
       document.getElementById('meu-progresso')?.focus();
-    } else if (paginaCatalogo && voltarParaBusca.current) {
+    } else if (paginaCatalogo && voltarParaBusca.current && !colecaoAberta) {
       campoBuscaCatalogo.current?.focus();
     } else if (paginaInicio) {
       if (caminho) tituloPagina.current?.focus({ preventScroll: true });
@@ -163,7 +165,7 @@ function Aplicativo() {
       tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [abriuSecao, catalogo.estado, caminho, comNavegacaoLateral, paginaCatalogo, paginaInicio, paginaSteam]);
+  }, [abriuSecao, catalogo.estado, caminho, colecaoAberta, comNavegacaoLateral, paginaCatalogo, paginaInicio, paginaSteam]);
 
   function recarregarCatalogo() {
     tituloPagina.current?.focus({ preventScroll: true });
@@ -172,6 +174,13 @@ function Aplicativo() {
   }
 
   function filtrarCatalogo(texto: string, plataforma: number | null) {
+    if (termoDoCaminho !== undefined && paginaCatalogo) {
+      const parametrosDaLista = new URLSearchParams(parametros);
+      parametrosDaLista.delete('busca');
+      const destinoDaLista = caminhoDoCatalogo + (parametrosDaLista.size ? '?' + parametrosDaLista : '');
+      window.history.replaceState(window.history.state, '', destinoDaLista);
+      definirCaminho(destinoDaLista);
+    }
     definirConsulta({ termo: texto.trim(), plataforma });
   }
 
@@ -268,7 +277,7 @@ function Aplicativo() {
       })} />;
   }
 
-  let titulo = 'Catálogo de jogos';
+  let titulo = 'Catálogo de Jogos';
   let conteudoPrincipal: ReactNode;
   if (paginaInicio) {
     titulo = 'Início';
@@ -325,7 +334,7 @@ function Aplicativo() {
       encontrado={jogoEncontrado} titulo={tituloPagina} />;
   } else if (paginaCatalogo) {
     conteudoPrincipal = <CatalogoOnline campo={campoBuscaCatalogo} texto={textoDoCatalogo} aoEditar={definirTextoDoCatalogo} termoAplicado={consulta.termo}
-      plataforma={consulta.plataforma} aoBuscar={filtrarCatalogo} lista={lista} pacotes={pacotes} />;
+      plataforma={consulta.plataforma} aoBuscar={filtrarCatalogo} lista={lista} pacotes={pacotes} colecao={colecaoAberta} />;
   } else if (catalogo.estado === 'carregando') {
     conteudoPrincipal = <p className="estado-abertura" role="status">Carregando catálogo…</p>;
   } else if (catalogo.estado === 'erro') {
@@ -360,9 +369,9 @@ function Aplicativo() {
     <>
       <div className={comNavegacaoLateral ? 'estrutura-inicio' : undefined}>
         <BarraDeNavegacao caminhoDeVolta={paginaDoCatalogo ? caminhoDeVolta : undefined}>
-          {(paginaInicio || paginaGuias || paginaProgresso || paginaDoCatalogo) && (
+          {(paginaInicio || paginaGuias || paginaProgresso || paginaCatalogoOnline) && (
             <BuscaDoInicio key={caminho} pacotes={fichasDaBusca} podeBuscar conquistasSteam={conquistasSteam}
-              buscarNoCatalogo={paginaDoCatalogo || ((paginaInicio || paginaProgresso) && conectado)} />
+              buscarNoCatalogo={paginaCatalogoOnline || ((paginaInicio || paginaProgresso) && conectado)} />
           )}
           <ControlesDaJanela />
         </BarraDeNavegacao>
@@ -389,7 +398,7 @@ function Aplicativo() {
           </header>
         )}
 
-        <main className={paginaPiloto ? 'pagina-inicio pagina-ficha' : paginaCatalogoOnline ? 'pagina-inicio pagina-catalogo-online'
+        <main className={paginaCatalogo ? 'pagina-inicio pagina-descoberta' : paginaPiloto ? 'pagina-inicio pagina-ficha' : paginaDoCatalogo ? 'pagina-inicio pagina-catalogo-online'
           : paginaGuias ? 'pagina-inicio pagina-guias' : comNavegacaoLateral ? 'pagina-inicio' : 'largura pagina'}>
           {(paginaDeJogo || paginaSteam) && (
             <a className="voltar-catalogo" href={caminhoDeVolta}>
@@ -398,7 +407,7 @@ function Aplicativo() {
           )}
           {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
-              {titulo}
+              {paginaCatalogo && <Icone nome="catalogo" />}{titulo}
             </h1>
           )}
           {!paginaSteam && !tituloEmManutencao && aviso?.identificadorJogo === identificadorJogo && (

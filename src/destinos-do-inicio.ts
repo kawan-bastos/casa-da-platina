@@ -13,16 +13,33 @@ export const caminhoDoProgressoInicial = '#/inicio?secao=progresso';
 export const caminhoDoMeuProgresso = '#/progresso';
 
 const origensDaFicha = { guias: caminhoDosGuias, progresso: caminhoDoMeuProgresso } as const;
-export type OrigemDaFicha = keyof typeof origensDaFicha;
+const colecoesDoCatalogo = ['todos', 'novos', 'atualizados', 'remakes', 'descobrir'] as const;
+export type ColecaoDoCatalogo = (typeof colecoesDoCatalogo)[number];
+export type OrigemDaFicha = keyof typeof origensDaFicha | `colecao-${ColecaoDoCatalogo}`;
+
+export function colecaoDoCatalogoNosParametros(consulta: string | undefined) {
+  const colecao = new URLSearchParams(consulta).get('colecao');
+  return colecoesDoCatalogo.find((opcao) => opcao === colecao);
+}
+
+export function caminhoDaColecaoDoCatalogo(colecao: ColecaoDoCatalogo) {
+  return `${caminhoDoCatalogo}?colecao=${colecao}`;
+}
 
 export function origemDaFicha(caminho: string): OrigemDaFicha | undefined {
   if (caminho === caminhoDosGuias) return 'guias';
   if (caminho === caminhoDoMeuProgresso) return 'progresso';
+  const [pagina, consulta] = caminho.split('?');
+  const colecao = pagina === caminhoDoCatalogo ? colecaoDoCatalogoNosParametros(consulta) : undefined;
+  if (colecao) return `colecao-${colecao}`;
 }
 
 export function linkDeVoltaDoJogo(caminho: string) {
-  const origem = new URLSearchParams(caminho.split('?')[1]).get('origem');
-  return origem === 'guias' || origem === 'progresso' ? origensDaFicha[origem] : caminhoDoCatalogo;
+  const [, consulta] = caminho.split('?');
+  const origem = new URLSearchParams(consulta).get('origem');
+  if (origem === 'guias' || origem === 'progresso') return origensDaFicha[origem];
+  const colecao = colecoesDoCatalogo.find((opcao) => origem === `colecao-${opcao}`);
+  return colecao ? caminhoDaColecaoDoCatalogo(colecao) : caminhoDoCatalogo;
 }
 
 export function textoDeVoltaDoJogo(caminho: string) {

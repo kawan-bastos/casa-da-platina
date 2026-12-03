@@ -6,60 +6,188 @@
 
 .pagina-catalogo-online > h1 { font-size: clamp(1.4rem, 3.4vw, 2.3rem); }
 
-.secao-catalogo-online, .catalogo-instalado {
+.pagina-descoberta {
+  container: catalogo / inline-size;
   display: grid;
-  gap: 0.85rem;
+  align-content: start;
+  gap: 1rem;
 }
 
-.secao-catalogo-online {
-  margin-block: 1.5rem 1.75rem;
+.pagina-descoberta > h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0;
+  font-size: clamp(1.45rem, 1.35rem + 0.8vw, 2.2rem);
+}
+
+.pagina-descoberta > h1 svg { width: 1em; height: 1em; color: #d5e4ef; }
+
+.formulario-catalogo-online, .secoes-do-catalogo, .secao-catalogo-online, .catalogo-instalado {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
 }
 
 .formulario-catalogo-online {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem) auto;
-  align-items: end;
-  gap: 0.7rem;
+  grid-template-columns: minmax(11rem, 2.3fr) repeat(2, minmax(9rem, 1fr)) minmax(max-content, 0.85fr);
+  align-items: stretch;
 }
 
 .campo-catalogo-online {
   position: relative;
-  display: block;
 }
 
-.campo-catalogo-online > svg, .campo-catalogo-online kbd {
+.campo-catalogo-online > button {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
+  inset: 0 auto 0 0;
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+  color: #d5e4ef;
 }
 
-.campo-catalogo-online > svg { left: 0.75rem; color: var(--azul-claro); }
-.campo .campo-catalogo-online input { padding-inline: 2.5rem 5.25rem; }
-.campo-catalogo-online kbd {
-  right: 0.7rem;
-  padding: 0.15rem 0.4rem;
-  border-radius: 0.3rem;
-  color: #d8e8f2;
-  background: #223440;
-  font: inherit;
+.campo-catalogo-online > button:hover { color: var(--ciano-inicio); }
+.campo-catalogo-online > button:focus-visible { outline-offset: -3px; }
+.campo.campo-catalogo-online input { padding-inline-start: 2.65rem; }
+.formulario-catalogo-online select:disabled { opacity: 1; color: var(--texto-secundario); cursor: default; }
+.formulario-catalogo-online .todos-os-jogos-catalogo {
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border-color: #3c849e;
+  background: #102431;
+  font-size: 0.9rem;
+  text-decoration: none;
 }
 
-.formulario-catalogo-online .botao { min-height: 2.75rem; }
+.formulario-catalogo-online .todos-os-jogos-catalogo:is(:hover, [aria-current='page']) { background: #164054; }
 .situacao-catalogo-online { color: var(--texto-secundario); font-size: 0.9rem; }
-.situacao-catalogo-online:empty { margin-top: -0.85rem; }
 .mensagem-do-catalogo { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
-.mensagem-do-catalogo .aviso { margin: 0; }
 .carregar-mais-catalogo { justify-self: start; }
 .carregar-mais-catalogo[aria-disabled='true'] { cursor: wait; }
-.lista-jogos.lista-catalogo-online {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 0.65rem;
+
+.secoes-do-catalogo { gap: 0; }
+.secoes-do-catalogo > section + section { border-block-start: 1px solid var(--linha-inicio); padding-block-start: 0.7rem; }
+.secoes-do-catalogo > .secao-catalogo-online { padding-block-end: 0.8rem; }
+.cabecalho-da-colecao-catalogo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.85rem; }
+.cabecalho-da-colecao-catalogo h2, .recomp-no-catalogo h2, .catalogo-instalado h2 {
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.4rem);
 }
-.cartao-jogo.cartao-catalogo-online { background: #0f1b24; }
-.cartao-jogo.cartao-catalogo-online:hover { background: #172834; }
-.cartao-catalogo-online h3 { font-size: 1.1rem; }
-.cartao-catalogo-online p { color: var(--texto-secundario); font-size: 0.875rem; }
+
+.cabecalho-da-colecao-catalogo:has(.link-da-colecao-catalogo)::before {
+  order: 1;
+  flex: 1;
+  min-width: 0.5rem;
+  height: 1px;
+  background: var(--linha-inicio);
+  content: '';
+}
+
+.link-da-colecao-catalogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  min-height: 1.85rem;
+  color: var(--ciano-inicio);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.link-da-colecao-catalogo:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.link-da-colecao-catalogo svg { width: 1rem; height: 1rem; }
+.cabecalho-da-colecao-catalogo .link-da-colecao-catalogo { order: 2; }
+.volta-da-colecao-catalogo svg { rotate: 180deg; }
+.aviso-da-colecao-catalogo { font-size: 0.875rem; color: var(--texto-secundario); }
+
+.lista-de-cartoes-catalogo {
+  --espaco-entre-cartoes: clamp(0.55rem, 1vw, 0.85rem);
+  display: grid;
+  gap: var(--espaco-entre-cartoes);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linha-de-cartoes-catalogo {
+  --cartoes-visiveis: 5;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--cartoes-visiveis) - 1) * var(--espaco-entre-cartoes)) / var(--cartoes-visiveis));
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #37566a transparent;
+  padding: 4px;
+  margin: -4px;
+}
+
+.grade-do-catalogo { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
+.cartao-da-descoberta {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+  height: 100%;
+  border-radius: 0.65rem;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.935rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.cartao-da-descoberta > span:last-child { padding-inline: 0.25rem; }
+.imagem-cartao-catalogo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #324a5b;
+  border-radius: inherit;
+  background: var(--arte-inicio, none) var(--posicao-arte-inicio, center) / cover no-repeat, #13232f;
+  color: #7e9caf;
+}
+.imagem-cartao-catalogo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.imagem-cartao-catalogo .capa-vertical-catalogo { object-fit: contain; }
+.imagem-cartao-catalogo > svg { width: 1.65rem; height: 1.65rem; }
+.imagem-cartao-catalogo:is(.arte-arquipelago, .arte-estacao) > svg { visibility: hidden; }
+.cartao-da-descoberta:hover { color: var(--ciano-inicio); }
+.cartao-da-descoberta:is(:hover, :focus-visible) .imagem-cartao-catalogo { border-color: #70b6d4; }
+
+.recomp-no-catalogo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.8rem;
+}
+.recomp-no-catalogo > svg { color: #b9d7eb; }
+.recomp-no-catalogo > span {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid #3c677c;
+  border-radius: 0.35rem;
+  color: #b7dff3;
+  font-size: 0.8rem;
+}
+
+@container catalogo (width < 66rem) {
+  .linha-de-cartoes-catalogo { --cartoes-visiveis: 4; }
+}
+@container catalogo (width < 50rem) {
+  .linha-de-cartoes-catalogo { --cartoes-visiveis: 3; }
+}
+@container catalogo (width < 43rem) {
+  .formulario-catalogo-online { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campo-catalogo-online { grid-column: 1 / -1; }
+  .todos-os-jogos-catalogo { grid-column: 1 / -1; justify-self: start; }
+}
+@container catalogo (width < 36rem) {
+  .linha-de-cartoes-catalogo { --cartoes-visiveis: 2; }
+}
 
 .pagina-jogo-online.painel {
   padding: clamp(1rem, 2.5vw, 1.75rem);
@@ -85,13 +213,3 @@
 .fonte-catalogo-online h2 { margin-bottom: 0.25rem; font-size: 0.875rem; }
 .fonte-catalogo-online a { color: var(--azul-claro); text-underline-offset: 0.2rem; }
 .conteudo-local-jogo-online { margin-top: 1.25rem; }
-
-@media (max-width: 46rem) {
-  .formulario-catalogo-online { grid-template-columns: 1fr; }
-  .formulario-catalogo-online .botao { justify-self: start; }
-}
-
-@media (max-width: 25rem) {
-  .campo .campo-catalogo-online input { padding-right: 0.75rem; }
-  .campo-catalogo-online kbd { display: none; }
-}

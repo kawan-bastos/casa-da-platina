@@ -3,11 +3,11 @@ import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
 import { comparacoesComunitarias } from './comparacoes-de-platina';
 import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDoJogo } from './destinos-do-inicio';
+import { caminhoDaColecaoDoCatalogo, caminhoDoCatalogo, caminhoDoJogo, type ColecaoDoCatalogo } from './destinos-do-inicio';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
-import { Icone } from './inicio';
+import { classeDaCapa, Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
-import { caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo,
+import { caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, useImagemDoJogoOnline,
   temConquistasSteam, type DadosDoJogoOnline, type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import './catalogo-online.css';
@@ -34,12 +34,67 @@ type PropriedadesDaBusca = {
   aoBuscar: (texto: string, plataforma: number | null) => void;
   lista: ReturnType<typeof usePaginaDoCatalogo>;
   pacotes: Pacote[];
+  colecao?: ColecaoDoCatalogo;
 };
 
-export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes }: PropriedadesDaBusca) {
+const secoesDoCatalogo = [
+  { colecao: 'novos', titulo: 'Jogos novos', aviso: 'Datas de lançamento por plataforma ainda indisponíveis.' },
+  { colecao: 'atualizados', titulo: 'Recém-atualizados', aviso: 'Histórico de atualizações ainda indisponível nesta coleção.' },
+  { colecao: 'remakes', titulo: 'Remakes', aviso: 'Classificação de remakes ainda indisponível.' },
+  { colecao: 'descobrir', titulo: 'Jogos para descobrir' },
+] as const;
+
+function ImagemDoCartao({ jogo }: { jogo: JogoOnline }) {
+  const arte = useImagemDoJogoOnline({ identificador: jogo.id_arte, panoramica: true });
+  const capa = useImagemDoJogoOnline({ identificador: !jogo.id_arte || arte.url === null ? jogo.id_capa : null });
+  const imagem = arte.url ? arte : capa;
+
+  return (
+    <span className="imagem-cartao-catalogo" aria-hidden="true">
+      {imagem.url ? (
+        <img className={arte.url ? undefined : 'capa-vertical-catalogo'} src={imagem.url} alt="" loading="lazy"
+          decoding="async" onError={imagem.indicarFalha} />
+      ) : <Icone nome="imagem" />}
+    </span>
+  );
+}
+
+function caminhoDoCartao(caminho: string, colecao?: ColecaoDoCatalogo) {
+  return colecao ? `${caminho}?origem=colecao-${colecao}` : caminho;
+}
+
+function ListaDoCatalogo({ jogos, colecao, linha, resultados }: {
+  jogos: JogoOnline[];
+  colecao?: ColecaoDoCatalogo;
+  linha?: boolean;
+  resultados?: Ref<HTMLUListElement>;
+}) {
+  if (!jogos.length) return null;
+
+  return (
+    <ul ref={resultados} className={`lista-de-cartoes-catalogo ${linha ? 'linha-de-cartoes-catalogo' : 'grade-do-catalogo'}`}>
+      {jogos.map((jogo) => (
+        <li key={jogo.identificador}>
+          <a className="cartao-da-descoberta" href={caminhoDoCartao(caminhoDoJogoOnline(jogo), colecao)}>
+            <ImagemDoCartao jogo={jogo} />
+            <span>{jogo.titulo}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes, colecao }: PropriedadesDaBusca) {
   const resultados = useRef<HTMLUListElement>(null);
   const novoCartao = useRef<number | null>(null);
-  const { jogos, carregando, conectado, erro, temMais, tentarNovamente, carregarMais } = lista;
+  const { jogos, primeiraPagina, carregando, conectado, erro, temMais, tentarNovamente, carregarMais } = lista;
+  const secaoAberta = secoesDoCatalogo.find((secao) => secao.colecao === colecao);
+  const avisoDaColecao = secaoAberta && 'aviso' in secaoAberta ? secaoAberta.aviso : undefined;
+  const mostrarTodos = colecao === 'todos' || (!colecao && Boolean(termoAplicado || plataforma));
+  const mostrarDescoberta = !colecao && !mostrarTodos;
+  const mostrarDisponiveisNoDispositivo = mostrarTodos || (mostrarDescoberta && (!conectado || erro != null));
+  const jogosParaDescobrir = primeiraPagina;
   const termoNormalizado = normalizarTextoDeBusca(termoAplicado);
   const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
   const associados = new Set(jogos.map((jogo) => pacoteDaEdicao(jogo, pacotes)?.jogo.identificador));
@@ -55,17 +110,6 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   ));
 
   useEffect(() => {
-    function focarBusca(evento: KeyboardEvent) {
-      if (evento.ctrlKey && !evento.altKey && !evento.shiftKey && evento.key.toLowerCase() === 'k') {
-        evento.preventDefault();
-        campo.current?.focus();
-      }
-    }
-    window.addEventListener('keydown', focarBusca);
-    return () => { window.removeEventListener('keydown', focarBusca); };
-  }, [campo]);
-
-  useEffect(() => {
     if (carregando || novoCartao.current === null || erro) return;
     const destino = resultados.current?.children.item(novoCartao.current) ?? resultados.current?.lastElementChild;
     destino?.querySelector('a')?.focus();
@@ -77,93 +121,131 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
     carregarMais();
   }
 
+  function buscar(termo: string, plataformaEscolhida: number | null) {
+    novoCartao.current = null;
+    aoBuscar(termo, plataformaEscolhida);
+    if (avisoDaColecao) window.location.hash = caminhoDaColecaoDoCatalogo('todos');
+  }
+
+  const estadoDaLista = !conectado ? 'Sem conexão. Os jogos e conteúdos já disponíveis continuam acessíveis.'
+    : carregando ? (jogos.length ? 'Carregando mais jogos…' : 'Carregando jogos…')
+    : !erro && !jogos.length ? 'Nenhum jogo corresponde à busca e aos filtros.'
+    : null;
+
   return (
     <>
       <form className="formulario-catalogo-online" role="search" aria-label="Buscar no catálogo"
         onSubmit={(evento) => {
           evento.preventDefault();
-          novoCartao.current = null;
-          aoBuscar(texto, plataforma);
+          buscar(texto, plataforma);
         }}>
-        <label className="campo">
-          Título do jogo
-          <span className="campo-catalogo-online">
-            <Icone nome="busca" />
-            <input ref={campo} type="search" maxLength={120} value={texto}
-              onChange={(evento) => {
-                const termo = evento.currentTarget.value;
-                aoEditar(termo);
-                if (!termo && termoAplicado) {
-                  novoCartao.current = null;
-                  aoBuscar('', plataforma);
-                }
-              }} placeholder="Digite o nome de um jogo" />
-            <kbd aria-hidden="true">Ctrl + K</kbd>
-          </span>
-        </label>
-        <label className="campo">
-          Plataforma
-          <select value={plataforma ?? ''} onChange={(evento) => {
-            novoCartao.current = null;
-            aoBuscar(termoAplicado, Number(evento.currentTarget.value) || null);
-          }}>
-            <option value="">Todas as plataformas</option>
+        <div className="campo campo-catalogo-online">
+          <input ref={campo} type="search" aria-label="Buscar no catálogo" maxLength={120} value={texto}
+            onChange={(evento) => {
+              const termo = evento.currentTarget.value;
+              aoEditar(termo);
+              if (!termo && termoAplicado) buscar('', plataforma);
+            }} placeholder="Buscar no catálogo…" />
+          <button type="submit" aria-label="Buscar jogos"><Icone nome="busca" /></button>
+        </div>
+        <div className="campo">
+          <select aria-label="Plataforma" value={plataforma ?? ''}
+            onChange={(evento) => buscar(texto, Number(evento.currentTarget.value) || null)}>
+            <option value="">Plataforma</option>
             {plataformasDoFiltro.map(({ identificador, rotulo }) => <option key={identificador} value={identificador}>{rotulo}</option>)}
           </select>
-        </label>
-        <button className="botao botao-principal" type="submit">Buscar</button>
+        </div>
+        <div className="campo">
+          <select aria-label="Gênero (em breve)" disabled><option>Gênero · em breve</option></select>
+        </div>
+        <a className="botao botao-secundario todos-os-jogos-catalogo" href={caminhoDaColecaoDoCatalogo('todos')}
+          aria-current={colecao === 'todos' ? 'page' : undefined}>Todos os jogos</a>
       </form>
 
-      <section className="secao-catalogo-online" aria-labelledby="titulo-resultados-catalogo">
-        <h2 id="titulo-resultados-catalogo">{termoAplicado ? 'Resultados da busca' : 'Jogos para explorar'}</h2>
-        <p className="situacao-catalogo-online" role="status">
-          {!conectado ? 'Sem conexão. Os conteúdos e o progresso salvos continuam disponíveis.'
-            : carregando ? (jogos.length ? 'Carregando mais jogos…' : 'Carregando jogos…')
-            : erro ? null
-            : jogos.length ? `${jogos.length} ${jogos.length === 1 ? 'jogo exibido' : 'jogos exibidos'}`
-              : 'Nenhum jogo encontrado.'}
-        </p>
-        {conectado && erro != null && (
-          <div className="mensagem-do-catalogo">
-            <p className="aviso aviso-erro" role="alert">{mensagemDaConsulta(erro)}</p>
-            <button className="botao botao-secundario" type="button" onClick={() => void tentarNovamente()}>Tentar novamente</button>
-          </div>
-        )}
-        {jogos.length > 0 && (
-          <ul ref={resultados} className="lista-jogos lista-catalogo-online" aria-label="Jogos do catálogo">
-            {jogos.map((jogo) => (
-              <li key={jogo.identificador}>
-                <a className="cartao-jogo cartao-catalogo-online" href={caminhoDoJogoOnline(jogo)}>
-                  <h3>{jogo.titulo}</h3>
-                  <p>{plataformasDoJogo(jogo)}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-        {conectado && temMais && erro == null && (
-          <button className="botao botao-secundario carregar-mais-catalogo" type="button"
-            aria-disabled={carregando} onClick={() => { if (!carregando) verMais(); }}>Carregar mais jogos</button>
-        )}
-      </section>
+      {!mostrarDescoberta && colecao && (
+        <a className="link-da-colecao-catalogo volta-da-colecao-catalogo" href={caminhoDoCatalogo}>
+          <Icone nome="chevron" /> Explorar catálogo
+        </a>
+      )}
+      {!avisoDaColecao && (estadoDaLista || (conectado && erro != null)) && (
+        <div className="situacao-catalogo-online">
+          {estadoDaLista && <p role="status">{estadoDaLista}</p>}
+          {conectado && erro != null && (
+            <div className="mensagem-do-catalogo">
+              <p role="alert">{mensagemDaConsulta(erro)}</p>
+              <button className="botao botao-secundario" type="button" onClick={() => void tentarNovamente()}>
+                Tentar novamente
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
-      {(mostrarGuiaLocal || instaladosSemDuplicar.length > 0) && (
+      {(mostrarDescoberta || secaoAberta) && (
+        <div className="secoes-do-catalogo">
+          {(secaoAberta ? [secaoAberta] : secoesDoCatalogo).map((secao) => (
+            <section key={secao.colecao} className="secao-catalogo-online" aria-labelledby={`catalogo-${secao.colecao}`}>
+              <header className="cabecalho-da-colecao-catalogo">
+                <h2 id={`catalogo-${secao.colecao}`}>{secao.titulo}</h2>
+                {mostrarDescoberta && (
+                  <a className="link-da-colecao-catalogo" href={caminhoDaColecaoDoCatalogo(secao.colecao)}
+                    aria-label={`Ver todos: ${secao.titulo}`}>Ver todos <Icone nome="avancar" /></a>
+                )}
+              </header>
+              {'aviso' in secao ? <p className="aviso-da-colecao-catalogo">{secao.aviso}</p>
+                : <ListaDoCatalogo jogos={mostrarDescoberta ? jogosParaDescobrir.slice(0, 5) : jogosParaDescobrir}
+                    colecao={secaoAberta?.colecao} linha={mostrarDescoberta} />}
+            </section>
+          ))}
+          {mostrarDescoberta && (
+            <section className="recomp-no-catalogo" aria-labelledby="titulo-jogos-recomp">
+              <Icone nome="catalogo" />
+              <h2 id="titulo-jogos-recomp">Jogos Recomp</h2>
+              <span>Em planejamento</span>
+            </section>
+          )}
+        </div>
+      )}
+
+      {mostrarTodos && (
+        <section className="secao-catalogo-online" aria-labelledby="titulo-resultados-catalogo">
+          <header className="cabecalho-da-colecao-catalogo">
+            <h2 id="titulo-resultados-catalogo">{termoAplicado ? 'Resultados da busca' : 'Todos os jogos'}</h2>
+            {(plataforma || termoAplicado) && (
+              <button className="botao botao-secundario" type="button" onClick={() => {
+                aoEditar('');
+                buscar('', null);
+                campo.current?.focus();
+              }}>Limpar filtros</button>
+            )}
+          </header>
+          {jogos.length > 0 && <ListaDoCatalogo jogos={jogos} colecao={colecao} resultados={resultados} />}
+          {conectado && temMais && erro == null && (
+            <button className="botao botao-secundario carregar-mais-catalogo" type="button"
+              aria-disabled={carregando} onClick={() => { if (!carregando) verMais(); }}>Carregar mais jogos</button>
+          )}
+        </section>
+      )}
+
+      {mostrarDisponiveisNoDispositivo && (mostrarGuiaLocal || instaladosSemDuplicar.length > 0) && (
         <section className="catalogo-instalado" aria-labelledby="titulo-jogos-instalados">
           <h2 id="titulo-jogos-instalados">Disponíveis neste dispositivo</h2>
-          <ul className="lista-jogos">
+          <ul className="lista-de-cartoes-catalogo grade-do-catalogo">
             {mostrarGuiaLocal && (
               <li>
-                <a className="cartao-jogo" href={caminhoDoPiloto}>
-                  <h3>{guiaPublicado.jogo.titulo}</h3>
-                  <p className="descricao-cartao">Guia disponível offline · PC (Windows)</p>
+                <a className="cartao-da-descoberta" href={caminhoDoCartao(caminhoDoPiloto, colecao)}>
+                  <span className="imagem-cartao-catalogo" aria-hidden="true"><Icone nome="imagem" /></span>
+                  <span>{guiaPublicado.jogo.titulo}</span>
                 </a>
               </li>
             )}
             {instaladosSemDuplicar.map(({ jogo }) => (
               <li key={jogo.identificador}>
-                <a className="cartao-jogo" href={caminhoDoJogo(jogo.identificador)}>
-                  <h3>{jogo.titulo}</h3>
-                  <p className="descricao-cartao">{jogo.plataformas.join(' · ')}</p>
+                <a className="cartao-da-descoberta" href={caminhoDoCartao(caminhoDoJogo(jogo.identificador), colecao)}>
+                  <span className={`imagem-cartao-catalogo ${classeDaCapa(jogo.identificador)}`} aria-hidden="true">
+                    <Icone nome="imagem" />
+                  </span>
+                  <span>{jogo.titulo}</span>
                 </a>
               </li>
             ))}
