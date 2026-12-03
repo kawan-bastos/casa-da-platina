@@ -3,7 +3,7 @@ import { caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
 import { caminhoDasConquistasSteam, type DefinicoesCarregadas } from './conquistas-steam';
-import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ObjetivoPendente, type ProgressoMedido } from './dados-do-inicio';
+import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio,
   caminhoDoMeuProgresso, destinoParaAbrirGuia, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
@@ -13,6 +13,7 @@ import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsult
   type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import trofeuPlatina from './recursos/trofeu-platina.png';
+import { PainelDeRetomada } from './retomada-da-platina';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './inicio.css';
 
@@ -55,10 +56,19 @@ export function Icone({ nome }: { nome: NomeDoIcone }) {
   );
 }
 
+export function TrofeuDaCasa() {
+  return (
+    <span className="trofeu-da-casa" aria-hidden="true">
+      <img src={trofeuPlatina} width="224" height="280" alt="" />
+      <span className="emblema-do-trofeu"><Icone nome="trofeu" /></span>
+    </span>
+  );
+}
+
 const atalhosDeConteudo = [
-  { icone: 'trofeu', titulo: 'Guias de platina', descricao: 'Roteiros passo a passo', filtro: 'guia', secao: 'roteiro' },
-  { icone: 'mapa', titulo: 'Mapas interativos', descricao: 'Regiões e colecionáveis', filtro: 'mapas', secao: 'mapa' },
-  { icone: 'lista', titulo: 'Checklists', descricao: 'Itens e objetivos do roteiro', filtro: 'checklists', secao: 'checklists' },
+  { icone: 'trofeu', titulo: 'Guias de platina', filtro: 'guia' },
+  { icone: 'mapa', titulo: 'Mapas interativos', filtro: 'mapas' },
+  { icone: 'lista', titulo: 'Checklists', filtro: 'checklists' },
 ] as const;
 
 const pacotesVazios: Pacote[] = [];
@@ -201,12 +211,6 @@ export function BarraDoInicio({ progresso, rotulo }: { progresso: ProgressoMedid
   );
 }
 
-function ArteDoDestaque({ jogo, classe }: { jogo: JogoOnline; classe: string }) {
-  const arte = jogo.id_arte ?? jogo.id_capa;
-  return arte && <CapaDoJogoOnline key={arte} identificador={arte} classe={classe}
-    panoramica={Boolean(jogo.id_arte)} alternativa={jogo.id_arte ? jogo.id_capa : undefined} />;
-}
-
 type HistoricoDaJanela = EventTarget & {
   currentEntry: NavigationHistoryEntry | null;
   entries(): NavigationHistoryEntry[];
@@ -250,27 +254,6 @@ export function BarraDeNavegacao({ children, caminhoDeVolta }: { children: React
   );
 }
 
-function MetaDoInicio({ objetivo }: { objetivo: ObjetivoPendente }) {
-  const { pacote, conquista, itensMarcados, totalDeItens } = objetivo;
-  return (
-    <li>
-      <a href={caminhoDaFicha(pacote.jogo, { secao: 'conquistas', conquista: conquista.identificador })}>
-        <span className="texto-meta-inicio">
-          <strong>{conquista.titulo}</strong>
-          <small>{pacote.jogo.titulo}</small>
-          <small className="descricao-meta-inicio">{conquista.texto}</small>
-          {totalDeItens > 0 && (
-            <span className="barra-meta-inicio">
-              <BarraDoInicio progresso={{ marcados: itensMarcados, total: totalDeItens }} rotulo={`Itens vinculados a ${conquista.titulo}`} />
-              <small>Itens vinculados · {itensMarcados} de {totalDeItens}</small>
-            </span>
-          )}
-        </span>
-      </a>
-    </li>
-  );
-}
-
 type Propriedades = {
   catalogo: EstadoCatalogo;
   selecao: ReturnType<typeof usePaginaDoCatalogo>;
@@ -284,8 +267,6 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   const guias = useMemo(() => [guiaPublicado, ...guiasLocais], [guiasLocais]);
   const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
   const { estado: jornadas, recarregar: recarregarProgresso } = useProgressoDosGuias(guias);
-  const [mostrarJornadas, definirMostrarJornadas] = useState(false);
-  const [mostrarMetas, definirMostrarMetas] = useState(false);
   const [destaqueAtual, definirDestaqueAtual] = useState(0);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
 
@@ -359,61 +340,39 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
             </>
           )}
         </DestaqueDoJogo>
+        <section className="painel-inicio painel-progresso-do-inicio" aria-labelledby="meu-progresso">
+          <header className="titulo-secao-inicio">
+            <h2 id="meu-progresso" tabIndex={-1}>Meu progresso</h2>
+            <a className="ligacao-inicio" href={caminhoDoMeuProgresso}>Ver detalhes <Icone nome="avancar" /></a>
+          </header>
+          {progressoCarregando && <p className="texto-auxiliar-inicio" role="status">Carregando progresso local…</p>}
+          {catalogo.estado === 'erro' ? (
+            <div className="erro-progresso-inicio">
+              <p role="alert">{catalogo.mensagem}</p>
+              <button className="botao botao-secundario" type="button" onClick={aoRecarregar}>Tentar novamente</button>
+            </div>
+          ) : jornadas?.tipo === 'erro' ? (
+            <div className="erro-progresso-inicio">
+              <p role="alert">{jornadas.mensagem}</p>
+              <button className="botao botao-secundario" type="button" onClick={() => {
+                document.getElementById('meu-progresso')?.focus();
+                recarregarProgresso();
+              }}>Tentar novamente</button>
+            </div>
+          ) : (
+            <div className="resumo-inicio">
+              <TrofeuDaCasa />
+              <dl>
+                <div><dt>Platinas concluídas</dt><dd>{progressoDisponivel ? resumo.guiasConcluidos : '—'}</dd></div>
+                <div><dt>Platinas em progresso</dt><dd>{progressoDisponivel ? resumo.emAndamento.length : '—'}</dd></div>
+                <div><dt>Jogos instalados</dt><dd>{pacotesCarregados ? pacotes.length : '—'}</dd></div>
+              </dl>
+            </div>
+          )}
+        </section>
+        {progressoCarregando ? <p role="status" className="mensagem-inicio">Lendo o progresso local…</p>
+          : progressoDisponivel && <PainelDeRetomada jornadas={resumo.emAndamento} jogos={destaques} />}
         <div className="centro-inicio">
-
-          <nav className="atalhos-inicio" aria-label="Atalhos">
-            {atalhosDeConteudo.map(({ icone, titulo, descricao, filtro, secao }) => {
-              const comConteudo = filtro === 'mapas' ? ordenados.filter(({ mapas }) => mapas?.length)
-                : filtro === 'checklists' ? guias.filter(({ guia }) => guia?.listas.length) : guias;
-              const href = filtro !== 'guia' && comConteudo.length === 1
-                ? caminhoDaFicha(comConteudo[0].jogo, { secao }) : caminhoDoCatalogoFiltrado(filtro);
-              return <a key={icone} href={href}><Icone nome={icone} /><strong>{titulo}</strong><small>{descricao}</small></a>;
-            })}
-            <a href={caminhoDaSteam}><Icone nome="steam" /><strong>Integração Steam</strong><small>Importe jogos e conquistas</small></a>
-          </nav>
-
-          <section className="secao-inicio" aria-labelledby="titulo-continuar">
-            <header className="titulo-secao-inicio">
-              <h2 id="titulo-continuar">Continue de onde parou</h2>
-              {resumo.emAndamento.length > 1 && (
-                <button className="ligacao-inicio" type="button" aria-expanded={mostrarJornadas} aria-controls="jornadas-inicio"
-                  onClick={() => definirMostrarJornadas(!mostrarJornadas)}>{mostrarJornadas ? 'Ver menos' : 'Ver todos'}</button>
-              )}
-            </header>
-            {resumo.emAndamento.length > 0 ? (
-              <ul className="jornadas-inicio" id="jornadas-inicio">
-                {resumo.emAndamento.slice(0, mostrarJornadas ? undefined : 1).map(({ pacote, etapa, objetivos }) => {
-                  const capa = classeDaCapa(pacote.jogo.identificador);
-                  const edicao = edicoesPorPacote.get(pacote.jogo.identificador);
-                  const paisagem = edicao?.ids_capturas?.[0] ?? edicao?.id_arte;
-                  const miniatura = paisagem ?? edicao?.id_capa;
-                  return (
-                    <li key={pacote.jogo.identificador} className={capa || undefined}>
-                      {(miniatura || capa) && <span className="miniatura-inicio" aria-hidden="true">
-                        {miniatura && <CapaDoJogoOnline identificador={miniatura} panoramica={Boolean(paisagem)}
-                          alternativa={paisagem ? edicao?.id_capa : undefined} classe="imagem-da-jornada-inicio" />}
-                      </span>}
-                      {edicao?.id_arte && <ArteDoDestaque jogo={edicao} classe="fundo-da-jornada-inicio" />}
-                      <div className="texto-da-jornada-inicio">
-                        <h3>{pacote.jogo.titulo}</h3>
-                        {etapa && <p>{etapa.titulo}</p>}
-                        {objetivos.total > 0 && (
-                          <div className="barra-jornada-inicio">
-                            <small>{pacote === guiaPublicado ? 'Progresso da seção' : 'Progresso do guia'}</small>
-                            <BarraDoInicio progresso={objetivos} rotulo={`Progresso do roteiro de ${pacote.jogo.titulo}`} />
-                          </div>
-                        )}
-                      </div>
-                      <a className="botao botao-secundario" href={caminhoDaFicha(pacote.jogo, { secao: 'roteiro' })}>
-                        <Icone nome="retomar" />Continuar guia
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : <p className="mensagem-inicio">{progressoCarregando ? 'Lendo o progresso local…'
-              : progressoDisponivel ? 'Salve uma etapa em um guia para retomá-la aqui.' : 'O progresso está indisponível.'}</p>}
-          </section>
 
           {outrosJogos.length > 0 && (
             <section className="secao-inicio" aria-labelledby="titulo-jogos-selecionados">
@@ -464,55 +423,6 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
           </section>}
         </div>
 
-        <aside className="paineis-inicio" aria-label="Resumo da jornada">
-          <section className="painel-inicio" aria-labelledby="meu-progresso">
-            <header className="titulo-secao-inicio">
-              <h2 id="meu-progresso" tabIndex={-1}>Meu progresso</h2>
-              <a className="ligacao-inicio" href={caminhoDoMeuProgresso}>Ver detalhes <Icone nome="avancar" /></a>
-            </header>
-            {progressoCarregando && <p className="texto-auxiliar-inicio" role="status">Carregando progresso local…</p>}
-            {catalogo.estado === 'erro' ? (
-              <div className="erro-progresso-inicio">
-                <p role="alert">{catalogo.mensagem}</p>
-                <button className="botao botao-secundario" type="button" onClick={aoRecarregar}>Tentar novamente</button>
-              </div>
-            ) : jornadas?.tipo === 'erro' ? (
-              <div className="erro-progresso-inicio">
-                <p role="alert">{jornadas.mensagem}</p>
-                <button className="botao botao-secundario" type="button" onClick={() => {
-                  document.getElementById('meu-progresso')?.focus();
-                  recarregarProgresso();
-                }}>Tentar novamente</button>
-              </div>
-            ) : (
-              <div className="resumo-inicio">
-                <img className="trofeu-resumo-inicio" src={trofeuPlatina} width="224" height="280" alt="" />
-                <dl>
-                  <div><dt>Platinas concluídas</dt><dd>{progressoDisponivel ? resumo.guiasConcluidos : '—'}</dd></div>
-                  <div><dt>Platinas em progresso</dt><dd>{progressoDisponivel ? resumo.emAndamento.length : '—'}</dd></div>
-                  <div><dt>Jogos instalados</dt><dd>{pacotesCarregados ? pacotes.length : '—'}</dd></div>
-                </dl>
-              </div>
-            )}
-          </section>
-
-          <section className="painel-inicio" aria-labelledby="titulo-metas-inicio">
-            <header className="titulo-secao-inicio">
-              <h2 id="titulo-metas-inicio">Próximas conquistas</h2>
-              {resumo.pendentes.length > 2 && (
-                <button className="ligacao-inicio" type="button" aria-expanded={mostrarMetas} aria-controls="metas-inicio"
-                  onClick={() => definirMostrarMetas(!mostrarMetas)}>{mostrarMetas ? 'Ver menos' : 'Ver todas'}</button>
-              )}
-            </header>
-            {resumo.pendentes.length > 0 ? (
-              <ul className="metas-inicio" id="metas-inicio">
-                {resumo.pendentes.slice(0, mostrarMetas ? undefined : 2).map((objetivo) =>
-                  <MetaDoInicio key={`${objetivo.pacote.jogo.identificador}:${objetivo.conquista.identificador}`} objetivo={objetivo} />)}
-              </ul>
-            ) : <p className="texto-auxiliar-inicio">{progressoDisponivel ? 'Aqui aparecem as conquistas pendentes dos jogos em progresso.'
-              : 'As conquistas pendentes dependem do progresso local.'}</p>}
-          </section>
-        </aside>
       </div>
     </>
   );

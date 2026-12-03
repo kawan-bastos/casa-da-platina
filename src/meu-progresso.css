@@ -10,40 +10,7 @@
 .grade-meu-progresso .aviso .botao,
 .grade-meu-progresso div.painel > .botao { margin-top: 0.65rem; }
 
-.retomada-do-progresso.painel {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: clamp(15.5rem, 19vw, 19rem);
-  padding: clamp(1rem, 2vw, 2rem);
-  background: var(--arte-inicio, none) var(--posicao-arte-inicio, center) / cover #10202b;
-}
-
-.retomada-do-progresso::after {
-  background: linear-gradient(90deg, #061019f5, #061019bb 54%, #06101950), linear-gradient(0deg, #06101999, transparent 70%);
-}
-
-.retomada-do-progresso p { color: #e4eef6; font-size: 1rem; }
-.retomada-do-progresso h2 { margin: 0.3rem 0; font-size: clamp(1.45rem, 2.3vw, 2.2rem); letter-spacing: -0.025em; }
-.acoes-da-retomada {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 0.85rem 1rem;
-  margin-top: 1rem;
-}
-
-.acoes-da-retomada > :not(a) { flex: 1 1 min(100%, 15rem); max-width: 32rem; min-width: 0; }
-.acoes-da-retomada > div > span:first-child { display: block; margin-bottom: 0.3rem; font-size: 0.9rem; }
-.acoes-da-retomada progress { min-height: 0.65rem; }
-.acoes-da-retomada .botao,
-.retomada-vazia .botao { gap: 0.5rem; text-decoration: none; }
-.acoes-da-retomada .botao { background: #075578; border-color: #5aaacb; color: #f2faff; }
-.acoes-da-retomada .botao:hover { background: #126889; }
-.retomada-vazia .botao { margin-top: 0.85rem; }
-
-.meus-roteiros { margin-top: 1.25rem; }
+.topo-meu-progresso { grid-column: 1 / -1; }
 .meus-roteiros h2,
 .lateral-meu-progresso h2 { display: flex; align-items: center; gap: 0.65rem; font-size: 1.25rem; }
 .meus-roteiros h2 svg,
@@ -140,5 +107,4 @@
 @media (max-width: 35rem) {
   .lista-meus-roteiros a { gap: 0.55rem; padding-inline: 0.65rem; }
   .lista-meus-roteiros a:has(.imagem-meus-roteiros) { grid-template-columns: minmax(0, 23%) minmax(0, 1fr) auto; }
-  .acoes-da-retomada { align-items: start; }
 }

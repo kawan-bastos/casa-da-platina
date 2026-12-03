@@ -35,13 +35,13 @@
   transform: scale(1.12);
 }
 .paisagem-destaque-de-jogo {
-  inset: 0 auto 0 29%;
   z-index: -2;
-  width: auto;
-  max-width: 71%;
-  object-fit: contain;
-  object-position: left center;
-  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 80%, transparent);
+  object-fit: cover;
+  object-position: center 43%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .destaque-inicio .paisagem-destaque-de-jogo { animation: aproximar-cenario 4.6s ease-out both; }
+  @keyframes aproximar-cenario { from { transform: scale(1); } to { transform: scale(1.045); } }
 }
 .capa-destaque-de-jogo {
   position: absolute;
@@ -101,7 +101,7 @@
 @container (max-width: 36rem) {
   .destaque-de-jogo .capa-destaque-de-jogo { display: none; }
   .texto-destaque-de-jogo { max-inline-size: min(100%, 28rem); }
-  .paisagem-destaque-de-jogo { inset: 0 0 0 auto; max-width: 100%; object-position: right top; }
+  .paisagem-destaque-de-jogo { object-position: 65% center; }
 }
 
 @container (min-width: 55rem) {

@@ -120,13 +120,28 @@ export function usePaginaDoCatalogo(ativa: boolean, termo = '', plataforma: numb
 }
 
 const imagensEmAndamento = new Map<string, Promise<ArrayBuffer>>();
+const filaDeImagens: (() => void)[] = [];
+let imagensBaixando = 0;
+
+function iniciarDownloadDeImagem() {
+  if (imagensBaixando < 5) filaDeImagens.shift()?.();
+}
 
 function baixarImagem(identificador: string, panoramica: boolean) {
   const chave = `${panoramica}:${identificador}`;
   const pendente = imagensEmAndamento.get(chave);
   if (pendente) return pendente;
-  const consulta = invoke<ArrayBuffer>('ler_capa_online', { identificador, panoramica })
-    .finally(() => imagensEmAndamento.delete(chave));
+  const consulta = new Promise<ArrayBuffer>((resolver, rejeitar) => {
+    filaDeImagens.push(() => {
+      imagensBaixando += 1;
+      void invoke<ArrayBuffer>('ler_capa_online', { identificador, panoramica })
+        .then(resolver, rejeitar).finally(() => {
+          imagensBaixando -= 1;
+          iniciarDownloadDeImagem();
+        });
+    });
+    iniciarDownloadDeImagem();
+  }).finally(() => imagensEmAndamento.delete(chave));
   imagensEmAndamento.set(chave, consulta);
   return consulta;
 }
@@ -147,7 +162,7 @@ export function useImagemDoJogoOnline({ identificador, panoramica = false, alter
       if (!lerConexao() || carregando || urlCriada) return;
       carregando = true;
       try {
-          const dados = await baixarImagem(id, panoramica).catch((erro: unknown) => {
+        const dados = await baixarImagem(id, panoramica).catch((erro: unknown) => {
           if (ativa && lerConexao() && alternativa) return baixarImagem(alternativa, false);
           throw erro;
         });

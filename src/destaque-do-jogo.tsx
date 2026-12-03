@@ -5,11 +5,10 @@ import './destaque-do-jogo.css';
 function ImagensDoDestaque({ arte, capa }: { arte: string | null; capa: string | null }) {
   const panoramica = useImagemDoJogoOnline({ identificador: arte, panoramica: true });
   const original = useImagemDoJogoOnline({ identificador: capa });
-  const fundo = panoramica.url || original.url;
 
   return (
     <>
-      {fundo && <img className="fundo-destaque-de-jogo" src={fundo} alt="" />}
+      {!panoramica.url && original.url && <img className="fundo-destaque-de-jogo" src={original.url} alt="" />}
       {panoramica.url && <img className="paisagem-destaque-de-jogo" src={panoramica.url} alt="" onError={panoramica.indicarFalha} />}
       {original.url && <img className="capa-destaque-de-jogo" src={original.url} alt="" onError={original.indicarFalha} />}
     </>

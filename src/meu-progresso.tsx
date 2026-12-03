@@ -1,12 +1,13 @@
 import { useMemo, useRef, useState, type Ref } from 'react';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
-import { caminhoDaFicha, caminhoDosGuias } from './destinos-do-inicio';
+import { caminhoDaFicha } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
 import { CapaDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
 import type { Guia, Pacote } from './pacotes';
 import { atualizarProgresso, identificadorDoProgressoSteam, type AlteracaoProgresso } from './progresso';
+import { PainelDeRetomada } from './retomada-da-platina';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './meu-progresso.css';
@@ -16,6 +17,7 @@ type Propriedades = {
   titulo: Ref<HTMLHeadingElement>;
   aoRecarregarCatalogo: () => void;
   jogoDoPiloto?: JogoOnline;
+  jogos: readonly JogoOnline[];
 };
 
 type PacoteComGuia = Pacote & { guia: Guia };
@@ -27,7 +29,7 @@ const filtros: { valor: Filtro; rotulo: string }[] = [
   { valor: 'concluido', rotulo: 'Concluídos' },
 ];
 
-export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPiloto }: Propriedades) {
+export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPiloto, jogos }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
   const fichas = useMemo(() => [guiaPublicado, ...[...pacotes].sort((primeiro, segundo) =>
     ordem.compare(primeiro.jogo.titulo, segundo.jogo.titulo))], [pacotes]);
@@ -36,6 +38,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
   const steam = useProgressoDoJogo(identificadorDoProgressoSteam(guiaPublicado.jogo.id_aplicativo_steam), true);
   const [filtro, definirFiltro] = useState<Filtro>('em-andamento');
   const [guiaEmEdicao, definirGuiaEmEdicao] = useState<string>();
+  const [platinaSelecionada, definirPlatinaSelecionada] = useState<string>();
   const [gravando, definirGravando] = useState(false);
   const [erroAoSalvar, definirErroAoSalvar] = useState<string | null>(null);
   const gravacaoEmAndamento = useRef(false);
@@ -45,16 +48,14 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
   })) : [];
   const emAndamento = resumos.filter(({ situacao }) => situacao === 'em-andamento');
   const concluidos = resumos.filter(({ situacao }) => situacao === 'concluido');
-  const destaque = resumos.find(({ pacote }) => pacote.jogo.identificador === guiaEmEdicao)
-    ?? emAndamento.find(({ etapa }) => etapa) ?? emAndamento[0];
+  const retomada = emAndamento.find(({ pacote }) => pacote.jogo.identificador === platinaSelecionada) ?? emAndamento[0];
+  const destaque = resumos.find(({ pacote }) => pacote.jogo.identificador === guiaEmEdicao) ?? retomada;
   const etapa = destaque?.etapa ?? destaque?.pacote.guia.etapas[0];
   const itensDaEtapa = destaque?.pacote.guia.listas
     .filter(({ identificador }) => etapa?.listas.includes(identificador)).flatMap(({ itens }) => itens) ?? [];
-  const marcadosNaEtapa = itensDaEtapa.filter(({ identificador }) => destaque?.itensSalvos.has(identificador)).length;
   const conquistaDosGuias = resumos.reduce((total, resumo) => total + resumo.conquistasMarcadas, 0);
   const conquistaDaSteam = steam.estado.estado === 'pronto' ? steam.estado.progresso.conquistas_concluidas.length : undefined;
-  const lista = filtro === 'concluido' ? concluidos : emAndamento.filter((resumo) => resumo !== destaque);
-  const arteDoDestaque = destaque?.pacote === guiaPublicado ? jogoDoPiloto?.id_arte ?? jogoDoPiloto?.id_capa : undefined;
+  const lista = filtro === 'concluido' ? concluidos : emAndamento.filter((resumo) => resumo !== retomada);
   const carregando = !estado || catalogo.estado === 'carregando';
   const dadosDoResumo = !carregando && estado?.tipo === 'pronto';
 
@@ -79,7 +80,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
   return (
     <div className="pagina-meu-progresso">
       <div className="grade-meu-progresso">
-        <div>
+        <div className="topo-meu-progresso">
           <h1 ref={titulo} tabIndex={-1}>Meu progresso</h1>
           {catalogo.estado === 'erro' && (
             <div className="aviso aviso-erro">
@@ -95,37 +96,12 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                   Tentar novamente
                 </button>
               </div>
-            ) : destaque ? (
-              <section className={`painel retomada-do-progresso destaque-jogo-online ${classeDaCapa(destaque.pacote.jogo.identificador)}`}
-                aria-labelledby="titulo-da-retomada">
-                {arteDoDestaque && <CapaDoJogoOnline key={arteDoDestaque} identificador={arteDoDestaque} classe="arte-de-fundo-inicio"
-                  panoramica={Boolean(jogoDoPiloto?.id_arte)} alternativa={jogoDoPiloto?.id_capa} />}
-                <p>{destaque.situacao === 'concluido'
-                  ? (destaque.pacote === guiaPublicado ? 'Seção concluída' : 'Roteiro concluído')
-                  : 'Continue de onde parou'}</p>
-                <h2 id="titulo-da-retomada">{destaque.pacote.jogo.titulo}</h2>
-                {etapa && <p>{etapa.titulo}</p>}
-                <div className="acoes-da-retomada">
-                  {itensDaEtapa.length > 0 ? (
-                    <div>
-                      <span>{marcadosNaEtapa} de {itensDaEtapa.length} itens do checklist</span>
-                      <BarraDoInicio progresso={{ marcados: marcadosNaEtapa, total: itensDaEtapa.length }} rotulo="Checklist da etapa" />
-                    </div>
-                  ) : destaque.objetivos.total > 0 ? (
-                    <BarraDoInicio progresso={destaque.objetivos} rotulo="Progresso do roteiro" />
-                  ) : null}
-                  <a className="botao botao-principal" href={caminhoDaFicha(destaque.pacote.jogo, { secao: 'roteiro' }, 'progresso')}>
-                    <Icone nome="retomar" /> {destaque.situacao === 'concluido' ? 'Rever guia' : 'Retomar guia'} <Icone nome="avancar" />
-                  </a>
-                </div>
-              </section>
             ) : (
-              <section className="painel retomada-vazia" aria-labelledby="titulo-da-retomada">
-                <h2 id="titulo-da-retomada">Nenhuma Platina em andamento</h2>
-                <p>Inicie um guia e salve seu avanço para continuar por aqui.</p>
-                <a className="botao botao-secundario" href={caminhoDosGuias}>Explorar guias <Icone nome="avancar" /></a>
-              </section>
+              <PainelDeRetomada jornadas={emAndamento} jogos={jogos} origem="progresso" selecionada={platinaSelecionada}
+                aoSelecionar={(identificador) => { definirGuiaEmEdicao(undefined); definirPlatinaSelecionada(identificador); definirErroAoSalvar(null); }} />
             )}
+        </div>
+        <div>
           <section className="meus-roteiros" aria-labelledby="titulo-meus-roteiros">
             <h2 id="titulo-meus-roteiros" ref={tituloRoteiros} tabIndex={-1}><Icone nome="livro" /> Minhas Platinas</h2>
             {dadosDoResumo && (
@@ -158,7 +134,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                     })}
                   </ul>
                 ) : <p className="vazio-meus-roteiros" role="status">{filtro === 'concluido' ? 'Nenhuma Platina concluída.'
-                  : destaque?.situacao === 'em-andamento' ? 'Nenhuma outra Platina em andamento.' : 'Nenhuma Platina em andamento.'}</p>}
+                  : retomada ? 'Nenhuma outra Platina em andamento.' : 'Nenhuma Platina em andamento.'}</p>}
               </>
             )}
           </section>

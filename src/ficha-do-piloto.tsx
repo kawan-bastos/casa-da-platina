@@ -6,9 +6,8 @@ import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do
 import { focarAoReabrirGuia, GuiaDoPiloto, IndiceDoGuia, tituloDaEtapaPublicada } from './guia-do-piloto';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
-import { Icone } from './inicio';
+import { Icone, TrofeuDaCasa } from './inicio';
 import { plataformasDoJogo, type DadosDoJogoOnline } from './jogos-do-catalogo';
-import trofeuPlatina from './recursos/trofeu-platina.png';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
 import './ficha-do-piloto.css';
@@ -106,7 +105,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           {secao !== 'geral' && <section className="painel painel-ficha" aria-labelledby="progresso-ficha">
             <h2 id="progresso-ficha"><Icone nome="trofeu" /> Meu progresso</h2>
             <div className="progresso-ficha">
-              <img src={trofeuPlatina} alt="" width="96" height="116" />
+              <TrofeuDaCasa />
               <div>
                 {!mostraGuiaPublicado && (
                   <AtalhoDeProgresso href={conquistas} rotulo="Conquistas marcadas" icone="trofeu" progresso={progressoSteam}

@@ -84,7 +84,7 @@
 
 .painel-ficha h2 svg { color: #bde5ff; }
 .progresso-ficha { display: grid; grid-template-columns: minmax(3.75rem, 0.65fr) minmax(0, 1fr); align-items: center; gap: 0.75rem; }
-.progresso-ficha img { display: block; width: 100%; max-width: 7.5rem; height: auto; margin-inline: auto; }
+.progresso-ficha .trofeu-da-casa { max-width: 7.5rem; margin-inline: auto; }
 .linha-progresso-ficha {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

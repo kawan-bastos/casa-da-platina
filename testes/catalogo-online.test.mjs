@@ -83,12 +83,16 @@ test('retorna vazio e mantém o título consultado como texto da busca', async (
 
 test('primeira lista preserva a curadoria e as próximas páginas excluem os jogos selecionados', async () => {
   const portal = { id: 900002, name: 'Portal 2', slug: 'portal-2', platforms: [{ id: 6, name: 'PC (Microsoft Windows)' }] };
+  const elden = { id: 900003, name: 'Elden Ring', slug: 'elden-ring', artworks: remastered.artworks,
+    screenshots: [{ image_id: 'capturaelden', width: 1920, height: 1080 }] };
+  const hollow = { id: 900004, name: 'Hollow Knight', slug: 'hollow-knight' };
   const outros = Array.from({ length: 13 }, (_, indice) => ({ id: 800000 - indice, name: `Jogo ${indice + 1}` }));
-  const provedor = criarProvedorIgdb({ ...credenciais, requisitar: async (url, { body }) => {
+  const provedor = criarProvedorIgdb({ ...credenciais, exibirCapas: true, requisitar: async (url, { body }) => {
     if (url.startsWith('https://id.twitch.tv/')) return Response.json(token);
     if (/where slug = \(/.test(body)) {
       assert.match(body, /"hades--1","baldurs-gate-iii"/);
-      return Response.json([portal, remastered]);
+      assert.match(body, /"hollow-knight"/);
+      return Response.json([hollow, portal, remastered, elden]);
     }
     assert.match(body, /sort id desc; where first_release_date > 0 .* & slug != \(/);
     if (body.endsWith('offset 0; limit 13;')) return Response.json(outros);
@@ -96,7 +100,8 @@ test('primeira lista preserva a curadoria e as próximas páginas excluem os jog
     return Response.json(outros.slice(12));
   } });
   const selecao = await provedor.listar({ termo: '', plataforma: null, pagina: 0 });
-  assert.deepEqual(selecao.jogos.map(({ identificador }) => identificador), [remastered.id, portal.id]);
+  assert.deepEqual(selecao.jogos.map(({ identificador }) => identificador), [remastered.id, portal.id, elden.id, hollow.id]);
+  assert.equal(selecao.jogos[2].id_arte, 'capturaelden');
   assert.equal(selecao.proxima_pagina, 1);
   const primeira = await provedor.listar({ termo: '', plataforma: null, pagina: 1 });
   assert.equal(primeira.jogos.length, 12);
@@ -126,8 +131,8 @@ test('o serviço local diferencia erro do provedor, bloqueia origens web e mant�
   const imagem = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
   const servidor = criarServidorIgdb({ ...credenciais, exibirCapas: true, requisitar: async (url) => {
     if (url.startsWith('https://id.twitch.tv/')) return Response.json(token);
-    if (url === 'https://images.igdb.com/igdb/image/upload/t_cover_big/copiloto.jpg'
-        || url === 'https://images.igdb.com/igdb/image/upload/t_720p/panorama.jpg') {
+    if (url === 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/copiloto.jpg'
+        || url === 'https://images.igdb.com/igdb/image/upload/t_1080p/panorama.jpg') {
       return new Response(imagem, { headers: { 'Content-Type': 'image/jpeg' } });
     }
     return new Response('diagnóstico reservado', { status: 503 });

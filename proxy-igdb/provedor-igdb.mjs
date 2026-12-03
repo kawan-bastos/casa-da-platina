@@ -2,12 +2,14 @@ const jogosIgdb = 'https://api.igdb.com/v4/games';
 const tokenTwitch = 'https://id.twitch.tv/oauth2/token';
 const imagensIgdb = 'https://images.igdb.com/igdb/image/upload/';
 const campos = 'fields name,slug,version_title,platforms.name,cover.image_id,artworks.image_id,artworks.width,artworks.height,'
-  + 'screenshots.image_id,external_games.uid,external_games.platform,external_games.url,external_games.external_game_source.name,websites.url;';
+  + 'screenshots.image_id,screenshots.width,screenshots.height,external_games.uid,external_games.platform,external_games.url,external_games.external_game_source.name,websites.url;';
 const slugDoPiloto = 'the-witcher-3-wild-hunt-remastered';
 const pcWindows = 6;
 const aplicativoSteamDoPiloto = 292030;
 const nomesDoPiloto = /^(?:the )?witcher 3(?: wild hunt)?(?: remastered)?$|^wild hunt$/i;
-const selecaoEditorial = [slugDoPiloto, 'portal-2', 'elden-ring', 'hades--1', 'baldurs-gate-iii', 'celeste'];
+const selecaoEditorial = [slugDoPiloto, 'portal-2', 'elden-ring', 'hades--1', 'baldurs-gate-iii', 'celeste',
+  'hollow-knight', 'sekiro-shadows-die-twice', 'stardew-valley', 'disco-elysium', 'ghost-of-tsushima', 'control'];
+const preferemCaptura = new Set(['elden-ring']);
 const filtroDePlataformas = new Set([pcWindows, 48, 130, 167, 169]);
 const jogosPorPagina = 12;
 
@@ -48,6 +50,10 @@ function referenciaSteamDoPiloto(referencia) {
   }
 }
 
+function proporcaoPanoramica(imagem) {
+  return idDeCapaValido(imagem?.image_id) && imagem.width >= 960 && imagem.height > 0 && imagem.width >= imagem.height * 1.5;
+}
+
 function apresentarJogo(jogo, exibirCapas) {
   const titulo = lerTexto(jogo?.name, 240);
   if (!titulo || !Number.isSafeInteger(jogo.id) || jogo.id <= 0 || jogo.id > 0xffffffff) {
@@ -59,9 +65,9 @@ function apresentarJogo(jogo, exibirCapas) {
   const sites = Array.isArray(jogo.websites) ? jogo.websites : [];
   const steam = remastered && plataformas.some((plataforma) => plataforma?.id === pcWindows)
     && (referencias.some(referenciaSteamDoPiloto) || sites.some(referenciaSteamDoPiloto)) ? aplicativoSteamDoPiloto : null;
-  const arte = exibirCapas && Array.isArray(jogo.artworks) ? jogo.artworks.find((imagem) => (
-    idDeCapaValido(imagem?.image_id) && imagem.height > 0 && imagem.width >= imagem.height * 1.5
-  )) : undefined;
+  const capturaPanoramica = exibirCapas && Array.isArray(jogo.screenshots) ? jogo.screenshots.find(proporcaoPanoramica) : undefined;
+  const arte = exibirCapas && Array.isArray(jogo.artworks) ? jogo.artworks.find(proporcaoPanoramica) : undefined;
+  const fundo = (preferemCaptura.has(jogo.slug) && capturaPanoramica) || arte || capturaPanoramica;
   const capturas = exibirCapas && steam && Array.isArray(jogo.screenshots)
     ? [...new Set(jogo.screenshots.map((captura) => captura?.image_id).filter(idDeCapaValido))].slice(0, 4) : [];
 
@@ -71,7 +77,7 @@ function apresentarJogo(jogo, exibirCapas) {
     edicao: lerTexto(jogo.version_title, 100) || (remastered ? 'Remastered' : null),
     plataformas: [...new Set(plataformas.map((plataforma) => lerTexto(plataforma?.name, 100)).filter(Boolean))].slice(0, 24),
     id_capa: exibirCapas && idDeCapaValido(jogo.cover?.image_id) ? jogo.cover.image_id : null,
-    id_arte: arte?.image_id ?? null,
+    id_arte: fundo?.image_id ?? null,
     ids_capturas: capturas,
     id_aplicativo_steam: steam,
     slug: typeof jogo.slug === 'string' && /^[a-z0-9][a-z0-9-]{0,199}$/.test(jogo.slug) ? jogo.slug : null,
@@ -215,6 +221,13 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
     }, 'capa_indisponivel');
   }
 
+  function carregarImagemMaior(identificador, maior, alternativa) {
+    return carregarImagem(identificador, maior).catch((erro) => {
+      if (erro.codigo === 'limite_requisicoes') throw erro;
+      return carregarImagem(identificador, alternativa);
+    });
+  }
+
   return {
     listar,
     async buscar(termo) {
@@ -234,10 +247,10 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
       return apresentarJogo(jogo, exibirCapas);
     },
     capa(identificador) {
-      return carregarImagem(identificador, 't_cover_big');
+      return carregarImagemMaior(identificador, 't_cover_big_2x', 't_cover_big');
     },
     arte(identificador) {
-      return carregarImagem(identificador, 't_720p');
+      return carregarImagemMaior(identificador, 't_1080p', 't_720p');
     },
   };
 }
