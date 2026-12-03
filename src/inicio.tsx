@@ -488,8 +488,8 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
               <div className="resumo-inicio">
                 <img className="trofeu-resumo-inicio" src={trofeuPlatina} width="224" height="280" alt="" />
                 <dl>
-                  <div><dt>Roteiros concluídos</dt><dd>{progressoDisponivel ? resumo.guiasConcluidos : '—'}</dd></div>
-                  <div><dt>Jogos em progresso</dt><dd>{progressoDisponivel ? resumo.emAndamento.length : '—'}</dd></div>
+                  <div><dt>Platinas concluídas</dt><dd>{progressoDisponivel ? resumo.guiasConcluidos : '—'}</dd></div>
+                  <div><dt>Platinas em progresso</dt><dd>{progressoDisponivel ? resumo.emAndamento.length : '—'}</dd></div>
                   <div><dt>Jogos instalados</dt><dd>{pacotesCarregados ? pacotes.length : '—'}</dd></div>
                 </dl>
               </div>

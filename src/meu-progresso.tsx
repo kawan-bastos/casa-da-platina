@@ -121,13 +121,13 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
               </section>
             ) : (
               <section className="painel retomada-vazia" aria-labelledby="titulo-da-retomada">
-                <h2 id="titulo-da-retomada">Nenhum roteiro em andamento</h2>
+                <h2 id="titulo-da-retomada">Nenhuma Platina em andamento</h2>
                 <p>Inicie um guia e salve seu avanço para continuar por aqui.</p>
                 <a className="botao botao-secundario" href={caminhoDosGuias}>Explorar guias <Icone nome="avancar" /></a>
               </section>
             )}
           <section className="meus-roteiros" aria-labelledby="titulo-meus-roteiros">
-            <h2 id="titulo-meus-roteiros" ref={tituloRoteiros} tabIndex={-1}><Icone nome="livro" /> Meus roteiros</h2>
+            <h2 id="titulo-meus-roteiros" ref={tituloRoteiros} tabIndex={-1}><Icone nome="livro" /> Minhas Platinas</h2>
             {dadosDoResumo && (
               <>
                 <div className="filtros-meus-roteiros" role="group" aria-label="Situação dos roteiros">
@@ -157,8 +157,8 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                       );
                     })}
                   </ul>
-                ) : <p className="vazio-meus-roteiros" role="status">{filtro === 'concluido' ? 'Nenhum roteiro concluído.'
-                  : destaque?.situacao === 'em-andamento' ? 'Nenhum outro roteiro em andamento.' : 'Nenhum roteiro em andamento.'}</p>}
+                ) : <p className="vazio-meus-roteiros" role="status">{filtro === 'concluido' ? 'Nenhuma Platina concluída.'
+                  : destaque?.situacao === 'em-andamento' ? 'Nenhuma outra Platina em andamento.' : 'Nenhuma Platina em andamento.'}</p>}
               </>
             )}
           </section>
@@ -167,7 +167,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
           <section className="painel" aria-labelledby="titulo-resumo-progresso">
             <h2 id="titulo-resumo-progresso"><Icone nome="trofeu" /> Meu resumo</h2>
             <dl className="resumo-meu-progresso">
-              <div><dt><Icone nome="trofeu" /> Roteiros em andamento</dt><dd>{dadosDoResumo ? emAndamento.length : '—'}</dd></div>
+              <div><dt><Icone nome="trofeu" /> Platinas em andamento</dt><dd>{dadosDoResumo ? emAndamento.length : '—'}</dd></div>
               <div><dt><Icone nome="livro" /> Conquistas marcadas
                 {dadosDoResumo && conquistaDaSteam !== undefined && conquistaDaSteam > 0 && (
                   <small>{conquistaDosGuias} em guias · {conquistaDaSteam} da Steam</small>
