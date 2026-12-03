@@ -140,12 +140,12 @@ O backup é um arquivo JSON local de até 64 MiB. A versão `1` tem o identifica
 
 Se você instalou pacotes complementares ou de teste, guarde os arquivos separadamente para recuperar o conteúdo. A biblioteca e as conquistas importadas podem ser consultadas novamente após vincular um perfil Steam. O backup exclui o SteamID, o cache da integração, as credenciais e as configurações do proxy.
 
-1. Abra **Backup → Exportar backup**. Escolha uma pasta e um nome novo para o arquivo. O aplicativo mostra o caminho quando termina de salvar.
-2. Em **Backup → Abrir backup**, selecione o arquivo. O aplicativo confere o formato, a versão, a integridade e os dados. A prévia mostra os totais do progresso, a preferência da Steam, os pacotes ausentes e os que estão instalados em outra versão.
+1. Em **Configurações → Arquivo de backup**, clique em **Exportar backup**. Escolha uma pasta e um nome novo para o arquivo. O aplicativo mostra o caminho quando termina de salvar.
+2. No mesmo painel, clique em **Abrir backup** e selecione o arquivo. O aplicativo confere o formato, a versão, a integridade e os dados. A prévia mostra os totais do progresso, a preferência da Steam, os pacotes ausentes e os que estão instalados em outra versão.
 3. Selecione **Restaurar estes dados** e confira a confirmação. **Restaurar e substituir** aplica as marcações, etapas e preferências da prévia no lugar das atuais. **Cancelar** volta à prévia.
 4. Antes da troca, o aplicativo grava a cópia de recuperação. Se a gravação da cópia falhar, o progresso atual é preservado. Se a restauração for interrompida antes de confirmar a transação SQLite, reabra o aplicativo para usar os dados anteriores.
-5. Para recuperar o estado anterior a uma restauração já aplicada, abra **Backup → Abrir cópia de recuperação**, confira a prévia e confirme. O arquivo de recuperação passa a guardar o estado que estava ativo antes dessa nova restauração.
-6. Para recuperar o conteúdo de um pacote que você instalou manualmente, escolha o arquivo correspondente em **Armazenamento → Instalar pacote**. Quando a prévia tiver apenas o identificador do jogo, procure um pacote com aquele `jogo.identificador`. As marcações reaparecem nos itens com os mesmos identificadores.
+5. Para recuperar o estado anterior a uma restauração já aplicada, use **Configurações → Abrir cópia de recuperação**, confira a prévia e confirme. O arquivo de recuperação passa a guardar o estado que estava ativo antes dessa nova restauração.
+6. Para recuperar o conteúdo de um pacote que você instalou manualmente, escolha o arquivo correspondente em **Configurações → Instalar pacote**. Quando a prévia tiver apenas o identificador do jogo, procure um pacote com aquele `jogo.identificador`. As marcações reaparecem nos itens com os mesmos identificadores.
 
 ### Testar backup em um perfil isolado
 
@@ -214,11 +214,10 @@ Os pacotes em JSON servem para preparar e testar guias e mapas, manter conteúdo
 
 ### Instalar, remover e reinstalar pacotes
 
-1. Na janela **Casa da Platina**, abra **Armazenamento → Instalar pacote** e escolha um arquivo `.json` no computador.
+1. Na janela **Casa da Platina**, abra **Configurações → Instalar pacote** e escolha um arquivo `.json` no computador.
 2. Aguarde a confirmação. O jogo aparece na seção **Disponíveis neste dispositivo** do Catálogo. O cartão abre a página com a descrição, as plataformas e o conteúdo do pacote.
-3. Para conferir o espaço ocupado, abra **Armazenamento**. Cada pacote exibe o tamanho do seu conteúdo. A tela também mostra o tamanho do arquivo SQLite do catálogo, que inclui a estrutura compartilhada.
-4. Use **Remover pacote** na tela de armazenamento ou na página do jogo e confirme. O aplicativo libera o conteúdo do pacote e compacta o catálogo quando possível. Se a compactação falhar, o espaço interno pode ser reutilizado em novas instalações.
-5. Para conferir a reinstalação, marque o diário no mapa do Arquipélago do Âmbar, remova o pacote e confira que ele saiu da lista. Instale-o novamente. O diário deve voltar marcado no mapa e no checklist.
+3. Use **Remover pacote** na página do jogo e confirme. O aplicativo libera o conteúdo do pacote e compacta o catálogo quando possível. Se a compactação falhar, o espaço interno pode ser reutilizado em novas instalações.
+4. Para conferir a reinstalação, marque o diário no mapa do Arquipélago do Âmbar, remova o pacote e confira que ele saiu da lista. Instale-o novamente. O diário deve voltar marcado no mapa e no checklist.
 
 Para testar os filtros com os exemplos instalados, digite `metro`. Após limpar a busca, filtre por **Nintendo Switch** para ver o Farol da Neblina. Com **Todas as plataformas**, selecione **Sem conteúdo adicional** para ver Metrô da Aurora ou **Mapa interativo** para ver o Arquipélago do Âmbar. O filtro **Guia de platina** inclui Arquipélago do Âmbar e Estação dos Ventos.
 

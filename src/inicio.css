@@ -132,6 +132,8 @@
 .divisao-inicio { height: 1px; margin-block: 0.5rem; background: #263c4b; }
 
 .pagina-inicio { position: relative; min-width: 0; padding: 0.85rem clamp(0.875rem, 1.5vw, 1.5rem) 2rem; overflow-wrap: anywhere; }
+.conteudo-configuracoes { display: grid; gap: 1rem; max-width: 52rem; }
+.conteudo-configuracoes #titulo-pacotes-locais { margin-bottom: 0.75rem; }
 .estrutura-inicio > main { grid-area: principal; }
 .barra-inicio {
   grid-area: barra;
@@ -420,7 +422,7 @@
   .lateral-inicio nav { display: flex; flex-wrap: wrap; }
   .lateral-inicio nav :is(a, button) { min-height: 2.2rem; font-size: 0.8rem; }
   .lateral-inicio nav svg { width: 1rem; height: 1rem; }
-  .divisao-inicio { display: none; }
+  .divisao-inicio { flex-basis: 100%; margin-block: 0.25rem; }
 }
 
 @media (max-width: 29rem) {

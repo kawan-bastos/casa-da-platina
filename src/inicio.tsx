@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { caminhoDoArmazenamento } from './armazenamento';
-import { caminhoDoBackup } from './backup';
 import { BordaDoResumo } from './borda-do-resumo';
 import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
 import { caminhoDasConquistasSteam, type DefinicoesCarregadas } from './conquistas-steam';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDaFicha, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio,
-  caminhoDoMeuProgresso, destinoParaAbrirGuia, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
+import { caminhoDaComunidade, caminhoDaFicha, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoInicio,
+  caminhoDoMeuProgresso, caminhoDosGuias, caminhoDosMapas, caminhoDoSobreMais,
+  destinoParaAbrirGuia, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, temConquistasSteam,
@@ -26,11 +25,10 @@ const desenhos = {
   mapa: 'm3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16',
   lista: 'M9 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v5H9V3Zm-1 11 2 2 5-5',
   cartas: 'm3 6 6-2m-6 2q-1 .3-.7 1.4l3.1 12q.3 1 1.3.7l2.4-.6M10 3l5-.3q1 0 1.2 1L16.4 6m-6.4-3q-1 0-1 1.1l.8 13.8q.1 1 1.2 1l1.2-.1m3.5-13 5.7 2q1 .3.7 1.3l-4 11.4q-.3 1-1.3.7l-5.7-2q-1-.4-.7-1.4l4-11.4q.3-1 1.3-.6Z',
-  progresso: 'M4 3v17h17M8 16v-4m5 4V9m5 7V5',
   steam: 'M5 17a4 4 0 1 0 4-4l-4-2m5.5 2.5 3-6A5 5 0 1 1 18 15l-5 3m5-11a2 2 0 1 0 .01 0Z',
   jogador: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
-  backup: 'M20 7v12H4V7m-2-4h20v4H2V3Zm7 10h6',
-  armazenamento: 'M4 5h16l2 10v4H2v-4L4 5ZM2 15h20m-5 2h2',
+  comunidade: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M18 4a4 4 0 0 1 0 8m2 3a4 4 0 0 1 2 3.5V21M6 4a4 4 0 0 0 0 8m-2 3a4 4 0 0 0-2 3.5V21',
+  configuracoes: 'M9.5 3h5l.6 2.8 2 .9 2.5-.9 2.5 4.3-2 1.9v2l2 1.9-2.5 4.3-2.5-.9-2 .9-.6 2.8h-5l-.6-2.8-2-.9-2.5.9-2.5-4.3 2-1.9v-2l-2-1.9 2.5-4.3 2.5.9 2-.9L9.5 3ZM15 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   busca: 'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-2 5 5',
   avancar: 'M3 12h17m-6-6 6 6-6 6',
   chevron: 'm9 4 8 8-8 8',
@@ -67,10 +65,17 @@ export function TrofeuDaCasa() {
   );
 }
 
-const atalhosDeConteudo = [
-  { icone: 'trofeu', titulo: 'Guias de platina', filtro: 'guia' },
-  { icone: 'mapa', titulo: 'Mapas interativos', filtro: 'mapas' },
-  { icone: 'lista', titulo: 'Checklists', filtro: 'checklists' },
+const abasPrincipais = [
+  { caminho: caminhoDoInicio, icone: 'inicio', titulo: 'Início' },
+  { caminho: caminhoDoCatalogo, icone: 'catalogo', titulo: 'Catálogo de Jogos' },
+  { caminho: caminhoDosGuias, icone: 'trofeu', titulo: 'Guias de Platina' },
+  { caminho: caminhoDosMapas, icone: 'mapa', titulo: 'Mapas Interativos' },
+  { caminho: caminhoDaComunidade, icone: 'comunidade', titulo: 'Comunidade' },
+] as const;
+
+const abasDoAplicativo = [
+  { caminho: caminhoDasConfiguracoes, icone: 'configuracoes', titulo: 'Configurações' },
+  { caminho: caminhoDoSobreMais, icone: 'informacao', titulo: 'Sobre mais' },
 ] as const;
 
 const pacotesVazios: Pacote[] = [];
@@ -86,7 +91,15 @@ export function classeDaCapa(identificador: string) {
   }
 }
 
-export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () => void; pagina?: 'inicio' | 'guias' | 'catalogo' | 'progresso' }) {
+export function NavegacaoDoInicio({ aoPular, caminhoAtivo }: { aoPular: () => void; caminhoAtivo: string }) {
+  function renderizarAba({ caminho, icone, titulo }: (typeof abasPrincipais | typeof abasDoAplicativo)[number]) {
+    return (
+      <a key={caminho} href={caminho} aria-current={caminhoAtivo === caminho ? 'page' : undefined}>
+        <Icone nome={icone} />{titulo}
+      </a>
+    );
+  }
+
   return (
     <aside className="lateral-inicio">
       <button className="pular-navegacao" type="button" onClick={aoPular}>Ir para o conteúdo</button>
@@ -95,17 +108,9 @@ export function NavegacaoDoInicio({ aoPular, pagina = 'inicio' }: { aoPular: () 
         <span><small>Casa da</small><strong>Platina</strong></span>
       </a>
       <nav aria-label="Navegação principal">
-        <a href={caminhoDoInicio} aria-current={pagina === 'inicio' ? 'page' : undefined}><Icone nome="inicio" />Início</a>
-        {atalhosDeConteudo.map(({ icone, titulo, filtro }) => (
-          <a key={filtro} href={caminhoDoCatalogoFiltrado(filtro)}
-            aria-current={pagina === 'guias' && filtro === 'guia' ? 'page' : undefined}><Icone nome={icone} />{titulo}</a>
-        ))}
-        <a href={caminhoDoMeuProgresso} aria-current={pagina === 'progresso' ? 'page' : undefined}><Icone nome="progresso" />Meu progresso</a>
-        <a href={pagina === 'catalogo' ? caminhoDoCatalogo : caminhoDoCatalogoFiltrado('todos')}
-          aria-current={pagina === 'catalogo' ? 'page' : undefined}><Icone nome="catalogo" />Catálogo de jogos</a>
-        <div className="divisao-inicio" />
-        <a href={caminhoDoArmazenamento}><Icone nome="armazenamento" />Armazenamento</a>
-        <a href={caminhoDoBackup}><Icone nome="backup" />Backup</a>
+        {abasPrincipais.map(renderizarAba)}
+        <div className="divisao-inicio" aria-hidden="true" />
+        {abasDoAplicativo.map(renderizarAba)}
       </nav>
       <PerfilDoJogador />
     </aside>
@@ -405,7 +410,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
           <section className="secao-inicio" aria-labelledby="titulo-guias-destaque">
             <header className="titulo-secao-inicio">
               <h2 id="titulo-guias-destaque">Guias em destaque</h2>
-              <a className="ligacao-inicio" href={caminhoDoCatalogoFiltrado('guia')}>Ver todos <Icone nome="avancar" /></a>
+              <a className="ligacao-inicio" href={caminhoDosGuias}>Ver todos <Icone nome="avancar" /></a>
             </header>
             <ul className="guias-inicio">{cartaoDeGuia(guiaPublicado)}</ul>
           </section>
@@ -413,7 +418,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
           {guiasLocais.some((pacote) => pacote !== pacoteDoPiloto) && <section className="secao-inicio" aria-labelledby="titulo-guias-inicio">
             <header className="titulo-secao-inicio">
               <h2 id="titulo-guias-inicio">Seus guias</h2>
-              <a className="ligacao-inicio" href={caminhoDoCatalogoFiltrado('guia')}>Ver todos <Icone nome="avancar" /></a>
+              <a className="ligacao-inicio" href={caminhoDosGuias}>Ver todos <Icone nome="avancar" /></a>
             </header>
             <ul className="guias-inicio">
               {guiasLocais.filter((pacote) => pacote !== pacoteDoPiloto).slice(0, 6).map(cartaoDeGuia)}

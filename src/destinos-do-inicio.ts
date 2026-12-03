@@ -5,6 +5,10 @@ import type { Pacote } from './pacotes';
 export const caminhoDoInicio = '#/inicio';
 export const caminhoDoCatalogo = '#/';
 export const caminhoDosGuias = `${caminhoDoCatalogo}?conteudo=guia`;
+export const caminhoDosMapas = `${caminhoDoCatalogo}?conteudo=mapas`;
+export const caminhoDaComunidade = '#/comunidade';
+export const caminhoDasConfiguracoes = '#/configuracoes';
+export const caminhoDoSobreMais = '#/sobre-mais';
 export const caminhoDoProgressoInicial = '#/inicio?secao=progresso';
 export const caminhoDoMeuProgresso = '#/progresso';
 

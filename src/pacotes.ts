@@ -107,13 +107,6 @@ export type ReferenciaDePacote = {
   versao_pacote: string;
 };
 
-export type PacoteNoArmazenamento = ReferenciaDePacote & { tamanho_bytes: number };
-
-export type ArmazenamentoDePacotes = {
-  pacotes: PacoteNoArmazenamento[];
-  tamanho_catalogo_bytes: number;
-};
-
 const limiteTamanhoPacote = 1024 * 1024;
 
 export async function listarPacotes(): Promise<Pacote[]> {
@@ -121,10 +114,6 @@ export async function listarPacotes(): Promise<Pacote[]> {
     throw new Error('Abra a versão de desktop para acessar o catálogo local.');
   }
   return invoke<Pacote[]>('listar_pacotes');
-}
-
-export function lerArmazenamentoDePacotes(): Promise<ArmazenamentoDePacotes> {
-  return invoke<ArmazenamentoDePacotes>('ler_armazenamento_de_pacotes');
 }
 
 async function lerArquivoDoPacote(arquivo: File): Promise<string> {
