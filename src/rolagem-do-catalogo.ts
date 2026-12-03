@@ -32,7 +32,7 @@ export function useRolagemDaFileira(quantidade: number) {
     };
 
     const iniciar = () => {
-      const limite = lista.scrollWidth - lista.clientWidth;
+      const limite = area.scrollWidth - area.clientWidth;
       if (limite <= 4 || !visivel || document.hidden || movimentoReduzido.matches || tocando
         || area.matches(':hover, :focus-within')) return;
 
@@ -46,7 +46,11 @@ export function useRolagemDaFileira(quantidade: number) {
         { duration: Math.abs(destino - inicio) / pixelsPorSegundo * 1000, fill: 'both' },
       );
       trecho = { animacao, inicio, destino };
-      animacao.onfinish = () => programar(pausaNasExtremidades);
+      animacao.onfinish = () => {
+        if (trecho?.animacao !== animacao) return;
+        indoParaADireita = destino === 0;
+        programar(pausaNasExtremidades);
+      };
     };
 
     function programar(atraso = atrasoParaRetomar) {
