@@ -31,7 +31,7 @@ export function DestaqueDoJogo({ jogo, classe, contexto, subtitulo, nivel: Titul
       {controles}
       <div className="texto-destaque-de-jogo">
         {contexto && <p className="contexto-destaque-de-jogo">{contexto}</p>}
-        <Titulo ref={tituloRef} id={id} tabIndex={tituloRef ? -1 : undefined}>
+        <Titulo ref={tituloRef} id={id} tabIndex={tituloRef ? -1 : undefined} aria-live={controles ? 'polite' : undefined}>
           {separador < 0 ? nome : <>{nome.slice(0, separador + 1)}<br className="quebra-destaque-de-jogo" /> {nome.slice(separador + 2)}</>}
           {edicao && <> <span>{edicao}</span></>}
         </Titulo>

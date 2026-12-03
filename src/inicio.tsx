@@ -342,9 +342,6 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
           controles={destaques.length > 1 && (
             <div className="alternar-destaque-do-inicio" role="group" aria-label="Jogos em destaque">
               <button type="button" aria-label="Destaque anterior" onClick={() => mudarDestaque(-1)}><Icone nome="chevron" /></button>
-              <output aria-label={`Destaque ${indiceDoDestaque + 1} de ${destaques.length}: ${destaqueDoCatalogo.titulo}`}>
-                {indiceDoDestaque + 1} / {destaques.length}
-              </output>
               <button type="button" aria-label="Próximo destaque" onClick={() => mudarDestaque(1)}><Icone nome="chevron" /></button>
             </div>
           )}>
