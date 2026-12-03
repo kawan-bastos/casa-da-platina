@@ -4,6 +4,7 @@ import { normalizarTextoDeBusca } from './busca';
 import { comparacoesComunitarias } from './comparacoes-de-platina';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaColecaoDoCatalogo, caminhoDoCatalogo, caminhoDoJogo, type ColecaoDoCatalogo } from './destinos-do-inicio';
+import { plataformasDoFiltro, validarPlataformaDoCatalogo } from './filtros-de-navegacao';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
 import { classeDaCapa, Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
@@ -17,14 +18,6 @@ type Consulta<Dados> =
   | { tipo: 'carregando' }
   | { tipo: 'erro'; erro: unknown }
   | { tipo: 'pronto'; dados: Dados };
-
-const plataformasDoFiltro = [
-  { identificador: 6, rotulo: 'PC (Windows)', nomesLocais: /^(?:pc(?: microsoft)?(?: windows)?|windows)$/ },
-  { identificador: 167, rotulo: 'PlayStation 5', nomesLocais: /^(?:ps5|playstation 5)$/ },
-  { identificador: 48, rotulo: 'PlayStation 4', nomesLocais: /^(?:ps4|playstation 4)$/ },
-  { identificador: 169, rotulo: 'Xbox Series X|S', nomesLocais: /^xbox series(?: x(?: s)?| s)?$/ },
-  { identificador: 130, rotulo: 'Nintendo Switch', nomesLocais: /^(?:nintendo )?switch$/ },
-];
 
 type PropriedadesDaBusca = {
   campo: RefObject<HTMLInputElement | null>;
@@ -153,7 +146,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
         </div>
         <div className="campo">
           <select aria-label="Plataforma" value={plataforma ?? ''}
-            onChange={(evento) => buscar(texto, Number(evento.currentTarget.value) || null)}>
+            onChange={(evento) => buscar(texto, validarPlataformaDoCatalogo(Number(evento.currentTarget.value)))}>
             <option value="">Plataforma</option>
             {plataformasDoFiltro.map(({ identificador, rotulo }) => <option key={identificador} value={identificador}>{rotulo}</option>)}
           </select>

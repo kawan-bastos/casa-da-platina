@@ -4,11 +4,15 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { InicializacaoComWindows } from './inicializacao-windows';
 import { lerPaginaDeAbertura, paginasDeAbertura, salvarPaginaDeAbertura } from './preferencias-gerais';
 
-export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimizarAoFechar, aoMudarMinimizacao }: {
+export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimizarAoFechar, aoMudarMinimizacao,
+  lembrarFiltros, aoMudarLembrancaDosFiltros, erroAoLembrarFiltros }: {
   lembrarTamanho: boolean;
   aoMudarLembranca: (lembrar: boolean) => void;
   minimizarAoFechar: boolean;
   aoMudarMinimizacao: (minimizar: boolean) => void;
+  lembrarFiltros: boolean;
+  aoMudarLembrancaDosFiltros: (lembrar: boolean) => void;
+  erroAoLembrarFiltros: boolean;
 }) {
   const [pagina, definirPagina] = useState(lerPaginaDeAbertura);
   const [erroAoSalvar, definirErroAoSalvar] = useState(false);
@@ -98,6 +102,19 @@ export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimiza
           </button>
         )}
         {erroAoSair && <p role="alert" className="aviso aviso-erro">Não foi possível fechar o aplicativo.</p>}
+      </section>
+      <section className="grupo-de-preferencias-gerais" aria-labelledby="titulo-navegacao-geral">
+        <h3 id="titulo-navegacao-geral">Navegação</h3>
+        <label className="preferencia-geral">
+          <span>
+            <span id="rotulo-lembrar-filtros">Lembrar filtros</span>
+            <small id="descricao-lembrar-filtros">Guarda os filtros do Catálogo e dos Guias ao fechar o aplicativo.</small>
+          </span>
+          <input className="interruptor-geral" type="checkbox" role="switch"
+            aria-labelledby="rotulo-lembrar-filtros" aria-describedby="descricao-lembrar-filtros"
+            checked={lembrarFiltros} onChange={(evento) => aoMudarLembrancaDosFiltros(evento.currentTarget.checked)} />
+        </label>
+        {erroAoLembrarFiltros && <p className="aviso aviso-erro" role="alert">Não foi possível guardar os filtros neste dispositivo.</p>}
       </section>
     </>
   );

@@ -2,6 +2,8 @@ import { invoke, isTauri } from '@tauri-apps/api/core';
 import { useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
+import { dificuldadesDosGuias, ordensDosGuias, situacoesDosGuias, tamanhosDePaginaDosGuias, temposDosGuias,
+  type OpcoesDosGuias } from './filtros-de-navegacao';
 import { comparacoesComunitarias, type ComparacaoComunitaria } from './comparacoes-de-platina';
 import { resumirJornadas, resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha } from './destinos-do-inicio';
@@ -17,7 +19,7 @@ import './guias.css';
 type Situacao = ReturnType<typeof resumirProgressoDoGuia>['situacao'];
 type PacoteComGuia = Pacote & { guia: Guia };
 type Jornada = ReturnType<typeof resumirJornadas>['emAndamento'][number];
-type Faixa = { valor: string; rotulo: string; minimo: number; maximo: number };
+type Faixa = (typeof dificuldadesDosGuias)[number];
 
 type FichaDaComparacao = {
   identificador: string;
@@ -32,36 +34,8 @@ type FichaDaComparacao = {
   comparacao?: ComparacaoComunitaria;
 };
 
-export type OpcoesDosGuias = {
-  busca: string;
-  plataforma: string;
-  dificuldade: string;
-  tempo: string;
-  semPerdiveis: boolean;
-  situacao: '' | Exclude<Situacao, 'nao-iniciado'>;
-  ordem: 'destaques' | 'crescente' | 'decrescente';
-  pagina: number;
-  porPagina: number;
-};
-
-export const opcoesIniciaisDosGuias: OpcoesDosGuias = {
-  busca: '', plataforma: '', dificuldade: '', tempo: '', semPerdiveis: false,
-  situacao: '', ordem: 'destaques', pagina: 1, porPagina: 6,
-};
-
 const semPacotes: Pacote[] = [];
 const classificador = new Intl.Collator('pt-BR', { sensitivity: 'base' });
-const tamanhosDePagina = [6, 12, 24];
-const dificuldades: Faixa[] = [
-  { valor: 'leve', rotulo: '1 a 4 de 10', minimo: 1, maximo: 4 },
-  { valor: 'moderada', rotulo: '5 a 7 de 10', minimo: 5, maximo: 7 },
-  { valor: 'alta', rotulo: '8 a 10 de 10', minimo: 8, maximo: 10 },
-];
-const tempos: Faixa[] = [
-  { valor: 'curto', rotulo: 'Até 50 h', minimo: 0, maximo: 50 },
-  { valor: 'medio', rotulo: '51 a 99 h', minimo: 51, maximo: 99 },
-  { valor: 'longo', rotulo: '100 h ou mais', minimo: 100, maximo: Infinity },
-];
 
 function chaveDaPlataforma(nome: string) {
   const chave = normalizarTextoDeBusca(nome);
@@ -288,15 +262,16 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
     [guias, progresso]);
   const fichaDaRetomada = jornada && fichas.find(({ pacote }) => pacote === jornada.pacote);
 
+  const plataformaSelecionada = plataformas.some(([chave]) => chave === opcoes.plataforma) ? opcoes.plataforma : '';
   const situacaoSelecionada = progresso?.tipo === 'pronto' ? opcoes.situacao : '';
   const encontrados = useMemo(() => {
     const termos = normalizarTextoDeBusca(opcoes.busca).split(/\s+/).filter(Boolean);
-    const dificuldade = dificuldades.find(({ valor }) => valor === opcoes.dificuldade);
-    const tempo = tempos.find(({ valor }) => valor === opcoes.tempo);
+    const dificuldade = dificuldadesDosGuias.find(({ valor }) => valor === opcoes.dificuldade);
+    const tempo = temposDosGuias.find(({ valor }) => valor === opcoes.tempo);
     const filtrados = fichas.filter((ficha) => {
       const indice = normalizarTextoDeBusca([ficha.titulo, ficha.comparacao?.edicao, ...ficha.plataformas,
         ficha.comparacao && 'PS4'].filter(Boolean).join(' '));
-      return (!opcoes.plataforma || ficha.plataformas.some((nome) => chaveDaPlataforma(nome) === opcoes.plataforma))
+      return (!plataformaSelecionada || ficha.plataformas.some((nome) => chaveDaPlataforma(nome) === plataformaSelecionada))
         && (!opcoes.semPerdiveis || ficha.perdiveis === false)
         && (!situacaoSelecionada || situacoes.get(ficha.identificador) === situacaoSelecionada)
         && naFaixa(ficha.comparacao?.dificuldade, dificuldade)
@@ -306,7 +281,7 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
     if (opcoes.ordem === 'destaques') return filtrados;
     const ordem = opcoes.ordem === 'crescente' ? 1 : -1;
     return filtrados.sort((a, b) => ordem * classificador.compare(a.titulo, b.titulo));
-  }, [fichas, opcoes, situacoes, situacaoSelecionada]);
+  }, [fichas, opcoes, plataformaSelecionada, situacoes, situacaoSelecionada]);
 
   const paginas = Math.max(1, Math.ceil(encontrados.length / opcoes.porPagina));
   const pagina = Math.min(opcoes.pagina, paginas);
@@ -314,7 +289,8 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
   const fimDaPagina = Math.min(inicioDaPagina + opcoes.porPagina, encontrados.length);
 
   function filtrar(alteracoes: Partial<OpcoesDosGuias>) {
-    aoMudar({ ...opcoes, ...alteracoes, pagina: 1 });
+    const plataforma = catalogo.estado === 'pronto' ? plataformaSelecionada : opcoes.plataforma;
+    aoMudar({ ...opcoes, plataforma, ...alteracoes, pagina: 1 });
   }
 
   function mudarPagina(novaPagina: number) {
@@ -352,17 +328,17 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
             <input ref={campoDaBusca} type="search" placeholder="Título ou plataforma"
               value={opcoes.busca} onChange={(evento) => filtrar({ busca: evento.currentTarget.value })} />
           </label>
-          <select aria-label="Plataforma" value={opcoes.plataforma} onChange={(evento) => filtrar({ plataforma: evento.currentTarget.value })}>
+          <select aria-label="Plataforma" value={plataformaSelecionada} onChange={(evento) => filtrar({ plataforma: evento.currentTarget.value })}>
             <option value="">Plataforma</option>
             {plataformas.map(([chave, nome]) => <option key={chave} value={chave}>{nome}</option>)}
           </select>
           <select aria-label="Dificuldade" value={opcoes.dificuldade} onChange={(evento) => filtrar({ dificuldade: evento.currentTarget.value })}>
             <option value="">Dificuldade</option>
-            {dificuldades.map(({ valor, rotulo }) => <option key={valor} value={valor}>{rotulo}</option>)}
+            {dificuldadesDosGuias.map(({ valor, rotulo }) => <option key={valor} value={valor}>{rotulo}</option>)}
           </select>
           <select aria-label="Tempo estimado" value={opcoes.tempo} onChange={(evento) => filtrar({ tempo: evento.currentTarget.value })}>
             <option value="">Tempo estimado</option>
-            {tempos.map(({ valor, rotulo }) => <option key={valor} value={valor}>{rotulo}</option>)}
+            {temposDosGuias.map(({ valor, rotulo }) => <option key={valor} value={valor}>{rotulo}</option>)}
           </select>
           <label className="filtro-perdiveis-guias">
             <input type="checkbox" checked={opcoes.semPerdiveis} onChange={(evento) => filtrar({ semPerdiveis: evento.currentTarget.checked })} />
@@ -398,22 +374,18 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
           <div className="controles-da-lista-de-guias">
             <label>Ordenar por
               <select value={opcoes.ordem} onChange={(evento) => filtrar({ ordem: evento.currentTarget.value as OpcoesDosGuias['ordem'] })}>
-                <option value="destaques">Destaques</option>
-                <option value="crescente">Título A–Z</option>
-                <option value="decrescente">Título Z–A</option>
+                {ordensDosGuias.map(({ valor, rotulo }) => <option key={valor} value={valor}>{rotulo}</option>)}
               </select>
             </label>
             <label>Situação do guia
               <select disabled={progresso?.tipo !== 'pronto'} value={situacaoSelecionada}
                 onChange={(evento) => filtrar({ situacao: evento.currentTarget.value as OpcoesDosGuias['situacao'] })}>
-                <option value="">Todas</option>
-                <option value="em-andamento">Em andamento</option>
-                <option value="concluido">Concluído</option>
+                {situacoesDosGuias.map(({ valor, rotulo }) => <option key={valor} value={valor}>{rotulo}</option>)}
               </select>
             </label>
             <label>Por página
               <select value={opcoes.porPagina} onChange={(evento) => filtrar({ porPagina: Number(evento.currentTarget.value) })}>
-                {tamanhosDePagina.map((tamanho) => <option key={tamanho} value={tamanho}>{tamanho}</option>)}
+                {tamanhosDePaginaDosGuias.map((tamanho) => <option key={tamanho} value={tamanho}>{tamanho}</option>)}
               </select>
             </label>
           </div>

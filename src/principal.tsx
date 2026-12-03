@@ -12,9 +12,11 @@ import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes,
   colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, linkDeVoltaDoJogo, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
+import { filtrosValidosDosGuias, lerFiltrosLembrados, opcoesIniciaisDosGuias, salvarFiltrosLembrados,
+  type FiltrosLembrados, type OpcoesDosGuias } from './filtros-de-navegacao';
 import { caminhoDoPiloto } from './guia-publicado';
 import { BarraDeNavegacao, Icone, Inicio, NavegacaoDoInicio } from './inicio';
-import { GuiasDePlatina, opcoesIniciaisDosGuias } from './guias';
+import { GuiasDePlatina } from './guias';
 import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao, temConquistasSteam, usePaginaDoCatalogo } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
@@ -44,6 +46,8 @@ function Aplicativo() {
   const [tentativa, definirTentativa] = useState(0);
   const [lembrarTamanho, definirLembrarTamanho] = useState(() => Boolean(lerPreferenciaDoTamanho()));
   const [minimizarAoFechar, definirMinimizarAoFechar] = useState(lerMinimizarAoFechar);
+  const [filtrosLembrados, definirFiltrosLembrados] = useState(lerFiltrosLembrados);
+  const [erroAoLembrarFiltros, definirErroAoLembrarFiltros] = useState(false);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
   const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
   const paginaGuias = caminho === caminhoDosGuias;
@@ -74,12 +78,15 @@ function Aplicativo() {
   const [filtros, definirFiltros] = useState(() => paginaGuias || tituloEmManutencao
     ? filtrosIniciais : filtrosDoAtalho(caminho) ?? filtrosIniciais);
   const [textoDoCatalogo, definirTextoDoCatalogo] = useState(termoDoCaminho ?? '');
-  const [consulta, definirConsulta] = useState<{ termo: string; plataforma: number | null }>({ termo: termoDoCaminho ?? '', plataforma: null });
+  const [consulta, definirConsulta] = useState<{ termo: string; plataforma: number | null }>(() => ({
+    termo: termoDoCaminho ?? '',
+    plataforma: termoDoCaminho === undefined ? filtrosLembrados?.plataformaDoCatalogo ?? null : null,
+  }));
   const comFiltroOnline = Boolean(consulta.termo || consulta.plataforma);
   const selecao = usePaginaDoCatalogo(paginaInicio || (paginaCatalogo && !comFiltroOnline) || paginaPiloto || paginaGuias || paginaProgresso);
   const busca = usePaginaDoCatalogo(paginaCatalogo && comFiltroOnline, consulta.termo, consulta.plataforma);
   const lista = comFiltroOnline ? busca : selecao;
-  const [opcoesDosGuias, definirOpcoesDosGuias] = useState(opcoesIniciaisDosGuias);
+  const [opcoesDosGuias, definirOpcoesDosGuias] = useState(() => ({ ...opcoesIniciaisDosGuias, ...filtrosLembrados?.guias }));
   const [ocupacao, definirOcupacao] = useState<'instalando' | 'atualizando' | 'removendo' | null>(null);
   const [aviso, definirAviso] = useState<Aviso | null>(null);
   const [pacoteParaRemover, definirPacoteParaRemover] = useState<PacoteParaRemover | null>(null);
@@ -176,6 +183,32 @@ function Aplicativo() {
     definirTentativa((atual) => atual + 1);
   }
 
+  function gravarFiltrosLembrados(filtros: FiltrosLembrados | null) {
+    try {
+      salvarFiltrosLembrados(filtros);
+      definirFiltrosLembrados(filtros);
+      definirErroAoLembrarFiltros(false);
+    } catch {
+      definirErroAoLembrarFiltros(true);
+    }
+  }
+
+  function mudarLembrancaDosFiltros(lembrar: boolean) {
+    gravarFiltrosLembrados(lembrar ? {
+      plataformaDoCatalogo: consulta.plataforma,
+      guias: filtrosValidosDosGuias(opcoesDosGuias),
+    } : null);
+  }
+
+  function alterarOpcoesDosGuias(opcoes: OpcoesDosGuias) {
+    definirOpcoesDosGuias(opcoes);
+    if (!filtrosLembrados) return;
+    const guias = filtrosValidosDosGuias(opcoes);
+    if (JSON.stringify(guias) !== JSON.stringify(filtrosLembrados.guias)) {
+      gravarFiltrosLembrados({ ...filtrosLembrados, guias });
+    }
+  }
+
   function filtrarCatalogo(texto: string, plataforma: number | null) {
     if (termoDoCaminho !== undefined && paginaCatalogo) {
       const parametrosDaLista = new URLSearchParams(parametros);
@@ -185,6 +218,9 @@ function Aplicativo() {
       definirCaminho(destinoDaLista);
     }
     definirConsulta({ termo: texto.trim(), plataforma });
+    if (filtrosLembrados && plataforma !== consulta.plataforma) {
+      gravarFiltrosLembrados({ ...filtrosLembrados, plataformaDoCatalogo: plataforma });
+    }
   }
 
   function selecionarArquivo() {
@@ -286,7 +322,7 @@ function Aplicativo() {
     titulo = 'Início';
     conteudoPrincipal = <Inicio catalogo={catalogo} selecao={selecao} aoRecarregar={recarregarCatalogo} />;
   } else if (paginaGuias) {
-    conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={definirOpcoesDosGuias}
+    conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={alterarOpcoesDosGuias}
       selecao={selecao}
       titulo={tituloPagina} aoRecarregarCatalogo={recarregarCatalogo} />;
   } else if (paginaProgresso) {
@@ -298,6 +334,8 @@ function Aplicativo() {
     conteudoPrincipal = (
       <Configuracoes categoria={categoriaDasConfiguracoes} titulo={tituloPagina}
         geral={<ConfiguracoesGerais lembrarTamanho={lembrarTamanho} minimizarAoFechar={minimizarAoFechar}
+          lembrarFiltros={filtrosLembrados !== null} aoMudarLembrancaDosFiltros={mudarLembrancaDosFiltros}
+          erroAoLembrarFiltros={erroAoLembrarFiltros}
           aoMudarLembranca={(lembrar) => {
             salvarPreferenciaDoTamanho(lembrar);
             definirLembrarTamanho(lembrar);
@@ -430,6 +468,9 @@ function Aplicativo() {
           )}
           {!paginaSteam && !tituloEmManutencao && aviso?.identificadorJogo === identificadorJogo && (
             <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
+          )}
+          {erroAoLembrarFiltros && (paginaCatalogo || paginaGuias) && (
+            <p className="aviso aviso-erro" role="alert">Não foi possível guardar os filtros neste dispositivo.</p>
           )}
           {conteudoPrincipal}
           <IntegracaoSteam key={`steam:${geracaoDoProgresso}`} visivel={paginaSteam}

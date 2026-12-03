@@ -79,6 +79,8 @@ A escolha em **Configurações → Geral → Página de abertura** é salva no p
 
 **Minimizar ao fechar** começa desligado e fica salvo no perfil deste dispositivo, fora do backup de progresso. Com a opção ativa, o botão de fechar na barra superior recolhe a janela para a barra de tarefas. **Sair do aplicativo**, em **Configurações → Geral**, encerra o processo.
 
+**Lembrar filtros** começa desligado. A preferência guarda no dispositivo a plataforma do Catálogo e, separadamente, os filtros, a ordem e os itens por página dos Guias. Ao reiniciar, cada lista abre na primeira página com a busca vazia. Um link com busca explícita continua abrindo o termo do link. Desligar a opção apaga os filtros salvos. Esses dados ficam fora do backup de progresso.
+
 **Inicializar com o Windows** está disponível após a instalação pelo pacote NSIS. A opção começa desativada e usa a entrada de inicialização do usuário do Windows. Se o Windows desativar a entrada, reative-a em **Aplicativos de Inicialização** ou remova-a pelo aplicativo. O backup de progresso também exclui essa entrada. [Inicialização ao entrar no Windows](https://learn.microsoft.com/pt-br/windows/win32/setupapi/run-and-runonce-registry-keys)
 
 A v0.6.0 abre os bancos da v0.5.0 no mesmo perfil. Ao abrir o progresso, o aplicativo registra e migra seu esquema no SQLite. Ao abrir o cache da Steam, move a preferência de atualização automática para o banco de progresso. Os identificadores das marcações, das etapas e dos pacotes continuam disponíveis para os vínculos existentes.
