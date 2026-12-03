@@ -1,5 +1,3 @@
-.pagina-meu-progresso .barra-inicio { margin-bottom: 1.4rem; }
-
 .grade-meu-progresso {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(17rem, 25vw, 25rem);

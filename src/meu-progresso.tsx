@@ -1,14 +1,12 @@
-import { useMemo, useRef, useState, useSyncExternalStore, type Ref } from 'react';
+import { useMemo, useRef, useState, type Ref } from 'react';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDosGuias } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
-import { BarraDeNavegacao, BarraDoInicio, BuscaDoInicio, classeDaCapa, Icone } from './inicio';
-import { acompanharConexao, lerConexao } from './integracao-steam';
+import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
 import { CapaDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
 import type { Guia, Pacote } from './pacotes';
 import { atualizarProgresso, identificadorDoProgressoSteam, type AlteracaoProgresso } from './progresso';
-import type { DefinicoesCarregadas } from './conquistas-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './meu-progresso.css';
@@ -17,7 +15,6 @@ type Propriedades = {
   catalogo: EstadoCatalogo;
   titulo: Ref<HTMLHeadingElement>;
   aoRecarregarCatalogo: () => void;
-  conquistasSteam?: DefinicoesCarregadas;
   jogoDoPiloto?: JogoOnline;
 };
 
@@ -30,14 +27,13 @@ const filtros: { valor: Filtro; rotulo: string }[] = [
   { valor: 'concluido', rotulo: 'Concluídos' },
 ];
 
-export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, conquistasSteam, jogoDoPiloto }: Propriedades) {
+export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPiloto }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
   const fichas = useMemo(() => [guiaPublicado, ...[...pacotes].sort((primeiro, segundo) =>
     ordem.compare(primeiro.jogo.titulo, segundo.jogo.titulo))], [pacotes]);
   const guias = useMemo(() => fichas.filter((pacote): pacote is PacoteComGuia => Boolean(pacote.guia)), [fichas]);
   const { estado, recarregar, registrarAlteracaoConfirmada } = useProgressoDosGuias(guias);
   const steam = useProgressoDoJogo(identificadorDoProgressoSteam(guiaPublicado.jogo.id_aplicativo_steam), true);
-  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const [filtro, definirFiltro] = useState<Filtro>('em-andamento');
   const [guiaEmEdicao, definirGuiaEmEdicao] = useState<string>();
   const [gravando, definirGravando] = useState(false);
@@ -82,9 +78,6 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, conquista
 
   return (
     <div className="pagina-meu-progresso">
-      <BarraDeNavegacao>
-        <BuscaDoInicio pacotes={fichas} podeBuscar buscarNoCatalogo={conectado} conquistasSteam={conquistasSteam} />
-      </BarraDeNavegacao>
       <div className="grade-meu-progresso">
         <div>
           <h1 ref={titulo} tabIndex={-1}>Meu progresso</h1>

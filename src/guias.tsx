@@ -3,8 +3,7 @@ import { normalizarTextoDeBusca } from './busca';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha, destinoParaAbrirGuia } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
-import { BarraDeNavegacao, BuscaDoInicio, classeDaCapa, Icone } from './inicio';
-import type { DefinicoesCarregadas } from './conquistas-steam';
+import { classeDaCapa, Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, dadosDoPiloto, pacoteDaEdicao } from './jogos-do-catalogo';
 import type { Guia, Pacote } from './pacotes';
@@ -109,11 +108,10 @@ type Propriedades = {
   aoMudar: (opcoes: OpcoesDosGuias) => void;
   aoRecarregarCatalogo: () => void;
   titulo: RefObject<HTMLHeadingElement | null>;
-  conquistasSteam?: DefinicoesCarregadas;
   capaPublicada?: string;
 };
 
-export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo, titulo, conquistasSteam, capaPublicada }: Propriedades) {
+export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo, titulo, capaPublicada }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
   const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
   const fichasDaBusca = useMemo(() => [guiaPublicado, ...pacotes.filter((pacote) => pacote !== pacoteDoPiloto)], [pacotes, pacoteDoPiloto]);
@@ -173,9 +171,6 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
 
   return (
     <>
-      <BarraDeNavegacao>
-        <BuscaDoInicio pacotes={fichasDaBusca} podeBuscar conquistasSteam={conquistasSteam} />
-      </BarraDeNavegacao>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo continuam disponíveis.</p>}
 
       <div className="cabecalho-guias">

@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
+import { StrictMode, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ChangeEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Armazenamento, caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
@@ -6,6 +6,7 @@ import { BackupERecuperacao } from './backup-e-recuperacao';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import { CatalogoOnline, PaginaDoJogoOnline } from './catalogo-online';
 import { useDefinicoesSteam } from './conquistas-steam';
+import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDoCatalogo, caminhoDoCatalogoFiltrado, caminhoDoInicio, caminhoDoMeuProgresso,
   caminhoDoProgressoInicial, caminhoDosGuias, destinoDoJogo, filtrosDoAtalho, linkDeVoltaDoJogo,
@@ -15,7 +16,7 @@ import { FichaDoPiloto } from './ficha-do-piloto';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
 import { BarraDeNavegacao, BuscaDoInicio, Inicio, NavegacaoDoInicio } from './inicio';
 import { GuiasDePlatina, opcoesIniciaisDosGuias } from './guias';
-import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
+import { acompanharConexao, caminhoDaSteam, IntegracaoSteam, lerConexao } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao, temConquistasSteam, usePaginaDoCatalogo } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
 import { MeuProgresso } from './meu-progresso';
@@ -25,6 +26,7 @@ import './estilos.css';
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: string };
 type PacoteParaRemover = Pick<ReferenciaDePacote, 'identificador' | 'identificador_jogo' | 'titulo'>;
 const semPacotes: Pacote[] = [];
+const ordemDeBusca = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 
 function jogoDaPagina(caminho: string) {
   const [pagina] = caminho.split('?');
@@ -79,6 +81,9 @@ function Aplicativo() {
   const jogoEncontrado = paginaPiloto ? (jogosConhecidos.find(temConquistasSteam) ?? dadosDoPiloto)
     : jogosConhecidos.find((jogo) => jogo.identificador === identificadorOnline);
   const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
+  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
+  const fichasDaBusca = useMemo(() => [guiaPublicado, ...pacotes.filter((pacote) => pacote !== pacoteDoPiloto)
+    .sort((primeiro, segundo) => ordemDeBusca.compare(primeiro.jogo.titulo, segundo.jogo.titulo))], [pacotes, pacoteDoPiloto]);
   const mostrarPacoteDoPiloto = paginaPiloto && Boolean(pacoteDoPiloto) && parametrosDoJogo.get('conteudo') === 'instalado';
   const destino = destinoDoJogo(caminho);
   const conquistaSelecionada = parametrosDoJogo.get('conquista-steam');
@@ -261,14 +266,14 @@ function Aplicativo() {
   let conteudoPrincipal: ReactNode;
   if (paginaInicio) {
     titulo = 'Início';
-    conteudoPrincipal = <Inicio catalogo={catalogo} selecao={selecao} aoRecarregar={recarregarCatalogo} conquistasSteam={conquistasSteam} />;
+    conteudoPrincipal = <Inicio catalogo={catalogo} selecao={selecao} aoRecarregar={recarregarCatalogo} />;
   } else if (paginaGuias) {
     conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={definirOpcoesDosGuias}
       capaPublicada={jogosConhecidos.find(temConquistasSteam)?.id_capa ?? undefined}
-      titulo={tituloPagina} aoRecarregarCatalogo={recarregarCatalogo} conquistasSteam={conquistasSteam} />;
+      titulo={tituloPagina} aoRecarregarCatalogo={recarregarCatalogo} />;
   } else if (paginaProgresso) {
     conteudoPrincipal = <MeuProgresso key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
-      aoRecarregarCatalogo={recarregarCatalogo} conquistasSteam={conquistasSteam} jogoDoPiloto={jogosConhecidos.find(temConquistasSteam)} />;
+      aoRecarregarCatalogo={recarregarCatalogo} jogoDoPiloto={jogosConhecidos.find(temConquistasSteam)} />;
   } else if (paginaSteam) {
     titulo = 'Integração Steam';
   } else if (paginaBackup) {
@@ -329,6 +334,13 @@ function Aplicativo() {
   return (
     <>
       <div className={comNavegacaoLateral ? 'estrutura-inicio' : undefined}>
+        <BarraDeNavegacao caminhoDeVolta={paginaDoCatalogo ? caminhoDeVolta : undefined}>
+          {(paginaInicio || paginaGuias || paginaProgresso || paginaDoCatalogo) && (
+            <BuscaDoInicio key={caminho} pacotes={fichasDaBusca} podeBuscar conquistasSteam={conquistasSteam}
+              buscarNoCatalogo={paginaDoCatalogo || ((paginaInicio || paginaProgresso) && conectado)} />
+          )}
+          <ControlesDaJanela />
+        </BarraDeNavegacao>
         {comNavegacaoLateral ? (
           <NavegacaoDoInicio pagina={paginaProgresso ? 'progresso' : paginaCatalogoOnline ? 'catalogo' : paginaGuias ? 'guias' : 'inicio'}
             aoPular={() => (paginaInicio ? document.getElementById('busca-geral') : tituloPagina.current)?.focus()} />
@@ -355,19 +367,12 @@ function Aplicativo() {
 
         <main className={paginaPiloto ? 'pagina-inicio pagina-ficha' : paginaCatalogoOnline ? 'pagina-inicio pagina-catalogo-online'
           : paginaGuias ? 'pagina-inicio pagina-guias' : paginaInicio || paginaProgresso ? 'pagina-inicio' : 'largura pagina'}>
-          {paginaCatalogoOnline && (
-            <BarraDeNavegacao caminhoDeVolta={paginaDoCatalogo ? caminhoDeVolta : undefined}>
-              {paginaDoCatalogo
-                ? <BuscaDoInicio key={caminho} pacotes={[guiaPublicado, ...pacotes]} podeBuscar buscarNoCatalogo conquistasSteam={conquistasSteam} />
-                : <h1 ref={tituloPagina} tabIndex={-1}>{titulo}</h1>}
-            </BarraDeNavegacao>
-          )}
           {(paginaDeJogo || paginaSteam || paginaBackup || paginaArmazenamento) && (
             <a className="voltar-catalogo" href={caminhoDeVolta}>
               <span aria-hidden="true">← </span>{textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
           )}
-          {!paginaGuias && !paginaCatalogoOnline && !paginaProgresso && (
+          {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>{titulo}</h1>
           )}
           {!paginaSteam && !paginaBackup && aviso?.identificadorJogo === identificadorJogo && (

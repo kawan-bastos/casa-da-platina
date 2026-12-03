@@ -196,7 +196,7 @@
 .indice-guia-compacto { display: none; }
 
 @media (min-width: 62.01rem) and (min-height: 38rem) {
-  .ficha-piloto:has(.guia-publicado) .lateral-ficha { position: sticky; top: 1rem; }
+  .ficha-piloto:has(.guia-publicado) .lateral-ficha { position: sticky; top: calc(var(--altura-da-barra) + 1rem); }
 }
 
 @media (max-width: 62rem) {

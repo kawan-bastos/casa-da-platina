@@ -29,6 +29,11 @@ const desenhos = {
   busca: 'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-2 5 5',
   avancar: 'M3 12h17m-6-6 6 6-6 6',
   chevron: 'm9 4 8 8-8 8',
+  sino: 'M10 20a2 2 0 0 0 4 0M5 17h14v-1.5l-1.5-1.5V9a5.5 5.5 0 0 0-11 0v5L5 15.5V17Z',
+  minimizarJanela: 'M4 12h16',
+  maximizarJanela: 'M5 5h14v14H5z',
+  restaurarJanela: 'M8 8V4h12v12h-4M4 8h12v12H4z',
+  fecharJanela: 'm5 5 14 14M19 5 5 19',
   retomar: 'M8 5v14l11-7L8 5Z',
   livro: 'M12 6v15m0-15C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2Z',
   resumo: 'M9 5h12M9 12h12M9 19h12M3 4h2v2H3zM3 11h2v2H3zM3 18h2v2H3z',
@@ -228,7 +233,7 @@ export function BarraDeNavegacao({ children, caminhoDeVolta }: { children: React
   const volta = caminhoDeVolta && textoDeVoltaDoJogo(caminhoDeVolta);
 
   return (
-    <div className="barra-inicio">
+    <header className="barra-inicio">
       <nav className="historico-de-navegacao" aria-label="Histórico de navegação">
         {!podeVoltar && caminhoDeVolta ? (
           <a className="voltar-na-navegacao" href={caminhoDeVolta} aria-label={volta} title={volta}><Icone nome="chevron" /></a>
@@ -240,7 +245,7 @@ export function BarraDeNavegacao({ children, caminhoDeVolta }: { children: React
           aria-label="Avançar" title="Avançar" onClick={() => window.history.forward()}><Icone nome="chevron" /></button>
       </nav>
       {children}
-    </div>
+    </header>
   );
 }
 
@@ -269,16 +274,14 @@ type Propriedades = {
   catalogo: EstadoCatalogo;
   selecao: ReturnType<typeof usePaginaDoCatalogo>;
   aoRecarregar: () => void;
-  conquistasSteam?: DefinicoesCarregadas;
 };
 
-export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Propriedades) {
+export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : pacotesVazios;
   const ordenados = useMemo(() => [...pacotes].sort((primeiro, segundo) => ordemDeTitulos.compare(primeiro.jogo.titulo, segundo.jogo.titulo)), [pacotes]);
   const guiasLocais = useMemo(() => ordenados.filter(({ guia }) => guia), [ordenados]);
   const guias = useMemo(() => [guiaPublicado, ...guiasLocais], [guiasLocais]);
   const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
-  const fichasDaBusca = useMemo(() => [guiaPublicado, ...ordenados.filter((pacote) => pacote !== pacoteDoPiloto)], [ordenados, pacoteDoPiloto]);
   const { estado: jornadas, recarregar: recarregarProgresso } = useProgressoDosGuias(guias);
   const [mostrarJornadas, definirMostrarJornadas] = useState(false);
   const [mostrarMetas, definirMostrarMetas] = useState(false);
@@ -320,10 +323,6 @@ export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Pro
 
   return (
     <>
-      <BarraDeNavegacao>
-        <BuscaDoInicio pacotes={fichasDaBusca} podeBuscar
-          buscarNoCatalogo={conectado} conquistasSteam={conquistasSteam} />
-      </BarraDeNavegacao>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo e o progresso local continuam disponíveis.</p>}
       <div className="grade-inicio">
         <div className="centro-inicio">
