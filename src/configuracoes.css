@@ -94,6 +94,43 @@
 
 .grupo-de-preferencias-gerais .aviso { margin-block-start: 0.75rem; }
 
+.preferencia-geral.preferencia-de-inicializacao { grid-template-columns: minmax(0, 1fr) auto; }
+.preferencia-geral small {
+  display: block;
+  margin-block-start: 0.15rem;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.interruptor-geral {
+  appearance: none;
+  display: grid;
+  align-items: center;
+  inline-size: 2.85rem;
+  block-size: 1.6rem;
+  margin: 0;
+  padding: 0.18rem;
+  border: 1px solid #718491;
+  border-radius: 2rem;
+  color: #f2f6fa;
+  background: #334755;
+  cursor: pointer;
+}
+
+.interruptor-geral::before {
+  inline-size: 1.1rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.interruptor-geral:checked { border-color: #65c7f1; background: #145b7b; }
+.interruptor-geral:checked::before { justify-self: end; }
+.interruptor-geral:disabled { opacity: 0.65; cursor: default; }
+.remover-entrada-inicializacao { margin-block-start: 0.65rem; }
+
 @container configuracoes (width < 43rem) {
   .corpo-das-configuracoes { grid-template-columns: minmax(0, 1fr); }
   .categorias-das-configuracoes {

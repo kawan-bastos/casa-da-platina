@@ -75,6 +75,8 @@ No Windows, o perfil padrão fica em `%LOCALAPPDATA%\com.casadaplatina.app`.
 
 A escolha em **Configurações → Geral → Página de abertura** é salva no perfil local da interface e permanece neste computador. O backup de progresso não inclui essa preferência.
 
+**Inicializar com o Windows** está disponível após a instalação pelo pacote NSIS. A opção começa desativada e usa a entrada de inicialização do usuário do Windows. Se o Windows desativar a entrada, reative-a em **Aplicativos de Inicialização** ou remova-a pelo aplicativo. O backup de progresso também exclui essa entrada. [Inicialização ao entrar no Windows](https://learn.microsoft.com/pt-br/windows/win32/setupapi/run-and-runonce-registry-keys)
+
 A v0.6.0 abre os bancos da v0.5.0 no mesmo perfil. Ao abrir o progresso, o aplicativo registra e migra seu esquema no SQLite. Ao abrir o cache da Steam, move a preferência de atualização automática para o banco de progresso. Os identificadores das marcações, das etapas e dos pacotes continuam disponíveis para os vínculos existentes.
 
 ### Exportar e restaurar

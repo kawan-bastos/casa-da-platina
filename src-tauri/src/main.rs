@@ -2,6 +2,7 @@
 
 mod catalogo_online;
 mod comandos_de_backup;
+mod inicializacao_windows;
 
 use std::path::Path;
 
@@ -323,6 +324,8 @@ fn main() {
             remover_pacote,
             abrir_guia_no_navegador,
             abrir_repositorio_no_navegador,
+            inicializacao_windows::ler_inicializacao_windows,
+            inicializacao_windows::definir_inicializacao_windows,
             ler_imagem_de_mapa,
             ler_progresso,
             ler_progresso_dos_jogos,

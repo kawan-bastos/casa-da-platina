@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { InicializacaoComWindows } from './inicializacao-windows';
 import { lerPaginaDeAbertura, paginasDeAbertura, salvarPaginaDeAbertura } from './preferencias-gerais';
 
 export function ConfiguracoesGerais() {
@@ -29,6 +30,7 @@ export function ConfiguracoesGerais() {
         </select>
       </label>
       {erroAoSalvar && <p role="alert" className="aviso aviso-erro">Não foi possível salvar a página de abertura neste dispositivo.</p>}
+      <InicializacaoComWindows />
     </section>
   );
 }

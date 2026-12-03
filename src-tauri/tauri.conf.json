@@ -33,6 +33,7 @@
     },
     "windows": {
       "nsis": {
+        "installerHooks": "inicializacao.nsh",
         "languages": ["PortugueseBR"]
       }
     }
