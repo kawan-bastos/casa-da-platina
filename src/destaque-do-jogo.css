@@ -78,15 +78,13 @@
 .subtitulo-destaque-de-jogo { max-width: 42ch; margin-top: 0.8rem; color: #e0ebf4; font-size: 0.94rem; }
 .acoes-destaque-de-jogo { display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem; align-items: center; margin-top: 1.15rem; }
 .acoes-destaque-de-jogo .botao { gap: 0.55rem; border-color: transparent; text-decoration: none; }
-.acoes-destaque-de-jogo .botao-principal { color: #eef8ff; background: #115779; }
-.acoes-destaque-de-jogo .botao-principal:hover { background: #1a6d90; }
 .acoes-destaque-de-jogo p { width: 100%; color: #d5e6f2; }
 
 /* Efeito inspirado no Gradient Underline Button da MicroKit. */
 .ver-jogo-destaque {
   position: relative;
-  overflow: hidden;
-  padding-inline: 1.25rem;
+  padding-inline: 0.25rem;
+  color: #eef8ff;
 }
 
 .ver-jogo-destaque::after {
@@ -100,7 +98,6 @@
   content: '';
 }
 
-.acoes-destaque-de-jogo .ver-jogo-destaque:focus-visible { background: #1a6d90; }
 .ver-jogo-destaque:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 
 @media (prefers-reduced-motion: no-preference) {

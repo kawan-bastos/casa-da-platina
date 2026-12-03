@@ -324,7 +324,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
               <button type="button" aria-label="Próximo destaque" onClick={() => mudarDestaque(1)}><Icone nome="chevron" /></button>
             </div>
           )}>
-          <a className="botao botao-principal ver-jogo-destaque"
+          <a className="botao ver-jogo-destaque"
             href={destaqueDoCatalogo ? caminhoDoJogoOnline(destaqueDoCatalogo) : caminhoDaFicha(guiaPublicado.jogo)}>
             <span>Ver jogo</span>
           </a>
