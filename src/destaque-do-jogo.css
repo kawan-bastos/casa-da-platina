@@ -47,7 +47,25 @@
 @media (prefers-reduced-motion: no-preference) {
   .destaque-inicio .cenario-destaque-de-jogo { animation: aproximar-cenario 4.6s ease-out both; }
   .destaque-inicio:is(:hover, :focus-within) .cenario-destaque-de-jogo { animation-play-state: paused; }
+  .destaque-inicio .cenario-destaque-de-jogo { background: linear-gradient(115deg, #0d1923, #1c3648); }
+  .destaque-inicio .cenario-destaque-de-jogo[data-anterior] { z-index: -3; animation-play-state: paused; }
+  .destaque-inicio .cenario-destaque-de-jogo[data-entrada],
+  .destaque-inicio .capa-destaque-de-jogo { transition: opacity 440ms ease; }
+  .destaque-inicio .paisagem-destaque-de-jogo { transition: opacity 260ms ease; }
+  .destaque-inicio .cenario-destaque-de-jogo[data-entrada]:not([data-pronta]),
+  .destaque-inicio .capa-destaque-de-jogo[data-ocultar],
+  .destaque-inicio:has(.cenario-destaque-de-jogo[data-entrada][data-pronta]) .capa-destaque-de-jogo[data-anterior] { opacity: 0; }
+
+  @starting-style {
+    .destaque-inicio .cenario-destaque-de-jogo[data-entrada],
+    .destaque-inicio .capa-destaque-de-jogo:not([data-anterior]),
+    .destaque-inicio .paisagem-destaque-de-jogo { opacity: 0; }
+  }
+
   @keyframes aproximar-cenario { from { transform: scale(1); } to { transform: scale(1.045); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .destaque-inicio :is(.cenario-destaque-de-jogo, .capa-destaque-de-jogo)[data-anterior] { display: none; }
 }
 .capa-destaque-de-jogo {
   position: absolute;
