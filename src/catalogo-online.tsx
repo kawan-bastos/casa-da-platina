@@ -11,6 +11,7 @@ import { acompanharConexao, lerConexao } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, useImagemDoJogoOnline,
   temConquistasSteam, type DadosDoJogoOnline, type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
+import type { QualidadeDasCapas } from './preferencias-de-desempenho';
 import { useRolagemDaFileira } from './rolagem-do-catalogo';
 import './catalogo-online.css';
 
@@ -30,6 +31,7 @@ type PropriedadesDaBusca = {
   pacotes: Pacote[];
   colecao?: ColecaoDoCatalogo;
   rolagemAutomatica: boolean;
+  qualidadeDasCapas: QualidadeDasCapas;
 };
 
 const secoesDoCatalogo = [
@@ -39,9 +41,9 @@ const secoesDoCatalogo = [
   { colecao: 'descobrir', titulo: 'Jogos para descobrir' },
 ] as const;
 
-function ImagemDoCartao({ jogo }: { jogo: JogoOnline }) {
-  const arte = useImagemDoJogoOnline({ identificador: jogo.id_arte, panoramica: true });
-  const capa = useImagemDoJogoOnline({ identificador: !jogo.id_arte || arte.url === null ? jogo.id_capa : null });
+function ImagemDoCartao({ jogo, variante }: { jogo: JogoOnline; variante: QualidadeDasCapas }) {
+  const arte = useImagemDoJogoOnline({ identificador: jogo.id_arte, panoramica: true, variante });
+  const capa = useImagemDoJogoOnline({ identificador: !jogo.id_arte || arte.url === null ? jogo.id_capa : null, variante });
   const imagem = arte.url ? arte : capa;
 
   return (
@@ -58,11 +60,12 @@ function caminhoDoCartao(caminho: string, colecao?: ColecaoDoCatalogo) {
   return colecao ? `${caminho}?origem=colecao-${colecao}` : caminho;
 }
 
-function ListaDoCatalogo({ jogos, colecao, fileira, referencia }: {
+function ListaDoCatalogo({ jogos, colecao, fileira, referencia, qualidadeDasCapas }: {
   jogos: JogoOnline[];
   colecao?: ColecaoDoCatalogo;
   fileira?: Ref<HTMLDivElement>;
   referencia?: Ref<HTMLUListElement>;
+  qualidadeDasCapas: QualidadeDasCapas;
 }) {
   if (!jogos.length) return null;
 
@@ -71,7 +74,7 @@ function ListaDoCatalogo({ jogos, colecao, fileira, referencia }: {
       {jogos.map((jogo) => (
         <li key={jogo.identificador}>
           <a className="cartao-da-descoberta" href={caminhoDoCartao(caminhoDoJogoOnline(jogo), colecao)}>
-            <ImagemDoCartao jogo={jogo} />
+            <ImagemDoCartao jogo={jogo} variante={qualidadeDasCapas} />
             <span>{jogo.titulo}</span>
           </a>
         </li>
@@ -82,7 +85,7 @@ function ListaDoCatalogo({ jogos, colecao, fileira, referencia }: {
 }
 
 export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes, colecao,
-  rolagemAutomatica }: PropriedadesDaBusca) {
+  rolagemAutomatica, qualidadeDasCapas }: PropriedadesDaBusca) {
   const resultados = useRef<HTMLUListElement>(null);
   const novoCartao = useRef<number | null>(null);
   const { jogos, primeiraPagina, carregando, conectado, erro, temMais, tentarNovamente, carregarMais } = lista;
@@ -191,7 +194,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
                 )}
               </header>
               {'aviso' in secao ? <p className="aviso-da-colecao-catalogo">{secao.aviso}</p>
-                : <ListaDoCatalogo jogos={jogosParaDescobrir} colecao={secaoAberta?.colecao}
+                : <ListaDoCatalogo jogos={jogosParaDescobrir} colecao={secaoAberta?.colecao} qualidadeDasCapas={qualidadeDasCapas}
                     fileira={mostrarDescoberta ? fileira : undefined} />}
             </section>
           ))}
@@ -217,7 +220,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
               }}>Limpar filtros</button>
             )}
           </header>
-          {jogos.length > 0 && <ListaDoCatalogo jogos={jogos} colecao={colecao} referencia={resultados} />}
+          {jogos.length > 0 && <ListaDoCatalogo jogos={jogos} colecao={colecao} referencia={resultados} qualidadeDasCapas={qualidadeDasCapas} />}
           {conectado && temMais && erro == null && (
             <button className="botao botao-secundario carregar-mais-catalogo" type="button"
               aria-disabled={carregando} onClick={() => { if (!carregando) verMais(); }}>Carregar mais jogos</button>

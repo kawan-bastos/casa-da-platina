@@ -11,7 +11,7 @@ const rotas = new Map([
   ['/v1/arte', { operacao: 'arte', campos: ['identificador'], imagem: true }],
 ]);
 
-async function lerCorpo(requisicao, campos) {
+async function lerCorpo(requisicao, { campos, imagem }) {
   const tipo = requisicao.headers['content-type']?.split(';', 1)[0].trim().toLowerCase();
   if (tipo !== 'application/json') throw new ErroIgdb('formato_invalido', 415);
   if (Number(requisicao.headers['content-length']) > limiteDoCorpo) throw new ErroIgdb('corpo_grande', 413);
@@ -24,8 +24,10 @@ async function lerCorpo(requisicao, campos) {
   }
   try {
     const corpo = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(trechos, tamanho)));
-    if (corpo && Object.keys(corpo).length === campos.length && campos.every((campo) => Object.hasOwn(corpo, campo))) {
-      return campos.length === 1 ? corpo[campos[0]] : corpo;
+    if (corpo && typeof corpo === 'object' && !Array.isArray(corpo)
+      && campos.every((campo) => Object.hasOwn(corpo, campo))
+      && Object.keys(corpo).every((campo) => campos.includes(campo) || (imagem && campo === 'variante'))) {
+      return !imagem && campos.length === 1 ? corpo[campos[0]] : corpo;
     }
   } catch {
     throw new ErroIgdb('dados_invalidos', 400);
@@ -60,7 +62,7 @@ export function criarServidorIgdb(opcoes) {
       if (ocupadas >= 8) throw new ErroIgdb('limite_requisicoes', 429);
       ocupadas += 1;
       reservada = true;
-      const valor = await lerCorpo(requisicao, rota.campos);
+      const valor = await lerCorpo(requisicao, rota);
       const dados = await provedor[rota.operacao](valor);
       if (!resposta.destroyed) responder(resposta, 200, dados, rota.imagem);
     } catch (erro) {

@@ -168,3 +168,42 @@ test('credenciais indisponíveis não expõem a resposta de autenticação', asy
   const recusada = criarProvedorIgdb({ ...credenciais, requisitar: async () => new Response('diagnóstico reservado', { status: 401 }) });
   await assert.rejects(recusada.buscar('The Witcher 3'), { codigo: 'credencial_indisponivel', message: 'credencial_indisponivel' });
 });
+
+test('solicita as variantes econômicas sem misturá-las às imagens padrão', async (contexto) => {
+  const solicitadas = [];
+  const servidor = criarServidorIgdb({ exibirCapas: true, requisitar: async (endereco) => {
+    const tamanho = new URL(endereco).pathname.split('/').at(-2);
+    solicitadas.push(tamanho);
+    return new Response(Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.from(tamanho)]), {
+      headers: { 'Content-Type': 'image/jpeg' },
+    });
+  } });
+  servidor.listen(0, '127.0.0.1');
+  await once(servidor, 'listening');
+  contexto.after(() => servidor.close());
+  const base = `http://127.0.0.1:${servidor.address().port}`;
+  const pedir = (rota, corpo) => fetch(`${base}/v1/${rota}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
+  });
+
+  for (const [rota, padrao, economico] of [
+    ['capa', 't_cover_big_2x', 't_cover_small_2x'],
+    ['arte', 't_1080p', 't_screenshot_med'],
+  ]) {
+    const [imagemPadrao, imagemEconomica] = await Promise.all([
+      pedir(rota, { identificador: 'mesmaimagem' }),
+      pedir(rota, { identificador: 'mesmaimagem', variante: 'economico' }),
+    ]);
+    for (const [resposta, tamanho] of [[imagemPadrao, padrao], [imagemEconomica, economico]]) {
+      assert.equal(resposta.status, 200);
+      assert.equal(resposta.headers.get('cache-control'), 'no-store');
+      assert.equal(Buffer.from(await resposta.arrayBuffer()).subarray(3).toString(), tamanho);
+    }
+  }
+
+  const invalida = await pedir('arte', { identificador: 'mesmaimagem', variante: 'original' });
+  assert.equal(invalida.status, 400);
+  const campoAlheio = await pedir('jogo', { identificador: 1, variante: 'economico' });
+  assert.equal(campoAlheio.status, 400);
+  assert.deepEqual(solicitadas.sort(), ['t_1080p', 't_cover_big_2x', 't_cover_small_2x', 't_screenshot_med']);
+});

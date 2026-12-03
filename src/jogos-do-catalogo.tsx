@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { invoke } from '@tauri-apps/api/core';
+import type { QualidadeDasCapas } from './preferencias-de-desempenho';
 import { normalizarTextoDeBusca } from './busca';
 import { caminhoDoPiloto, guiaPublicado, slugDoPiloto } from './guia-publicado';
 import { acompanharConexao, lerConexao } from './integracao-steam';
@@ -127,14 +128,14 @@ function iniciarDownloadDeImagem() {
   if (imagensBaixando < 5) filaDeImagens.shift()?.();
 }
 
-function baixarImagem(identificador: string, panoramica: boolean) {
-  const chave = `${panoramica}:${identificador}`;
+function baixarImagem(identificador: string, panoramica: boolean, variante: QualidadeDasCapas) {
+  const chave = `${variante}:${panoramica}:${identificador}`;
   const pendente = imagensEmAndamento.get(chave);
   if (pendente) return pendente;
   const consulta = new Promise<ArrayBuffer>((resolver, rejeitar) => {
     filaDeImagens.push(() => {
       imagensBaixando += 1;
-      void invoke<ArrayBuffer>('ler_capa_online', { identificador, panoramica })
+      void invoke<ArrayBuffer>('ler_capa_online', { identificador, panoramica, variante: variante === 'economico' ? variante : undefined })
         .then(resolver, rejeitar).finally(() => {
           imagensBaixando -= 1;
           iniciarDownloadDeImagem();
@@ -146,13 +147,16 @@ function baixarImagem(identificador: string, panoramica: boolean) {
   return consulta;
 }
 
-export function useImagemDoJogoOnline({ identificador, panoramica = false, alternativa }: {
+export function useImagemDoJogoOnline({ identificador, panoramica = false, alternativa, variante = 'padrao' }: {
   identificador?: string | null;
   panoramica?: boolean;
   alternativa?: string | null;
+  variante?: QualidadeDasCapas;
 }) {
-  const [resultado, definirResultado] = useState<{ identificador: string; url: string | null }>();
+  const chave = JSON.stringify([identificador, panoramica, variante, alternativa]);
+  const [resultado, definirResultado] = useState<{ chave: string; url: string | null }>();
   useEffect(() => {
+    definirResultado(undefined);
     if (!identificador) return;
     const id = identificador;
     let ativa = true;
@@ -162,15 +166,15 @@ export function useImagemDoJogoOnline({ identificador, panoramica = false, alter
       if (!lerConexao() || carregando || urlCriada) return;
       carregando = true;
       try {
-        const dados = await baixarImagem(id, panoramica).catch((erro: unknown) => {
-          if (ativa && lerConexao() && alternativa) return baixarImagem(alternativa, false);
+        const dados = await baixarImagem(id, panoramica, variante).catch((erro: unknown) => {
+          if (ativa && lerConexao() && alternativa) return baixarImagem(alternativa, false, variante);
           throw erro;
         });
         if (!ativa) return;
         urlCriada = URL.createObjectURL(new Blob([dados], { type: 'image/jpeg' }));
-        definirResultado({ identificador: id, url: urlCriada });
+        definirResultado({ chave, url: urlCriada });
       } catch {
-        if (ativa) definirResultado({ identificador: id, url: null });
+        if (ativa) definirResultado({ chave, url: null });
       } finally {
         carregando = false;
       }
@@ -182,10 +186,10 @@ export function useImagemDoJogoOnline({ identificador, panoramica = false, alter
       parar();
       if (urlCriada) URL.revokeObjectURL(urlCriada);
     };
-  }, [identificador, panoramica, alternativa]);
+  }, [chave, identificador, panoramica, alternativa, variante]);
 
-  const url = resultado && resultado.identificador === identificador ? resultado.url : undefined;
-  return { url, indicarFalha: () => { if (identificador) definirResultado({ identificador, url: null }); } };
+  const url = resultado?.chave === chave ? resultado.url : undefined;
+  return { url, indicarFalha: () => definirResultado((atual) => atual?.chave === chave ? { chave, url: null } : atual) };
 }
 
 export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online', panoramica = false, alternativa }: {

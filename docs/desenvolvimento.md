@@ -81,6 +81,8 @@ A escolha em **Configurações → Geral → Página de abertura** é salva no p
 
 **Lembrar filtros** começa desligado. A preferência guarda no dispositivo a plataforma do Catálogo e, separadamente, os filtros, a ordem e os itens por página dos Guias. Ao reiniciar, cada lista abre na primeira página com a busca vazia. Um link com busca explícita continua abrindo o termo do link. Desligar a opção apaga os filtros salvos. Esses dados ficam fora do backup de progresso.
 
+**Qualidade das capas**, em **Configurações → Desempenho**, aplica o modo Econômico aos cartões do Catálogo. O serviço aceita `variante: "economico"` nas requisições de capa e arte, e a ausência desse campo usa a qualidade padrão. Reinicie o serviço local da IGDB após atualizar o código para habilitar a nova variante. As capturas em tela cheia e os mapas usam suas fontes e resoluções habituais.
+
 **Inicializar com o Windows** está disponível após a instalação pelo pacote NSIS. A opção começa desativada e usa a entrada de inicialização do usuário do Windows. Se o Windows desativar a entrada, reative-a em **Aplicativos de Inicialização** ou remova-a pelo aplicativo. O backup de progresso também exclui essa entrada. [Inicialização ao entrar no Windows](https://learn.microsoft.com/pt-br/windows/win32/setupapi/run-and-runonce-registry-keys)
 
 A v0.6.0 abre os bancos da v0.5.0 no mesmo perfil. Ao abrir o progresso, o aplicativo registra e migra seu esquema no SQLite. Ao abrir o cache da Steam, move a preferência de atualização automática para o banco de progresso. Os identificadores das marcações, das etapas e dos pacotes continuam disponíveis para os vínculos existentes.

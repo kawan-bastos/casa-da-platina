@@ -1,7 +1,9 @@
 const chaveDosEfeitosVisuais = 'casa-da-platina:efeitos-visuais';
 const chaveDaRolagemAutomatica = 'casa-da-platina:rolagem-automatica-catalogo';
+const chaveDaQualidadeDasCapas = 'casa-da-platina:qualidade-das-capas';
 
 export type EfeitosVisuais = 'padrao' | 'reduzido';
+export type QualidadeDasCapas = 'padrao' | 'economico';
 
 export function lerEfeitosVisuais(): EfeitosVisuais {
   try {
@@ -27,4 +29,17 @@ export function lerRolagemAutomatica() {
 export function salvarRolagemAutomatica(ativa: boolean) {
   if (ativa) localStorage.removeItem(chaveDaRolagemAutomatica);
   else localStorage.setItem(chaveDaRolagemAutomatica, 'desativada');
+}
+
+export function lerQualidadeDasCapas(): QualidadeDasCapas {
+  try {
+    return localStorage.getItem(chaveDaQualidadeDasCapas) === 'economico' ? 'economico' : 'padrao';
+  } catch {
+    return 'padrao';
+  }
+}
+
+export function salvarQualidadeDasCapas(qualidade: QualidadeDasCapas) {
+  if (qualidade === 'economico') localStorage.setItem(chaveDaQualidadeDasCapas, qualidade);
+  else localStorage.removeItem(chaveDaQualidadeDasCapas);
 }

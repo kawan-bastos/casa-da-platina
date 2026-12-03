@@ -162,10 +162,18 @@ pub(crate) async fn ler_jogo_online(identificador: u32) -> Result<JogoOnline, &'
     Ok(jogo)
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum VarianteDeImagem {
+    Padrao,
+    Economico,
+}
+
 #[tauri::command]
 pub(crate) async fn ler_capa_online(
     identificador: String,
     panoramica: Option<bool>,
+    variante: Option<VarianteDeImagem>,
 ) -> Result<Response, &'static str> {
     if identificador.is_empty()
         || identificador.len() > 40
@@ -180,15 +188,15 @@ pub(crate) async fn ler_capa_online(
     } else {
         "/v1/capa"
     };
-    let dados = tauri::async_runtime::spawn_blocking(move || {
-        consultar(
-            rota,
-            json!({ "identificador": identificador }),
-            "image/jpeg",
-        )
-    })
-    .await
-    .map_err(|_| "servico_indisponivel")??;
+    let corpo = match variante {
+        Some(VarianteDeImagem::Economico) => {
+            json!({ "identificador": identificador, "variante": "economico" })
+        }
+        _ => json!({ "identificador": identificador }),
+    };
+    let dados = tauri::async_runtime::spawn_blocking(move || consultar(rota, corpo, "image/jpeg"))
+        .await
+        .map_err(|_| "servico_indisponivel")??;
     if !dados.starts_with(&[0xff, 0xd8, 0xff]) {
         return Err("resposta_invalida");
     }

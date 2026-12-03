@@ -221,8 +221,10 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
     }, 'capa_indisponivel');
   }
 
-  function carregarImagemMaior(identificador, maior, alternativa) {
-    return carregarImagem(identificador, maior).catch((erro) => {
+  function carregarImagemComVariante(identificador, variante, { padrao, alternativa, economico }) {
+    if (variante === 'economico') return carregarImagem(identificador, economico);
+    if (variante !== 'padrao') throw new ErroIgdb('dados_invalidos', 400);
+    return carregarImagem(identificador, padrao).catch((erro) => {
       if (erro.codigo === 'limite_requisicoes') throw erro;
       return carregarImagem(identificador, alternativa);
     });
@@ -246,11 +248,15 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
       if (jogo.id !== identificador) throw new ErroIgdb('resposta_invalida', 502);
       return apresentarJogo(jogo, exibirCapas);
     },
-    capa(identificador) {
-      return carregarImagemMaior(identificador, 't_cover_big_2x', 't_cover_big');
+    capa({ identificador, variante = 'padrao' }) {
+      return carregarImagemComVariante(identificador, variante, {
+        padrao: 't_cover_big_2x', alternativa: 't_cover_big', economico: 't_cover_small_2x',
+      });
     },
-    arte(identificador) {
-      return carregarImagemMaior(identificador, 't_1080p', 't_720p');
+    arte({ identificador, variante = 'padrao' }) {
+      return carregarImagemComVariante(identificador, variante, {
+        padrao: 't_1080p', alternativa: 't_720p', economico: 't_screenshot_med',
+      });
     },
   };
 }
