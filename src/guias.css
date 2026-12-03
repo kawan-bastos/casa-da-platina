@@ -197,6 +197,14 @@
 .dados-do-guia dt { color: var(--texto-guias); font-size: 0.74rem; line-height: 1.2; }
 .dados-do-guia dd { margin: 0.15rem 0 0; font-size: clamp(0.88rem, 1.1vw, 1.05rem); font-weight: 750; line-height: 1.16; }
 .dados-do-guia dd.guia-com-perdiveis { color: #ffcc6e; }
+.rotulo-da-estimativa-ausente {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .descricao-do-guia { color: var(--texto-guias); font-size: 0.78rem; line-height: 1.4; }
 
 .acoes-do-guia {

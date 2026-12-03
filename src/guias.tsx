@@ -112,6 +112,13 @@ function valorDoTempo(tempo: ComparacaoComunitaria['tempo']) {
   return tempo.maximo === undefined ? `${tempo.minimo} h ou mais` : `${tempo.minimo}–${tempo.maximo} h`;
 }
 
+const semEstimativa = (
+  <>
+    <span aria-hidden="true" title="Sem estimativa">—</span>
+    <span className="rotulo-da-estimativa-ausente">Sem estimativa</span>
+  </>
+);
+
 function naFaixa(estimativa: ComparacaoComunitaria['dificuldade'] | undefined, faixa: Faixa | undefined, aberta = false) {
   if (!faixa) return true;
   if (!estimativa) return false;
@@ -156,8 +163,8 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?
             </p>
           </header>
           <dl className="dados-do-guia">
-            <div><dt>Dificuldade</dt><dd>{comparacao ? valorDaDificuldade(comparacao.dificuldade) : 'Sem estimativa'}</dd></div>
-            <div><dt>Tempo estimado</dt><dd>{comparacao ? valorDoTempo(comparacao.tempo) : 'Sem estimativa'}</dd></div>
+            <div><dt>Dificuldade</dt><dd>{comparacao ? valorDaDificuldade(comparacao.dificuldade) : semEstimativa}</dd></div>
+            <div><dt>Tempo estimado</dt><dd>{comparacao ? valorDoTempo(comparacao.tempo) : semEstimativa}</dd></div>
             <div><dt>Perdíveis</dt><dd className={perdiveis ? 'guia-com-perdiveis' : undefined}>
               {perdiveis === null ? 'Sem dados' : perdiveis ? 'Sim' : 'Não'}
             </dd></div>
