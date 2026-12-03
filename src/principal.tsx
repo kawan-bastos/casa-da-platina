@@ -19,6 +19,7 @@ import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao
 import { mensagemDeErro } from './mensagem-de-erro';
 import { MeuProgresso } from './meu-progresso';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
+import { lerPaginaDeAbertura } from './preferencias-gerais';
 import { SaibaMais } from './saiba-mais';
 import './estilos.css';
 
@@ -440,6 +441,10 @@ const elementoAplicativo = document.getElementById('aplicativo');
 
 if (!elementoAplicativo) {
   throw new Error('O elemento principal do aplicativo não foi encontrado.');
+}
+
+if (!window.location.hash) {
+  window.history.replaceState(window.history.state, '', lerPaginaDeAbertura().caminho);
 }
 
 createRoot(elementoAplicativo).render(

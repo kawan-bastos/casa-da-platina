@@ -73,6 +73,8 @@ No Windows, o perfil padrão fica em `%LOCALAPPDATA%\com.casadaplatina.app`.
 | `steam.sqlite` | Cache local com SteamID64, biblioteca, conquistas importadas e datas de consulta. |
 | `recuperacao-do-progresso.json` | Cópia do progresso e das preferências imediatamente anteriores à última restauração que chegou a gravar a cópia. |
 
+A escolha em **Configurações → Geral → Página de abertura** é salva no perfil local da interface e permanece neste computador. O backup de progresso não inclui essa preferência.
+
 A v0.6.0 abre os bancos da v0.5.0 no mesmo perfil. Ao abrir o progresso, o aplicativo registra e migra seu esquema no SQLite. Ao abrir o cache da Steam, move a preferência de atualização automática para o banco de progresso. Os identificadores das marcações, das etapas e dos pacotes continuam disponíveis para os vínculos existentes.
 
 ### Exportar e restaurar

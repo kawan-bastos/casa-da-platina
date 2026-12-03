@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode, type RefObject } from 'react';
 import { BackupERecuperacao } from './backup-e-recuperacao';
+import { ConfiguracoesGerais } from './configuracoes-gerais';
 import { caminhoDasConfiguracoes } from './destinos-do-inicio';
 import { Icone } from './inicio';
 import { caminhoDaSteam } from './integracao-steam';
@@ -31,7 +32,6 @@ export function categoriaNoCaminho(caminho: string): Categoria | undefined {
 }
 
 const descricoesEmPreparacao = {
-  geral: 'O aplicativo abre na página Início. A escolha da página de abertura está em preparação.',
   aparencia: 'O tema escuro e o espaçamento padrão estão em uso. As opções de aparência estão em preparação.',
   desempenho: 'Os efeitos visuais estão com a configuração padrão.',
   acessibilidade: 'As opções de tamanho do texto e movimento da interface estão em preparação.',
@@ -65,6 +65,7 @@ export function Configuracoes({ categoria, titulo, armazenamento, aoRestaurar }:
         <section className="categoria-das-configuracoes" aria-labelledby="titulo-da-categoria">
           <h2 id="titulo-da-categoria" ref={titulo} tabIndex={-1}>{selecionada.titulo}</h2>
           {categoria === 'backup' ? <BackupERecuperacao aoRestaurar={aoRestaurar} />
+            : categoria === 'geral' ? <ConfiguracoesGerais />
             : categoria === 'armazenamento' ? armazenamento
             : categoria === 'atualizacoes' ? (
               <>
