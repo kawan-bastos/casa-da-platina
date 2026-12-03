@@ -44,6 +44,7 @@ const desenhos = {
   livro: 'M12 6v15m0-15C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2Z',
   resumo: 'M9 5h12M9 12h12M9 19h12M3 4h2v2H3zM3 11h2v2H3zM3 18h2v2H3z',
   informacao: 'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20Zm0-11v6m0-10h.01',
+  linkExterno: 'M13 5H5v14h14v-8M15 4h5v5m0-5-9 9',
   imagem: 'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6m-6-10h.01',
   ampliar: 'M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7',
   cadeado: 'M7 10V7a5 5 0 0 1 10 0v3M5 10h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm7 4.5v3',

@@ -270,16 +270,21 @@ fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
     {
         return Err("Endereço do guia inválido.");
     }
-    abrir_endereco_do_guia(&url)
+    abrir_endereco_no_navegador(url.as_str())
+}
+
+#[tauri::command]
+fn abrir_repositorio_no_navegador() -> Result<(), &'static str> {
+    abrir_endereco_no_navegador("https://github.com/kawan-bastos/casa-da-platina")
 }
 
 #[cfg(windows)]
-fn abrir_endereco_do_guia(url: &url::Url) -> Result<(), &'static str> {
+fn abrir_endereco_no_navegador(url: &str) -> Result<(), &'static str> {
     use std::ptr::null;
     use windows_sys::Win32::UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL};
 
     let operacao = [b'o' as u16, b'p' as u16, b'e' as u16, b'n' as u16, 0];
-    let endereco: Vec<u16> = url.as_str().encode_utf16().chain([0]).collect();
+    let endereco: Vec<u16> = url.encode_utf16().chain([0]).collect();
     // Os buffers UTF-16 permanecem válidos até a chamada retornar.
     let resultado = unsafe {
         ShellExecuteW(
@@ -299,8 +304,8 @@ fn abrir_endereco_do_guia(url: &url::Url) -> Result<(), &'static str> {
 }
 
 #[cfg(not(windows))]
-fn abrir_endereco_do_guia(_: &url::Url) -> Result<(), &'static str> {
-    Err("A abertura de guias pelo aplicativo está disponível no Windows.")
+fn abrir_endereco_no_navegador(_: &str) -> Result<(), &'static str> {
+    Err("A abertura de links pelo aplicativo está disponível no Windows.")
 }
 
 fn main() {
@@ -317,6 +322,7 @@ fn main() {
             atualizar_pacote,
             remover_pacote,
             abrir_guia_no_navegador,
+            abrir_repositorio_no_navegador,
             ler_imagem_de_mapa,
             ler_progresso,
             ler_progresso_dos_jogos,

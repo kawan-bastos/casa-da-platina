@@ -19,6 +19,7 @@ import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao
 import { mensagemDeErro } from './mensagem-de-erro';
 import { MeuProgresso } from './meu-progresso';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
+import { SaibaMais } from './saiba-mais';
 import './estilos.css';
 
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: string };
@@ -27,7 +28,6 @@ const semPacotes: Pacote[] = [];
 const titulosEmManutencao = new Map([
   [caminhoDosMapas, 'Mapas Interativos'],
   [caminhoDaComunidade, 'Comunidade'],
-  [caminhoDoSobreMais, 'Saiba Mais'],
 ]);
 
 function jogoDaPagina(caminho: string) {
@@ -56,11 +56,12 @@ function Aplicativo() {
   const paginaCatalogoOnline = paginaCatalogo || paginaDoCatalogo;
   const categoriaDasConfiguracoes = categoriaNoCaminho(caminho);
   const paginaConfiguracoes = categoriaDasConfiguracoes !== undefined;
+  const paginaSaibaMais = pagina === caminhoDoSobreMais;
   const tituloEmManutencao = titulosEmManutencao.get(caminho);
   const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso
-    || paginaConfiguracoes || tituloEmManutencao !== undefined;
+    || paginaConfiguracoes || paginaSaibaMais || tituloEmManutencao !== undefined;
   const caminhoAtivoNaLateral = paginaInicio ? caminhoDoInicio
-    : paginaCatalogoOnline ? caminhoDoCatalogo : paginaConfiguracoes ? caminhoDasConfiguracoes : caminho;
+    : paginaCatalogoOnline ? caminhoDoCatalogo : paginaConfiguracoes ? caminhoDasConfiguracoes : paginaSaibaMais ? pagina : caminho;
   const identificadorJogo = jogoDaPagina(caminho);
   const paginaSteam = caminho === caminhoDaSteam;
   const [geracaoDoProgresso, definirGeracaoDoProgresso] = useState(0);
@@ -150,7 +151,7 @@ function Aplicativo() {
   }, [abrirPacoteNaPaginaCanonica, caminho, destinoCanonico]);
 
   useEffect(() => {
-    if (abriuSecao || paginaConfiguracoes) return;
+    if (abriuSecao || paginaConfiguracoes || paginaSaibaMais) return;
     if (caminho === caminhoDoProgressoInicial) {
       document.getElementById('meu-progresso')?.focus();
     } else if (paginaCatalogo && voltarParaBusca.current && !colecaoAberta) {
@@ -162,7 +163,7 @@ function Aplicativo() {
       tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [abriuSecao, catalogo.estado, caminho, colecaoAberta, comNavegacaoLateral, paginaCatalogo, paginaConfiguracoes, paginaInicio, paginaSteam]);
+  }, [abriuSecao, catalogo.estado, caminho, colecaoAberta, comNavegacaoLateral, paginaCatalogo, paginaConfiguracoes, paginaInicio, paginaSaibaMais, paginaSteam]);
 
   function recarregarCatalogo() {
     tituloPagina.current?.focus({ preventScroll: true });
@@ -311,6 +312,8 @@ function Aplicativo() {
           </section>
         )} />
     );
+  } else if (paginaSaibaMais) {
+    conteudoPrincipal = <SaibaMais secao={new URLSearchParams(parametros).get('secao')} titulo={tituloPagina} />;
   } else if (tituloEmManutencao) {
     titulo = tituloEmManutencao;
     conteudoPrincipal = (
@@ -406,7 +409,7 @@ function Aplicativo() {
               <span aria-hidden="true">← </span>{textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
           )}
-          {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && !paginaConfiguracoes && (
+          {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && !paginaConfiguracoes && !paginaSaibaMais && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
               {paginaCatalogo && <Icone nome="catalogo" />}{titulo}
             </h1>
