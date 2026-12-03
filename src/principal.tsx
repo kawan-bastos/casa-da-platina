@@ -12,7 +12,7 @@ import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes,
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
-import { BarraDeNavegacao, BuscaDoInicio, Inicio, NavegacaoDoInicio } from './inicio';
+import { BarraDeNavegacao, BuscaDoInicio, Icone, Inicio, NavegacaoDoInicio } from './inicio';
 import { GuiasDePlatina, opcoesIniciaisDosGuias } from './guias';
 import { acompanharConexao, caminhoDaSteam, IntegracaoSteam, lerConexao } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao, temConquistasSteam, usePaginaDoCatalogo } from './jogos-do-catalogo';
@@ -383,9 +383,18 @@ function Aplicativo() {
             </a>
           )}
           {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && (
-            <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio || paginaSemConteudo ? 'titulo-pagina-inicio' : undefined}>
+            <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
               {titulo}
             </h1>
+          )}
+          {(paginaMapas || paginaSemConteudo) && (
+            <section className="painel aviso-de-manutencao" aria-labelledby="titulo-manutencao">
+              <Icone nome="informacao" />
+              <div>
+                <h2 id="titulo-manutencao">Em manutenção</h2>
+                <p>Estamos preparando esta seção para uma atualização futura. Fique de olho no sino para acompanhar as novidades quando as notificações forem liberadas.</p>
+              </div>
+            </section>
           )}
           {!paginaSteam && !paginaSemConteudo && aviso?.identificadorJogo === identificadorJogo && (
             <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>

@@ -134,6 +134,9 @@
 .pagina-inicio { position: relative; min-width: 0; padding: 0.85rem clamp(0.875rem, 1.5vw, 1.5rem) 2rem; overflow-wrap: anywhere; }
 .conteudo-configuracoes { display: grid; gap: 1rem; max-width: 52rem; }
 .conteudo-configuracoes #titulo-pacotes-locais { margin-bottom: 0.75rem; }
+.aviso-de-manutencao { display: flex; align-items: flex-start; gap: 0.8rem; max-width: 44rem; margin-bottom: 1.25rem; }
+.aviso-de-manutencao > svg { color: var(--ciano-inicio); margin-top: 0.1rem; }
+.aviso-de-manutencao h2 { margin-bottom: 0.35rem; }
 .estrutura-inicio > main { grid-area: principal; }
 .barra-inicio {
   grid-area: barra;
