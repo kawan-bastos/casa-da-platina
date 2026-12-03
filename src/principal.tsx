@@ -397,7 +397,7 @@ function Aplicativo() {
             </a>
           )}
           {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && (
-            <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio || caminho === caminhoDosMapas ? 'titulo-pagina-inicio' : undefined}>
+            <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
               {titulo}
             </h1>
           )}
