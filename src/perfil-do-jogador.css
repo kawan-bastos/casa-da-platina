@@ -18,20 +18,18 @@
   border-radius: 0.65rem;
   color: inherit;
   background: linear-gradient(var(--preenchimento-do-perfil), var(--preenchimento-do-perfil)) padding-box,
-    #304858 border-box;
+    conic-gradient(from var(--angulo-do-brilho-do-perfil, 35deg), #3c596b 0 74%, #4ca3c7 83%, #caefff 90%,
+      #4ca3c7 95%, #3c596b 100%) border-box;
   text-align: start;
   cursor: pointer;
 }
 
 .perfil-inicio:is(:hover, :focus-visible) {
   --preenchimento-do-perfil: #11232f;
-  background: linear-gradient(var(--preenchimento-do-perfil), var(--preenchimento-do-perfil)) padding-box,
-    conic-gradient(from var(--angulo-do-brilho-do-perfil, 35deg), #3c596b 0 74%, #4ca3c7 83%, #caefff 90%,
-      #4ca3c7 95%, #3c596b 100%) border-box;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .perfil-inicio:is(:hover, :focus-visible) { animation: brilho-do-perfil 3s linear infinite; }
+  .perfil-inicio { animation: brilho-do-perfil 3s linear infinite; }
 }
 
 @keyframes brilho-do-perfil {
