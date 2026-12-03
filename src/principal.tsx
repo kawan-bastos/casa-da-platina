@@ -275,7 +275,7 @@ function Aplicativo() {
     conteudoPrincipal = <Inicio catalogo={catalogo} selecao={selecao} aoRecarregar={recarregarCatalogo} />;
   } else if (paginaGuias) {
     conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={definirOpcoesDosGuias}
-      capaPublicada={jogosConhecidos.find(temConquistasSteam)?.id_capa ?? undefined}
+      selecao={selecao}
       titulo={tituloPagina} aoRecarregarCatalogo={recarregarCatalogo} />;
   } else if (paginaProgresso) {
     conteudoPrincipal = <MeuProgresso key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
