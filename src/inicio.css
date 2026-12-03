@@ -5,7 +5,7 @@
   --ciano-inicio: #89dcff;
   --foco-inicio: #9ee4ff;
   display: grid;
-  grid-template-columns: clamp(10.75rem, 16vw, 16.75rem) minmax(0, 1fr);
+  grid-template-columns: clamp(10.75rem, 15vw, 15.5rem) minmax(0, 1fr);
   grid-template-areas: "lateral barra" "lateral principal";
   grid-template-rows: auto 1fr;
   align-items: start;
