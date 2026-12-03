@@ -131,13 +131,14 @@
 }
 .cartoes-de-guias > li { min-width: 0; }
 .cartao-guia {
+  --altura-acoes-guia: 2.45rem;
   display: flex;
   height: 100%;
   flex-direction: column;
-  overflow: hidden;
+  overflow: clip;
   border: 1px solid var(--borda-guias);
   border-radius: 0.9rem;
-  background: linear-gradient(160deg, #102531, var(--fundo-guias) 66%);
+  background: var(--fundo-guias);
 }
 
 .arte-do-guia {
@@ -149,7 +150,7 @@
   background: var(--arte-inicio, linear-gradient(148deg, #19394b, #102330 55%, #1b3343)) center / cover;
   color: #a5c7dc;
 }
-.cartao-guia > .arte-do-guia { height: clamp(5rem, 8.25vw, 7rem); flex: none; }
+.cartao-guia > .arte-do-guia { height: clamp(7.5rem, 11vw, 9.5rem); flex: none; }
 .arte-do-guia > svg { width: 2rem; height: 2rem; }
 .arte-do-guia img {
   position: absolute;
@@ -162,55 +163,65 @@
 .arte-do-guia:is([data-jogo='hades--1'], [data-jogo='hollow-knight']) img { object-position: center 8%; }
 
 .corpo-do-cartao-guia {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 0.72rem;
+  gap: 0.34rem;
+  padding: 0.64rem 0.75rem;
+  background: var(--fundo-guias);
 }
-.corpo-do-cartao-guia h3 { font-size: clamp(1.2rem, 1.45vw, 1.55rem); line-height: 1.14; letter-spacing: -0.02em; }
-.plataformas-do-guia { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.48rem; font-size: 0.83rem; color: var(--texto-guias); }
+.identificacao-do-guia { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.18rem 0.55rem; }
+.identificacao-do-guia h3 { font-size: clamp(1.07rem, 1.3vw, 1.42rem); line-height: 1.15; letter-spacing: -0.02em; }
+.plataformas-do-guia { display: flex; flex-wrap: wrap; align-items: center; gap: 0.18rem 0.4rem; font-size: 0.75rem; color: var(--texto-guias); }
 .plataforma-do-cartao-guia { padding: 0.06rem 0.49rem; border-radius: 0.38rem; color: #eaf7ff; background: #13466a; font-weight: 700; }
 
 .dados-do-guia {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 0.7fr);
-  margin: 0.12rem 0 0;
-  padding: 0.49rem 0;
-  border-block: 1px solid var(--borda-guias);
+  margin: 0.08rem 0 0;
+  padding-top: 0.44rem;
+  border-top: 1px solid var(--borda-guias);
 }
 .dados-do-guia > div { padding-inline: clamp(0.36rem, 0.85vw, 0.86rem); }
 .dados-do-guia > div:first-child { padding-inline-start: 0; }
 .dados-do-guia > div:last-child { padding-inline-end: 0; }
 .dados-do-guia > div + div { border-inline-start: 1px solid var(--borda-guias); }
-.dados-do-guia dt { color: var(--texto-guias); font-size: 0.77rem; line-height: 1.2; }
-.dados-do-guia dd { margin: 0.2rem 0 0; font-size: clamp(0.91rem, 1.15vw, 1.2rem); font-weight: 750; line-height: 1.13; }
+.dados-do-guia dt { color: var(--texto-guias); font-size: 0.74rem; line-height: 1.2; }
+.dados-do-guia dd { margin: 0.15rem 0 0; font-size: clamp(0.88rem, 1.1vw, 1.05rem); font-weight: 750; line-height: 1.16; }
 .dados-do-guia dd.guia-com-perdiveis { color: #ffcc6e; }
-.descricao-do-guia { color: #dce8f0; font-size: 0.85rem; line-height: 1.4; }
+.descricao-do-guia { color: var(--texto-guias); font-size: 0.78rem; line-height: 1.4; }
 
-.acoes-do-guia { display: grid; gap: 0.35rem; margin-top: auto; padding-top: 0.3rem; }
-.acoes-do-guia-com-fonte { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem 0.8rem; }
-.acoes-do-guia .botao { min-height: 2.2rem; border-radius: 0.62rem; text-decoration: none; }
-.acoes-do-guia .botao-guia {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  justify-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.65rem;
-  border-color: #50c3e4;
-  color: #e9f8ff;
-  background: #0a2533;
+.acoes-do-guia {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: var(--altura-acoes-guia);
+  padding-inline: 0.75rem;
+  background: var(--fundo-guias);
+  opacity: 0;
+  pointer-events: none;
 }
-.botao-guia::before { content: ''; }
-.botao-guia svg { justify-self: end; }
-.botao-guia:is(:hover, :focus-visible) { background: #124254; }
-.acoes-do-guia small { color: var(--texto-guias); }
-.acoes-do-guia-com-fonte .botao-guia { display: inline-flex; }
-.acoes-do-guia-com-fonte .botao-guia::before { content: none; }
+.cartao-guia:is(:hover, :focus-within) .corpo-do-cartao-guia { translate: 0 calc(-1 * var(--altura-acoes-guia)); }
+.cartao-guia:is(:hover, :focus-within) .acoes-do-guia { opacity: 1; pointer-events: auto; }
+.acoes-do-guia .ver-jogo-destaque { min-height: 1.9rem; padding-block: 0.2rem; white-space: nowrap; text-decoration: none; }
+.acoes-do-guia small { color: var(--texto-guias); text-align: end; font-size: 0.76rem; }
 .fonte-do-guia { color: #a1e4f9; text-underline-offset: 0.18em; }
 .fonte-do-guia:hover { color: #e1f8ff; }
-.erro-fonte-do-guia { flex-basis: 100%; color: #ffc8cb; font-size: 0.8rem; }
-.acoes-do-guia .ver-ficha-guia { justify-self: center; }
+.erro-fonte-do-guia { color: #ffc8cb; font-size: 0.8rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .corpo-do-cartao-guia { transition: translate 230ms ease-out; }
+  .acoes-do-guia { transition: opacity 170ms ease-out; }
+}
+
+@media (hover: none) {
+  .cartao-guia:is(:hover, :focus-within) .corpo-do-cartao-guia { translate: none; }
+  .acoes-do-guia { position: static; height: auto; padding-inline: 0; opacity: 1; pointer-events: auto; }
+}
 
 .rodape-dos-guias { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.28rem 1rem; padding-top: 0.8rem; color: var(--texto-guias); font-size: 0.82rem; }
 .aviso-artes-dos-guias { margin-top: 0.45rem; color: var(--texto-guias); font-size: 0.82rem; }

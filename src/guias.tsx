@@ -4,11 +4,11 @@ import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { comparacoesComunitarias, type ComparacaoComunitaria } from './comparacoes-de-platina';
 import { resumirJornadas, resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
-import { caminhoDaFicha, destinoParaAbrirGuia } from './destinos-do-inicio';
-import { guiaPublicado } from './guia-publicado';
+import { caminhoDaFicha } from './destinos-do-inicio';
+import { fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { classeDaCapa, Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
-import { dadosDoPiloto, pacoteDaEdicao, temConquistasSteam, useImagemDoJogoOnline,
+import { caminhoDoJogoOnline, dadosDoPiloto, pacoteDaEdicao, temConquistasSteam, useImagemDoJogoOnline,
   type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Guia, Pacote } from './pacotes';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
@@ -23,9 +23,11 @@ type FichaDaComparacao = {
   identificador: string;
   titulo: string;
   plataformas: string[];
-  comentario: string;
+  comentario?: string;
   perdiveis: boolean | null;
   arte?: string | null;
+  destinoDoJogo: string;
+  fonte?: ComparacaoComunitaria['fonte'];
   pacote?: PacoteComGuia;
   comparacao?: ComparacaoComunitaria;
 };
@@ -78,7 +80,9 @@ function prepararComparacoes(guias: PacoteComGuia[], jogos: readonly JogoOnline[
     plataformas: ['PlayStation 4'],
     comentario: comparacao.comentario,
     perdiveis: comparacao.perdiveis,
-    arte: jogos.find((jogo) => jogo.slug === comparacao.slug)?.id_arte,
+    arte: jogos.find((jogo) => jogo.identificador === comparacao.identificadorIgdb)?.id_arte,
+    destinoDoJogo: `${caminhoDoJogoOnline(comparacao.identificadorIgdb)}?origem=guias`,
+    fonte: comparacao.fonte,
     comparacao,
   }));
   const locais = guias.map((pacote) => {
@@ -89,9 +93,11 @@ function prepararComparacoes(guias: PacoteComGuia[], jogos: readonly JogoOnline[
       identificador: jogo.identificador,
       titulo: jogo.titulo,
       plataformas: jogo.plataformas,
-      comentario: publicado ? '100% das conquistas na Steam. O guia já cobre a carta de Gwent de Zoltan Chivay.' : jogo.descricao,
+      comentario: publicado ? '100% das conquistas na Steam.' : undefined,
       perdiveis: publicado || alertaDePerdivel ? true : null,
       arte: publicado ? arteDoPiloto : jogos.find((entrada) => tituloParaComparar(entrada.titulo) === tituloParaComparar(jogo.titulo))?.id_arte,
+      destinoDoJogo: caminhoDaFicha(jogo, undefined, 'guias'),
+      fonte: publicado ? { nome: 'CD PROJEKT RED', url: fonteDoGuia } : undefined,
       pacote,
     };
   });
@@ -124,10 +130,7 @@ function ArteDoGuia({ ficha }: { ficha: FichaDaComparacao }) {
 }
 
 function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?: Situacao }) {
-  const { pacote, comparacao, titulo, plataformas, comentario, perdiveis } = ficha;
-  const jogo = pacote?.jogo;
-  const fonte = comparacao?.fonte;
-  const retomar = situacao === 'em-andamento';
+  const { pacote, comparacao, titulo, plataformas, comentario, perdiveis, fonte } = ficha;
   const plataforma = pacote === guiaPublicado ? 'PC · Steam' : plataformas.map((nome) => nome.trim()).join(' · ');
   const [erroAoAbrirFonte, definirErroAoAbrirFonte] = useState(false);
 
@@ -144,12 +147,14 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?
       <article className="cartao-guia" aria-labelledby={`guia-${ficha.identificador}`}>
         <ArteDoGuia ficha={ficha} />
         <div className="corpo-do-cartao-guia">
-          <h3 id={`guia-${ficha.identificador}`}>{titulo}</h3>
-          <p className="plataformas-do-guia">
-            {comparacao?.edicao && <span>{comparacao.edicao}</span>}
-            <span className="plataforma-do-cartao-guia">{comparacao ? 'PS4' : plataforma}</span>
-            {situacao === 'concluido' && <span>{pacote === guiaPublicado ? 'Seção concluída' : 'Guia concluído'}</span>}
-          </p>
+          <header className="identificacao-do-guia">
+            <h3 id={`guia-${ficha.identificador}`}>{titulo}</h3>
+            <p className="plataformas-do-guia">
+              {comparacao?.edicao && <span>{comparacao.edicao}</span>}
+              <span className="plataforma-do-cartao-guia">{comparacao ? 'PS4' : plataforma}</span>
+              {situacao === 'concluido' && <span>{pacote === guiaPublicado ? 'Seção concluída' : 'Guia concluído'}</span>}
+            </p>
+          </header>
           <dl className="dados-do-guia">
             <div><dt>Dificuldade</dt><dd>{comparacao ? valorDaDificuldade(comparacao.dificuldade) : 'Sem estimativa'}</dd></div>
             <div><dt>Tempo estimado</dt><dd>{comparacao ? valorDoTempo(comparacao.tempo) : 'Sem estimativa'}</dd></div>
@@ -157,22 +162,14 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?
               {perdiveis === null ? 'Sem dados' : perdiveis ? 'Sim' : 'Não'}
             </dd></div>
           </dl>
-          <p className="descricao-do-guia">{comentario}</p>
-          <footer className={`acoes-do-guia${fonte ? ' acoes-do-guia-com-fonte' : ''}`}>
-            {fonte && <a className="botao botao-guia" href={fonte.url} target="_blank" rel="noopener noreferrer"
-              onClick={abrirFonte} onAuxClick={abrirFonte}
-              aria-label={`Abrir guia externo de ${titulo} no navegador`}>
-              Abrir guia externo <Icone nome="avancar" />
-            </a>}
+          {comentario && <p className="descricao-do-guia">{comentario}</p>}
+          {erroAoAbrirFonte && <p className="erro-fonte-do-guia" role="alert">Não foi possível abrir o navegador.</p>}
+          <footer className="acoes-do-guia">
+            <a className="botao ver-jogo-destaque" href={ficha.destinoDoJogo} aria-label={`Ver jogo ${titulo}`}>
+              <span>Ver jogo</span>
+            </a>
             {fonte && <small>Fonte: <a className="fonte-do-guia" href={fonte.url} target="_blank" rel="noopener noreferrer"
               onClick={abrirFonte} onAuxClick={abrirFonte} aria-label={`Fonte de ${titulo}, ${fonte.nome} (abre no navegador)`}>{fonte.nome}</a></small>}
-            {erroAoAbrirFonte && <p className="erro-fonte-do-guia" role="alert">Não foi possível abrir o navegador.</p>}
-            {jogo && (retomar
-              ? <LinkDeRetomada href={caminhoDaFicha(jogo, { secao: 'roteiro' }, 'guias')} aria-label={`Retomar guia de ${titulo}`} />
-              : <a className="botao botao-guia" href={caminhoDaFicha(jogo, destinoParaAbrirGuia(jogo), 'guias')}
-                aria-label={`Abrir guia de ${titulo}`}>Abrir guia <Icone nome="avancar" /></a>)}
-            {jogo && <a className="ligacao-inicio ver-ficha-guia" href={caminhoDaFicha(jogo, undefined, 'guias')}
-              aria-label={`Ver ficha de ${titulo}`}>Ver ficha do jogo</a>}
           </footer>
         </div>
       </article>

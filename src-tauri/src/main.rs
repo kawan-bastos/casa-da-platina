@@ -262,7 +262,7 @@ fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
     if url.scheme() != "https"
         || !matches!(
             url.host_str(),
-            Some("www.powerpyx.com" | "www.playstationtrophies.org")
+            Some("www.powerpyx.com" | "www.playstationtrophies.org" | "www.thewitcher.com")
         )
         || !url.username().is_empty()
         || url.password().is_some()

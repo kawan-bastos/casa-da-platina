@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type Ref, type RefObject } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
+import { comparacoesComunitarias } from './comparacoes-de-platina';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDoJogo } from './destinos-do-inicio';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
@@ -184,6 +185,7 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
   const [consulta, definirConsulta] = useState<Consulta<JogoOnline> | null>(null);
   const [tentativa, definirTentativa] = useState(0);
   const jogo = encontrado ?? (consulta?.tipo === 'pronto' ? consulta.dados : undefined);
+  const temGuiaComunitario = comparacoesComunitarias.some((guia) => guia.identificadorIgdb === identificador);
 
   useEffect(() => {
     if (encontrado || !conectado || identificador === undefined) return;
@@ -211,7 +213,7 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
           <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
           {jogo.id_aplicativo_steam && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
         </dl>
-        <p>Guia ainda indisponível.</p>
+        <p>{temGuiaComunitario ? 'Guia comunitário disponível em Guias de Platina.' : 'Guia ainda indisponível.'}</p>
         <section className="fonte-catalogo-online" aria-labelledby="fontes-jogo-online">
           <h2 id="fontes-jogo-online">Fontes</h2>
           <a href={jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/'}
