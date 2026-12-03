@@ -29,6 +29,7 @@ type PropriedadesDaBusca = {
   lista: ReturnType<typeof usePaginaDoCatalogo>;
   pacotes: Pacote[];
   colecao?: ColecaoDoCatalogo;
+  rolagemAutomatica: boolean;
 };
 
 const secoesDoCatalogo = [
@@ -80,7 +81,8 @@ function ListaDoCatalogo({ jogos, colecao, fileira, referencia }: {
   return fileira ? <div ref={fileira} className="janela-da-fileira-catalogo">{lista}</div> : lista;
 }
 
-export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes, colecao }: PropriedadesDaBusca) {
+export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes, colecao,
+  rolagemAutomatica }: PropriedadesDaBusca) {
   const resultados = useRef<HTMLUListElement>(null);
   const novoCartao = useRef<number | null>(null);
   const { jogos, primeiraPagina, carregando, conectado, erro, temMais, tentarNovamente, carregarMais } = lista;
@@ -90,7 +92,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   const mostrarDescoberta = !colecao && !mostrarTodos;
   const mostrarDisponiveisNoDispositivo = mostrarTodos || (mostrarDescoberta && (!conectado || erro != null));
   const jogosParaDescobrir = mostrarDescoberta ? primeiraPagina.slice(0, 7) : primeiraPagina;
-  const fileira = useRolagemDaFileira(mostrarDescoberta ? jogosParaDescobrir.length : 0);
+  const fileira = useRolagemDaFileira(mostrarDescoberta ? jogosParaDescobrir.length : 0, rolagemAutomatica);
   const termoNormalizado = normalizarTextoDeBusca(termoAplicado);
   const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
   const associados = new Set(jogos.map((jogo) => pacoteDaEdicao(jogo, pacotes)?.jogo.identificador));

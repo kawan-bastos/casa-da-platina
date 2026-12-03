@@ -23,7 +23,7 @@ import { caminhoDoJogoOnline, dadosDoPiloto, lerRotaDoJogoOnline, pacoteDaEdicao
 import { mensagemDeErro } from './mensagem-de-erro';
 import { MeuProgresso } from './meu-progresso';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
-import { lerEfeitosVisuais, salvarEfeitosVisuais } from './preferencias-de-desempenho';
+import { lerEfeitosVisuais, lerRolagemAutomatica, salvarEfeitosVisuais, salvarRolagemAutomatica } from './preferencias-de-desempenho';
 import { lerMinimizarAoFechar, lerPaginaDeAbertura, lerPreferenciaDoTamanho, salvarMinimizarAoFechar,
   salvarPreferenciaDoTamanho } from './preferencias-gerais';
 import { SaibaMais } from './saiba-mais';
@@ -49,6 +49,7 @@ function Aplicativo() {
   const [lembrarTamanho, definirLembrarTamanho] = useState(() => Boolean(lerPreferenciaDoTamanho()));
   const [minimizarAoFechar, definirMinimizarAoFechar] = useState(lerMinimizarAoFechar);
   const [efeitosVisuais, definirEfeitosVisuais] = useState(lerEfeitosVisuais);
+  const [rolagemAutomatica, definirRolagemAutomatica] = useState(lerRolagemAutomatica);
   const [filtrosLembrados, definirFiltrosLembrados] = useState(lerFiltrosLembrados);
   const [erroAoLembrarFiltros, definirErroAoLembrarFiltros] = useState(false);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
@@ -337,10 +338,15 @@ function Aplicativo() {
   } else if (categoriaDasConfiguracoes) {
     conteudoPrincipal = (
       <Configuracoes categoria={categoriaDasConfiguracoes} titulo={tituloPagina}
-        desempenho={<ConfiguracoesDesempenho efeitosVisuais={efeitosVisuais} aoMudarEfeitos={(efeitos) => {
-          salvarEfeitosVisuais(efeitos);
-          definirEfeitosVisuais(efeitos);
-        }} />}
+        desempenho={<ConfiguracoesDesempenho efeitosVisuais={efeitosVisuais} rolagemAutomatica={rolagemAutomatica}
+          aoMudarEfeitos={(efeitos) => {
+            salvarEfeitosVisuais(efeitos);
+            definirEfeitosVisuais(efeitos);
+          }}
+          aoMudarRolagem={(ativa) => {
+            salvarRolagemAutomatica(ativa);
+            definirRolagemAutomatica(ativa);
+          }} />}
         geral={<ConfiguracoesGerais lembrarTamanho={lembrarTamanho} minimizarAoFechar={minimizarAoFechar}
           lembrarFiltros={filtrosLembrados !== null} aoMudarLembrancaDosFiltros={mudarLembrancaDosFiltros}
           erroAoLembrarFiltros={erroAoLembrarFiltros}
@@ -402,7 +408,8 @@ function Aplicativo() {
       encontrado={jogoEncontrado} titulo={tituloPagina} />;
   } else if (paginaCatalogo) {
     conteudoPrincipal = <CatalogoOnline campo={campoBuscaCatalogo} texto={textoDoCatalogo} aoEditar={definirTextoDoCatalogo} termoAplicado={consulta.termo}
-      plataforma={consulta.plataforma} aoBuscar={filtrarCatalogo} lista={lista} pacotes={pacotes} colecao={colecaoAberta} />;
+      plataforma={consulta.plataforma} aoBuscar={filtrarCatalogo} lista={lista} pacotes={pacotes} colecao={colecaoAberta}
+      rolagemAutomatica={rolagemAutomatica && efeitosVisuais !== 'reduzido'} />;
   } else if (catalogo.estado === 'carregando') {
     conteudoPrincipal = <p className="estado-abertura" role="status">Carregando catálogo…</p>;
   } else if (catalogo.estado === 'erro') {

@@ -4,10 +4,11 @@ const pixelsPorSegundo = 32;
 const atrasoParaRetomar = 120;
 const pausaNasExtremidades = 550;
 
-export function useRolagemDaFileira(quantidade: number) {
+export function useRolagemDaFileira(quantidade: number, rolagemAutomatica: boolean) {
   const fileira = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!rolagemAutomatica) return;
     const area = fileira.current;
     const lista = area?.querySelector('ul');
     if (!area || !lista) return;
@@ -55,6 +56,7 @@ export function useRolagemDaFileira(quantidade: number) {
 
     function programar(atraso = atrasoParaRetomar) {
       parar();
+      if (movimentoReduzido.matches) return;
       espera = window.setTimeout(iniciar, atraso);
     }
 
@@ -104,7 +106,7 @@ export function useRolagemDaFileira(quantidade: number) {
       intersecao.disconnect();
       eventos.abort();
     };
-  }, [quantidade]);
+  }, [quantidade, rolagemAutomatica]);
 
   return fileira;
 }
