@@ -223,10 +223,35 @@
   .acoes-do-guia { position: static; height: auto; padding-inline: 0; opacity: 1; pointer-events: auto; }
 }
 
-.rodape-dos-guias { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.28rem 1rem; padding-top: 0.8rem; color: var(--texto-guias); font-size: 0.82rem; }
+.rodape-dos-guias { padding-top: 0.8rem; color: var(--texto-guias); font-size: 0.82rem; }
 .aviso-artes-dos-guias { margin-top: 0.45rem; color: var(--texto-guias); font-size: 0.82rem; }
-.paginas-de-guias, .controles-da-lista-de-guias { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.85rem; }
-.paginas-de-guias { justify-content: center; margin-top: 0.65rem; }
+.paginas-de-guias { margin-top: 0.45rem; }
+.paginas-de-guias ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paginas-de-guias .botao {
+  gap: 0.35rem;
+  min-width: 2.15rem;
+  min-height: 2.15rem;
+  padding: 0.28rem 0.52rem;
+  color: #e7f1f8;
+  background: transparent;
+}
+.paginas-de-guias li:first-child svg { scale: -1 1; }
+.paginas-de-guias .botao:hover:enabled { background: #152633; }
+.paginas-de-guias .botao[aria-current='page'] { border-color: #4587a2; background: #112431; }
+.paginas-de-guias .botao:disabled { opacity: 0.45; cursor: default; }
+.paginas-de-guias svg { width: 1rem; height: 1rem; }
+.paginas-de-guias li:first-child svg { scale: -1 1; }
+.reticencias-da-paginacao { display: grid; min-width: 1.5rem; place-items: center; color: var(--texto-guias); }
+.controles-da-lista-de-guias { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.85rem; }
 .opcoes-da-lista-de-guias { margin-top: 0.75rem; color: var(--texto-guias); font-size: 0.82rem; }
 .opcoes-da-lista-de-guias summary { width: fit-content; padding-block: 0.35rem; cursor: pointer; }
 .opcoes-da-lista-de-guias summary:focus-visible { outline: 2px solid var(--foco-inicio); outline-offset: 3px; }
@@ -244,10 +269,12 @@
 }
 
 @container (max-width: 35rem) {
+  .passo-da-paginacao span { display: none; }
   .filtros-dos-guias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faixa-de-retomada-guia { grid-template-columns: minmax(0, 1fr); padding: 0 0.75rem 0.75rem; }
   .faixa-de-retomada-guia > .arte-do-guia { grid-row: auto; margin-inline: -0.75rem; }
   .progresso-da-faixa-guia { grid-column: 1; margin-bottom: 0; }
   .faixa-de-retomada-guia > .botao-de-retomada { grid-column: 1; grid-row: auto; justify-self: start; }
   .cartoes-de-guias { grid-template-columns: minmax(0, 1fr); }
+  .paginas-de-guias .passo-da-paginacao span { display: none; }
 }

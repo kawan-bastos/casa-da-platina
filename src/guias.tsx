@@ -199,6 +199,43 @@ function FaixaDeRetomada({ jornada, ficha }: { jornada: Jornada; ficha: FichaDaC
   );
 }
 
+function PaginacaoDosGuias({ pagina, paginas, aoMudar }: {
+  pagina: number; paginas: number; aoMudar: (pagina: number) => void;
+}) {
+  const inicio = Math.max(1, Math.min(pagina - 1, paginas - 4));
+  const fim = Math.min(paginas, Math.max(pagina + 1, 5));
+  const numeros = [...new Set([1, ...Array.from({ length: fim - inicio + 1 }, (_, indice) => inicio + indice), paginas])];
+  const itens = numeros.flatMap<number | string>((numero, indice) => {
+    if (indice === 0) return [numero];
+    const intervalo = numero - numeros[indice - 1];
+    if (intervalo === 2) return [numero - 1, numero];
+    return intervalo > 2 ? [`reticencias-${numero}`, numero] : [numero];
+  });
+
+  return (
+    <nav className="paginas-de-guias" aria-label="Páginas da comparação">
+      <ul>
+        <li>
+          <button className="botao passo-da-paginacao" type="button" aria-label="Página anterior" disabled={pagina === 1}
+            onClick={() => aoMudar(pagina - 1)}><Icone nome="chevron" /><span>Anterior</span></button>
+        </li>
+        {itens.map((item) => (
+          <li key={item}>
+            {typeof item === 'number' ? (
+              <button className="botao" type="button" aria-current={item === pagina ? 'page' : undefined}
+                aria-label={`Página ${item}`} onClick={() => aoMudar(item)}>{item}</button>
+            ) : <span className="reticencias-da-paginacao" aria-hidden="true">…</span>}
+          </li>
+        ))}
+        <li>
+          <button className="botao passo-da-paginacao" type="button" aria-label="Próxima página" disabled={pagina === paginas}
+            onClick={() => aoMudar(pagina + 1)}><span>Próxima</span><Icone nome="chevron" /></button>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
 type Propriedades = {
   catalogo: EstadoCatalogo;
   opcoes: OpcoesDosGuias;
@@ -274,6 +311,7 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
   }
 
   function mudarPagina(novaPagina: number) {
+    if (novaPagina === pagina) return;
     aoMudar({ ...opcoes, pagina: novaPagina });
     tituloDaLista.current?.focus();
   }
@@ -338,17 +376,15 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
           </ul>
         )}
 
-        <div className="rodape-dos-guias">
-          <p>Estimativas de guias comunitários para PS4.</p>
-          <p role="status">{catalogo.estado === 'carregando' ? 'Carregando guias locais…'
-            : encontrados.length ? `Exibindo ${inicioDaPagina + 1}–${fimDaPagina} de ${encontrados.length}` : '0 resultados'}</p>
-        </div>
+        <p className="rodape-dos-guias" role="status">{catalogo.estado === 'carregando' ? 'Carregando guias locais…'
+          : encontrados.length ? `Exibindo ${inicioDaPagina + 1}–${fimDaPagina} de ${encontrados.length}` : '0 resultados'}</p>
         {conectado && selecao.erro != null && (
           <p className="aviso-artes-dos-guias" role="status">
             Artes do catálogo indisponíveis.{' '}
             <button className="ligacao-inicio" type="button" onClick={() => void selecao.tentarNovamente()}>Recarregar artes</button>
           </p>
         )}
+        {encontrados.length > 0 && <PaginacaoDosGuias pagina={pagina} paginas={paginas} aoMudar={mudarPagina} />}
 
         <details className="opcoes-da-lista-de-guias">
           <summary>Opções da lista</summary>
@@ -375,15 +411,6 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
             </label>
           </div>
         </details>
-        {paginas > 1 && (
-          <nav className="paginas-de-guias" aria-label="Páginas da comparação">
-            <button className="botao botao-secundario" type="button" disabled={pagina === 1}
-              onClick={() => mudarPagina(pagina - 1)}>Anterior</button>
-            <span>Página {pagina} de {paginas}</span>
-            <button className="botao botao-secundario" type="button" disabled={pagina === paginas}
-              onClick={() => mudarPagina(pagina + 1)}>Próxima</button>
-          </nav>
-        )}
       </section>
     </>
   );
