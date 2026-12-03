@@ -1,5 +1,8 @@
 :root { --altura-da-barra: 3.35rem; }
-html { scroll-padding-block-start: var(--altura-da-barra); }
+html {
+  scroll-padding-block-start: var(--altura-da-barra);
+  scrollbar-width: none;
+}
 
 .arrastar-janela { flex: 1; align-self: stretch; min-width: 2.75rem; }
 .botao-de-notificacoes, .controles-da-janela button {
