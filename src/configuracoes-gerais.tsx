@@ -115,6 +115,12 @@ export function ConfiguracoesGerais({ lembrarTamanho, aoMudarLembranca, minimiza
             checked={lembrarFiltros} onChange={(evento) => aoMudarLembrancaDosFiltros(evento.currentTarget.checked)} />
         </label>
         {erroAoLembrarFiltros && <p className="aviso aviso-erro" role="alert">Não foi possível guardar os filtros neste dispositivo.</p>}
+        <label className="preferencia-geral">
+          <span>Idioma</span>
+          <select defaultValue="pt-BR">
+            <option value="pt-BR">Português (Brasil)</option>
+          </select>
+        </label>
       </section>
     </>
   );
