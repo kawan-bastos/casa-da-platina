@@ -1,0 +1,63 @@
+# Roadmap
+
+## Histórico do desenvolvimento
+
+- [x] `v0.1.0` — Fundação do aplicativo para Windows.
+- [x] `v0.2.0` — Catálogo e gerenciamento local de pacotes de jogos.
+- [x] `v0.3.0` — Modo Platina com roteiros, progresso local, alertas e controle de spoilers.
+- [x] `v0.4.0` — Integração opcional e experimental com Steam, validada com respostas simuladas.
+- [x] `v0.5.0` — Mapas interativos com camadas, busca, progresso compartilhado e controle de spoilers.
+- [x] `v0.6.0` — Backup e recuperação, atualizações seguras e gerenciamento de armazenamento.
+
+## Em andamento
+
+- [ ] `v0.7.0` — Refinar a experiência, o design, a acessibilidade e o desempenho no Windows. Usar o catálogo online nos testes do Início, do Catálogo e da página do jogo. **The Witcher 3** é o piloto para verificar a jornada até as conquistas e o guia. [Escopo e critérios da v0.7.0](ux-v0.7.0.md#catálogo-automático-e-jornada-da-v070)
+
+O refinamento visual pode avançar com dados reais no ambiente de desenvolvimento. Antes de distribuir o instalador, a primeira abertura precisa carregar o catálogo online em um perfil Windows limpo, com os serviços já configurados para uso público.
+
+## Próximas versões
+
+O escopo das versões `v0.8.0` em diante será definido conforme os testes, o uso do aplicativo e as prioridades do projeto. Versões como `v0.9.0`, `v0.10.0`, `v0.11.0` e `v0.12.0` ficam em aberto para novas entregas antes da primeira versão estável. Entre as possibilidades estão ampliar os guias e mapas, melhorar os fluxos existentes e facilitar a revisão e a publicação de conteúdo. Um beta público poderá ser aberto conforme a maturidade do aplicativo.
+
+- [ ] `v1.0.0` — Primeira versão estável para Windows, com o catálogo online e os principais fluxos verificados em uma instalação limpa.
+
+## Funcionalidades planejadas
+
+- Expansão do catálogo de mapas com conteúdo de jogos cuja licença possa ser verificada.
+- Curadoria de guias externos e vídeos incorporados por meios autorizados.
+- Infraestrutura para traduções da interface.
+
+## Conexão e infraestrutura
+
+O programa é instalado no computador. A experiência principal depende de internet para carregar o catálogo, buscar jogos e consultar os serviços de dados. O progresso e as preferências são salvos no dispositivo, e o jogador pode exportar um arquivo de backup.
+
+A meta é evitar servidor dedicado e custo fixo de infraestrutura. O aplicativo usa APIs externas. Quando uma delas exige uma credencial confidencial, um serviço gerenciado pode fazer a consulta e manter a chave fora do instalador. A configuração desses serviços para a distribuição pública ainda está em avaliação.
+
+## Princípios
+
+| Princípio | Compromisso |
+| --- | --- |
+| Gratuito | Nenhuma funcionalidade da versão oficial será bloqueada por pagamento. |
+| Open source | O código original usa a GPLv3 e aceita forks e contribuições. |
+| Catálogo online | O app carrega os jogos automaticamente pela internet. |
+| Privacidade | O catálogo pode ser usado sem cadastro. O progresso é salvo no dispositivo. A integração opcional com a Steam consulta apenas os dados públicos autorizados pelo jogador. |
+| Comunidade | Contribuições de código, traduções, guias e correções serão incentivadas. |
+| Curadoria responsável | Conteúdos externos respeitarão as licenças, autorizações e créditos aplicáveis. |
+| Independência | As fontes de jogos e conquistas podem ser substituídas. O acesso ao catálogo independe de um perfil Steam vinculado. |
+
+## Tecnologias em uso e planejadas
+
+| Camada | Tecnologia |
+| --- | --- |
+| Interface | React, TypeScript, Vite e CSS |
+| Desktop | Tauri, Rust para operações nativas |
+| Catálogo online | API da IGDB no piloto da v0.7.0, consultada pelo serviço do catálogo |
+| Armazenamento | SQLite para progresso, preferências e dados já salvos no dispositivo |
+| Mapas | Leaflet, coordenadas não geográficas e recursos licenciados |
+| Conteúdo | Pacotes versionados e validados para preparar, testar e distribuir guias e mapas |
+| Integração Steam | Steam Web API por um proxy independente e experimental em Node.js 24 |
+| Testes | Testes Rust e Node.js, além da verificação na janela nativa |
+| Automação | GitHub Actions |
+| Distribuição | GitHub Releases |
+
+A prioridade é Windows. Linux e macOS poderão ser incorporados após validação. Android e iOS serão avaliados posteriormente.
