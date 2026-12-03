@@ -3,7 +3,7 @@ import { normalizarTextoDeBusca } from './busca';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha, destinoParaAbrirGuia } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
-import { BuscaDoInicio, classeDaCapa, Icone } from './inicio';
+import { BarraDeNavegacao, BuscaDoInicio, classeDaCapa, Icone } from './inicio';
 import type { DefinicoesCarregadas } from './conquistas-steam';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, dadosDoPiloto, pacoteDaEdicao } from './jogos-do-catalogo';
@@ -173,9 +173,9 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
 
   return (
     <>
-      <div className="barra-inicio">
+      <BarraDeNavegacao>
         <BuscaDoInicio pacotes={fichasDaBusca} podeBuscar conquistasSteam={conquistasSteam} />
-      </div>
+      </BarraDeNavegacao>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo continuam disponíveis.</p>}
 
       <div className="cabecalho-guias">

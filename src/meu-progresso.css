@@ -1,4 +1,4 @@
-.pagina-meu-progresso .barra-inicio { position: relative; z-index: 2; margin-bottom: 1.4rem; }
+.pagina-meu-progresso .barra-inicio { margin-bottom: 1.4rem; }
 
 .grade-meu-progresso {
   display: grid;
@@ -102,8 +102,7 @@
   height: clamp(3.25rem, 6vw, 5.2rem);
   border-radius: 0.5rem;
   background: var(--arte-inicio) var(--posicao-arte-inicio, center) / cover;
-  object-fit: cover;
-  object-position: center 37%;
+  object-fit: contain;
 }
 
 .vazio-meus-roteiros { color: var(--texto-inicio); }

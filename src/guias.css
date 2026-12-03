@@ -186,7 +186,7 @@
   max-height: none;
   border: 0;
   border-radius: 0;
-  object-fit: cover;
+  object-fit: contain;
 }
 .corpo-do-cartao-guia { display: flex; flex-direction: column; min-width: 0; }
 .cabecalho-do-cartao-guia { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 0.4rem; }

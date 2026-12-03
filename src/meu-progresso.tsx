@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, useSyncExternalStore, type Ref } from 'react
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDosGuias } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
-import { BarraDoInicio, BuscaDoInicio, classeDaCapa, Icone } from './inicio';
+import { BarraDeNavegacao, BarraDoInicio, BuscaDoInicio, classeDaCapa, Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
@@ -82,9 +82,9 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, conquista
 
   return (
     <div className="pagina-meu-progresso">
-      <div className="barra-inicio">
+      <BarraDeNavegacao>
         <BuscaDoInicio pacotes={fichas} podeBuscar buscarNoCatalogo={conectado} conquistasSteam={conquistasSteam} />
-      </div>
+      </BarraDeNavegacao>
       <div className="grade-meu-progresso">
         <div>
           <h1 ref={titulo} tabIndex={-1}>Meu progresso</h1>

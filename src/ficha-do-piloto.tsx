@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 import { caminhoDasConquistasSteam, ConquistasSteam, useMarcacoesSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
-import { caminhoDaFicha, origemDaFicha, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
+import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { focarAoReabrirGuia, GuiaDoPiloto, IndiceDoGuia, tituloDaEtapaPublicada } from './guia-do-piloto';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
@@ -19,7 +19,6 @@ type Propriedades = {
   destino?: DestinoDoJogo;
   conquistaSelecionada: string | null;
   definicoes: ReturnType<typeof useDefinicoesSteam>;
-  busca: ReactNode;
   pacoteInstalado?: ReactNode;
   temPacote: boolean;
 };
@@ -45,7 +44,7 @@ const etapaEmDestaque = guiaPublicado.guia.etapas[0];
 const itensDoGuia = guiaPublicado.guia.listas.flatMap(({ itens }) => itens);
 
 export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquistaSelecionada,
-  definicoes, busca, temPacote, pacoteInstalado }: Propriedades) {
+  definicoes, temPacote, pacoteInstalado }: Propriedades) {
   const origem = origemDaFicha(caminhoDeVolta);
   const geral = caminhoDaFicha(guiaPublicado.jogo, undefined, origem);
   const conquistas = caminhoDasConquistasSteam({ origem });
@@ -78,12 +77,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
 
   return (
     <>
-      <div className="barra-inicio barra-ficha">
-        <a className="voltar-catalogo" href={caminhoDeVolta}>
-          {textoDeVoltaDoJogo(caminhoDeVolta)}
-        </a>
-        {busca}
-      </div>
       <div className={secao === 'geral' ? 'ficha-piloto ficha-piloto-com-historico' : 'ficha-piloto'}>
         <header className="painel destaque-ficha">
           {jogo.id_arte ? (

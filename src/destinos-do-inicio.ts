@@ -22,9 +22,9 @@ export function linkDeVoltaDoJogo(caminho: string) {
 }
 
 export function textoDeVoltaDoJogo(caminho: string) {
-  if (caminho === caminhoDosGuias) return '← Voltar aos guias';
-  if (caminho === caminhoDoMeuProgresso) return '← Voltar ao meu progresso';
-  return '← Voltar ao catálogo';
+  if (caminho === caminhoDosGuias) return 'Voltar aos guias';
+  if (caminho === caminhoDoMeuProgresso) return 'Voltar ao meu progresso';
+  return 'Voltar ao catálogo';
 }
 
 type FiltroDeAtalho = 'todos' | 'guia' | 'mapas' | 'checklists';

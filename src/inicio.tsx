@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { caminhoDoArmazenamento } from './armazenamento';
 import { caminhoDoBackup } from './backup';
 import { buscarNoInicio, normalizarTextoDeBusca } from './busca';
 import { caminhoDasConquistasSteam, type DefinicoesCarregadas } from './conquistas-steam';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ObjetivoPendente, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDoCatalogo, caminhoDoCatalogoComBusca, caminhoDoCatalogoFiltrado, caminhoDoInicio,
-  caminhoDoMeuProgresso, destinoParaAbrirGuia, type DestinoDoJogo } from './destinos-do-inicio';
+  caminhoDoMeuProgresso, destinoParaAbrirGuia, textoDeVoltaDoJogo, type DestinoDoJogo } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { acompanharConexao, caminhoDaSteam, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, temConquistasSteam,
@@ -28,6 +28,7 @@ const desenhos = {
   armazenamento: 'M4 5h16l2 10v4H2v-4L4 5ZM2 15h20m-5 2h2',
   busca: 'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-2 5 5',
   avancar: 'M3 12h17m-6-6 6 6-6 6',
+  chevron: 'm9 4 8 8-8 8',
   retomar: 'M8 5v14l11-7L8 5Z',
   livro: 'M12 6v15m0-15C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2Z',
   resumo: 'M9 5h12M9 12h12M9 19h12M3 4h2v2H3zM3 11h2v2H3zM3 18h2v2H3z',
@@ -200,6 +201,49 @@ function ArteDoDestaque({ jogo, classe }: { jogo: JogoOnline; classe: string }) 
     panoramica={Boolean(jogo.id_arte)} alternativa={jogo.id_arte ? jogo.id_capa : undefined} />;
 }
 
+type HistoricoDaJanela = EventTarget & {
+  currentEntry: NavigationHistoryEntry | null;
+  entries(): NavigationHistoryEntry[];
+};
+
+const historicoDaJanela = (window as Window & { navigation?: HistoricoDaJanela }).navigation;
+const lerEntradaAtual = () => historicoDaJanela?.currentEntry;
+
+function acompanharHistorico(ouvinte: () => void) {
+  historicoDaJanela?.addEventListener('currententrychange', ouvinte);
+  return () => historicoDaJanela?.removeEventListener('currententrychange', ouvinte);
+}
+
+function entradaInterna(entrada?: NavigationHistoryEntry) {
+  if (!entrada?.url) return false;
+  const url = new URL(entrada.url);
+  return url.origin === window.location.origin && url.pathname === window.location.pathname;
+}
+
+export function BarraDeNavegacao({ children, caminhoDeVolta }: { children: ReactNode; caminhoDeVolta?: string }) {
+  const atual = useSyncExternalStore(acompanharHistorico, lerEntradaAtual);
+  const entradas = atual && historicoDaJanela?.entries();
+  const podeVoltar = Boolean(atual && entradas && entradaInterna(entradas[atual.index - 1]));
+  const podeAvancar = Boolean(atual && entradas && entradaInterna(entradas[atual.index + 1]));
+  const volta = caminhoDeVolta && textoDeVoltaDoJogo(caminhoDeVolta);
+
+  return (
+    <div className="barra-inicio">
+      <nav className="historico-de-navegacao" aria-label="Histórico de navegação">
+        {!podeVoltar && caminhoDeVolta ? (
+          <a className="voltar-na-navegacao" href={caminhoDeVolta} aria-label={volta} title={volta}><Icone nome="chevron" /></a>
+        ) : (
+          <button className="voltar-na-navegacao" type="button" disabled={!podeVoltar}
+            aria-label="Voltar" title="Voltar" onClick={() => window.history.back()}><Icone nome="chevron" /></button>
+        )}
+        <button type="button" disabled={!podeAvancar}
+          aria-label="Avançar" title="Avançar" onClick={() => window.history.forward()}><Icone nome="chevron" /></button>
+      </nav>
+      {children}
+    </div>
+  );
+}
+
 function MetaDoInicio({ objetivo }: { objetivo: ObjetivoPendente }) {
   const { pacote, conquista, itensMarcados, totalDeItens } = objetivo;
   return (
@@ -261,7 +305,9 @@ export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Pro
     return (
       <li key={jogo.identificador}>
         <a className={`cartao-ilustrado-inicio ${classeDaCapa(jogo.identificador)}`} href={caminhoDaFicha(jogo, destinoParaAbrirGuia(jogo))}>
-          {capa && <CapaDoJogoOnline identificador={capa} classe="capa-do-cartao-inicio" />}
+          <span className="ilustracao-do-cartao-inicio" aria-hidden="true">
+            {capa && <CapaDoJogoOnline identificador={capa} classe="capa-do-cartao-inicio" />}
+          </span>
           <span className="legenda-do-cartao-inicio">
             <strong>{jogo.titulo}</strong>
             {jogo === guiaPublicado.jogo && <small>Primeira seção</small>}
@@ -274,10 +320,10 @@ export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Pro
 
   return (
     <>
-      <div className="barra-inicio">
+      <BarraDeNavegacao>
         <BuscaDoInicio pacotes={fichasDaBusca} podeBuscar
           buscarNoCatalogo={conectado} conquistasSteam={conquistasSteam} />
-      </div>
+      </BarraDeNavegacao>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo e o progresso local continuam disponíveis.</p>}
       <div className="grade-inicio">
         <div className="centro-inicio">
@@ -335,11 +381,15 @@ export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Pro
                 {resumo.emAndamento.slice(0, mostrarJornadas ? undefined : 1).map(({ pacote, etapa, objetivos }) => {
                   const capa = classeDaCapa(pacote.jogo.identificador);
                   const edicao = edicoesPorPacote.get(pacote.jogo.identificador);
+                  const paisagem = edicao?.ids_capturas?.[0] ?? edicao?.id_arte;
+                  const miniatura = paisagem ?? edicao?.id_capa;
                   return (
                     <li key={pacote.jogo.identificador} className={capa || undefined}>
-                      {edicao?.id_capa ? <CapaDoJogoOnline identificador={edicao.id_capa} classe="miniatura-inicio" />
-                        : capa && <span className="miniatura-inicio" aria-hidden="true" />}
-                      {edicao && <ArteDoDestaque jogo={edicao} classe="fundo-da-jornada-inicio" />}
+                      {(miniatura || capa) && <span className="miniatura-inicio" aria-hidden="true">
+                        {miniatura && <CapaDoJogoOnline identificador={miniatura} panoramica={Boolean(paisagem)}
+                          alternativa={paisagem ? edicao?.id_capa : undefined} classe="imagem-da-jornada-inicio" />}
+                      </span>}
+                      {edicao?.id_arte && <ArteDoDestaque jogo={edicao} classe="fundo-da-jornada-inicio" />}
                       <div className="texto-da-jornada-inicio">
                         <h3>{pacote.jogo.titulo}</h3>
                         {etapa && <p>{etapa.titulo}</p>}
@@ -375,7 +425,9 @@ export function Inicio({ catalogo, selecao, aoRecarregar, conquistasSteam }: Pro
                   return (
                     <li key={jogo.identificador}>
                       <a className="cartao-ilustrado-inicio" href={caminhoDoJogoOnline(jogo)}>
-                        {imagem && <CapaDoJogoOnline identificador={imagem} classe="capa-do-cartao-inicio" panoramica={!jogo.id_capa} />}
+                        <span className="ilustracao-do-cartao-inicio" aria-hidden="true">
+                          {imagem && <CapaDoJogoOnline identificador={imagem} classe="capa-do-cartao-inicio" panoramica={!jogo.id_capa} />}
+                        </span>
                         <span className="legenda-do-cartao-inicio">
                           <strong>{jogo.titulo}</strong>
                           {progresso?.total ? <BarraDoInicio progresso={progresso} rotulo={`Progresso do guia de ${jogo.titulo}`} />
