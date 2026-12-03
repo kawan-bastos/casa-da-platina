@@ -21,6 +21,13 @@
   content: '';
 }
 
+.cenario-destaque-de-jogo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
 .fundo-destaque-de-jogo, .paisagem-destaque-de-jogo {
   position: absolute;
   inset: 0;
@@ -29,18 +36,17 @@
   pointer-events: none;
 }
 .fundo-destaque-de-jogo {
-  z-index: -3;
   object-fit: cover;
   filter: blur(1.65rem) brightness(0.72) saturate(0.85);
   transform: scale(1.12);
 }
 .paisagem-destaque-de-jogo {
-  z-index: -2;
   object-fit: cover;
   object-position: center 43%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .destaque-inicio .paisagem-destaque-de-jogo { animation: aproximar-cenario 4.6s ease-out both; }
+  .destaque-inicio .cenario-destaque-de-jogo { animation: aproximar-cenario 4.6s ease-out both; }
+  .destaque-inicio:is(:hover, :focus-within) .cenario-destaque-de-jogo { animation-play-state: paused; }
   @keyframes aproximar-cenario { from { transform: scale(1); } to { transform: scale(1.045); } }
 }
 .capa-destaque-de-jogo {

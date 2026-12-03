@@ -314,6 +314,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo e o progresso local continuam disponíveis.</p>}
       <div className="grade-inicio">
         <DestaqueDoJogo jogo={destaqueDoCatalogo ?? dadosDoPiloto} classe="destaque-inicio" nivel="h2"
+          aoTerminarAnimacao={destaques.length > 1 ? () => mudarDestaque(1) : undefined}
           contexto={destaqueDoCatalogo ? plataformasDoJogo(destaqueDoCatalogo) : 'Guia disponível offline'}
           subtitulo={destaqueDoCatalogo && temConquistasSteam(destaqueDoCatalogo)
             ? 'Em busca de Ciri, Geralt percorre um continente em guerra, investiga monstros e encontra tempo para uma partida de Gwent.'
