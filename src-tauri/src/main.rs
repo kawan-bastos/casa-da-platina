@@ -2,6 +2,7 @@
 
 #[cfg(windows)]
 mod area_de_notificacao;
+mod atualizacoes_do_aplicativo;
 mod catalogo_online;
 mod comandos_de_backup;
 mod comandos_de_rastreamento_steam;
@@ -261,7 +262,13 @@ fn recolher_para_area_de_notificacao(janela: tauri::WebviewWindow) -> Result<(),
 }
 
 fn main() {
-    tauri::Builder::default()
+    let construtor = tauri::Builder::default();
+    #[cfg(windows)]
+    let construtor = construtor
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(atualizacoes_do_aplicativo::AtualizacaoPendente::default());
+
+    construtor
         .plugin(tauri_plugin_dialog::init())
         .manage(comandos_de_backup::RestauracaoPendente::default())
         .setup(|aplicativo| {
@@ -270,6 +277,11 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            atualizacoes_do_aplicativo::ler_configuracao_das_atualizacoes,
+            #[cfg(windows)]
+            atualizacoes_do_aplicativo::verificar_atualizacao_do_aplicativo,
+            #[cfg(windows)]
+            atualizacoes_do_aplicativo::instalar_atualizacao_do_aplicativo,
             listar_pacotes,
             catalogo_online::listar_jogos_online,
             catalogo_online::ler_jogo_online,

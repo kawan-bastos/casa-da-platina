@@ -1,8 +1,8 @@
 import { useEffect, type ReactNode, type RefObject } from 'react';
+import { Atualizacoes } from './configuracoes-atualizacoes';
 import { BackupERecuperacao } from './backup-e-recuperacao';
 import { caminhoDasConfiguracoes } from './destinos-do-inicio';
 import { Icone } from './inicio';
-import { caminhoDaSteam } from './integracao-steam';
 import './configuracoes.css';
 
 const categorias = [
@@ -68,14 +68,7 @@ export function Configuracoes({ categoria, titulo, geral, desempenho, armazename
             : categoria === 'geral' ? geral
             : categoria === 'desempenho' ? desempenho
             : categoria === 'armazenamento' ? armazenamento
-            : categoria === 'atualizacoes' ? (
-              <>
-                <p>A atualização automática do aplicativo está em planejamento.</p>
-                <a className="ligacao-inicio" href={caminhoDaSteam}>
-                  Ver rastreamento de conquistas da Steam <Icone nome="avancar" />
-                </a>
-              </>
-            )
+            : categoria === 'atualizacoes' ? <Atualizacoes />
             : <p>{descricoesEmPreparacao[categoria]}</p>}
         </section>
       </div>

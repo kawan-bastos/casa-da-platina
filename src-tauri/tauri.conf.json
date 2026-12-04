@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Casa da Platina",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "identifier": "com.casadaplatina.app",
   "build": {
     "beforeDevCommand": "pnpm run desenvolvimento",
@@ -23,6 +23,16 @@
       "csp": "default-src 'self'; img-src 'self' blob: https://shared.fastly.steamstatic.com/community_assets/images/apps/292030/; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'"
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": [],
+      "requireSignedVersion": true,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
   "bundle": {
     "active": true,
     "targets": ["nsis"],
@@ -33,6 +43,7 @@
     },
     "windows": {
       "nsis": {
+        "installMode": "currentUser",
         "installerHooks": "inicializacao.nsh",
         "languages": ["PortugueseBR"]
       }

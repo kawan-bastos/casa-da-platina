@@ -1,0 +1,98 @@
+.painel-de-atualizacao,
+.linha-da-verificacao {
+  min-width: 0;
+  border: 1px solid var(--borda);
+  border-radius: 0.85rem;
+  background: var(--painel);
+}
+
+.painel-de-atualizacao {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(0.9rem, 2.3cqi, 1.65rem);
+}
+
+.painel-de-atualizacao:focus-visible {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 3px;
+}
+
+.painel-de-atualizacao .somente-leitor-de-tela {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cabecalho-da-atualizacao {
+  display: flex;
+  align-items: start;
+  gap: clamp(0.65rem, 2cqi, 1.25rem);
+}
+
+.cabecalho-da-atualizacao h3 {
+  font-size: clamp(1.12rem, 1rem + 0.75cqi, 1.55rem);
+  line-height: 1.25;
+}
+
+.icone-da-atualizacao {
+  display: grid;
+  flex: none;
+  width: clamp(2.6rem, 6.5cqi, 4.25rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #526c7e;
+  border-radius: 0.75rem;
+  background: #182531;
+  color: #e0e9f2;
+}
+
+.icone-da-atualizacao svg { width: 57%; height: 57%; }
+
+.versoes-da-atualizacao,
+.versoes-da-atualizacao div,
+.acoes-da-atualizacao,
+.linha-da-verificacao,
+.linha-da-verificacao dl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+
+.versoes-da-atualizacao { margin: 0.55rem 0 0; }
+.versoes-da-atualizacao div { gap: 0.15rem 0.55rem; }
+.versoes-da-atualizacao dt,
+.linha-da-verificacao dd,
+.painel-de-atualizacao p { color: var(--texto-secundario); }
+.versoes-da-atualizacao dd,
+.linha-da-verificacao dl,
+.linha-da-verificacao dd { margin: 0; }
+.versoes-da-atualizacao dd,
+.linha-da-verificacao dt { font-weight: 700; }
+
+.acoes-da-atualizacao { gap: 0.65rem 1rem; }
+.linha-da-verificacao {
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.65rem clamp(0.9rem, 2.3cqi, 1.65rem);
+}
+
+.linha-da-verificacao button[aria-disabled='true'] { opacity: 0.65; cursor: default; }
+.linha-da-verificacao button[aria-disabled='true']:hover { background: #182531; }
+
+.progresso-da-atualizacao {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 28rem;
+}
+
+.progresso-da-atualizacao progress {
+  flex: 1;
+  min-width: 0;
+  height: 0.75rem;
+  accent-color: var(--azul-claro);
+}

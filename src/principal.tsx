@@ -1,5 +1,6 @@
 import { StrictMode, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { iniciarVerificacaoDeAtualizacoes } from './atualizacoes-do-aplicativo';
 import { caminhoDosJogos, Catalogo, filtrosIniciais, temPlataforma } from './catalogo';
 import { CatalogoOnline, PaginaDoJogoOnline } from './catalogo-online';
 import { ConfiguracoesDesempenho } from './configuracoes-desempenho';
@@ -46,6 +47,7 @@ function jogoDaPagina(caminho: string) {
 }
 
 function Aplicativo() {
+  useEffect(iniciarVerificacaoDeAtualizacoes, []);
   const [catalogo, definirCatalogo] = useState<EstadoCatalogo>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [lembrarTamanho, definirLembrarTamanho] = useState(() => Boolean(lerPreferenciaDoTamanho()));
