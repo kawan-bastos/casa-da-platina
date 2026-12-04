@@ -9,7 +9,7 @@ import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
 import { Icone, TrofeuDaCasa } from './inicio';
 import { plataformasDoJogo, type DadosDoJogoOnline } from './jogos-do-catalogo';
-import { IniciarPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
 import './ficha-do-piloto.css';
@@ -81,7 +81,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     <>
       <div className={secao === 'geral' ? 'ficha-piloto ficha-piloto-com-historico' : 'ficha-piloto'}>
         <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto="PC · Steam">
-          <IniciarPlatinaSteam />
+          <AcaoDaPlatinaSteam />
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
         </DestaqueDoJogo>
         <nav className="abas-ficha" aria-label="Seções do jogo">

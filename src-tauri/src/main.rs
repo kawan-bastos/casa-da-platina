@@ -270,6 +270,7 @@ fn main() {
             atualizar_progresso,
             comandos_de_rastreamento_steam::ler_rastreamento_steam,
             comandos_de_rastreamento_steam::iniciar_platina_steam,
+            comandos_de_rastreamento_steam::desistir_da_platina_steam,
             comandos_de_rastreamento_steam::escolher_conta_steam,
             comandos_de_rastreamento_steam::localizar_instalacao_steam,
             ler_definicoes_conquistas_steam,

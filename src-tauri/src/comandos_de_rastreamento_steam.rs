@@ -51,6 +51,15 @@ pub(crate) async fn ler_rastreamento_steam(
 }
 
 #[tauri::command]
+pub(crate) async fn desistir_da_platina_steam(
+    aplicativo: AppHandle,
+) -> Result<LeituraDoRastreamento, String> {
+    tauri::async_runtime::spawn_blocking(move || atualizar(&aplicativo, RastreadorSteam::desistir))
+        .await
+        .map_err(|_| ERRO)?
+}
+
+#[tauri::command]
 pub(crate) async fn iniciar_platina_steam(
     aplicativo: AppHandle,
 ) -> Result<LeituraDoRastreamento, String> {

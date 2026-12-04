@@ -1,6 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { Confirmacao } from './confirmacao';
 import { mensagemDeErro } from './mensagem-de-erro';
 import type { DefinicaoConquistaSteam } from './steam';
 import type { DesbloqueiosSteam } from './vinculos-com-a-steam';
@@ -90,11 +91,26 @@ export function useRastreamentoSteam() {
   return controle;
 }
 
-export function IniciarPlatinaSteam() {
+export function AcaoDaPlatinaSteam() {
   const { ativo, ocupado, executar } = useRastreamentoSteam();
-  if (ativo) return null;
+  if (ativo) return <DesistirDaPlatinaSteam />;
   return <button className="botao botao-principal" type="button" disabled={ocupado}
     onClick={() => void executar('iniciar_platina_steam')}>{ocupado ? 'Iniciando platina…' : 'Iniciar platina'}</button>;
+}
+
+function DesistirDaPlatinaSteam() {
+  const [confirmando, definirConfirmando] = useState(false);
+  const { ocupado, erro, executar } = useRastreamentoSteam();
+  return (
+    <>
+      <button className="botao botao-secundario" type="button" disabled={ocupado}
+        onClick={() => definirConfirmando(true)}>Desistir da platina</button>
+      {confirmando && <Confirmacao titulo="Vai mesmo arregar?"
+        descricao={erro ? <span role="alert">{erro}</span> : 'A Casa da Platina vai parar de acompanhar este jogo. Seu checklist continua salvo.'}
+        textoAcao="Desistir da platina" ocupado={ocupado}
+        aoCancelar={() => definirConfirmando(false)} aoConfirmar={() => void executar('desistir_da_platina_steam')} />}
+    </>
+  );
 }
 
 export function SituacaoDaPlatinaSteam() {

@@ -130,6 +130,21 @@ impl RastreadorSteam {
         Ok(())
     }
 
+    pub fn desistir(&mut self) -> Result<(), String> {
+        self.conexao
+            .execute(
+                "DELETE FROM jogos_rastreados_steam WHERE id_aplicativo = ?1",
+                [ID_APLICATIVO],
+            )
+            .map_err(|_| ERRO_DADOS)?;
+        self.configuracao = None;
+        self.estado = EstadoDoRastreamento::inicial(SituacaoDoRastreamento::Inativo);
+        self.pasta_detectada = None;
+        self.contas_detectadas.clear();
+        self.ultimos_arquivos = None;
+        Ok(())
+    }
+
     pub fn definir_pasta(&mut self, pasta: PathBuf) -> Result<(), String> {
         self.exigir_rastreamento()?;
         if pasta.to_str().is_none() || !pasta_da_steam(&pasta) {
@@ -428,6 +443,20 @@ mod testes {
                 .estado()
                 .situacao,
             SituacaoDoRastreamento::Procurando
+        );
+        rastreador.desistir().unwrap();
+        rastreador.desistir().unwrap();
+        rastreador.atualizar().unwrap();
+        assert_eq!(
+            rastreador.estado().situacao,
+            SituacaoDoRastreamento::Inativo
+        );
+        assert_eq!(
+            RastreadorSteam::abrir(dados.path())
+                .unwrap()
+                .estado()
+                .situacao,
+            SituacaoDoRastreamento::Inativo
         );
     }
 
