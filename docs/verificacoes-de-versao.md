@@ -2,6 +2,55 @@
 
 Registro dos testes e ambientes usados em cada entrega. A revisão anterior da experiência está em [UX da v0.7.0](ux-v0.7.0.md).
 
+## Verificação da v0.9.0
+
+A v0.9.0 acrescenta **Configurações → Atualizações**. A busca começa em segundo plano ao abrir uma compilação configurada e pode ser repetida pela tela. A última verificação bem-sucedida fica salva no perfil. O sino registra um aviso por versão, com um link para a tela. **Agora não** marca esse aviso como lido e mantém **Baixar e instalar** disponível. Depois da autorização, a tela mostra o andamento do download quando o servidor informa o tamanho. O instalador NSIS fecha e reabre o aplicativo após a verificação da assinatura.
+
+### Preparar a distribuição Windows
+
+O fluxo mantém o instalador NSIS por usuário e usa o atualizador do Tauri. A compilação local padrão mostra a versão instalada e informa que o serviço está indisponível. Para ativar o canal de produção, prepare uma configuração adicional fora do repositório com o conteúdo abaixo. Substitua `CHAVE_PUBLICA` pelo texto completo do arquivo `.pub`. O endpoint pressupõe um repositório público com uma versão publicada marcada como a mais recente. Em outro serviço, use a URL HTTPS que disponibiliza o mesmo manifesto aos jogadores.
+
+```json
+{
+  "bundle": { "createUpdaterArtifacts": true },
+  "plugins": {
+    "updater": {
+      "pubkey": "CHAVE_PUBLICA",
+      "endpoints": ["https://github.com/kawan-bastos/casa-da-platina/releases/latest/download/latest.json"]
+    }
+  }
+}
+```
+
+1. Gere o par de produção com `pnpm.cmd tauri signer generate -w CAMINHO_PROTEGIDO`. Guarde uma cópia segura da chave privada e da senha. Use a mesma chave para as versões atendidas pelo canal. Mantenha a chave privada e a senha no armazenamento de segredos ou em um arquivo protegido fora do repositório. Injete `TAURI_SIGNING_PRIVATE_KEY` e `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` no processo de compilação e remova-as ao terminar. A variável da chave aceita um caminho para o arquivo protegido. Desative a impressão dos valores no terminal ou no serviço de compilação. Apenas a chave pública entra no aplicativo.
+2. Compile com `pnpm.cmd tauri build --config CAMINHO_DA_CONFIGURACAO -- --locked`. Confira o instalador e o arquivo `.sig` em `src-tauri/target/release/bundle/nsis`. O Tauri 2.13.0 grava a versão na assinatura. O atualizador exige HTTPS, valida o certificado TLS, recusa versões menores e verifica se o instalador e a versão anunciada correspondem à assinatura. Se assinar um instalador à parte, use `tauri signer sign --app-version VERSAO` e assine o arquivo final.
+3. Prepare um `latest.json` por versão. Use `{"version":"0.9.0","platforms":{"windows-x86_64":{"url":"URL_HTTPS_DO_INSTALADOR","signature":"CONTEUDO_DO_ARQUIVO_SIG"}}}` para a primeira. Copie o conteúdo da assinatura como valor de `signature`. No fluxo de distribuição, disponibilize o instalador e a assinatura no endereço daquela versão antes de promovê-la e disponibilizar o manifesto mais recente. A primeira publicação precisa de um manifesto válido para que a própria 0.9.0 possa responder **Você está em dia**.
+
+Não há um fluxo de release versionado no repositório. A preparação reutiliza o comando de compilação e a distribuição do instalador NSIS. A criação da chave de produção, a escolha do serviço HTTPS, o provisionamento do manifesto e a disponibilização pública dos artefatos ficam pendentes. [Configuração e assinatura do atualizador Tauri](https://v2.tauri.app/plugin/updater/)
+
+### Repetir os dois caminhos no Windows
+
+Use uma máquina virtual Windows x64 ou uma conta de teste sem dados reais do aplicativo. Faça os dois caminhos no mesmo perfil. Para builds de teste na mesma conta de uso diário, sobrescreva `identifier` e `productName` com os mesmos valores exclusivos em todas as versões e instale em uma pasta própria.
+
+1. Gere o instalador da v0.8.0 em uma cópia do commit `ecf5e39` com `pnpm.cmd tauri build -- --locked`. Instale, acompanhe The Witcher 3, confira uma conquista local, marque um item do checklist, salve a etapa de um roteiro e mude a página de abertura. Se usar um cache Steam fictício, guarde seus arquivos fora da instalação habitual. Feche por **Configurações → Geral → Sair do aplicativo**.
+2. Gere a v0.9.0 com a configuração adicional acima, usando um endpoint HTTPS controlado e uma chave exclusiva de teste. Para HTTPS local, confie no certificado somente na máquina virtual de teste. Execute o instalador da v0.9.0 sobre a mesma instalação. Abra o aplicativo e confira a versão instalada, a platina, o checklist, a etapa salva, a página de abertura e a conta e conquista Steam. Para provar a leitura do histórico persistido, retire temporariamente o cache fictício depois da primeira leitura e confira o desbloqueio com o cache indisponível.
+3. Gere outro instalador com a mesma configuração e uma segunda sobrescrita `--config` contendo `{"version":"0.9.1"}`. Preserve a versão do repositório em 0.9.0. Sirva o instalador e o manifesto da 0.9.1 assinada pelo mesmo par de teste. Abra a 0.9.0 e confirme o aviso no sino. Clique em **Agora não**. Confira que a versão instalada continua 0.9.0 e que a mesma atualização pode ser instalada pela tela. O servidor deve registrar apenas consultas ao manifesto até que você autorize o download.
+4. Antes de instalar, faça o endpoint devolver `204` e confirme **Você está em dia**. Em seguida, devolva `503` e confira o erro e **Tentar verificar novamente**. Volte a servir o manifesto, mas altere um byte de uma cópia do instalador servido, mantendo a assinatura original. Clique em **Baixar e instalar**. Confira a rejeição da assinatura e que a 0.9.0 continua aberta. Repita com o arquivo original e o manifesto válido.
+5. Ao usar o instalador assinado correto, confira o andamento, o fechamento e a reabertura pela 0.9.1. Volte à tela de atualizações e confira **Você está em dia** com a nova versão. Repita a conferência dos mesmos dados do passo 2.
+
+### Resultados no Windows
+
+Validação em 4 de dezembro de 2026 no Windows 11 x64 com Tauri e CLI `2.13.0`, plugin de atualização `2.14.1`, Rust `1.100.1` (MSVC), Node.js `24.22.3` e pnpm `10.34.9`. Os instaladores usaram a mesma identidade e pasta de teste. O servidor rodou em HTTPS local, com certificado aceito apenas nas cópias de teste. A Steam fictícia ficou em outra pasta.
+
+| Verificação | Resultado |
+| --- | --- |
+| NSIS 0.8.0 → 0.9.0 | Instalador executado sobre a instalação anterior. Permaneceram o pacote local, a conquista marcada, dois itens de checklist, a etapa do roteiro, a página de abertura e a platina Steam com conta e horário do desbloqueio. |
+| Atualizador 0.9.0 → 0.9.1 assinada | A consulta inicial encontrou a atualização. Após a autorização, a tela mostrou progresso, o NSIS instalou o artefato e o aplicativo reabriu na versão 0.9.1. Os mesmos dados foram conferidos. Nas duas trocas, o arquivo fictício já estava indisponível, o que confirmou a leitura do desbloqueio gravado no banco do aplicativo. |
+| Adiamento e nova consulta | O aviso do sino foi marcado como lido. A versão mais nova continuou disponível na tela com zero pedidos de download. Uma resposta `204` mostrou **Você está em dia**. Uma resposta `503` na consulta mostrou a opção de tentar novamente e preservou a data da última verificação bem-sucedida. |
+| Falhas e assinatura | Um `503` no download manteve a versão instalada aberta e ofereceu nova tentativa. O atualizador rejeitou um instalador alterado e um manifesto que anunciava uma versão diferente da versão assinada. Um endereço de download em HTTP foi bloqueado. |
+| Interface e acessibilidade | Capturas e medidas no WebView2 a 1.586 × 992, 1.000 × 680 e 620 × 570. Conferidos a ordem dos controles com Tab, o foco visível, a ativação com Enter e a região de status na árvore de acessibilidade. A fala de um leitor de tela ficou sem teste. |
+| Compilação e testes | TypeScript, Vite e formatação Rust passaram. Foram aprovados 77 testes Rust em modo release e 55 testes Node.js. O instalador NSIS padrão da 0.9.0 foi gerado e passou no teste de integridade do 7-Zip. |
+
 ## Verificação da v0.8.0
 
 ### Rastreamento local de The Witcher 3
