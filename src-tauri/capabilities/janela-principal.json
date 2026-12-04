@@ -4,6 +4,8 @@
   "description": "Controles da barra superior da janela principal.",
   "windows": ["principal"],
   "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
     "core:window:allow-close",
     "core:window:allow-current-monitor",
     "core:window:allow-inner-size",

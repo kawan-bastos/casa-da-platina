@@ -136,7 +136,7 @@ fn abre_perfil_da_v050_e_preserva_os_vinculos_do_mapa_apos_reabrir() {
         assert_eq!(progresso.modo_spoilers, ModoSpoilers::BaseadoNoProgresso);
         assert_eq!(progresso.conquistas_concluidas, farol.conquistas);
         assert_eq!(progresso.itens_concluidos, cais.itens);
-        assert_eq!(versao_do_progresso(pasta.path()), 2);
+        assert_eq!(versao_do_progresso(pasta.path()), 3);
     }
 
     ProgressoLocal::abrir(pasta.path())
@@ -230,7 +230,7 @@ fn abre_o_banco_de_progresso_que_ja_tinha_o_esquema_um() {
 
     let banco = ProgressoLocal::abrir(pasta.path()).unwrap();
     assert_eq!(banco.ler(JOGO).unwrap().etapa_atual.as_deref(), Some(ETAPA));
-    assert_eq!(versao_do_progresso(pasta.path()), 2);
+    assert_eq!(versao_do_progresso(pasta.path()), 3);
 }
 
 #[test]

@@ -4,6 +4,7 @@
 mod area_de_notificacao;
 mod catalogo_online;
 mod comandos_de_backup;
+mod comandos_de_rastreamento_steam;
 mod inicializacao_windows;
 
 use std::path::Path;
@@ -329,6 +330,11 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(comandos_de_backup::RestauracaoPendente::default())
+        .setup(|aplicativo| {
+            let pasta = aplicativo.path().app_local_data_dir()?;
+            comandos_de_rastreamento_steam::preparar(aplicativo.handle(), &pasta);
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             listar_pacotes,
             catalogo_online::listar_jogos_online,
@@ -347,6 +353,10 @@ fn main() {
             ler_progresso,
             ler_progresso_dos_jogos,
             atualizar_progresso,
+            comandos_de_rastreamento_steam::ler_rastreamento_steam,
+            comandos_de_rastreamento_steam::iniciar_platina_steam,
+            comandos_de_rastreamento_steam::escolher_conta_steam,
+            comandos_de_rastreamento_steam::localizar_instalacao_steam,
             ler_steam,
             ler_definicoes_conquistas_steam,
             ler_atualizacoes_steam,

@@ -3,6 +3,8 @@ use std::collections::HashSet;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
+use crate::rastreamento_steam::identificador_de_conquista_valido;
+
 use super::{exigir_texto, indexar, lista_de_objetos, validar_referencias};
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -43,6 +45,8 @@ pub struct Conquista {
     #[serde(default)]
     pub listas: Vec<String>,
     pub spoiler: Option<Spoiler>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub identificador_conquista_steam: Option<String>,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -156,6 +160,13 @@ impl Guia {
             validar_dlc(conquista.dlc.as_deref())?;
             validar_referencias("lista de verificação", &conquista.listas, &listas)?;
             validar_spoiler(conquista.spoiler.as_ref(), &etapas)?;
+            if conquista
+                .identificador_conquista_steam
+                .as_deref()
+                .is_some_and(|id| !identificador_de_conquista_valido(id))
+            {
+                return Err("Informe um identificador de conquista Steam válido.".into());
+            }
         }
 
         let mut etapas_anteriores = HashSet::new();

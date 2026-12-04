@@ -20,13 +20,13 @@ pub struct ErroSteam {
     pub tentar_novamente_em_segundos: Option<u64>,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]
 pub struct DefinicaoConquistaSteam {
-    identificador: String,
-    titulo: Option<String>,
-    descricao: Option<String>,
-    oculta: bool,
-    icone: Option<String>,
+    pub(crate) identificador: String,
+    pub(crate) titulo: Option<String>,
+    pub(crate) descricao: Option<String>,
+    pub(crate) oculta: bool,
+    pub(crate) icone: Option<String>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -37,7 +37,7 @@ pub struct AtualizacaoSteam {
     trecho: Option<String>,
 }
 
-fn arquivo_de_icone_valido(arquivo: &str) -> bool {
+pub(crate) fn arquivo_de_icone_valido(arquivo: &str) -> bool {
     arquivo.strip_suffix(".jpg").is_some_and(|hash| {
         hash.len() == 40
             && hash

@@ -8,7 +8,7 @@ use crate::pacotes::validar_identificador;
 const ERRO_LEITURA: &str = "Não foi possível ler o progresso do jogo.";
 const ERRO_GRAVACAO: &str = "Não foi possível salvar o progresso do jogo.";
 const ERRO_PREPARACAO: &str = "Não foi possível preparar o banco de dados do progresso.";
-const VERSAO_ESQUEMA: i64 = 2;
+const VERSAO_ESQUEMA: i64 = 3;
 
 #[derive(Debug, Default, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -241,8 +241,25 @@ fn migrar(conexao: &mut Connection) -> Result<(), String> {
                 "CREATE TABLE preferencias_steam (
                     chave INTEGER PRIMARY KEY CHECK (chave = 1),
                     atualizacao_automatica INTEGER NOT NULL CHECK (atualizacao_automatica IN (0, 1))
+                );",
+            )
+            .map_err(|_| ERRO_PREPARACAO)?;
+    }
+    if versao < 3 {
+        transacao
+            .execute_batch(
+                "CREATE TABLE jogos_rastreados_steam (
+                    id_aplicativo INTEGER PRIMARY KEY,
+                    pasta_steam TEXT,
+                    conta_escolhida INTEGER
                 );
-                PRAGMA user_version = 2;",
+                CREATE TABLE conquistas_confirmadas_steam (
+                    id_aplicativo INTEGER NOT NULL,
+                    id_conta INTEGER NOT NULL,
+                    dados TEXT NOT NULL,
+                    PRIMARY KEY (id_aplicativo, id_conta)
+                );
+                PRAGMA user_version = 3;",
             )
             .map_err(|_| ERRO_PREPARACAO)?;
     }
