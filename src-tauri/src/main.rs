@@ -13,11 +13,8 @@ use casa_da_platina::{
     catalogo_local::{ArmazenamentoDePacotes, CatalogoLocal, ResultadoDaRemocao},
     pacotes::Pacote,
     progresso_local::{AlteracaoProgresso, ProgressoDoJogo, ProgressoLocal},
-    sincronizacao_steam::{self, ResultadoSteam},
-    steam_local::{ImportacaoSteam, SteamLocal},
     steam_proxy::{AtualizacaoSteam, DefinicaoConquistaSteam, ErroSteam, ProxySteam},
 };
-use serde::Serialize;
 use tauri::{ipc::Response, AppHandle, Manager};
 
 async fn executar_com_dados_locais<Saida, Erro, Operacao>(
@@ -150,27 +147,6 @@ async fn atualizar_progresso(
     .await
 }
 
-#[derive(Serialize)]
-struct SituacaoSteam {
-    proxy_configurado: bool,
-    importacao: Option<ImportacaoSteam>,
-}
-
-#[tauri::command]
-async fn ler_steam(aplicativo: AppHandle) -> Result<SituacaoSteam, ErroSteam> {
-    executar_com_dados_locais(
-        aplicativo,
-        "Não foi possível concluir a leitura da Steam.",
-        |pasta| {
-            Ok(SituacaoSteam {
-                proxy_configurado: ProxySteam::esta_configurado(),
-                importacao: SteamLocal::abrir(pasta)?.ler()?.importacao,
-            })
-        },
-    )
-    .await
-}
-
 #[tauri::command]
 async fn ler_definicoes_conquistas_steam(
     id_aplicativo: u32,
@@ -197,67 +173,6 @@ async fn ler_atualizacoes_steam(id_aplicativo: u32) -> Result<Vec<AtualizacaoSte
         mensagem: "Não foi possível consultar as atualizações da Steam.".into(),
         tentar_novamente_em_segundos: None,
     })?
-}
-
-#[tauri::command]
-async fn vincular_steam(
-    aplicativo: AppHandle,
-    perfil: String,
-) -> Result<ResultadoSteam, ErroSteam> {
-    executar_com_dados_locais(
-        aplicativo,
-        "Não foi possível concluir o vínculo com a Steam.",
-        move |pasta| sincronizacao_steam::vincular(pasta, &ProxySteam::do_ambiente()?, &perfil),
-    )
-    .await
-}
-
-#[tauri::command]
-async fn atualizar_steam(
-    aplicativo: AppHandle,
-    somente_conquistas_pendentes: bool,
-) -> Result<ResultadoSteam, ErroSteam> {
-    executar_com_dados_locais(
-        aplicativo,
-        "Não foi possível concluir a atualização da Steam.",
-        move |pasta| {
-            sincronizacao_steam::atualizar(
-                pasta,
-                &ProxySteam::do_ambiente()?,
-                somente_conquistas_pendentes,
-            )
-        },
-    )
-    .await
-}
-
-#[tauri::command]
-async fn definir_atualizacao_automatica_steam(
-    aplicativo: AppHandle,
-    id_steam64: String,
-    ativada: bool,
-) -> Result<ImportacaoSteam, ErroSteam> {
-    executar_com_dados_locais(
-        aplicativo,
-        "Não foi possível salvar a preferência da Steam.",
-        move |pasta| {
-            sincronizacao_steam::definir_atualizacao_automatica(pasta, &id_steam64, ativada)
-        },
-    )
-    .await
-}
-
-#[tauri::command]
-async fn desvincular_steam(aplicativo: AppHandle) -> Result<(), ErroSteam> {
-    executar_com_dados_locais(
-        aplicativo,
-        "Não foi possível concluir a desvinculação da Steam.",
-        |pasta| {
-            SteamLocal::abrir(pasta)?.desvincular()?;
-            Ok(())
-        },
-    )
-    .await
 }
 
 #[tauri::command]
@@ -357,13 +272,8 @@ fn main() {
             comandos_de_rastreamento_steam::iniciar_platina_steam,
             comandos_de_rastreamento_steam::escolher_conta_steam,
             comandos_de_rastreamento_steam::localizar_instalacao_steam,
-            ler_steam,
             ler_definicoes_conquistas_steam,
             ler_atualizacoes_steam,
-            vincular_steam,
-            atualizar_steam,
-            definir_atualizacao_automatica_steam,
-            desvincular_steam,
             comandos_de_backup::exportar_backup,
             comandos_de_backup::preparar_restauracao_backup,
             comandos_de_backup::descartar_previa_backup,

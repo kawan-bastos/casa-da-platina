@@ -10,9 +10,11 @@ import './modo-platina.css';
 type Contagem = { total: number; concluidos: number };
 type GrupoDeProgresso = { conquistas: Contagem; itens: Contagem };
 
-function ResumoDoProgresso({ guia, progresso }: { guia: Guia; progresso: ProgressoDoJogo }) {
+function ResumoDoProgresso({ guia, progresso, conquistasSteam }: {
+  guia: Guia; progresso: ProgressoDoJogo; conquistasSteam: ReadonlySet<string>;
+}) {
   const grupos = new Map<string | null, GrupoDeProgresso>();
-  const conquistasConcluidas = new Set(progresso.conquistas_concluidas);
+  const conquistasConcluidas = new Set([...progresso.conquistas_concluidas, ...conquistasSteam]);
   const itensConcluidos = new Set(progresso.itens_concluidos);
 
   function obterGrupo(dlc: string | null) {
@@ -54,8 +56,9 @@ function ResumoDoProgresso({ guia, progresso }: { guia: Guia; progresso: Progres
   );
 }
 
-export function ModoPlatina({ guia, controle, destino, tituloDaSecao = 'Modo Platina', children }: {
-  guia: Guia; controle: ControleDoProgresso; destino?: DestinoDoJogo; tituloDaSecao?: string; children?: ReactNode;
+export function ModoPlatina({ guia, controle, conquistasSteam, destino, tituloDaSecao = 'Modo Platina', children }: {
+  guia: Guia; controle: ControleDoProgresso; conquistasSteam: ReadonlySet<string>;
+  destino?: DestinoDoJogo; tituloDaSecao?: string; children?: ReactNode;
 }) {
   const [etapaConsultada, definirEtapaConsultada] = useState<string | null | undefined>(destino ? undefined : null);
   const [destinoInicial, definirDestinoInicial] = useState(destino);
@@ -111,10 +114,10 @@ export function ModoPlatina({ guia, controle, destino, tituloDaSecao = 'Modo Pla
             </button>
           </div>
           {aviso && !etapa && <p className="aviso aviso-erro" role="alert">{aviso}</p>}
-          <ResumoDoProgresso guia={guia} progresso={progresso} />
+          <ResumoDoProgresso guia={guia} progresso={progresso} conquistasSteam={conquistasSteam} />
           {etapa && (
             <RoteiroDePlatina
-              guia={guia} etapa={etapa} progresso={progresso} gravando={gravando} aviso={aviso}
+              guia={guia} etapa={etapa} progresso={progresso} conquistasSteam={conquistasSteam} gravando={gravando} aviso={aviso}
               aoConsultar={definirEtapaConsultada} aoSalvar={salvar} destino={destinoInicial}
             />
           )}

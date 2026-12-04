@@ -2,15 +2,18 @@ import { useEffect, type MouseEvent, type ReactNode } from 'react';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
+import { useRastreamentoSteam } from './rastreamento-steam';
 import { ListasDeVerificacao } from './roteiro-de-platina';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
+import { conquistaDesbloqueadaNaSteam } from './vinculos-com-a-steam';
 import './guia-do-piloto.css';
 
 const guia = guiaPublicado.guia;
 const etapaPublicada = guia.etapas[0];
 const listasDaEtapa = guia.listas.filter(({ identificador }) => etapaPublicada.listas.includes(identificador));
+const conquistaDaColecaoDeGwent = 'CARD_COLLECTOR';
 const tituloDoGuia = 'titulo-guia-publicado';
 export const tituloDaEtapaPublicada = 'titulo-checklist-zoltan';
 
@@ -78,6 +81,8 @@ export function GuiaDoPiloto({ destino, progresso, indiceCompacto }: {
   destino?: DestinoDoJogo; progresso: ControleDoProgresso; indiceCompacto: ReactNode;
 }) {
   const { estado, gravando, aviso, recarregar, salvar } = progresso;
+  const { estado: estadoSteam } = useRastreamentoSteam();
+  const desbloqueios = estadoSteam?.desbloqueios;
   const salvo = estado.estado === 'pronto' ? estado.progresso : undefined;
   const etapaSalva = salvo?.etapa_atual === etapaPublicada.identificador;
   const consultarSpoiler = salvo ? criarConsultaDeSpoilers(guia.etapas, salvo) : () => null;
@@ -175,7 +180,11 @@ export function GuiaDoPiloto({ destino, progresso, indiceCompacto }: {
         <ul className="avisos-guia-publicado">
           <li><strong>Cartas de missão</strong> · Jogue as partidas especiais enquanto a missão estiver aberta. Durante o baile de máscaras, confira a mesa de Gwent antes de sair do evento.</li>
           <li><strong>Jogo Grande</strong> · Guarde um save antes de entrar no torneio do Passiflora. Para <em>Mestre do gwent</em>, vença o torneio e derrote Tybalt.</li>
-          <li><strong>Jogo base</strong> · <em>Colecionador de cartas</em> considera as cartas do jogo base. Use o checklist publicado para conferir a carta do Zoltan.</li>
+          <li>
+            <strong>Jogo base</strong> · <em>Colecionador de cartas</em> considera as cartas do jogo base. Use o checklist publicado para conferir a carta do Zoltan.
+            {desbloqueios && <p>{conquistaDesbloqueadaNaSteam(desbloqueios, conquistaDaColecaoDeGwent)
+              ? 'Desbloqueada na Steam' : 'Pendente na Steam'}</p>}
+          </li>
         </ul>
       </SecaoDoGuia>
 

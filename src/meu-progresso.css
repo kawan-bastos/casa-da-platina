@@ -108,3 +108,6 @@
   .lista-meus-roteiros a { gap: 0.55rem; padding-inline: 0.65rem; }
   .lista-meus-roteiros a:has(.imagem-meus-roteiros) { grid-template-columns: minmax(0, 23%) minmax(0, 1fr) auto; }
 }
+.platina-steam-no-progresso .situacao-da-platina-steam {
+  margin: 0.65rem 0 0;
+}

@@ -1,9 +1,12 @@
+import { useMemo } from 'react';
 import { Confirmacao } from './confirmacao';
 import type { DestinoDoJogo } from './destinos-do-inicio';
 import { MapasDoJogo } from './mapas-do-jogo';
 import { ModoPlatina } from './modo-platina';
 import { nomesDosConteudos, type Pacote, type TipoConteudo } from './pacotes';
+import { useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
+import { conquistasDoGuiaDesbloqueadas } from './vinculos-com-a-steam';
 
 type PropriedadesDosDetalhes = {
   pacote: Pacote;
@@ -18,6 +21,9 @@ export function DetalhesDoJogo({ pacote, aoAtualizar, aoRemover, ocupado, atuali
   const { manifesto, jogo, conteudos, guia, mapas } = pacote;
   const tipos = Object.keys(nomesDosConteudos) as TipoConteudo[];
   const progresso = useProgressoDoJogo(jogo.identificador, Boolean(guia));
+  const desbloqueios = useRastreamentoSteam().estado?.desbloqueios;
+  const conquistasSteam = useMemo(() => conquistasDoGuiaDesbloqueadas(guia, jogo.id_aplicativo_steam, desbloqueios),
+    [guia, jogo.id_aplicativo_steam, desbloqueios]);
 
   return (
     <>
@@ -26,8 +32,10 @@ export function DetalhesDoJogo({ pacote, aoAtualizar, aoRemover, ocupado, atuali
         {jogo.plataformas.map((plataforma) => <li key={plataforma}>{plataforma.trim()}</li>)}
       </ul>
 
-      <MapasDoJogo pacote={manifesto.identificador} mapas={mapas} guia={guia} controle={progresso} abrirAoEntrar={destino?.secao === 'mapa'} />
-      {guia && <ModoPlatina guia={guia} controle={progresso} destino={destino?.secao === 'mapa' ? undefined : destino} />}
+      <MapasDoJogo pacote={manifesto.identificador} mapas={mapas} guia={guia} controle={progresso}
+        conquistasSteam={conquistasSteam} abrirAoEntrar={destino?.secao === 'mapa'} />
+      {guia && <ModoPlatina guia={guia} controle={progresso} conquistasSteam={conquistasSteam}
+        destino={destino?.secao === 'mapa' ? undefined : destino} />}
 
       <div className="detalhes-jogo">
         {((!guia && !mapas) || conteudos.length > 0) && (

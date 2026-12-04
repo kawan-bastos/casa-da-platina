@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test as testar } from 'node:test';
 import { marcadorConcluido, revelarMarcadores } from '../src/marcadores-do-mapa.ts';
 import { criarConsultaDeSpoilers } from '../src/spoilers.ts';
+import { conquistasDoGuiaDesbloqueadas } from '../src/vinculos-com-a-steam.ts';
 
 const exemplo = JSON.parse(readFileSync(new URL('../exemplos/pacotes/arquipelago-do-ambar.json', import.meta.url), 'utf8'));
 const marcadores = exemplo.mapas[0].regioes[1].marcadores.map((marcador) => ({
@@ -53,4 +54,21 @@ testar('distingue itens, conquistas e pontos sem progresso vinculado', () => {
   assert.equal(marcadorConcluido({ conquistas: [], ...cais }, progresso), true);
   assert.equal(marcadorConcluido({ itens: [], ...farol }, progresso), true);
   assert.equal(marcadorConcluido({ conquistas: [], itens: [], ...mirante }, progresso), false);
+});
+
+testar('reconhece o vínculo explícito da Steam no mapa sem marcar itens do checklist', () => {
+  const guia = { conquistas: [
+    { identificador: 'arma-da-expansao', identificador_conquista_steam: 'EP2_11' },
+    { identificador: 'EP2_11' },
+  ] };
+  const vinculos = { conquistas: ['arma-da-expansao'], itens: ['checar-a-arma'] };
+  const desbloqueios = { EP2_11: null };
+  const conquistas = conquistasDoGuiaDesbloqueadas(guia, 292030, desbloqueios);
+  assert.deepEqual([...conquistas], ['arma-da-expansao']);
+  assert.deepEqual([...conquistasDoGuiaDesbloqueadas(guia, 620, desbloqueios)], []);
+  assert.deepEqual([...conquistasDoGuiaDesbloqueadas(guia, 292030, null)], []);
+  const itens = new Set();
+  assert.equal(marcadorConcluido(vinculos, { conquistas, itens }), false);
+  assert.equal(marcadorConcluido({ ...vinculos, itens: [] }, { conquistas, itens }), true);
+  assert.equal(itens.size, 0);
 });

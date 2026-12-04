@@ -6,6 +6,7 @@ import { ConfiguracoesDesempenho } from './configuracoes-desempenho';
 import { ConfiguracoesGerais } from './configuracoes-gerais';
 import { caminhoDaCategoria, categoriaNoCaminho, Configuracoes } from './configuracoes';
 import { useDefinicoesSteam } from './conquistas-steam';
+import { ProvedorDoRastreamentoSteam } from './rastreamento-steam';
 import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoFiltrado,
@@ -337,6 +338,7 @@ function Aplicativo() {
       aoRecarregarCatalogo={recarregarCatalogo} jogoDoPiloto={jogosConhecidos.find(temConquistasSteam)} jogos={selecao.primeiraPagina} />;
   } else if (paginaSteam) {
     titulo = 'Integração Steam';
+    conteudoPrincipal = <IntegracaoSteam />;
   } else if (categoriaDasConfiguracoes) {
     conteudoPrincipal = (
       <Configuracoes categoria={categoriaDasConfiguracoes} titulo={tituloPagina}
@@ -494,8 +496,6 @@ function Aplicativo() {
             <p className="aviso aviso-erro" role="alert">Não foi possível guardar os filtros neste dispositivo.</p>
           )}
           {conteudoPrincipal}
-          <IntegracaoSteam key={`steam:${geracaoDoProgresso}`} visivel={paginaSteam}
-            pacotes={catalogo.estado === 'pronto' ? catalogo.pacotes : []} />
         </main>
       </div>
       <input ref={campoArquivo} type="file" accept=".json,application/json" hidden onChange={aoSelecionarArquivo} />
@@ -524,6 +524,6 @@ if (!window.location.hash) {
 
 createRoot(elementoAplicativo).render(
   <StrictMode>
-    <Aplicativo />
+    <ProvedorDoRastreamentoSteam><Aplicativo /></ProvedorDoRastreamentoSteam>
   </StrictMode>,
 );

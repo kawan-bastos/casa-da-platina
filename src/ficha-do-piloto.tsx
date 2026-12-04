@@ -9,6 +9,7 @@ import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
 import { Icone, TrofeuDaCasa } from './inicio';
 import { plataformasDoJogo, type DadosDoJogoOnline } from './jogos-do-catalogo';
+import { IniciarPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
 import './ficha-do-piloto.css';
@@ -57,12 +58,14 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const secao = conquistaSelecionada !== null ? 'conquistas' : pacoteInstalado || destinoPublicado ? 'guia' : 'geral';
   const mostraGuiaPublicado = secao === 'guia' && !pacoteInstalado;
   const parteAtiva = destinoPublicado?.secao === 'guia' ? destinoPublicado.parte ?? 'preparacao' : 'roteiro';
-  const dados = definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
+  const rastreamento = useRastreamentoSteam();
+  const dados = rastreamento.ativo ? rastreamento.estado?.definicoes
+    : definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
   const marcacoes = useMarcacoesSteam(jogo.id_aplicativo_steam, dados);
   const progressoGuia = useProgressoDoJogo(guiaPublicado.jogo.identificador, true);
   const podeRetomar = progressoGuia.estado.estado === 'pronto'
     && progressoGuia.estado.progresso.etapa_atual === etapaEmDestaque.identificador;
-  const progressoSteam = dados?.length && marcacoes.progresso.estado.estado === 'pronto'
+  const progressoSteam = rastreamento.ativo ? rastreamento.progresso : dados?.length && marcacoes.progresso.estado.estado === 'pronto'
     ? { marcados: marcacoes.totalMarcadas, total: dados.length } : undefined;
   const itensMarcados = progressoGuia.estado.estado === 'pronto' ? new Set(progressoGuia.estado.progresso.itens_concluidos) : undefined;
   const progressoChecklist = itensMarcados
@@ -78,6 +81,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     <>
       <div className={secao === 'geral' ? 'ficha-piloto ficha-piloto-com-historico' : 'ficha-piloto'}>
         <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto="PC · Steam">
+          <IniciarPlatinaSteam />
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
         </DestaqueDoJogo>
         <nav className="abas-ficha" aria-label="Seções do jogo">
@@ -86,7 +90,8 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           ))}
         </nav>
         <div className="conteudo-ficha">
-          {secao === 'geral' && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length} />}
+          <SituacaoDaPlatinaSteam />
+          {secao === 'geral' && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length || undefined} />}
           {secao === 'guia' && (pacoteInstalado || (
             <>
               <GuiaDoPiloto destino={destinoPublicado} progresso={progressoGuia}
@@ -106,8 +111,9 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
               <TrofeuDaCasa />
               <div>
                 {!mostraGuiaPublicado && (
-                  <AtalhoDeProgresso href={conquistas} rotulo="Conquistas marcadas" icone="trofeu" progresso={progressoSteam}
-                    estado={dados?.length === 0 ? 'Sem conquistas' : '—'} />
+                  <AtalhoDeProgresso href={conquistas} rotulo={rastreamento.ativo ? 'Conquistas desbloqueadas' : 'Conquistas marcadas'}
+                    icone="trofeu" progresso={progressoSteam}
+                    estado={!rastreamento.ativo && dados?.length === 0 ? 'Sem conquistas' : '—'} />
                 )}
                 <AtalhoDeProgresso href={checklist} rotulo="Checklist do guia" icone="lista" progresso={progressoChecklist} estado="—"
                   alvoAoReabrir={tituloDaEtapaPublicada} />

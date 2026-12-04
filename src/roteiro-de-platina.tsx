@@ -12,6 +12,7 @@ const nomesDosAlertas: Record<TipoAlerta, string> = {
 
 type ControlesDoRoteiro = {
   conquistas: ReadonlySet<string>;
+  conquistasSteam: ReadonlySet<string>;
   itens: ReadonlySet<string>;
   gravando: boolean;
   aoSalvar: (alteracao: AlteracaoProgresso) => Promise<boolean>;
@@ -22,6 +23,7 @@ type PropriedadesDoRoteiro = {
   guia: Guia;
   etapa: Etapa;
   progresso: ProgressoDoJogo;
+  conquistasSteam: ReadonlySet<string>;
   gravando: boolean;
   aviso: string | null;
   aoConsultar: (identificador: string) => void;
@@ -77,11 +79,15 @@ function ConquistasDoGuia({ conquistas, listas, controles, conquistaEmFoco }: {
     <ul className="conquistas-do-guia">
       {conquistas.map((conquista) => {
         const concluida = controles.conquistas.has(conquista.identificador);
+        const desbloqueada = controles.conquistasSteam.has(conquista.identificador);
         const relacionadas = listas.filter((lista) => conquista.listas.includes(lista.identificador));
         return (
           <li key={conquista.identificador}>
             <details className="conquista-do-guia" open={conquistaEmFoco === conquista.identificador || undefined}>
-              <summary data-destino-inicial={conquistaEmFoco === conquista.identificador || undefined}>{conquista.titulo} <RotuloDlc dlc={conquista.dlc} />{concluida && <span className="conquista-concluida">Concluída</span>}</summary>
+              <summary data-destino-inicial={conquistaEmFoco === conquista.identificador || undefined}>
+                {conquista.titulo} <RotuloDlc dlc={conquista.dlc} />
+                {(desbloqueada || concluida) && <span className="conquista-concluida">{desbloqueada ? 'Desbloqueada na Steam' : 'Concluída'}</span>}
+              </summary>
               <div className="corpo-conquista">
                 <p>{conquista.texto}</p>
                 <DetalheComSpoiler texto={controles.textoDoSpoiler(conquista.spoiler)} />
@@ -114,7 +120,7 @@ function dadosDoPreRequisito(requisito: PreRequisito, guia: Guia, etapaSalva: nu
     case 'conquista':
       return {
         texto: guia.conquistas.find((conquista) => conquista.identificador === identificador)?.titulo,
-        cumprido: controles.conquistas.has(identificador),
+        cumprido: controles.conquistas.has(identificador) || controles.conquistasSteam.has(identificador),
       };
     case 'item_de_lista':
       return {
@@ -124,13 +130,14 @@ function dadosDoPreRequisito(requisito: PreRequisito, guia: Guia, etapaSalva: nu
   }
 }
 
-export function RoteiroDePlatina({ guia, etapa, progresso, gravando, aviso, aoConsultar, aoSalvar, destino }: PropriedadesDoRoteiro) {
+export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, gravando, aviso, aoConsultar, aoSalvar, destino }: PropriedadesDoRoteiro) {
   const corpoRoteiro = useRef<HTMLDivElement>(null);
   const tituloEtapas = useRef<HTMLHeadingElement>(null);
   const indiceConquistas = useRef<HTMLDetailsElement>(null);
   const indiceChecklists = useRef<HTMLDetailsElement>(null);
   const controles = {
     conquistas: new Set(progresso.conquistas_concluidas),
+    conquistasSteam,
     itens: new Set(progresso.itens_concluidos),
     gravando,
     aoSalvar,

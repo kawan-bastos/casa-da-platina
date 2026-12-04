@@ -11,7 +11,7 @@ const MapaDaRegiao = lazy(() => import('./mapa-da-regiao'));
 const coresDeCamadas = ['#7dd3fc', '#fbd180', '#b7e480', '#fcafab', '#86e2d5', '#f6efd2'];
 const tamanhoDaPagina = 40;
 
-type ContextoDoMapa = { pacote: string; guia?: Guia; controle: ControleDoProgresso };
+type ContextoDoMapa = { pacote: string; guia?: Guia; controle: ControleDoProgresso; conquistasSteam: ReadonlySet<string> };
 
 export function MapasDoJogo({ mapas, abrirAoEntrar = false, ...contexto }: ContextoDoMapa & { mapas?: Mapa[]; abrirAoEntrar?: boolean }) {
   const [aberto, definirAberto] = useState(abrirAoEntrar);
@@ -63,7 +63,7 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, ...contexto }: Conte
   );
 }
 
-function MapaAberto({ pacote, mapa, guia, controle }: ContextoDoMapa & { mapa: Mapa }) {
+function MapaAberto({ pacote, mapa, guia, controle, conquistasSteam }: ContextoDoMapa & { mapa: Mapa }) {
   const [identificadorRegiao, definirRegiao] = useState(mapa.regioes[0].identificador);
   const [camadasOcultas, definirCamadasOcultas] = useState<ReadonlySet<string>>(() => new Set());
   const [ocultarConcluidos, definirOcultarConcluidos] = useState(false);
@@ -111,7 +111,7 @@ function MapaAberto({ pacote, mapa, guia, controle }: ContextoDoMapa & { mapa: M
         </label>
       )}
       <NavegacaoDaRegiao key={regiao.identificador} pacote={pacote} mapa={mapa} regiao={regiao}
-        guia={guia} controle={controle} cores={cores} camadasOcultas={camadasOcultas}
+        guia={guia} controle={controle} conquistasSteam={conquistasSteam} cores={cores} camadasOcultas={camadasOcultas}
         alternarCamada={alternarCamada} ocultarConcluidos={ocultarConcluidos} />
     </>
   );
@@ -127,7 +127,7 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
 };
 
 function NavegacaoDaRegiao({
-  pacote, mapa, regiao, guia, controle, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
+  pacote, mapa, regiao, guia, controle, conquistasSteam, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
 }: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
   const [selecionado, definirSelecionado] = useState<string | null>(null);
@@ -137,9 +137,12 @@ function NavegacaoDaRegiao({
   const etapaSalva = progresso?.etapa_atual ?? null;
   const conquistasConcluidas = progresso?.conquistas_concluidas;
   const itensConcluidos = progresso?.itens_concluidos;
-  const marcacoes = useMemo(() => ({
+  const marcacoesManuais = useMemo(() => ({
     conquistas: new Set(conquistasConcluidas), itens: new Set(itensConcluidos),
   }), [conquistasConcluidas, itensConcluidos]);
+  const marcacoes = useMemo(() => ({
+    conquistas: new Set([...marcacoesManuais.conquistas, ...conquistasSteam]), itens: marcacoesManuais.itens,
+  }), [marcacoesManuais, conquistasSteam]);
   const catalogo = useMemo(() => {
     const consultar = criarConsultaDeSpoilers(guia?.etapas ?? [], { modo_spoilers: modoSpoilers, etapa_atual: etapaSalva });
     return revelarMarcadores(regiao.marcadores, consultar).map((marcador) => ({
@@ -203,7 +206,8 @@ function NavegacaoDaRegiao({
                   {detalhe.textoDoSpoiler && (
                     <p className="spoiler-do-marcador"><strong>Spoiler</strong>{detalhe.textoDoSpoiler}</p>
                   )}
-                  {guia && <VinculosDoMarcador guia={guia} marcador={detalhe} marcacoes={marcacoes} controle={controle} />}
+                  {guia && <VinculosDoMarcador guia={guia} marcador={detalhe} marcacoes={marcacoesManuais}
+                    conquistasSteam={conquistasSteam} controle={controle} />}
                 </div>
                 <button className="fechar-detalhe-marcador" type="button" aria-label="Fechar detalhes do marcador"
                   onClick={() => definirSelecionado(null)}>×</button>
@@ -234,8 +238,9 @@ function NavegacaoDaRegiao({
   );
 }
 
-function VinculosDoMarcador({ guia, marcador, marcacoes, controle }: {
-  guia: Guia; marcador: MarcadorVisivel; marcacoes: MarcacoesDoMapa; controle: ControleDoProgresso;
+function VinculosDoMarcador({ guia, marcador, marcacoes, conquistasSteam, controle }: {
+  guia: Guia; marcador: MarcadorVisivel; marcacoes: MarcacoesDoMapa; conquistasSteam: ReadonlySet<string>;
+  controle: ControleDoProgresso;
 }) {
   if (marcador.conquistas.length === 0 && marcador.itens.length === 0) return null;
   const conquistas = guia.conquistas.filter((entrada) => marcador.conquistas.includes(entrada.identificador));
@@ -251,7 +256,7 @@ function VinculosDoMarcador({ guia, marcador, marcacoes, controle }: {
             onChange={(evento) => void controle.salvar({
               tipo: 'conquista', identificador, concluida: evento.currentTarget.checked,
             }, 'mapa')} />
-          <span><small>Conquista</small>{titulo}</span>
+          <span><small>{conquistasSteam.has(identificador) ? 'Desbloqueada na Steam' : 'Conquista'}</small>{titulo}</span>
         </label>
       ))}
       {itens.map(({ identificador, texto }) => (

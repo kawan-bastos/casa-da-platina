@@ -36,6 +36,7 @@ export type Conquista = {
   dlc: string | null;
   listas: string[];
   spoiler: Spoiler | null;
+  identificador_conquista_steam?: string | null;
 };
 
 export type ItemDeLista = { identificador: string; texto: string; spoiler: Spoiler | null };

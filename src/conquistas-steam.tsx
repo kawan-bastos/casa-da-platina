@@ -6,8 +6,10 @@ import { caminhoDoPiloto } from './guia-publicado';
 import { Icone } from './inicio';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import { identificadorDoProgressoSteam } from './progresso';
+import { useRastreamentoSteam } from './rastreamento-steam';
 import { lerDefinicoesConquistasSteam, lerErroSteam, type DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
+import { conquistaDesbloqueadaNaSteam } from './vinculos-com-a-steam';
 import './conquistas-steam.css';
 
 export type DefinicoesCarregadas = { jogo: DadosDoJogoOnline; dados: DefinicaoConquistaSteam[] };
@@ -94,18 +96,23 @@ function IconeDaConquista({ arquivo, idAplicativo }: { arquivo: string | null; i
 
 export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conquistaSelecionada, marcacoes, resumida, origem }: Propriedades) {
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
+  const rastreamento = useRastreamentoSteam();
   const titulo = useRef<HTMLHeadingElement>(null);
   const filtroSelecionado = useRef<HTMLButtonElement>(null);
   const [semSpoilers, definirSemSpoilers] = useState(true);
   const [filtro, definirFiltro] = useState<Filtro>('todas');
   const [busca, definirBusca] = useState('');
-  const dados = estado?.tipo === 'pronto' ? estado.dados : undefined;
+  const dados = rastreamento.ativo ? rastreamento.estado?.definicoes : estado?.tipo === 'pronto' ? estado.dados : undefined;
+  const desbloqueios = rastreamento.estado?.desbloqueios;
   const { progresso, marcadas } = marcacoes;
   const progressoLido = progresso.estado.estado === 'pronto';
+  const podeFiltrar = rastreamento.ativo ? Boolean(desbloqueios) : progressoLido;
+  const filtroAplicado = podeFiltrar ? filtro : 'todas';
+  const estaDesbloqueada = (identificador: string) => conquistaDesbloqueadaNaSteam(desbloqueios, identificador);
   const temOcultas = dados?.some(({ oculta }) => oculta);
   const termo = normalizarTextoDeBusca(busca);
-  const correspondentes = dados?.filter(({ identificador }) => resumida || filtro === 'todas'
-    || marcadas.has(chaveDaConquista(identificador)) === (filtro === 'marcadas'));
+  const correspondentes = dados?.filter(({ identificador }) => resumida || filtroAplicado === 'todas'
+    || (rastreamento.ativo ? estaDesbloqueada(identificador) : marcadas.has(chaveDaConquista(identificador))) === (filtroAplicado === 'marcadas'));
   const visiveis = correspondentes?.filter(({ oculta, titulo, descricao, identificador }) => {
     if (oculta && (resumida || semSpoilers)) return false;
     return !termo || normalizarTextoDeBusca(`${titulo ?? identificador} ${descricao ?? ''}`).includes(termo);
@@ -123,8 +130,8 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
   }
 
   useEffect(() => {
-    if (!estado && conectado) void consultar(jogo);
-  }, [conectado, consultar, estado, jogo]);
+    if (rastreamento.estado?.situacao === 'inativo' && !estado && conectado) void consultar(jogo);
+  }, [conectado, consultar, estado, jogo, rastreamento.estado?.situacao]);
 
   useEffect(() => {
     if (conquistaSelecionada !== null) titulo.current?.focus();
@@ -149,12 +156,17 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
           </div>
         )}
       </header>
-      {!resumida && progressoLido && Boolean(dados?.length) && (
+      {rastreamento.ativo && rastreamento.progresso && (
+        <p role="status">{rastreamento.progresso.marcados} de {rastreamento.progresso.total} desbloqueadas</p>
+      )}
+      {!rastreamento.ativo && !resumida && progressoLido && Boolean(dados?.length) && (
         <p className="total-conquistas-janela-estreita" role="status">{marcacoes.totalMarcadas} de {dados?.length} marcadas</p>
       )}
-      {!dados && !conectado ? (
+      {rastreamento.ativo && !dados?.length ? (
+        <p role="status">Aguardando a lista de conquistas da instalação da Steam.</p>
+      ) : !dados && !conectado ? (
         <p role="status">Conecte-se à internet para carregar as conquistas. Suas marcações ficam salvas neste dispositivo.</p>
-      ) : estado?.tipo === 'erro' ? (
+      ) : !rastreamento.ativo && estado?.tipo === 'erro' ? (
         <>
           <p role="alert">{estado.mensagem}</p>
           <button className="botao botao-secundario" type="button" onClick={() => void consultar(jogo)}>Tentar novamente</button>
@@ -187,8 +199,10 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
             <div className="controles-conquistas-steam">
               <div className="filtros-conquistas-steam" role="group" aria-label="Situação das conquistas">
                 {filtros.map(({ valor, rotulo }) => (
-                  <button type="button" key={valor} aria-pressed={filtro === valor} onClick={() => definirFiltro(valor)}
-                    ref={filtro === valor ? filtroSelecionado : undefined} disabled={valor !== 'todas' && !progressoLido}>{rotulo}</button>
+                  <button type="button" key={valor} aria-pressed={filtroAplicado === valor} onClick={() => definirFiltro(valor)}
+                    ref={filtroAplicado === valor ? filtroSelecionado : undefined} disabled={valor !== 'todas' && !podeFiltrar}>
+                    {rastreamento.ativo && valor === 'marcadas' ? 'Desbloqueadas' : rotulo}
+                  </button>
                 ))}
               </div>
               {temOcultas && (
@@ -218,12 +232,15 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                       <div>
                         <h3>{nome}</h3>
                         {descricao && <p>{descricao}</p>}
+                        {rastreamento.ativo && desbloqueios && (
+                          <small>{estaDesbloqueada(identificador) ? 'Desbloqueada na Steam' : 'Pendente na Steam'}</small>
+                        )}
                       </div>
                       <label>
                         <input type="checkbox" aria-label={`Marcação manual de ${nome}`} checked={marcada}
                           disabled={!progressoLido} aria-disabled={progresso.gravando || undefined}
                           onChange={(evento) => void marcarConquista(chave, evento.currentTarget)} />
-                        {progressoLido ? (marcada ? 'Marcada manualmente' : 'Pendente') : 'Marcação indisponível'}
+                        {progressoLido ? (marcada ? 'Marcada manualmente' : rastreamento.ativo ? 'Marcar manualmente' : 'Pendente') : 'Marcação indisponível'}
                       </label>
                     </li>
                   );
@@ -237,7 +254,8 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                 )}
               </ul>
             ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.'
-              : filtro === 'marcadas' ? 'Nenhuma conquista marcada.' : 'Nenhuma conquista pendente.'}</p>}
+              : filtroAplicado === 'marcadas' ? (rastreamento.ativo ? 'Nenhuma conquista desbloqueada.' : 'Nenhuma conquista marcada.')
+                : 'Nenhuma conquista pendente.'}</p>}
           </>
         )}
     </section>

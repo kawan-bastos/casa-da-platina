@@ -72,7 +72,7 @@ export function Configuracoes({ categoria, titulo, geral, desempenho, armazename
               <>
                 <p>A atualização automática do aplicativo está em planejamento.</p>
                 <a className="ligacao-inicio" href={caminhoDaSteam}>
-                  Configurar atualizações de conquistas da Steam <Icone nome="avancar" />
+                  Ver rastreamento de conquistas da Steam <Icone nome="avancar" />
                 </a>
               </>
             )
