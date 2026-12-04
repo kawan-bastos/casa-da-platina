@@ -11,6 +11,7 @@ import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsult
   type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import { PerfilDoJogador } from './perfil-do-jogador';
+import marcaCasaDaPlatina from './recursos/marca-casa-da-platina.png';
 import trofeuPlatina from './recursos/trofeu-platina.png';
 import { PainelDeRetomada } from './retomada-da-platina';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
@@ -108,7 +109,7 @@ export function NavegacaoDoInicio({ aoPular, caminhoAtivo }: { aoPular: () => vo
     <aside className="lateral-inicio">
       <button className="pular-navegacao" type="button" onClick={aoPular}>Ir para o conteúdo</button>
       <a className="marca-inicio" href={caminhoDoInicio} aria-label="Casa da Platina">
-        <span className="simbolo-inicio"><Icone nome="trofeu" /></span>
+        <img className="simbolo-inicio" src={marcaCasaDaPlatina} alt="" width={128} height={128} />
         <span><small>Casa da</small><strong>Platina</strong></span>
       </a>
       <nav aria-label="Navegação principal">
