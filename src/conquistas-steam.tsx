@@ -1,14 +1,11 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import type { OrigemDaFicha } from './destinos-do-inicio';
-import { acompanharConexao, lerConexao } from './integracao-steam';
 import { caminhoDoPiloto } from './guia-publicado';
 import { Icone } from './inicio';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
-import { identificadorDoProgressoSteam } from './progresso';
 import { useRastreamentoSteam } from './rastreamento-steam';
 import { lerDefinicoesConquistasSteam, lerErroSteam, type DefinicaoConquistaSteam } from './steam';
-import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { conquistaDesbloqueadaNaSteam } from './vinculos-com-a-steam';
 import './conquistas-steam.css';
 
@@ -19,7 +16,7 @@ const conquistaDeGwent = 'CARD_COLLECTOR';
 const ordemDosDestaques = new Map([['PASSED_THE_TRIAL', 0], [conquistaDeGwent, 1]]);
 const filtros = [
   { valor: 'todas', rotulo: 'Todas' },
-  { valor: 'marcadas', rotulo: 'Marcadas' },
+  { valor: 'alcancadas', rotulo: 'Alcan?adas' },
   { valor: 'pendentes', rotulo: 'Pendentes' },
 ] as const;
 type Filtro = (typeof filtros)[number]['valor'];
@@ -45,7 +42,7 @@ export function useDefinicoesSteam() {
   const emAndamento = useRef(false);
 
   const consultar = useCallback(async (jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 }) => {
-    if (emAndamento.current || !lerConexao()) return;
+    if (emAndamento.current) return;
     emAndamento.current = true;
     definirEstado({ tipo: 'carregando', jogo });
     try {
@@ -64,19 +61,10 @@ export function useDefinicoesSteam() {
   return { estado, consultar };
 }
 
-export function useMarcacoesSteam(idAplicativo: number, dados?: DefinicaoConquistaSteam[]) {
-  const progresso = useProgressoDoJogo(identificadorDoProgressoSteam(idAplicativo), Boolean(dados?.length));
-  const estado = progresso.estado;
-  const marcadas = new Set(estado.estado === 'pronto' ? estado.progresso.conquistas_concluidas : []);
-  const totalMarcadas = dados?.filter(({ identificador }) => marcadas.has(chaveDaConquista(identificador))).length ?? 0;
-  return { progresso, marcadas, totalMarcadas };
-}
-
 type Propriedades = {
   jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 };
   definicoes: ReturnType<typeof useDefinicoesSteam>;
   conquistaSelecionada: string | null;
-  marcacoes: ReturnType<typeof useMarcacoesSteam>;
   resumida: boolean;
   origem?: OrigemDaFicha;
 };
@@ -94,25 +82,21 @@ function IconeDaConquista({ arquivo, idAplicativo }: { arquivo: string | null; i
   );
 }
 
-export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conquistaSelecionada, marcacoes, resumida, origem }: Propriedades) {
-  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
+export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conquistaSelecionada, resumida, origem }: Propriedades) {
   const rastreamento = useRastreamentoSteam();
   const titulo = useRef<HTMLHeadingElement>(null);
-  const filtroSelecionado = useRef<HTMLButtonElement>(null);
   const [semSpoilers, definirSemSpoilers] = useState(true);
   const [filtro, definirFiltro] = useState<Filtro>('todas');
   const [busca, definirBusca] = useState('');
-  const dados = rastreamento.ativo ? rastreamento.estado?.definicoes : estado?.tipo === 'pronto' ? estado.dados : undefined;
+  const dados = rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes : estado?.tipo === 'pronto' ? estado.dados : undefined;
   const desbloqueios = rastreamento.estado?.desbloqueios;
-  const { progresso, marcadas } = marcacoes;
-  const progressoLido = progresso.estado.estado === 'pronto';
-  const podeFiltrar = rastreamento.ativo ? Boolean(desbloqueios) : progressoLido;
+  const podeFiltrar = Boolean(desbloqueios);
   const filtroAplicado = podeFiltrar ? filtro : 'todas';
   const estaDesbloqueada = (identificador: string) => conquistaDesbloqueadaNaSteam(desbloqueios, identificador);
   const temOcultas = dados?.some(({ oculta }) => oculta);
   const termo = normalizarTextoDeBusca(busca);
   const correspondentes = dados?.filter(({ identificador }) => resumida || filtroAplicado === 'todas'
-    || (rastreamento.ativo ? estaDesbloqueada(identificador) : marcadas.has(chaveDaConquista(identificador))) === (filtroAplicado === 'marcadas'));
+    || estaDesbloqueada(identificador) === (filtroAplicado === 'alcancadas'));
   const visiveis = correspondentes?.filter(({ oculta, titulo, descricao, identificador }) => {
     if (oculta && (resumida || semSpoilers)) return false;
     return !termo || normalizarTextoDeBusca(`${titulo ?? identificador} ${descricao ?? ''}`).includes(termo);
@@ -122,16 +106,9 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
   ) : visiveis;
   const protegidas = !resumida && semSpoilers && !termo ? correspondentes?.filter(({ oculta }) => oculta).length ?? 0 : 0;
 
-  async function marcarConquista(identificador: string, campo: HTMLInputElement) {
-    const salvou = await progresso.salvar({ tipo: 'conquista', identificador, concluida: campo.checked }, 'steam');
-    if (salvou && filtro !== 'todas' && (document.activeElement === campo || document.activeElement === document.body)) {
-      filtroSelecionado.current?.focus();
-    }
-  }
-
   useEffect(() => {
-    if (rastreamento.estado?.situacao === 'inativo' && !estado && conectado) void consultar(jogo);
-  }, [conectado, consultar, estado, jogo, rastreamento.estado?.situacao]);
+    if (!estado) void consultar(jogo);
+  }, [consultar, estado, jogo]);
 
   useEffect(() => {
     if (conquistaSelecionada !== null) titulo.current?.focus();
@@ -159,14 +136,7 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
       {rastreamento.ativo && rastreamento.progresso && (
         <p role="status">{rastreamento.progresso.marcados} de {rastreamento.progresso.total} desbloqueadas</p>
       )}
-      {!rastreamento.ativo && !resumida && progressoLido && Boolean(dados?.length) && (
-        <p className="total-conquistas-janela-estreita" role="status">{marcacoes.totalMarcadas} de {dados?.length} marcadas</p>
-      )}
-      {rastreamento.ativo && !dados?.length ? (
-        <p role="status">Aguardando a lista de conquistas da instalação da Steam.</p>
-      ) : !dados && !conectado ? (
-        <p role="status">Conecte-se à internet para carregar as conquistas. Suas marcações ficam salvas neste dispositivo.</p>
-      ) : !rastreamento.ativo && estado?.tipo === 'erro' ? (
+      {!dados && estado?.tipo === 'erro' ? (
         <>
           <p role="alert">{estado.mensagem}</p>
           <button className="botao botao-secundario" type="button" onClick={() => void consultar(jogo)}>Tentar novamente</button>
@@ -200,8 +170,7 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
               <div className="filtros-conquistas-steam" role="group" aria-label="Situação das conquistas">
                 {filtros.map(({ valor, rotulo }) => (
                   <button type="button" key={valor} aria-pressed={filtroAplicado === valor} onClick={() => definirFiltro(valor)}
-                    ref={filtroAplicado === valor ? filtroSelecionado : undefined} disabled={valor !== 'todas' && !podeFiltrar}>
-                    {rastreamento.ativo && valor === 'marcadas' ? 'Desbloqueadas' : rotulo}
+                    disabled={valor !== 'todas' && !podeFiltrar}>{rotulo}
                   </button>
                 ))}
               </div>
@@ -212,20 +181,11 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                 </label>
               )}
             </div>
-            {progresso.estado.estado === 'carregando' && <p role="status">Carregando suas marcações…</p>}
-            {progresso.estado.estado === 'erro' && (
-              <>
-                <p role="alert">{progresso.estado.mensagem}</p>
-                <button className="botao botao-secundario" type="button" onClick={progresso.recarregar}>Recarregar marcações</button>
-              </>
-            )}
-            {progresso.aviso?.origem === 'steam' && <p role="alert">{progresso.aviso.mensagem}</p>}
             {Boolean(ordenadas?.length || protegidas) ? (
               <ul className="lista-conquistas-steam">
                 {ordenadas?.map(({ identificador, titulo, descricao, icone }) => {
                   const chave = chaveDaConquista(identificador);
                   const nome = titulo ?? identificador;
-                  const marcada = marcadas.has(chave);
                   return (
                     <li key={chave} id={chave} tabIndex={-1}>
                       <IconeDaConquista key={icone} arquivo={icone} idAplicativo={jogo.id_aplicativo_steam} />
@@ -236,12 +196,6 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                           <small>{estaDesbloqueada(identificador) ? 'Desbloqueada na Steam' : 'Pendente na Steam'}</small>
                         )}
                       </div>
-                      <label>
-                        <input type="checkbox" aria-label={`Marcação manual de ${nome}`} checked={marcada}
-                          disabled={!progressoLido} aria-disabled={progresso.gravando || undefined}
-                          onChange={(evento) => void marcarConquista(chave, evento.currentTarget)} />
-                        {progressoLido ? (marcada ? 'Marcada manualmente' : rastreamento.ativo ? 'Marcar manualmente' : 'Pendente') : 'Marcação indisponível'}
-                      </label>
                     </li>
                   );
                 })}
@@ -254,7 +208,7 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                 )}
               </ul>
             ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.'
-              : filtroAplicado === 'marcadas' ? (rastreamento.ativo ? 'Nenhuma conquista desbloqueada.' : 'Nenhuma conquista marcada.')
+              : filtroAplicado === 'alcancadas' ? 'Nenhuma conquista alcan?ada.'
                 : 'Nenhuma conquista pendente.'}</p>}
           </>
         )}

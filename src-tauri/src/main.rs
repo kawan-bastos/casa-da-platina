@@ -152,7 +152,26 @@ async fn ler_definicoes_conquistas_steam(
     id_aplicativo: u32,
 ) -> Result<Vec<DefinicaoConquistaSteam>, ErroSteam> {
     tauri::async_runtime::spawn_blocking(move || {
-        ProxySteam::do_ambiente()?.definicoes_de_conquistas(id_aplicativo)
+        if let Some(definicoes) =
+            casa_da_platina::rastreamento_steam::ler_definicoes_locais(id_aplicativo)
+        {
+            return Ok(definicoes);
+        }
+        let resultado = ProxySteam::do_ambiente()
+            .and_then(|proxy| proxy.definicoes_de_conquistas(id_aplicativo));
+        if id_aplicativo == 292030
+            && !resultado
+                .as_ref()
+                .is_ok_and(|definicoes| !definicoes.is_empty())
+        {
+            return serde_json::from_str(include_str!(
+                "../../conteudo/conquistas-the-witcher-3.json"
+            ))
+            .map_err(|_| {
+                ErroSteam::from("Não foi possível abrir a lista de conquistas incluída.")
+            });
+        }
+        resultado
     })
     .await
     .map_err(|_| ErroSteam {

@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
-import { caminhoDasConquistasSteam, ConquistasSteam, useMarcacoesSteam, type useDefinicoesSteam } from './conquistas-steam';
+import { caminhoDasConquistasSteam, ConquistasSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
@@ -59,14 +59,12 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const mostraGuiaPublicado = secao === 'guia' && !pacoteInstalado;
   const parteAtiva = destinoPublicado?.secao === 'guia' ? destinoPublicado.parte ?? 'preparacao' : 'roteiro';
   const rastreamento = useRastreamentoSteam();
-  const dados = rastreamento.ativo ? rastreamento.estado?.definicoes
+  const dados = rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes
     : definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
-  const marcacoes = useMarcacoesSteam(jogo.id_aplicativo_steam, dados);
   const progressoGuia = useProgressoDoJogo(guiaPublicado.jogo.identificador, true);
   const podeRetomar = progressoGuia.estado.estado === 'pronto'
     && progressoGuia.estado.progresso.etapa_atual === etapaEmDestaque.identificador;
-  const progressoSteam = rastreamento.ativo ? rastreamento.progresso : dados?.length && marcacoes.progresso.estado.estado === 'pronto'
-    ? { marcados: marcacoes.totalMarcadas, total: dados.length } : undefined;
+  const progressoSteam = rastreamento.progresso;
   const itensMarcados = progressoGuia.estado.estado === 'pronto' ? new Set(progressoGuia.estado.progresso.itens_concluidos) : undefined;
   const progressoChecklist = itensMarcados
     ? { marcados: itensDoGuia.filter(({ identificador }) => itensMarcados.has(identificador)).length, total: itensDoGuia.length }
@@ -101,7 +99,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           ))}
           <div hidden={secao === 'guia'}>
             <ConquistasSteam key={conquistaSelecionada || ''} jogo={jogo} definicoes={definicoes}
-              conquistaSelecionada={conquistaSelecionada} marcacoes={marcacoes} resumida={secao !== 'conquistas'} origem={origem} />
+              conquistaSelecionada={conquistaSelecionada} resumida={secao !== 'conquistas'} origem={origem} />
           </div>
         </div>
         <aside className="lateral-ficha" aria-label="Resumo do jogo">
@@ -111,7 +109,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
               <TrofeuDaCasa />
               <div>
                 {!mostraGuiaPublicado && (
-                  <AtalhoDeProgresso href={conquistas} rotulo={rastreamento.ativo ? 'Conquistas desbloqueadas' : 'Conquistas marcadas'}
+                  <AtalhoDeProgresso href={conquistas} rotulo="Conquistas alcan?adas"
                     icone="trofeu" progresso={progressoSteam}
                     estado={!rastreamento.ativo && dados?.length === 0 ? 'Sem conquistas' : '—'} />
                 )}

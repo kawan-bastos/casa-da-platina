@@ -18,6 +18,18 @@ use instalacao::{detectar_instalacao, ler_arquivo, pasta_da_steam, ContaSteam, I
 pub(crate) use cache::identificador_de_conquista_valido;
 
 const ID_APLICATIVO: u32 = 292030;
+
+pub fn ler_definicoes_locais(id_aplicativo: u32) -> Option<Vec<DefinicaoConquistaSteam>> {
+    if id_aplicativo != ID_APLICATIVO {
+        return None;
+    }
+    let pasta = detectar_instalacao(None)?.pasta;
+    let caminho = pasta.join(format!(
+        "appcache/stats/UserGameStatsSchema_{id_aplicativo}.bin"
+    ));
+    let bytes = ler_arquivo(&caminho, 4 * 1024 * 1024).ok()?;
+    Some(Esquema::ler(&bytes, id_aplicativo)?.definicoes())
+}
 const ERRO_DADOS: &str = "Não foi possível acessar o rastreamento Steam neste dispositivo.";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
