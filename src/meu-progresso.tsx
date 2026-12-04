@@ -167,8 +167,8 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
             <h2 id="titulo-resumo-progresso"><Icone nome="trofeu" /> Meu resumo</h2>
             <dl className="resumo-meu-progresso">
               <div><dt><Icone nome="trofeu" /> Platinas em andamento</dt><dd>{dadosDoResumo ? totalEmAndamento : '—'}</dd></div>
-              <div><dt><Icone nome="livro" /> Conquistas marcadas nos guias</dt><dd>{dadosDoResumo ? conquistaDosGuias : '?'}</dd></div>
-              <div><dt><Icone nome="lista" /> Guias e se??es conclu?dos</dt><dd>{dadosDoResumo ? concluidos.length : '?'}</dd></div>
+              <div><dt><Icone nome="livro" /> Conquistas marcadas nos guias</dt><dd>{dadosDoResumo ? conquistaDosGuias : '—'}</dd></div>
+              <div><dt><Icone nome="lista" /> Guias e seções concluídos</dt><dd>{dadosDoResumo ? concluidos.length : '—'}</dd></div>
             </dl>
           </section>
           {destaque && (

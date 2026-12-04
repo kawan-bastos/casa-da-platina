@@ -16,7 +16,7 @@ const conquistaDeGwent = 'CARD_COLLECTOR';
 const ordemDosDestaques = new Map([['PASSED_THE_TRIAL', 0], [conquistaDeGwent, 1]]);
 const filtros = [
   { valor: 'todas', rotulo: 'Todas' },
-  { valor: 'alcancadas', rotulo: 'Alcan?adas' },
+  { valor: 'alcancadas', rotulo: 'Alcançadas' },
   { valor: 'pendentes', rotulo: 'Pendentes' },
 ] as const;
 type Filtro = (typeof filtros)[number]['valor'];
@@ -208,7 +208,7 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                 )}
               </ul>
             ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.'
-              : filtroAplicado === 'alcancadas' ? 'Nenhuma conquista alcan?ada.'
+              : filtroAplicado === 'alcancadas' ? 'Nenhuma conquista alcançada.'
                 : 'Nenhuma conquista pendente.'}</p>}
           </>
         )}

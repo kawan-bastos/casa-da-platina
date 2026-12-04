@@ -109,7 +109,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
               <TrofeuDaCasa />
               <div>
                 {!mostraGuiaPublicado && (
-                  <AtalhoDeProgresso href={conquistas} rotulo="Conquistas alcan?adas"
+                  <AtalhoDeProgresso href={conquistas} rotulo="Conquistas alcançadas"
                     icone="trofeu" progresso={progressoSteam}
                     estado={!rastreamento.ativo && dados?.length === 0 ? 'Sem conquistas' : '—'} />
                 )}
