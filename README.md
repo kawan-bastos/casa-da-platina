@@ -17,16 +17,17 @@ A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Ex
 
 </details>
 
-## O que dá para fazer na v0.7.0
+## O que dá para fazer na v0.8.0
 
 - **Encontrar jogos.** Veja os destaques no Início, navegue pelas fileiras do Catálogo e busque por título ou plataforma. As páginas dos jogos indicam quando há conquistas e guias disponíveis.
 - **Escolher uma platina.** Em **Guias de Platina**, compare dificuldade, tempo estimado e troféus perdíveis nos jogos com essas informações. O guia incluído de **The Witcher 3: Wild Hunt — Remastered** cobre a carta de Gwent de Zoltan Chivay no PC.
+- **Acompanhar conquistas da Steam.** **The Witcher 3** é o primeiro jogo com rastreamento local. Escolha **Iniciar platina** na página do jogo para acompanhar em **Conquistas** e **Meu progresso** o que a Steam já registrou no computador.
 - **Retomar seu roteiro.** Marque itens do checklist, salve a etapa atual e volte a ela pelo Início ou por Meu progresso. O progresso fica no computador. Em **Configurações → Backup e recuperação**, você pode exportar e restaurar uma cópia.
 - **Ajustar o aplicativo.** Em **Geral**, escolha a página de abertura, guarde o tamanho da janela e os filtros ou recolha o app para a área de notificação ao fechar. Em **Desempenho**, ajuste os efeitos visuais, a rolagem automática do Catálogo e a qualidade das capas.
 
 ## Disponibilidade
 
-A **v0.7.0** está disponível no código-fonte para testes no Windows. O instalador NSIS pode ser gerado localmente. O catálogo online e a integração opcional com a Steam usam os serviços configurados para a compilação. O guia incluído, os pacotes instalados e o progresso salvo continuam disponíveis offline. [Executar em desenvolvimento](docs/desenvolvimento.md#executar-em-desenvolvimento) · [Configurar os serviços para teste](docs/ux-v0.7.0.md#preparar-os-serviços-locais)
+A **v0.8.0** está disponível no código-fonte para testes no Windows. O instalador NSIS pode ser gerado localmente. O catálogo online usa os serviços configurados para a compilação. O guia incluído, os pacotes instalados, o progresso salvo e o rastreamento local da Steam funcionam offline. [Executar em desenvolvimento](docs/desenvolvimento.md#executar-em-desenvolvimento) · [Configurar os serviços para teste](docs/ux-v0.7.0.md#preparar-os-serviços-locais)
 
 O instalador público aguarda a configuração dos serviços HTTPS e a validação em um perfil Windows limpo. O painel de notificações já pode ser aberto pelo sino e aguarda fontes de eventos. As opções de Aparência e Acessibilidade, as atualizações automáticas do aplicativo e as abas de Mapas Interativos e Comunidade seguem em preparação. [Pendências para distribuição](docs/ux-v0.7.0.md#pendências-para-distribuição)
 

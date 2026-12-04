@@ -1,6 +1,42 @@
-# Verificações das versões v0.2.0 a v0.6.0
+# Verificações de versão
 
-Registro dos testes e ambientes usados em cada entrega. A revisão atual está em [UX da v0.7.0](ux-v0.7.0.md).
+Registro dos testes e ambientes usados em cada entrega. A revisão anterior da experiência está em [UX da v0.7.0](ux-v0.7.0.md).
+
+## Verificação da v0.8.0
+
+### Rastreamento local de The Witcher 3
+
+**Iniciar platina** grava a adesão para o AppID `292030` no banco `progresso.sqlite`. No Windows, a descoberta usa o Registro e as pastas padrão da Steam. O app consulta `ActiveUser` da instalação e lê as contas em `config/loginusers.vdf`. Sem uma conta ativa identificável, usa a única conta conhecida ou pede uma escolha quando há várias.
+
+O processo nativo consulta o cache a cada dois segundos após a ativação. Ele abre `appcache/stats/UserGameStatsSchema_292030.bin` e `UserGameStats_<conta>_292030.bin` em modo somente leitura. O esquema local fornece nomes, traduções e identificadores. Para `EP2_11` (“A arma ‘B’”), o identificador vem do bit 12 da estatística 54. Os horários, quando disponíveis, vêm de `AchievementTimes`. Os arquivos binários usam o formato KeyValues. [Referência KeyValues da Valve](https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/public/tier1/KeyValues.h)
+
+O rastreador confirma a estabilidade de arquivos alterados antes de interpretar os dados e compara as leituras para evitar gravações repetidas. Um cache ausente ou ainda sem dados suficientes deixa a porcentagem em aberto. Uma falha temporária mantém o último resultado confirmado da conta. O app grava esse resultado por conta e AppID, relê o cache ao iniciar e envia mudanças às telas abertas. A área de notificação mantém o processo nativo em execução.
+
+O rastreamento usa o cache local, mesmo com o proxy e o catálogo online indisponíveis. A importação de biblioteca do protótipo saiu da interface e dos comandos do aplicativo nesta versão. Checklists, etapas e marcações manuais continuam no progresso do guia e no backup existente. Os dados de rastreamento ficam no computador e podem ser recuperados do cache Steam. Vínculos explícitos com conquistas atualizam as entradas do guia e seus marcadores, quando houver.
+
+### Resultados no Windows
+
+Validação local em 4 de dezembro de 2026, no Windows x64 com Node.js `24.22.3`, pnpm `10.34.9` e Rust `1.100.1` (MSVC).
+
+| Verificação | Resultado |
+| --- | --- |
+| `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` | Formatação conferida. |
+| `cargo test --manifest-path src-tauri/Cargo.toml --locked --offline` | 77 passaram. Os dois casos auxiliares de interrupção rodaram como subprocessos dos testes correspondentes. Os testes novos cobrem `EP2_11` e seu horário, bit 31, cache ausente ou truncado, 0% confirmado, conta ambígua, troca de conta, persistência e cadastro idempotente. |
+| `node --test .\testes\*.test.mjs` | 54 passaram, incluindo o vínculo Steam no mapa, o catálogo e os checklists. |
+| `pnpm.cmd tauri build -- --locked --offline` | TypeScript, Vite e Rust concluídos. Executável `0.8.0` e instalador NSIS x64 gerados. O teste de integridade do instalador passou no 7-Zip. |
+| Janela nativa com instalação Steam existente e perfil do app isolado | Abertura de página, guia e mapa sem ativação. Clique em **Iniciar platina**, repetição do comando sem duplicar a entrada e leitura local das 78 definições, incluindo “A arma ‘B’”. O cache obtido nessa sessão não continha um desbloqueio positivo do piloto. |
+| Janela nativa com arquivos fictícios fora da Steam | Cache ausente exibiu a orientação sem porcentagem. O 0% apareceu após uma leitura que o confirmou. `EP2_11` atualizou o mapa, **Conquistas** e o progresso, que se manteve com um arquivo truncado. A atualização continuou com a janela oculta na área de notificação. A reabertura recuperou um desbloqueio escrito com o processo encerrado, atualizou o vínculo no guia e manteve o checklist manual durante a troca de conta. |
+
+No teste anterior relatado com SAM, “A arma ‘B’” (`EP2_11`) apareceu cerca de dois segundos após o horário de desbloqueio registrado pela Steam. O teste da v0.8.0 usou leitura da instalação existente e escreveu apenas em arquivos fictícios. A medição durante uma partida, a recuperação de conquistas preexistentes em uma instalação nova e a troca de conta pelo cliente Steam ficam pendentes. O seletor de pasta pode ser verificado em um Windows onde a Steam esteja fora dos caminhos detectáveis.
+
+### Testar com uma sessão Steam
+
+1. No Windows, abra a Steam com uma conta que já tenha conquistas em The Witcher 3. Abra a Casa da Platina em um perfil de teste e entre em `#/jogos/steam/292030`, inclusive pelo botão do guia se o catálogo estiver offline. Visite **Conquistas**, **Guia de Platina** e, com um pacote de mapa instalado, abra o mapa. Em **Meu progresso**, confira que a platina Steam ainda não aparece.
+2. Volte à página de The Witcher 3 e clique em **Iniciar platina**. Se houver várias contas e o app não identificar a ativa, escolha a mesma conta usada na Steam. Caso apareça **Localizar Steam**, abra o local do atalho da Steam no Windows e selecione a pasta que contém `steam.exe`.
+3. Compare as conquistas que já existiam na Steam com **Conquistas → Desbloqueadas** e com o total em **Meu progresso**. Confira que há uma única entrada da platina Steam. Marque manualmente um item do checklist de Zoltan e confira se ele permanece marcado ao trocar de aba e ao reabrir a Casa da Platina.
+4. Para verificar a leitura inicial, repita em uma instalação nova da Steam, em outro computador ou máquina virtual, com a mesma conta e sem cache prévio do jogo. Inicie a platina antes de abrir The Witcher 3. Confirme que a tela mostra **Abra o jogo pela Steam para carregar suas conquistas** e deixa a porcentagem em aberto. Abra o jogo pela Steam e confira que o histórico aparece sem clicar novamente. Preserve os caches da sua instalação habitual.
+5. Em **Configurações → Geral**, ative **Minimizar ao fechar**. Deixe um mapa aberto, recolha a janela e desbloqueie uma conquista jogando normalmente. Anote quando a Steam registrou o desbloqueio e quando ele apareceu na Casa da Platina. Reabra a janela pela área de notificação e confira a conquista e o total nas duas telas. Para testar com o app completamente fechado, escolha **Sair do aplicativo**, desbloqueie outra conquista e reabra o app. O total deve incluir o novo registro automaticamente.
+6. Se houver uma segunda conta, troque para ela no cliente e confira o nome e o progresso exibidos. Volte à primeira conta e verifique que o app recuperou o resultado dela, com o checklist manual preservado.
 
 ## Verificação da v0.6.0
 

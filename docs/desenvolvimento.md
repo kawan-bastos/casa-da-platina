@@ -29,7 +29,7 @@ O primeiro comando instala a versão do pnpm indicada em `package.json`. O segun
 pnpm.cmd tauri dev
 ```
 
-O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. O guia incluído na compilação e os pacotes instalados ficam disponíveis localmente. Para conferir o catálogo online e as conquistas de The Witcher 3, inicie os dois serviços de desenvolvimento e use um perfil Windows de teste. Para encerrar a execução, feche a janela ou pressione `Ctrl+C` no terminal. [Roteiro de validação da v0.7.0](ux-v0.7.0.md#validação-com-dados-reais)
+O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. O guia incluído na compilação e os pacotes instalados ficam disponíveis localmente. Use um perfil Windows de teste para conferir o rastreamento local de The Witcher 3. A configuração do serviço do catálogo online segue o roteiro da v0.7.0. Para encerrar a execução, use **Sair do aplicativo** ou pressione `Ctrl+C` no terminal. [Rastreamento local](verificacoes-de-versao.md#testar-com-uma-sessão-steam) · [Catálogo online](ux-v0.7.0.md#validação-com-dados-reais)
 
 ## Executar os testes
 
@@ -126,33 +126,9 @@ pnpm.cmd tauri build --debug --no-bundle --config $configuracaoDeTeste -- --lock
 4. Escolha o backup válido. **Pacotes ausentes** deve listar o Arquipélago do Âmbar. Abra a confirmação, cancele e confira que a prévia continua disponível. Em seguida, confirme a restauração e confira a mensagem de sucesso e o botão **Abrir cópia de recuperação**.
 5. Instale o Arquipélago do Âmbar. O roteiro deve oferecer **Retomar roteiro** na etapa salva e o mapa deve mostrar cais e farol concluídos. Feche e reabra o executável para conferir a persistência.
 
-## Integração Steam experimental
+## Rastreamento local da Steam
 
-A tela **Steam** aceita o seu SteamID64 ou uma URL HTTPS da Comunidade Steam em `/profiles/<SteamID64>` ou `/id/<nome>`. O SteamID64 identifica o perfil consultado. O jogador autoriza a consulta dos dados públicos pela interface, sem login na Steam ou chave pessoal. A chave da aplicação é configurada privadamente pelo operador do proxy.
-
-Para testar a integração em desenvolvimento, configure no PowerShell a origem de um proxy Steam autorizado. Substitua o endereço de exemplo. Para testes locais, também é aceito `http://127.0.0.1:8787`. A configuração de desenvolvimento é feita pelo mantenedor. [Configuração e contrato do proxy](../proxy-steam/README.md)
-
-```powershell
-$env:CASA_DA_PLATINA_STEAM_URL_PROXY = 'https://proxy.exemplo.org'
-pnpm.cmd tauri dev
-```
-
-### Privacidade e limites
-
-- Ao vincular, o aplicativo envia ao proxy o SteamID64 ou a URL informada. Durante as consultas, envia o SteamID64 e, para conquistas, o AppID. Os dados importados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\steam.sqlite`. O cache contém o SteamID64, os AppIDs e nomes dos jogos recebidos, os identificadores, nomes e estados das conquistas e as datas das consultas. A preferência de atualização automática fica em `progresso.sqlite`.
-- O proxy deste repositório descarta as respostas após atender às requisições em andamento. Limita as consultas usando contadores em memória por origem e perfil. A retenção da infraestrutura de hospedagem precisa ser definida pelo operador antes de disponibilizar um serviço. [Configuração do proxy](../proxy-steam/README.md#configuração-e-limites)
-- A importação depende da visibilidade do perfil e dos detalhes de jogos. Alguns jogos ou conquistas podem ficar fora da resposta. Quando a consulta fica indisponível, o aplicativo mantém os dados salvos e mostra as datas das últimas consultas bem-sucedidas. [Privacidade do perfil Steam](https://help.steampowered.com/pt-br/faqs/view/588C-C67D-0251-C276) · [Jogos privados na Steam](https://help.steampowered.com/pt-br/faqs/view/1150-C06F-4D62-4966)
-- As conquistas Steam aparecem apenas para jogos consultados pelo AppID e são exibidas separadamente das marcações do Modo Platina. A opção **Atualizar conquistas automaticamente** é desativada por padrão. Quando ativada, o aplicativo aberto verifica até dez jogos por ciclo, entre os que têm pacote instalado e estão sem consulta de conquistas bem-sucedida nos últimos 30 minutos. Os ciclos são espaçados em pelo menos 30 minutos. Se a rede ficar indisponível, o aplicativo pausa as consultas e volta a agendá-las na reconexão. A atualização manual consulta novamente a biblioteca. Em caso de limite, a interface respeita o prazo indicado pelo proxy.
-- A validação autenticada com a Valve exige uma chave configurada privadamente e um perfil de teste autorizado. A hospedagem e a configuração do serviço dependem da autorização do mantenedor. Os dados são fornecidos conforme disponibilizados pela Steam e estão sujeitos à disponibilidade e às condições da API. [Viabilidade e verificações](viabilidade-steam.md) · [Termos da Steam Web API](https://steamcommunity.com/dev/apiterms)
-
-### Testar a integração na janela do Windows
-
-1. Configure o proxy e abra o aplicativo. Para testar a correspondência, instale um pacote cujo `jogo.id_aplicativo_steam` seja o AppID de um jogo na biblioteca visível do perfil de teste. Se o pacote tiver um guia, inicie o roteiro e marque uma conquista e um item no checklist.
-2. Abra **Steam**, informe o SteamID64 ou a URL do seu perfil público, marque a autorização e selecione **Vincular e importar**. A tela deve mostrar o perfil, a data da consulta e a biblioteca recebida. O jogo com AppID correspondente deve exibir um atalho para o pacote instalado. Abra a lista de conquistas para conferir os estados recebidos.
-3. Selecione **Atualizar dados da Steam**. A tela deve confirmar a atualização da biblioteca existente e mostrar a data da última consulta, com precisão de minutos. Com um proxy simulado, responda com HTTP `429` e `Retry-After` para verificar se o botão fica indisponível pelo prazo indicado.
-4. Use um perfil autorizado com detalhes de jogos privados ou simule a ausência dos dados no proxy. A tela deve orientar a conferir a privacidade. Se já houver uma importação, a última biblioteca salva deve continuar visível. Uma consulta bem-sucedida com biblioteca vazia exibe uma mensagem própria.
-5. Desligue o proxy de teste e tente atualizar. A tela deve avisar que a conexão falhou e continuar mostrando os dados salvos. Abra o catálogo e confirme que o guia e o checklist continuam disponíveis.
-6. Na tela **Steam**, selecione **Desvincular perfil** e confirme. O perfil e os dados importados devem desaparecer. Volte ao Modo Platina e confira se as marcações feitas no primeiro passo continuam salvas.
+A v0.8.0 acompanha as conquistas de **The Witcher 3** após **Iniciar platina**. A tela **Steam** mostra a situação da leitura local. O catálogo online e as informações públicas do jogo seguem seus fluxos de consulta. A integração experimental de biblioteca da v0.4.0 fica registrada no histórico técnico. [Como testar o rastreamento no Windows](verificacoes-de-versao.md#testar-com-uma-sessão-steam) · [Verificação da integração experimental](verificacoes-de-versao.md#verificação-da-v040)
 
 ## Pacotes de conteúdo para contribuições e testes
 
@@ -179,6 +155,8 @@ O aplicativo valida o pacote antes de gravá-lo. Arquivos inválidos e colisões
 No Windows, os pacotes instalados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\catalogo.sqlite`. A seção **Disponíveis neste dispositivo** é lida desse banco ao abrir o aplicativo. A listagem geral de jogos é carregada pela internet.
 
 ### Atualizar um pacote
+
+Para indicar o vínculo de uma conquista do guia com a Steam, preencha `jogo.id_aplicativo_steam` e o campo opcional `identificador_conquista_steam` na entrada de `guia.conquistas`. Use o identificador do esquema Steam, como `EP2_11` para “A arma ‘B’” em The Witcher 3. O guia e os marcadores vinculados podem refletir o desbloqueio da conta em uso. As marcações manuais continuam salvas pelos identificadores próprios do pacote.
 
 Na página do jogo, use **Atualizar pacote** e selecione um arquivo com os mesmos identificadores de pacote e jogo e uma versão semântica mais nova. Preserve os identificadores das etapas, conquistas e itens para manter os vínculos com o progresso salvo. Um item ausente na nova versão mantém sua marcação gravada e a recupera se voltar com o mesmo identificador.
 

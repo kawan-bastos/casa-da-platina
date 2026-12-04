@@ -9,14 +9,15 @@
 - [x] `v0.5.0` — Mapas interativos com camadas, busca, progresso compartilhado e controle de spoilers.
 - [x] `v0.6.0` — Backup e recuperação, atualizações seguras e gerenciamento de armazenamento.
 - [x] `v0.7.0` — Entrega local da nova experiência no Windows, com Início, navegação pelo catálogo online, comparação de platinas, guia piloto de **The Witcher 3** e preferências de janela e desempenho. [Escopo e critérios da v0.7.0](ux-v0.7.0.md#catálogo-automático-e-jornada-da-v070)
+- [x] `v0.8.0` — Rastreamento local de conquistas Steam em **The Witcher 3**, ativado por **Iniciar platina**. [Implementação e verificações](verificacoes-de-versao.md#verificação-da-v080)
 
-## Distribuição da v0.7.0
+## Distribuição no Windows
 
 - [ ] Configurar os serviços públicos e confirmar que o instalador carrega o catálogo na primeira abertura em um perfil Windows limpo. [Pendências para distribuição](ux-v0.7.0.md#pendências-para-distribuição)
 
 ## Próximas versões
 
-O escopo das versões `v0.8.0` em diante será definido conforme os testes, o uso do aplicativo e as prioridades do projeto. Versões como `v0.9.0`, `v0.10.0`, `v0.11.0` e `v0.12.0` ficam em aberto para novas entregas antes da primeira versão estável. Entre as possibilidades estão ampliar os guias e mapas, melhorar os fluxos existentes e facilitar a revisão e a publicação de conteúdo. Um beta público poderá ser aberto conforme a maturidade do aplicativo.
+O escopo das próximas versões será definido conforme os testes, o uso do aplicativo e as prioridades do projeto. Versões como `v0.9.0`, `v0.10.0`, `v0.11.0` e `v0.12.0` ficam em aberto para novas entregas antes da primeira versão estável. Entre as possibilidades estão ampliar os guias e mapas, melhorar os fluxos existentes e facilitar a revisão e a publicação de conteúdo. Um beta público poderá ser aberto conforme a maturidade do aplicativo.
 
 - [ ] `v1.0.0` — Primeira versão estável para Windows, com o catálogo online e os principais fluxos verificados em uma instalação limpa.
 
@@ -42,7 +43,7 @@ A meta é evitar servidor dedicado e custo fixo de infraestrutura. O aplicativo 
 | Gratuito | Nenhuma funcionalidade da versão oficial será bloqueada por pagamento. |
 | Open source | O código original usa a GPLv3 e aceita forks e contribuições. |
 | Catálogo online | O app carrega os jogos automaticamente pela internet. |
-| Privacidade | O catálogo pode ser usado sem cadastro. O progresso é salvo no dispositivo. A integração opcional com a Steam consulta apenas os dados públicos autorizados pelo jogador. |
+| Privacidade | O catálogo pode ser usado sem cadastro. O progresso e o rastreamento de conquistas Steam ficam no dispositivo. |
 | Comunidade | Contribuições de código, traduções, guias e correções serão incentivadas. |
 | Curadoria responsável | Conteúdos externos respeitarão as licenças, autorizações e créditos aplicáveis. |
 | Independência | As fontes de jogos e conquistas podem ser substituídas. O acesso ao catálogo independe de um perfil Steam vinculado. |
@@ -57,7 +58,7 @@ A meta é evitar servidor dedicado e custo fixo de infraestrutura. O aplicativo 
 | Armazenamento | SQLite para progresso, preferências e dados já salvos no dispositivo |
 | Mapas | Leaflet, coordenadas não geográficas e recursos licenciados |
 | Conteúdo | Pacotes versionados e validados para preparar, testar e distribuir guias e mapas |
-| Integração Steam | Steam Web API por um proxy independente e experimental em Node.js 24 |
+| Integração Steam | Leitura local do cache de conquistas do cliente Steam no Windows |
 | Testes | Testes Rust e Node.js, além da verificação na janela nativa |
 | Automação | GitHub Actions |
 | Distribuição | GitHub Releases |
