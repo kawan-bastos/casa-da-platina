@@ -224,9 +224,15 @@ A amostra da revisão usou 31,26 segundos em repouso no Catálogo. A memória pr
 
 Em uma amostra adicional com o processo de The Witcher 3 aberto (DirectX 12), a primeira pintura ocorreu em **673 ms**, a lista do Início apareceu em **879 ms** e o acesso ao Catálogo levou **34 ms**. Durante 31,60 segundos de repouso no Catálogo, a árvore do app usou **0,019%** da CPU total, **390,8 MiB** residentes e **266,8 MiB** privados. Os números registram o consumo da Casa da Platina com o jogo aberto em paralelo.
 
+### Verificação da entrega local
+
+- O build de produção gerou o instalador NSIS x64 com a versão `0.7.0` e os endereços locais do Catálogo e da Steam. O teste de extração confirmou a integridade do pacote, a versão do executável e as licenças do Leaflet e do Paper Shaders.
+- No executável extraído, o Início abriu na primeira execução do perfil de interface. O Catálogo carregou pelo serviço local e encontrou **Portal 2** pela busca. O guia de Gwent abriu com a WebView2 offline. Em 460 px, Configurações e o painel de notificações couberam na janela, e `Esc` devolveu o foco ao sino.
+- Passaram 53 testes Node.js, 72 testes Rust, a formatação Rust e a compilação TypeScript, Vite e Tauri. Dois pontos de entrada Rust são executados como subprocessos pelos testes de interrupção. A Steam foi coberta pelos testes automatizados. O serviço local da Steam estava desligado durante esta verificação da janela.
+
 ### Pendências para distribuição
 
-O Catálogo e as conquistas passaram na validação autenticada local. Para distribuição, faltam as duas origens HTTPS que o executável do jogador usará e a verificação em um perfil limpo ligado a esses serviços. A identidade e a versão do instalador desta revisão são próprias do teste local. A marcação da v0.7.0 no roteiro de versões permanece aberta.
+O Catálogo e as conquistas passaram na validação autenticada local. A entrega local usa a versão `0.7.0` nos arquivos de compilação. Para distribuir o instalador, ainda faltam as duas origens HTTPS que o executável do jogador usará e a verificação em um perfil limpo ligado a esses serviços. O [roadmap](roadmap.md#distribuição-da-v070) acompanha essa etapa.
 
 ### Validação com dados reais
 

@@ -4,7 +4,7 @@
 
 A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Explore o catálogo online, compare a dificuldade e o tempo estimado das platinas e acompanhe seu roteiro com conquistas, checklists e mapas quando houver conteúdo disponível.
 
-[Como testar no Windows](docs/desenvolvimento.md#pré-requisitos) · [Como contribuir](#como-contribuir) · [Roadmap](docs/roadmap.md)
+[Testar no Windows](docs/desenvolvimento.md#pré-requisitos) · [Gerar o instalador](docs/desenvolvimento.md#compilar-para-produção) · [Como contribuir](#como-contribuir) · [Roadmap](docs/roadmap.md)
 
 ![Tela Guias de Platina no Windows, com filtros e cartões que comparam dificuldade, tempo estimado e troféus perdíveis.](docs/capturas/guias-de-platina.png)
 
@@ -17,15 +17,18 @@ A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Ex
 
 </details>
 
-## O que dá para fazer
+## O que dá para fazer na v0.7.0
 
-- **Encontrar jogos.** O catálogo consulta os dados online e carrega os títulos automaticamente. Cada página mostra informações sobre o jogo, conquistas quando disponíveis e o estado do guia.
-- **Escolher uma platina.** Compare tempo estimado, dificuldade e troféus perdíveis nos jogos com essas informações.
-- **Retomar seu roteiro.** Marque itens, salve a etapa atual e exporte um backup. Seu progresso fica gravado no computador. A integração com a Steam é opcional.
+- **Encontrar jogos.** Veja os destaques no Início, navegue pelas fileiras do Catálogo e busque por título ou plataforma. As páginas dos jogos indicam quando há conquistas e guias disponíveis.
+- **Escolher uma platina.** Em **Guias de Platina**, compare dificuldade, tempo estimado e troféus perdíveis nos jogos com essas informações. O guia incluído de **The Witcher 3: Wild Hunt — Remastered** cobre a carta de Gwent de Zoltan Chivay no PC.
+- **Retomar seu roteiro.** Marque itens do checklist, salve a etapa atual e volte a ela pelo Início ou por Meu progresso. O progresso fica no computador. Em **Configurações → Backup e recuperação**, você pode exportar e restaurar uma cópia.
+- **Ajustar o aplicativo.** Em **Geral**, escolha a página de abertura, guarde o tamanho da janela e os filtros ou recolha o app para a área de notificação ao fechar. Em **Desempenho**, ajuste os efeitos visuais, a rolagem automática do Catálogo e a qualidade das capas.
 
 ## Disponibilidade
 
-A **v0.7.0** está em desenvolvimento. O instalador público está em preparação. Para experimentar a versão atual a partir do código-fonte, siga o [guia de desenvolvimento no Windows](docs/desenvolvimento.md). O [status da distribuição](docs/ux-v0.7.0.md#pendências-para-distribuição) acompanha o que falta para disponibilizar o instalador.
+A **v0.7.0** está disponível no código-fonte para testes no Windows. O instalador NSIS pode ser gerado localmente. O catálogo online e a integração opcional com a Steam usam os serviços configurados para a compilação. O guia incluído, os pacotes instalados e o progresso salvo continuam disponíveis offline. [Executar em desenvolvimento](docs/desenvolvimento.md#executar-em-desenvolvimento) · [Configurar os serviços para teste](docs/ux-v0.7.0.md#preparar-os-serviços-locais)
+
+O instalador público aguarda a configuração dos serviços HTTPS e a validação em um perfil Windows limpo. O painel de notificações já pode ser aberto pelo sino e aguarda fontes de eventos. As opções de Aparência e Acessibilidade, as atualizações automáticas do aplicativo e as abas de Mapas Interativos e Comunidade seguem em preparação. [Pendências para distribuição](docs/ux-v0.7.0.md#pendências-para-distribuição)
 
 ## Como contribuir
 

@@ -8,12 +8,11 @@
 - [x] `v0.4.0` — Integração opcional e experimental com Steam, validada com respostas simuladas.
 - [x] `v0.5.0` — Mapas interativos com camadas, busca, progresso compartilhado e controle de spoilers.
 - [x] `v0.6.0` — Backup e recuperação, atualizações seguras e gerenciamento de armazenamento.
+- [x] `v0.7.0` — Entrega local da nova experiência no Windows, com Início, navegação pelo catálogo online, comparação de platinas, guia piloto de **The Witcher 3** e preferências de janela e desempenho. [Escopo e critérios da v0.7.0](ux-v0.7.0.md#catálogo-automático-e-jornada-da-v070)
 
-## Em andamento
+## Distribuição da v0.7.0
 
-- [ ] `v0.7.0` — Refinar a experiência, o design, a acessibilidade e o desempenho no Windows. Usar o catálogo online nos testes do Início, do Catálogo e da página do jogo. **The Witcher 3** é o piloto para verificar a jornada até as conquistas e o guia. [Escopo e critérios da v0.7.0](ux-v0.7.0.md#catálogo-automático-e-jornada-da-v070)
-
-O refinamento visual pode avançar com dados reais no ambiente de desenvolvimento. Antes de distribuir o instalador, a primeira abertura precisa carregar o catálogo online em um perfil Windows limpo, com os serviços já configurados para uso público.
+- [ ] Configurar os serviços públicos e confirmar que o instalador carrega o catálogo na primeira abertura em um perfil Windows limpo. [Pendências para distribuição](ux-v0.7.0.md#pendências-para-distribuição)
 
 ## Próximas versões
 
@@ -26,6 +25,9 @@ O escopo das versões `v0.8.0` em diante será definido conforme os testes, o us
 - Expansão do catálogo de mapas com conteúdo de jogos cuja licença possa ser verificada.
 - Curadoria de guias externos e vídeos incorporados por meios autorizados.
 - Infraestrutura para traduções da interface.
+- Opções de aparência e acessibilidade, restauração dos padrões e atualizações automáticas do aplicativo.
+- Novos recortes do catálogo e recomendações com base nas platinas concluídas.
+- Notificações de eventos confirmados, como sincronizações da Steam ou atualizações de conteúdo.
 
 ## Conexão e infraestrutura
 
