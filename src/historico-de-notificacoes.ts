@@ -72,3 +72,10 @@ export function marcarNotificacoesComoLidas(identificador?: string) {
   localStorage.setItem(chaveDoHistorico, JSON.stringify(atualizado));
   window.dispatchEvent(new Event(eventoDoHistorico));
 }
+
+export function registrarNotificacao(notificacao: Notificacao) {
+  const historico = interpretarHistorico(localStorage.getItem(chaveDoHistorico));
+  if (historico.some(({ identificador }) => identificador === notificacao.identificador)) return;
+  localStorage.setItem(chaveDoHistorico, JSON.stringify([notificacao, ...historico]));
+  window.dispatchEvent(new Event(eventoDoHistorico));
+}

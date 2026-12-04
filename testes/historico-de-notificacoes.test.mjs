@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { acompanharHistoricoDeNotificacoes, lerHistoricoDeNotificacoes, marcarNotificacoesComoLidas } from '../src/historico-de-notificacoes.ts';
+import { acompanharHistoricoDeNotificacoes, lerHistoricoDeNotificacoes, marcarNotificacoesComoLidas,
+  registrarNotificacao } from '../src/historico-de-notificacoes.ts';
 
 const chave = 'casa-da-platina:notificacoes';
 
@@ -61,4 +62,16 @@ test('marca uma ou todas no histórico mais recente e preserva as demais notific
   } finally {
     parar();
   }
+});
+
+test('avisa uma vez por versão e preserva a leitura depois de adiar a atualização', (teste) => {
+  simularPerfil(teste);
+  const aviso = {
+    ...primeira, identificador: 'atualizacao-do-aplicativo:0.9.1', tipo: 'aplicativo',
+    destino: '#/configuracoes?categoria=atualizacoes',
+  };
+  registrarNotificacao(aviso);
+  marcarNotificacoesComoLidas(aviso.identificador);
+  registrarNotificacao({ ...aviso, criadaEm: segunda.criadaEm });
+  assert.deepEqual(lerHistoricoDeNotificacoes(), [{ ...aviso, lida: true }]);
 });
