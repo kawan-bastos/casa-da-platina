@@ -4,6 +4,8 @@ The Witcher 3 é a referência do aplicativo. Abra o jogo pelo catálogo **Guias
 
 ### Referência visual
 
+![Aba Visão geral completa de The Witcher 3, do cabeçalho ao histórico de atualizações, com a galeria de três capturas, as informações do jogo, Sobre o jogo, Sobre a platina e a prévia de conquistas Steam.](capturas/referencia-witcher-visao-geral.png)
+
 ![The Witcher 3 com seletor de plataforma ao lado do título, índice Neste guia e aviso amarelo de spoilers em Antes de começar.](capturas/referencia-witcher-antes-de-comecar.png)
 
 ![Aba Conquistas de The Witcher 3 com busca, filtros e cartões com ícone, título e condição de desbloqueio.](capturas/referencia-witcher-conquistas.png)
