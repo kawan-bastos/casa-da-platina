@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+  <rect width="640" height="280" rx="16" fill="#112431"/>
+  <path d="M64 87v136" stroke="#9cdff4" stroke-width="3"/>
+  <g font-family="system-ui,sans-serif" fill="#f0f6fa">
+    <text x="320" y="39" text-anchor="middle" fill="#a7e9ff" font-weight="700" font-size="27">Ordem do Mundo Pintado</text>
+    <rect x="32" y="62" width="576" height="51" rx="11" fill="#243b48"/>
+    <circle cx="64" cy="87" r="17" fill="#9cdff4"/>
+    <text x="64" y="94" text-anchor="middle" font-size="19" font-weight="700" fill="#112431">1</text>
+    <text x="91" y="95" font-size="22">Entrada → faça um save</text>
+    <rect x="32" y="130" width="576" height="51" rx="11" fill="#243b48"/>
+    <circle cx="64" cy="155" r="17" fill="#9cdff4"/>
+    <text x="64" y="162" text-anchor="middle" font-size="19" font-weight="700" fill="#112431">2</text>
+    <text x="91" y="163" font-size="22">Jardim → restaure a cena do pavilhão</text>
+    <rect x="32" y="198" width="576" height="51" rx="11" fill="#243b48"/>
+    <circle cx="64" cy="223" r="17" fill="#9cdff4"/>
+    <text x="64" y="230" text-anchor="middle" font-size="19" font-weight="700" fill="#112431">3</text>
+    <text x="91" y="231" font-size="22">Propriedade → complete as oito cenas</text>
+  </g>
+</svg>
