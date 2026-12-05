@@ -2,6 +2,93 @@
 
 Registro dos testes e ambientes usados em cada entrega. A revisão anterior da experiência está em [UX da v0.7.0](ux-v0.7.0.md).
 
+## Verificação da v0.10.0
+
+### Diagnóstico e correção
+
+Na v0.9.0, **Minimizar ao fechar** ocultava a janela nativa. O WebView2 mantinha `document.visibilityState === 'visible'`. Em **Padrão**, a borda de **Meu progresso** no Início continuava chamando `requestAnimationFrame` e desenhando com WebGL. O brilho do perfil e o zoom do destaque também seguiam ativos. Com o catálogo online disponível, o fim do zoom troca o destaque e carrega as mídias do próximo jogo. Em **Reduzido**, a borda, o brilho e a rotação automática dos destaques ficavam desativados, e o CPU do WebView2 caía com a platina ainda em acompanhamento.
+
+A rolagem automática do Catálogo usa a Web Animations API e cancela a animação ao receber `visibilitychange`. Na v0.9.0 recolhida, a fileira carregada avançou em **Padrão** e ficou parada em **Reduzido**. A borda do Início também usa esse evento para cancelar o próximo quadro. A consulta periódica de notas Steam fica na ficha do jogo, com intervalo de 15 minutos. O acompanhamento local lê o cache em uma thread nativa a cada dois segundos e emite atualizações quando o estado muda.
+
+Ao recolher, a v0.10.0 oculta o WebView2 pelo Tauri junto com a janela nativa. Ao restaurar, exibe os dois antes de devolver o foco. O controle nativo de visibilidade do WebView2 passou a produzir `hidden` e `visible` na página nos momentos correspondentes. A interface usa as pausas e retomadas que já existiam, enquanto o monitor nativo continua lendo o cache. [Visibilidade do controlador WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller?view=webview2-1.0.2849.39#put_isvisible)
+
+### Medição em 4 de dezembro de 2026
+
+Windows x64 25H2 (26200.9278), 16 processadores lógicos e WebView2 158.0.4370.45. As duas versões foram compiladas em release, cada uma com seu perfil isolado, e abriram na tela **Início** com **Padrão**, capas e destaques do mesmo serviço de catálogo local. **The Witcher 3** foi aberto pela Steam em DirectX 12. O mesmo processo do jogo permaneceu ativo durante as duas coletas. A platina estava em **Acompanhamento local ativo**, com 78 conquistas lidas do esquema da instalação Steam e zero desbloqueios no começo e no fim.
+
+O coletor confirmou a janela nativa oculta e a presença do jogo em cada amostra. Cada coleta longa durou 600 segundos e registrou 120 amostras a intervalos de aproximadamente cinco segundos, com seis processos WebView2 descendentes da aplicação. Antes das duas coletas longas, a página foi recarregada com a janela já oculta para retirar a instrumentação. O CPU é a diferença do tempo acumulado de CPU dividida pela duração da coleta e pelos 16 processadores lógicos. A RAM residente soma o `WorkingSet64` desses processos e do processo nativo, o que pode contar páginas compartilhadas mais de uma vez. [Coletor PowerShell](../testes/medir-area-de-notificacao.ps1)
+
+| Cenário | Duração | CPU total | CPU WebView2 | CPU nativo | RAM residente | RAM nos últimos 5 min |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| v0.9.0, linha de base informada | 10 min | 5,47% | 5,45% | 0,013% | — | 530–540 MiB |
+| v0.9.0, Padrão, repetição | 600,23 s | 4,8460% | 4,8307% | 0,01529% | 551,24–578,49 MiB | 556,69–578,49 MiB |
+| v0.9.0, Reduzido, coleta diagnóstica | 60,27 s | 0,0081% | 0,0049% | 0,00324% | 452,30–464,37 MiB | — |
+| v0.10.0, Padrão | 600,29 s | 0,0101% | 0,0067% | 0,00342% | 398,21–409,29 MiB | 399,75–400,87 MiB |
+| v0.10.0, Reduzido, coleta diagnóstica | 60,28 s | 0,0146% | 0,0113% | 0,00324% | 400,99–407,96 MiB | — |
+| v0.10.0, Padrão, página carregada antes de recolher | 60,25 s | 0,0227% | 0,0195% | 0,00324% | 420,33–459,48 MiB | — |
+
+Pelo mesmo método, o CPU total caiu 4,8359 pontos percentuais, uma redução de **99,8%**. A RAM da v0.10.0 se estabilizou em torno de 400 MiB e variou 1,12 MiB nos cinco minutos finais. Na repetição da v0.9.0, a RAM oscilou 21,80 MiB no mesmo intervalo. No ensaio adicional de 60 segundos, o Início foi carregado antes de recolher e a RAM ainda caía ao fim da coleta. O jogo usou em média 14,30% e 15,08% do CPU total nas duas coletas longas, respectivamente. O uso do jogo fica fora do total da aplicação.
+
+Registro das coletas longas em Padrão, em blocos de 12 amostras. Os totais da tabela anterior usam os contadores acumulados e a duração efetiva. [CSV da v0.9.0](medicoes/v0.9.0-padrao.csv) · [CSV da v0.10.0](medicoes/v0.10.0-padrao.csv)
+
+| Minuto | CPU total v0.9.0 | RAM v0.9.0 (MiB) | CPU total v0.10.0 | RAM v0.10.0 (MiB) |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 4,4211% | 559,08–571,92 | 0,0568% | 399,41–409,29 |
+| 2 | 5,6954% | 551,24–568,95 | 0,0065% | 400,84–401,36 |
+| 3 | 4,4742% | 560,69–567,56 | 0,0048% | 399,49–401,34 |
+| 4 | 4,3704% | 561,91–569,91 | 0,0048% | 398,21–400,21 |
+| 5 | 4,6492% | 557,01–566,29 | 0,0065% | 400,24–400,88 |
+| 6 | 5,0207% | 559,44–567,27 | 0,0000% | 399,96–400,87 |
+| 7 | 5,4408% | 557,27–568,98 | 0,0049% | 399,80–399,96 |
+| 8 | 5,6775% | 556,69–570,64 | 0,0065% | 399,75–399,80 |
+| 9 | 4,3756% | 560,52–570,69 | 0,0049% | 399,75–400,16 |
+| 10 | 4,3355% | 563,93–578,49 | 0,0049% | 400,10–400,39 |
+
+### Verificação funcional e limites
+
+| Verificação | Resultado |
+| --- | --- |
+| Recolher pelo botão no release da v0.10.0 | A janela nativa ficou oculta. Em uma observação de oito segundos, os contadores de `requestAnimationFrame` e de desenhos WebGL ficaram em 27 e 5. O brilho e o zoom mantiveram a mesma posição na linha do tempo. |
+| Dois ciclos com atualização de cache | Um cache fictício com duas conquistas foi alterado de 0 para 1 e depois de 1 para 2, em momentos em que a janela nativa estava oculta. Cada atualização foi confirmada no SQLite antes da restauração. Depois de abrir, **Meu progresso** mostrou 50% em **Em andamento** e, no segundo ciclo, 100% em **Concluídos**. |
+| Dois ciclos com efeitos em Padrão | O shader do Início parou e voltou a desenhar. Na fileira do Catálogo, a animação parou, a posição de rolagem foi preservada enquanto a janela ficou oculta e o movimento voltou ao restaurar. |
+| Testes do projeto e coletor | TypeScript, Vite, formatação Rust, 77 testes Rust em release e 55 testes Node.js passaram. O coletor do repositório também foi executado por dez segundos com o release oculto e gerou o CSV e o JSON esperados. |
+| Instalador NSIS | O instalador x64 foi gerado a partir da configuração padrão da v0.10.0 e passou na verificação de integridade do 7-Zip. |
+
+Os quatro ciclos automatizados chamaram a mesma rotina nativa usada pelo ícone a partir de um comando temporário de ensaio. A conferência física do clique e do menu da área de notificação fica no teste manual abaixo. O processo do jogo esteve ativo e o app leu o cache da instalação real durante os benchmarks. A inspeção da tela do jogo não estava disponível, então a cena e uma sessão completa de jogabilidade ficaram sem validação. As mudanças de conquistas foram verificadas com o cache fictício.
+
+### Repetir a medição
+
+1. Prepare o catálogo e use a mesma origem em `CASA_DA_PLATINA_CATALOGO_URL` nas duas compilações. Gere um executável otimizado por versão com um identificador de perfil de teste. Para a v0.9.0, use uma cópia separada do código em `c15bb1a`. No exemplo abaixo, use a origem do seu serviço de teste. Preserve uma cópia de cada executável antes de compilar o outro. [Preparar o catálogo](ux-v0.7.0.md#preparar-os-serviços-locais)
+
+   ```powershell
+   $env:CASA_DA_PLATINA_CATALOGO_URL = 'http://127.0.0.1:47831'
+   $perfilDeMedicao = "com.casadaplatina.medicao.$([guid]::NewGuid().ToString('N'))"
+   $configuracaoDeMedicao = Join-Path $env:TEMP "$perfilDeMedicao.json"
+   @{ identifier = $perfilDeMedicao } | ConvertTo-Json -Compress |
+       Set-Content -LiteralPath $configuracaoDeMedicao -Encoding ascii
+   pnpm.cmd tauri build --no-bundle --config $configuracaoDeMedicao -- --locked
+   $aplicativo = Start-Process .\src-tauri\target\release\casa-da-platina.exe -PassThru
+   ```
+
+2. Abra **The Witcher 3** pela Steam e mantenha a mesma configuração gráfica e a mesma cena entre as coletas. Na Casa da Platina, clique em **Iniciar platina** na página do jogo, selecione a conta usada pela Steam se for solicitado e confirme **Acompanhamento local ativo**. Em **Configurações → Geral**, ative **Minimizar ao fechar** e, em **Desempenho**, escolha **Padrão** nas duas versões. Volte ao **Início**, aguarde as capas e o destaque carregarem e feche pelo botão da barra superior. Confirme o ícone na área de notificação e mantenha o jogo em execução até concluir a coleta.
+3. Para repetir a recarga das duas coletas longas, inicie o executável de teste com `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` igual a `--remote-debugging-port=19321`. Com a janela recolhida, conecte-se ao WebView2 local e execute `location.reload()` no console da página do aplicativo. Aguarde o catálogo do Início carregar e desconecte o depurador antes de medir. Para medir o recolhimento após o carregamento normal da interface, comece a coleta logo após o passo anterior.
+4. Em um PowerShell da sessão do Windows, rode o coletor junto com o jogo. Use o mesmo coletor nos dois ensaios e troque o prefixo de saída em cada coleta. O CSV registra cada amostra, e o JSON guarda os totais e as faixas de memória.
+
+   ```powershell
+   $jogo = Get-Process witcher3
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testes\medir-area-de-notificacao.ps1 `
+       -ProcessoDoAplicativo $aplicativo.Id -ProcessoDoJogo $jogo.Id `
+       -Saida (Join-Path $env:TEMP 'platina-v0100-padrao')
+   ```
+
+5. Restaure pelo ícone e confira o acompanhamento local em **Steam** e o total em **Meu progresso**. Repita a coleta trocando **Padrão** por **Reduzido** para isolar o trabalho visual. Para verificar a fileira, faça um ciclo com o **Catálogo** aberto em **Padrão**, a rolagem automática ativa e a fileira no campo de visão. Após restaurar, a fileira deve voltar a se mover.
+
+### Conferir um desbloqueio real
+
+1. Use um perfil isolado da Casa da Platina com a instalação real da Steam selecionada. Em **Meu progresso**, anote o total de conquistas de The Witcher 3. Em **Conquistas**, escolha uma conquista pendente que você consiga obter a partir de um ponto salvo.
+2. Recolha a janela da Casa da Platina pelo **×**. Jogue até a Steam confirmar o desbloqueio. Aguarde a Steam gravar `appcache\stats\UserGameStats_<conta>_292030.bin` na pasta de instalação da Steam. Se a gravação for adiada, saia do jogo pelo menu, mantendo a Casa da Platina recolhida. Depois que o arquivo for gravado, aguarde pelo menos dois ciclos de leitura, cerca de quatro segundos.
+3. Abra **Casa da Platina** pelo ícone da área de notificação ou pelo item **Abrir Casa da Platina** do menu do ícone. Confira a conquista como **Desbloqueada na Steam** e o total atualizado em **Meu progresso**. Recolha e restaure a janela mais duas vezes e confirme que o total permanece e que os efeitos voltam no Início. [Roteiro de teste com uma sessão Steam](#testar-com-uma-sessão-steam)
+
 ## Verificação da v0.9.0
 
 A v0.9.0 acrescenta **Configurações → Atualizações**. A busca começa em segundo plano ao abrir uma compilação configurada e pode ser repetida pela tela. A última verificação bem-sucedida fica salva no perfil. O sino registra um aviso por versão, com um link para a tela. **Agora não** marca esse aviso como lido e mantém **Baixar e instalar** disponível. Depois da autorização, a tela mostra o andamento do download quando o servidor informa o tamanho. O instalador NSIS fecha e reabre o aplicativo após a verificação da assinatura.
