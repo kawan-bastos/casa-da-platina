@@ -19,9 +19,9 @@ A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Ex
 
 ## O que dá para fazer na v0.11.0
 
-A **v0.11.0** amplia o guia de **The Witcher 3** para Steam, Xbox e PlayStation. Na página do jogo, abra **Guia de Platina** e escolha **Plataforma do guia**. O roteiro cobre o jogo base, **Hearts of Stone** e **Blood and Wine**, com avisos de perdíveis e checklists.
+A **v0.11.0** amplia o guia de **The Witcher 3** para Steam, Xbox e PlayStation. Em **Guia de Platina**, escolha sua plataforma e abra um capítulo do **Roteiro sugerido**. Cada capítulo mostra onde ir, o que fazer, quando salvar e como conferir o resultado. O roteiro cobre o jogo base, **Hearts of Stone** e **Blood and Wine**.
 
-- **Encontrar jogos.** Veja os destaques no Início, navegue pelas fileiras do Catálogo e busque por título ou plataforma. As páginas dos jogos indicam quando há conquistas e guias disponíveis.
+- **Encontrar jogos.** Veja os destaques no Início, navegue pelas fileiras do Catálogo e busque por título ou plataforma. O instalador traz uma seleção de jogos para consultar quando o catálogo online está indisponível.
 - **Escolher uma platina.** Em **Guias de Platina**, compare dificuldade, tempo estimado e troféus perdíveis nos jogos com essas informações. No PlayStation, os troféus do jogo base dão a platina. As duas expansões completam os 100%.
 - **Acompanhar conquistas da Steam.** **The Witcher 3** é o primeiro jogo com rastreamento local. Escolha **Iniciar platina** na página do jogo para acompanhar em **Conquistas** e **Meu progresso** o que a Steam já registrou no computador.
 - **Retomar seu roteiro.** Marque checklists e salve a etapa atual. No Xbox e no PlayStation, marque também as conquistas ou os troféus no próprio guia. O progresso fica no computador e cada lista tem suas próprias marcações. Em **Configurações → Backup e recuperação**, você pode exportar e restaurar uma cópia.

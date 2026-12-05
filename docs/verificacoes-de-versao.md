@@ -4,6 +4,22 @@ Registro dos testes e ambientes usados em cada entrega. A revisão anterior da e
 
 ## Verificação da v0.11.0
 
+### Revisão do roteiro e catálogo no instalador
+
+O instalador anterior foi compilado sem `CASA_DA_PLATINA_CATALOGO_URL` e abria com erro na consulta inicial. A revisão inclui uma seleção local pesquisável com **The Witcher 3**, **Elden Ring**, **Hades** e **Hollow Knight**. As fichas e os guias comunitários dessa seleção já existentes continuam acessíveis. Com um serviço configurado e respondendo, a consulta usa os jogos do catálogo online. A lista completa e as capas online dependem desse serviço.
+
+O roteiro tem 13 capítulos ordenados, com um capítulo aberto por vez. Cada capítulo tem um diagrama original de percurso, passos com locais e personagens, avisos antes da ação, checklists e uma referência externa contextual. Os catálogos de objetivos de Steam, Xbox e PlayStation aparecem em painéis filtráveis, com passos numerados nos desafios de exploração, combate e alquimia. A edição PS4 segue disponível com progresso separado do PS5. Os diagramas são parte da interface offline. As imagens e demonstrações de terceiros ficam nas páginas de autoria indicada. O texto dos capítulos é carregado ao entrar no guia.
+
+- **Pomar Branco e Vizima.** A ordem foi conferida com o roteiro da taverna, o manual de Gwent e a correção oficial da carta no patch 5.02. Elsa vende cartas. Bram assume o estoque quando ela sai. Aldert entrega Zoltan Chivay após uma vitória. O jogador pode repetir a partida enquanto Aldert está na taverna. Na Remastered atualizada, a Árvore do Enforcado é a recuperação quando a partida ficou para trás. [Taverna e mercadores, Prima Games](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/the-gwentlefolk-of-the-northern-realms/the-gwentlefolk-of-white-orchard) · [Manual de Gwent, CD PROJEKT RED](https://cdn-l-thewitcher.cdprojektred.com/media/TW3/Pdf/GwentManuals/en-Manual-Gwent-ONLINE.pdf) · [Notas do patch 5.02 em pt-BR](https://www.thewitcher.com/br/pt-br/news/52181/o-patch-5-02-de-the-witcher-3-wild-hunt-remastered-ja-esta-disponivel)
+- **Campanha.** A revisão confere os prazos de Keira, do baile, do Passiflora, da sucessão de Skellige, da Ilha das Névoas e de Motivo de Estado. O guia histórico de Rapaziada indica o romance de Triss. O relato da edição Remastered registra a evacuação em Now or Never como condição, com resultado independente do romance. O roteiro segue a conclusão da evacuação. [Ordem das missões, Prima Games](https://primagames.com/eguides/the-witcher-3-wild-hunt-eguide/how-to-use-the-quest-guide/quest-guidance) · [Recrutamento, PowerPyx](https://www.powerpyx.com/guide/the-witcher-3-wild-hunt-full-crew-trophy-achievement-guide.html) · [Rapaziada na Remastered, TrueAchievements](https://www.trueachievements.com/a221148/full-crew-achievement)
+- **Expansões.** A revisão posiciona os saves antes das dez atividades da festa, dos três lotes do leilão, da memória do jardim e dos seis pesadelos. Em Toussaint, separa a mira no olho de Golyat, o prazo do torneio, a leitura das duas pistas antes de entregar os vinhedos e as duas tentativas com o save anterior à fita. [Festa e leilão, Dayngls’ Guides](https://daynglsgameguides.com/2026/05/27/the-witcher-3-hearts-of-stone-trophy-guide-roadmap-ps5/amp/) · [Memórias, Neoseeker](https://www.neoseeker.com/the-witcher-3-hearts-of-stone/Scenes_From_a_Marriage) · [Troféus de Blood and Wine, PowerPyx](https://www.powerpyx.com/guides/the-witcher-3-blood-and-wine-trophy-guide.html) · [Vinhedos, Gamepressure](https://www.gamepressure.com/thewitcher3bloodandwine/wine-wars/z18a7a)
+
+Passaram a compilação TypeScript/Vite, a formatação Rust e as suítes com 62 testes Node e 77 testes Rust. No Edge, a navegação foi exercitada em 1.270 px e 430 px. O ensaio confirmou a busca no catálogo incluído, a abertura de fichas, os passos de Pomar Branco, os links com foco e o modo de spoilers.
+
+Em uma instalação isolada da própria revisão, com o serviço online ausente, o catálogo abriu com os quatro jogos. Passaram a busca, o link direto para um desafio numerado, a navegação cronológica e o vínculo com o checklist de Zoltan. Após sair pelo aplicativo e reiniciar, o perfil voltou ao PlayStation e recuperou o troféu no PS5 e a marcação de checklist no Xbox. Uma campanha completa de validação no jogo segue pendente.
+
+O instalador revisado está em `src-tauri/target/release/bundle/nsis/Casa da Platina_0.11.0_x64-setup.exe`. O 7-Zip verificou o pacote com 4.457.237 bytes e SHA-256 `11F2582247C0D50F55F9D56C99B29A81FC6AA8189E1586F4ED2FA8E8B1A6E990`.
+
 ### Conteúdo e edições
 
 Os três rascunhos do mantenedor, revisados em 3 de dezembro de 2026, são a fonte do roteiro, das orientações por objetivo e dos checklists. A adaptação inclui 13 capítulos de roteiro e 17 checklists com 158 itens. As orientações iguais usam o mesmo texto. A lista efetiva de cada plataforma fornece o nome, o grupo e, quando aplicável, o Gamerscore ou o grau do troféu.
@@ -43,7 +59,7 @@ cargo test --manifest-path src-tauri/Cargo.toml --release --locked
 pnpm.cmd tauri build -- --locked
 ```
 
-O instalador padrão `src-tauri/target/release/bundle/nsis/Casa da Platina_0.11.0_x64-setup.exe` foi gerado para Windows x64. O 7-Zip 26.00 verificou a integridade dos nove arquivos do pacote. O instalador tem 4.440.965 bytes, versão de produto 0.11.0 e SHA-256 `3F5A7AC583616D626A26DDE9A21F35C6A34A3E305070653EF5978C3B6F7DC872`.
+O primeiro instalador padrão da v0.11.0 foi gerado para Windows x64. O 7-Zip 26.00 verificou a integridade dos nove arquivos daquele pacote, com 4.440.965 bytes e SHA-256 `3F5A7AC583616D626A26DDE9A21F35C6A34A3E305070653EF5978C3B6F7DC872`. A revisão acima registra o novo arquivo.
 
 ### Validação no app instalado
 
