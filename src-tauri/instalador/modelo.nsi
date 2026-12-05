@@ -249,6 +249,10 @@ Page custom PageReinstall PageLeaveReinstall
 
 ; 5. Choose install directory page
 !define MUI_PAGE_CUSTOMFUNCTION_PRE PularPastaNaManutencao
+!if "${STARTMENUFOLDER}" == ""
+  !define MUI_DIRECTORYPAGE_TEXT_TOP "Escolha a pasta de destino e clique em Instalar."
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW RotularBotaoDeInstalacao
+!endif
 !insertmacro MUI_PAGE_DIRECTORY
 
 ; 6. Start menu shortcut page
@@ -268,6 +272,8 @@ Page custom PageReinstall PageLeaveReinstall
 ; Don't auto jump to finish page after installation page,
 ; because the installation page has useful info that can be used debug any issues with the installer.
 !define MUI_FINISHPAGE_NOAUTOCLOSE
+!define MUI_FINISHPAGE_TITLE "Instalação concluída"
+!define MUI_FINISHPAGE_TEXT "A Casa da Platina está pronta para abrir. Clique em Concluir para fechar este assistente."
 ; Use show readme button in the finish page as a button create a desktop shortcut
 !define MUI_FINISHPAGE_SHOWREADME
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "$(createDesktop)"
@@ -708,6 +714,15 @@ FunctionEnd
 Function Skip
   Abort
 FunctionEnd
+
+!if "${STARTMENUFOLDER}" == ""
+Function RotularBotaoDeInstalacao
+  Push $0
+  GetDlgItem $0 $HWNDPARENT 1
+  SendMessage $0 ${WM_SETTEXT} 0 "STR:Instalar"
+  Pop $0
+FunctionEnd
+!endif
 
 Function SkipIfPassive
   ${IfThen} $PassiveMode = 1  ${|} Abort ${|}

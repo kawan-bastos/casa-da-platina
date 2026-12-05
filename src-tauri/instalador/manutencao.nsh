@@ -309,7 +309,11 @@ Function PageLeaveReinstall
         Abort
       ${EndIf}
       ${IfThen} $UpdateMode = 1 ${|} StrCpy $UninstallCommand "$UninstallCommand /UPDATE" ${|} ; append /UPDATE
-      ${IfThen} $PassiveMode = 1 ${|} StrCpy $UninstallCommand "$UninstallCommand /P" ${|} ; append /P
+      ; A escolha confirmada no assistente remove o aplicativo e preserva os dados do jogador.
+      ${If} $ManutencaoDaCasa = 1
+      ${OrIf} $PassiveMode = 1
+        StrCpy $UninstallCommand "$UninstallCommand /P"
+      ${EndIf}
       StrCpy $UninstallCommand "$UninstallCommand _?=$PreviousInstallDir" ; append uninstall directory
       ExecWait '$UninstallCommand' $UninstallExitCode
     ${EndIf}
