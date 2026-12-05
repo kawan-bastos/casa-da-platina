@@ -17,6 +17,33 @@ const autorDoTrailer = 'Bandai Namco Europe · CC BY 3.0';
 const trailerDeHeartsOfStone = 'https://commons.wikimedia.org/wiki/File:The_Witcher_3_Wild_Hunt_-_Hearts_of_Stone_unveiled_(Video_trailer_English).webm';
 
 export const capturasDosPassos = {
+  elsa: {
+    url: 'https://wicher3-1.up.seesaa.net/image/2016-02-11_00007.jpg',
+    descricao: 'Elsa, de vestido verde-escuro e lenço marrom, ao lado da lareira da taverna.',
+    legenda: 'Elsa é a taverneira de vestido verde e lenço marrom. Fale com ela no balcão para abrir a loja de cartas.',
+    credito: 'CD PROJEKT RED · imagem no guia Wicher3',
+    fonte: 'https://wicher3-1.seesaa.net/article/433696858.html',
+    largura: 1280,
+    altura: 800,
+  },
+  aldert: {
+    url: 'https://cdn.mos.cms.futurecdn.net/DyEgjihUZNbqx3XAbRUzSd.jpg',
+    descricao: 'Aldert Geert, de chapéu escuro de aba larga e gola listrada, sentado diante de cartas de Gwent.',
+    legenda: 'Reconheça Aldert pelo chapéu de aba larga e pela gola listrada. Procure-o sentado a uma mesa no salão da taverna.',
+    credito: 'CD PROJEKT RED · imagem na GamesRadar+',
+    fonte: 'https://www.gamesradar.com/games-like-hearthstone/',
+    largura: 1920,
+    altura: 1080,
+  },
+  cartaDeZoltan: {
+    url: 'https://static1.millenium.org/articles/9/19/52/19/%40/1453539-zoltan-chivay-article_m-1.jpg',
+    descricao: 'Carta Zoltan Chivay, com força 5, ícone de espada de combate corpo a corpo e um anão barbudo segurando uma espada.',
+    legenda: 'Confirme o nome Zoltan Chivay, a força 5 e o ícone de combate corpo a corpo. A arte pode variar com o conjunto visual de Gwent.',
+    credito: 'CD PROJEKT RED · imagem no guia Millenium',
+    fonte: 'https://www.millenium.org/guide/195219.html',
+    largura: 559,
+    altura: 775,
+  },
   inventario: {
     url: pastaDeCapturasDoGuia + 'captura-inventario.jpg',
     descricao: 'Inventário com os espaços de consumíveis abaixo do equipamento de Geralt.',

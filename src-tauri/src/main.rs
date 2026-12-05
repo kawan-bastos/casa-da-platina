@@ -212,10 +212,9 @@ fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
             | "cdn-l-thewitcher.cdprojektred.com",
         ) => true,
         Some("commons.wikimedia.org") => url.path().starts_with("/wiki/File:"),
-        Some("witcher.fandom.com") => matches!(
-            url.path(),
-            "/wiki/Elsa" | "/wiki/Aldert_Geert" | "/wiki/Zoltan_Chivay_(gwent_card)"
-        ),
+        Some("wicher3-1.seesaa.net") => url.path() == "/article/433696858.html",
+        Some("www.gamesradar.com") => url.path() == "/games-like-hearthstone/",
+        Some("www.millenium.org") => url.path() == "/guide/195219.html",
         Some("store.steampowered.com") => {
             url.path() == "/app/292030/"
                 || url.path() == "/app/378648/The_Witcher_3_Wild_Hunt__Blood_and_Wine/"

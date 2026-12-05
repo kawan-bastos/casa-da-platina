@@ -16,7 +16,7 @@ O projeto não é afiliado à Valve, Steam, CD PROJEKT RED ou às demais desenvo
 
 ### Capturas nos passos do roteiro de The Witcher 3
 
-As referências do grifo e do leshen reutilizam as capturas Remastered acima. As novas imagens ficam em [public/guias](../public/guias/) e aparecem no passo correspondente, com crédito. O guia mantém links para as imagens de Elsa, Aldert e da carta de Zoltan na Witcher Wiki.
+As referências do grifo e do leshen reutilizam as capturas Remastered acima. As capturas locais ficam em [public/guias](../public/guias/) e aparecem no passo correspondente, com crédito.
 
 | Arquivo | Autoria, licença e origem |
 | --- | --- |
@@ -26,6 +26,14 @@ As referências do grifo e do leshen reutilizam as capturas Remastered acima. As
 | `captura-mundo-dos-contos.jpg` | CD PROJEKT RED, material da galeria oficial de Blood and Wine. [JPEG original na Steam](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/378648/ss_b1fd8e52e6134eb6ad89f4e0374b469b34ba8fb5.1920x1080.jpg) · [Página da expansão](https://store.steampowered.com/app/378648/The_Witcher_3_Wild_Hunt__Blood_and_Wine/). |
 
 Os quadros de trailer mantêm a licença [Creative Commons Atribuição 3.0](https://creativecommons.org/licenses/by/3.0/). As demais imagens mantêm os créditos da galeria da Steam.
+
+As imagens de Elsa, Aldert e da carta de Zoltan aparecem diretamente nos passos de Pomar Branco, a partir dos arquivos públicos das respectivas fontes. O instalador não redistribui esses três arquivos. Sem conexão ou em caso de falha, o guia exibe o esquema local.
+
+| Imagem | Fonte |
+| --- | --- |
+| Elsa na taverna | Captura de The Witcher 3 no [guia de lojas de Pomar Branco](https://wicher3-1.seesaa.net/article/433696858.html). |
+| Aldert diante das cartas de Gwent | Imagem de divulgação de The Witcher 3 na [GamesRadar+](https://www.gamesradar.com/games-like-hearthstone/). |
+| Carta Zoltan Chivay de força 5 | Arte de The Witcher 3 no [catálogo de cartas da Millenium](https://www.millenium.org/guide/195219.html). |
 
 ## Mapa piloto de The Witcher 3
 

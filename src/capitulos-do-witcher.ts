@@ -1,5 +1,7 @@
 import type { capturasDosPassos } from './imagens-do-witcher';
 
+export type EsquemaDoCapitulo = { arquivo: string; descricao: string; legenda: string };
+
 type PassoDoCapitulo = {
   titulo: string;
   onde: string;
@@ -8,9 +10,8 @@ type PassoDoCapitulo = {
   antes?: string;
   conquista?: string;
   checklist?: string;
-  imagem?: { arquivo: string; descricao: string; legenda: string };
+  imagem?: EsquemaDoCapitulo;
   captura?: keyof typeof capturasDosPassos;
-  referenciaVisual?: { url: string; rotulo: string; autor: string };
 };
 
 type CapituloDoWitcher = {
@@ -98,11 +99,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Compre as cinco cartas de Elsa',
-        referenciaVisual: {
-          url: 'https://witcher.fandom.com/wiki/Elsa',
-          rotulo: 'Ver a imagem de Elsa',
-          autor: 'Witcher Wiki',
-        },
+        captura: 'elsa',
         onde: 'Elsa, atrás do balcão da taverna',
         imagem: imagemDaTaverna,
         como: [
@@ -115,11 +112,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Vença Aldert Geert na partida de Gwent',
-        referenciaVisual: {
-          url: 'https://witcher.fandom.com/wiki/Aldert_Geert',
-          rotulo: 'Ver a imagem de Aldert Geert',
-          autor: 'Witcher Wiki',
-        },
+        captura: 'aldert',
         onde: 'Aldert é o estudioso sentado a uma mesa no salão da taverna',
         imagem: imagemDaTaverna,
         antes: 'Faça outro save manual antes de falar com Aldert, especialmente se já fez as compras. Se perder, fale com ele de novo enquanto ainda estiver na taverna ou carregue esse save.',
@@ -132,11 +125,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Confirme que Zoltan Chivay entrou na coleção',
-        referenciaVisual: {
-          url: 'https://witcher.fandom.com/wiki/Zoltan_Chivay_(gwent_card)',
-          rotulo: 'Ver a arte da carta de Zoltan Chivay',
-          autor: 'Witcher Wiki',
-        },
+        captura: 'cartaDeZoltan',
         onde: 'Menu de pausa → Baralho de Gwent → Reinos do Norte',
         imagem: {
           arquivo: 'pomar-branco-zoltan.svg',

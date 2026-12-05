@@ -1,7 +1,7 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
-import { capitulosDasExpansoes, capitulosDoWitcher } from './capitulos-do-witcher';
+import { capitulosDasExpansoes, capitulosDoWitcher, type EsquemaDoCapitulo } from './capitulos-do-witcher';
 import { caminhoDasConquistasSteam, IconeDaConquista } from './conquistas-steam';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
@@ -65,30 +65,57 @@ function ConsultaExterna({ endereco, children }: { endereco: string; children: R
   </>;
 }
 
-function CapturaDoPasso({ captura }: { captura: (typeof capturasDosPassos)[keyof typeof capturasDosPassos] }) {
+function EsquemaDoPasso({ esquema }: { esquema: EsquemaDoCapitulo }) {
+  return (
+    <figure className="imagem-do-passo">
+      <img src={`${import.meta.env.BASE_URL}guias/${esquema.arquivo}`} alt={esquema.descricao}
+        width={640} height={280} loading="lazy" />
+      <figcaption>{esquema.legenda}</figcaption>
+    </figure>
+  );
+}
+
+function CapturaDoPasso({ captura, esquema }: {
+  captura: (typeof capturasDosPassos)[keyof typeof capturasDosPassos];
+  esquema?: EsquemaDoCapitulo;
+}) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const titulo = useId();
+  const [falhou, definirFalha] = useState(false);
   const { url, descricao, legenda, credito, fonte, largura, altura } = captura;
+  const remota = url.startsWith('https://');
+  const vertical = altura > largura ? ' captura-vertical' : '';
+  if (falhou) return (
+    <>
+      <p role="status">Não foi possível carregar a imagem.</p>
+      {esquema && <EsquemaDoPasso esquema={esquema} />}
+    </>
+  );
+
   return (
-    <figure className="imagem-do-passo captura-do-passo">
-      <button className="ampliar-captura-do-passo" type="button" aria-haspopup="dialog" aria-label={`Ampliar captura. ${descricao}`}
-        onClick={() => dialogo.current?.showModal()}>
-        <img src={url} alt="" width={largura} height={altura} loading="lazy" decoding="async" />
-        <span><Icone nome="ampliar" /> Ampliar captura</span>
-      </button>
-      <figcaption>
-        {legenda}
-        <small><ConsultaExterna endereco={fonte}>{credito}</ConsultaExterna></small>
-      </figcaption>
-      <dialog className="confirmacao captura-ampliada-do-passo" ref={dialogo} aria-labelledby={titulo}>
-        <h2 id={titulo}>Captura do jogo</h2>
-        <img src={url} alt={descricao} loading="lazy" decoding="async" />
-        <p>{legenda}</p>
-        <form className="acoes-confirmacao" method="dialog">
-          <button className="botao botao-secundario" type="submit" autoFocus>Fechar captura</button>
-        </form>
-      </dialog>
-    </figure>
+    <>
+      <figure className={`imagem-do-passo captura-do-passo${vertical}`}>
+        <button className="ampliar-captura-do-passo" type="button" aria-haspopup="dialog" aria-label={`Ampliar imagem. ${descricao}`}
+          onClick={() => dialogo.current?.showModal()}>
+          <img src={url} alt="" width={largura} height={altura} loading="lazy" decoding="async"
+            referrerPolicy="no-referrer" onError={() => definirFalha(true)} />
+          <span><Icone nome="ampliar" /> Ampliar imagem</span>
+        </button>
+        <figcaption>
+          {legenda}
+          <small><ConsultaExterna endereco={fonte}>{credito}</ConsultaExterna></small>
+        </figcaption>
+        <dialog className={`confirmacao captura-ampliada-do-passo${vertical}`} ref={dialogo} aria-labelledby={titulo}>
+          <h2 id={titulo}>Imagem do jogo</h2>
+          <img src={url} alt={descricao} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+          <p>{legenda}</p>
+          <form className="acoes-confirmacao" method="dialog">
+            <button className="botao botao-secundario" type="submit" autoFocus>Fechar imagem</button>
+          </form>
+        </dialog>
+      </figure>
+      {esquema && !remota && <EsquemaDoPasso esquema={esquema} />}
+    </>
   );
 }
 
@@ -381,7 +408,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               </figure>
 
               <ol className="passos-do-capitulo">
-                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, referenciaVisual }) => (
+                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura }) => (
                   <li key={titulo}>
                     <details className="passo-do-capitulo">
                       <summary>
@@ -393,18 +420,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                       </summary>
                       <div className="corpo-do-passo">
                         {antes && <AvisoDoGuia titulo="Antes de avançar">{antes}</AvisoDoGuia>}
-                        {captura && <CapturaDoPasso captura={capturasDosPassos[captura]} />}
-                        {imagem && <figure className="imagem-do-passo">
-                          <img src={`${import.meta.env.BASE_URL}guias/${imagem.arquivo}`} alt={imagem.descricao}
-                            width={640} height={280} loading="lazy" />
-                          <figcaption>{imagem.legenda}</figcaption>
-                        </figure>}
-                        {referenciaVisual && <div className="referencia-visual-do-passo">
-                          <ConsultaExterna endereco={referenciaVisual.url}>
-                            {referenciaVisual.rotulo} <Icone nome="linkExterno" />
-                          </ConsultaExterna>
-                          <small>{referenciaVisual.autor} · abre no navegador</small>
-                        </div>}
+                        {captura ? <CapturaDoPasso captura={capturasDosPassos[captura]} esquema={imagem} />
+                          : imagem && <EsquemaDoPasso esquema={imagem} />}
                         {como.includes('\n') ? <ol className="instrucoes-do-objetivo">
                           {como.split('\n').map((instrucao) => <li key={instrucao}>{instrucao}</li>)}
                         </ol> : <p>{como}</p>}
