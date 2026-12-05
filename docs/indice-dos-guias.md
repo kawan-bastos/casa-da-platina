@@ -10,6 +10,8 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 
 O guia inclui o jogo base, Hearts of Stone e Blood and Wine. No app, abra **The Witcher 3: Wild Hunt → Guia de Platina** e use o seletor de plataforma.
 
+O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões** e **perdíveis**. A dificuldade é uma referência editorial baseada na campanha exigida para a platina. O tempo usa o intervalo mais frequente informado para obter as 78 conquistas no Xbox Complete Edition / Remastered, como referência para a rota completa. [Estimativa de dificuldade, PlayStationTrophies](https://www.playstationtrophies.org/game/the-witcher-3-wild-hunt/guide/) · [Tempos informados pelos jogadores, TrueAchievements](https://www.trueachievements.com/game/The-Witcher-3-Wild-Hunt-Complete-Edition/completiontime)
+
 | Plataforma | Edições cobertas | Meta |
 | --- | --- | --- |
 | Steam | PC, Remastered | 78 conquistas. |

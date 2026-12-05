@@ -2,6 +2,20 @@
 
 Escreva para quem está abrindo o jogo pela primeira vez. A pessoa deve conseguir seguir o roteiro usando o aplicativo para descobrir a próxima ação, localizar quem ou o que procurar e confirmar o resultado. Use este padrão ao criar um guia ou planejar uma revisão. A adoção do padrão, por si só, não altera os guias já publicados.
 
+## Entrega de um jogo novo
+
+Complete as três áreas do aplicativo em todo guia novo.
+
+| Área | O que preencher |
+| --- | --- |
+| **Cartão na seção Guias de Platina do aplicativo** | Título, arte, plataformas cobertas, dificuldade na escala de 1 a 10, intervalo de tempo estimado e indicação de perdíveis. Informe se a estimativa é para a platina do jogo base ou para 100% com expansões. Registre as fontes e confira que os valores funcionam nos filtros do catálogo. |
+| **Página do jogo** | Mostre no cabeçalho todas as plataformas cobertas pelo guia. Em **Informações do jogo**, informe plataformas, gênero, modo, desenvolvedora, idioma e edição. Preencha **Sobre o jogo**, a galeria de capturas do jogo, **Sobre a platina**, **Conquistas Steam** e **Histórico de atualizações**. Use os componentes existentes na ficha de The Witcher 3 como referência. |
+| **Guia de Platina na página do jogo** | Prepare **Antes de começar**, o roteiro, as listas de conquistas e troféus, os checklists e as referências visuais e em vídeo deste padrão. |
+
+O padrão de cobertura é **Steam, Xbox e PlayStation**. Liste as edições cobertas em cada plataforma. Use Steam para PC no cabeçalho e no cartão. Ao preencher **Sobre a platina**, diferencie a platina do PlayStation do 100% com expansões e da conclusão de Steam e Xbox. Em **Conquistas Steam**, use a lista da edição coberta e os recursos existentes de acompanhamento. No histórico, mostre as atualizações da edição correspondente, com data e link para as notas.
+
+Use capturas representativas do próprio jogo na galeria da ficha e mídias instrutivas nos passos do roteiro. Confirme o idioma por edição e diferencie interface, legendas e voz quando a disponibilidade variar. Quando um campo ou uma seção depender de dados ainda indisponíveis, indique o que falta e registre a pendência na entrada do [índice dos guias](indice-dos-guias.md).
+
 ## Estrutura
 
 - **Antes de começar.** Abra o guia nesta seção. Explique a edição e as plataformas cobertas, o que vale para platina ou 100%, a dificuldade necessária e quando fazer saves manuais. Dê destaque ao aviso de spoilers, pois o roteiro antecipará escolhas e acontecimentos da história.
@@ -34,7 +48,7 @@ Guarde a fonte, autoria, edição e condições de uso de cada mídia. Use o lin
 1. **Leia os rascunhos do autor e o conteúdo existente.** Registre quais plataformas, edições e expansões estão cobertas. Se faltar um rascunho necessário para uma plataforma, avance nas partes independentes e indique qual material está faltando.
 2. **Confirme os requisitos.** Compare os nomes, objetivos e totais com os catálogos da plataforma. Confira os perdíveis, pontos de não retorno e diferenças de versão nas notas oficiais ou em demonstrações da edição relevante. Anote fonte, versão e data da consulta, especialmente quando fontes divergem.
 3. **Revise como iniciante.** Leia na ordem e verifique se cada passo responde onde ir, o que fazer e como conferir. Confira a posição dos avisos, as legendas, os links e o tempo de início dos vídeos.
-4. **Teste no aplicativo.** Confira a abertura do guia, os links do roteiro, a leitura e a navegação por teclado em janela estreita. Se houver seleção de plataforma, verifique que as marcações ficam separadas e reaparecem ao reabrir o app. Preserve identificadores usados por progresso já salvo.
+4. **Teste no aplicativo.** Confira o cartão no catálogo e seus filtros, os dados e as seções da ficha e a abertura do guia. Confira os links do roteiro, a leitura e a navegação por teclado em janela estreita. Se houver seleção de plataforma, verifique que as marcações ficam separadas e reaparecem ao reabrir o app. Preserve identificadores usados por progresso já salvo.
 5. **Registre o alcance da validação.** Diferencie o que foi conferido em fontes, demonstrado em vídeo, testado no aplicativo e jogado pessoalmente. Uma campanha completa pelo autor é opcional. Quando um detalhe importante continuar incerto, indique a etapa e a edição afetadas.
 
 ## Registro por jogo
