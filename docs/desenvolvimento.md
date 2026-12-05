@@ -3,7 +3,7 @@
 - [Preparar o ambiente](#pré-requisitos), [executar o aplicativo](#executar-em-desenvolvimento) e [gerar o instalador](#compilar-para-produção)
 - [Executar os testes](#executar-os-testes) e consultar [verificações das versões anteriores](verificacoes-de-versao.md)
 - [Progresso e recuperação](#progresso-e-recuperação), [integração Steam](#integração-steam-experimental) e [pacotes de conteúdo](#pacotes-de-conteúdo-para-contribuições-e-testes)
-- [Padrão editorial dos guias](padrao-dos-guias.md)
+- [Índice dos guias](indice-dos-guias.md) e [padrão editorial](padrao-dos-guias.md)
 
 ## Pré-requisitos
 
