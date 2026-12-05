@@ -44,6 +44,7 @@
     "windows": {
       "nsis": {
         "installMode": "currentUser",
+        "template": "instalador/modelo.nsi",
         "installerIcon": "icones/aplicativo.ico",
         "uninstallerIcon": "icones/aplicativo.ico",
         "headerImage": "instalador/cabecalho.bmp",
