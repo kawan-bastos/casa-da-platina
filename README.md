@@ -17,20 +17,20 @@ A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Ex
 
 </details>
 
-## O que dá para fazer na v0.10.0
+## O que dá para fazer na v0.11.0
 
-A **v0.10.0** usa menos CPU quando o app está recolhido na área de notificação. Com a platina de **The Witcher 3** iniciada, ative **Minimizar ao fechar** em **Configurações → Geral** e feche a janela pelo **×**. As conquistas continuam sendo acompanhadas enquanto você joga. Clique no ícone da Casa da Platina para reabrir a janela e conferir o progresso.
+A **v0.11.0** amplia o guia de **The Witcher 3** para Steam, Xbox e PlayStation. Na página do jogo, abra **Guia de Platina** e escolha **Plataforma do guia**. O roteiro cobre o jogo base, **Hearts of Stone** e **Blood and Wine**, com avisos de perdíveis e checklists.
 
 - **Encontrar jogos.** Veja os destaques no Início, navegue pelas fileiras do Catálogo e busque por título ou plataforma. As páginas dos jogos indicam quando há conquistas e guias disponíveis.
-- **Escolher uma platina.** Em **Guias de Platina**, compare dificuldade, tempo estimado e troféus perdíveis nos jogos com essas informações. O guia incluído de **The Witcher 3: Wild Hunt — Remastered** cobre a carta de Gwent de Zoltan Chivay no PC.
+- **Escolher uma platina.** Em **Guias de Platina**, compare dificuldade, tempo estimado e troféus perdíveis nos jogos com essas informações. No PlayStation, os troféus do jogo base dão a platina. As duas expansões completam os 100%.
 - **Acompanhar conquistas da Steam.** **The Witcher 3** é o primeiro jogo com rastreamento local. Escolha **Iniciar platina** na página do jogo para acompanhar em **Conquistas** e **Meu progresso** o que a Steam já registrou no computador.
-- **Retomar seu roteiro.** Marque itens do checklist, salve a etapa atual e volte a ela pelo Início ou por Meu progresso. O progresso fica no computador. Em **Configurações → Backup e recuperação**, você pode exportar e restaurar uma cópia.
+- **Retomar seu roteiro.** Marque checklists e salve a etapa atual. No Xbox e no PlayStation, marque também as conquistas ou os troféus no próprio guia. O progresso fica no computador e cada lista tem suas próprias marcações. Em **Configurações → Backup e recuperação**, você pode exportar e restaurar uma cópia.
 - **Ajustar o aplicativo.** Em **Geral**, escolha a página de abertura e decida se quer guardar o tamanho da janela e os filtros. Em **Desempenho**, ajuste os efeitos visuais, a rolagem automática do Catálogo e a qualidade das capas.
 - **Escolher quando atualizar.** Quando o serviço de atualizações estiver disponível, o sino avisa se há uma nova versão. Em **Configurações → Atualizações**, você pode verificar novamente e escolher quando baixar, instalar e reabrir o aplicativo.
 
 ## Disponibilidade
 
-A **v0.10.0** está disponível no código-fonte para testes no Windows. O instalador NSIS pode ser gerado localmente. O catálogo online usa os serviços configurados para a compilação. O guia incluído, os pacotes instalados, o progresso salvo e o rastreamento local da Steam funcionam offline. [Executar em desenvolvimento](docs/desenvolvimento.md#executar-em-desenvolvimento) · [Configurar os serviços para teste](docs/ux-v0.7.0.md#preparar-os-serviços-locais)
+A **v0.11.0** está disponível no código-fonte para testes no Windows. O instalador NSIS pode ser gerado localmente. O catálogo online usa os serviços configurados para a compilação. O guia incluído, os pacotes instalados, o progresso salvo e o rastreamento local da Steam funcionam offline. [Executar em desenvolvimento](docs/desenvolvimento.md#executar-em-desenvolvimento) · [Configurar os serviços para teste](docs/ux-v0.7.0.md#preparar-os-serviços-locais)
 
 O instalador público aguarda a configuração dos serviços HTTPS, incluindo o serviço de atualizações. As opções de Aparência e Acessibilidade e as abas de Mapas Interativos e Comunidade seguem em preparação. [Distribuição para Windows](docs/verificacoes-de-versao.md#preparar-a-distribuição-windows)
 
@@ -38,7 +38,7 @@ O instalador público aguarda a configuração dos serviços HTTPS, incluindo o 
 
 Encontrou um erro, quer revisar um guia ou tem uma sugestão? Abra uma issue. Se quiser trabalhar no código, use o [guia de desenvolvimento](docs/desenvolvimento.md#como-contribuir). Para sugerir guias ou mapas, inclua a edição, a plataforma e as fontes do conteúdo.
 
-[Verificação da v0.10.0](docs/verificacoes-de-versao.md#verificação-da-v0100) · [Conteúdo de terceiros](docs/conteudo-de-terceiros.md)
+[Verificação da v0.11.0](docs/verificacoes-de-versao.md#verificação-da-v0110) · [Conteúdo de terceiros](docs/conteudo-de-terceiros.md)
 
 ## Sobre o projeto
 

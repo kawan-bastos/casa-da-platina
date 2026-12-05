@@ -2,6 +2,46 @@
 
 Registro dos testes e ambientes usados em cada entrega. A revisão anterior da experiência está em [UX da v0.7.0](ux-v0.7.0.md).
 
+## Verificação da v0.11.0
+
+### Conteúdo e edições
+
+Os três rascunhos do mantenedor, revisados em 3 de dezembro de 2026, são a fonte do roteiro, das orientações por objetivo e dos checklists. A adaptação inclui 13 capítulos de roteiro e 17 checklists com 158 itens. As orientações iguais usam o mesmo texto. A lista efetiva de cada plataforma fornece o nome, o grupo e, quando aplicável, o Gamerscore ou o grau do troféu.
+
+| Plataforma e lista suportada | Jogo base | Hearts of Stone | Blood and Wine | Meta |
+| --- | ---: | ---: | ---: | --- |
+| Steam no PC, Remastered, AppID 292030 | 52 | 13 | 13 | Todas as 78 conquistas |
+| Xbox One Complete Edition / GOTY e Xbox Series X\|S Remastered da mesma edição | 52 · 1.000 G | 13 · 500 G | 13 · 500 G | 78 conquistas · 2.000 G |
+| PS4 Complete Edition / GOTY | 53 | 13 | 13 | 52 troféus base rendem a platina (53º). As duas expansões levam a 79 |
+| PS5 nativo, lista atualizada pela Remastered | 53 | 13 | 13 | 52 troféus base rendem a platina (53º). As duas expansões levam a 79 |
+
+- Em 4 de dezembro de 2026, os títulos em pt-BR foram comparados item por item com os catálogos de Steam, Xbox Complete Edition, PS4 Complete Edition e PS5. A comparação também conferiu o Gamerscore de cada conquista no Xbox. As 78 chaves do AppID 292030 foram comparadas com o catálogo Steam embarcado. [Steam](https://steamcommunity.com/profiles/76561197970379741/achievements/292030) · [Steam em pt-BR](https://www.exophase.com/game/the-witcher-3-wild-hunt-steam/achievements/pt-BR/) · [Xbox em pt-BR](https://www.exophase.com/game/the-witcher-3-wild-hunt-complete-edition-xbox-one/achievements/pt-BR/) · [PS4 Complete Edition em pt-BR](https://www.exophase.com/game/the-witcher-3-wild-hunt-complete-edition-ps4/trophies/pt-BR/) · [PS5 em pt-BR](https://www.exophase.com/game/the-witcher-3-wild-hunt-psn/trophies/pt-BR/)
+- Em Xbox original, a lista separa **Mandou ver** em **Atualização de título** (50 G) e mostra **Hearts of Stone** com 12 conquistas (450 G). No roteiro da Complete Edition, essa conquista aparece uma vez junto de **Hearts of Stone**, que soma 13 e 500 G. O mesmo Gamerscore final corresponde a listas de produto distintas. [Xbox original e agrupamento](https://www.trueachievements.com/game/The-Witcher-3-Wild-Hunt/dlc) · [Xbox Complete Edition / Remastered](https://xct.live/game/530462567/the-witcher-3-wild-hunt-remastered)
+- A atualização Remastered preserva desbloqueios da lista correspondente. A versão nativa de PS5 usa uma lista própria em relação à de PS4, inclusive quando se transfere o save. O FAQ também diferencia as expansões incorporadas por atualização no PC e consoles atuais dos downloads gratuitos em PS4 e Xbox One. Saves modificados em consoles desativam troféus e conquistas. [FAQ Remastered](https://support.cdprojektred.com/en/witcher-3/playstation/sp-technical/issue/2999/the-witcher-3-wild-hunt-remastered-faq) · [Listas PS4 e PS5](https://support.cdprojektred.com/en/witcher-3/playstation/gameplay/issue/2078/my-trophies-didnt-transfer-to-the-next-gen-update) · [FAQ das expansões](https://support.cdprojektred.com/en/witcher-3/xbox/sp-technical/issue/2998/hearts-of-stone-and-blood-and-wine-now-included-in-the-base-game-faq) · [Modificações em consoles](https://support.cdprojektred.com/pt-br/witcher-3/playstation/gameplay/issue/3001/compatibilidade-entre-plataformas-para-modificacoes-como-funciona)
+- O patch 5.02 confirma a recuperação da carta de Zoltan ao pé da Árvore do Enforcado em Velen nas versões Remastered cobertas. Para **Geralt e Cia.** e **Mandou ver**, a rota recomenda vencer a rodada que cumpre a condição e também a partida para acomodar a descrição brasileira. Para **Apostar tudo**, use as três cartas de herói na mesma rodada e vença a partida. **Demônio do Poço** fica como item extra de segurança em contratos, pois deixou de ser requisito de **Geralt: bruxo profissional** no patch 1.07. [Notas do patch 5.02](https://www.thewitcher.com/br/pt-br/news/52181/o-patch-5-02-de-the-witcher-3-wild-hunt-remastered-ja-esta-disponivel) · [Requisitos em inglês](https://witcher.fandom.com/wiki/The_Witcher_3_achievements) · [Contratos do jogo base](https://witcher.fandom.com/wiki/Geralt:_The_Professional)
+- Os avisos críticos foram comparados com os rascunhos, os critérios dos catálogos e as referências de rota. O material de terceiros permanece acessível pelos links, incluindo o checklist por carta de Gwent. As oito memórias do mundo pintado estão em ordem de coleta no checklist. [Cadeias e perdíveis do jogo base](https://www.xboxachievements.com/game/the-witcher-3-wild-hunt-goty-edition/guide/) · [Mundo pintado](https://www.neoseeker.com/the-witcher-3-hearts-of-stone/Scenes_From_a_Marriage) · [Rotas de troféus das duas expansões](https://www.keengamer.com/articles/guides/the-witcher-3-remastered-all-trophies-list-and-achievement-guide/) · [Checklist externo de Gwent](https://gwentcards.github.io/)
+
+### Armazenamento e resultados
+
+| Verificação | Resultado |
+| --- | --- |
+| Compilação web | `pnpm.cmd compilar` passou com TypeScript e Vite. |
+| Testes Node.js | 60 passaram, incluindo os cinco novos testes de catálogos, IDs Steam, vínculos, avisos, preferência e dados legados. Os testes dos serviços locais precisam de acesso ao loopback. |
+| Edge em perfil isolado | A tecla de seta trocou a plataforma no seletor nativo e o foco permaneceu no campo. Links abriram o checklist e moveram o foco. Os avisos vieram antes dos passos nos capítulos inspecionados. Foram exercitados Steam, Xbox, PS5 e PS4 com respostas simuladas da interface nativa, inclusive desbloqueios Steam e uma marcação antiga de Gwent. Encerrar e reabrir o navegador recuperou preferências e marcações do ensaio. |
+| WebView2 e SQLite | O frontend compilado da v0.11.0 rodou no executável nativo de teste já existente, com perfil WebView2 separado. Os comandos Tauri gravaram marcações Xbox e PS4 em chaves separadas. Ao reiniciar o processo, a interface abriu em PlayStation/PS4 e as duas marcações foram recuperadas do SQLite. O PS5 continuou vazio. |
+| Compilação nativa | `pnpm.cmd tauri build --no-bundle -- --locked` parou em `cargo metadata` porque o Cargo estava indisponível. A suíte Rust e a geração do instalador desta versão ficaram pendentes. |
+
+O app guarda a plataforma e a edição PlayStation nas preferências locais do WebView2. Etapas, checklists, modo de spoilers e marcações manuais usam o SQLite e entram no backup de progresso. O guia Steam usa a chave antiga `guia-casa-the-witcher-3-remastered-steam-292030`, incluindo os itens e a etapa da carta de Zoltan. A aba **Conquistas** continua dedicada ao rastreamento Steam. O seletor altera o **Guia de Platina**. O acompanhamento manual de console é consultado nessa aba do guia.
+
+Ficam pendentes uma jogada integral em cada edição, a conferência de desbloqueios com contas reais Steam, Xbox e PSN e a repetição do teste com um instalador nativo v0.11.0. A conferência de nomes e totais corresponde às listas da tabela. O checklist de Gwent cobre eventos e cartas de risco, com uma referência externa para a coleção completa.
+
+### Repetir o teste do guia
+
+1. Execute `pnpm.cmd tauri dev` e abra **The Witcher 3 → Guia de Platina**. Em um perfil novo, confira Steam, 78 conquistas e as duas expansões.
+2. Em **Roteiro sugerido**, abra **Novigrad e Oxenfurt**, **Preparação para Ilha das Névoas** e os capítulos das expansões. Confira se os avisos aparecem antes das ações. Abra um link do roteiro ou de uma conquista e confira se o foco chega ao destino.
+3. Com a Steam acompanhando o AppID 292030, confira um desbloqueio registrado no guia. Use Tab e as setas para selecionar Xbox. Marque uma conquista, um item de checklist e uma etapa. Em PlayStation, marque um troféu no PS5 e verifique que o PS4 mantém suas próprias marcações, e vice-versa.
+4. Feche o app por **Configurações → Geral → Sair do aplicativo** e abra novamente. Confira a plataforma e a edição escolhidas por último. Volte às demais listas e confirme as marcações e a etapa salva. Em uma migração da v0.10.0, confira também o checklist de Zoltan e os desbloqueios locais na Steam.
+
 ## Verificação da v0.10.0
 
 ### Diagnóstico e correção

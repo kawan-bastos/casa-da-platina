@@ -10,6 +10,9 @@
 - [x] `v0.6.0` — Backup e recuperação, atualizações seguras e gerenciamento de armazenamento.
 - [x] `v0.7.0` — Entrega local da nova experiência no Windows, com Início, navegação pelo catálogo online, comparação de platinas, guia piloto de **The Witcher 3** e preferências de janela e desempenho. [Escopo e critérios da v0.7.0](ux-v0.7.0.md#catálogo-automático-e-jornada-da-v070)
 - [x] `v0.8.0` — Rastreamento local de conquistas Steam em **The Witcher 3**, ativado por **Iniciar platina**. [Implementação e verificações](verificacoes-de-versao.md#verificação-da-v080)
+- [x] `v0.9.0` — Atualizações para Windows com verificação, download e instalação pelo aplicativo. [Verificações](verificacoes-de-versao.md#verificação-da-v090)
+- [x] `v0.10.0` — Pausa da renderização ao recolher o aplicativo para a área de notificação. [Medição e verificações](verificacoes-de-versao.md#verificação-da-v0100)
+- [x] `v0.11.0` — Guias de **The Witcher 3** para Steam, Xbox e PlayStation com jogo base, **Hearts of Stone**, **Blood and Wine** e progresso por lista. [Escopo e verificações](verificacoes-de-versao.md#verificação-da-v0110)
 
 ## Distribuição no Windows
 
@@ -17,7 +20,7 @@
 
 ## Próximas versões
 
-O escopo das próximas versões será definido conforme os testes, o uso do aplicativo e as prioridades do projeto. Versões como `v0.9.0`, `v0.10.0`, `v0.11.0` e `v0.12.0` ficam em aberto para novas entregas antes da primeira versão estável. Entre as possibilidades estão ampliar os guias e mapas, melhorar os fluxos existentes e facilitar a revisão e a publicação de conteúdo. Um beta público poderá ser aberto conforme a maturidade do aplicativo.
+O escopo da `v0.12.0` e das entregas seguintes será definido conforme os testes, o uso do aplicativo e as prioridades do projeto. Entre as possibilidades estão ampliar os guias e mapas, melhorar os fluxos existentes e facilitar a revisão e a publicação de conteúdo. Um beta público poderá ser aberto conforme a maturidade do aplicativo.
 
 - [ ] `v1.0.0` — Primeira versão estável para Windows, com o catálogo online e os principais fluxos verificados em uma instalação limpa.
 
