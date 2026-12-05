@@ -2,6 +2,8 @@
 
 Escreva para quem está abrindo o jogo pela primeira vez. A pessoa deve conseguir seguir o roteiro usando o aplicativo para descobrir a próxima ação, localizar quem ou o que procurar e confirmar o resultado. Use este padrão ao criar um guia ou planejar uma revisão. A adoção do padrão, por si só, não altera os guias já publicados.
 
+Use The Witcher 3 como referência do produto. O [padrão de interface](interface-dos-guias.md) lista os componentes a reutilizar e os pontos a comparar na ficha, nas conquistas e no roteiro.
+
 ## Entrega de um jogo novo
 
 Complete as três áreas do aplicativo em todo guia novo.
@@ -9,7 +11,7 @@ Complete as três áreas do aplicativo em todo guia novo.
 | Área | O que preencher |
 | --- | --- |
 | **Cartão na seção Guias de Platina do aplicativo** | Título, arte, plataformas cobertas, dificuldade na escala de 1 a 10, intervalo de tempo estimado e indicação de perdíveis. Informe se a estimativa é para a platina do jogo base ou para 100% com expansões. Registre as fontes e confira que os valores funcionam nos filtros do catálogo. |
-| **Página do jogo** | Mostre no cabeçalho todas as plataformas cobertas pelo guia. Em **Informações do jogo**, informe plataformas, gênero, modo, desenvolvedora, idioma e edição. Preencha **Sobre o jogo**, a galeria de capturas do jogo, **Sobre a platina**, **Conquistas Steam** e **Histórico de atualizações**. Use os componentes existentes na ficha de The Witcher 3 como referência. |
+| **Página do jogo** | Mostre no cabeçalho todas as plataformas cobertas pelo guia. Em **Informações do jogo**, informe plataformas, gênero, modo, desenvolvedora, idioma e edição. Preencha **Sobre o jogo**, a galeria de capturas do jogo, **Sobre a platina**, **Conquistas Steam** e **Histórico de atualizações**. Use os componentes do [padrão de interface](interface-dos-guias.md). |
 | **Guia de Platina na página do jogo** | Prepare **Antes de começar**, o roteiro, as listas de conquistas e troféus, os checklists e as referências visuais e em vídeo deste padrão. |
 
 O padrão de cobertura é **Steam, Xbox e PlayStation**. Liste as edições cobertas em cada plataforma. Use Steam para PC no cabeçalho e no cartão. Ao preencher **Sobre a platina**, diferencie a platina do PlayStation do 100% com expansões e da conclusão de Steam e Xbox. Em **Conquistas Steam**, use a lista da edição coberta e os recursos existentes de acompanhamento. No histórico, mostre as atualizações da edição correspondente, com data e link para as notas.
