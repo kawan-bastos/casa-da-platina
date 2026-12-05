@@ -2,7 +2,7 @@
   "versao_esquema": 2,
   "manifesto": {
     "identificador": "guia-casa-the-witcher-3-remastered",
-    "versao_pacote": "1.0.0",
+    "versao_pacote": "2.0.0",
     "fonte": {
       "nome": "Casa da Platina",
       "autoria": "Casa da Platina",
@@ -16,7 +16,7 @@
   "jogo": {
     "identificador": "guia-casa-the-witcher-3-remastered-steam-292030",
     "titulo": "The Witcher 3: Wild Hunt — Remastered",
-    "descricao": "Primeira seção do guia. Confira a carta de Gwent de Zoltan Chivay em Velen.",
+    "descricao": "Guia de conquistas e troféus com roteiro para o jogo base, Hearts of Stone e Blood and Wine.",
     "plataformas": ["PC (Windows)"],
     "id_aplicativo_steam": 292030
   },
