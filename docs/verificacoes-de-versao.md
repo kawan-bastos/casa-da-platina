@@ -29,15 +29,38 @@ Os três rascunhos do mantenedor, revisados em 3 de dezembro de 2026, são a fon
 | Testes Node.js | 60 passaram, incluindo os cinco novos testes de catálogos, IDs Steam, vínculos, avisos, preferência e dados legados. Os testes dos serviços locais precisam de acesso ao loopback. |
 | Edge em perfil isolado | A tecla de seta trocou a plataforma no seletor nativo e o foco permaneceu no campo. Links abriram o checklist e moveram o foco. Os avisos vieram antes dos passos nos capítulos inspecionados. Foram exercitados Steam, Xbox, PS5 e PS4 com respostas simuladas da interface nativa, inclusive desbloqueios Steam e uma marcação antiga de Gwent. Encerrar e reabrir o navegador recuperou preferências e marcações do ensaio. |
 | WebView2 e SQLite | O frontend compilado da v0.11.0 rodou no executável nativo de teste já existente, com perfil WebView2 separado. Os comandos Tauri gravaram marcações Xbox e PS4 em chaves separadas. Ao reiniciar o processo, a interface abriu em PlayStation/PS4 e as duas marcações foram recuperadas do SQLite. O PS5 continuou vazio. |
-| Compilação nativa | `pnpm.cmd tauri build --no-bundle -- --locked` parou em `cargo metadata` porque o Cargo estava indisponível. A suíte Rust e a geração do instalador desta versão ficaram pendentes. |
+| Testes Rust | A formatação passou. A suíte em release com `--locked` aprovou 77 testes, com zero falhas. Os dois testes marcados como ignorados são auxiliares chamados como subprocessos pelos testes de interrupção. |
 
 O app guarda a plataforma e a edição PlayStation nas preferências locais do WebView2. Etapas, checklists, modo de spoilers e marcações manuais usam o SQLite e entram no backup de progresso. O guia Steam usa a chave antiga `guia-casa-the-witcher-3-remastered-steam-292030`, incluindo os itens e a etapa da carta de Zoltan. A aba **Conquistas** continua dedicada ao rastreamento Steam. O seletor altera o **Guia de Platina**. O acompanhamento manual de console é consultado nessa aba do guia.
 
-Ficam pendentes uma jogada integral em cada edição, a conferência de desbloqueios com contas reais Steam, Xbox e PSN e a repetição do teste com um instalador nativo v0.11.0. A conferência de nomes e totais corresponde às listas da tabela. O checklist de Gwent cobre eventos e cartas de risco, com uma referência externa para a coleção completa.
+### Ambiente e instalador Windows
+
+Em 4 de dezembro de 2026, o Rust e o Cargo 1.100.1 foram instalados no perfil Windows via rustup, com a cadeia `stable-x86_64-pc-windows-msvc` e o componente `rustfmt`. A compilação usou o Visual Studio Community 2026 (18.10.3) e o SDK do Windows 10.0.26100.0 já presentes. [Instalação do Rust](https://rust-lang.org/tools/install/) · [Pré-requisitos do Tauri](https://v2.tauri.app/start/prerequisites/#windows)
+
+```powershell
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo test --manifest-path src-tauri/Cargo.toml --release --locked
+pnpm.cmd tauri build -- --locked
+```
+
+O instalador padrão `src-tauri/target/release/bundle/nsis/Casa da Platina_0.11.0_x64-setup.exe` foi gerado para Windows x64. O 7-Zip 26.00 verificou a integridade dos nove arquivos do pacote. O instalador tem 4.440.965 bytes, versão de produto 0.11.0 e SHA-256 `3F5A7AC583616D626A26DDE9A21F35C6A34A3E305070653EF5978C3B6F7DC872`.
+
+### Validação no app instalado
+
+O ensaio usou um segundo instalador NSIS x64, gerado do mesmo código e com a mesma versão 0.11.0. Uma configuração passada por `--config` alterou somente `identifier` e `productName` para isolar o registro, o SQLite e o perfil WebView2 da edição padrão em uso. A instalação silenciosa terminou com código zero, e tanto o registro do Windows como o executável instalado informaram 0.11.0. A interface foi exercitada no executável instalado com WebView2 158.0.4370.45, sem substituir os arquivos embarcados.
+
+| Cenário no app instalado | Resultado |
+| --- | --- |
+| Primeira abertura | O guia abriu em Steam, com 0 de 78 conquistas e SQLite inicializado. |
+| Steam e dados legados | Com um banco de teste contendo a etapa e a marcação antigas de Zoltan e um cache Steam fictício do AppID 292030, o app retomou o checklist e mostrou **Colecionador de cartas** como desbloqueada na Steam. O vínculo da conquista abriu o checklist e transferiu o foco. |
+| Troca e isolamento | A tecla de seta selecionou Xbox e manteve o foco no seletor. A conquista e a marcação de Gwent da Steam ficaram restritas ao guia Steam. Foram marcadas **Viciado em compras** no Xbox, **Davi e Golyat** no PS5 e **Brincando de casinha** no PS4. No Xbox, também foram salvos um item de Gwent e a etapa de casamento e leilão de Hearts of Stone. |
+| Reinício e integridade | Depois de sair por **Configurações → Geral → Sair do aplicativo**, o app instalado recuperou PlayStation/PS4 como última escolha. Ao alternar, cada lista recuperou suas próprias marcações. O SQLite passou em `PRAGMA integrity_check` e a consulta direta confirmou as chaves distintas e o desbloqueio Steam gravado para o AppID 292030. |
+
+Ficam pendentes uma jogada integral em cada edição e a conferência de desbloqueios com contas reais Steam, Xbox e PSN. A compatibilidade com o progresso antigo foi exercitada com dados de teste no formato salvo pela versão anterior. A conferência de nomes e totais corresponde às listas da tabela. O checklist de Gwent cobre eventos e cartas de risco, com uma referência externa para a coleção completa.
 
 ### Repetir o teste do guia
 
-1. Execute `pnpm.cmd tauri dev` e abra **The Witcher 3 → Guia de Platina**. Em um perfil novo, confira Steam, 78 conquistas e as duas expansões.
+1. Instale a compilação de teste em um perfil Windows separado ou gere um instalador com sobrescritas de `identifier` e `productName` por `--config`. Abra **The Witcher 3 → Guia de Platina**. Em um perfil novo, confira Steam, 78 conquistas e as duas expansões.
 2. Em **Roteiro sugerido**, abra **Novigrad e Oxenfurt**, **Preparação para Ilha das Névoas** e os capítulos das expansões. Confira se os avisos aparecem antes das ações. Abra um link do roteiro ou de uma conquista e confira se o foco chega ao destino.
 3. Com a Steam acompanhando o AppID 292030, confira um desbloqueio registrado no guia. Use Tab e as setas para selecionar Xbox. Marque uma conquista, um item de checklist e uma etapa. Em PlayStation, marque um troféu no PS5 e verifique que o PS4 mantém suas próprias marcações, e vice-versa.
 4. Feche o app por **Configurações → Geral → Sair do aplicativo** e abra novamente. Confira a plataforma e a edição escolhidas por último. Volte às demais listas e confirme as marcações e a etapa salva. Em uma migração da v0.10.0, confira também o checklist de Zoltan e os desbloqueios locais na Steam.
