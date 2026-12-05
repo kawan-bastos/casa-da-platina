@@ -11,6 +11,7 @@ import {
   nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
 import { Icone } from './inicio';
+import { capturasDosPassos } from './imagens-do-witcher';
 import { focarNoGuia, idDaParte, IndiceDoGuia, LinkDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import type { ListaDeVerificacao } from './pacotes';
 import { SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
@@ -62,6 +63,33 @@ function ConsultaExterna({ endereco, children }: { endereco: string; children: R
     <a className="ligacao-inicio" href={endereco} target="_blank" rel="noopener noreferrer" onClick={abrir} onAuxClick={abrir}>{children}</a>
     {erro && <p role="alert">Não foi possível abrir a referência no navegador.</p>}
   </>;
+}
+
+function CapturaDoPasso({ captura }: { captura: (typeof capturasDosPassos)[keyof typeof capturasDosPassos] }) {
+  const dialogo = useRef<HTMLDialogElement>(null);
+  const titulo = useId();
+  const { url, descricao, legenda, credito, fonte, largura, altura } = captura;
+  return (
+    <figure className="imagem-do-passo captura-do-passo">
+      <button className="ampliar-captura-do-passo" type="button" aria-haspopup="dialog" aria-label={`Ampliar captura. ${descricao}`}
+        onClick={() => dialogo.current?.showModal()}>
+        <img src={url} alt="" width={largura} height={altura} loading="lazy" decoding="async" />
+        <span><Icone nome="ampliar" /> Ampliar captura</span>
+      </button>
+      <figcaption>
+        {legenda}
+        <small><ConsultaExterna endereco={fonte}>{credito}</ConsultaExterna></small>
+      </figcaption>
+      <dialog className="confirmacao captura-ampliada-do-passo" ref={dialogo} aria-labelledby={titulo}>
+        <h2 id={titulo}>Captura do jogo</h2>
+        <img src={url} alt={descricao} loading="lazy" decoding="async" />
+        <p>{legenda}</p>
+        <form className="acoes-confirmacao" method="dialog">
+          <button className="botao botao-secundario" type="submit" autoFocus>Fechar captura</button>
+        </form>
+      </dialog>
+    </figure>
+  );
 }
 
 function AjudaDoCapitulo({ consulta }: { consulta: (typeof capitulosDoWitcher)[string]['consulta'] }) {
@@ -353,7 +381,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               </figure>
 
               <ol className="passos-do-capitulo">
-                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem }) => (
+                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, referenciaVisual }) => (
                   <li key={titulo}>
                     <details className="passo-do-capitulo">
                       <summary>
@@ -365,11 +393,18 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                       </summary>
                       <div className="corpo-do-passo">
                         {antes && <AvisoDoGuia titulo="Antes de avançar">{antes}</AvisoDoGuia>}
+                        {captura && <CapturaDoPasso captura={capturasDosPassos[captura]} />}
                         {imagem && <figure className="imagem-do-passo">
                           <img src={`${import.meta.env.BASE_URL}guias/${imagem.arquivo}`} alt={imagem.descricao}
                             width={640} height={280} loading="lazy" />
                           <figcaption>{imagem.legenda}</figcaption>
                         </figure>}
+                        {referenciaVisual && <div className="referencia-visual-do-passo">
+                          <ConsultaExterna endereco={referenciaVisual.url}>
+                            {referenciaVisual.rotulo} <Icone nome="linkExterno" />
+                          </ConsultaExterna>
+                          <small>{referenciaVisual.autor} · abre no navegador</small>
+                        </div>}
                         {como.includes('\n') ? <ol className="instrucoes-do-objetivo">
                           {como.split('\n').map((instrucao) => <li key={instrucao}>{instrucao}</li>)}
                         </ol> : <p>{como}</p>}

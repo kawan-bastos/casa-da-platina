@@ -1,3 +1,5 @@
+import type { capturasDosPassos } from './imagens-do-witcher';
+
 type PassoDoCapitulo = {
   titulo: string;
   onde: string;
@@ -7,6 +9,8 @@ type PassoDoCapitulo = {
   conquista?: string;
   checklist?: string;
   imagem?: { arquivo: string; descricao: string; legenda: string };
+  captura?: keyof typeof capturasDosPassos;
+  referenciaVisual?: { url: string; rotulo: string; autor: string };
 };
 
 type CapituloDoWitcher = {
@@ -67,6 +71,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Prepare um jeito de recuperar vida',
+        captura: 'inventario',
         onde: 'Inventário e menu de alquimia',
         como: [
           'Abra o inventário, selecione comida e atribua-a a um atalho de consumível.',
@@ -93,6 +98,11 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Compre as cinco cartas de Elsa',
+        referenciaVisual: {
+          url: 'https://witcher.fandom.com/wiki/Elsa',
+          rotulo: 'Ver a imagem de Elsa',
+          autor: 'Witcher Wiki',
+        },
         onde: 'Elsa, atrás do balcão da taverna',
         imagem: imagemDaTaverna,
         como: [
@@ -105,6 +115,11 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Vença Aldert Geert na partida de Gwent',
+        referenciaVisual: {
+          url: 'https://witcher.fandom.com/wiki/Aldert_Geert',
+          rotulo: 'Ver a imagem de Aldert Geert',
+          autor: 'Witcher Wiki',
+        },
         onde: 'Aldert é o estudioso sentado a uma mesa no salão da taverna',
         imagem: imagemDaTaverna,
         antes: 'Faça outro save manual antes de falar com Aldert, especialmente se já fez as compras. Se perder, fale com ele de novo enquanto ainda estiver na taverna ou carregue esse save.',
@@ -117,6 +132,11 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Confirme que Zoltan Chivay entrou na coleção',
+        referenciaVisual: {
+          url: 'https://witcher.fandom.com/wiki/Zoltan_Chivay_(gwent_card)',
+          rotulo: 'Ver a arte da carta de Zoltan Chivay',
+          autor: 'Witcher Wiki',
+        },
         onde: 'Menu de pausa → Baralho de Gwent → Reinos do Norte',
         imagem: {
           arquivo: 'pomar-branco-zoltan.svg',
@@ -133,7 +153,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         checklist: 'carta-de-zoltan',
       },
       { titulo: 'Aprenda a usar os Locais de Poder', onde: 'Pedras altas marcadas entre os pontos de interesse do mapa', como: 'Interaja segurando o botão até Geralt absorver o poder. Ative os bônus dos cinco sinais antes que o primeiro expire: Aard, Axii, Igni, Quen e Yrden. Pomar Branco tem seis pedras porque um sinal se repete. Se estiver difícil chegar a todas, descubra as placas de viagem primeiro e repita o trajeto com calma.', conquista: 'power-overwhelming' },
-      { titulo: 'Resolva o contrato do poço e a caçada ao grifo', onde: 'Quadro de avisos da vila e marcadores da missão principal', como: 'Leia o aviso do Demônio do Poço e siga a investigação com os sentidos de bruxo. Para o grifo, siga o diário até falar com a herbalista e encontre o caçador que mostra a área de ataque. Conclua a caçada antes de voltar à taverna. Se usar sinais ou óleo no poço, faça O que é justo, é justo mais tarde com outros contratos.', conquista: 'even-odds' },
+      { titulo: 'Resolva o contrato do poço e a caçada ao grifo', captura: 'grifo', onde: 'Quadro de avisos da vila e marcadores da missão principal', como: 'Leia o aviso do Demônio do Poço e siga a investigação com os sentidos de bruxo. Para o grifo, siga o diário até falar com a herbalista e encontre o caçador que mostra a área de ataque. Conclua a caçada antes de voltar à taverna. Se usar sinais ou óleo no poço, faça O que é justo, é justo mais tarde com outros contratos.', conquista: 'even-odds' },
       { titulo: 'Desafie o nobre em Vizima', onde: 'Pátio do palácio, depois de avançar com Yennefer', como: 'Yennefer é a feiticeira que procura Geralt no fim do prólogo. Quando puder circular no palácio, procure o nobre sentado no pátio e escolha jogar Gwent. A vitória dá uma carta de líder de Foltest. Se o baralho ainda estiver fraco, anote a partida e volte depois.', conferir: 'Confira a carta no baralho de Reinos do Norte. Se tiver o livro de Gwent, use as contagens dele para encontrar regiões pendentes.', checklist: 'gwent-risco' },
     ],
     consulta: { rotulo: 'Ver Aldert, Elsa e Bram no guia ilustrado', autor: 'Prima Games · em inglês', url: 'https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/the-gwentlefolk-of-the-northern-realms/the-gwentlefolk-of-white-orchard' },
@@ -144,6 +164,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     passos: [
       {
         titulo: 'Encontre o Barão Sanguinário',
+        captura: 'barao',
         onde: 'Fortaleza do Poleiro do Corvo',
         como: [
           'No Diário, ative Bloody Baron e siga o marcador até a fortaleza do Poleiro do Corvo. Atravesse o pátio em direção à residência indicada.',
@@ -329,6 +350,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Siga Sven no contrato do espírito',
+        captura: 'leshen',
         onde: 'In the Heart of the Woods, aldeia de Fayrlund',
         antes: 'Salve antes de escolher entre Sven e Harald. Para Espírito do bosque, siga a investigação de Sven.',
         como: [
@@ -510,6 +532,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
     passos: [
       {
         titulo: 'Aceite o contrato que inicia a expansão',
+        captura: 'sapo',
         onde: 'Quadro de avisos próximo à Estalagem dos Sete Gatos',
         como: [
           'Procure o aviso de Evil’s Soft First Touches perto da Estalagem dos Sete Gatos e acompanhe a missão da expansão.',
@@ -520,6 +543,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Resolva todas as atividades do casamento',
+        captura: 'shani',
         imagem: {
           arquivo: 'hos-inicio-esquema.svg',
           descricao: 'Entrada — faça um save. Pátio, celeiro e piso de cima — confira as atividades. Fale com Gaunter depois das dez atividades.',
@@ -692,6 +716,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Crie outro save antes de falar com a menina dos fósforos',
+        captura: 'contos',
         imagem: {
           arquivo: 'baw-finais-esquema.svg',
           descricao: 'Save antes de falar com a menina. Com a fita. O último grande herói. Recarregue: sem a fita. Freguês do xadrez.',

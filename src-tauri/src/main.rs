@@ -198,22 +198,32 @@ async fn ler_atualizacoes_steam(id_aplicativo: u32) -> Result<Vec<AtualizacaoSte
 #[tauri::command]
 fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
     let url = url::Url::parse(endereco).map_err(|_| "Endereço do guia inválido.")?;
+    let fonte_permitida = match url.host_str() {
+        Some(
+            "www.powerpyx.com"
+            | "www.playstationtrophies.org"
+            | "www.thewitcher.com"
+            | "primagames.com"
+            | "daynglsgameguides.com"
+            | "www.neoseeker.com"
+            | "www.gamepressure.com"
+            | "www.exophase.com"
+            | "gwentcards.github.io"
+            | "cdn-l-thewitcher.cdprojektred.com",
+        ) => true,
+        Some("commons.wikimedia.org") => url.path().starts_with("/wiki/File:"),
+        Some("witcher.fandom.com") => matches!(
+            url.path(),
+            "/wiki/Elsa" | "/wiki/Aldert_Geert" | "/wiki/Zoltan_Chivay_(gwent_card)"
+        ),
+        Some("store.steampowered.com") => {
+            url.path() == "/app/292030/"
+                || url.path() == "/app/378648/The_Witcher_3_Wild_Hunt__Blood_and_Wine/"
+        }
+        _ => false,
+    };
     if url.scheme() != "https"
-        || !matches!(
-            url.host_str(),
-            Some(
-                "www.powerpyx.com"
-                    | "www.playstationtrophies.org"
-                    | "www.thewitcher.com"
-                    | "primagames.com"
-                    | "daynglsgameguides.com"
-                    | "www.neoseeker.com"
-                    | "www.gamepressure.com"
-                    | "www.exophase.com"
-                    | "gwentcards.github.io"
-                    | "cdn-l-thewitcher.cdprojektred.com"
-            )
-        )
+        || !fonte_permitida
         || !url.username().is_empty()
         || url.password().is_some()
         || url.port().is_some()

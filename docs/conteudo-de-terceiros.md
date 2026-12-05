@@ -14,6 +14,19 @@ A capa, o destaque panorâmico e as três capturas de **The Witcher 3: Wild Hunt
 
 O projeto não é afiliado à Valve, Steam, CD PROJEKT RED ou às demais desenvolvedoras citadas. Nomes, marcas e recursos de terceiros pertencem aos respectivos titulares. Links, vídeos, imagens, mapas e dados externos são tratados segundo suas respectivas condições de uso. Código público de terceiros não implica autorização sobre todos os recursos nele incluídos.
 
+### Capturas nos passos do roteiro de The Witcher 3
+
+As referências do grifo e do leshen reutilizam as capturas Remastered acima. As novas imagens ficam em [public/guias](../public/guias/) e aparecem no passo correspondente, com crédito. O guia mantém links para as imagens de Elsa, Aldert e da carta de Zoltan na Witcher Wiki.
+
+| Arquivo | Autoria, licença e origem |
+| --- | --- |
+| `captura-inventario.jpg` | Bandai Namco Europe, CC BY 3.0. Versão de 960 px fornecida pelo [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Witcher_3_Wild_Hunt_-_Inventory.jpg). |
+| `captura-barao.jpg` | Bandai Namco Europe, CC BY 3.0. Arquivo do [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Witcher_3_Wild_Hunt_-_Bloody_Baron.jpg). |
+| `captura-principe-sapo.jpg` e `captura-shani-casamento.jpg` | Bandai Namco Europe, CC BY 3.0. Quadros extraídos em 0:58 e 1:37, respectivamente, do [trailer de Hearts of Stone](https://commons.wikimedia.org/wiki/File:The_Witcher_3_Wild_Hunt_-_Hearts_of_Stone_unveiled_(Video_trailer_English).webm) e redimensionados para 1280 × 720. |
+| `captura-mundo-dos-contos.jpg` | CD PROJEKT RED, material da galeria oficial de Blood and Wine. [JPEG original na Steam](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/378648/ss_b1fd8e52e6134eb6ad89f4e0374b469b34ba8fb5.1920x1080.jpg) · [Página da expansão](https://store.steampowered.com/app/378648/The_Witcher_3_Wild_Hunt__Blood_and_Wine/). |
+
+Os quadros de trailer mantêm a licença [Creative Commons Atribuição 3.0](https://creativecommons.org/licenses/by/3.0/). As demais imagens mantêm os créditos da galeria da Steam.
+
 ## Mapa piloto de The Witcher 3
 
 **Situação em 30 de novembro de 2026.** O mapa de **The Witcher 3: Wild Hunt** fica pendente. As fontes consultadas não confirmam a permissão para adaptar e redistribuir as cartas do jogo em um pacote offline do aplicativo. O Arquipélago do Âmbar é o exemplo com mapa da v0.5.0. [Pacote fictício](../exemplos/pacotes/arquipelago-do-ambar.json)

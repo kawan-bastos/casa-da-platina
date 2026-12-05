@@ -355,6 +355,35 @@
 .imagem-do-passo { margin: 0; max-inline-size: 36rem; }
 .imagem-do-passo img { display: block; inline-size: 100%; block-size: auto; border-radius: 0.5rem; }
 .imagem-do-passo figcaption { margin-block-start: 0.35rem; color: var(--secundario-do-roteiro); font-size: 0.875rem; }
+.captura-do-passo { max-inline-size: 100%; }
+.captura-do-passo small, .referencia-visual-do-passo small { display: block; margin-block-start: 0.25rem; }
+.ampliar-captura-do-passo {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 0.625rem;
+  background: #0e1a24;
+  color: var(--texto-do-roteiro);
+  cursor: zoom-in;
+}
+.ampliar-captura-do-passo span {
+  position: absolute;
+  inset: auto 0.5rem 0.5rem auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.35rem;
+  background: #0b1923;
+  font-size: 0.875rem;
+}
+.captura-ampliada-do-passo { width: min(100% - 2rem, 70rem); }
+.captura-ampliada-do-passo img { max-block-size: 67vh; object-fit: contain; }
+.captura-ampliada-do-passo h2 { margin-block-end: 0.75rem; }
+.referencia-visual-do-passo { color: var(--secundario-do-roteiro); }
+.referencia-visual-do-passo svg { vertical-align: middle; }
 .corpo-do-passo p, .referencia-do-capitulo p, .aviso-do-passo p { margin: 0; line-height: 1.65; }
 .aviso-do-passo {
   display: grid;

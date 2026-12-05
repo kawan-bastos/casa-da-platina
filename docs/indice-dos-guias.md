@@ -33,4 +33,4 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 
 - **Campanha completa.** Percorrer o roteiro do jogo base às duas expansões usando apenas o guia e registrar etapas em que a localização, a ordem das ações ou a confirmação do desbloqueio ainda gerem dúvidas.
 - **Gwent nas edições cobertas.** Conferir no jogo a disponibilidade das cartas e das cópias por edição, principalmente as alternativas de recuperação e a carta bônus Roach. A coleção atual foi comparada com catálogos de referência.
-- **Imagens e vídeos.** Identificar durante a campanha quais passos precisam de uma captura do jogo ou de uma demonstração em vídeo. A versão atual oferece esquemas locais e referências externas.
+- **Imagens e vídeos.** A versão atual oferece esquemas, capturas ampliáveis em passos selecionados e referências externas. Conferir na campanha os pontos que ainda precisam de captura ou vídeo, incluindo capturas dentro do app para Elsa, Aldert e a carta de Zoltan. [Fontes das capturas](conteudo-de-terceiros.md#capturas-nos-passos-do-roteiro-de-the-witcher-3)
