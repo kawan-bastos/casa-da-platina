@@ -8,6 +8,8 @@ import { valorDaDificuldade, valorDoTempo, type Estimativa } from './comparacoes
 import { resumirJornadas, resumirProgressoDoGuia } from './dados-do-inicio';
 import { caminhoDaFicha } from './destinos-do-inicio';
 import { estimativasDoGuiaPublicado, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
+import { arteDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill, guiaPublicadoDoSilentHill,
+  idSteamDoSilentHill, plataformasDoSilentHill } from './guia-do-silent-hill';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
@@ -19,22 +21,35 @@ type Situacao = ReturnType<typeof resumirProgressoDoGuia>['situacao'];
 type Jornada = ReturnType<typeof resumirJornadas>['emAndamento'][number];
 type Faixa = (typeof dificuldadesDosGuias)[number];
 
-const guiasPublicados = [guiaPublicado];
 const classificador = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const plataformasParaBusca = [...plataformasDoGuiaPublicado, 'PC (Windows)', 'Xbox One', 'Xbox Series X|S', 'PlayStation 4', 'PlayStation 5'];
+const cartoes = [
+  {
+    pacote: guiaPublicado, plataformas: plataformasDoGuiaPublicado, filtros: plataformasParaBusca,
+    busca: 'PS4 PS5', estimativas: estimativasDoGuiaPublicado, imagem: imagensIncluidasDoWitcher.destaque,
+    fonte: estimativasDoGuiaPublicado.fonte, descricao: 'Tempo para 100%, incluindo Hearts of Stone e Blood and Wine.',
+  },
+  {
+    pacote: guiaPublicadoDoSilentHill, plataformas: plataformasDoSilentHill, estimativas: estimativasDoSilentHill,
+    filtros: [...plataformasDoSilentHill, 'PC (Windows)', 'Xbox Series X|S', 'PlayStation 5'],
+    busca: 'PS5 Xbox Play Anywhere', imagem: arteDoSilentHill,
+    fonte: { nome: 'PowerPyx', url: fontesDoSilentHill.dificuldade },
+    descricao: 'Tempo para a platina no PS5 ou 100% do jogo base na Steam e no Xbox.',
+  },
+];
+const guiasPublicados = cartoes.map(({ pacote }) => pacote);
 const plataformas = plataformasParaBusca.map((nome) => [normalizarTextoDeBusca(nome), nome] as const)
   .sort(([, a], [, b]) => classificador.compare(a, b));
-const indiceDeBusca = normalizarTextoDeBusca([guiaPublicado.jogo.titulo, ...plataformasParaBusca, 'PS4 PS5'].join(' '));
 
-function naFaixa(estimativa: Estimativa, faixa: Faixa | undefined, aberta = false) {
+function naFaixa(estimativa: Estimativa, faixa: Faixa | undefined) {
   if (!faixa) return true;
-  const limite = estimativa.maximo ?? (aberta ? Infinity : estimativa.minimo);
+  const limite = estimativa.maximo ?? estimativa.minimo;
   return estimativa.minimo <= faixa.maximo && limite >= faixa.minimo;
 }
 
-function ArteDoGuia({ arte }: { arte?: string | null }) {
+function ArteDoGuia({ arte, imagem }: { arte?: string | null; imagem?: string }) {
   const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: arte, panoramica: true,
-    incluida: imagensIncluidasDoWitcher.destaque });
+    incluida: imagem });
   return (
     <div className="arte-do-guia" aria-hidden="true">
       {url ? <img src={url} alt="" decoding="async" onError={indicarFalha} /> : <Icone nome="trofeu" />}
@@ -42,9 +57,9 @@ function ArteDoGuia({ arte }: { arte?: string | null }) {
   );
 }
 
-function CartaoDoGuia({ arte, situacao }: { arte?: string | null; situacao?: Situacao }) {
-  const { titulo, identificador } = guiaPublicado.jogo;
-  const { dificuldade, tempo, fonte } = estimativasDoGuiaPublicado;
+function CartaoDoGuia({ cartao, arte, situacao }: { cartao: (typeof cartoes)[number]; arte?: string | null; situacao?: Situacao }) {
+  const { pacote, imagem, plataformas, estimativas: { dificuldade, tempo }, fonte, descricao } = cartao;
+  const { titulo, identificador } = pacote.jogo;
   const [erroAoAbrirFonte, definirErroAoAbrirFonte] = useState(false);
 
   function abrirFonte(evento: MouseEvent<HTMLAnchorElement>) {
@@ -58,12 +73,12 @@ function CartaoDoGuia({ arte, situacao }: { arte?: string | null; situacao?: Sit
   return (
     <li>
       <article className="cartao-guia" aria-labelledby={`guia-${identificador}`}>
-        <ArteDoGuia arte={arte} />
+        <ArteDoGuia arte={arte} imagem={imagem} />
         <div className="corpo-do-cartao-guia">
           <header className="identificacao-do-guia">
             <h3 id={`guia-${identificador}`}>{titulo}</h3>
             <p className="plataformas-do-guia">
-              <span className="plataforma-do-cartao-guia">{plataformasDoGuiaPublicado.join(' · ')}</span>
+              <span className="plataforma-do-cartao-guia">{plataformas.join(' · ')}</span>
               {situacao === 'concluido' && <span>Roteiro Steam concluído</span>}
             </p>
           </header>
@@ -72,10 +87,10 @@ function CartaoDoGuia({ arte, situacao }: { arte?: string | null; situacao?: Sit
             <div><dt>Tempo estimado</dt><dd>{valorDoTempo(tempo)}</dd></div>
             <div><dt>Perdíveis</dt><dd className="guia-com-perdiveis">Sim</dd></div>
           </dl>
-          <p className="descricao-do-guia">Tempo para 100%, incluindo Hearts of Stone e Blood and Wine.</p>
+          <p className="descricao-do-guia">{descricao}</p>
           {erroAoAbrirFonte && <p className="erro-fonte-do-guia" role="alert">Não foi possível abrir o navegador.</p>}
           <footer className="acoes-do-guia">
-            <a className="botao ver-jogo-destaque" href={caminhoDaFicha(guiaPublicado.jogo, undefined, 'guias')} aria-label={`Ver jogo ${titulo}`}>
+            <a className="botao ver-jogo-destaque" href={caminhoDaFicha(pacote.jogo, undefined, 'guias')} aria-label={`Ver jogo ${titulo}`}>
               <span>Ver jogo</span>
             </a>
             <small>Fonte da dificuldade: <a className="fonte-do-guia" href={fonte.url} target="_blank" rel="noopener noreferrer"
@@ -87,13 +102,13 @@ function CartaoDoGuia({ arte, situacao }: { arte?: string | null; situacao?: Sit
   );
 }
 
-function FaixaDeRetomada({ jornada, arte }: { jornada: Jornada; arte?: string | null }) {
+function FaixaDeRetomada({ jornada, arte, imagem }: { jornada: Jornada; arte?: string | null; imagem?: string }) {
   const { pacote, etapa, objetivos } = jornada;
   const checklist = pacote.guia?.conquistas.length === 0 ? 'itens' : 'objetivos';
   const contagem = `${objetivos.marcados} de ${objetivos.total} ${checklist}`;
   return (
     <section className="faixa-de-retomada-guia" aria-labelledby="titulo-retomada-guias">
-      <ArteDoGuia arte={arte} />
+      <ArteDoGuia arte={arte} imagem={imagem} />
       <div className="texto-da-faixa-guia">
         <h2 id="titulo-retomada-guias">Continue de onde parou</h2>
         <p className="jogo-da-faixa-guia">{pacote.jogo.titulo}</p>
@@ -118,21 +133,29 @@ type Propriedades = {
 
 export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedades) {
   const arte = selecao.jogos.find(temConquistasSteam)?.id_arte;
+  const arteSilentHill = selecao.jogos.find((jogo) => jogo.id_aplicativo_steam === idSteamDoSilentHill)?.id_arte;
   const { estado: progresso, recarregar: recarregarProgresso } = useProgressoDosGuias(guiasPublicados);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const campoDaBusca = useRef<HTMLInputElement>(null);
-  const salvo = progresso?.tipo === 'pronto' ? progresso.progressos[0] : undefined;
-  const situacao = salvo && resumirProgressoDoGuia(guiaPublicado.guia, salvo).situacao;
-  const jornada = useMemo(() => salvo && resumirJornadas(guiasPublicados, [salvo]).emAndamento[0], [salvo]);
+  const salvos = progresso?.tipo === 'pronto' ? progresso.progressos : undefined;
+  const jornada = useMemo(() => salvos && resumirJornadas(guiasPublicados, salvos).emAndamento[0], [salvos]);
+  const cartaoDaJornada = cartoes.find(({ pacote }) => pacote === jornada?.pacote);
   const plataformaSelecionada = plataformas.some(([chave]) => chave === opcoes.plataforma) ? opcoes.plataforma : '';
-  const situacaoSelecionada = situacao ? opcoes.situacao : '';
+  const situacaoSelecionada = salvos ? opcoes.situacao : '';
   const termos = normalizarTextoDeBusca(opcoes.busca).split(/\s+/).filter(Boolean);
   const dificuldade = dificuldadesDosGuias.find(({ valor }) => valor === opcoes.dificuldade);
   const tempo = temposDosGuias.find(({ valor }) => valor === opcoes.tempo);
-  const mostrarGuia = !opcoes.semPerdiveis && (!situacaoSelecionada || situacao === situacaoSelecionada)
-    && naFaixa(estimativasDoGuiaPublicado.dificuldade, dificuldade)
-    && naFaixa(estimativasDoGuiaPublicado.tempo, tempo, true)
-    && termos.every((termo) => indiceDeBusca.includes(termo));
+  const visiveis = cartoes.flatMap((cartao, indice) => {
+    const { pacote, filtros, busca, estimativas } = cartao;
+    const salvo = salvos?.[indice];
+    const situacao = salvo && resumirProgressoDoGuia(pacote.guia, salvo).situacao;
+    const indiceDeBusca = normalizarTextoDeBusca([pacote.jogo.titulo, ...filtros, busca].join(' '));
+    const exibir = !opcoes.semPerdiveis && (!situacaoSelecionada || situacao === situacaoSelecionada)
+      && (!plataformaSelecionada || filtros.some((nome) => normalizarTextoDeBusca(nome) === plataformaSelecionada))
+      && naFaixa(estimativas.dificuldade, dificuldade) && naFaixa(estimativas.tempo, tempo)
+      && termos.every((termo) => indiceDeBusca.includes(termo));
+    return exibir ? [{ cartao, situacao }] : [];
+  });
 
   function filtrar(alteracoes: Partial<OpcoesDosGuias>) {
     aoMudar({ ...opcoes, plataforma: plataformaSelecionada, ...alteracoes, pagina: 1 });
@@ -146,8 +169,9 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
   return (
     <>
       <h1 className="titulo-dos-guias" ref={titulo} tabIndex={-1}><Icone nome="trofeu" />Guias de Platina</h1>
-      {!conectado && <p className="aviso-offline-inicio" role="status">Você está offline. O guia de The Witcher 3 continua disponível.</p>}
-      {jornada && <FaixaDeRetomada jornada={jornada} arte={arte} />}
+      {!conectado && <p className="aviso-offline-inicio" role="status">Você está offline. Os roteiros e checklists continuam disponíveis.</p>}
+      {jornada && <FaixaDeRetomada jornada={jornada} imagem={cartaoDaJornada?.imagem}
+        arte={jornada.pacote === guiaPublicado ? arte : arteSilentHill} />}
       {progresso?.tipo === 'erro' && (
         <p className="aviso aviso-erro" role="alert">{progresso.mensagem}{' '}
           <button type="button" className="ligacao-inicio" onClick={recarregarProgresso}>Tentar carregar progresso</button>
@@ -179,14 +203,15 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
           </label>
         </div>
 
-        {!mostrarGuia ? (
+        {visiveis.length === 0 ? (
           <div className="estado-vazio">
             <p>Nenhuma platina corresponde aos filtros.</p>
             <button className="botao botao-secundario" type="button" onClick={limparFiltros}>Limpar filtros</button>
           </div>
         ) : (
           <ul className="cartoes-de-guias">
-            <CartaoDoGuia arte={arte} situacao={situacao} />
+            {visiveis.map(({ cartao, situacao }) => <CartaoDoGuia key={cartao.pacote.jogo.identificador}
+              cartao={cartao} situacao={situacao} arte={cartao.pacote === guiaPublicado ? arte : arteSilentHill} />)}
           </ul>
         )}
 

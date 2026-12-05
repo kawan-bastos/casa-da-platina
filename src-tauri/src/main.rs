@@ -215,8 +215,22 @@ fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
         Some("wicher3-1.seesaa.net") => url.path() == "/article/433696858.html",
         Some("www.gamesradar.com") => url.path() == "/games-like-hearthstone/",
         Some("www.millenium.org") => url.path() == "/guide/195219.html",
+        Some("www.silenthillmemories.net") => url.path().starts_with("/sh2_remake/"),
+        Some("www.playstation.com") => url.path() == "/pt-br/games/silent-hill-2/",
+        Some("www.xbox.com") => url.path() == "/pt-br/games/store/SILENT-HILL-2/9PNVDQKPJRQV",
+        Some("www.trueachievements.com") => url.path() == "/game/Silent-Hill-2/achievements",
+        Some("www.konami.com") => {
+            url.path().starts_with("/games/silenthill/2r/news/")
+                || url.path() == "/games/us/en/topics/3041/"
+        }
+        Some("steamcommunity.com") => url.path().starts_with("/games/2124490/announcements/detail/"),
+        Some("www.youtube.com") => {
+            url.path() == "/watch"
+                && url.query_pairs().any(|(chave, valor)| chave == "v" && valor == "2SJtURpWQ68")
+        }
         Some("store.steampowered.com") => {
             url.path() == "/app/292030/"
+                || url.path() == "/app/2124490/"
                 || url.path() == "/app/378648/The_Witcher_3_Wild_Hunt__Blood_and_Wine/"
         }
         _ => false,

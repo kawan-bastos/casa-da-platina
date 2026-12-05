@@ -1,8 +1,8 @@
-import { invoke, isTauri } from '@tauri-apps/api/core';
-import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { capitulosDasExpansoes, capitulosDoWitcher, type EsquemaDoCapitulo } from './capitulos-do-witcher';
 import { caminhoDasConquistasSteam, IconeDaConquista } from './conquistas-steam';
+import { ConsultaExterna } from './consulta-externa';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
@@ -55,20 +55,6 @@ const catalogos = {
   ps5: 'https://www.exophase.com/game/the-witcher-3-wild-hunt-psn/trophies/pt-BR/',
   ps4: 'https://www.exophase.com/game/the-witcher-3-wild-hunt-complete-edition-ps4/trophies/pt-BR/',
 };
-
-function ConsultaExterna({ endereco, children }: { endereco: string; children: ReactNode }) {
-  const [erro, definirErro] = useState(false);
-  function abrir(evento: MouseEvent<HTMLAnchorElement>) {
-    if (!isTauri() || (evento.type === 'auxclick' && evento.button !== 1)) return;
-    evento.preventDefault();
-    definirErro(false);
-    void invoke('abrir_guia_no_navegador', { endereco }).catch(() => definirErro(true));
-  }
-  return <>
-    <a className="ligacao-inicio" href={endereco} target="_blank" rel="noopener noreferrer" onClick={abrir} onAuxClick={abrir}>{children}</a>
-    {erro && <p role="alert">Não foi possível abrir a referência no navegador.</p>}
-  </>;
-}
 
 function EsquemaDoPasso({ esquema }: { esquema: EsquemaDoCapitulo }) {
   return (

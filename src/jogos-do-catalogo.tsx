@@ -4,6 +4,7 @@ import type { QualidadeDasCapas } from './preferencias-de-desempenho';
 import { normalizarTextoDeBusca } from './busca';
 import { buscarNoCatalogoIncluido } from './catalogo-incluido';
 import { caminhoDoPiloto, guiaPublicado, slugDoPiloto } from './guia-publicado';
+import { caminhoDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import type { Pacote } from './pacotes';
 
@@ -32,6 +33,7 @@ const rotaAntigaDoJogoOnline = '#/catalogo/igdb/';
 
 export function caminhoDoJogoOnline(jogo: JogoOnline | number) {
   if (typeof jogo === 'number') return `${rotaDoJogoOnline}${jogo}`;
+  if (jogo.id_aplicativo_steam === idSteamDoSilentHill) return caminhoDoSilentHill;
   return temConquistasSteam(jogo) ? caminhoDoPiloto : `${rotaDoJogoOnline}${jogo.identificador}`;
 }
 
@@ -160,8 +162,9 @@ export function useImagemDoJogoOnline({ identificador, panoramica = false, alter
   incluida?: string;
   variante?: QualidadeDasCapas;
 }) {
-  const chave = JSON.stringify([identificador, panoramica, variante, alternativa]);
+  const chave = JSON.stringify([identificador, panoramica, variante, alternativa, incluida]);
   const [resultado, definirResultado] = useState<{ chave: string; url: string | null }>();
+  const [incluidaComFalha, definirIncluidaComFalha] = useState<string>();
   useEffect(() => {
     definirResultado(undefined);
     if (!identificador) return;
@@ -196,8 +199,13 @@ export function useImagemDoJogoOnline({ identificador, panoramica = false, alter
   }, [chave, identificador, panoramica, alternativa, variante]);
 
   const url = resultado?.chave === chave ? resultado.url : undefined;
-  return { url: url ?? incluida ?? url, indicarFalha: () => definirResultado((atual) =>
-    atual?.chave === chave && atual.url ? { chave, url: null } : atual) };
+  return {
+    url: url ?? (incluida && incluida !== incluidaComFalha ? incluida : incluidaComFalha === incluida && incluida ? null : url),
+    indicarFalha: () => {
+      if (url) definirResultado({ chave, url: null });
+      else if (incluida) definirIncluidaComFalha(incluida);
+    },
+  };
 }
 
 export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online', panoramica = false, alternativa, incluida }: {

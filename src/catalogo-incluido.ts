@@ -1,5 +1,6 @@
 import { normalizarTextoDeBusca } from './busca';
 import { guiaPublicado, slugDoPiloto } from './guia-publicado';
+import { jogoDoSilentHill, slugDoSilentHill } from './guia-do-silent-hill';
 import type { JogoOnline } from './jogos-do-catalogo';
 
 const nomesDasPlataformas: Readonly<Record<number, string>> = {
@@ -24,6 +25,17 @@ const selecionados = [
       ...semImagens,
     },
     plataformas: [6, 48, 49, 167, 169],
+  },
+  {
+    jogo: {
+      identificador: -jogoDoSilentHill.id_aplicativo_steam,
+      titulo: jogoDoSilentHill.titulo,
+      edicao: 'Standard / Deluxe',
+      slug: slugDoSilentHill,
+      id_aplicativo_steam: jogoDoSilentHill.id_aplicativo_steam,
+      ...semImagens,
+    },
+    plataformas: [6, 167, 169],
   },
 ].map(({ jogo, plataformas }) => ({
   jogo: { ...jogo, plataformas: plataformas.map((plataforma) => nomesDasPlataformas[plataforma]) } satisfies JogoOnline,

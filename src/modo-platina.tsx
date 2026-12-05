@@ -3,7 +3,7 @@ import { ConteudoDoBotaoDeRetomada } from './botao-de-retomada';
 import type { DestinoDoJogo } from './destinos-do-inicio';
 import type { Guia } from './pacotes';
 import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
-import { RoteiroDePlatina } from './roteiro-de-platina';
+import { RoteiroDePlatina, type ApresentacaoDoRoteiro } from './roteiro-de-platina';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import './modo-platina.css';
 
@@ -56,9 +56,9 @@ function ResumoDoProgresso({ guia, progresso, conquistasSteam }: {
   );
 }
 
-export function ModoPlatina({ guia, controle, conquistasSteam, destino, tituloDaSecao = 'Modo Platina', children }: {
+export function ModoPlatina({ guia, controle, conquistasSteam, destino, tituloDaSecao = 'Modo Platina', apresentacao, children }: {
   guia: Guia; controle: ControleDoProgresso; conquistasSteam: ReadonlySet<string>;
-  destino?: DestinoDoJogo; tituloDaSecao?: string; children?: ReactNode;
+  destino?: DestinoDoJogo; tituloDaSecao?: string; apresentacao?: ApresentacaoDoRoteiro; children?: ReactNode;
 }) {
   const [etapaConsultada, definirEtapaConsultada] = useState<string | null | undefined>(destino ? undefined : null);
   const [destinoInicial, definirDestinoInicial] = useState(destino);
@@ -69,8 +69,10 @@ export function ModoPlatina({ guia, controle, conquistasSteam, destino, tituloDa
 
   const progresso = estado.estado === 'pronto' ? estado.progresso : null;
   const etapaSalva = guia.etapas.find((etapa) => etapa.identificador === progresso?.etapa_atual);
+  const etapaDoDestino = destinoInicial?.secao === 'roteiro' && destinoInicial.etapa
+    ? guia.etapas.find(({ identificador }) => identificador === destinoInicial.etapa) : undefined;
   const etapa = etapaConsultada === undefined
-    ? etapaSalva ?? guia.etapas[0]
+    ? etapaDoDestino ?? etapaSalva ?? guia.etapas[0]
     : guia.etapas.find((entrada) => entrada.identificador === etapaConsultada);
   const acaoDoRoteiro = etapa ? 'Fechar roteiro' : etapaSalva ? 'Retomar roteiro' : 'Iniciar roteiro';
   const podeRetomar = !etapa && Boolean(etapaSalva);
@@ -118,7 +120,7 @@ export function ModoPlatina({ guia, controle, conquistasSteam, destino, tituloDa
           {etapa && (
             <RoteiroDePlatina
               guia={guia} etapa={etapa} progresso={progresso} conquistasSteam={conquistasSteam} gravando={gravando} aviso={aviso}
-              aoConsultar={definirEtapaConsultada} aoSalvar={salvar} destino={destinoInicial}
+              aoConsultar={definirEtapaConsultada} aoSalvar={salvar} destino={destinoInicial} apresentacao={apresentacao}
             />
           )}
         </>

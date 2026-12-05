@@ -10,15 +10,24 @@ import './visao-geral-do-piloto.css';
 const fonteDoJogo = 'https://www.thewitcher.com/br/pt-br/witcher3';
 const fonteDasConquistas = 'https://steamcommunity.com/achievements/292030?l=brazilian';
 
-type CapturaDaGaleria = { identificador?: string; incluida?: string };
+type CapturaDaGaleria = { identificador?: string; incluida?: string; descricao?: string };
 const capturasIncluidas = imagensIncluidasDoWitcher.capturas.map((incluida) => ({ incluida }));
 
-function GaleriaDoJogo({ capturas }: { capturas: CapturaDaGaleria[] }) {
+export function GaleriaDoJogo({ capturas }: { capturas: CapturaDaGaleria[] }) {
   const [selecionada, definirSelecionada] = useState(0);
+  const [falhas, definirFalhas] = useState<ReadonlySet<string>>(() => new Set());
   const visualizador = useRef<HTMLDivElement>(null);
   const ampliada = useRef<HTMLDialogElement>(null);
-  const { url, indicarFalha } = useImagemDoJogoOnline({ ...capturas[selecionada], panoramica: true });
+  const captura = capturas[selecionada];
+  const { url, indicarFalha } = useImagemDoJogoOnline({ ...captura, panoramica: true });
   const legenda = `Captura ${selecionada + 1} de ${capturas.length}`;
+  const descricao = captura.descricao ?? legenda;
+  const indisponivel = url === null || Boolean(url && falhas.has(url));
+
+  function falhou() {
+    if (url && url === captura.incluida) definirFalhas((atuais) => new Set([...atuais, url]));
+    indicarFalha();
+  }
 
   function navegar(passo: number) {
     definirSelecionada((indice) => (indice + passo + capturas.length) % capturas.length);
@@ -33,13 +42,13 @@ function GaleriaDoJogo({ capturas }: { capturas: CapturaDaGaleria[] }) {
             evento.preventDefault();
             navegar(evento.key === 'ArrowLeft' ? -1 : 1);
           }}>
-          {url ? (
+          {url && !indisponivel ? (
             <>
-              <img src={url} alt={legenda} onError={indicarFalha} />
+              <img src={url} alt={descricao} onError={falhou} />
               <button type="button" className="ampliar-captura" aria-label="Ampliar captura"
                 onClick={() => ampliada.current?.showModal()}><Icone nome="ampliar" /></button>
             </>
-          ) : <p role="status">{url === null ? 'Não foi possível carregar a captura.' : 'Carregando captura…'}</p>}
+          ) : <p role="status">{indisponivel ? 'Não foi possível carregar a captura.' : 'Carregando captura…'}</p>}
           {capturas.length > 1 && (
             <>
               <button type="button" className="captura-anterior" aria-label="Captura anterior" onClick={() => navegar(-1)}>
@@ -63,9 +72,9 @@ function GaleriaDoJogo({ capturas }: { capturas: CapturaDaGaleria[] }) {
           ))}
         </ul>}
       </div>
-      <p className="legenda-captura-jogo" aria-live="polite">{legenda}</p>
+      <p className="legenda-captura-jogo" aria-live="polite">{legenda}{captura.descricao && ` · ${captura.descricao}`}</p>
       <dialog className="captura-ampliada-jogo" ref={ampliada} aria-label="Captura ampliada">
-        {url && <img src={url} alt={legenda} />}
+        {url && !indisponivel && <img src={url} alt={descricao} />}
         <form method="dialog"><button className="botao botao-secundario" type="submit">Fechar captura</button></form>
       </dialog>
     </>

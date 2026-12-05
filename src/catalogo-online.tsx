@@ -6,6 +6,7 @@ import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaColecaoDoCatalogo, caminhoDoCatalogo, caminhoDoJogo, type ColecaoDoCatalogo } from './destinos-do-inicio';
 import { plataformasDoFiltro, validarPlataformaDoCatalogo } from './filtros-de-navegacao';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
+import { arteDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { classeDaCapa, Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
@@ -44,7 +45,8 @@ const secoesDoCatalogo = [
 
 function ImagemDoCartao({ jogo, variante }: { jogo: DadosDoJogoOnline; variante: QualidadeDasCapas }) {
   const arte = useImagemDoJogoOnline({ identificador: jogo.id_arte, panoramica: true, variante,
-    incluida: temConquistasSteam(jogo) ? imagensIncluidasDoWitcher.destaque : undefined });
+    incluida: temConquistasSteam(jogo) ? imagensIncluidasDoWitcher.destaque
+      : jogo.id_aplicativo_steam === idSteamDoSilentHill ? arteDoSilentHill : undefined });
   const capa = useImagemDoJogoOnline({ identificador: !jogo.id_arte || arte.url === null ? jogo.id_capa : null, variante });
   const imagem = arte.url ? arte : capa;
 

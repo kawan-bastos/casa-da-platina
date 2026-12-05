@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import type { DestinoDoJogo } from './destinos-do-inicio';
 import type { Conquista, Etapa, Guia, ListaDeVerificacao, PreRequisito, TipoAlerta } from './pacotes';
 import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
@@ -29,6 +29,12 @@ type PropriedadesDoRoteiro = {
   aoConsultar: (identificador: string) => void;
   aoSalvar: ControlesDoRoteiro['aoSalvar'];
   destino?: DestinoDoJogo;
+  apresentacao?: ApresentacaoDoRoteiro;
+};
+
+export type ApresentacaoDoRoteiro = {
+  rotuloDosObjetivos: string;
+  renderizarEtapa: (etapa: Etapa, consultaDeSpoilers: ConsultaDeSpoilers) => ReactNode;
 };
 
 function RotuloDlc({ dlc }: { dlc: string | null }) {
@@ -69,11 +75,12 @@ export function ListasDeVerificacao({ listas, controles }: {
   );
 }
 
-function ConquistasDoGuia({ conquistas, listas, controles, conquistaEmFoco }: {
+export function ConquistasDoGuia({ conquistas, listas, controles, conquistaEmFoco, ligarAoRoteiro }: {
   conquistas: Conquista[];
   listas: ListaDeVerificacao[];
   controles: ControlesDoRoteiro;
   conquistaEmFoco?: string;
+  ligarAoRoteiro?: (conquista: string) => ReactNode;
 }) {
   return (
     <ul className="conquistas-do-guia">
@@ -90,6 +97,7 @@ function ConquistasDoGuia({ conquistas, listas, controles, conquistaEmFoco }: {
               </summary>
               <div className="corpo-conquista">
                 <p>{conquista.texto}</p>
+                {ligarAoRoteiro?.(conquista.identificador)}
                 <DetalheComSpoiler texto={controles.textoDoSpoiler(conquista.spoiler)} />
                 <label className="marcacao-guia">
                   <input
@@ -130,11 +138,14 @@ function dadosDoPreRequisito(requisito: PreRequisito, guia: Guia, etapaSalva: nu
   }
 }
 
-export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, gravando, aviso, aoConsultar, aoSalvar, destino }: PropriedadesDoRoteiro) {
+export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, gravando, aviso, aoConsultar, aoSalvar, destino,
+  apresentacao }: PropriedadesDoRoteiro) {
   const corpoRoteiro = useRef<HTMLDivElement>(null);
   const tituloEtapas = useRef<HTMLHeadingElement>(null);
   const indiceConquistas = useRef<HTMLDetailsElement>(null);
   const indiceChecklists = useRef<HTMLDetailsElement>(null);
+  const tituloEtapa = useRef<HTMLHeadingElement>(null);
+  const transferirFoco = useRef(false);
   const controles = {
     conquistas: new Set(progresso.conquistas_concluidas),
     conquistasSteam,
@@ -158,9 +169,31 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
       indiceChecklists.current.querySelector('summary')?.focus();
       return;
     }
+    if (destino?.secao === 'roteiro' && destino.etapa) {
+      tituloEtapa.current?.focus();
+      return;
+    }
     corpoRoteiro.current?.scrollIntoView({ block: 'start' });
     tituloEtapas.current?.focus({ preventScroll: true });
   }, [destino]);
+
+  useEffect(() => {
+    if (!transferirFoco.current) return;
+    transferirFoco.current = false;
+    tituloEtapa.current?.focus();
+  }, [etapa.identificador]);
+
+  function ligarAoRoteiro(identificador: string) {
+    const alvo = guia.etapas.find((etapa) => etapa.conquistas.includes(identificador));
+    if (!alvo) return;
+    return <button className="ligacao-inicio" type="button" onClick={() => {
+      if (alvo === etapa) tituloEtapa.current?.focus();
+      else {
+        transferirFoco.current = true;
+        aoConsultar(alvo.identificador);
+      }
+    }}>Abrir etapa relacionada</button>;
+  }
 
   return (
     <div id="roteiro-de-platina" className="roteiro-de-platina">
@@ -192,7 +225,7 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
         <section id="etapa-do-roteiro" className="orientacao-da-etapa" aria-labelledby="titulo-etapa">
           <header className="acoes-roteiro">
             <div>
-              <h3 id="titulo-etapa">{etapa.titulo}</h3>
+              <h3 id="titulo-etapa" ref={tituloEtapa} tabIndex={apresentacao ? -1 : undefined}>{etapa.titulo}</h3>
               <RotuloDlc dlc={etapa.dlc} />
             </div>
             {eEtapaAtual ? <span className="etapa-atual">Etapa atual</span> : (
@@ -202,7 +235,7 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
               </button>
             )}
           </header>
-          <p className="texto-do-guia">{etapa.texto}</p>
+          {!apresentacao && <p className="texto-do-guia">{etapa.texto}</p>}
           <DetalheComSpoiler texto={controles.textoDoSpoiler(etapa.spoiler)} />
           {etapa.alertas.length > 0 && (
             <section className="bloco-da-etapa" aria-labelledby="titulo-alertas">
@@ -218,6 +251,7 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
               </ul>
             </section>
           )}
+          {apresentacao?.renderizarEtapa(etapa, controles.textoDoSpoiler)}
           {etapa.pre_requisitos.length > 0 && (
             <section className="bloco-da-etapa">
               <h4>Pré-requisitos</h4>
@@ -237,7 +271,7 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
           )}
           {conquistas.length > 0 && (
             <section className="bloco-da-etapa">
-              <h4>Conquistas desta etapa</h4>
+              <h4>{apresentacao?.rotuloDosObjetivos ?? 'Conquistas'} desta etapa</h4>
               <ConquistasDoGuia conquistas={conquistas} listas={guia.listas} controles={controles} />
             </section>
           )}
@@ -246,8 +280,9 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
 
       {guia.conquistas.length > 0 && (
         <details className="indice-do-guia" ref={indiceConquistas} open={destino?.secao === 'conquistas' || undefined}>
-          <summary>Todas as conquistas do guia</summary>
+          <summary>{apresentacao ? `${apresentacao.rotuloDosObjetivos} do jogo base` : 'Todas as conquistas do guia'}</summary>
           <ConquistasDoGuia conquistas={guia.conquistas} listas={guia.listas} controles={controles}
+            ligarAoRoteiro={apresentacao ? ligarAoRoteiro : undefined}
             conquistaEmFoco={destino?.secao === 'conquistas' ? destino.conquista : undefined} />
         </details>
       )}

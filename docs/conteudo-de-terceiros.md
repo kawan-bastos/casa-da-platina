@@ -1,5 +1,17 @@
 # Conteúdo de terceiros
 
+## Silent Hill 2 Remake
+
+| Recurso | Autoria, edição e fonte |
+| --- | --- |
+| Capa e destaque do catálogo | KONAMI e Bloober Team. Artes promocionais da versão Steam do remake, AppID `2124490`, nos endereços originais da biblioteca. [Ficha Steam](https://store.steampowered.com/app/2124490/) |
+| Galeria da ficha | KONAMI e Bloober Team. Capturas promocionais do remake na página brasileira da PlayStation, com descrições alternativas no app. [Galeria PlayStation](https://www.playstation.com/pt-br/games/silent-hill-2/) |
+| Capturas de coleta e mapas por etapa | PowerPyx. Capturas e mapas ficam nas páginas originais de cada área, identificados com o nome da fonte. [Índice dos capítulos](https://www.powerpyx.com/silent-hill-2-remake-collectible-guide-100-walkthrough/) |
+| Vídeo de coleta e progressão | PowerPyx. Demonstração do remake de 2024, com link para o início de cada área. [Vídeo e marcações de tempo](https://www.youtube.com/watch?v=2SJtURpWQ68) |
+| Demonstrações dos finais | Silent Hill Memories. Vídeos e condições dos finais do remake no artigo original. [Finais do remake](https://www.silenthillmemories.net/sh2_remake/endings_en.htm) |
+
+A ficha carrega as imagens diretamente das fontes oficiais. Os arquivos das imagens e vídeos permanecem com seus titulares. O pacote inclui o texto original do guia, seus checklists e as referências.
+
 ## Imagens incluídas na beta v0.11.0
 
 A capa, o destaque panorâmico e as três capturas de **The Witcher 3: Wild Hunt — Remastered** são materiais de CD PROJEKT RED publicados na Steam, AppID `292030`. Os JPEGs foram incluídos sem edição no instalador de teste local. O crédito fica em **Fontes**, na ficha do jogo. Os direitos sobre as imagens pertencem aos seus titulares. As imagens ficam fora da licença GPL do código. [Ficha oficial na Steam](https://store.steampowered.com/app/292030/)

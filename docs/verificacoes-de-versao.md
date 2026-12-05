@@ -4,6 +4,22 @@ Registro dos testes e ambientes usados em cada entrega. A revisão anterior da e
 
 ## Verificação da v0.11.0
 
+### Revisão local com Silent Hill 2 Remake
+
+Em 5 de dezembro de 2026, a revisão incluiu a ficha, o cartão e o guia de 20 etapas de **Silent Hill 2 Remake** com as três listas por plataforma. O setup x64 está em `src-tauri/target/release/bundle/nsis/casa-da-platina-0.11.0-x64-setup.exe`. Ele tem **8.018.692 bytes** e SHA-256 `7E682D77C570F354C3A5E9A4F00BC10CD5FA4DDF2322054C75CF78D1DFC49C91`.
+
+| Verificação | Resultado |
+| --- | --- |
+| Checagem TypeScript e Vite | Passaram. O Vite sinalizou o tamanho do chunk principal. |
+| Conteúdo | Passaram os quatro testes do guia. Eles cobrem os totais por plataforma, os 120 itens, os vínculos e as chaves de progresso. |
+| Suítes existentes | Node.js teve 52 aprovações e 15 falhas de conexão ao loopback nesta sessão. Rust teve 62 aprovações, 15 falhas em rotinas de backup ou proxy Steam e dois auxiliares ignorados. |
+| Build Windows x64 | O executável de release e o setup declaram 0.11.0. A compilação usou uma cópia temporária dos componentes de build Tauri para resolver caminhos do SDK sem o método de canonicalização bloqueado nesta sessão. Os arquivos de dependências do repositório permanecem na configuração padrão. |
+| Empacotamento | O compilador NSIS de 32 bits retornou erro de realocação de DLL. O setup reutiliza o modelo local NSIS da v0.11.0, com o executável recém-compilado e o CRC recalculado. O 7-Zip aprovou a integridade e o SHA-256 do executável extraído coincide com o do build. Os demais arquivos extraíveis coincidem com os do modelo. |
+| Interface em WebView2 | O ensaio nativo abriu o cartão, excluiu o jogo no filtro PS4 e o incluiu no filtro PS5. A ficha, o roteiro, os totais por plataforma e o atalho da conquista Steam para a etapa com foco funcionaram em uma janela de 431 px, sem rolagem horizontal. |
+| Persistência em SQLite | Um item marcado no PS5 permaneceu desmarcado no Xbox. Ao reiniciar o executável de ensaio, o app recuperou a escolha Xbox e a marcação apareceu novamente quando a plataforma voltou para PS5. O ensaio usou um identificador e um perfil WebView2 isolados. |
+
+Ficam pendentes uma instalação de ponta a ponta do setup, a navegação integral por teclado e uma campanha completa de verificação no jogo. [Alcance editorial do guia](indice-dos-guias.md#silent-hill-2-remake)
+
 ### Beta oficial para Windows
 
 Em 5 de dezembro de 2026, o build local gerou `src-tauri/target/release/bundle/nsis/Casa da Platina_0.11.0_x64-setup.exe` para Windows 11 x64. O executável e o instalador declaram a versão `0.11.0`. O 7-Zip confirmou a integridade do pacote. SHA-256 do instalador de teste local `71bca8cc07fc4dbf427a789cad33e997c88d7b59d8477b40b01dbd0b1569779d`. O artefato aguarda a configuração de produção e a publicação.

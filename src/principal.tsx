@@ -15,9 +15,11 @@ import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes,
   colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, linkDeVoltaDoJogo, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
+import { FichaDoSilentHill } from './ficha-do-silent-hill';
 import { filtrosValidosDosGuias, lerFiltrosLembrados, opcoesIniciaisDosGuias, salvarFiltrosLembrados,
   type FiltrosLembrados, type OpcoesDosGuias } from './filtros-de-navegacao';
 import { caminhoDoPiloto } from './guia-publicado';
+import { caminhoDoSilentHill } from './guia-do-silent-hill';
 import { BarraDeNavegacao, Icone, Inicio, NavegacaoDoInicio } from './inicio';
 import { GuiasDePlatina } from './guias';
 import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
@@ -65,8 +67,9 @@ function Aplicativo() {
   const identificadorOnline = rotaOnline?.identificador;
   const [pagina, parametros] = caminho.split('?');
   const paginaPiloto = pagina === caminhoDoPiloto;
+  const paginaSilentHill = pagina === caminhoDoSilentHill;
   const parametrosDoJogo = new URLSearchParams(parametros);
-  const paginaDoCatalogo = paginaPiloto || identificadorOnline !== undefined;
+  const paginaDoCatalogo = paginaPiloto || paginaSilentHill || identificadorOnline !== undefined;
   const termoDoCaminho = buscaDoCatalogoNoCaminho(caminho);
   const colecao = pagina === caminhoDoCatalogo ? colecaoDoCatalogoNosParametros(parametros) : undefined;
   const colecaoAberta = colecao ?? (caminho === caminhoDoCatalogoFiltrado('todos') ? 'todos' : undefined);
@@ -117,7 +120,8 @@ function Aplicativo() {
   const guiaDoPiloto = paginaPiloto && !mostrarPacoteDoPiloto;
   const pacoteDaSecao = pacoteDaPagina ?? (mostrarPacoteDoPiloto ? pacoteDoPiloto : undefined);
   const abriuSecao = (paginaPiloto && conquistaSelecionada !== null)
-    || Boolean(destino && (destino.secao === 'mapa' ? pacoteDaSecao?.mapas?.length : pacoteDaSecao?.guia || guiaDoPiloto));
+    || Boolean(destino && (destino.secao === 'mapa' ? pacoteDaSecao?.mapas?.length : pacoteDaSecao?.guia || guiaDoPiloto
+      || (paginaSilentHill && ['roteiro', 'checklists'].includes(destino.secao))));
 
   useEffect(() => {
     let vigente = true;
@@ -140,6 +144,7 @@ function Aplicativo() {
       const proximoCaminho = window.location.hash;
       const caminhoAnterior = new URL(evento.oldURL).hash;
       voltarParaBusca.current = caminhoAnterior.split('?')[0] === caminhoDoPiloto
+        || caminhoAnterior.split('?')[0] === caminhoDoSilentHill
         || Boolean(lerRotaDoJogoOnline(caminhoAnterior));
       const proximoJogo = jogoDaPagina(proximoCaminho);
       const filtroDoAtalho = filtrosDoAtalho(proximoCaminho);
@@ -401,6 +406,9 @@ function Aplicativo() {
         </div>
       </section>
     );
+  } else if (paginaSilentHill) {
+    conteudoPrincipal = <FichaDoSilentHill key={geracaoDoProgresso} titulo={tituloPagina} caminhoDeVolta={caminhoDeVolta}
+      destino={destino} mostrarGuia={destino?.secao === 'guia'} />;
   } else if (paginaPiloto && jogoEncontrado && temConquistasSteam(jogoEncontrado)) {
     conteudoPrincipal = <FichaDoPiloto key={geracaoDoProgresso} jogo={jogoEncontrado}
       titulo={tituloPagina} caminhoDeVolta={caminhoDeVolta} destino={destino}
@@ -479,7 +487,7 @@ function Aplicativo() {
         )}
 
         <main ref={areaPrincipal} tabIndex={-1}
-          className={paginaCatalogo ? 'pagina-inicio pagina-descoberta' : paginaPiloto ? 'pagina-inicio pagina-ficha' : paginaDoCatalogo ? 'pagina-inicio pagina-catalogo-online'
+          className={paginaCatalogo ? 'pagina-inicio pagina-descoberta' : paginaPiloto || paginaSilentHill ? 'pagina-inicio pagina-ficha' : paginaDoCatalogo ? 'pagina-inicio pagina-catalogo-online'
           : paginaGuias ? 'pagina-inicio pagina-guias' : comNavegacaoLateral ? 'pagina-inicio' : 'largura pagina'}>
           {(paginaDeJogo || paginaSteam) && (
             <a className="voltar-catalogo" href={caminhoDeVolta}>

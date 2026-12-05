@@ -1,0 +1,310 @@
+[
+  {
+    "id": "no-turning-back-now",
+    "etapa": "mirante",
+    "titulo": "Não Tem Mais Volta",
+    "ingles": "No Turning Back Now",
+    "texto": "Vá até o fim da estrada na direção oposta a Silent Hill assim que assumir o controle no mirante."
+  },
+  {
+    "id": "enjoy-your-stay",
+    "etapa": "vale-leste",
+    "titulo": "Aproveite a Estadia",
+    "ingles": "Enjoy Your Stay",
+    "texto": "Prossiga pela trilha até a cena de chegada em Wiltse Road, onde James obtém o mapa."
+  },
+  {
+    "id": "nice-and-cozy",
+    "etapa": "wood-side",
+    "titulo": "Belo e Aconchegante",
+    "ingles": "Nice and Cozy",
+    "texto": "Entre nos apartamentos Wood Side pela porta de Katz Street."
+  },
+  {
+    "id": "let-s-not-party",
+    "etapa": "wood-side",
+    "titulo": "NADA de Festejar!",
+    "ingles": "Let's NOT Party!",
+    "texto": "Com a pistola, estoure todos os 11 balões no apartamento 207."
+  },
+  {
+    "id": "otherworldly",
+    "etapa": "wood-side",
+    "titulo": "Do Outro Mundo",
+    "ingles": "Otherworldly",
+    "texto": "Interaja com a porta vermelha no apartamento 201 e passe para Blue Creek."
+  },
+  {
+    "id": "passed",
+    "etapa": "blue-creek",
+    "titulo": "Passou",
+    "ingles": "Passed",
+    "texto": "Sobreviva ao confronto com Pyramid Head nos apartamentos Blue Creek."
+  },
+  {
+    "id": "uncanny",
+    "etapa": "vale-oeste",
+    "titulo": "Desconcertante",
+    "ingles": "Uncanny",
+    "texto": "Encontre Maria no parque Rosewater durante a campanha."
+  },
+  {
+    "id": "all-seems-in-order",
+    "etapa": "vale-retorno",
+    "titulo": "Tudo Parece em Ordem",
+    "ingles": "All Seems in Order",
+    "texto": "Examine a parede atrás da cama do quarto 106 do Jack’s Inn na volta do hospital."
+  },
+  {
+    "id": "leftovers",
+    "etapa": "vale-oeste",
+    "titulo": "Sobras",
+    "ingles": "Leftovers",
+    "texto": "Inspecione a caixa de pizza aberta em Pete’s Bowl-O-Rama."
+  },
+  {
+    "id": "admitted",
+    "etapa": "vale-oeste",
+    "titulo": "Internado",
+    "ingles": "Admitted",
+    "texto": "Entre no hospital Brookhaven depois do teatro."
+  },
+  {
+    "id": "nightmare-fuel",
+    "etapa": "brookhaven",
+    "titulo": "De Causar Pesadelos",
+    "ingles": "Nightmare Fuel",
+    "texto": "Vença Flesh Lip no hospital Brookhaven."
+  },
+  {
+    "id": "alone-again",
+    "etapa": "brookhaven-escuro",
+    "titulo": "Sozinho de Novo",
+    "ingles": "Alone Again",
+    "texto": "Termine a sequência de fuga após a porta dos dois anéis."
+  },
+  {
+    "id": "into-the-abyss",
+    "etapa": "sociedade",
+    "titulo": "Abismo Adentro",
+    "ingles": "Into the Abyss",
+    "texto": "Desça as escadas compridas da Sociedade Histórica."
+  },
+  {
+    "id": "unforgivable",
+    "etapa": "labirinto",
+    "titulo": "Imperdoável",
+    "ingles": "Unforgivable",
+    "texto": "Derrote Abstract Daddy no início do Labirinto."
+  },
+  {
+    "id": "inner-sanctum",
+    "etapa": "labirinto",
+    "titulo": "Refúgio Sagrado",
+    "ingles": "Inner Sanctum",
+    "texto": "Entre na câmara de Pyramid Head na seção octogonal do Labirinto."
+  },
+  {
+    "id": "a-human-being",
+    "etapa": "labirinto",
+    "titulo": "Um Ser Humano",
+    "ingles": "A Human Being",
+    "texto": "Derrote Eddie na câmara frigorífica do Labirinto."
+  },
+  {
+    "id": "scourge-of-toluca-lake",
+    "etapa": "lago",
+    "titulo": "Castigo no Lago Toluca",
+    "ingles": "Scourge of Toluca Lake",
+    "texto": "Passe pelo menos dez minutos na água antes de atracar. Conte com o jogo ativo e sem pausar."
+  },
+  {
+    "id": "glimmer-of-hope",
+    "etapa": "lago",
+    "titulo": "Centelha de Esperança",
+    "ingles": "Glimmer of Hope",
+    "texto": "Atravesse o lago em direção à luz e entre no jardim do hotel."
+  },
+  {
+    "id": "truly-special",
+    "etapa": "hotel",
+    "titulo": "Realmente Especial",
+    "ingles": "Truly Special",
+    "texto": "Abra o corredor do terceiro andar e entre no quarto 312."
+  },
+  {
+    "id": "it-s-bread",
+    "etapa": "hotel",
+    "titulo": "É Pão",
+    "ingles": "It's Bread",
+    "texto": "Examine a bandeja de pães na cozinha da área dos funcionários do hotel."
+  },
+  {
+    "id": "obsolete",
+    "etapa": "hotel-escuro",
+    "titulo": "Obsoleto",
+    "ingles": "Obsolete",
+    "texto": "Vença o confronto da dupla de Pyramid Heads depois do último save."
+  },
+  {
+    "id": "that-part-of-me",
+    "etapa": "finais-normais",
+    "titulo": "Aquela Parte de Mim",
+    "ingles": "That Part of Me",
+    "texto": "Derrote o último chefe e chegue ao final da campanha."
+  },
+  {
+    "id": "lumberjack",
+    "etapa": "novo-jogo",
+    "titulo": "Lenhador",
+    "ingles": "Lumberjack",
+    "texto": "Retire a motosserra da pilha de toras no Rancho Silent Hill em Novo Jogo+."
+  },
+  {
+    "id": "merciless",
+    "etapa": "combate",
+    "titulo": "Implacável",
+    "ingles": "Merciless",
+    "texto": "Finalize 50 inimigos caídos com pisões."
+  },
+  {
+    "id": "no-big-deal",
+    "etapa": "combate",
+    "titulo": "Nada de Mais",
+    "ingles": "No Big Deal",
+    "texto": "Mate 75 inimigos com armas de fogo."
+  },
+  {
+    "id": "blunt-force-trauma",
+    "etapa": "combate",
+    "titulo": "Traumatismo",
+    "ingles": "Blunt Force Trauma",
+    "texto": "Mate 75 inimigos com armas corpo a corpo."
+  },
+  {
+    "id": "you-never-know",
+    "etapa": "combate",
+    "titulo": "Nunca se Sabe...",
+    "ingles": "You Never Know...",
+    "texto": "Tente abrir portas trancadas 50 vezes."
+  },
+  {
+    "id": "shattered",
+    "etapa": "combate",
+    "titulo": "Estilhaços",
+    "ingles": "Shattered",
+    "texto": "Quebre 50 vidraças pelo caminho."
+  },
+  {
+    "id": "making-peace",
+    "etapa": "finais-normais",
+    "titulo": "Fazendo as Pazes",
+    "ingles": "Making Peace",
+    "texto": "Conclua com o final Leave."
+  },
+  {
+    "id": "vicious-circle",
+    "etapa": "finais-normais",
+    "titulo": "Círculo Vicioso",
+    "ingles": "Vicious Circle",
+    "texto": "Conclua com o final Maria."
+  },
+  {
+    "id": "only-way-out",
+    "etapa": "finais-normais",
+    "titulo": "Única Saída",
+    "ingles": "Only Way Out",
+    "texto": "Conclua com o final In Water."
+  },
+  {
+    "id": "defy-even-death",
+    "etapa": "finais-plus",
+    "titulo": "Desafie Até a Morte",
+    "ingles": "Defy Even Death",
+    "texto": "Recolha os quatro itens rituais no Novo Jogo+ e conclua com Rebirth."
+  },
+  {
+    "id": "the-best-friend",
+    "etapa": "finais-plus",
+    "titulo": "O Melhor Amigo",
+    "ingles": "The Best Friend",
+    "texto": "Monte a chave de cachorro e abra a sala de observação no hotel no Novo Jogo+."
+  },
+  {
+    "id": "tinfoil-hat",
+    "etapa": "finais-plus",
+    "titulo": "Teoria da Conspiração",
+    "ingles": "Tinfoil Hat",
+    "texto": "Acione a gema azul nos quatro pontos do final UFO no Novo Jogo+."
+  },
+  {
+    "id": "i-saw-that-town",
+    "etapa": "finais-plus",
+    "titulo": "Eu Vi Aquela Cidade",
+    "ingles": "I Saw That Town",
+    "texto": "Conclua uma campanha em Novo Jogo+ em qualquer dificuldade."
+  },
+  {
+    "id": "radio-silence",
+    "etapa": "novo-jogo",
+    "titulo": "Silêncio no Rádio",
+    "ingles": "Radio Silence",
+    "texto": "Desligue o rádio assim que recebê-lo e mantenha-o desligado até o fim da partida."
+  },
+  {
+    "id": "james-of-all-trades",
+    "etapa": "armas",
+    "titulo": "James Para Toda Obra",
+    "ingles": "James of All Trades",
+    "texto": "Consiga ao menos uma morte com cada arma básica: tábua, cano, pistola, escopeta e rifle."
+  },
+  {
+    "id": "pieces-unarranged",
+    "etapa": "hotel-escuro",
+    "titulo": "Partes Desorganizadas",
+    "ingles": "Pieces Unarranged",
+    "texto": "Recolha as 26 fotos estranhas em uma única campanha."
+  },
+  {
+    "id": "faster-than-fog",
+    "etapa": "novo-jogo",
+    "titulo": "Mais Ágil que a Névoa",
+    "ingles": "Faster Than Fog",
+    "texto": "Termine a campanha em menos de dez horas no contador do jogo."
+  },
+  {
+    "id": "archivist",
+    "etapa": "hotel-escuro",
+    "titulo": "Arquivista",
+    "ingles": "Archivist",
+    "texto": "Recolha 68 memorandos em uma única campanha."
+  },
+  {
+    "id": "as-close-as-you-like",
+    "etapa": "novo-jogo",
+    "titulo": "Contato Próximo",
+    "ingles": "As Close as You Like",
+    "texto": "Termine uma campanha sem matar inimigos com armas de fogo."
+  },
+  {
+    "id": "party-like-it-s-2001",
+    "etapa": "finais-plus",
+    "titulo": "Curta Como se Fosse 2001",
+    "ingles": "Party Like It's 2001",
+    "texto": "Registre os seis finais clássicos no mesmo perfil do jogo."
+  },
+  {
+    "id": "echoes",
+    "etapa": "hotel-escuro",
+    "titulo": "Ecos",
+    "ingles": "Echoes",
+    "texto": "Interaja com os 26 vislumbres do passado na mesma campanha."
+  },
+  {
+    "id": "you-made-me-happy",
+    "etapa": "finais-plus",
+    "titulo": "Você me Fez Feliz",
+    "ingles": "You Made Me Happy",
+    "texto": "No PS5, desbloqueie os outros 43 troféus do jogo base."
+  }
+]
