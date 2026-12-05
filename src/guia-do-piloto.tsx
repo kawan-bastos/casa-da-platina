@@ -269,18 +269,28 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
           {aviso?.origem === 'roteiro' && <p className="aviso aviso-erro" role="alert">{aviso.mensagem}</p>}
 
           {parteExibida === 'preparacao' && <SecaoDoGuia parte="preparacao">
+            <AvisoDoGuia titulo="O roteiro contém spoilers">
+              O passo a passo revela acontecimentos da história e escolhas importantes para ajudar você a concluir os objetivos da plataforma com menos retrabalho.
+              Use o roteiro se quiser buscar a platina ou o 100% já na primeira campanha, ou se já tiver terminado o jogo pelo menos uma vez.
+              Seguir o roteiro pode prejudicar a experiência de descobrir a história por conta própria. Use por sua conta e risco.
+            </AvisoDoGuia>
             <ul className="avisos-de-preparacao">
               <li>
-                <strong>{trofeus ? 'Platina e 100%' : 'Meta de 100%'}</strong>
+                <h4>{trofeus ? 'Platina e 100%' : 'Meta de 100%'}</h4>
                 <p>{trofeus
-                  ? 'A platina O limite das possibilidades é concedida pelos outros 52 troféus do jogo base na mesma lista da PSN. Para 100%, são 79 troféus: 53 do jogo base com a platina, 13 de Hearts of Stone e 13 de Blood and Wine.'
+                  ? 'Em The Witcher 3: Wild Hunt, a PSN concede a platina O limite das possibilidades quando você obtém os outros 52 troféus do jogo base na mesma edição.'
                   : plataforma === 'xbox'
-                    ? 'Obtenha as 78 conquistas e 2.000 G na mesma lista: 52 e 1.000 G no jogo base, 13 e 500 G em Hearts of Stone, 13 e 500 G em Blood and Wine. Mandou ver vale 50 G e fica junto de Hearts of Stone no roteiro.'
-                    : 'Obtenha as 78 conquistas do AppID 292030: 52 do jogo base, 13 de Hearts of Stone e 13 de Blood and Wine. A lista da Steam termina com a última conquista.'}</p>
+                    ? 'Para completar The Witcher 3: Wild Hunt no Xbox, obtenha as 78 conquistas e 2.000 G na mesma edição.'
+                    : 'Para completar The Witcher 3: Wild Hunt na Steam, obtenha as 78 conquistas do jogo base e das duas expansões.'}</p>
+                <p>{trofeus
+                  ? 'Para chegar a 100%, são 79 troféus ao todo. O jogo base tem 53, contando a platina, e cada expansão tem 13.'
+                  : plataforma === 'xbox'
+                    ? 'O jogo base vale 52 conquistas e 1.000 G. Hearts of Stone e Blood and Wine valem 13 conquistas e 500 G cada. A conquista Mandou ver vale 50 G e está em Hearts of Stone no roteiro.'
+                    : 'O jogo base tem 52 conquistas. Hearts of Stone e Blood and Wine têm 13 cada.'}</p>
               </li>
               <li>
-                <strong>Progresso neste guia</strong>
-                <p>Os checklists registram seu avanço no guia. Para desbloquear as conquistas ou os troféus, cumpra os requisitos dentro do jogo.</p>
+                <h4>Progresso neste guia</h4>
+                <p>Use os checklists para registrar o que você já fez. Cada {trofeus ? 'troféu é concedido pela PSN' : 'conquista é desbloqueada na plataforma'} quando você cumpre os requisitos dentro do jogo.</p>
                 <p>{plataforma === 'steam'
                   ? 'Use Iniciar platina para ler os desbloqueios locais da Steam. Você também pode marcar conquistas manualmente no guia.'
                   : trofeus
@@ -288,14 +298,18 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                     : 'Marque as conquistas após confirmá-las no Xbox. Use a lista Complete Edition / GOTY ou sua atualização Remastered. A edição original tem outra lista e pode mostrar Mandou ver em Atualização de título.'}</p>
               </li>
               <li>
-                <strong>Dificuldade e ordem de jogo</strong>
-                <p>Comece uma campanha nova em <strong>Marcha da Morte!</strong> e mantenha a dificuldade até confirmar Passou no Teste, Superou o Desafio e Seguiu o Caminho. Sangue e Glória! também atende a Superou o Desafio. Depois da campanha, você pode baixar a dificuldade para a limpeza e as expansões. Faça Hearts of Stone primeiro e deixe Blood and Wine para o fim.</p>
+                <h4>Dificuldade e ordem de jogo</h4>
+                <p>Comece uma campanha nova em <strong>Marcha da Morte!</strong> e mantenha a dificuldade até confirmar Passou no Teste, Superou o Desafio e Seguiu o Caminho. Sangue e Glória! também atende a Superou o Desafio.</p>
+                <p>Depois da campanha, você pode baixar a dificuldade para concluir o que ficou pendente. Jogue Hearts of Stone primeiro e deixe Blood and Wine para o fim.</p>
               </li>
               <li>
-                <strong>Saves manuais</strong>
+                <h4>Saves manuais</h4>
                 <p>Alterne arquivos e guarde cópias antes dos avisos do roteiro. Uma campanha é suficiente se você conservar o save para os dois desfechos de Blood and Wine. Use um save limpo para os desbloqueios, especialmente em consoles com mods.</p>
               </li>
             </ul>
+            <LinkDoGuia parte="roteiro" origem={origem} classe="botao botao-secundario abrir-roteiro-da-preparacao">
+              Abrir roteiro <Icone nome="avancar" />
+            </LinkDoGuia>
           </SecaoDoGuia>}
 
           {parteExibida === 'roteiro' && <SecaoDoGuia parte="roteiro">

@@ -32,7 +32,7 @@ export function parteDoGuiaPublicada(destino?: DestinoDoJogo): ParteDoGuia {
   if (destino?.secao === 'guia') {
     const { parte, alvo } = destino;
     if (parte === 'gwent' || parte === 'perdiveis' || alvo?.startsWith('guia-lista-')) return 'checklist';
-    return parte ?? 'roteiro';
+    return parte ?? (alvo ? 'roteiro' : 'preparacao');
   }
-  return 'roteiro';
+  return destino?.secao === 'roteiro' ? 'roteiro' : 'preparacao';
 }
