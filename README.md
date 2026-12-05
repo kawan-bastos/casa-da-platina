@@ -4,7 +4,7 @@
 
 A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Explore o catálogo online, compare a dificuldade e o tempo estimado das platinas e acompanhe seu roteiro com conquistas, checklists e mapas quando houver conteúdo disponível.
 
-[Testar no Windows](docs/desenvolvimento.md#pré-requisitos) · [Gerar o instalador](docs/desenvolvimento.md#compilar-para-produção) · [Como contribuir](#como-contribuir) · [Roadmap](docs/roadmap.md)
+[Versões para Windows](https://github.com/kawan-bastos/casa-da-platina/releases) · [Gerar o instalador](docs/desenvolvimento.md#compilar-para-produção) · [Como contribuir](#como-contribuir) · [Roadmap](docs/roadmap.md)
 
 ![Tela Guias de Platina no Windows, com filtros e cartões que comparam dificuldade, tempo estimado e troféus perdíveis.](docs/capturas/guias-de-platina.png)
 
@@ -17,12 +17,12 @@ A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Ex
 
 </details>
 
-## O que dá para fazer na v0.11.0
+## O que dá para fazer na beta v0.11.0
 
-A **v0.11.0** amplia o guia de **The Witcher 3** para Steam, Xbox e PlayStation. Em **Guia de Platina**, escolha sua plataforma e abra um capítulo do **Roteiro sugerido**. Cada capítulo mostra onde ir, o que fazer, quando salvar e como conferir o resultado. O roteiro cobre o jogo base, **Hearts of Stone** e **Blood and Wine**.
+A **v0.11.0** é a primeira beta oficial da Casa da Platina para Windows. **The Witcher 3** é o único jogo com guia completo nesta beta. Em **Guias de Platina**, abra **Ver jogo**, entre em **Guia de Platina** e escolha Steam, Xbox ou PlayStation. Cada capítulo mostra onde ir, o que fazer, quando salvar e como conferir o resultado. O roteiro cobre o jogo base, **Hearts of Stone** e **Blood and Wine**.
 
-- **Encontrar jogos.** Veja os destaques no Início, navegue pelas fileiras do Catálogo e busque por título ou plataforma. O instalador traz uma seleção de jogos para consultar quando o catálogo online está indisponível.
-- **Escolher uma platina.** Em **Guias de Platina**, compare dificuldade, tempo estimado e troféus perdíveis nos jogos com essas informações. No PlayStation, os troféus do jogo base dão a platina. As duas expansões completam os 100%.
+- **Encontrar o guia.** Abra The Witcher 3 pelo destaque no **Início** ou por **Guias de Platina**. Com o catálogo online disponível, você pode procurar outros jogos por título ou plataforma e conferir se há um guia na ficha.
+- **Planejar a platina.** Veja a dificuldade, o tempo estimado e os avisos de objetivos perdíveis. No PlayStation, os troféus do jogo base dão a platina. As duas expansões completam os 100%.
 - **Acompanhar conquistas da Steam.** **The Witcher 3** é o primeiro jogo com rastreamento local. Escolha **Iniciar platina** na página do jogo para acompanhar em **Conquistas** e **Meu progresso** o que a Steam já registrou no computador.
 - **Retomar seu roteiro.** Marque checklists e salve a etapa atual. No Xbox e no PlayStation, marque também as conquistas ou os troféus no próprio guia. O progresso fica no computador e cada lista tem suas próprias marcações. Em **Configurações → Backup e recuperação**, você pode exportar e restaurar uma cópia.
 - **Ajustar o aplicativo.** Em **Geral**, escolha a página de abertura e decida se quer guardar o tamanho da janela e os filtros. Em **Desempenho**, ajuste os efeitos visuais, a rolagem automática do Catálogo e a qualidade das capas.
@@ -30,9 +30,9 @@ A **v0.11.0** amplia o guia de **The Witcher 3** para Steam, Xbox e PlayStation.
 
 ## Disponibilidade
 
-A **v0.11.0** está disponível no código-fonte para testes no Windows. O instalador NSIS pode ser gerado localmente. O catálogo online usa os serviços configurados para a compilação. O guia incluído, os pacotes instalados, o progresso salvo e o rastreamento local da Steam funcionam offline. [Executar em desenvolvimento](docs/desenvolvimento.md#executar-em-desenvolvimento) · [Configurar os serviços para teste](docs/ux-v0.7.0.md#preparar-os-serviços-locais)
+O instalador da **v0.11.0** foi gerado para teste local e a beta aguarda publicação. Quando sair, abra **Releases**, escolha **v0.11.0** e baixe `Casa da Platina_0.11.0_x64-setup.exe` em **Assets**. Em uma instalação nova, escolha **Instalar**. Se você já usa uma versão anterior, escolha **Atualizar para a versão 0.11.0** para manter seu progresso e suas preferências. [Releases no GitHub](https://github.com/kawan-bastos/casa-da-platina/releases)
 
-O instalador público aguarda a configuração dos serviços HTTPS, incluindo o serviço de atualizações. As opções de Aparência e Acessibilidade e as abas de Mapas Interativos e Comunidade seguem em preparação. [Distribuição para Windows](docs/verificacoes-de-versao.md#preparar-a-distribuição-windows)
+A publicação depende da validação do catálogo online, dos recursos online da Steam e do serviço de atualizações. As opções de Aparência e Acessibilidade e as abas de Mapas Interativos e Comunidade seguem em preparação. [Verificação da beta para Windows](docs/verificacoes-de-versao.md#beta-oficial-para-windows)
 
 ## Como contribuir
 
@@ -42,6 +42,6 @@ Encontrou um erro, quer revisar um guia ou tem uma sugestão? Abra uma issue. Se
 
 ## Sobre o projeto
 
-Este é meu primeiro projeto voltado para um público amplo. Uso IA como apoio no design e na maior parte do desenvolvimento. Enquanto aprendo, testo o que funciona e vou refinando as telas com o retorno de quem usa o aplicativo.
+Este é meu primeiro projeto voltado para um público amplo. Enquanto aprendo, testo o que funciona e vou refinando as telas com o retorno de quem usa o aplicativo.
 
 O código é licenciado sob a [GNU GPLv3 (GPL-3.0-only)](LICENSE).

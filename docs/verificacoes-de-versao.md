@@ -4,6 +4,32 @@ Registro dos testes e ambientes usados em cada entrega. A revisão anterior da e
 
 ## Verificação da v0.11.0
 
+### Beta oficial para Windows
+
+Em 5 de dezembro de 2026, o build local gerou `src-tauri/target/release/bundle/nsis/Casa da Platina_0.11.0_x64-setup.exe` para Windows 11 x64. O executável e o instalador declaram a versão `0.11.0`. O 7-Zip confirmou a integridade do pacote. SHA-256 do instalador de teste local `71bca8cc07fc4dbf427a789cad33e997c88d7b59d8477b40b01dbd0b1569779d`. O artefato aguarda a configuração de produção e a publicação.
+
+| Verificação | Resultado |
+| --- | --- |
+| Ícone e assistente | O Explorador exibiu o ícone da Casa da Platina no executável de distribuição. O título da janela, a arte lateral e o cabeçalho do assistente exibiram a mesma identidade. Os textos e controles usaram o fundo claro nativo do NSIS. |
+| Instalação limpa | O assistente mostrou **Instalar** e concluiu a instalação. O executável instalado abriu o Início sem Vite. O teste usou uma identidade de aplicativo isolada, sem registro de instalação e com o diretório de dados vazio, na mesma conta Windows. |
+| Atualização manual v0.10.0 → v0.11.0 | A v0.10.0 foi gerada a partir de `3dd6121^` e instalada em uma pasta de ensaio. **Atualizar para a versão 0.11.0** iniciou a cópia direto nessa pasta. A v0.11.0 reabriu com a etapa da carta de Zoltan, um item de checklist marcado, a seleção Xbox, **Lembrar tamanho da janela** e o acompanhamento da Steam com o desbloqueio preservado. |
+| Desinstalação | Em outra execução sobre a v0.10.0 de ensaio, **Desinstalar** removeu o executável, o desinstalador e a entrada no Windows e encerrou o fluxo. O banco de progresso permaneceu na pasta de dados. |
+| Atualizador | A v0.10.0 recebeu o aviso da v0.11.0 pelo manifesto HTTPS local. **Baixar e instalar** baixou uma vez a cópia NSIS de ensaio assinada para a versão 0.11.0, instalou em modo passivo e reabriu o executável. O registro, a versão do arquivo e o hash do executável instalado corresponderam ao pacote servido. O certificado local e as chaves descartáveis foram usados apenas no ensaio. A configuração de distribuição continua com validação TLS normal. |
+| Guia publicado | **Guias de Platina** e o destaque do Início mostraram apenas The Witcher 3. O guia e o seletor abriram na versão instalada para Steam, Xbox e PlayStation. A suíte de conteúdo cobre os capítulos, as duas expansões, as edições PS4 e PS5 e a separação das listas por plataforma. |
+| Catálogo online | A ficha abriu com o conteúdo incluído e avisou que as capturas estavam indisponíveis. A compilação local estava sem a origem de produção. A capa, a arte panorâmica, a galeria e a busca real pela IGDB aguardam o serviço público. |
+| Steam | **Iniciar platina** ativou o acompanhamento e registrou um desbloqueio do cache real da Steam após a instalação limpa. O vínculo, a importação de biblioteca, a sincronização de conquistas e o histórico online aguardam o serviço Steam Web API. |
+| Testes automatizados | Passaram a formatação Rust, a suíte Rust em modo release, 63 testes Node.js, a checagem TypeScript e o build Vite. Os testes de contrato dos proxies entraram na suíte com respostas controladas. |
+
+Os caminhos de instalação, atualização e remoção usaram cópias com nome e identificador dedicados para manter a instalação de uso diário intacta. Repita a instalação com o pacote assinado em um perfil Windows separado quando os serviços públicos estiverem prontos. [Empacotar a beta](desenvolvimento.md#empacotar-a-beta-para-publicação)
+
+| Bloqueio de publicação | Dependência |
+| --- | --- |
+| Capa, arte, capturas e busca na IGDB | Origem HTTPS para `CASA_DA_PLATINA_CATALOGO_URL`, proxy de catálogo implantado, Client ID e Client Secret privados e envio de imagens ativado no servidor com `CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS=1`. |
+| Recursos Steam Web API | Origem HTTPS para `CASA_DA_PLATINA_STEAM_URL_PROXY`, proxy implantado com `CASA_DA_PLATINA_STEAM_CHAVE` no servidor e um perfil Steam autorizado com biblioteca e conquistas visíveis para o ensaio online. |
+| Canal de atualização público | Chave de produção do atualizador, URL HTTPS do manifesto da beta, artefato assinado e download de atualização verificado pelo canal público. |
+
+O GitHub respondeu pela página de Releases e ainda não havia versões publicadas. Use essa página para disponibilizar o instalador da beta. [Releases da Casa da Platina](https://github.com/kawan-bastos/casa-da-platina/releases)
+
 ### Capítulos ilustrados e coleção de Gwent
 
 Os cartões do roteiro usam os ícones públicos do AppID 292030 como ilustração compartilhada. O nome, as instruções e o progresso vêm da plataforma selecionada. Ao falhar o carregamento da imagem, o cartão mostra um troféu genérico. [Catálogo público da Steam](https://steamcommunity.com/stats/292030/achievements/)
@@ -14,7 +40,7 @@ O build incluiu as 14 imagens SVG e os 63 testes Node passaram. No Edge, em 430 
 
 ### Revisão do roteiro e catálogo no instalador
 
-O instalador anterior foi compilado sem `CASA_DA_PLATINA_CATALOGO_URL` e abria com erro na consulta inicial. A revisão inclui uma seleção local pesquisável com **The Witcher 3**, **Elden Ring**, **Hades** e **Hollow Knight**. As fichas e os guias comunitários dessa seleção já existentes continuam acessíveis. Com um serviço configurado e respondendo, a consulta usa os jogos do catálogo online. A lista completa e as capas online dependem desse serviço.
+Uma revisão anterior à beta testou o catálogo local com vários exemplos. A beta inclui The Witcher 3 na seleção local pesquisável. Com o serviço HTTPS configurado, a busca usa o catálogo online e mostra a disponibilidade de guia na ficha de cada jogo.
 
 O roteiro tem 13 capítulos ordenados, com um capítulo aberto por vez. Cada capítulo tem um diagrama original de percurso, passos com locais e personagens, avisos antes da ação, checklists e uma referência externa contextual. Os catálogos de objetivos de Steam, Xbox e PlayStation aparecem em painéis filtráveis, com passos numerados nos desafios de exploração, combate e alquimia. A edição PS4 segue disponível com progresso separado do PS5. Os diagramas são parte da interface offline. As imagens e demonstrações de terceiros ficam nas páginas de autoria indicada. O texto dos capítulos é carregado ao entrar no guia.
 

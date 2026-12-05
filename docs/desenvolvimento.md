@@ -59,6 +59,23 @@ Get-ChildItem -LiteralPath '.\src-tauri\target\release\bundle\nsis' -Filter '*-s
 
 Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O executável inclui a interface do aplicativo. Para carregar os jogos no Início e no Catálogo, a compilação precisa apontar para os serviços online configurados. [Pendências para distribuição](ux-v0.7.0.md#pendências-para-distribuição)
 
+### Empacotar a beta para publicação
+
+A distribuição usa o NSIS por usuário e mantém o identificador `com.casadaplatina.app`. O Tauri usa o ícone do aplicativo, as duas artes em `src-tauri/instalador/` e o modelo baseado no Tauri CLI 2.13.0. Ao atualizar o CLI, confira a compatibilidade do modelo, dos includes fornecidos pelo empacotador e dos argumentos do atualizador. [Modelo original](https://github.com/tauri-apps/tauri/tree/tauri-cli-v2.13.0/crates/tauri-bundler/src/bundle/windows/nsis) · [Instalador Windows do Tauri](https://v2.tauri.app/distribute/windows-installer/)
+
+Configure as origens públicas HTTPS a seguir no processo de compilação. Use apenas a origem, sem usuário, senha ou caminho. Os serviços Node.js rodam no servidor atrás do HTTPS. A compilação inclui os endereços públicos.
+
+| Serviço | Variável no build | Configuração privada do servidor |
+| --- | --- | --- |
+| Catálogo IGDB | `CASA_DA_PLATINA_CATALOGO_URL` | Execute `node .\proxy-igdb\iniciar.mjs` com `CASA_DA_PLATINA_IGDB_CLIENTE`, `CASA_DA_PLATINA_IGDB_SEGREDO` e `CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS=1` para habilitar capas, artes e capturas. O proxy reverso encaminha as rotas `/v1/catalogo`, `/v1/jogo`, `/v1/capa` e `/v1/arte` para a porta local 47831. |
+| Steam Web API | `CASA_DA_PLATINA_STEAM_URL_PROXY` | Execute `node .\proxy-steam\iniciar.mjs` com `CASA_DA_PLATINA_STEAM_CHAVE` no servidor. O proxy reverso encaminha as rotas `/v1/` do serviço Steam para a porta local 8787. |
+
+**Iniciar platina** usa o esquema e os desbloqueios que o cliente Steam gravou no computador para o AppID 292030. A tela de **Integração Steam** usa o serviço online para vincular um perfil, importar a biblioteca e sincronizar conquistas do perfil. As definições da aba **Conquistas** tentam primeiro o esquema local, depois o serviço online e por fim a lista incluída para The Witcher 3. O histórico de versões consulta pelo serviço o feed público da Steam e tem notas incluídas para quando ele estiver indisponível. [Rotas do proxy Steam](../proxy-steam/README.md#contrato-http)
+
+Use o [procedimento de assinatura](verificacoes-de-versao.md#preparar-a-distribuição-windows) para configurar a chave pública e uma URL HTTPS estável para o manifesto da beta. A rota `releases/latest` do GitHub aponta para uma release estável. Se a beta for publicada como *pre-release*, aponte o atualizador para um manifesto próprio da beta. Injete a chave privada e a senha somente na etapa de assinatura. Mantenha a versão do pacote em `0.11.0` e use essa mesma versão no manifesto. [Releases do GitHub](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
+
+Com as duas origens no ambiente e a configuração do atualizador pronta, execute `pnpm.cmd tauri build --config CAMINHO_DA_CONFIGURACAO -- --locked`. Antes de publicar, abra o instalador assinado em um Windows de teste e confirme as imagens reais da IGDB, os recursos Steam online com um perfil autorizado, o rastreamento com um cache Steam real e a instalação após download pelo canal de atualização. [Resultados da beta](verificacoes-de-versao.md#beta-oficial-para-windows)
+
 ## Progresso e recuperação
 
 O progresso é salvo no computador. Você pode marcar conquistas e itens de checklist, salvar a etapa atual, fechar o aplicativo e retomar de onde parou. Se a conexão cair, o app mantém as marcações e os conteúdos já gravados no dispositivo. Para carregar o catálogo online ou consultar dados atualizados da Steam, é preciso estar conectado. [Testar mapas e progresso](#testar-um-mapa-na-janela-do-windows)
