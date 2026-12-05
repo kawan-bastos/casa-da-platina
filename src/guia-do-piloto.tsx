@@ -1,7 +1,8 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { capitulosDasExpansoes, capitulosDoWitcher } from './capitulos-do-witcher';
+import { caminhoDasConquistasSteam } from './conquistas-steam';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
 import {
@@ -10,9 +11,11 @@ import {
 } from './guia-do-witcher';
 import { Icone } from './inicio';
 import { focarNoGuia, idDaParte, IndiceDoGuia, LinkDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
+import type { ListaDeVerificacao } from './pacotes';
 import { SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { ListasDeVerificacao } from './roteiro-de-platina';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
+import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a-steam';
@@ -28,6 +31,14 @@ const grupos = [
 ] as const;
 
 const capitulos = { ...capitulosDoWitcher, ...capitulosDasExpansoes };
+const gruposDoChecklist = [
+  { id: idDaParte('gwent'), titulo: 'Gwent', inclui: ({ identificador }: ListaDeVerificacao) => eChecklistDeGwent(identificador) },
+  ...grupos.map(({ dlc }) => ({
+    id: dlc ? undefined : idDaParte('perdiveis'),
+    titulo: dlc ?? 'Jogo base',
+    inclui: (lista: ListaDeVerificacao) => lista.dlc === dlc && !eChecklistDeGwent(lista.identificador),
+  })),
+];
 
 const catalogos = {
   steam: 'https://www.exophase.com/game/the-witcher-3-wild-hunt-steam/achievements/pt-BR/',
@@ -50,6 +61,27 @@ function ConsultaExterna({ endereco, children }: { endereco: string; children: R
   </>;
 }
 
+function AjudaDoCapitulo({ consulta }: { consulta: (typeof capitulosDoWitcher)[string]['consulta'] }) {
+  const dialogo = useRef<HTMLDialogElement>(null);
+  const titulo = useId();
+  return <>
+    <button className="botao botao-secundario ajuda-do-capitulo" type="button" aria-haspopup="dialog"
+      onClick={() => dialogo.current?.showModal()}>
+      <Icone nome="informacao" /> Consulte se precisar de ajuda
+    </button>
+    <dialog ref={dialogo} className="confirmacao consulta-do-capitulo" aria-labelledby={titulo}>
+      <h2 id={titulo}>Ajuda para este capítulo</h2>
+      <div className="referencia-do-capitulo">
+        <ConsultaExterna endereco={consulta.url}>{consulta.rotulo} <Icone nome="linkExterno" /></ConsultaExterna>
+        <p>{consulta.autor} · abre no navegador</p>
+      </div>
+      <form className="acoes-confirmacao" method="dialog">
+        <button className="botao botao-secundario" type="submit" autoFocus>Fechar</button>
+      </form>
+    </dialog>
+  </>;
+}
+
 function SecaoDoGuia({ parte, children }: { parte: ParteDoGuia; children: ReactNode }) {
   const definicao = partesDoGuia.find(({ identificador }) => identificador === parte)!;
   const id = idDaParte(parte);
@@ -62,7 +94,10 @@ function SecaoDoGuia({ parte, children }: { parte: ParteDoGuia; children: ReactN
 }
 
 function AvisoDoGuia({ titulo, children }: { titulo: string; children: ReactNode }) {
-  return <div className="aviso-do-passo"><strong>{titulo}</strong><p>{children}</p></div>;
+  return <div className="aviso-do-passo">
+    <Icone nome="alerta" />
+    <div><strong>{titulo}</strong><p>{children}</p></div>
+  </div>;
 }
 
 type Propriedades = {
@@ -82,31 +117,25 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   const etapasDoRoteiro = guia.etapas.filter((etapa) => etapa.identificador !== etapaDaCartaDeZoltan.identificador);
   const salvo = estado.estado === 'pronto' ? estado.progresso : undefined;
   const etapaSalva = salvo?.etapa_atual;
-  const consultarSpoiler = salvo ? criarConsultaDeSpoilers(guia.etapas, salvo) : () => null;
   const desbloqueios = conquistasDoGuiaDesbloqueadas(guia, plataforma === 'steam' ? idDoPilotoSteam : undefined, estadoSteam?.desbloqueios);
   const marcacoes = new Set(salvo?.conquistas_concluidas);
   const concluidas = new Set([...desbloqueios, ...marcacoes]);
-  const itensDoGuia = guia.listas.flatMap(({ itens }) => itens);
   const itensMarcados = new Set(salvo?.itens_concluidos);
   const parteDoDestino = destino?.secao === 'guia' ? destino.parte : undefined;
   const alvoDoDestino = destino?.secao === 'guia' ? destino.alvo : undefined;
   const secaoDoDestino = destino?.secao;
   const carregandoRetomada = secaoDoDestino === 'roteiro' && estado.estado === 'carregando';
   const parteExibida = secaoDoDestino === 'roteiro' && etapaSalva === etapaDaCartaDeZoltan.identificador
-    ? 'gwent' : parteDoGuiaPublicada(destino);
+    ? 'checklist' : parteDoGuiaPublicada(destino);
   const etapaSolicitada = alvoDoDestino?.startsWith('guia-etapa-') ? alvoDoDestino.slice('guia-etapa-'.length) : undefined;
   const etapaAberta = etapasDoRoteiro.find(({ identificador }) => identificador === (etapaSolicitada ?? etapaSalva))
     ?? etapasDoRoteiro[0];
   const indiceDoCapitulo = etapasDoRoteiro.indexOf(etapaAberta);
   const capitulo = capitulos[etapaAberta.identificador];
-  const revelarCapitulo = etapaAberta.identificador !== 'baw-finais' || Boolean(consultarSpoiler(etapaAberta.spoiler));
   const [termoDeBusca, definirTermoDeBusca] = useState({ parte: parteExibida, valor: '' });
   const busca = termoDeBusca.parte === parteExibida ? termoDeBusca.valor : '';
   const trofeus = plataforma === 'playstation';
   const objetivos = trofeus ? 'troféus' : 'conquistas';
-  const edicaoExibida = plataforma === 'steam' ? 'PC · Remastered'
-    : plataforma === 'xbox' ? 'Xbox One · Complete Edition / GOTY ou Xbox Series X|S · Remastered da mesma edição'
-    : edicoesPlayStation[edicao];
 
   useEffect(() => {
     if (carregandoRetomada || document.activeElement?.closest('.plataformas-guia-publicado')) return;
@@ -121,8 +150,6 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   }, [secaoDoDestino, parteDoDestino, alvoDoDestino, carregandoRetomada, parteExibida]);
 
   const parteDaConquista = (dlc: string | null) => grupos.find((grupo) => grupo.dlc === dlc)?.parte ?? 'jogo-base';
-  const parteDaLista = (identificador: string, dlc: string | null) =>
-    dlc ? parteDaConquista(dlc) : eChecklistDeGwent(identificador) ? 'gwent' : 'perdiveis';
 
   function vinculos(identificadores: string[], tipo: 'conquista' | 'lista') {
     if (!identificadores.length) return null;
@@ -132,7 +159,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
         {identificadores.map((identificador) => {
           const entrada = entradas.find((item) => item.identificador === identificador)!;
           return <li key={identificador}>
-            <LinkDoGuia parte={tipo === 'lista' ? parteDaLista(identificador, entrada.dlc) : parteDaConquista(entrada.dlc)}
+            <LinkDoGuia parte={tipo === 'lista' ? 'checklist' : parteDaConquista(entrada.dlc)}
               alvo={`guia-${tipo}-${identificador}`} origem={origem}>{entrada.titulo}</LinkDoGuia>
           </li>;
         })}
@@ -142,16 +169,16 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
 
   function linkDoPasso(identificador: string | undefined, tipo: 'conquista' | 'lista') {
     const entrada = (tipo === 'conquista' ? guia.conquistas : guia.listas).find((item) => item.identificador === identificador);
-    return entrada && <LinkDoGuia parte={tipo === 'lista' ? parteDaLista(entrada.identificador, entrada.dlc) : parteDaConquista(entrada.dlc)}
+    return entrada && <LinkDoGuia parte={tipo === 'lista' ? 'checklist' : parteDaConquista(entrada.dlc)}
       alvo={`guia-${tipo}-${entrada.identificador}`} origem={origem}>{entrada.titulo}</LinkDoGuia>;
   }
 
-  function verChecklists(dlc: string | null, apenasGwent = false) {
+  function verChecklists(listas: ListaDeVerificacao[]) {
     return (
       <div className="capitulos-guia-publicado">
-        {guia.listas.filter((lista) => lista.dlc === dlc && (!apenasGwent || eChecklistDeGwent(lista.identificador))).map((lista) => {
+        {listas.map((lista) => {
           const cartaDeZoltan = lista.identificador === listaDaCartaDeZoltan.identificador;
-          const localizacao = cartaDeZoltan ? consultarSpoiler(etapaDaCartaDeZoltan.spoiler) : null;
+          const localizacao = etapaDaCartaDeZoltan.spoiler?.texto;
           return (
             <details key={lista.identificador}>
               <summary id={`guia-lista-${lista.identificador}`}>
@@ -171,7 +198,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                 </>}
                 <ListasDeVerificacao listas={[lista]} controles={{
                   itens: itensMarcados, gravando: !salvo || gravando,
-                  aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: consultarSpoiler,
+                  aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: (spoiler) => spoiler?.texto ?? null,
                 }} />
                 {vinculos(guia.conquistas.filter((conquista) => conquista.listas.includes(lista.identificador))
                   .map(({ identificador }) => identificador), 'conquista')}
@@ -200,17 +227,14 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   return (
     <article className="guia-publicado" aria-labelledby={tituloDoGuia}>
       <header className="cabecalho-guia-publicado">
-        <div>
-          <h2 id={tituloDoGuia} tabIndex={-1}><Icone nome="livro" /> Guia de Platina</h2>
-          <p>{edicaoExibida}</p>
-        </div>
+        <h2 id={tituloDoGuia} tabIndex={-1}>Guia de Platina</h2>
         <div className="plataformas-guia-publicado" role="radiogroup" aria-label="Plataforma do guia">
           {Object.keys(nomesDasPlataformasDoGuia).map((chave) => {
             const id = chave as PlataformaDoGuia;
             return <label key={id}>
               <input type="radio" name="plataforma-guia-witcher" value={id} checked={plataforma === id}
                 onChange={() => aoEscolher(id, edicao)} />
-              <span>{nomesDasPlataformasDoGuia[id]}</span>
+              <span><SimboloDaPlataforma plataforma={id} />{nomesDasPlataformasDoGuia[id]}</span>
             </label>;
           })}
         </div>
@@ -218,16 +242,12 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
       <div className="grade-guia-publicado">
         <IndiceDoGuia parteAtiva={parteExibida} origem={origem} />
         <div className="painel leitura-guia-publicado">
-          {(trofeus || salvo) && <div className="seletores-guia-publicado">
-            {trofeus && <label className="campo">
-              Edição PlayStation
-              <select value={edicao} onChange={(evento) => aoEscolher(plataforma, evento.currentTarget.value as EdicaoPlayStation)}>
-                {Object.entries(edicoesPlayStation).map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}
-              </select>
-            </label>}
-            {salvo && <SeletorDeSpoilers modo={salvo.modo_spoilers} gravando={gravando}
-              aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
-          </div>}
+          {trofeus && <label className="campo edicao-do-guia-publicado">
+            Edição PlayStation
+            <select value={edicao} onChange={(evento) => aoEscolher(plataforma, evento.currentTarget.value as EdicaoPlayStation)}>
+              {Object.entries(edicoesPlayStation).map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}
+            </select>
+          </label>}
           {avisoDaEscolha && <p className="aviso aviso-erro" role="alert">{avisoDaEscolha}</p>}
           {estado.estado === 'carregando' && <p role="status">Carregando progresso local…</p>}
           {estado.estado === 'erro' && <div className="aviso aviso-erro" role="alert">
@@ -291,29 +311,32 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               <button type="submit" className="botao botao-secundario">Abrir capítulo</button>
             </form>
 
-            <article className="leitura-do-capitulo" aria-labelledby={`guia-etapa-${etapaAberta.identificador}`}>
+            <article className="leitura-do-capitulo" key={etapaAberta.identificador}
+              aria-labelledby={`guia-etapa-${etapaAberta.identificador}`}>
               <header className="topo-do-capitulo">
-                <p>{etapaAberta.dlc ?? 'Jogo base'}</p>
                 <h4 id={`guia-etapa-${etapaAberta.identificador}`} tabIndex={-1}>{etapaAberta.titulo}</h4>
-                <p>{capitulo.objetivo}</p>
                 {gravarEtapa(etapaAberta.identificador)}
               </header>
 
               <figure className="percurso-do-capitulo">
                 <figcaption>Por onde você vai passar</figcaption>
                 <ol aria-label="Esquema do percurso">
-                  {(revelarCapitulo ? capitulo.percurso : ['Save antes da missão', 'Save antes da escolha', 'Dois resultados']).map((local) =>
-                    <li key={local}>{local}</li>)}
+                  {capitulo.percurso.map((local) => <li key={local}>{local}</li>)}
                 </ol>
               </figure>
 
-              {revelarCapitulo ? (
-                <ol className="passos-do-capitulo">
-                  {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist }) => (
-                    <li key={titulo}>
+              <ol className="passos-do-capitulo">
+                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist }) => (
+                  <li key={titulo}>
+                    <details className="passo-do-capitulo">
+                      <summary>
+                        <span className="rotulo-do-passo">
+                          <strong>{titulo}</strong>
+                          <span className="local-do-passo">{onde}</span>
+                        </span>
+                        <Icone nome="chevron" />
+                      </summary>
                       <div className="corpo-do-passo">
-                        <h5>{titulo}</h5>
-                        <p className="local-do-passo">{onde}</p>
                         {antes && <AvisoDoGuia titulo="Antes de avançar">{antes}</AvisoDoGuia>}
                         <p>{como}</p>
                         {conferir && <p className="confirmacao-do-passo"><strong>Confira antes de seguir</strong> {conferir}</p>}
@@ -332,21 +355,12 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                           {linkDoPasso(checklist, 'lista')}
                         </div>}
                       </div>
-                    </li>
-                  ))}
-                </ol>
-              ) : <AvisoDoGuia titulo="Ponto de não retorno">
-                Faça um save manual antes de The Night of Long Fangs. Guarde outro, no mundo dos contos, antes de conversar com a menina dos fósforos.
-                Selecione <b>Completo</b> no modo de spoilers para ver as duas tentativas.
-              </AvisoDoGuia>}
+                    </details>
+                  </li>
+                ))}
+              </ol>
 
-              {revelarCapitulo && (
-                <div className="referencia-do-capitulo">
-                  <h5>Consulte se precisar de ajuda</h5>
-                  <ConsultaExterna endereco={capitulo.consulta.url}>{capitulo.consulta.rotulo}</ConsultaExterna>
-                  <p>{capitulo.consulta.autor} · abre no navegador</p>
-                </div>
-              )}
+              <AjudaDoCapitulo consulta={capitulo.consulta} />
               <details className="metas-do-capitulo">
                 <summary>{objetivos === 'troféus' ? 'Troféus' : 'Conquistas'} e checklists deste capítulo</summary>
                 {vinculos(etapaAberta.conquistas, 'conquista')}
@@ -354,24 +368,32 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               </details>
               <nav className="continuar-capitulo" aria-label="Continuar o roteiro">
                 {[etapasDoRoteiro[indiceDoCapitulo - 1], etapasDoRoteiro[indiceDoCapitulo + 1]].map((etapa, lado) => etapa && (
-                  <LinkDoGuia key={etapa.identificador} parte="roteiro" alvo={`guia-etapa-${etapa.identificador}`} origem={origem}>
-                    <small>{lado === 0 ? 'Anterior' : 'Próximo capítulo'}</small>
-                    <span>{etapa.titulo}</span>
+                  <LinkDoGuia key={etapa.identificador} parte="roteiro" alvo={`guia-etapa-${etapa.identificador}`} origem={origem}
+                    classe={lado === 0 ? 'capitulo-anterior' : 'capitulo-seguinte'}>
+                    <span>
+                      <small>{lado === 0 ? 'Capítulo anterior' : 'Próximo capítulo'}</small>
+                      <strong>{etapa.titulo}</strong>
+                    </span>
+                    <Icone nome="avancar" />
                   </LinkDoGuia>
                 ))}
               </nav>
             </article>
           </SecaoDoGuia>}
-          {parteExibida === 'gwent' && <SecaoDoGuia parte="gwent">
-            {verChecklists(null, true)}
-          </SecaoDoGuia>}
-          {parteExibida === 'perdiveis' && <SecaoDoGuia parte="perdiveis">
-            <p>Abra uma lista para marcar o que já fez. Para voltar à sequência de missões, use o <LinkDoGuia parte="roteiro" origem={origem}>roteiro sugerido</LinkDoGuia>.</p>
-            {verChecklists(null)}
+          {parteExibida === 'checklist' && <SecaoDoGuia parte="checklist">
+            <div className="capitulos-guia-publicado">
+              {gruposDoChecklist.map(({ id, titulo, inclui }) => (
+                <details key={titulo}>
+                  <summary id={id}>{titulo}</summary>
+                  <div className="conteudo-capitulo-publicado">{verChecklists(guia.listas.filter(inclui))}</div>
+                </details>
+              ))}
+            </div>
           </SecaoDoGuia>}
 
           {grupos.filter(({ parte }) => parte === parteExibida).map(({ parte, dlc }) => {
             const conquistas = guia.conquistas.filter((conquista) => conquista.dlc === dlc);
+            const consultarSpoiler = salvo ? criarConsultaDeSpoilers(guia.etapas, salvo) : () => null;
             return (
               <SecaoDoGuia key={parte} parte={parte}>
                 {parte === 'hearts-of-stone' && <p>Comece perto do nível indicado na missão, em geral 30–32. Consulte os avisos para
@@ -383,17 +405,21 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                 {salvo && <p>{conquistas.filter(({ identificador }) => concluidas.has(identificador)).length} de {conquistas.length} {objetivos}
                   {plataforma === 'xbox' && ` · ${conquistas.filter(({ identificador }) => concluidas.has(identificador))
                     .reduce((total, item) => total + (item.gamerscore ?? 0), 0)} G`}</p>}
-                <label className="campo busca-do-guia">
-                  Buscar {objetivos} neste grupo
-                  <input type="search" value={busca} onChange={(evento) => definirTermoDeBusca({ parte, valor: evento.currentTarget.value })} />
-                </label>
+                <div className="controles-dos-objetivos-guia">
+                  <label className="campo busca-do-guia">
+                    Buscar {objetivos} neste grupo
+                    <input type="search" value={busca} onChange={(evento) => definirTermoDeBusca({ parte, valor: evento.currentTarget.value })} />
+                  </label>
+                  {salvo && <SeletorDeSpoilers modo={salvo.modo_spoilers} gravando={gravando}
+                    aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
+                </div>
                 <div className="capitulos-guia-publicado">
                   {conquistas.filter(({ titulo, identificador }) =>
                     normalizarTextoDeBusca(titulo).includes(normalizarTextoDeBusca(busca))
                     || alvoDoDestino === `guia-conquista-${identificador}`).map((conquista) => {
                     const { identificador, titulo, texto, spoiler, gamerscore, grau } = conquista;
-                    const desbloqueada = desbloqueios.has(identificador);
                     const detalhe = consultarSpoiler(spoiler);
+                    const desbloqueada = desbloqueios.has(identificador);
                     const etapa = etapasDoRoteiro.find((entrada) => entrada.conquistas.includes(identificador));
                     return (
                       <details key={identificador}>
@@ -425,7 +451,6 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                     );
                   })}
                 </div>
-                {dlc && verChecklists(dlc)}
               </SecaoDoGuia>
             );
           })}
@@ -447,19 +472,23 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
             </ul>
           </SecaoDoGuia>}
           <footer className="rodape-guia-publicado">
-            {salvo && <p className="contagem-do-guia" role="status"><strong>Meu progresso</strong>
-              {' · '}{guia.conquistas.filter(({ identificador }) => concluidas.has(identificador)).length}
-              {' de '}{guia.conquistas.length} {objetivos}
-              {trofeus && (marcacoes.has(conquistaDaPlatina) ? ' · Platina registrada' : ' · Platina pendente')}</p>}
+            <div className="resumo-do-progresso-guia">
+              <strong>Meu progresso</strong>
+              {plataforma === 'steam' && (
+                <a className="ligacao-inicio acompanhamento-do-guia" href={caminhoDasConquistasSteam({ origem })}>
+                  <SimboloDaPlataforma plataforma="steam" /> Acompanhamento Steam
+                </a>
+              )}
+              {salvo && <p className="contagem-do-guia" role="status">
+                {guia.conquistas.filter(({ identificador }) => concluidas.has(identificador)).length}
+                {' de '}{guia.conquistas.length} {objetivos}
+                {trofeus && (marcacoes.has(conquistaDaPlatina) ? ' · Platina registrada' : ' · Platina pendente')}</p>}
+            </div>
             {plataforma === 'steam' && <SituacaoDaPlatinaSteam />}
             <nav aria-label="Mais opções do guia">
               <LinkDoGuia parte="preparacao" origem={origem}>Antes de começar</LinkDoGuia>
-              <LinkDoGuia parte="perdiveis" origem={origem}>Checklists do jogo base</LinkDoGuia>
               <LinkDoGuia parte="fontes" origem={origem}>Fontes</LinkDoGuia>
             </nav>
-            {salvo && <p className="contagem-do-guia">
-              {itensDoGuia.filter(({ identificador }) => itensMarcados.has(identificador)).length} de {itensDoGuia.length} itens do guia marcados
-            </p>}
           </footer>
         </div>
       </div>

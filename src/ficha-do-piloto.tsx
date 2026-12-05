@@ -88,9 +88,9 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     ? { marcados: itensDoGuia.filter(({ identificador }) => itensMarcados.has(identificador)).length, total: itensDoGuia.length }
     : undefined;
   const abas = [
-    { alvo: 'geral', href: geral, rotulo: 'Visão geral', icone: 'resumo' },
-    { alvo: 'conquistas', href: conquistas, rotulo: 'Conquistas', icone: 'trofeu' },
-    { alvo: 'guia', href: guia, rotulo: 'Guia de Platina', icone: 'livro' },
+    { alvo: 'geral', href: geral, rotulo: 'Visão geral' },
+    { alvo: 'conquistas', href: conquistas, rotulo: 'Conquistas' },
+    { alvo: 'guia', href: guia, rotulo: 'Guia de Platina' },
   ] as const;
 
   function escolherPlataforma(plataforma: PlataformaDoGuia, edicao: EdicaoPlayStation) {
@@ -115,8 +115,8 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
         </DestaqueDoJogo>}
         <nav className="abas-ficha" aria-label="Seções do jogo">
-          {abas.map(({ alvo, href, rotulo, icone }) => (
-            <a key={alvo} href={href} aria-current={alvo === secao ? 'location' : undefined}><Icone nome={icone} />{rotulo}</a>
+          {abas.map(({ alvo, href, rotulo }) => (
+            <a key={alvo} href={href} aria-current={alvo === secao ? 'location' : undefined}>{rotulo}</a>
           ))}
         </nav>
         <div className="conteudo-ficha">

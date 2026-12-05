@@ -21,10 +21,10 @@ export function focarAoReabrirGuia(evento: MouseEvent<HTMLAnchorElement>, identi
   focarNoGuia(identificador);
 }
 
-export function LinkDoGuia({ parte, alvo, origem, children }: {
-  parte: ParteDoGuia; alvo?: string; origem?: OrigemDaFicha; children: ReactNode;
+export function LinkDoGuia({ parte, alvo, origem, classe = 'ligacao-inicio', children }: {
+  parte: ParteDoGuia; alvo?: string; origem?: OrigemDaFicha; classe?: string; children: ReactNode;
 }) {
-  return <a className="ligacao-inicio"
+  return <a className={classe}
     href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia', parte, alvo }, origem)}
     onClick={(evento) => focarAoReabrirGuia(evento, alvo ?? idDaParte(parte))}>{children}</a>;
 }
@@ -34,7 +34,7 @@ const entradasDoIndice = [
   ['jogo-base', 'Jogo base'],
   ['hearts-of-stone', 'Hearts of Stone'],
   ['blood-and-wine', 'Blood and Wine'],
-  ['gwent', 'Checklist de Gwent'],
+  ['checklist', 'Checklist'],
 ] as const satisfies readonly (readonly [ParteDoGuia, string])[];
 
 export function IndiceDoGuia({ parteAtiva, origem }: {

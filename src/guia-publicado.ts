@@ -14,6 +14,7 @@ export const fonteDoGuia = 'https://www.thewitcher.com/br/pt-br/news/52181/o-pat
 
 export const partesDoGuia = [
   { identificador: 'roteiro', rotulo: 'Roteiro recomendado', icone: 'resumo' },
+  { identificador: 'checklist', rotulo: 'Checklist', icone: 'lista' },
   { identificador: 'gwent', rotulo: 'Checklist de Gwent', icone: 'lista' },
   { identificador: 'preparacao', rotulo: 'Antes de começar', icone: 'informacao' },
   { identificador: 'perdiveis', rotulo: 'Checklists do jogo base', icone: 'catalogo' },
@@ -27,7 +28,11 @@ export const partesDoGuia = [
 export type ParteDoGuia = (typeof partesDoGuia)[number]['identificador'];
 
 export function parteDoGuiaPublicada(destino?: DestinoDoJogo): ParteDoGuia {
-  if (destino?.secao === 'checklists') return 'gwent';
-  if (destino?.secao === 'guia') return destino.parte ?? 'roteiro';
+  if (destino?.secao === 'checklists') return 'checklist';
+  if (destino?.secao === 'guia') {
+    const { parte, alvo } = destino;
+    if (parte === 'gwent' || parte === 'perdiveis' || alvo?.startsWith('guia-lista-')) return 'checklist';
+    return parte ?? 'roteiro';
+  }
   return 'roteiro';
 }
