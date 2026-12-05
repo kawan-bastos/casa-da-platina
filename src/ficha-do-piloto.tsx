@@ -1,10 +1,14 @@
-import type { ReactNode, Ref } from 'react';
+import { useState, type ReactNode, type Ref } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { caminhoDasConquistasSteam, ConquistasSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { focarAoReabrirGuia, GuiaDoPiloto, IndiceDoGuia, tituloDaEtapaPublicada } from './guia-do-piloto';
+import {
+  etapaDaCartaDeZoltan, guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia,
+  nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
+} from './guia-do-witcher';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
 import { Icone, TrofeuDaCasa } from './inicio';
@@ -42,7 +46,6 @@ function AtalhoDeProgresso({ href, rotulo, icone, progresso, estado, alvoAoReabr
   );
 }
 
-const etapaEmDestaque = guiaPublicado.guia.etapas[0];
 const itensDoGuia = guiaPublicado.guia.listas.flatMap(({ itens }) => itens);
 
 export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquistaSelecionada,
@@ -61,9 +64,23 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const rastreamento = useRastreamentoSteam();
   const dados = rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes
     : definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
-  const progressoGuia = useProgressoDoJogo(guiaPublicado.jogo.identificador, true);
+  const [escolha, definirEscolha] = useState<{ plataforma: PlataformaDoGuia; edicao: EdicaoPlayStation }>(() => {
+    try {
+      return lerEscolhaDoGuia(localStorage);
+    } catch {
+      return { plataforma: 'steam', edicao: 'ps5' };
+    }
+  });
+  const [avisoDaEscolha, definirAvisoDaEscolha] = useState<string>();
+  const chaveDoGuia = escolha.plataforma === 'playstation' ? escolha.edicao : escolha.plataforma;
+  const progressoSteamDoGuia = useProgressoDoJogo(identificadoresDoProgressoDoGuia.steam, true);
+  const progressoXbox = useProgressoDoJogo(identificadoresDoProgressoDoGuia.xbox, true);
+  const progressoPs5 = useProgressoDoJogo(identificadoresDoProgressoDoGuia.ps5, true);
+  const progressoPs4 = useProgressoDoJogo(identificadoresDoProgressoDoGuia.ps4, true);
+  const progressoGuia = { steam: progressoSteamDoGuia, xbox: progressoXbox, ps5: progressoPs5, ps4: progressoPs4 }[chaveDoGuia];
   const podeRetomar = progressoGuia.estado.estado === 'pronto'
-    && progressoGuia.estado.progresso.etapa_atual === etapaEmDestaque.identificador;
+    && Boolean(progressoGuia.estado.progresso.etapa_atual);
+  const mostraSteam = !mostraGuiaPublicado || chaveDoGuia === 'steam';
   const progressoSteam = rastreamento.progresso;
   const itensMarcados = progressoGuia.estado.estado === 'pronto' ? new Set(progressoGuia.estado.progresso.itens_concluidos) : undefined;
   const progressoChecklist = itensMarcados
@@ -75,11 +92,22 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     { alvo: 'guia', href: guia, rotulo: 'Guia de Platina', icone: 'livro' },
   ] as const;
 
+  function escolherPlataforma(plataforma: PlataformaDoGuia, edicao: EdicaoPlayStation) {
+    definirEscolha({ plataforma, edicao });
+    try {
+      guardarEscolhaDoGuia(localStorage, plataforma, edicao);
+      definirAvisoDaEscolha(undefined);
+    } catch {
+      definirAvisoDaEscolha('Não foi possível guardar a escolha da plataforma para a próxima abertura.');
+    }
+  }
+
   return (
     <>
       <div className={secao === 'geral' ? 'ficha-piloto ficha-piloto-com-historico' : 'ficha-piloto'}>
-        <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto="PC · Steam">
-          <AcaoDaPlatinaSteam />
+        <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha"
+          contexto={mostraSteam ? 'PC · Steam' : nomesDasPlataformasDoGuia[escolha.plataforma]}>
+          {mostraSteam && <AcaoDaPlatinaSteam />}
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
         </DestaqueDoJogo>
         <nav className="abas-ficha" aria-label="Seções do jogo">
@@ -88,11 +116,12 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           ))}
         </nav>
         <div className="conteudo-ficha">
-          <SituacaoDaPlatinaSteam />
+          {mostraSteam && <SituacaoDaPlatinaSteam />}
           {secao === 'geral' && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length || undefined} />}
           {secao === 'guia' && (pacoteInstalado || (
             <>
-              <GuiaDoPiloto destino={destinoPublicado} progresso={progressoGuia}
+              <GuiaDoPiloto destino={destinoPublicado} origem={origem} progresso={progressoGuia}
+                plataforma={escolha.plataforma} edicao={escolha.edicao} aoEscolher={escolherPlataforma} avisoDaEscolha={avisoDaEscolha}
                 indiceCompacto={<IndiceDoGuia parteAtiva={parteAtiva} origem={origem} compacto />} />
               {temPacote && <p><a className="ligacao-inicio" href={caminhoDoPacote}>Ver pacote instalado</a></p>}
             </>
@@ -113,7 +142,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
                     icone="trofeu" progresso={progressoSteam}
                     estado={!rastreamento.ativo && dados?.length === 0 ? 'Sem conquistas' : '—'} />
                 )}
-                <AtalhoDeProgresso href={checklist} rotulo="Checklist do guia" icone="lista" progresso={progressoChecklist} estado="—"
+                <AtalhoDeProgresso href={checklist} rotulo="Checklists do guia" icone="lista" progresso={progressoChecklist} estado="—"
                   alvoAoReabrir={tituloDaEtapaPublicada} />
               </div>
             </div>
@@ -152,7 +181,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
               <h2 id="titulo-guia-visao-jogo"><Icone nome="trofeu" /> Guia de Platina</h2>
               <div>
                 <span className="icone-ficha-atalho"><Icone nome="lista" /></span>
-                <div><small>Checklist do guia</small><p>{etapaEmDestaque.titulo}</p></div>
+                <div><small>Checklist do guia</small><p>{etapaDaCartaDeZoltan.titulo}</p></div>
               </div>
               <a className="ligacao-inicio" href={checklist}>Abrir checklist <Icone nome="avancar" /></a>
             </section>

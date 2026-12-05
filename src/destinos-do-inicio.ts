@@ -51,7 +51,7 @@ export function textoDeVoltaDoJogo(caminho: string) {
 type FiltroDeAtalho = 'todos' | 'guia' | 'mapas' | 'checklists';
 export type DestinoDoJogo =
   | { secao: 'mapa' | 'roteiro' | 'checklists' }
-  | { secao: 'guia'; parte?: ParteDoGuia }
+  | { secao: 'guia'; parte?: ParteDoGuia; alvo?: string }
   | { secao: 'conquistas'; conquista?: string };
 
 export function caminhoDoCatalogoFiltrado(conteudo: FiltroDeAtalho) {
@@ -91,6 +91,7 @@ function caminhoComDestino(pagina: string, destino?: DestinoDoJogo, origem?: Ori
   const consulta = new URLSearchParams();
   if (destino) consulta.set('abrir', destino.secao);
   if (destino?.secao === 'guia' && destino.parte) consulta.set('parte', destino.parte);
+  if (destino?.secao === 'guia' && destino.alvo) consulta.set('alvo', destino.alvo);
   if (destino?.secao === 'conquistas' && destino.conquista) consulta.set('conquista', destino.conquista);
   if (origem) consulta.set('origem', origem);
   return `${pagina}?${consulta}`;
@@ -102,7 +103,9 @@ export function destinoDoJogo(caminho: string): DestinoDoJogo | undefined {
   const consulta = new URLSearchParams(parametros);
   const secao = consulta.get('abrir');
   if (secao === 'guia' && pagina === caminhoDoPiloto) {
-    return { secao, parte: partesDoGuia.find(({ identificador }) => identificador === consulta.get('parte'))?.identificador };
+    const alvo = consulta.get('alvo');
+    return { secao, parte: partesDoGuia.find(({ identificador }) => identificador === consulta.get('parte'))?.identificador,
+      alvo: alvo && /^guia-(?:etapa|lista|conquista)-[a-z0-9-]+$/.test(alvo) ? alvo : undefined };
   }
   if (secao === 'mapa' || secao === 'roteiro' || secao === 'checklists') return { secao };
   if (secao === 'conquistas') return { secao, conquista: consulta.get('conquista') ?? undefined };

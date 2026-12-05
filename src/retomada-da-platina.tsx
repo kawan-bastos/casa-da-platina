@@ -20,7 +20,7 @@ function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Jornada; capa?
   const { pacote, etapa, objetivos } = jornada;
   const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: capa });
   const local = classeDaCapa(pacote.jogo.identificador);
-  const rotulo = pacote === guiaPublicado ? 'Progresso da seção' : 'Progresso do guia';
+  const rotulo = pacote === guiaPublicado ? 'Progresso do roteiro Steam' : 'Progresso do guia';
   return (
     <div className={`cartao-da-retomada ${local}`}>
       {(url || local) && <span className="capa-da-retomada" aria-hidden="true">

@@ -146,7 +146,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                               : capa && <span className={`imagem-meus-roteiros ${capa}`} aria-hidden="true" />}
                             <div>
                               <h3>{pacote.jogo.titulo}</h3>
-                              <p>{situacao === 'concluido' ? (pacote === guiaPublicado ? 'Seção concluída' : 'Guia concluído')
+                              <p>{situacao === 'concluido' ? (pacote === guiaPublicado ? 'Roteiro Steam concluído' : 'Guia concluído')
                                 : etapaSalva?.titulo ?? pacote.guia.etapas[0]?.titulo}</p>
                               <BarraDoInicio progresso={objetivos} rotulo={`Progresso de ${pacote.jogo.titulo}`} />
                             </div>

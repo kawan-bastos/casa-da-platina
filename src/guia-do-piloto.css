@@ -1,5 +1,5 @@
 .cabecalho-guia-publicado,
-.cabecalho-checklist-publicado {
+.seletores-guia-publicado {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -7,10 +7,28 @@
   gap: 0.65rem 1rem;
 }
 
+.seletores-guia-publicado { align-items: flex-start; justify-content: flex-start; }
+.seletores-guia-publicado select { max-inline-size: 100%; }
+.vinculos-guia-publicado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+.passos-guia-publicado { margin: 0; padding-inline-start: 1.2rem; line-height: 1.65; }
+.conteudo-capitulo-publicado .avisos-guia-publicado {
+  padding: 0.7rem 0.9rem 0.7rem 1.9rem;
+  border-inline-start: 3px solid #efbc7c;
+  background: #252018;
+}
+.conteudo-capitulo-publicado .avisos-guia-publicado strong { color: #f5cca0; }
+.secao-guia-publicado > p { margin-block: 0.65rem; }
+.secao-guia-publicado > .capitulos-guia-publicado + .capitulos-guia-publicado { margin-block-start: 1rem; }
+
 .cabecalho-guia-publicado { padding-bottom: 1rem; }
 .cabecalho-guia-publicado p,
-.secao-guia-publicado p,
-.guia-publicado .disponibilidade-capitulo { color: var(--texto-inicio); }
+.secao-guia-publicado p { color: var(--texto-inicio); }
 .cabecalho-guia-publicado p { margin-top: 0.2rem; font-size: 0.875rem; }
 .cabecalho-guia-publicado h2,
 .secao-guia-publicado h3,
@@ -83,45 +101,29 @@
 
 .capitulos-guia-publicado details[open] summary { background: #113448; }
 .capitulos-guia-publicado details[open] summary::after { transform: rotate(225deg); }
-.capitulos-guia-publicado summary span {
-  flex: 0 0 1.65rem;
-  display: grid;
-  place-items: center;
-  height: 1.65rem;
-  border: 1px solid #567489;
-  border-radius: 50%;
+.capitulos-guia-publicado summary small {
+  color: var(--texto-inicio);
+  font-size: 0.82rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
-.capitulos-guia-publicado details[open] summary span { border-color: #60c2e8; }
 .conteudo-capitulo-publicado { display: grid; gap: 0.75rem; padding: clamp(0.75rem, 2vw, 1.25rem); }
-.checklist-publicado {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(0.6rem, 1.6vw, 1rem);
-  padding-inline-start: clamp(0.55rem, 1.2vw, 0.9rem);
-  border-inline-start: 2px solid #54b6d5;
-}
-.icone-checklist-publicado { align-self: start; display: grid; place-items: center; color: #d6eeff; }
-.icone-checklist-publicado svg { width: 1.85rem; height: 1.85rem; }
-.conteudo-checklist-publicado { display: grid; gap: 0.8rem; }
-.cabecalho-checklist-publicado h4 { font-size: 1.1rem; line-height: 1.35; }
-.disponibilidade-capitulo { font-size: 0.82rem; }
 .guia-publicado .detalhe-com-spoiler {
   margin: 0;
   padding: 0.65rem 0.85rem;
   border-left: 2px solid #4c98bc;
   background: #12232f;
 }
-.checklist-publicado .lista-do-guia {
+.guia-publicado .lista-do-guia {
   padding: 0.15rem 0.8rem 0.2rem;
   border-color: #355568;
   border-radius: 0.55rem;
   background: #0b1822;
 }
-.checklist-publicado .lista-do-guia legend { font-weight: 600; }
-.checklist-publicado .lista-do-guia > div + div { border-top: 1px solid var(--borda); }
-.checklist-publicado .marcacao-guia {
+.guia-publicado .lista-do-guia legend { font-weight: 600; }
+.guia-publicado .lista-do-guia > div + div { border-top: 1px solid var(--borda); }
+.guia-publicado .marcacao-guia {
   align-items: center;
   gap: 0.8rem;
   min-block-size: 2.85rem;
@@ -131,8 +133,8 @@
   font-weight: 600;
   line-height: 1.45;
 }
-.checklist-publicado .marcacao-guia:hover { background: #152a38; }
-.checklist-publicado .marcacao-guia input {
+.guia-publicado .marcacao-guia:hover { background: #152a38; }
+.guia-publicado .marcacao-guia input {
   appearance: none;
   display: grid;
   place-items: center;
@@ -144,11 +146,11 @@
   color: var(--ciano-inicio);
   cursor: inherit;
 }
-.checklist-publicado .marcacao-guia input:checked {
+.guia-publicado .marcacao-guia input:checked {
   border-color: currentColor;
   background: #0c2b3b;
 }
-.checklist-publicado .marcacao-guia input:checked::before {
+.guia-publicado .marcacao-guia input:checked::before {
   width: 0.4rem;
   height: 0.64rem;
   border: solid currentColor;
@@ -158,21 +160,10 @@
 }
 
 @media (forced-colors: active) {
-  .checklist-publicado .marcacao-guia input { appearance: auto; display: block; }
-  .checklist-publicado .marcacao-guia input:checked::before { content: none; }
+  .guia-publicado .marcacao-guia input { appearance: auto; display: block; }
+  .guia-publicado .marcacao-guia input:checked::before { content: none; }
 }
 
-.expansoes-guia-publicado { margin-block: 0.55rem 0; }
-.expansoes-guia-publicado > div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 0.75rem;
-  padding-block: 0.45rem;
-  border-top: 1px solid var(--borda);
-}
-
-.expansoes-guia-publicado dd { margin: 0; color: var(--texto-inicio); font-size: 0.9rem; }
 .fontes-guia-publicado { display: grid; gap: 0.8rem; margin-block: 0.75rem 0; padding: 0; list-style: none; }
 .fontes-guia-publicado p { font-size: 0.875rem; }
 

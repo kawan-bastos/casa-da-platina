@@ -66,8 +66,9 @@ function prepararComparacoes(guias: PacoteComGuia[], jogos: readonly JogoOnline[
     return {
       identificador: jogo.identificador,
       titulo: jogo.titulo,
-      plataformas: jogo.plataformas,
-      comentario: publicado ? '100% das conquistas na Steam.' : undefined,
+      plataformas: publicado ? ['Steam', 'Xbox', 'PlayStation', 'PC (Windows)', 'Xbox One', 'Xbox Series X|S', 'PlayStation 4', 'PlayStation 5']
+        : jogo.plataformas,
+      comentario: publicado ? 'Jogo base, Hearts of Stone e Blood and Wine.' : undefined,
       perdiveis: publicado || alertaDePerdivel ? true : null,
       arte: publicado ? arteDoPiloto : jogos.find((entrada) => tituloParaComparar(entrada.titulo) === tituloParaComparar(jogo.titulo))?.id_arte,
       destinoDoJogo: caminhoDaFicha(jogo, undefined, 'guias'),
@@ -112,7 +113,7 @@ function ArteDoGuia({ ficha }: { ficha: FichaDaComparacao }) {
 
 function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?: Situacao }) {
   const { pacote, comparacao, titulo, plataformas, comentario, perdiveis, fonte } = ficha;
-  const plataforma = pacote === guiaPublicado ? 'PC · Steam' : plataformas.map((nome) => nome.trim()).join(' · ');
+  const plataforma = pacote === guiaPublicado ? 'Steam · Xbox · PlayStation' : plataformas.map((nome) => nome.trim()).join(' · ');
   const [erroAoAbrirFonte, definirErroAoAbrirFonte] = useState(false);
 
   function abrirFonte(evento: MouseEvent<HTMLAnchorElement>) {
@@ -133,7 +134,7 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?
             <p className="plataformas-do-guia">
               {comparacao?.edicao && <span>{comparacao.edicao}</span>}
               <span className="plataforma-do-cartao-guia">{comparacao ? 'PS4' : plataforma}</span>
-              {situacao === 'concluido' && <span>{pacote === guiaPublicado ? 'Seção concluída' : 'Guia concluído'}</span>}
+              {situacao === 'concluido' && <span>{pacote === guiaPublicado ? 'Roteiro Steam concluído' : 'Guia concluído'}</span>}
             </p>
           </header>
           <dl className="dados-do-guia">
@@ -160,7 +161,7 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?
 
 function FaixaDeRetomada({ jornada, ficha }: { jornada: Jornada; ficha: FichaDaComparacao }) {
   const { pacote, etapa, objetivos } = jornada;
-  const checklist = pacote === guiaPublicado || pacote.guia?.conquistas.length === 0 ? 'itens' : 'objetivos';
+  const checklist = pacote.guia?.conquistas.length === 0 ? 'itens' : 'objetivos';
   const contagem = `${objetivos.marcados} de ${objetivos.total} ${checklist}`;
   return (
     <section className="faixa-de-retomada-guia" aria-labelledby="titulo-retomada-guias">

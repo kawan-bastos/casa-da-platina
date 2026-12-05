@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import { test as testar } from 'node:test';
+import catalogoSteam from '../conteudo/conquistas-the-witcher-3.json' with { type: 'json' };
+import {
+  conquistaDaPlatina, etapaDaCartaDeZoltan, guardarEscolhaDoGuia, guiasDoWitcher,
+  identificadoresDoProgressoDoGuia, lerEscolhaDoGuia, listaDaCartaDeZoltan,
+} from '../src/guia-do-witcher.ts';
+import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from '../src/vinculos-com-a-steam.ts';
+
+testar('cobre os catálogos por plataforma e preserva as chaves do AppID 292030', () => {
+  for (const [plataforma, guia] of Object.entries(guiasDoWitcher)) {
+    const grupos = [null, 'Hearts of Stone', 'Blood and Wine'].map((grupo) =>
+      guia.conquistas.filter(({ dlc }) => dlc === grupo));
+    assert.deepEqual(grupos.map((grupo) => grupo.length), [plataforma === 'playstation' ? 53 : 52, 13, 13]);
+    const ids = guia.conquistas.map(({ identificador }) => identificador);
+    assert.equal(new Set(ids).size, ids.length);
+    if (plataforma === 'xbox') {
+      assert.deepEqual(grupos.map((grupo) => grupo.reduce((total, item) => total + item.gamerscore, 0)), [1000, 500, 500]);
+    }
+    if (plataforma === 'playstation') {
+      assert.deepEqual(guiasDoWitcher.playstation.conquistas.filter(({ grau }) => grau === 'Platina')
+        .map(({ identificador, dlc }) => [identificador, dlc]), [[conquistaDaPlatina, null]]);
+    }
+  }
+  assert.deepEqual(new Set(guiasDoWitcher.steam.conquistas.map((item) => item.identificador_conquista_steam)),
+    new Set(catalogoSteam.map(({ identificador }) => identificador)));
+});
+
+testar('exibe os desbloqueios da Steam somente no guia Steam, inclusive sem data registrada', () => {
+  const desbloqueios = { CARD_COLLECTOR: null, EP1_3: 123, EP2_13: 456 };
+  const resultados = Object.entries(guiasDoWitcher).map(([plataforma, guia]) =>
+    conquistasDoGuiaDesbloqueadas(guia, plataforma === 'steam' ? idDoPilotoSteam : undefined, desbloqueios).size);
+  assert.deepEqual(resultados, [3, 0, 0]);
+  assert.equal(conquistasDoGuiaDesbloqueadas(guiasDoWitcher.xbox, idDoPilotoSteam, desbloqueios).size, 0);
+  assert.equal(conquistasDoGuiaDesbloqueadas(guiasDoWitcher.playstation, idDoPilotoSteam, desbloqueios).size, 0);
+});
+
+testar('resolve os vínculos de roteiro, conquistas e checklists em cada edição', () => {
+  for (const guia of Object.values(guiasDoWitcher)) {
+    const ids = new Set(guia.conquistas.map(({ identificador }) => identificador));
+    const listas = new Set(guia.listas.map(({ identificador }) => identificador));
+    const itens = guia.listas.flatMap((lista) => lista.itens.map(({ identificador }) => identificador));
+    assert.equal(new Set(itens).size, itens.length);
+    assert.deepEqual(new Set(guia.etapas.flatMap((etapa) => etapa.conquistas)), ids);
+    assert.deepEqual(new Set(guia.etapas.flatMap((etapa) => etapa.listas)), listas);
+    for (const conquista of guia.conquistas) {
+      assert.ok(conquista.listas.every((id) => listas.has(id)), conquista.identificador);
+    }
+    for (const [etapa, aviso] of [
+      ['preparacao', 'dificuldade-campanha'], ['novigrad', 'baile-gwent'], ['novigrad', 'passiflora'],
+      ['antes-ilha', 'entrada-ilha'], ['final-campanha', 'dijkstra-dialogo'], ['hos-inicio', 'casamento-hos'],
+      ['hos-inicio', 'leilao-hos'], ['hos-final', 'mundo-pintado'], ['baw-inicio', 'golyat'],
+      ['baw-inicio', 'torneio-toussaint'], ['baw-inicio', 'vinhedos'], ['baw-finais', 'finais-baw'],
+    ]) {
+      assert.ok(guia.etapas.find(({ identificador }) => identificador === etapa)
+        ?.alertas.some(({ identificador }) => identificador === aviso), aviso);
+    }
+  }
+});
+
+testar('mantém o progresso antigo da Steam e usa chaves próprias nas listas de console', () => {
+  assert.equal(identificadoresDoProgressoDoGuia.steam, 'guia-casa-the-witcher-3-remastered-steam-292030');
+  assert.equal(new Set(Object.values(identificadoresDoProgressoDoGuia)).size, 4);
+  assert.equal(etapaDaCartaDeZoltan.identificador, 'conferir-carta-de-zoltan');
+  assert.deepEqual(listaDaCartaDeZoltan.itens.map(({ identificador }) => identificador), [
+    'checar-colecao-de-gwent', 'confirmar-carta-na-colecao',
+  ]);
+});
+
+testar('recupera plataforma e edição salvas e usa Steam numa abertura sem preferência', () => {
+  const dados = new Map();
+  const armazenamento = { getItem: (chave) => dados.get(chave), setItem: (chave, valor) => dados.set(chave, valor) };
+  assert.deepEqual(lerEscolhaDoGuia(armazenamento), { plataforma: 'steam', edicao: 'ps5' });
+  guardarEscolhaDoGuia(armazenamento, 'playstation', 'ps4');
+  assert.deepEqual(lerEscolhaDoGuia(armazenamento), { plataforma: 'playstation', edicao: 'ps4' });
+  guardarEscolhaDoGuia(armazenamento, 'xbox', 'ps4');
+  assert.deepEqual(lerEscolhaDoGuia(armazenamento), { plataforma: 'xbox', edicao: 'ps4' });
+});

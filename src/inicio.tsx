@@ -227,7 +227,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
           </span>
           <span className="legenda-do-cartao-inicio">
             <strong>{jogo.titulo}</strong>
-            {jogo === guiaPublicado.jogo && <small>Primeira seção</small>}
+            {jogo === guiaPublicado.jogo && <small>Steam · Xbox · PlayStation</small>}
             {progresso?.total ? <BarraDoInicio progresso={progresso} rotulo={`Progresso do roteiro de ${jogo.titulo}`} /> : null}
           </span>
         </a>
