@@ -195,7 +195,7 @@
 .ilustracao-do-cartao-inicio {
   position: relative;
   display: block;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: var(--proporcao-da-capa);
   background: var(--arte-inicio, none) center / contain no-repeat, #111f2a;
 }
 .capa-do-cartao-inicio {

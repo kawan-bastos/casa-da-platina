@@ -76,7 +76,7 @@
   inset: auto clamp(1.35rem, 3vw, 2.75rem) clamp(1.35rem, 3vw, 2.75rem) auto;
   display: block;
   width: clamp(7rem, 15cqi, 13.75rem);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: var(--proporcao-da-capa);
   object-fit: contain;
   border-radius: 0.7rem;
   background: #11202b;

@@ -3,6 +3,7 @@ import { caminhoDasConquistasSteam } from './conquistas-steam';
 import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
+import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
 import { CapaDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
@@ -123,7 +124,8 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                     {mostrarPlatinaSteam && (
                       <li className="platina-steam-no-progresso">
                         <a href={caminhoDasConquistasSteam({ origem: 'progresso' })}>
-                          {jogoDoPiloto?.id_capa && <CapaDoJogoOnline classe="imagem-meus-roteiros" identificador={jogoDoPiloto.id_capa} />}
+                          <CapaDoJogoOnline classe="imagem-meus-roteiros" identificador={jogoDoPiloto?.id_capa}
+                            incluida={imagensIncluidasDoWitcher.capa} />
                           <div>
                             <h3>{guiaPublicado.jogo.titulo}</h3>
                             <p>{progressoSteam
@@ -138,11 +140,11 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                     )}
                     {lista.map(({ pacote, etapa: etapaSalva, objetivos, situacao }) => {
                       const capa = classeDaCapa(pacote.jogo.identificador);
-                      const capaPublicada = pacote === guiaPublicado ? jogoDoPiloto?.id_capa : undefined;
                       return (
                         <li key={pacote.jogo.identificador}>
                           <a href={caminhoDaFicha(pacote.jogo, { secao: 'roteiro' }, 'progresso')}>
-                            {capaPublicada ? <CapaDoJogoOnline classe="imagem-meus-roteiros" identificador={capaPublicada} />
+                            {pacote === guiaPublicado ? <CapaDoJogoOnline classe="imagem-meus-roteiros" identificador={jogoDoPiloto?.id_capa}
+                              incluida={imagensIncluidasDoWitcher.capa} />
                               : capa && <span className={`imagem-meus-roteiros ${capa}`} aria-hidden="true" />}
                             <div>
                               <h3>{pacote.jogo.titulo}</h3>

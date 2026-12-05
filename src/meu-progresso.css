@@ -56,6 +56,7 @@
 }
 
 .lista-meus-roteiros a:has(.imagem-meus-roteiros) { grid-template-columns: minmax(0, 30%) minmax(0, 1fr) auto; }
+.lista-meus-roteiros a:has(> img.imagem-meus-roteiros) { grid-template-columns: auto minmax(0, 1fr) auto; }
 .lista-meus-roteiros a:hover { background: #162936; border-color: #426377; }
 .lista-meus-roteiros a > svg { color: var(--ciano-inicio); }
 .lista-meus-roteiros h3 { font-size: 1.1rem; }
@@ -69,6 +70,7 @@
   background: var(--arte-inicio) var(--posicao-arte-inicio, center) / cover;
   object-fit: contain;
 }
+img.imagem-meus-roteiros { width: auto; aspect-ratio: var(--proporcao-da-capa); }
 
 .vazio-meus-roteiros { color: var(--texto-inicio); }
 .lateral-meu-progresso { display: grid; gap: 1rem; padding-top: 0.25rem; }

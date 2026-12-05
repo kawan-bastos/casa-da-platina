@@ -1,7 +1,7 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { estimativasDoGuiaPublicado } from './guia-publicado';
-import { fonteDasImagensDoWitcher, imagensIncluidasDoWitcher } from './imagens-do-witcher';
+import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, useImagemDoJogoOnline } from './jogos-do-catalogo';
@@ -9,7 +9,6 @@ import './visao-geral-do-piloto.css';
 
 const fonteDoJogo = 'https://www.thewitcher.com/br/pt-br/witcher3';
 const fonteDasConquistas = 'https://steamcommunity.com/achievements/292030?l=brazilian';
-const fonteDasCapturas = 'https://www.igdb.com/games/the-witcher-3-wild-hunt-remastered';
 
 type CapturaDaGaleria = { identificador?: string; incluida?: string };
 const capturasIncluidas = imagensIncluidasDoWitcher.capturas.map((incluida) => ({ incluida }));
@@ -85,14 +84,6 @@ export function VisaoGeralDoPiloto({ capturas, total }: { capturas: string[]; to
       <section className="painel galeria-visao-jogo" aria-labelledby="titulo-capturas-jogo">
         <h2 id="titulo-capturas-jogo"><Icone nome="imagem" /> Capturas do jogo</h2>
         <GaleriaDoJogo key={usarCatalogo ? capturas.join(':') : 'capturas-incluidas'} capturas={galeria} />
-        <p className="legenda-captura-jogo">Imagens incluídas por CD PROJEKT RED.{' '}
-          <a className="ligacao-inicio" href={fonteDasImagensDoWitcher} target="_blank" rel="noopener noreferrer">
-            Fonte na Loja Steam (abre em outra janela)
-          </a>
-        </p>
-        <a className="ligacao-inicio" href={fonteDasCapturas} target="_blank" rel="noopener noreferrer">
-          Ver a galeria da IGDB (abre em outra janela)
-        </a>
       </section>
       <section className="secao-visao-jogo" aria-labelledby="titulo-sobre-jogo">
         <h2 id="titulo-sobre-jogo"><Icone nome="livro" /> Sobre o jogo</h2>

@@ -4,6 +4,7 @@ import { normalizarTextoDeBusca } from './busca';
 import type { resumirJornadas } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDosGuias, type OrigemDaFicha } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
+import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
 import { useImagemDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
@@ -18,7 +19,8 @@ function capaDaPlatina(pacote: Pacote, jogos: readonly JogoOnline[]) {
 
 function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Jornada; capa?: string | null; origem?: OrigemDaFicha }) {
   const { pacote, etapa, objetivos } = jornada;
-  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: capa });
+  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: capa,
+    incluida: pacote === guiaPublicado ? imagensIncluidasDoWitcher.capa : undefined });
   const local = classeDaCapa(pacote.jogo.identificador);
   const rotulo = pacote === guiaPublicado ? 'Progresso do roteiro Steam' : 'Progresso do guia';
   return (

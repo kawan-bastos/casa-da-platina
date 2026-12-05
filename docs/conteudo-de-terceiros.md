@@ -2,7 +2,7 @@
 
 ## Imagens incluídas na beta v0.11.0
 
-A capa, o destaque panorâmico e as três capturas de **The Witcher 3: Wild Hunt — Remastered** são materiais de CD PROJEKT RED publicados na Steam, AppID `292030`. Os JPEGs foram incluídos sem edição no instalador de teste local e a ficha mostra o crédito junto à galeria. Os direitos sobre as imagens pertencem aos seus titulares. As imagens ficam fora da licença GPL do código. [Ficha oficial na Steam](https://store.steampowered.com/app/292030/)
+A capa, o destaque panorâmico e as três capturas de **The Witcher 3: Wild Hunt — Remastered** são materiais de CD PROJEKT RED publicados na Steam, AppID `292030`. Os JPEGs foram incluídos sem edição no instalador de teste local. O crédito fica em **Fontes**, na ficha do jogo. Os direitos sobre as imagens pertencem aos seus titulares. As imagens ficam fora da licença GPL do código. [Ficha oficial na Steam](https://store.steampowered.com/app/292030/)
 
 | Arquivo | Fonte |
 | --- | --- |

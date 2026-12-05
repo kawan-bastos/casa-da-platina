@@ -11,6 +11,7 @@ import {
 } from './guia-do-witcher';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
+import { fonteDasImagensDoWitcher } from './imagens-do-witcher';
 import { Icone, TrofeuDaCasa } from './inicio';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import { AcaoDaPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
@@ -166,8 +167,8 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
             </dl>
             <details className="fontes-ficha">
               <summary>Fontes <small>IGDB · Steam · CD PROJEKT RED</small></summary>
-              <a href="https://store.steampowered.com/app/292030/" target="_blank" rel="noopener noreferrer">
-                Ficha oficial na Loja Steam (abre em outra janela)
+              <a href={fonteDasImagensDoWitcher} target="_blank" rel="noopener noreferrer">
+                Ficha e imagens de CD PROJEKT RED na Loja Steam (abre em outra janela)
               </a>
               <a href={`https://www.igdb.com/games/${encodeURIComponent(jogo.slug ?? '')}`} target="_blank" rel="noopener noreferrer">
                 Dados do jogo na IGDB (abre em outra janela)
