@@ -4,10 +4,10 @@ import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { dificuldadesDosGuias, ordensDosGuias, situacoesDosGuias, tamanhosDePaginaDosGuias, temposDosGuias,
   type OpcoesDosGuias } from './filtros-de-navegacao';
-import { comparacoesComunitarias, type ComparacaoComunitaria } from './comparacoes-de-platina';
+import { comparacoesComunitarias, valorDaDificuldade, valorDoTempo, type ComparacaoComunitaria } from './comparacoes-de-platina';
 import { resumirJornadas, resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha } from './destinos-do-inicio';
-import { fonteDoGuia, guiaPublicado } from './guia-publicado';
+import { estimativasDoGuiaPublicado, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { classeDaCapa, Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, pacoteDaEdicao, temConquistasSteam, useImagemDoJogoOnline,
@@ -32,6 +32,7 @@ type FichaDaComparacao = {
   fonte?: ComparacaoComunitaria['fonte'];
   pacote?: PacoteComGuia;
   comparacao?: ComparacaoComunitaria;
+  estimativas?: Pick<ComparacaoComunitaria, 'dificuldade' | 'tempo'>;
 };
 
 const semPacotes: Pacote[] = [];
@@ -58,6 +59,7 @@ function prepararComparacoes(guias: PacoteComGuia[], jogos: readonly JogoOnline[
     destinoDoJogo: `${caminhoDoJogoOnline(comparacao.identificadorIgdb)}?origem=guias`,
     fonte: comparacao.fonte,
     comparacao,
+    estimativas: comparacao,
   }));
   const locais = guias.map((pacote) => {
     const { jogo, guia } = pacote;
@@ -66,25 +68,18 @@ function prepararComparacoes(guias: PacoteComGuia[], jogos: readonly JogoOnline[
     return {
       identificador: jogo.identificador,
       titulo: jogo.titulo,
-      plataformas: publicado ? ['Steam', 'Xbox', 'PlayStation', 'PC (Windows)', 'Xbox One', 'Xbox Series X|S', 'PlayStation 4', 'PlayStation 5']
+      plataformas: publicado ? [...plataformasDoGuiaPublicado, 'PC (Windows)', 'Xbox One', 'Xbox Series X|S', 'PlayStation 4', 'PlayStation 5']
         : jogo.plataformas,
-      comentario: publicado ? 'Jogo base, Hearts of Stone e Blood and Wine.' : undefined,
+      comentario: publicado ? 'Tempo para 100%, incluindo Hearts of Stone e Blood and Wine.' : undefined,
       perdiveis: publicado || alertaDePerdivel ? true : null,
       arte: publicado ? arteDoPiloto : jogos.find((entrada) => tituloParaComparar(entrada.titulo) === tituloParaComparar(jogo.titulo))?.id_arte,
       destinoDoJogo: caminhoDaFicha(jogo, undefined, 'guias'),
-      fonte: publicado ? { nome: 'CD PROJEKT RED', url: fonteDoGuia } : undefined,
+      fonte: publicado ? estimativasDoGuiaPublicado.fonte : undefined,
+      estimativas: publicado ? estimativasDoGuiaPublicado : undefined,
       pacote,
     };
   });
   return [...comunitarias, ...locais];
-}
-
-function valorDaDificuldade(dificuldade: ComparacaoComunitaria['dificuldade']) {
-  return dificuldade.maximo === undefined ? `${dificuldade.minimo}/10` : `${dificuldade.minimo}–${dificuldade.maximo}/10`;
-}
-
-function valorDoTempo(tempo: ComparacaoComunitaria['tempo']) {
-  return tempo.maximo === undefined ? `${tempo.minimo} h ou mais` : `${tempo.minimo}–${tempo.maximo} h`;
 }
 
 const semEstimativa = (
@@ -112,8 +107,8 @@ function ArteDoGuia({ ficha }: { ficha: FichaDaComparacao }) {
 }
 
 function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?: Situacao }) {
-  const { pacote, comparacao, titulo, plataformas, comentario, perdiveis, fonte } = ficha;
-  const plataforma = pacote === guiaPublicado ? 'Steam · Xbox · PlayStation' : plataformas.map((nome) => nome.trim()).join(' · ');
+  const { pacote, comparacao, estimativas, titulo, plataformas, comentario, perdiveis, fonte } = ficha;
+  const plataforma = (pacote === guiaPublicado ? plataformasDoGuiaPublicado : plataformas).map((nome) => nome.trim()).join(' · ');
   const [erroAoAbrirFonte, definirErroAoAbrirFonte] = useState(false);
 
   function abrirFonte(evento: MouseEvent<HTMLAnchorElement>) {
@@ -138,8 +133,8 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?
             </p>
           </header>
           <dl className="dados-do-guia">
-            <div><dt>Dificuldade</dt><dd>{comparacao ? valorDaDificuldade(comparacao.dificuldade) : semEstimativa}</dd></div>
-            <div><dt>Tempo estimado</dt><dd>{comparacao ? valorDoTempo(comparacao.tempo) : semEstimativa}</dd></div>
+            <div><dt>Dificuldade</dt><dd>{estimativas ? valorDaDificuldade(estimativas.dificuldade) : semEstimativa}</dd></div>
+            <div><dt>Tempo estimado</dt><dd>{estimativas ? valorDoTempo(estimativas.tempo) : semEstimativa}</dd></div>
             <div><dt>Perdíveis</dt><dd className={perdiveis ? 'guia-com-perdiveis' : undefined}>
               {perdiveis === null ? 'Sem dados' : perdiveis ? 'Sim' : 'Não'}
             </dd></div>
@@ -150,7 +145,7 @@ function CartaoDoGuia({ ficha, situacao }: { ficha: FichaDaComparacao; situacao?
             <a className="botao ver-jogo-destaque" href={ficha.destinoDoJogo} aria-label={`Ver jogo ${titulo}`}>
               <span>Ver jogo</span>
             </a>
-            {fonte && <small>Fonte: <a className="fonte-do-guia" href={fonte.url} target="_blank" rel="noopener noreferrer"
+            {fonte && <small>{pacote === guiaPublicado ? 'Fonte da dificuldade: ' : 'Fonte: '}<a className="fonte-do-guia" href={fonte.url} target="_blank" rel="noopener noreferrer"
               onClick={abrirFonte} onAuxClick={abrirFonte} aria-label={`Fonte de ${titulo}, ${fonte.nome} (abre no navegador)`}>{fonte.nome}</a></small>}
           </footer>
         </div>
@@ -275,8 +270,8 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, aoRecarregarCatalogo
       return (!plataformaSelecionada || ficha.plataformas.some((nome) => chaveDaPlataforma(nome) === plataformaSelecionada))
         && (!opcoes.semPerdiveis || ficha.perdiveis === false)
         && (!situacaoSelecionada || situacoes.get(ficha.identificador) === situacaoSelecionada)
-        && naFaixa(ficha.comparacao?.dificuldade, dificuldade)
-        && naFaixa(ficha.comparacao?.tempo, tempo, true)
+        && naFaixa(ficha.estimativas?.dificuldade, dificuldade)
+        && naFaixa(ficha.estimativas?.tempo, tempo, true)
         && termos.every((termo) => indice.includes(termo));
     });
     if (opcoes.ordem === 'destaques') return filtrados;

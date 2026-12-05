@@ -11,6 +11,15 @@ export const guiaPublicado = {
 export const caminhoDoPiloto = '#/jogos/steam/292030';
 export const slugDoPiloto = 'the-witcher-3-wild-hunt-remastered';
 export const fonteDoGuia = 'https://www.thewitcher.com/br/pt-br/news/52181/o-patch-5-02-de-the-witcher-3-wild-hunt-remastered-ja-esta-disponivel';
+export const plataformasDoGuiaPublicado = ['Steam', 'Xbox', 'PlayStation'];
+export const estimativasDoGuiaPublicado = {
+  dificuldade: { minimo: 6 },
+  tempo: { minimo: 150, maximo: 200 },
+  fonte: {
+    nome: 'PlayStationTrophies',
+    url: 'https://www.playstationtrophies.org/game/the-witcher-3-wild-hunt/guide/',
+  },
+};
 
 export const partesDoGuia = [
   { identificador: 'roteiro', rotulo: 'Roteiro recomendado', icone: 'resumo' },

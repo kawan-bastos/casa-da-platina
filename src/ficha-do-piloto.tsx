@@ -7,12 +7,12 @@ import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do
 import { focarAoReabrirGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import {
   etapaDaCartaDeZoltan, guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia,
-  nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
+  type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
-import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
+import { caminhoDoPiloto, fonteDoGuia, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
 import { Icone, TrofeuDaCasa } from './inicio';
-import { plataformasDoJogo, type DadosDoJogoOnline } from './jogos-do-catalogo';
+import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import { AcaoDaPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
@@ -49,6 +49,7 @@ function AtalhoDeProgresso({ href, rotulo, icone, progresso, estado, alvoAoReabr
 }
 
 const itensDoGuia = guiaPublicado.guia.listas.flatMap(({ itens }) => itens);
+const plataformasDaFicha = plataformasDoGuiaPublicado.join(' · ');
 
 export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquistaSelecionada,
   definicoes, temPacote, pacoteInstalado }: Propriedades) {
@@ -107,10 +108,13 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     <>
       <div className={`ficha-piloto${secao === 'geral' ? ' ficha-piloto-com-historico' : mostraGuiaPublicado ? ' ficha-piloto-com-guia' : ''}`}>
         {mostraGuiaPublicado ? <header className="topo-ficha-do-guia">
-          <h1 ref={titulo} tabIndex={-1}>The Witcher 3: Wild Hunt</h1>
+          <div>
+            <h1 ref={titulo} tabIndex={-1}>The Witcher 3: Wild Hunt</h1>
+            <p className="contexto-destaque-de-jogo">{plataformasDaFicha}</p>
+          </div>
           {mostraSteam && <AcaoDaPlatinaSteam />}
         </header> : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha"
-          contexto={mostraSteam ? 'PC · Steam' : nomesDasPlataformasDoGuia[escolha.plataforma]}>
+          contexto={plataformasDaFicha}>
           {mostraSteam && <AcaoDaPlatinaSteam />}
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
         </DestaqueDoJogo>}
@@ -153,17 +157,12 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           <section className="painel painel-ficha" aria-labelledby="informacoes-ficha">
             <h2 id="informacoes-ficha"><Icone nome="informacao" /> Informações do jogo</h2>
             <dl className="informacoes-ficha">
-              {secao === 'geral' ? (
-                <>
-                  <div><dt>Plataforma</dt><dd>PC · Steam</dd></div>
-                  <div><dt>Gênero</dt><dd>RPG de ação</dd></div>
-                  <div><dt>Modo</dt><dd>Um jogador</dd></div>
-                  <div><dt>Desenvolvedora</dt><dd>CD PROJEKT RED</dd></div>
-                  <div><dt>Idioma</dt><dd>Português do Brasil</dd></div>
-                </>
-              ) : <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>}
-              {jogo.edicao && <div><dt>Edição</dt><dd>{jogo.edicao}</dd></div>}
-              {secao !== 'geral' && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
+              <div><dt>Plataformas</dt><dd>{plataformasDaFicha}</dd></div>
+              <div><dt>Gênero</dt><dd>RPG de ação</dd></div>
+              <div><dt>Modo</dt><dd>Um jogador</dd></div>
+              <div><dt>Desenvolvedora</dt><dd>CD PROJEKT RED</dd></div>
+              <div><dt>Idioma</dt><dd>Português do Brasil</dd></div>
+              <div><dt>Edição</dt><dd>Remastered (Steam, Xbox Series X|S e PS5) · Complete Edition / GOTY (Xbox One e PS4)</dd></div>
             </dl>
             <details className="fontes-ficha">
               <summary>Fontes <small>IGDB · Steam · CD PROJEKT RED</small></summary>

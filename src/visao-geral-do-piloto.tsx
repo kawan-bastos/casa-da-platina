@@ -1,4 +1,6 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
+import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
+import { estimativasDoGuiaPublicado } from './guia-publicado';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, useImagemDoJogoOnline } from './jogos-do-catalogo';
@@ -93,9 +95,12 @@ export function VisaoGeralDoPiloto({ capturas, total }: { capturas: string[]; to
         <dl className="estatisticas-visao-jogo">
           <div><dt>Objetivo na Steam</dt><dd>100% das conquistas</dd></div>
           <div><dt>Conquistas na lista da Steam</dt><dd>{total ?? 'Indisponível'}</dd></div>
-          <div><dt>Dificuldade estimada</dt><dd>Sem estimativa verificada</dd></div>
-          <div><dt>Tempo para todas as conquistas</dt><dd>Sem estimativa verificada</dd></div>
+          <div><dt>Dificuldade estimada</dt><dd>{valorDaDificuldade(estimativasDoGuiaPublicado.dificuldade)}</dd></div>
+          <div><dt>Tempo estimado para 100% com expansões</dt><dd>{valorDoTempo(estimativasDoGuiaPublicado.tempo)}</dd></div>
+          <div><dt>Perdíveis</dt><dd>Sim</dd></div>
         </dl>
+        <p><strong>PlayStation.</strong> A platina vem com os 52 troféus exigidos do jogo base. As duas expansões entram no 100%, que soma 79 troféus contando a platina.</p>
+        <p><strong>Xbox.</strong> A lista coberta soma 78 conquistas e 2.000 G, incluindo as expansões.</p>
         <p><strong>Jogo base.</strong> A lista reúne objetivos de campanha, contratos, combate e Gwent. Para <em>Seguiu o Caminho</em>, mantenha <strong>Marcha da Morte!</strong> até o fim da campanha. Faça saves manuais antes de torneios e avisos de avanço da história. As cartas de Gwent ligadas a missões podem ficar para trás.</p>
         <p><strong>Expansões.</strong> <em>Hearts of Stone</em> e <em>Blood and Wine</em> vêm com a edição Remastered e acrescentam conquistas próprias à lista da Steam. <em>Colecionador de cartas</em> pede as cartas do jogo base.</p>
         <p>Os objetivos se encaixam bem nas missões se você jogar Gwent e fizer contratos ao longo da campanha. Deixar tudo para o fim concentra a coleta e as tarefas repetidas de combate. A dificuldade máxima e as oportunidades que dependem de uma missão são os pontos que mais pedem planejamento.</p>
