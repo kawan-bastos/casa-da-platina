@@ -41,7 +41,7 @@ fn endereco_do_catalogo() -> Result<Url, &'static str> {
     } else {
         None
     };
-    let endereco = configurado.or(padrao).ok_or("servico_indisponivel")?;
+    let endereco = configurado.or(padrao).ok_or("servico_nao_configurado")?;
     let endereco = Url::parse(endereco.trim()).map_err(|_| "servico_indisponivel")?;
     let loopback = matches!(endereco.host(), Some(Host::Ipv4(ip)) if ip.is_loopback());
     if !endereco.has_host()

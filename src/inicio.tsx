@@ -257,6 +257,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
             <span>Ver jogo</span>
           </a>
           {!destaqueDoCatalogo && conectado && selecao.carregando && <p role="status">Carregando jogos…</p>}
+          {selecao.usandoIncluido && <p role="status">Mostrando os jogos incluídos no aplicativo.</p>}
           {!destaqueDoCatalogo && conectado && selecao.erro != null && (
             <>
               <p role="alert">{mensagemDaConsulta(selecao.erro)}</p>

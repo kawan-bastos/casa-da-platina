@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type Ref, type RefObject } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
+import { buscarNoCatalogoIncluido } from './catalogo-incluido';
 import { comparacoesComunitarias } from './comparacoes-de-platina';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaColecaoDoCatalogo, caminhoDoCatalogo, caminhoDoJogo, type ColecaoDoCatalogo } from './destinos-do-inicio';
@@ -88,7 +89,8 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   rolagemAutomatica, qualidadeDasCapas }: PropriedadesDaBusca) {
   const resultados = useRef<HTMLUListElement>(null);
   const novoCartao = useRef<number | null>(null);
-  const { jogos, primeiraPagina, carregando, conectado, erro, temMais, tentarNovamente, carregarMais } = lista;
+  const { jogos, primeiraPagina, carregando, conectado, erro, temMais, tentarNovamente, carregarMais,
+    usandoIncluido, consultaOnlineDesativada } = lista;
   const secaoAberta = secoesDoCatalogo.find((secao) => secao.colecao === colecao);
   const avisoDaColecao = secaoAberta && 'aviso' in secaoAberta ? secaoAberta.aviso : undefined;
   const mostrarTodos = colecao === 'todos' || (!colecao && Boolean(termoAplicado || plataforma));
@@ -128,7 +130,9 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
     if (avisoDaColecao) window.location.hash = caminhoDaColecaoDoCatalogo('todos');
   }
 
-  const estadoDaLista = !conectado ? 'Sem conexão. Os jogos e conteúdos já disponíveis continuam acessíveis.'
+  const estadoDaLista = usandoIncluido
+    ? jogos.length ? 'Mostrando os jogos incluídos no aplicativo.' : 'Nenhum jogo incluído corresponde à busca e aos filtros.'
+    : !conectado ? 'Sem conexão. Os jogos e conteúdos já disponíveis continuam acessíveis.'
     : carregando ? (jogos.length ? 'Carregando mais jogos…' : 'Carregando jogos…')
     : !erro && !jogos.length ? 'Nenhum jogo corresponde à busca e aos filtros.'
     : null;
@@ -171,6 +175,11 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
       {!avisoDaColecao && (estadoDaLista || (conectado && erro != null)) && (
         <div className="situacao-catalogo-online">
           {estadoDaLista && <p role="status">{estadoDaLista}</p>}
+          {conectado && usandoIncluido && !consultaOnlineDesativada && (
+            <button className="botao botao-secundario" type="button" onClick={() => void tentarNovamente()}>
+              Consultar catálogo online
+            </button>
+          )}
           {conectado && erro != null && (
             <div className="mensagem-do-catalogo">
               <p role="alert">{mensagemDaConsulta(erro)}</p>
@@ -267,7 +276,8 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const [consulta, definirConsulta] = useState<Consulta<JogoOnline> | null>(null);
   const [tentativa, definirTentativa] = useState(0);
-  const jogo = encontrado ?? (consulta?.tipo === 'pronto' ? consulta.dados : undefined);
+  const incluido = buscarNoCatalogoIncluido().find((jogo) => jogo.identificador === identificador);
+  const jogo = encontrado ?? (consulta?.tipo === 'pronto' ? consulta.dados : incluido);
   const temGuiaComunitario = comparacoesComunitarias.some((guia) => guia.identificadorIgdb === identificador);
 
   useEffect(() => {

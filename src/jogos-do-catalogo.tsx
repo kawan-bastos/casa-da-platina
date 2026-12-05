@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { invoke } from '@tauri-apps/api/core';
 import type { QualidadeDasCapas } from './preferencias-de-desempenho';
 import { normalizarTextoDeBusca } from './busca';
+import { buscarNoCatalogoIncluido } from './catalogo-incluido';
 import { caminhoDoPiloto, guiaPublicado, slugDoPiloto } from './guia-publicado';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import type { Pacote } from './pacotes';
@@ -108,12 +109,17 @@ export function usePaginaDoCatalogo(ativa: boolean, termo = '', plataforma: numb
     if (ativa && conectado && !atual) void consultar(0);
   }, [ativa, conectado, consultar, atual]);
 
+  const usandoIncluido = !atual?.jogos.length && (!conectado || (atual?.erro != null && atual.erro !== 'busca_invalida'));
+  const jogos = usandoIncluido ? buscarNoCatalogoIncluido(termo, plataforma) : atual?.jogos ?? listaVazia.jogos;
+
   return {
     conectado,
-    jogos: atual?.jogos ?? listaVazia.jogos,
-    primeiraPagina: atual?.jogos.slice(0, atual.quantidadeInicial ?? 0) ?? listaVazia.jogos,
-    carregando: atual?.carregando ?? conectado,
-    erro: atual?.erro,
+    jogos,
+    primeiraPagina: usandoIncluido ? jogos : atual?.jogos.slice(0, atual.quantidadeInicial ?? 0) ?? listaVazia.jogos,
+    carregando: conectado && (atual?.carregando ?? true),
+    erro: usandoIncluido ? undefined : atual?.erro,
+    usandoIncluido,
+    consultaOnlineDesativada: atual?.erro === 'servico_nao_configurado',
     temMais: atual?.proxima_pagina != null,
     tentarNovamente: () => consultar(atual?.proxima_pagina ?? 0),
     carregarMais: () => { if (atual?.proxima_pagina != null) void consultar(atual.proxima_pagina); },
