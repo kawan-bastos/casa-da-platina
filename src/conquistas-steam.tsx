@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import type { OrigemDaFicha } from './destinos-do-inicio';
 import { caminhoDoPiloto } from './guia-publicado';
@@ -79,6 +79,25 @@ export function IconeDaConquista({ arquivo, idAplicativo }: { arquivo: string | 
           onError={() => definirFalha(true)} />
       ) : <Icone nome="trofeu" />}
     </span>
+  );
+}
+
+export function ListaDeConquistasDaFicha({ children }: { children: ReactNode }) {
+  return <ul className="lista-conquistas-steam">{children}</ul>;
+}
+
+export function CartaoDeConquistaDaFicha({ id, titulo, descricao, icone, children }: {
+  id: string; titulo: string; descricao?: string | null; icone: ReactNode; children?: ReactNode;
+}) {
+  return (
+    <li id={id} tabIndex={-1}>
+      {icone}
+      <div>
+        <h3>{titulo}</h3>
+        {descricao && <p>{descricao}</p>}
+        {children}
+      </div>
+    </li>
   );
 }
 
@@ -182,21 +201,17 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
               )}
             </div>
             {Boolean(ordenadas?.length || protegidas) ? (
-              <ul className="lista-conquistas-steam">
+              <ListaDeConquistasDaFicha>
                 {ordenadas?.map(({ identificador, titulo, descricao, icone }) => {
                   const chave = chaveDaConquista(identificador);
                   const nome = titulo ?? identificador;
                   return (
-                    <li key={chave} id={chave} tabIndex={-1}>
-                      <IconeDaConquista key={icone} arquivo={icone} idAplicativo={jogo.id_aplicativo_steam} />
-                      <div>
-                        <h3>{nome}</h3>
-                        {descricao && <p>{descricao}</p>}
-                        {rastreamento.ativo && desbloqueios && (
-                          <small>{estaDesbloqueada(identificador) ? 'Desbloqueada na Steam' : 'Pendente na Steam'}</small>
-                        )}
-                      </div>
-                    </li>
+                    <CartaoDeConquistaDaFicha key={chave} id={chave} titulo={nome} descricao={descricao}
+                      icone={<IconeDaConquista key={icone} arquivo={icone} idAplicativo={jogo.id_aplicativo_steam} />}>
+                      {rastreamento.ativo && desbloqueios && (
+                        <small>{estaDesbloqueada(identificador) ? 'Desbloqueada na Steam' : 'Pendente na Steam'}</small>
+                      )}
+                    </CartaoDeConquistaDaFicha>
                   );
                 })}
                 {protegidas > 0 && (
@@ -206,7 +221,7 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                     <span>Detalhes ocultos</span>
                   </li>
                 )}
-              </ul>
+              </ListaDeConquistasDaFicha>
             ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.'
               : filtroAplicado === 'alcancadas' ? 'Nenhuma conquista alcançada.'
                 : 'Nenhuma conquista pendente.'}</p>}

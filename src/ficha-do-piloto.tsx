@@ -4,6 +4,7 @@ import { caminhoDasConquistasSteam, ConquistasSteam, type useDefinicoesSteam } f
 import type { ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
+import { AbasDaFicha } from './estrutura-da-ficha';
 import { focarAoReabrirGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import {
   etapaDaCartaDeZoltan, guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia,
@@ -17,7 +18,6 @@ import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import { AcaoDaPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
-import './ficha-do-piloto.css';
 
 const GuiaDoPiloto = lazy(() => import('./guia-do-piloto').then(({ GuiaDoPiloto }) => ({ default: GuiaDoPiloto })));
 
@@ -119,11 +119,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           {mostraSteam && <AcaoDaPlatinaSteam />}
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
         </DestaqueDoJogo>}
-        <nav className="abas-ficha" aria-label="Seções do jogo">
-          {abas.map(({ alvo, href, rotulo }) => (
-            <a key={alvo} href={href} aria-current={alvo === secao ? 'location' : undefined}>{rotulo}</a>
-          ))}
-        </nav>
+        <AbasDaFicha abas={abas} selecionada={secao} />
         <div className="conteudo-ficha">
           {!mostraGuiaPublicado && mostraSteam && <SituacaoDaPlatinaSteam />}
           {secao === 'geral' && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length || undefined} />}

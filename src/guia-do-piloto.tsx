@@ -5,6 +5,9 @@ import { capitulosDasExpansoes, capitulosDoWitcher, type EsquemaDoCapitulo } fro
 import { caminhoDasConquistasSteam, IconeDaConquista } from './conquistas-steam';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
+import {
+  AvisoDoGuia, EstruturaDoGuia, InstrucoesDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia,
+} from './estrutura-do-guia';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
 import {
   conquistaDaPlatina, edicoesPlayStation, etapaDaCartaDeZoltan, guiasDoWitcher, listaDaCartaDeZoltan,
@@ -12,7 +15,7 @@ import {
 } from './guia-do-witcher';
 import { Icone } from './inicio';
 import { capturasDosPassos } from './imagens-do-witcher';
-import { focarNoGuia, idDaParte, IndiceDoGuia, LinkDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
+import { focarNoGuia, idDaParte, IndiceDoGuiaDoWitcher, LinkDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import type { ListaDeVerificacao } from './pacotes';
 import { SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { ListasDeVerificacao } from './roteiro-de-platina';
@@ -21,10 +24,12 @@ import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a-steam';
-import './guia-do-piloto.css';
 
 const tituloDoGuia = 'titulo-guia-publicado';
 const idDaColecaoDeGwent = 'guia-lista-colecao-de-cartas';
+const opcoesDePlataforma = (Object.keys(nomesDasPlataformasDoGuia) as PlataformaDoGuia[]).map((valor) => ({
+  valor, rotulo: nomesDasPlataformasDoGuia[valor], simbolo: valor,
+}));
 const iconesDasConquistas: Readonly<Partial<Record<string, { desbloqueado: string; pendente: string }>>> = iconesDoWitcher;
 const eChecklistDeGwent = (id: string) => id === listaDaCartaDeZoltan.identificador || id.startsWith('gwent-');
 
@@ -142,20 +147,11 @@ function AjudaDoCapitulo({ consulta }: { consulta: (typeof capitulosDoWitcher)[s
 
 function SecaoDoGuia({ parte, children }: { parte: ParteDoGuia; children: ReactNode }) {
   const definicao = partesDoGuia.find(({ identificador }) => identificador === parte)!;
-  const id = idDaParte(parte);
   return (
-    <section className="secao-guia-publicado" aria-labelledby={id}>
-      <h3 id={id} tabIndex={-1}><Icone nome={definicao.icone} /> {definicao.rotulo}</h3>
+    <SecaoDaEstruturaDoGuia id={idDaParte(parte)} titulo={definicao.rotulo} icone={definicao.icone}>
       {children}
-    </section>
+    </SecaoDaEstruturaDoGuia>
   );
-}
-
-function AvisoDoGuia({ titulo, children }: { titulo: string; children: ReactNode }) {
-  return <div className="aviso-do-passo">
-    <Icone nome="alerta" />
-    <div><strong>{titulo}</strong><p>{children}</p></div>
-  </div>;
 }
 
 type Propriedades = {
@@ -292,23 +288,10 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   }
 
   return (
-    <article className="guia-publicado" aria-labelledby={tituloDoGuia}>
-      <header className="cabecalho-guia-publicado">
-        <h2 id={tituloDoGuia} tabIndex={-1}>Guia de Platina</h2>
-        <div className="plataformas-guia-publicado" role="radiogroup" aria-label="Plataforma do guia">
-          {Object.keys(nomesDasPlataformasDoGuia).map((chave) => {
-            const id = chave as PlataformaDoGuia;
-            return <label key={id}>
-              <input type="radio" name="plataforma-guia-witcher" value={id} checked={plataforma === id}
-                onChange={() => aoEscolher(id, edicao)} />
-              <span><SimboloDaPlataforma plataforma={id} />{nomesDasPlataformasDoGuia[id]}</span>
-            </label>;
-          })}
-        </div>
-      </header>
-      <div className="grade-guia-publicado">
-        <IndiceDoGuia parteAtiva={parteExibida} origem={origem} />
-        <div className="painel leitura-guia-publicado">
+    <EstruturaDoGuia idTitulo={tituloDoGuia}
+      plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-witcher" opcoes={opcoesDePlataforma}
+        selecionada={plataforma} aoEscolher={(valor) => aoEscolher(valor, edicao)} />}
+      indice={<IndiceDoGuiaDoWitcher parteAtiva={parteExibida} origem={origem} />}>
           {trofeus && <label className="campo edicao-do-guia-publicado">
             Edição PlayStation
             <select value={edicao} onChange={(evento) => aoEscolher(plataforma, evento.currentTarget.value as EdicaoPlayStation)}>
@@ -409,23 +392,9 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
 
               <ol className="passos-do-capitulo">
                 {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura }) => (
-                  <li key={titulo}>
-                    <details className="passo-do-capitulo">
-                      <summary>
-                        <span className="rotulo-do-passo">
-                          <strong>{titulo}</strong>
-                          <span className="local-do-passo">{onde}</span>
-                        </span>
-                        <Icone nome="chevron" />
-                      </summary>
-                      <div className="corpo-do-passo">
-                        {antes && <AvisoDoGuia titulo="Antes de avançar">{antes}</AvisoDoGuia>}
-                        {captura ? <CapturaDoPasso captura={capturasDosPassos[captura]} esquema={imagem} />
-                          : imagem && <EsquemaDoPasso esquema={imagem} />}
-                        {como.includes('\n') ? <ol className="instrucoes-do-objetivo">
-                          {como.split('\n').map((instrucao) => <li key={instrucao}>{instrucao}</li>)}
-                        </ol> : <p>{como}</p>}
-                        {conferir && <p className="confirmacao-do-passo"><strong>Confira antes de seguir</strong> {conferir}</p>}
+                  <PassoDoGuia key={titulo} titulo={titulo} onde={onde} antes={antes} como={como} conferir={conferir}
+                    midia={captura ? <CapturaDoPasso captura={capturasDosPassos[captura]} esquema={imagem} />
+                      : imagem && <EsquemaDoPasso esquema={imagem} />}>
                         {etapaAberta.identificador === 'pomar-branco' && conquista === 'card-collector' && (
                           <p className="confirmacao-do-passo">
                             <strong>Se já saiu da região</strong>
@@ -442,9 +411,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                           {(conquista === 'card-collector' || conquista === 'i-have-a-gwent-problem') &&
                             <LinkDoGuia parte="checklist" alvo={idDaColecaoDeGwent} origem={origem}>Coleção de cartas</LinkDoGuia>}
                         </div>}
-                      </div>
-                    </details>
-                  </li>
+                  </PassoDoGuia>
                 ))}
               </ol>
 
@@ -533,9 +500,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                           {concluidas.has(identificador) && <small>{desbloqueada ? 'Desbloqueada na Steam' : 'Marcado'}</small>}
                         </summary>
                         <div className="conteudo-capitulo-publicado">
-                          {texto.includes('\n') ? <ol className="instrucoes-do-objetivo">
-                            {texto.split('\n').map((passo) => <li key={passo}>{passo}</li>)}
-                          </ol> : <p>{texto}</p>}
+                          <InstrucoesDoGuia texto={texto} />
                           {detalhe && <p className="detalhe-com-spoiler">{detalhe}</p>}
                           {salvo && <label className="marcacao-guia">
                             <input type="checkbox" checked={concluidas.has(identificador)} disabled={desbloqueada}
@@ -592,8 +557,6 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               <LinkDoGuia parte="fontes" origem={origem}>Fontes</LinkDoGuia>
             </nav>
           </footer>
-        </div>
-      </div>
-    </article>
+    </EstruturaDoGuia>
   );
 }
