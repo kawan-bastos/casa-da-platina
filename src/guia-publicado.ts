@@ -1,6 +1,7 @@
 import dados from '../conteudo/the-witcher-3-remastered.json' with { type: 'json' };
 import { guiasDoWitcher } from './guia-do-witcher';
 import type { Pacote } from './pacotes';
+import type { DestinoDoJogo } from './destinos-do-inicio';
 
 export const guiaPublicado = {
   ...dados,
@@ -12,9 +13,9 @@ export const slugDoPiloto = 'the-witcher-3-wild-hunt-remastered';
 export const fonteDoGuia = 'https://www.thewitcher.com/br/pt-br/news/52181/o-patch-5-02-de-the-witcher-3-wild-hunt-remastered-ja-esta-disponivel';
 
 export const partesDoGuia = [
-  { identificador: 'preparacao', rotulo: 'Antes de começar', icone: 'informacao' },
   { identificador: 'roteiro', rotulo: 'Roteiro sugerido', icone: 'resumo' },
-  { identificador: 'perdiveis', rotulo: 'Perdíveis e Gwent', icone: 'catalogo' },
+  { identificador: 'preparacao', rotulo: 'Antes de começar', icone: 'informacao' },
+  { identificador: 'perdiveis', rotulo: 'Checklists do jogo base', icone: 'catalogo' },
   { identificador: 'jogo-base', rotulo: 'Jogo base', icone: 'trofeu' },
   { identificador: 'expansoes', rotulo: 'Expansões', icone: 'mapa' },
   { identificador: 'hearts-of-stone', rotulo: 'Hearts of Stone', icone: 'trofeu' },
@@ -23,3 +24,9 @@ export const partesDoGuia = [
 ] as const;
 
 export type ParteDoGuia = (typeof partesDoGuia)[number]['identificador'];
+
+export function parteDoGuiaPublicada(destino?: DestinoDoJogo): ParteDoGuia {
+  if (destino?.secao === 'checklists') return 'perdiveis';
+  if (destino?.secao === 'guia') return destino.parte ?? 'roteiro';
+  return 'roteiro';
+}

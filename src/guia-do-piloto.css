@@ -197,3 +197,148 @@
   .indice-guia-compacto li + li { border: 0; }
   .indice-guia-compacto a { border-inline-start: 0; border-bottom: 2px solid transparent; border-radius: 0.35rem 0.35rem 0 0; }
 }
+
+/* O roteiro fica em uma coluna de leitura, com avisos no passo em que importam. */
+.topo-ficha-do-guia {
+  grid-area: destaque;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--borda);
+}
+.topo-ficha-do-guia h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 600; }
+
+.guia-publicado {
+  --fundo-do-roteiro: #141c23;
+  --borda-do-roteiro: #384551;
+  --texto-do-roteiro: #edf1f4;
+  --secundario-do-roteiro: #aebbc8;
+  --aviso-do-roteiro: #edc08c;
+  color: var(--texto-do-roteiro);
+}
+.guia-publicado .cabecalho-guia-publicado { align-items: flex-start; padding-bottom: 0; }
+.guia-publicado .cabecalho-guia-publicado h2 { font-size: 1.5rem; font-weight: 600; }
+.guia-publicado .contagem-do-guia { color: var(--secundario-do-roteiro); margin: 0.75rem 0 0; font-variant-numeric: tabular-nums; }
+.guia-publicado .secao-guia-publicado { padding-block: 1.5rem; }
+.guia-publicado .secao-guia-publicado > h3 { font-size: 1.25rem; font-weight: 600; margin: 0 0 1rem; }
+.guia-publicado :is(h2, h3, h4, summary):focus-visible,
+.guia-publicado :is(select, a, button):focus-visible { outline: 2px solid var(--foco-inicio); outline-offset: 4px; }
+
+.navegacao-capitulos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+.navegacao-capitulos .campo { flex: 1 1 18rem; min-inline-size: 0; }
+.navegacao-capitulos select { inline-size: 100%; }
+.navegacao-capitulos button { min-block-size: 2.5rem; }
+
+.leitura-do-capitulo { display: grid; gap: 2rem; max-inline-size: 75ch; }
+.topo-do-capitulo { display: grid; gap: 0.5rem; }
+.topo-do-capitulo h4 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.2; }
+.topo-do-capitulo p { margin: 0; }
+.topo-do-capitulo > :first-child { font-size: 0.875rem; color: var(--secundario-do-roteiro); }
+.topo-do-capitulo button { justify-self: start; margin-block-start: 0.5rem; }
+
+.percurso-do-capitulo {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--borda-do-roteiro);
+  border-radius: 0.5rem;
+  background: var(--fundo-do-roteiro);
+}
+.percurso-do-capitulo figcaption { font-size: 0.875rem; color: var(--secundario-do-roteiro); }
+.percurso-do-capitulo ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 0;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  list-style: none;
+}
+.percurso-do-capitulo li {
+  flex: 1 1 7.25rem;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-inline-end: 0.5rem;
+  position: relative;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.percurso-do-capitulo li::before {
+  content: '';
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border: 2px solid var(--ciano-inicio);
+  border-radius: 50%;
+  background: var(--fundo-do-roteiro);
+  z-index: 1;
+}
+.percurso-do-capitulo li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline: 0.5rem 0;
+  border-block-start: 1px solid var(--borda-do-roteiro);
+}
+
+.passos-do-capitulo {
+  display: grid;
+  gap: 1.5rem;
+  counter-reset: passo-do-guia;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.passos-do-capitulo > li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  counter-increment: passo-do-guia;
+  padding-block-end: 1.5rem;
+  border-block-end: 1px solid var(--borda-do-roteiro);
+}
+.passos-do-capitulo > li::before {
+  content: counter(passo-do-guia);
+  display: grid;
+  place-items: center;
+  block-size: 1.75rem;
+  border: 1px solid var(--borda-do-roteiro);
+  border-radius: 50%;
+  color: var(--secundario-do-roteiro);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.corpo-do-passo { display: grid; gap: 0.75rem; }
+.corpo-do-passo h5, .referencia-do-capitulo h5 { margin: 0; font-weight: 600; font-size: 1.0625rem; line-height: 1.4; }
+.corpo-do-passo p, .referencia-do-capitulo p, .aviso-do-passo p { margin: 0; line-height: 1.65; }
+.corpo-do-passo .local-do-passo {
+  margin-block-start: -0.5rem;
+  color: var(--secundario-do-roteiro);
+  font-size: 0.875rem;
+}
+.aviso-do-passo {
+  padding: 0.75rem 1rem;
+  background: #28241f;
+  border-inline-start: 2px solid var(--aviso-do-roteiro);
+}
+.aviso-do-passo strong { color: var(--aviso-do-roteiro); }
+.guia-publicado .aviso-do-passo p { color: var(--texto-do-roteiro); margin-block-start: 0.25rem; }
+.confirmacao-do-passo strong { display: block; color: var(--texto-do-roteiro); }
+.acoes-do-passo { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.875rem; }
+.referencia-do-capitulo { padding: 1rem; background: var(--fundo-do-roteiro); border-radius: 0.5rem; display: grid; gap: 0.5rem; }
+.referencia-do-capitulo p { font-size: 0.875rem; color: var(--secundario-do-roteiro); }
+.metas-do-capitulo > summary { cursor: pointer; padding-block: 0.5rem; }
+.metas-do-capitulo > ul { margin-block: 0.75rem; }
+.continuar-capitulo { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+.continuar-capitulo a { display: grid; gap: 0.25rem; }
+.continuar-capitulo small { color: var(--secundario-do-roteiro); }
+.busca-do-guia { max-inline-size: 32rem; margin-block: 1rem; }
+.guia-publicado .capitulos-guia-publicado details { border-color: var(--borda-do-roteiro); background: var(--fundo-do-roteiro); }
+.guia-publicado .capitulos-guia-publicado details[open] > summary { background: #1e2934; }

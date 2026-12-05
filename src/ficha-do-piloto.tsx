@@ -1,15 +1,15 @@
-import { useState, type ReactNode, type Ref } from 'react';
+import { lazy, Suspense, useState, type ReactNode, type Ref } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { caminhoDasConquistasSteam, ConquistasSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
-import { focarAoReabrirGuia, GuiaDoPiloto, IndiceDoGuia, tituloDaEtapaPublicada } from './guia-do-piloto';
+import { focarAoReabrirGuia, IndiceDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import {
   etapaDaCartaDeZoltan, guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia,
   nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
-import { caminhoDoPiloto, fonteDoGuia, guiaPublicado } from './guia-publicado';
+import { caminhoDoPiloto, fonteDoGuia, guiaPublicado, parteDoGuiaPublicada } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
 import { Icone, TrofeuDaCasa } from './inicio';
 import { plataformasDoJogo, type DadosDoJogoOnline } from './jogos-do-catalogo';
@@ -17,6 +17,8 @@ import { AcaoDaPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
 import './ficha-do-piloto.css';
+
+const GuiaDoPiloto = lazy(() => import('./guia-do-piloto').then(({ GuiaDoPiloto }) => ({ default: GuiaDoPiloto })));
 
 type Propriedades = {
   jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 };
@@ -60,7 +62,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const destinoPublicado = destino?.secao === 'mapa' ? undefined : destino;
   const secao = conquistaSelecionada !== null ? 'conquistas' : pacoteInstalado || destinoPublicado ? 'guia' : 'geral';
   const mostraGuiaPublicado = secao === 'guia' && !pacoteInstalado;
-  const parteAtiva = destinoPublicado?.secao === 'guia' ? destinoPublicado.parte ?? 'preparacao' : 'roteiro';
+  const parteAtiva = parteDoGuiaPublicada(destinoPublicado);
   const rastreamento = useRastreamentoSteam();
   const dados = rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes
     : definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
@@ -105,11 +107,14 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   return (
     <>
       <div className={secao === 'geral' ? 'ficha-piloto ficha-piloto-com-historico' : 'ficha-piloto'}>
-        <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha"
+        {mostraGuiaPublicado ? <header className="topo-ficha-do-guia">
+          <h1 ref={titulo} tabIndex={-1}>The Witcher 3: Wild Hunt</h1>
+          {mostraSteam && <AcaoDaPlatinaSteam />}
+        </header> : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha"
           contexto={mostraSteam ? 'PC · Steam' : nomesDasPlataformasDoGuia[escolha.plataforma]}>
           {mostraSteam && <AcaoDaPlatinaSteam />}
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
-        </DestaqueDoJogo>
+        </DestaqueDoJogo>}
         <nav className="abas-ficha" aria-label="Seções do jogo">
           {abas.map(({ alvo, href, rotulo, icone }) => (
             <a key={alvo} href={href} aria-current={alvo === secao ? 'location' : undefined}><Icone nome={icone} />{rotulo}</a>
@@ -120,9 +125,11 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           {secao === 'geral' && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length || undefined} />}
           {secao === 'guia' && (pacoteInstalado || (
             <>
-              <GuiaDoPiloto destino={destinoPublicado} origem={origem} progresso={progressoGuia}
-                plataforma={escolha.plataforma} edicao={escolha.edicao} aoEscolher={escolherPlataforma} avisoDaEscolha={avisoDaEscolha}
-                indiceCompacto={<IndiceDoGuia parteAtiva={parteAtiva} origem={origem} compacto />} />
+              <Suspense fallback={<p role="status">Abrindo o roteiro…</p>}>
+                <GuiaDoPiloto destino={destinoPublicado} origem={origem} progresso={progressoGuia}
+                  plataforma={escolha.plataforma} edicao={escolha.edicao} aoEscolher={escolherPlataforma} avisoDaEscolha={avisoDaEscolha}
+                  indiceCompacto={<IndiceDoGuia parteAtiva={parteAtiva} origem={origem} compacto />} />
+              </Suspense>
               {temPacote && <p><a className="ligacao-inicio" href={caminhoDoPacote}>Ver pacote instalado</a></p>}
             </>
           ))}

@@ -201,7 +201,18 @@ fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
     if url.scheme() != "https"
         || !matches!(
             url.host_str(),
-            Some("www.powerpyx.com" | "www.playstationtrophies.org" | "www.thewitcher.com")
+            Some(
+                "www.powerpyx.com"
+                    | "www.playstationtrophies.org"
+                    | "www.thewitcher.com"
+                    | "primagames.com"
+                    | "daynglsgameguides.com"
+                    | "www.neoseeker.com"
+                    | "www.gamepressure.com"
+                    | "www.exophase.com"
+                    | "gwentcards.github.io"
+                    | "cdn-l-thewitcher.cdprojektred.com"
+            )
         )
         || !url.username().is_empty()
         || url.password().is_some()

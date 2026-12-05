@@ -6,6 +6,7 @@ import {
   identificadoresDoProgressoDoGuia, lerEscolhaDoGuia, listaDaCartaDeZoltan,
 } from '../src/guia-do-witcher.ts';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from '../src/vinculos-com-a-steam.ts';
+import { capitulosDasExpansoes, capitulosDoWitcher } from '../src/capitulos-do-witcher.ts';
 
 testar('cobre os catálogos por plataforma e preserva as chaves do AppID 292030', () => {
   for (const [plataforma, guia] of Object.entries(guiasDoWitcher)) {
@@ -75,4 +76,31 @@ testar('recupera plataforma e edição salvas e usa Steam numa abertura sem pref
   assert.deepEqual(lerEscolhaDoGuia(armazenamento), { plataforma: 'playstation', edicao: 'ps4' });
   guardarEscolhaDoGuia(armazenamento, 'xbox', 'ps4');
   assert.deepEqual(lerEscolhaDoGuia(armazenamento), { plataforma: 'xbox', edicao: 'ps4' });
+});
+
+testar('oferece passos localizáveis e um percurso visual do início ao fim', () => {
+  const capitulos = { ...capitulosDoWitcher, ...capitulosDasExpansoes };
+  assert.deepEqual(Object.keys(capitulos), guiasDoWitcher.steam.etapas
+    .filter(({ identificador }) => identificador !== etapaDaCartaDeZoltan.identificador)
+    .map(({ identificador }) => identificador));
+  for (const plataforma of Object.values(guiasDoWitcher)) {
+    for (const [id, capitulo] of Object.entries(capitulos)) {
+      assert.ok(capitulo.percurso.length >= 3 && capitulo.passos.length >= 3, id);
+      assert.equal(new URL(capitulo.consulta.url).protocol, 'https:');
+      for (const { titulo, onde, como, conquista, checklist } of capitulo.passos) {
+        assert.ok(titulo && onde && como, id);
+        if (conquista) assert.ok(plataforma.conquistas.some(({ identificador }) => identificador === conquista), conquista);
+        if (checklist) assert.ok(plataforma.listas.some(({ identificador }) => identificador === checklist), checklist);
+      }
+    }
+  }
+});
+
+testar('explica onde jogar a primeira partida de Gwent, a recompensa e quando salvar', () => {
+  const passos = capitulosDoWitcher['pomar-branco'].passos;
+  assert.ok(passos[0].antes?.includes('Vesemir'));
+  assert.match(passos[1].onde, /Elsa.*balcão/);
+  assert.match(passos[2].onde, /estudioso sentado a uma mesa/);
+  assert.match(passos[2].como, /vencer duas rodadas/);
+  assert.match(passos[2].conferir, /Zoltan Chivay/);
 });
