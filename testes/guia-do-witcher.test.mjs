@@ -100,7 +100,11 @@ testar('explica onde jogar a primeira partida de Gwent, a recompensa e quando sa
   const passos = capitulosDoWitcher['pomar-branco'].passos;
   assert.ok(passos[0].antes?.includes('Vesemir'));
   assert.match(passos[1].onde, /Elsa.*balcão/);
+  assert.match(passos[1].como, /Isca.*Catapulta.*Blue Stripes Commando.*Crinfrid Reavers Dragon Hunter.*Foltest/);
+  assert.equal(passos[1].imagem.arquivo, 'pomar-branco-taverna.svg');
   assert.match(passos[2].onde, /estudioso sentado a uma mesa/);
   assert.match(passos[2].como, /vencer duas rodadas/);
   assert.match(passos[2].conferir, /Zoltan Chivay/);
+  assert.match(passos[3].como, /combate corpo a corpo com força 5/);
+  assert.equal(passos[3].checklist, 'carta-de-zoltan');
 });

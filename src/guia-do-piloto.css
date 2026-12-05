@@ -342,6 +342,9 @@
 .rotulo-do-passo strong { font-size: 1.0625rem; }
 .rotulo-do-passo .local-do-passo { color: var(--secundario-do-roteiro); font-size: 0.875rem; }
 .corpo-do-passo { display: grid; gap: 0.75rem; padding: 0.75rem clamp(0.5rem, 4cqi, 3.25rem) 1.25rem; }
+.imagem-do-passo { margin: 0; max-inline-size: 36rem; }
+.imagem-do-passo img { display: block; inline-size: 100%; block-size: auto; border-radius: 0.5rem; }
+.imagem-do-passo figcaption { margin-block-start: 0.35rem; color: var(--secundario-do-roteiro); font-size: 0.875rem; }
 .corpo-do-passo p, .referencia-do-capitulo p, .aviso-do-passo p { margin: 0; line-height: 1.65; }
 .aviso-do-passo {
   display: grid;

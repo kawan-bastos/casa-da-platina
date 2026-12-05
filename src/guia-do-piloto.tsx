@@ -326,7 +326,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               </figure>
 
               <ol className="passos-do-capitulo">
-                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist }) => (
+                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem }) => (
                   <li key={titulo}>
                     <details className="passo-do-capitulo">
                       <summary>
@@ -338,7 +338,14 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                       </summary>
                       <div className="corpo-do-passo">
                         {antes && <AvisoDoGuia titulo="Antes de avançar">{antes}</AvisoDoGuia>}
-                        <p>{como}</p>
+                        {imagem && <figure className="imagem-do-passo">
+                          <img src={`${import.meta.env.BASE_URL}guias/${imagem.arquivo}`} alt={imagem.descricao}
+                            width={640} height={280} loading="lazy" />
+                          <figcaption>{imagem.legenda}</figcaption>
+                        </figure>}
+                        {como.includes('\n') ? <ol className="instrucoes-do-objetivo">
+                          {como.split('\n').map((instrucao) => <li key={instrucao}>{instrucao}</li>)}
+                        </ol> : <p>{como}</p>}
                         {conferir && <p className="confirmacao-do-passo"><strong>Confira antes de seguir</strong> {conferir}</p>}
                         {etapaAberta.identificador === 'pomar-branco' && conquista === 'card-collector' && (
                           <p className="confirmacao-do-passo">
