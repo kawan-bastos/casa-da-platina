@@ -340,5 +340,6 @@
 .continuar-capitulo a { display: grid; gap: 0.25rem; }
 .continuar-capitulo small { color: var(--secundario-do-roteiro); }
 .busca-do-guia { max-inline-size: 32rem; margin-block: 1rem; }
+.instrucoes-do-objetivo { display: grid; gap: 0.75rem; margin: 0; padding-inline-start: 1.5rem; line-height: 1.65; }
 .guia-publicado .capitulos-guia-publicado details { border-color: var(--borda-do-roteiro); background: var(--fundo-do-roteiro); }
 .guia-publicado .capitulos-guia-publicado details[open] > summary { background: #1e2934; }

@@ -182,7 +182,7 @@
     {
       "identificador": "lilac-and-gooseberries",
       "titulo": "Lilás e groselha",
-      "texto": "Prossiga pela investigação inicial e encontre Yennefer. Automática.",
+      "texto": "Saia de Kaer Morhen pelo tutorial e siga Vesemir até Pomar Branco. Investigue o grifo com o caçador e a herbalista. Depois de resolver a taverna e as cartas, volte a falar com Vesemir. O encontro com Yennefer acontece nessa sequência.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -191,7 +191,7 @@
     {
       "identificador": "family-counselor",
       "titulo": "Terapeuta da família",
-      "texto": "Complete a investigação da família do Barão em Velen. H; não exige um desfecho familiar específico.",
+      "texto": "Após chegar ao Poleiro do Corvo, siga Questões de Família (Family Matters) e use os sentidos de bruxo para examinar os cômodos. Leve a investigação de Tamara e Anna até o fim. Depois de encontrar as duas, siga o objetivo do diário até atualizar a trama do Barão.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -200,7 +200,7 @@
     {
       "identificador": "a-friend-in-need",
       "titulo": "Amigo é para essas coisas",
-      "texto": "Complete Poet Under Pressure e o resgate da história de Novigrad.",
+      "texto": "Siga os contatos de Ciri em Novigrad até entrar em Poet Under Pressure. Dandelion, também chamado Jaskier, é o bardo procurado nessa parte. Complete o resgate e acompanhe a conversa que encerra a missão.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -398,7 +398,7 @@
     {
       "identificador": "geralt-and-friends",
       "titulo": "Geralt e Cia.",
-      "texto": "Vença uma rodada usando somente cartas neutras. Use unidades como Geralt ou Yennefer contra um oponente que já tenha passado. Vença também a partida para atender à descrição em português.",
+      "texto": "Na tela do baralho, confirme que você tem uma unidade neutra forte, como Geralt ou Yennefer.\nDesafie um adversário comum. Em uma rodada em que ele já tiver passado, baixe unidades neutras até ultrapassar a pontuação dele e passe.\nVença também a partida para atender à descrição em português.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -416,7 +416,7 @@
     {
       "identificador": "fist-of-the-south-star",
       "titulo": "Na raça",
-      "texto": "Vença uma luta de punhos sem dano. Contra-ataque golpes fortes, recue após poucos socos; recarregue se for atingido.",
+      "texto": "Salve antes de falar com um juiz de luta.\nQuando o adversário levantar o braço para bater, bloqueie no momento do golpe para contra-atacar. Dê um ou dois socos e afaste-se.\nSe levar qualquer golpe, recarregue e refaça a tentativa. Aproveite os primeiros lutadores de Velen.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -461,7 +461,7 @@
     {
       "identificador": "bombardier",
       "titulo": "Carga explosiva",
-      "texto": "Aprenda fórmulas de seis tipos diferentes de bomba, não seis melhorias da mesma. Consulte alquimistas.",
+      "texto": "Abra Alquimia → Bombas e veja quais fórmulas já conhece.\nProcure fórmulas novas no estoque de herbalistas e alquimistas ou em baús. Priorize bombas com nomes diferentes.\nConte seis tipos distintos, como Samum e Colmeia. Versões superiores de uma mesma bomba fazem parte do mesmo tipo.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -470,7 +470,7 @@
     {
       "identificador": "lets-cook",
       "titulo": "Vamos Cozinhar!",
-      "texto": "Aprenda 12 fórmulas de poções; compre diagramas que faltam e abra baús.",
+      "texto": "Abra Alquimia → Poções para identificar as fórmulas que já estão disponíveis.\nProcure receitas em baús e estoques de herbalistas. Compre as que ainda faltam.\nConfira o desbloqueio ao aprender 12 fórmulas de poção.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -479,7 +479,7 @@
     {
       "identificador": "bookworm",
       "titulo": "Rato de biblioteca",
-      "texto": "Abra e leia 30 documentos, livros ou diários distintos.",
+      "texto": "Depois de pegar um livro, carta ou diário, abra o item na aba correspondente do inventário.\nLeia 30 documentos diferentes ao longo da campanha. Pegue também avisos e documentos nas investigações para completar o total.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -488,7 +488,7 @@
     {
       "identificador": "dendrologist",
       "titulo": "Dendrólogo",
-      "texto": "Adquira todas as habilidades de uma árvore. Use pontos acumulados e, se necessário, poção de restauração de habilidades. Não confundir aprender com equipar.",
+      "texto": "Abra Personagem e escolha uma árvore de habilidades. Guarde os pontos ganhos ao subir de nível e nos Locais de Poder.\nCompre todos os nós dessa árvore. Só aprender as habilidades é suficiente.\nSe os pontos estiverem espalhados, use uma poção de restauração de habilidades e redistribua-os.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -497,7 +497,7 @@
     {
       "identificador": "mutant",
       "titulo": "Mutante",
-      "texto": "Preencha os quatro espaços de mutagênicos quando forem desbloqueados pelo nível.",
+      "texto": "Suba de nível até o menu de Personagem liberar os quatro espaços de mutagênicos. Esses espaços ficam separados das habilidades comuns.\nSaqueie monstros para obter mutagênicos e equipe um em cada espaço. Confira o desbloqueio com os quatro ocupados.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -515,7 +515,7 @@
     {
       "identificador": "globetrotter",
       "titulo": "Andarilho",
-      "texto": "Descubra 100 placas de viagem rápida; explore povoados e cruzamentos ainda desconhecidos.",
+      "texto": "Abra o mapa e procure povoados, pontes e encruzilhadas que ainda não visitou.\nChegue perto de cada placa para registrá-la como ponto de viagem rápida.\nRepita até descobrir 100 placas distintas. Usar a mesma placa várias vezes não aumenta o total.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -533,7 +533,7 @@
     {
       "identificador": "pest-control",
       "titulo": "Dedetização",
-      "texto": "Destrua todos os ninhos de Skellige (rota mais curta) ou todos os de Velen/Novigrad.",
+      "texto": "Leve uma bomba apropriada, como Samum ou Colmeia, e procure os ícones de ninho em Skellige.\nElimine os monstros ao redor. Aproxime-se do ninho e use a ação indicada para plantar a bomba. Afaste-se até a explosão.\nDestrua os cinco ninhos das ilhas e confira se o objetivo apareceu.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -542,7 +542,7 @@
     {
       "identificador": "fire-in-the-hole",
       "titulo": "Bomba, bomba, olha a bomba!",
-      "texto": "Use bombas adequadas para destruir dez ninhos distintos; não deixe de confirmar a interação após eliminar os guardiões.",
+      "texto": "Fabrique bombas de destruição de ninhos antes de sair.\nDerrote os guardiões, interaja com o ninho e aguarde a explosão.\nFaça isso em dez ninhos distintos. Você pode combinar Skellige com Velen e Novigrad.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -551,7 +551,7 @@
     {
       "identificador": "butcher-of-blaviken",
       "titulo": "O carniceiro de Blaviken",
-      "texto": "Derrote cinco inimigos em menos de dez segundos; procure grupo de inimigos fracos e use dano em área.",
+      "texto": "Procure cinco inimigos fracos que possam ser enfrentados juntos. Salve antes de se aproximar.\nDeixe que os cinco se aproximem e finalize o primeiro quando o grupo estiver ao alcance. Use golpes rápidos ou dano em área para finalizar os demais.\nFaça as cinco eliminações em menos de dez segundos e recarregue se precisar ajustar a distância.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -560,7 +560,7 @@
     {
       "identificador": "cant-touch-this",
       "titulo": "Elegância",
-      "texto": "Derrote cinco inimigos em um único combate, sem usar Quen nem sofrer dano de inimigos. A toxicidade é a exceção indicada na lista.",
+      "texto": "Separe um grupo de cinco inimigos fracos e salve antes de lutar.\nEvite Quen nessa tentativa. Esquive para fora dos golpes e ataque um alvo por vez.\nElimine os cinco na mesma luta sem perder vida para eles. Se um golpe atingir Geralt, recarregue.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -569,7 +569,7 @@
     {
       "identificador": "triple-threat",
       "titulo": "Ameaça tripla",
-      "texto": "Em uma mesma luta, finalize três inimigos por três meios distintos (por exemplo espada, sinal e bomba).",
+      "texto": "Encontre três inimigos que se aproximem juntos. Equipe uma bomba de dano e deixe Igni selecionado.\nFinalize um com espada, outro com Igni e o terceiro com bomba, sem sair da mesma luta.\nEnfraqueça os mais resistentes com a espada e reserve cada golpe final para o meio escolhido.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -578,7 +578,7 @@
     {
       "identificador": "what-was-that",
       "titulo": "Pode isso, Arnaldo?",
-      "texto": "Execute golpe, contra-ataque, sinal e arremesso de bomba em até quatro segundos. Prepare a bomba antes de iniciar.",
+      "texto": "Antes da luta, equipe uma bomba num atalho e deixe um sinal selecionado. Procure um humano que ataque corpo a corpo.\nEspere o golpe dele e faça um contra-ataque. Logo em seguida, ataque, lance o sinal e jogue a bomba.\nA ordem pode mudar. As quatro ações precisam caber em quatro segundos.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -587,7 +587,7 @@
     {
       "identificador": "kaer-morhen-trained",
       "titulo": "Treinado em Kaer Morhen",
-      "texto": "Contra-ataque dez ataques seguidos de um adversário humano, sem ser atingido nem bloquear normalmente.",
+      "texto": "Isole um adversário humano com arma comum e salve.\nEspere ele começar cada golpe e pressione a defesa só no momento do ataque para devolver o golpe.\nFaça dez contra-ataques seguidos. Um bloqueio comum ou um golpe recebido quebra a sequência.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -596,7 +596,7 @@
     {
       "identificador": "humpty-dumpty",
       "titulo": "Sai de baixo",
-      "texto": "Derrube dez adversários de alturas com Aard; confirme que a queda é fatal.",
+      "texto": "Procure adversários perto de um desnível alto. Posicione Geralt com o inimigo entre você e a borda.\nUse Aard para empurrar o inimigo. A queda precisa causar a derrota.\nRepita em dez adversários, em um ou mais encontros.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -605,7 +605,7 @@
     {
       "identificador": "the-enemy-of-my-enemy",
       "titulo": "O inimigo do meu inimigo",
-      "texto": "Equipe e use o modo Fantoche de Axii para fazer um inimigo matar outro, vinte vezes.",
+      "texto": "No menu de Personagem, aprenda e equipe a habilidade Fantoche de Axii.\nEm um grupo de inimigos, use a versão alternativa de Axii para que um deles lute por Geralt. Enfraqueça o alvo que ele vai atacar se precisar.\nDeixe que o inimigo controlado dê o golpe final. Repita vinte vezes.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -614,7 +614,7 @@
     {
       "identificador": "environmentally-unfriendly",
       "titulo": "Complô contra a natureza",
-      "texto": "Cause cinquenta mortes com perigos ambientais, como explosão de barris ou gás inflamável.",
+      "texto": "Antes de atacar, observe se há barris explosivos ou bolsas de gás perto do grupo.\nAtraia os inimigos para o perigo. Use Igni para detonar o objeto e deixe a explosão dar o golpe final.\nRepita em encontros diferentes até acumular cinquenta eliminações desse tipo.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -623,7 +623,7 @@
     {
       "identificador": "that-is-the-evilest-thing",
       "titulo": "Maldade pouca é bobagem...",
-      "texto": "Incendeie gás de Sonho do Dragão por contato com inimigo em chamas dez vezes; não basta acender o gás diretamente com Igni.",
+      "texto": "Equipe a bomba Sonho do Dragão. Procure um alvo que sobreviva a alguns golpes.\nIncendeie o inimigo e lance a bomba de modo que ele toque a nuvem de gás enquanto estiver em chamas.\nDeixe a chama do inimigo detonar a nuvem. Repita dez vezes. Lançar Igni diretamente no gás não cumpre a condição.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -632,7 +632,7 @@
     {
       "identificador": "overkill",
       "titulo": "Exagero",
-      "texto": "Aplique sangramento, veneno e queimadura ao mesmo inimigo simultaneamente, dez vezes. Use efeitos de equipamento e bombas/sinais; escolha alvo resistente para não matá-lo antes da combinação.",
+      "texto": "Escolha um inimigo resistente e prepare uma arma que cause sangramento, um efeito de veneno e uma fonte de fogo.\nAplique o sangramento e o veneno e acenda o alvo com Igni ou outra fonte de queimadura antes que os primeiros efeitos acabem.\nConte uma tentativa quando os três estiverem ativos ao mesmo tempo no mesmo inimigo. Repita dez vezes.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -641,7 +641,7 @@
     {
       "identificador": "master-marksman",
       "titulo": "Atirador de elite",
-      "texto": "Finalize cinquenta inimigos humanoides com disparos de besta na cabeça. Enfraqueça cada alvo antes de mirar manualmente.",
+      "texto": "Equipe a besta no menu de inventário e confira o botão de mirar. Procure humanos ou não humanos no mapa.\nEnfraqueça um inimigo com a espada. Segure a mira manual e alinhe a cabeça antes de disparar.\nA morte precisa vir do disparo na cabeça. Repita em cinquenta alvos humanoides.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -731,7 +731,7 @@
     {
       "identificador": "can-quit-anytime-i-want",
       "titulo": "Posso largar quando quiser",
-      "texto": "Mantenha sete poções ou decocções ativas simultaneamente; use habilidades de tolerância e poções de baixa toxicidade, ajustando a build à versão.",
+      "texto": "Aprenda e equipe habilidades que aumentam sua tolerância à toxicidade. Abra Alquimia e prepare sete poções ou elixires diferentes.\nPrefira opções de toxicidade baixa e confira quanto ainda pode consumir.\nUse as sete em sequência curta, antes que o primeiro efeito expire. Se a toxicidade impedir de beber, ajuste a seleção ou evolua a tolerância.",
       "dlc": "Hearts of Stone",
       "listas": [],
       "spoiler": null,
@@ -740,7 +740,7 @@
     {
       "identificador": "return-to-sender",
       "titulo": "Retornar ao remetente",
-      "texto": "Aprenda e equipe Arrow Deflection em nível suficiente para devolver o disparo; mate três arqueiros com a própria flecha refletida.",
+      "texto": "Em Personagem, aprenda e equipe a melhoria de defesa que devolve flechas (Arrow Deflection).\nProcure um grupo com arqueiros e mantenha-se voltado para um deles. Pressione defesa pouco antes de o projétil atingir Geralt para devolver a flecha.\nRepita até derrotar três oponentes desse jeito.",
       "dlc": "Hearts of Stone",
       "listas": [],
       "spoiler": null,
@@ -875,7 +875,7 @@
     {
       "identificador": "hasta-la-vista",
       "titulo": "Hasta la Vista™",
-      "texto": "Enfraqueça um inimigo, congele com Northern Wind (Vento do Norte) e finalize com a besta enquanto congelado.",
+      "texto": "Equipe a bomba Vento do Norte e a besta. Separe um inimigo que possa ser congelado e enfraqueça-o com a espada.\nLance a bomba e mire a besta enquanto o alvo estiver imóvel.\nFinalize com o virote antes que o gelo se desfaça.",
       "dlc": "Blood and Wine",
       "listas": [],
       "spoiler": null,

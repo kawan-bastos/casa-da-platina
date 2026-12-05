@@ -387,7 +387,9 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                       {concluidas.has(identificador) && <small>{desbloqueada ? 'Desbloqueada na Steam' : 'Marcado'}</small>}
                     </summary>
                     <div className="conteudo-capitulo-publicado">
-                      <p>{texto}</p>
+                      {texto.includes('\n') ? <ol className="instrucoes-do-objetivo">
+                        {texto.split('\n').map((passo) => <li key={passo}>{passo}</li>)}
+                      </ol> : <p>{texto}</p>}
                       {detalhe && <p className="detalhe-com-spoiler">{detalhe}</p>}
                       {salvo && <label className="marcacao-guia">
                         <input type="checkbox" checked={concluidas.has(identificador)} disabled={desbloqueada}
