@@ -50,5 +50,3 @@ export function IndiceDoGuia({ parteAtiva, origem, compacto = false }: {
     </nav>
   );
 }
-
-
