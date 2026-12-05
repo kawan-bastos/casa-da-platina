@@ -22,6 +22,7 @@ import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a
 import './guia-do-piloto.css';
 
 const tituloDoGuia = 'titulo-guia-publicado';
+const idDaColecaoDeGwent = 'guia-lista-colecao-de-cartas';
 const eChecklistDeGwent = (id: string) => id === listaDaCartaDeZoltan.identificador || id.startsWith('gwent-');
 
 const grupos = [
@@ -360,6 +361,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                         {(conquista || checklist) && <div className="acoes-do-passo">
                           {linkDoPasso(conquista, 'conquista')}
                           {linkDoPasso(checklist, 'lista')}
+                          {(conquista === 'card-collector' || conquista === 'i-have-a-gwent-problem') &&
+                            <LinkDoGuia parte="checklist" alvo={idDaColecaoDeGwent} origem={origem}>Coleção de cartas</LinkDoGuia>}
                         </div>}
                       </div>
                     </details>
@@ -392,7 +395,18 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               {gruposDoChecklist.map(({ id, titulo, inclui }) => (
                 <details key={titulo}>
                   <summary id={id}>{titulo}</summary>
-                  <div className="conteudo-capitulo-publicado">{verChecklists(guia.listas.filter(inclui))}</div>
+                  <div className="conteudo-capitulo-publicado">
+                    {id === idDaParte('gwent') && <div className="capitulos-guia-publicado">
+                      <details>
+                        <summary id={idDaColecaoDeGwent}>Coleção de cartas</summary>
+                        <div className="conteudo-capitulo-publicado">
+                          <p>Confira o Baralho de Gwent e marque cada cópia que você já tem. As cartas do baralho inicial também aparecem aqui. Para Colecionador de cartas, acompanhe o livro de Gwent do jogo e as listas de missões do jogo base.</p>
+                          {verChecklists(guia.listas.filter(({ identificador }) => identificador.startsWith('gwent-cartas-')))}
+                        </div>
+                      </details>
+                    </div>}
+                    {verChecklists(guia.listas.filter((lista) => inclui(lista) && !lista.identificador.startsWith('gwent-cartas-')))}
+                  </div>
                 </details>
               ))}
             </div>
@@ -493,7 +507,6 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
             </div>
             {plataforma === 'steam' && <SituacaoDaPlatinaSteam />}
             <nav aria-label="Mais opções do guia">
-              <LinkDoGuia parte="preparacao" origem={origem}>Antes de começar</LinkDoGuia>
               <LinkDoGuia parte="fontes" origem={origem}>Fontes</LinkDoGuia>
             </nav>
           </footer>

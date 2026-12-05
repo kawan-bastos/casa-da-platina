@@ -30,6 +30,7 @@ export function LinkDoGuia({ parte, alvo, origem, classe = 'ligacao-inicio', chi
 }
 
 const entradasDoIndice = [
+  ['preparacao', 'Antes de começar'],
   ['roteiro', 'Roteiro'],
   ['jogo-base', 'Jogo base'],
   ['hearts-of-stone', 'Hearts of Stone'],

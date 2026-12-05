@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test as testar } from 'node:test';
+import { existsSync } from 'node:fs';
 import catalogoSteam from '../conteudo/conquistas-the-witcher-3.json' with { type: 'json' };
 import {
   conquistaDaPlatina, etapaDaCartaDeZoltan, guardarEscolhaDoGuia, guiasDoWitcher,
@@ -43,7 +44,8 @@ testar('resolve os vínculos de roteiro, conquistas e checklists em cada ediçã
     const itens = guia.listas.flatMap((lista) => lista.itens.map(({ identificador }) => identificador));
     assert.equal(new Set(itens).size, itens.length);
     assert.deepEqual(new Set(guia.etapas.flatMap((etapa) => etapa.conquistas)), ids);
-    assert.deepEqual(new Set(guia.etapas.flatMap((etapa) => etapa.listas)), listas);
+    assert.deepEqual(new Set(guia.etapas.flatMap((etapa) => etapa.listas)),
+      new Set([...listas].filter((id) => !id.startsWith('gwent-cartas-'))));
     for (const conquista of guia.conquistas) {
       assert.ok(conquista.listas.every((id) => listas.has(id)), conquista.identificador);
     }
@@ -87,12 +89,29 @@ testar('oferece passos localizáveis e um percurso visual do início ao fim', ()
     for (const [id, capitulo] of Object.entries(capitulos)) {
       assert.ok(capitulo.percurso.length >= 3 && capitulo.passos.length >= 3, id);
       assert.equal(new URL(capitulo.consulta.url).protocol, 'https:');
+      assert.ok(capitulo.passos.some(({ imagem }) => imagem
+        && existsSync(new URL(`../public/guias/${imagem.arquivo}`, import.meta.url))), id);
       for (const { titulo, onde, como, conquista, checklist } of capitulo.passos) {
         assert.ok(titulo && onde && como, id);
+        if (id !== 'pomar-branco') assert.ok(como.split('\n').length >= 3, titulo);
         if (conquista) assert.ok(plataforma.conquistas.some(({ identificador }) => identificador === conquista), conquista);
         if (checklist) assert.ok(plataforma.listas.some(({ identificador }) => identificador === checklist), checklist);
       }
     }
+  }
+});
+
+testar('oferece a coleção de Gwent nas três plataformas com uma marcação por cópia', () => {
+  for (const guia of Object.values(guiasDoWitcher)) {
+    const listas = guia.listas.filter(({ identificador }) => identificador.startsWith('gwent-cartas-'));
+    const contar = (grupo) => listas.filter(({ titulo }) => titulo.endsWith(` · ${grupo}`))
+      .reduce((total, lista) => total + lista.itens.length, 0);
+    assert.deepEqual(['Jogo base', 'Hearts of Stone', 'Blood and Wine', 'Bônus'].map(contar), [199, 12, 43, 1]);
+    const cartas = listas.flatMap(({ itens }) => itens);
+    assert.equal(new Set(cartas.map(({ identificador }) => identificador)).size, cartas.length);
+    assert.ok(cartas.every(({ identificador }) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(identificador)));
+    assert.equal(cartas.filter(({ texto }) => texto.startsWith('Skellige Storm')).length, 3);
+    assert.ok(cartas.some(({ texto }) => texto.startsWith('Zoltan Chivay')));
   }
 });
 

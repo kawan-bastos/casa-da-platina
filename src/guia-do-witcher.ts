@@ -1,7 +1,8 @@
 import anterior from '../conteudo/the-witcher-3-remastered.json' with { type: 'json' };
 import roteiro from '../conteudo/roteiro-the-witcher-3.json' with { type: 'json' };
 import variantes from '../conteudo/plataformas-the-witcher-3.json' with { type: 'json' };
-import type { Conquista, Etapa, Guia } from './pacotes';
+import cartas from '../conteudo/cartas-de-gwent.json' with { type: 'json' };
+import type { Conquista, Etapa, Guia, ListaDeVerificacao } from './pacotes';
 
 export const nomesDasPlataformasDoGuia = { steam: 'Steam', xbox: 'Xbox', playstation: 'PlayStation' } as const;
 export type PlataformaDoGuia = keyof typeof nomesDasPlataformasDoGuia;
@@ -46,7 +47,22 @@ const etapas: Etapa[] = roteiro.etapas.map((etapa) => ({
     ...alerta, tipo: alerta.tipo === 'perdivel' ? 'perdivel' : 'ponto_de_nao_retorno',
   })),
 }));
-const listas = [listaDaCartaDeZoltan, ...roteiro.listas];
+const listasDeCartas = new Map<string, ListaDeVerificacao>();
+const normalizarChave = (texto: string) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/u, '');
+
+for (const [nome, faccao, grupo, origem] of cartas) {
+  const identificador = `gwent-cartas-${normalizarChave(faccao)}-${normalizarChave(grupo)}`;
+  const lista = listasDeCartas.get(identificador) ?? {
+    identificador, titulo: `${faccao} · ${grupo}`, dlc: grupo === 'Jogo base' || grupo === 'Bônus' ? null : grupo, itens: [],
+  };
+  lista.itens.push({ identificador: `${identificador}-${normalizarChave(nome)}`, texto: `${nome} · ${origem}`, spoiler: null });
+  listasDeCartas.set(identificador, lista);
+}
+const listas = [
+  listaDaCartaDeZoltan, ...roteiro.listas,
+  ...Array.from(listasDeCartas.values()).sort((primeira, segunda) => primeira.titulo.localeCompare(segunda.titulo, 'pt-BR')),
+];
 const etapasComGwent = etapas.flatMap((etapa) => etapa.identificador === 'velen' ? [etapaDaCartaDeZoltan, etapa] : [etapa]);
 const conquistasDoXbox: Readonly<Record<string, { titulo: string; gamerscore: number }>> = variantes.xbox;
 const trofeusDoPlayStation: Readonly<Record<string, { titulo: string; grau: string }>> = variantes.playstation;
