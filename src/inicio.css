@@ -43,10 +43,7 @@
   padding: 1.25rem 0.85rem 0.9rem;
   overflow-y: auto;
   border-right: 1px solid #273947;
-  background: linear-gradient(180deg, #0b151d, #0b151dea 13%, #0b151da0 40%, #0b151d77 66%, #0b151d)
-    center 89% / 100% 16rem no-repeat,
-    url('./recursos/arquipelago-do-ambar.jpg') 58% 89% / auto 16rem no-repeat,
-    linear-gradient(180deg, #090f15, #0b151d 55%);
+  background: linear-gradient(180deg, #090f15, #0b151d 55%);
 }
 
 .marca-inicio {

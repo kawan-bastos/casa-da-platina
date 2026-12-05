@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, useSyncExternalStore, type Ref, type RefOb
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
 import { buscarNoCatalogoIncluido } from './catalogo-incluido';
-import { comparacoesComunitarias } from './comparacoes-de-platina';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaColecaoDoCatalogo, caminhoDoCatalogo, caminhoDoJogo, type ColecaoDoCatalogo } from './destinos-do-inicio';
 import { plataformasDoFiltro, validarPlataformaDoCatalogo } from './filtros-de-navegacao';
@@ -96,7 +95,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   const mostrarTodos = colecao === 'todos' || (!colecao && Boolean(termoAplicado || plataforma));
   const mostrarDescoberta = !colecao && !mostrarTodos;
   const mostrarDisponiveisNoDispositivo = mostrarTodos || (mostrarDescoberta && (!conectado || erro != null));
-  const jogosParaDescobrir = mostrarDescoberta ? primeiraPagina.slice(0, 7) : primeiraPagina;
+  const jogosParaDescobrir = primeiraPagina.filter(temConquistasSteam);
   const fileira = useRolagemDaFileira(mostrarDescoberta ? jogosParaDescobrir.length : 0, rolagemAutomatica);
   const termoNormalizado = normalizarTextoDeBusca(termoAplicado);
   const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
@@ -278,7 +277,6 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
   const [tentativa, definirTentativa] = useState(0);
   const incluido = buscarNoCatalogoIncluido().find((jogo) => jogo.identificador === identificador);
   const jogo = encontrado ?? (consulta?.tipo === 'pronto' ? consulta.dados : incluido);
-  const temGuiaComunitario = comparacoesComunitarias.some((guia) => guia.identificadorIgdb === identificador);
 
   useEffect(() => {
     if (encontrado || !conectado || identificador === undefined) return;
@@ -306,7 +304,7 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
           <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
           {jogo.id_aplicativo_steam && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
         </dl>
-        <p>{temGuiaComunitario ? 'Guia comunitário disponível em Guias de Platina.' : 'Guia ainda indisponível.'}</p>
+        <p>Guia ainda indisponível.</p>
         <section className="fonte-catalogo-online" aria-labelledby="fontes-jogo-online">
           <h2 id="fontes-jogo-online">Fontes</h2>
           <a href={jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/'}

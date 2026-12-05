@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useMemo, useSyncExternalStore, type ReactNode } from 'react';
 import { BordaDoResumo } from './borda-do-resumo';
 import { percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
@@ -7,8 +7,8 @@ import { caminhoDaComunidade, caminhoDaFicha, caminhoDasConfiguracoes, caminhoDo
   destinoParaAbrirGuia, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { acompanharConexao, lerConexao } from './integracao-steam';
-import { CapaDoJogoOnline, caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, temConquistasSteam,
-  type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
+import { CapaDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, plataformasDoJogo, temConquistasSteam,
+  type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import { PerfilDoJogador } from './perfil-do-jogador';
 import marcaCasaDaPlatina from './recursos/marca-casa-da-platina.png';
@@ -190,36 +190,20 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
   const ordenados = useMemo(() => [...pacotes].sort((primeiro, segundo) => ordemDeTitulos.compare(primeiro.jogo.titulo, segundo.jogo.titulo)), [pacotes]);
   const guiasLocais = useMemo(() => ordenados.filter(({ guia }) => guia), [ordenados]);
   const guias = useMemo(() => [guiaPublicado, ...guiasLocais], [guiasLocais]);
-  const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
   const { estado: jornadas, recarregar: recarregarProgresso } = useProgressoDosGuias(guias);
-  const [destaqueAtual, definirDestaqueAtual] = useState(0);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
 
   const resumo = useMemo(() => guias.length && jornadas?.tipo === 'pronto'
     ? resumirJornadas(guias, jornadas.progressos) : resumoVazio, [guias, jornadas]);
-  const destaques = selecao.primeiraPagina;
-  const indiceDoDestaque = destaqueAtual % Math.max(1, destaques.length);
-  const destaqueDoCatalogo = destaques[indiceDoDestaque];
-  const outrosJogos = destaques.slice(1);
-  const edicoesPorPacote = new Map<string, JogoOnline>();
-  const pacotesPorEdicao = new Map<number, Pacote>();
-  for (const jogo of selecao.primeiraPagina) {
-    if (!temConquistasSteam(jogo)) continue;
-    edicoesPorPacote.set(guiaPublicado.jogo.identificador, jogo);
-    if (pacoteDoPiloto) edicoesPorPacote.set(pacoteDoPiloto.jogo.identificador, jogo);
-    pacotesPorEdicao.set(jogo.identificador, guiaPublicado);
-  }
+  const destaqueDoCatalogo = selecao.primeiraPagina.find(temConquistasSteam);
   const pacotesCarregados = catalogo.estado === 'pronto';
   const progressoDisponivel = jornadas?.tipo === 'pronto';
   const progressoCarregando = !jornadas;
 
-  function mudarDestaque(passo: number) {
-    definirDestaqueAtual((atual) => (atual % destaques.length + passo + destaques.length) % destaques.length);
-  }
-
-  function cartaoDeGuia({ jogo }: Pacote) {
+  function cartaoDeGuia() {
+    const { jogo } = guiaPublicado;
     const progresso = resumo.porJogo.get(jogo.identificador);
-    const capa = edicoesPorPacote.get(jogo.identificador)?.id_capa;
+    const capa = destaqueDoCatalogo?.id_capa;
     return (
       <li key={jogo.identificador}>
         <a className={`cartao-ilustrado-inicio ${classeDaCapa(jogo.identificador)}`} href={caminhoDaFicha(jogo, destinoParaAbrirGuia(jogo))}>
@@ -242,19 +226,9 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
       <div className="grade-inicio">
         <DestaqueDoJogo jogo={destaqueDoCatalogo ?? dadosDoPiloto} classe="destaque-inicio" nivel="h2"
           efeitosReduzidos={efeitosReduzidos}
-          aoTerminarAnimacao={!efeitosReduzidos && destaques.length > 1 ? () => mudarDestaque(1) : undefined}
           contexto={destaqueDoCatalogo ? plataformasDoJogo(destaqueDoCatalogo) : 'Guia disponível offline'}
-          subtitulo={destaqueDoCatalogo && temConquistasSteam(destaqueDoCatalogo)
-            ? 'Em busca de Ciri, Geralt percorre um continente em guerra, investiga monstros e encontra tempo para uma partida de Gwent.'
-            : !destaqueDoCatalogo ? guiaPublicado.jogo.descricao : undefined}
-          controles={destaques.length > 1 && (
-            <div className="alternar-destaque-do-inicio" role="group" aria-label="Jogos em destaque">
-              <button type="button" aria-label="Destaque anterior" onClick={() => mudarDestaque(-1)}><Icone nome="chevron" /></button>
-              <button type="button" aria-label="Próximo destaque" onClick={() => mudarDestaque(1)}><Icone nome="chevron" /></button>
-            </div>
-          )}>
-          <a className="botao ver-jogo-destaque"
-            href={destaqueDoCatalogo ? caminhoDoJogoOnline(destaqueDoCatalogo) : caminhoDaFicha(guiaPublicado.jogo)}>
+          subtitulo={guiaPublicado.jogo.descricao}>
+          <a className="botao ver-jogo-destaque" href={caminhoDaFicha(guiaPublicado.jogo)}>
             <span>Ver jogo</span>
           </a>
           {!destaqueDoCatalogo && conectado && selecao.carregando && <p role="status">Carregando jogos…</p>}
@@ -298,56 +272,17 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
           )}
         </section>
         {progressoCarregando ? <p role="status" className="mensagem-inicio">Lendo o progresso local…</p>
-          : progressoDisponivel && <PainelDeRetomada jornadas={resumo.emAndamento} jogos={destaques} />}
+          : progressoDisponivel && <PainelDeRetomada jornadas={resumo.emAndamento} jogos={selecao.primeiraPagina} />}
         <div className="centro-inicio">
-
-          {outrosJogos.length > 0 && (
-            <section className="secao-inicio" aria-labelledby="titulo-jogos-selecionados">
-              <header className="titulo-secao-inicio">
-                <h2 id="titulo-jogos-selecionados">Jogos selecionados</h2>
-                <a className="ligacao-inicio" href={caminhoDoCatalogo}>Ver catálogo <Icone nome="avancar" /></a>
-              </header>
-              <ul className="jogos-selecionados-inicio">
-                {outrosJogos.map((jogo) => {
-                  const pacote = pacotesPorEdicao.get(jogo.identificador);
-                  const progresso = pacote && resumo.porJogo.get(pacote.jogo.identificador);
-                  const imagem = jogo.id_capa ?? jogo.id_arte;
-                  return (
-                    <li key={jogo.identificador}>
-                      <a className="cartao-ilustrado-inicio" href={caminhoDoJogoOnline(jogo)}>
-                        <span className="ilustracao-do-cartao-inicio" aria-hidden="true">
-                          {imagem && <CapaDoJogoOnline identificador={imagem} classe="capa-do-cartao-inicio" panoramica={!jogo.id_capa} />}
-                        </span>
-                        <span className="legenda-do-cartao-inicio">
-                          <strong>{jogo.titulo}</strong>
-                          {progresso?.total ? <BarraDoInicio progresso={progresso} rotulo={`Progresso do guia de ${jogo.titulo}`} />
-                            : <small>{pacote?.guia ? 'Guia no dispositivo' : 'Guia ainda indisponível'}</small>}
-                        </span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
 
           <section className="secao-inicio" aria-labelledby="titulo-guias-destaque">
             <header className="titulo-secao-inicio">
               <h2 id="titulo-guias-destaque">Guias em destaque</h2>
               <a className="ligacao-inicio" href={caminhoDosGuias}>Ver todos <Icone nome="avancar" /></a>
             </header>
-            <ul className="guias-inicio">{cartaoDeGuia(guiaPublicado)}</ul>
+            <ul className="guias-inicio">{cartaoDeGuia()}</ul>
           </section>
 
-          {guiasLocais.some((pacote) => pacote !== pacoteDoPiloto) && <section className="secao-inicio" aria-labelledby="titulo-guias-inicio">
-            <header className="titulo-secao-inicio">
-              <h2 id="titulo-guias-inicio">Seus guias</h2>
-              <a className="ligacao-inicio" href={caminhoDosGuias}>Ver todos <Icone nome="avancar" /></a>
-            </header>
-            <ul className="guias-inicio">
-              {guiasLocais.filter((pacote) => pacote !== pacoteDoPiloto).slice(0, 6).map(cartaoDeGuia)}
-            </ul>
-          </section>}
         </div>
 
       </div>

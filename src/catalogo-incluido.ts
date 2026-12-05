@@ -1,5 +1,4 @@
 import { normalizarTextoDeBusca } from './busca';
-import { comparacoesComunitarias } from './comparacoes-de-platina';
 import { guiaPublicado, slugDoPiloto } from './guia-publicado';
 import type { JogoOnline } from './jogos-do-catalogo';
 
@@ -10,12 +9,6 @@ const nomesDasPlataformas: Readonly<Record<number, string>> = {
   130: 'Nintendo Switch',
   167: 'PlayStation 5',
   169: 'Xbox Series X|S',
-};
-
-const plataformasDosGuias: Readonly<Record<string, readonly number[]>> = {
-  'elden-ring': [6, 48, 49, 167, 169],
-  'hades--1': [6, 48, 49, 130, 167, 169],
-  'hollow-knight': [48, 49],
 };
 
 const semImagens = { id_capa: null, id_arte: null };
@@ -32,13 +25,6 @@ const selecionados = [
     },
     plataformas: [6, 48, 49, 167, 169],
   },
-  ...comparacoesComunitarias.flatMap(({ identificadorIgdb, titulo, edicao, slug }) => {
-    const plataformas = plataformasDosGuias[slug];
-    return plataformas ? [{
-      jogo: { identificador: identificadorIgdb, titulo, edicao: edicao ?? null, slug, id_aplicativo_steam: null, ...semImagens },
-      plataformas,
-    }] : [];
-  }),
 ].map(({ jogo, plataformas }) => ({
   jogo: { ...jogo, plataformas: plataformas.map((plataforma) => nomesDasPlataformas[plataforma]) } satisfies JogoOnline,
   plataformas,

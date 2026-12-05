@@ -81,27 +81,20 @@ test('retorna vazio e mantém o título consultado como texto da busca', async (
   assert.deepEqual(await provedor.buscar('Título"; limit 500;'), []);
 });
 
-test('primeira lista preserva a curadoria e as próximas páginas excluem os jogos selecionados', async () => {
-  const portal = { id: 900002, name: 'Portal 2', slug: 'portal-2', platforms: [{ id: 6, name: 'PC (Microsoft Windows)' }] };
-  const elden = { id: 900003, name: 'Elden Ring', slug: 'elden-ring', artworks: remastered.artworks,
-    screenshots: [{ image_id: 'capturaelden', width: 1920, height: 1080 }] };
-  const hollow = { id: 900004, name: 'Hollow Knight', slug: 'hollow-knight' };
+test('a curadoria tem apenas The Witcher 3 e mantém a busca por outros jogos', async () => {
+  const elden = { id: 900003, name: 'Elden Ring', slug: 'elden-ring', artworks: remastered.artworks };
   const outros = Array.from({ length: 13 }, (_, indice) => ({ id: 800000 - indice, name: `Jogo ${indice + 1}` }));
   const provedor = criarProvedorIgdb({ ...credenciais, exibirCapas: true, requisitar: async (url, { body }) => {
     if (url.startsWith('https://id.twitch.tv/')) return Response.json(token);
-    if (/where slug = \(/.test(body)) {
-      assert.match(body, /"hades--1","baldurs-gate-iii"/);
-      assert.match(body, /"hollow-knight"/);
-      return Response.json([hollow, portal, remastered, elden]);
-    }
-    assert.match(body, /sort id desc; where first_release_date > 0 .* & slug != \(/);
+    if (body.includes('where slug = "the-witcher-3-wild-hunt-remastered"; limit 1;')) return Response.json([remastered]);
+    if (body.includes('search "Elden Ring";')) return Response.json([elden]);
+    assert.match(body, /sort id desc; where first_release_date > 0 .* & slug != "the-witcher-3-wild-hunt-remastered"/);
     if (body.endsWith('offset 0; limit 13;')) return Response.json(outros);
     assert.match(body, /offset 12; limit 13;$/);
     return Response.json(outros.slice(12));
   } });
   const selecao = await provedor.listar({ termo: '', plataforma: null, pagina: 0 });
-  assert.deepEqual(selecao.jogos.map(({ identificador }) => identificador), [remastered.id, portal.id, elden.id, hollow.id]);
-  assert.equal(selecao.jogos[2].id_arte, 'capturaelden');
+  assert.deepEqual(selecao.jogos.map(({ identificador }) => identificador), [remastered.id]);
   assert.equal(selecao.proxima_pagina, 1);
   const primeira = await provedor.listar({ termo: '', plataforma: null, pagina: 1 });
   assert.equal(primeira.jogos.length, 12);
@@ -109,12 +102,14 @@ test('primeira lista preserva a curadoria e as próximas páginas excluem os jog
   const ultima = await provedor.listar({ termo: '', plataforma: null, pagina: 2 });
   assert.deepEqual(ultima.jogos.map(({ identificador }) => identificador), [outros[12].id]);
   assert.equal(ultima.proxima_pagina, null);
+  const busca = await provedor.listar({ termo: 'Elden Ring', plataforma: null, pagina: 0 });
+  assert.deepEqual(busca.jogos.map(({ identificador, id_aplicativo_steam }) => [identificador, id_aplicativo_steam]), [[elden.id, null]]);
 });
 
 test('busca com plataforma retorna a mesma edição da seleção e recusa filtros inválidos', async () => {
   const provedor = criarProvedorIgdb({ ...credenciais, requisitar: async (url, { body }) => {
     if (url.startsWith('https://id.twitch.tv/')) return Response.json(token);
-    if (body.includes('where slug = (')) return Response.json([remastered]);
+    if (body.includes('where slug = "the-witcher-3-wild-hunt-remastered";')) return Response.json([remastered]);
     if (body.includes('where slug = "the-witcher-3-wild-hunt-remastered" & platforms = [6];')) return Response.json([remastered]);
     assert.match(body, /search "Portal 2"; where platforms = \[130\]; offset 0; limit 13;$/);
     return Response.json([]);

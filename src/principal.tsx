@@ -332,9 +332,9 @@ function Aplicativo() {
     conteudoPrincipal = <Inicio catalogo={catalogo} selecao={selecao} aoRecarregar={recarregarCatalogo}
       efeitosReduzidos={efeitosVisuais === 'reduzido'} />;
   } else if (paginaGuias) {
-    conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={alterarOpcoesDosGuias}
+    conteudoPrincipal = <GuiasDePlatina opcoes={opcoesDosGuias} aoMudar={alterarOpcoesDosGuias}
       selecao={selecao}
-      titulo={tituloPagina} aoRecarregarCatalogo={recarregarCatalogo} />;
+      titulo={tituloPagina} />;
   } else if (paginaProgresso) {
     conteudoPrincipal = <MeuProgresso key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
       aoRecarregarCatalogo={recarregarCatalogo} jogoDoPiloto={jogosConhecidos.find(temConquistasSteam)} jogos={selecao.primeiraPagina} />;

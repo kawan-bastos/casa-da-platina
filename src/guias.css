@@ -167,7 +167,6 @@
   object-fit: cover;
   object-position: center 27%;
 }
-.arte-do-guia:is([data-jogo='hades--1'], [data-jogo='hollow-knight']) img { object-position: center 8%; }
 
 .corpo-do-cartao-guia {
   position: relative;

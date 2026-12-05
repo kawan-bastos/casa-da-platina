@@ -7,9 +7,6 @@ const slugDoPiloto = 'the-witcher-3-wild-hunt-remastered';
 const pcWindows = 6;
 const aplicativoSteamDoPiloto = 292030;
 const nomesDoPiloto = /^(?:the )?witcher 3(?: wild hunt)?(?: remastered)?$|^wild hunt$/i;
-const selecaoEditorial = [slugDoPiloto, 'portal-2', 'elden-ring', 'hades--1', 'baldurs-gate-iii', 'celeste',
-  'hollow-knight', 'sekiro-shadows-die-twice', 'stardew-valley', 'disco-elysium', 'ghost-of-tsushima', 'control'];
-const preferemCaptura = new Set(['elden-ring']);
 const filtroDePlataformas = new Set([pcWindows, 48, 130, 167, 169]);
 const jogosPorPagina = 12;
 
@@ -67,7 +64,7 @@ function apresentarJogo(jogo, exibirCapas) {
     && (referencias.some(referenciaSteamDoPiloto) || sites.some(referenciaSteamDoPiloto)) ? aplicativoSteamDoPiloto : null;
   const capturaPanoramica = exibirCapas && Array.isArray(jogo.screenshots) ? jogo.screenshots.find(proporcaoPanoramica) : undefined;
   const arte = exibirCapas && Array.isArray(jogo.artworks) ? jogo.artworks.find(proporcaoPanoramica) : undefined;
-  const fundo = (preferemCaptura.has(jogo.slug) && capturaPanoramica) || arte || capturaPanoramica;
+  const fundo = arte || capturaPanoramica;
   const capturas = exibirCapas && steam && Array.isArray(jogo.screenshots)
     ? [...new Set(jogo.screenshots.map((captura) => captura?.image_id).filter(idDeCapaValido))].slice(0, 4) : [];
 
@@ -182,22 +179,16 @@ export function criarProvedorIgdb({ cliente, segredo, exibirCapas = false, requi
     }
 
     const inicioSemFiltros = !texto && plataforma === null;
-    const slugs = selecaoEditorial.map((slug) => `"${slug}"`).join(',');
     if (inicioSemFiltros && pagina === 0) {
-      const registros = await consultarJogos(`where slug = (${slugs});`, selecaoEditorial.length);
-      const porSlug = new Map(registros.map((jogo) => [jogo?.slug, jogo]));
-      const jogos = selecaoEditorial.flatMap((slug) => {
-        const registro = porSlug.get(slug);
-        return registro ? [apresentarJogo(registro, exibirCapas)] : [];
-      });
-      return { jogos, proxima_pagina: 1 };
+      const registros = await buscarEdicaoDoPiloto(null);
+      return { jogos: registros.map((jogo) => apresentarJogo(jogo, exibirCapas)), proxima_pagina: 1 };
     }
 
     const condicoes = [];
     if (plataforma !== null) condicoes.push(`platforms = [${plataforma}]`);
     if (!texto) {
       condicoes.push(`first_release_date > 0 & first_release_date <= ${Math.floor(Date.now() / 1000)}`);
-      if (inicioSemFiltros) condicoes.push(`slug != (${slugs})`);
+      if (inicioSemFiltros) condicoes.push(`slug != "${slugDoPiloto}"`);
     }
     const filtro = condicoes.length ? `where ${condicoes.join(' & ')};` : '';
     const ordem = texto ? `search "${texto}";` : 'sort id desc;';
