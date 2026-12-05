@@ -1,7 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { caminhoDaFicha, type OrigemDaFicha } from './destinos-do-inicio';
-import { guiaPublicado, partesDoGuia, type ParteDoGuia } from './guia-publicado';
-import { Icone } from './inicio';
+import { guiaPublicado, type ParteDoGuia } from './guia-publicado';
 
 export const tituloDaEtapaPublicada = 'guia-lista-carta-de-zoltan';
 export const idDaParte = (parte: ParteDoGuia) => `guia-publicado-${parte}`;
@@ -30,19 +29,27 @@ export function LinkDoGuia({ parte, alvo, origem, children }: {
     onClick={(evento) => focarAoReabrirGuia(evento, alvo ?? idDaParte(parte))}>{children}</a>;
 }
 
-export function IndiceDoGuia({ parteAtiva, origem, compacto = false }: {
-  parteAtiva: ParteDoGuia; origem?: OrigemDaFicha; compacto?: boolean;
+const entradasDoIndice = [
+  ['roteiro', 'Roteiro'],
+  ['jogo-base', 'Jogo base'],
+  ['hearts-of-stone', 'Hearts of Stone'],
+  ['blood-and-wine', 'Blood and Wine'],
+  ['gwent', 'Checklist de Gwent'],
+] as const satisfies readonly (readonly [ParteDoGuia, string])[];
+
+export function IndiceDoGuia({ parteAtiva, origem }: {
+  parteAtiva: ParteDoGuia; origem?: OrigemDaFicha;
 }) {
   return (
-    <nav className={`painel indice-guia-publicado${compacto ? ' indice-guia-compacto' : ''}`} aria-label="Neste guia">
-      <h2><Icone nome="informacao" /> Neste guia</h2>
+    <nav className="painel indice-guia-publicado" aria-labelledby="titulo-indice-do-guia">
+      <h3 id="titulo-indice-do-guia">Neste guia</h3>
       <ul>
-        {partesDoGuia.filter(({ identificador }) => identificador !== 'expansoes').map(({ identificador, rotulo, icone }) => (
+        {entradasDoIndice.map(([identificador, rotulo]) => (
           <li key={identificador}>
             <a href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia', parte: identificador }, origem)}
               aria-current={parteAtiva === identificador ? 'location' : undefined}
               onClick={(evento) => focarAoReabrirGuia(evento, idDaParte(identificador))}>
-              <Icone nome={icone} /> {rotulo}
+              {rotulo}
             </a>
           </li>
         ))}

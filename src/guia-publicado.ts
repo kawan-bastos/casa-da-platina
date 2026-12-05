@@ -13,7 +13,8 @@ export const slugDoPiloto = 'the-witcher-3-wild-hunt-remastered';
 export const fonteDoGuia = 'https://www.thewitcher.com/br/pt-br/news/52181/o-patch-5-02-de-the-witcher-3-wild-hunt-remastered-ja-esta-disponivel';
 
 export const partesDoGuia = [
-  { identificador: 'roteiro', rotulo: 'Roteiro sugerido', icone: 'resumo' },
+  { identificador: 'roteiro', rotulo: 'Roteiro recomendado', icone: 'resumo' },
+  { identificador: 'gwent', rotulo: 'Checklist de Gwent', icone: 'lista' },
   { identificador: 'preparacao', rotulo: 'Antes de começar', icone: 'informacao' },
   { identificador: 'perdiveis', rotulo: 'Checklists do jogo base', icone: 'catalogo' },
   { identificador: 'jogo-base', rotulo: 'Jogo base', icone: 'trofeu' },
@@ -26,7 +27,7 @@ export const partesDoGuia = [
 export type ParteDoGuia = (typeof partesDoGuia)[number]['identificador'];
 
 export function parteDoGuiaPublicada(destino?: DestinoDoJogo): ParteDoGuia {
-  if (destino?.secao === 'checklists') return 'perdiveis';
+  if (destino?.secao === 'checklists') return 'gwent';
   if (destino?.secao === 'guia') return destino.parte ?? 'roteiro';
   return 'roteiro';
 }
