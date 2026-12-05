@@ -153,10 +153,11 @@ function baixarImagem(identificador: string, panoramica: boolean, variante: Qual
   return consulta;
 }
 
-export function useImagemDoJogoOnline({ identificador, panoramica = false, alternativa, variante = 'padrao' }: {
+export function useImagemDoJogoOnline({ identificador, panoramica = false, alternativa, incluida, variante = 'padrao' }: {
   identificador?: string | null;
   panoramica?: boolean;
   alternativa?: string | null;
+  incluida?: string;
   variante?: QualidadeDasCapas;
 }) {
   const chave = JSON.stringify([identificador, panoramica, variante, alternativa]);
@@ -195,15 +196,17 @@ export function useImagemDoJogoOnline({ identificador, panoramica = false, alter
   }, [chave, identificador, panoramica, alternativa, variante]);
 
   const url = resultado?.chave === chave ? resultado.url : undefined;
-  return { url, indicarFalha: () => definirResultado((atual) => atual?.chave === chave ? { chave, url: null } : atual) };
+  return { url: url ?? incluida ?? url, indicarFalha: () => definirResultado((atual) =>
+    atual?.chave === chave && atual.url ? { chave, url: null } : atual) };
 }
 
-export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online', panoramica = false, alternativa }: {
-  identificador: string;
+export function CapaDoJogoOnline({ identificador, classe = 'capa-catalogo-online', panoramica = false, alternativa, incluida }: {
+  identificador?: string | null;
   classe?: string;
   panoramica?: boolean;
   alternativa?: string | null;
+  incluida?: string;
 }) {
-  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador, panoramica, alternativa });
+  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador, panoramica, alternativa, incluida });
   return url ? <img className={classe} src={url} alt="" decoding="async" onError={indicarFalha} /> : null;
 }

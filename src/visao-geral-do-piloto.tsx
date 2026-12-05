@@ -1,6 +1,7 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { estimativasDoGuiaPublicado } from './guia-publicado';
+import { fonteDasImagensDoWitcher, imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, useImagemDoJogoOnline } from './jogos-do-catalogo';
@@ -10,12 +11,14 @@ const fonteDoJogo = 'https://www.thewitcher.com/br/pt-br/witcher3';
 const fonteDasConquistas = 'https://steamcommunity.com/achievements/292030?l=brazilian';
 const fonteDasCapturas = 'https://www.igdb.com/games/the-witcher-3-wild-hunt-remastered';
 
-function GaleriaDoJogo({ capturas }: { capturas: string[] }) {
+type CapturaDaGaleria = { identificador?: string; incluida?: string };
+const capturasIncluidas = imagensIncluidasDoWitcher.capturas.map((incluida) => ({ incluida }));
+
+function GaleriaDoJogo({ capturas }: { capturas: CapturaDaGaleria[] }) {
   const [selecionada, definirSelecionada] = useState(0);
   const visualizador = useRef<HTMLDivElement>(null);
   const ampliada = useRef<HTMLDialogElement>(null);
-  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
-  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: capturas[selecionada], panoramica: true });
+  const { url, indicarFalha } = useImagemDoJogoOnline({ ...capturas[selecionada], panoramica: true });
   const legenda = `Captura ${selecionada + 1} de ${capturas.length}`;
 
   function navegar(passo: number) {
@@ -37,8 +40,7 @@ function GaleriaDoJogo({ capturas }: { capturas: string[] }) {
               <button type="button" className="ampliar-captura" aria-label="Ampliar captura"
                 onClick={() => ampliada.current?.showModal()}><Icone nome="ampliar" /></button>
             </>
-          ) : <p role="status">{!conectado ? 'A captura precisa de conexão.'
-            : url === null ? 'Não foi possível carregar a captura.' : 'Carregando captura…'}</p>}
+          ) : <p role="status">{url === null ? 'Não foi possível carregar a captura.' : 'Carregando captura…'}</p>}
           {capturas.length > 1 && (
             <>
               <button type="button" className="captura-anterior" aria-label="Captura anterior" onClick={() => navegar(-1)}>
@@ -52,11 +54,11 @@ function GaleriaDoJogo({ capturas }: { capturas: string[] }) {
         </div>
         {capturas.length > 1 && <ul className="miniaturas-capturas-jogo" aria-label="Outras capturas">
           {capturas.map((captura, indice) => indice !== selecionada && (
-            <li key={captura}>
+            <li key={captura.identificador ?? captura.incluida}>
               <button type="button" aria-label={`Mostrar captura ${indice + 1}`}
                 onClick={() => { definirSelecionada(indice); visualizador.current?.focus(); }}>
                 <span>{indice + 1}</span>
-                <CapaDoJogoOnline identificador={captura} panoramica classe="miniatura-captura-jogo" />
+                <CapaDoJogoOnline {...captura} panoramica classe="miniatura-captura-jogo" />
               </button>
             </li>
           ))}
@@ -72,12 +74,22 @@ function GaleriaDoJogo({ capturas }: { capturas: string[] }) {
 }
 
 export function VisaoGeralDoPiloto({ capturas, total }: { capturas: string[]; total?: number }) {
+  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
+  const usarCatalogo = conectado && capturas.length > 0;
+  const galeria = usarCatalogo
+    ? capturas.map((identificador, indice) => ({ identificador, incluida: imagensIncluidasDoWitcher.capturas[indice] }))
+    : capturasIncluidas;
+
   return (
     <div className="blocos-visao-jogo">
       <section className="painel galeria-visao-jogo" aria-labelledby="titulo-capturas-jogo">
         <h2 id="titulo-capturas-jogo"><Icone nome="imagem" /> Capturas do jogo</h2>
-        {capturas.length > 0 ? <GaleriaDoJogo key={capturas.join(':')} capturas={capturas} />
-          : <p role="status">Capturas indisponíveis agora.</p>}
+        <GaleriaDoJogo key={usarCatalogo ? capturas.join(':') : 'capturas-incluidas'} capturas={galeria} />
+        <p className="legenda-captura-jogo">Imagens incluídas por CD PROJEKT RED.{' '}
+          <a className="ligacao-inicio" href={fonteDasImagensDoWitcher} target="_blank" rel="noopener noreferrer">
+            Fonte na Loja Steam (abre em outra janela)
+          </a>
+        </p>
         <a className="ligacao-inicio" href={fonteDasCapturas} target="_blank" rel="noopener noreferrer">
           Ver a galeria da IGDB (abre em outra janela)
         </a>

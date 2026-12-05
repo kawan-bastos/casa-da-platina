@@ -1,5 +1,17 @@
 # Conteúdo de terceiros
 
+## Imagens incluídas na beta v0.11.0
+
+A capa, o destaque panorâmico e as três capturas de **The Witcher 3: Wild Hunt — Remastered** são materiais de CD PROJEKT RED publicados na Steam, AppID `292030`. Os JPEGs foram incluídos sem edição no instalador de teste local e a ficha mostra o crédito junto à galeria. Os direitos sobre as imagens pertencem aos seus titulares. As imagens ficam fora da licença GPL do código. [Ficha oficial na Steam](https://store.steampowered.com/app/292030/)
+
+| Arquivo | Fonte |
+| --- | --- |
+| `capa.jpg` | [Capa vertical da biblioteca Steam](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/dd1c19c4e41b120ddfa35734cc31f79254c25082/library_capsule_2x.jpg) |
+| `destaque.jpg` | [Arte panorâmica da biblioteca Steam](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/2dbca4868f3a9912aad6966bb0b6ab2d270f6da6/library_hero.jpg) |
+| `captura-01.jpg` | [Primeira captura da galeria Steam](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f7f564ecedd09b3e503b071a637aeefdedbeedd8/ss_f7f564ecedd09b3e503b071a637aeefdedbeedd8.1920x1080.jpg) |
+| `captura-02.jpg` | [Segunda captura da galeria Steam](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/0a38e4d0d57f15934772dbe09b322d08132d5518/ss_0a38e4d0d57f15934772dbe09b322d08132d5518.1920x1080.jpg) |
+| `captura-03.jpg` | [Terceira captura da galeria Steam](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/19c03c2b997d3a393fc629fd42f55ddb4a3d8dd0/ss_19c03c2b997d3a393fc629fd42f55ddb4a3d8dd0.1920x1080.jpg) |
+
 O projeto não é afiliado à Valve, Steam, CD PROJEKT RED ou às demais desenvolvedoras citadas. Nomes, marcas e recursos de terceiros pertencem aos respectivos titulares. Links, vídeos, imagens, mapas e dados externos são tratados segundo suas respectivas condições de uso. Código público de terceiros não implica autorização sobre todos os recursos nele incluídos.
 
 ## Mapa piloto de The Witcher 3

@@ -1,15 +1,18 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
-import { useImagemDoJogoOnline, type DadosDoJogoOnline } from './jogos-do-catalogo';
+import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
+import { temConquistasSteam, useImagemDoJogoOnline, type DadosDoJogoOnline } from './jogos-do-catalogo';
 import './destaque-do-jogo.css';
 
-type Midia = Pick<DadosDoJogoOnline, 'id_arte' | 'id_capa'> & { chave: string };
+type Midia = Pick<DadosDoJogoOnline, 'id_arte' | 'id_capa'> & { chave: string; doWitcher: boolean };
 
 function ImagensDoDestaque({ midia, anterior, entrando, pronta, aoCarregar, aoTerminarTransicao, aoTerminarAnimacao }: {
   midia: Midia; anterior: boolean; entrando: boolean; pronta: boolean; aoCarregar?: () => void;
   aoTerminarTransicao?: () => void; aoTerminarAnimacao?: () => void;
 }) {
-  const panoramica = useImagemDoJogoOnline({ identificador: midia.id_arte, panoramica: true });
-  const original = useImagemDoJogoOnline({ identificador: midia.id_capa });
+  const panoramica = useImagemDoJogoOnline({ identificador: midia.id_arte, panoramica: true,
+    incluida: midia.doWitcher ? imagensIncluidasDoWitcher.destaque : undefined });
+  const original = useImagemDoJogoOnline({ identificador: midia.id_capa,
+    incluida: midia.doWitcher ? imagensIncluidasDoWitcher.capa : undefined });
   const cenario = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -103,7 +106,7 @@ export function DestaqueDoJogo({ jogo, classe, contexto, subtitulo, nivel: Titul
       onBlur={controles ? (evento) => {
         if (!evento.currentTarget.contains(evento.relatedTarget)) definirComFoco(false);
       } : undefined}>
-      <MidiaDoDestaque atual={{ chave, id_arte: jogo.id_arte, id_capa: jogo.id_capa }}
+      <MidiaDoDestaque atual={{ chave, id_arte: jogo.id_arte, id_capa: jogo.id_capa, doWitcher: temConquistasSteam(jogo) }}
         animarTroca={animarTroca} aoTerminarAnimacao={aoTerminarAnimacao} />
       {controles}
       <div className="texto-destaque-de-jogo" ref={texto}>

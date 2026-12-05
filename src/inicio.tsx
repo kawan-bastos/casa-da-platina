@@ -6,6 +6,7 @@ import { caminhoDaComunidade, caminhoDaFicha, caminhoDasConfiguracoes, caminhoDo
   caminhoDoMeuProgresso, caminhoDosGuias, caminhoDosMapas, caminhoDoSobreMais,
   destinoParaAbrirGuia, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
+import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, plataformasDoJogo, temConquistasSteam,
   type usePaginaDoCatalogo } from './jogos-do-catalogo';
@@ -208,7 +209,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
       <li key={jogo.identificador}>
         <a className={`cartao-ilustrado-inicio ${classeDaCapa(jogo.identificador)}`} href={caminhoDaFicha(jogo, destinoParaAbrirGuia(jogo))}>
           <span className="ilustracao-do-cartao-inicio" aria-hidden="true">
-            {capa && <CapaDoJogoOnline identificador={capa} classe="capa-do-cartao-inicio" />}
+            <CapaDoJogoOnline identificador={capa} incluida={imagensIncluidasDoWitcher.capa} classe="capa-do-cartao-inicio" />
           </span>
           <span className="legenda-do-cartao-inicio">
             <strong>{jogo.titulo}</strong>

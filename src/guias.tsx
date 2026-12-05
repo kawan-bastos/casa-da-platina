@@ -8,6 +8,7 @@ import { valorDaDificuldade, valorDoTempo, type Estimativa } from './comparacoes
 import { resumirJornadas, resumirProgressoDoGuia } from './dados-do-inicio';
 import { caminhoDaFicha } from './destinos-do-inicio';
 import { estimativasDoGuiaPublicado, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
+import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { temConquistasSteam, useImagemDoJogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
@@ -32,7 +33,8 @@ function naFaixa(estimativa: Estimativa, faixa: Faixa | undefined, aberta = fals
 }
 
 function ArteDoGuia({ arte }: { arte?: string | null }) {
-  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: arte, panoramica: true });
+  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: arte, panoramica: true,
+    incluida: imagensIncluidasDoWitcher.destaque });
   return (
     <div className="arte-do-guia" aria-hidden="true">
       {url ? <img src={url} alt="" decoding="async" onError={indicarFalha} /> : <Icone nome="trofeu" />}
