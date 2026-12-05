@@ -2,7 +2,8 @@ import { invoke, isTauri } from '@tauri-apps/api/core';
 import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { capitulosDasExpansoes, capitulosDoWitcher } from './capitulos-do-witcher';
-import { caminhoDasConquistasSteam } from './conquistas-steam';
+import { caminhoDasConquistasSteam, IconeDaConquista } from './conquistas-steam';
+import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
 import {
@@ -23,6 +24,7 @@ import './guia-do-piloto.css';
 
 const tituloDoGuia = 'titulo-guia-publicado';
 const idDaColecaoDeGwent = 'guia-lista-colecao-de-cartas';
+const iconesDasConquistas: Readonly<Partial<Record<string, { desbloqueado: string; pendente: string }>>> = iconesDoWitcher;
 const eChecklistDeGwent = (id: string) => id === listaDaCartaDeZoltan.identificador || id.startsWith('gwent-');
 
 const grupos = [
@@ -168,10 +170,19 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     );
   }
 
-  function linkDoPasso(identificador: string | undefined, tipo: 'conquista' | 'lista') {
-    const entrada = (tipo === 'conquista' ? guia.conquistas : guia.listas).find((item) => item.identificador === identificador);
-    return entrada && <LinkDoGuia parte={tipo === 'lista' ? 'checklist' : parteDaConquista(entrada.dlc)}
-      alvo={`guia-${tipo}-${entrada.identificador}`} origem={origem}>{entrada.titulo}</LinkDoGuia>;
+  function cartaoDaConquista(identificador: string | undefined) {
+    const conquista = guia.conquistas.find((item) => item.identificador === identificador);
+    if (!conquista) return null;
+    const icones = iconesDasConquistas[conquista.identificador];
+    const arquivo = icones?.[concluidas.has(conquista.identificador) ? 'desbloqueado' : 'pendente'] ?? null;
+    const descricao = conquista.texto.split('\n')[0];
+    return (
+      <LinkDoGuia parte={parteDaConquista(conquista.dlc)} alvo={`guia-conquista-${conquista.identificador}`} origem={origem}
+        classe="cartao-conquista-do-passo">
+        <IconeDaConquista key={arquivo} arquivo={arquivo} idAplicativo={idDoPilotoSteam} />
+        <span><strong>{conquista.titulo}</strong><span>{descricao}</span></span>
+      </LinkDoGuia>
+    );
   }
 
   function verChecklists(listas: ListaDeVerificacao[]) {
@@ -269,6 +280,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               </li>
               <li>
                 <strong>Progresso neste guia</strong>
+                <p>Os checklists registram seu avanço no guia. Para desbloquear as conquistas ou os troféus, cumpra os requisitos dentro do jogo.</p>
                 <p>{plataforma === 'steam'
                   ? 'Use Iniciar platina para ler os desbloqueios locais da Steam. Você também pode marcar conquistas manualmente no guia.'
                   : trofeus
@@ -358,9 +370,9 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                                 : ' No patch 5.02 ou posterior, procure embaixo da Árvore do Enforcado, em Velen.'}
                           </p>
                         )}
-                        {(conquista || checklist) && <div className="acoes-do-passo">
-                          {linkDoPasso(conquista, 'conquista')}
-                          {linkDoPasso(checklist, 'lista')}
+                        {cartaoDaConquista(conquista)}
+                        {(checklist || conquista === 'card-collector' || conquista === 'i-have-a-gwent-problem') && <div className="acoes-do-passo">
+                          {checklist && vinculos([checklist], 'lista')}
                           {(conquista === 'card-collector' || conquista === 'i-have-a-gwent-problem') &&
                             <LinkDoGuia parte="checklist" alvo={idDaColecaoDeGwent} origem={origem}>Coleção de cartas</LinkDoGuia>}
                         </div>}
@@ -373,7 +385,11 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               <AjudaDoCapitulo consulta={capitulo.consulta} />
               <details className="metas-do-capitulo">
                 <summary>{objetivos === 'troféus' ? 'Troféus' : 'Conquistas'} e checklists deste capítulo</summary>
-                {vinculos(etapaAberta.conquistas, 'conquista')}
+                {etapaAberta.conquistas.length > 0 && (
+                  <ul className="cartoes-das-metas" aria-label={`${objetivos} deste capítulo`}>
+                    {etapaAberta.conquistas.map((identificador) => <li key={identificador}>{cartaoDaConquista(identificador)}</li>)}
+                  </ul>
+                )}
                 {vinculos(etapaAberta.listas, 'lista')}
               </details>
               <nav className="continuar-capitulo" aria-label="Continuar o roteiro">

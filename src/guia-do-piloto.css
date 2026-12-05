@@ -361,6 +361,26 @@
 .guia-publicado .aviso-do-passo p { color: var(--texto-do-roteiro); margin-block-start: 0.25rem; }
 .confirmacao-do-passo strong { display: block; color: var(--texto-do-roteiro); }
 .acoes-do-passo { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.875rem; }
+.cartao-conquista-do-passo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem clamp(0.55rem, 2cqi, 1rem);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background: #0e1a24;
+  color: var(--texto-do-roteiro);
+  text-decoration: none;
+}
+.cartao-conquista-do-passo:hover { border-color: #4f8eab; background: #142633; }
+.cartao-conquista-do-passo .icone-conquista-steam {
+  inline-size: clamp(2.75rem, 6cqi, 3.5rem);
+  block-size: clamp(2.75rem, 6cqi, 3.5rem);
+}
+.cartao-conquista-do-passo > span:last-child { display: grid; gap: 0.25rem; overflow-wrap: anywhere; }
+.cartao-conquista-do-passo strong { font-size: 1.0625rem; }
+.cartao-conquista-do-passo > span:last-child > span { color: var(--texto-inicio); line-height: 1.45; }
 .ajuda-do-capitulo { justify-self: start; display: inline-flex; align-items: center; gap: 0.5rem; }
 .consulta-do-capitulo h2 { font-size: 1.35rem; }
 .referencia-do-capitulo {
@@ -376,6 +396,7 @@
 .consulta-do-capitulo .referencia-do-capitulo p { margin: 0; font-size: 0.875rem; color: var(--secundario-do-roteiro); }
 .metas-do-capitulo > summary { cursor: pointer; padding-block: 0.5rem; }
 .metas-do-capitulo > ul { margin-block: 0.75rem; }
+.cartoes-das-metas { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
 .continuar-capitulo { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .continuar-capitulo a {
   display: flex;

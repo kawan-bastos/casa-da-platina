@@ -6,6 +6,8 @@ Registro dos testes e ambientes usados em cada entrega. A revisão anterior da e
 
 ### Capítulos ilustrados e coleção de Gwent
 
+Os cartões do roteiro usam os ícones públicos do AppID 292030 como ilustração compartilhada. O nome, as instruções e o progresso vêm da plataforma selecionada. Ao falhar o carregamento da imagem, o cartão mostra um troféu genérico. [Catálogo público da Steam](https://steamcommunity.com/stats/292030/achievements/)
+
 Os 13 capítulos exibem pelo menos um esquema offline e trazem instruções numeradas nos passos revisados. O índice abre **Antes de começar** diretamente. As 255 marcações da coleção incluem 199 entradas do jogo base, 12 de Hearts of Stone, 43 de Blood and Wine e a carta bônus Roach. A lista inclui cópias e cartas iniciais. Ela serve para conferir a coleção e manter marcações por plataforma. O livro dentro do jogo verifica as pendências de Colecionador de cartas. [Dados de Gwent da versão 4.03](https://gwentcards.github.io/) · [Tabela da Complete Edition, Prima Games](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/complete-card-checklist-chart) · [Disponibilidade da carta bônus, CD PROJEKT RED](https://www.thewitcher.com/us/en/my-rewards)
 
 O build incluiu as 14 imagens SVG e os 63 testes Node passaram. No Edge, em 430 px, o ensaio abriu a preparação pelo índice, carregou uma ilustração por capítulo, seguiu o link do roteiro para a coleção e verificou a separação das marcações entre Steam e Xbox com dados simulados. A disponibilidade de cada carta nas edições atuais tem como referência os catálogos consultados e segue sem conferência em uma campanha completa.
