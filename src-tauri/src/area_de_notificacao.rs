@@ -18,7 +18,10 @@ pub(crate) fn recolher(janela: &WebviewWindow) -> tauri::Result<()> {
         None => criar_icone(aplicativo)?,
     };
 
-    if let Err(erro) = janela.hide() {
+    // Ocultar a janela do Windows não altera a visibilidade do WebView2.
+    let visualizacao = janela.as_ref();
+    if let Err(erro) = visualizacao.hide().and_then(|()| janela.hide()) {
+        let _ = visualizacao.show();
         let _ = icone.set_visible(false);
         return Err(erro);
     }
@@ -77,10 +80,16 @@ fn reabrir_janela(aplicativo: &AppHandle) {
     let Some(janela) = aplicativo.get_webview_window("principal") else {
         return;
     };
-    if janela.show().is_ok() {
-        let _ = janela.set_focus();
-        if let Some(icone) = aplicativo.tray_by_id(ID_DO_ICONE) {
-            let _ = icone.set_visible(false);
-        }
+    let visualizacao = janela.as_ref();
+    if visualizacao.show().is_err() {
+        return;
+    }
+    if janela.show().is_err() {
+        let _ = visualizacao.hide();
+        return;
+    }
+    let _ = janela.set_focus();
+    if let Some(icone) = aplicativo.tray_by_id(ID_DO_ICONE) {
+        let _ = icone.set_visible(false);
     }
 }
