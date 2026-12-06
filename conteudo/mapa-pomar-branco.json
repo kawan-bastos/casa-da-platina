@@ -1,0 +1,1005 @@
+{
+  "fonte": {
+    "nome": "Witcher 3 Map",
+    "autoria": "untamed0, mcarver e colaboradores",
+    "revisao": "437241a978a13a1ca9114301d9ef887fadf4f260",
+    "endereco": "https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/assets/scripts/custom/mapdata-white_orchard.js",
+    "licenca": "CC BY-NC-SA 4.0",
+    "endereco_licenca": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "alteracoes": "Seleção de Pomar Branco, projeção Mercator convertida para plano local, tradução e instruções em português, vínculos editoriais; removida uma pedra de amolar duplicada. Missões de Willis e Tomira usam a posição do serviço, com confirmação editorial adicional.",
+    "consulta": "2026-12-06"
+  },
+  "identificador": "pomar-branco",
+  "titulo": "Pomar Branco",
+  "camadas": [
+    {
+      "identificador": "locais-abandonados",
+      "titulo": "Locais abandonados"
+    },
+    {
+      "identificador": "servicos",
+      "titulo": "Comércio e serviços"
+    },
+    {
+      "identificador": "acampamentos",
+      "titulo": "Acampamentos de bandidos"
+    },
+    {
+      "identificador": "entradas",
+      "titulo": "Entradas"
+    },
+    {
+      "identificador": "tesouros",
+      "titulo": "Tesouros"
+    },
+    {
+      "identificador": "gwent",
+      "titulo": "Gwent"
+    },
+    {
+      "identificador": "ninhos",
+      "titulo": "Ninhos de monstros"
+    },
+    {
+      "identificador": "contratos",
+      "titulo": "Contratos"
+    },
+    {
+      "identificador": "locais-de-poder",
+      "titulo": "Locais de Poder"
+    },
+    {
+      "identificador": "colecionaveis",
+      "titulo": "Colecionáveis e descobertas"
+    },
+    {
+      "identificador": "viagem",
+      "titulo": "Viagem rápida"
+    },
+    {
+      "identificador": "missoes",
+      "titulo": "Missões"
+    }
+  ],
+  "regioes": [
+    {
+      "identificador": "pomar-branco",
+      "titulo": "Pomar Branco",
+      "imagem": "",
+      "largura": 2560,
+      "altura": 2048,
+      "marcadores": [
+        {
+          "identificador": "pomar-abandonado-1",
+          "titulo": "Local abandonado 1",
+          "texto": "Elimine os monstros da área para permitir o retorno dos moradores. Confira a cena de repovoamento antes de marcar o local. Referência de orientação: ao sul da placa Vau. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "locais-abandonados",
+          "x": 1494.994,
+          "y": 1456.99,
+          "coordenada_original": [
+            -77.786,
+            -48.604
+          ],
+          "referencia_original": "abandoned[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-abandonado-2",
+          "titulo": "Local abandonado 2",
+          "texto": "Elimine os monstros da área para permitir o retorno dos moradores. Confira a cena de repovoamento antes de marcar o local. Referência de orientação: a oeste da placa Serraria. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "locais-abandonados",
+          "x": 308.998,
+          "y": 989.987,
+          "coordenada_original": [
+            -65.293,
+            -152.842
+          ],
+          "referencia_original": "abandoned[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-armeiro-1",
+          "titulo": "Willis · armeiro",
+          "texto": "Na vila de Pomar Branco, procure a forja de Willis. Converse com ele sobre o incêndio e conclua sua missão para liberar os serviços de armeiro amador. Referência de orientação: a oeste da placa Ponte da Canção Lamuriosa. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 1036.004,
+          "y": 1101.014,
+          "coordenada_original": [
+            -69.069,
+            -88.945
+          ],
+          "referencia_original": "armourer[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-bancada-1",
+          "titulo": "Bancada de armeiro",
+          "texto": "Na guarnição nilfgaardiana, interaja com a bancada para receber o reforço temporário de armadura. Referência de orientação: perto da placa Guarnição Nilfgaardiana. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 312.445,
+          "y": 298.476,
+          "coordenada_original": [
+            -25.362,
+            -152.539
+          ],
+          "referencia_original": "armourerstable[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-bandidos-1",
+          "titulo": "Acampamento de bandidos 1",
+          "texto": "Aproxime-se com cuidado, elimine os bandidos e examine os baús com os sentidos de bruxo. Marque depois de conferir o saque. Referência de orientação: ao sudoeste da placa Ponte Quebrada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "acampamentos",
+          "x": 658,
+          "y": 1702.023,
+          "coordenada_original": [
+            -81.596,
+            -122.168
+          ],
+          "referencia_original": "banditcamp[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-bandidos-2",
+          "titulo": "Acampamento de bandidos 2",
+          "texto": "Aproxime-se com cuidado, elimine os bandidos e examine os baús com os sentidos de bruxo. Marque depois de conferir o saque. Referência de orientação: ao sul da placa Vau. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "acampamentos",
+          "x": 1554,
+          "y": 1270.987,
+          "coordenada_original": [
+            -73.8,
+            -43.418
+          ],
+          "referencia_original": "banditcamp[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-bandidos-3",
+          "titulo": "Acampamento de bandidos 3",
+          "texto": "Aproxime-se com cuidado, elimine os bandidos e examine os baús com os sentidos de bruxo. Marque depois de conferir o saque. Referência de orientação: ao nordoeste da placa Serraria. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "acampamentos",
+          "x": 253.497,
+          "y": 726.641,
+          "coordenada_original": [
+            -53.678,
+            -157.72
+          ],
+          "referencia_original": "banditcamp[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-bandidos-4",
+          "titulo": "Acampamento de bandidos 4",
+          "texto": "Aproxime-se com cuidado, elimine os bandidos e examine os baús com os sentidos de bruxo. Marque depois de conferir o saque. Referência de orientação: ao nordoeste da placa Ponte da Risada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "acampamentos",
+          "x": 1757.446,
+          "y": 415.998,
+          "coordenada_original": [
+            -34.307,
+            -25.537
+          ],
+          "referencia_original": "banditcamp[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-bandidos-5",
+          "titulo": "Acampamento de bandidos 5",
+          "texto": "Aproxime-se com cuidado, elimine os bandidos e examine os baús com os sentidos de bruxo. Marque depois de conferir o saque. Referência de orientação: a oeste da placa Vila Saqueada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "acampamentos",
+          "x": 1858.002,
+          "y": 1218.499,
+          "coordenada_original": [
+            -72.462,
+            -16.699
+          ],
+          "referencia_original": "banditcamp[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-bandidos-6",
+          "titulo": "Acampamento de bandidos 6",
+          "texto": "Aproxime-se com cuidado, elimine os bandidos e examine os baús com os sentidos de bruxo. Marque depois de conferir o saque. Referência de orientação: a oeste da placa Encruzilhada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "acampamentos",
+          "x": 1823.994,
+          "y": 1009.496,
+          "coordenada_original": [
+            -66,
+            -19.688
+          ],
+          "referencia_original": "banditcamp[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-ferreiro-1",
+          "titulo": "Intendente · ferreiro",
+          "texto": "Na guarnição nilfgaardiana, procure o intendente para reparar equipamentos e fabricar espadas de nível amador. Referência de orientação: ao sul da placa Guarnição Nilfgaardiana. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 325.996,
+          "y": 319.002,
+          "coordenada_original": [
+            -26.981,
+            -151.348
+          ],
+          "referencia_original": "blacksmith[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-entrada-1",
+          "titulo": "Entrada subterrânea 1",
+          "texto": "Procure a abertura próxima ao ponto. Use os sentidos de bruxo e confira se o diário da missão pede uma passagem subterrânea. Referência de orientação: perto da placa Vila Abandonada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "entradas",
+          "x": 1090.002,
+          "y": 1561.978,
+          "coordenada_original": [
+            -79.592,
+            -84.199
+          ],
+          "referencia_original": "entrance[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-entrada-2",
+          "titulo": "Entrada subterrânea 2",
+          "texto": "Procure a abertura próxima ao ponto. Use os sentidos de bruxo e confira se o diário da missão pede uma passagem subterrânea. Referência de orientação: ao nordeste da placa Vila Abandonada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "entradas",
+          "x": 1187.999,
+          "y": 1462.986,
+          "coordenada_original": [
+            -77.897,
+            -75.586
+          ],
+          "referencia_original": "entrance[1]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-pedra-de-amolar-1",
+          "titulo": "Pedra de amolar 1",
+          "texto": "Interaja com a pedra de amolar para receber um bônus temporário no dano das armas. Referência de orientação: a oeste da placa Ponte da Canção Lamuriosa. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 1046.687,
+          "y": 1097.171,
+          "coordenada_original": [
+            -68.948,
+            -88.006
+          ],
+          "referencia_original": "grindstone[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-pedra-de-amolar-3",
+          "titulo": "Pedra de amolar 3",
+          "texto": "Interaja com a pedra de amolar para receber um bônus temporário no dano das armas. Referência de orientação: a oeste da placa Serraria. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 281.998,
+          "y": 972.003,
+          "coordenada_original": [
+            -64.624,
+            -155.215
+          ],
+          "referencia_original": "grindstone[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-pedra-de-amolar-4",
+          "titulo": "Pedra de amolar 4",
+          "texto": "Interaja com a pedra de amolar para receber um bônus temporário no dano das armas. Referência de orientação: ao sul da placa Guarnição Nilfgaardiana. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 342.005,
+          "y": 317.994,
+          "coordenada_original": [
+            -26.902,
+            -149.941
+          ],
+          "referencia_original": "grindstone[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-guardado-1",
+          "titulo": "Tesouro guardado 1",
+          "texto": "Há um tesouro protegido por inimigos neste ponto. Confira o nível do guardião, limpe a área e procure o recipiente de saque com os sentidos de bruxo. Referência de orientação: ao sudeste da placa Ponte da Canção Lamuriosa. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 1367.996,
+          "y": 1318.013,
+          "coordenada_original": [
+            -74.914,
+            -59.766
+          ],
+          "referencia_original": "guarded[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-guardado-2",
+          "titulo": "Tesouro guardado 2",
+          "texto": "Há um tesouro protegido por inimigos neste ponto. Confira o nível do guardião, limpe a área e procure o recipiente de saque com os sentidos de bruxo. Referência de orientação: ao sul da placa Guarnição Nilfgaardiana. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 140.004,
+          "y": 633.007,
+          "coordenada_original": [
+            -48.517,
+            -167.695
+          ],
+          "referencia_original": "guarded[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-guardado-3",
+          "titulo": "Tesouro guardado 3",
+          "texto": "Há um tesouro protegido por inimigos neste ponto. Confira o nível do guardião, limpe a área e procure o recipiente de saque com os sentidos de bruxo. Referência de orientação: ao norte da placa Moinho. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 945.004,
+          "y": 353.436,
+          "coordenada_original": [
+            -29.645,
+            -96.943
+          ],
+          "referencia_original": "guarded[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-guardado-4",
+          "titulo": "Tesouro guardado 4",
+          "texto": "Há um tesouro protegido por inimigos neste ponto. Confira o nível do guardião, limpe a área e procure o recipiente de saque com os sentidos de bruxo. Referência de orientação: a leste da placa Guarnição Nilfgaardiana. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 522.502,
+          "y": 323.503,
+          "coordenada_original": [
+            -27.333,
+            -134.077
+          ],
+          "referencia_original": "guarded[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-guardado-5",
+          "titulo": "Tesouro guardado 5",
+          "texto": "Há um tesouro protegido por inimigos neste ponto. Confira o nível do guardião, limpe a área e procure o recipiente de saque com os sentidos de bruxo. Referência de orientação: ao sul da placa Vila Saqueada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 2052.005,
+          "y": 1312.007,
+          "coordenada_original": [
+            -74.776,
+            0.352
+          ],
+          "referencia_original": "guarded[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-aldert-1",
+          "titulo": "Aldert Geert · primeira partida",
+          "texto": "Antes de falar com Vesemir para sair de Pomar Branco, faça um save manual e vença o estudioso na taverna. Confira a carta de Zoltan Chivay na coleção. Aldert deixa a taverna quando a história avança; consulte as alternativas da sua edição no guia. Referência de orientação: a oeste da placa Ponte da Canção Lamuriosa. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "gwent",
+          "x": 1121.997,
+          "y": 1007.987,
+          "coordenada_original": [
+            -65.946,
+            -81.387
+          ],
+          "referencia_original": "gwent[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-herbalista-1",
+          "titulo": "Tomira · herbalista",
+          "texto": "Procure Tomira na cabana a leste da Serraria durante a missão principal do grifo. Converse sobre a paciente para conhecer a missão secundária disponível e examine seu estoque de ingredientes. Referência de orientação: a leste da placa Serraria. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 538.999,
+          "y": 1017.004,
+          "coordenada_original": [
+            -66.267,
+            -132.627
+          ],
+          "referencia_original": "herbalist[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-herbalista-2",
+          "titulo": "Herbalista do santuário",
+          "texto": "Liberte o local abandonado do santuário e espere o retorno dos moradores. Depois procure a herbalista que passa a vender ingredientes no local. Referência de orientação: ao sul da placa Vau. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 1490,
+          "y": 1443.995,
+          "coordenada_original": [
+            -77.542,
+            -49.043
+          ],
+          "referencia_original": "herbalist[1]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-escondido-1",
+          "titulo": "Tesouro escondido 1",
+          "texto": "Examine corpos, documentos e recipientes próximos com os sentidos de bruxo. Leia os documentos recolhidos e acompanhe a caça ao tesouro no diário. Referência de orientação: a oeste da placa Moinho. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 784.998,
+          "y": 611.007,
+          "coordenada_original": [
+            -47.22,
+            -111.006
+          ],
+          "referencia_original": "hidden[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-escondido-2",
+          "titulo": "Tesouro escondido 2",
+          "texto": "Examine corpos, documentos e recipientes próximos com os sentidos de bruxo. Leia os documentos recolhidos e acompanhe a caça ao tesouro no diário. Referência de orientação: a leste da placa Moinho. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 1401.003,
+          "y": 483.004,
+          "coordenada_original": [
+            -39.028,
+            -56.865
+          ],
+          "referencia_original": "hidden[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-escondido-3",
+          "titulo": "Tesouro escondido 3",
+          "texto": "Examine corpos, documentos e recipientes próximos com os sentidos de bruxo. Leia os documentos recolhidos e acompanhe a caça ao tesouro no diário. Referência de orientação: ao nordoeste da placa Ponte da Risada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 1567.994,
+          "y": 339.994,
+          "coordenada_original": [
+            -28.613,
+            -42.188
+          ],
+          "referencia_original": "hidden[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-elsa-1",
+          "titulo": "Elsa · cartas da taverna",
+          "texto": "Antes de conversar com Vesemir para deixar a região, faça um save manual, abra a loja de Elsa na taverna e compre todas as cartas disponíveis. Confira cada cópia no checklist. A taverneira sai quando a história avança; o guia explica a alternativa com Bram. Referência de orientação: a oeste da placa Ponte da Canção Lamuriosa. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "gwent",
+          "x": 1137.004,
+          "y": 1002.01,
+          "coordenada_original": [
+            -65.731,
+            -80.068
+          ],
+          "referencia_original": "innkeep[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-ninho-1",
+          "titulo": "Ninho de monstros 1",
+          "texto": "Derrote os monstros ao redor e leve uma bomba compatível, como Samum, para destruir o ninho. Interaja quando o jogo oferecer a ação e confira a destruição antes de marcar. Referência de orientação: ao norte da placa Moinho. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "ninhos",
+          "x": 960,
+          "y": 163.996,
+          "coordenada_original": [
+            -14.264,
+            -95.625
+          ],
+          "referencia_original": "monsternest[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-ninho-2",
+          "titulo": "Ninho de monstros 2",
+          "texto": "Derrote os monstros ao redor e leve uma bomba compatível, como Samum, para destruir o ninho. Interaja quando o jogo oferecer a ação e confira a destruição antes de marcar. Referência de orientação: a leste da placa Ponte da Risada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "ninhos",
+          "x": 2044.496,
+          "y": 575.001,
+          "coordenada_original": [
+            -45.027,
+            -0.308
+          ],
+          "referencia_original": "monsternest[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-ninho-3",
+          "titulo": "Ninho de monstros 3",
+          "texto": "Derrote os monstros ao redor e leve uma bomba compatível, como Samum, para destruir o ninho. Interaja quando o jogo oferecer a ação e confira a destruição antes de marcar. Referência de orientação: a leste da placa Encruzilhada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "ninhos",
+          "x": 2158.501,
+          "y": 960.99,
+          "coordenada_original": [
+            -64.206,
+            9.712
+          ],
+          "referencia_original": "monsternest[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-quadro-1",
+          "titulo": "Demônio do Poço · quadro de avisos",
+          "texto": "Na vila de Pomar Branco, leia o aviso do contrato Demônio do Poço. Ative o contrato no diário, fale com Odolan e siga a investigação até a Vila Abandonada. Marque este ponto ao concluir o contrato e receber a recompensa, não apenas ao ler o aviso. Referência de orientação: a oeste da placa Ponte da Canção Lamuriosa. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "contratos",
+          "x": 1030.997,
+          "y": 1057.01,
+          "coordenada_original": [
+            -67.643,
+            -89.385
+          ],
+          "referencia_original": "notice[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-poder-1",
+          "titulo": "Local de Poder · Quen (sudoeste)",
+          "texto": "Segure o botão de interação diante da pedra até absorver o poder. A primeira absorção concede um ponto de habilidade. Para Poder para dar e vender, mantenha os bônus dos cinco sinais ativos ao mesmo tempo; visitar as seis pedras em momentos diferentes não comprova a conquista. Referência de orientação: ao sul da placa Ponte Quebrada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "locais-de-poder",
+          "x": 834.002,
+          "y": 1693.976,
+          "coordenada_original": [
+            -81.492,
+            -106.699
+          ],
+          "referencia_original": "pop[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-poder-2",
+          "titulo": "Local de Poder · Yrden",
+          "texto": "Segure o botão de interação diante da pedra até absorver o poder. A primeira absorção concede um ponto de habilidade. Para Poder para dar e vender, mantenha os bônus dos cinco sinais ativos ao mesmo tempo; visitar as seis pedras em momentos diferentes não comprova a conquista. Referência de orientação: a leste da placa Vila Abandonada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "locais-de-poder",
+          "x": 1447.003,
+          "y": 1569.006,
+          "coordenada_original": [
+            -79.703,
+            -52.822
+          ],
+          "referencia_original": "pop[1]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-poder-3",
+          "titulo": "Local de Poder · Axii",
+          "texto": "Segure o botão de interação diante da pedra até absorver o poder. A primeira absorção concede um ponto de habilidade. Para Poder para dar e vender, mantenha os bônus dos cinco sinais ativos ao mesmo tempo; visitar as seis pedras em momentos diferentes não comprova a conquista. Referência de orientação: ao norte da placa Serraria. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "locais-de-poder",
+          "x": 564.497,
+          "y": 686.498,
+          "coordenada_original": [
+            -51.536,
+            -130.386
+          ],
+          "referencia_original": "pop[2]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-poder-4",
+          "titulo": "Local de Poder · Igni",
+          "texto": "Segure o botão de interação diante da pedra até absorver o poder. A primeira absorção concede um ponto de habilidade. Para Poder para dar e vender, mantenha os bônus dos cinco sinais ativos ao mesmo tempo; visitar as seis pedras em momentos diferentes não comprova a conquista. Referência de orientação: ao norte da placa Moinho. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "locais-de-poder",
+          "x": 978,
+          "y": 415.007,
+          "coordenada_original": [
+            -34.235,
+            -94.043
+          ],
+          "referencia_original": "pop[3]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-poder-5",
+          "titulo": "Local de Poder · Aard",
+          "texto": "Segure o botão de interação diante da pedra até absorver o poder. A primeira absorção concede um ponto de habilidade. Para Poder para dar e vender, mantenha os bônus dos cinco sinais ativos ao mesmo tempo; visitar as seis pedras em momentos diferentes não comprova a conquista. Referência de orientação: ao norte da placa Moinho. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "locais-de-poder",
+          "x": 937.995,
+          "y": 152.994,
+          "coordenada_original": [
+            -13.325,
+            -97.559
+          ],
+          "referencia_original": "pop[4]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-poder-6",
+          "titulo": "Local de Poder · Quen (leste)",
+          "texto": "Segure o botão de interação diante da pedra até absorver o poder. A primeira absorção concede um ponto de habilidade. Para Poder para dar e vender, mantenha os bônus dos cinco sinais ativos ao mesmo tempo; visitar as seis pedras em momentos diferentes não comprova a conquista. Referência de orientação: a leste da placa Ponte da Risada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "locais-de-poder",
+          "x": 2051.504,
+          "y": 554.999,
+          "coordenada_original": [
+            -43.771,
+            0.308
+          ],
+          "referencia_original": "pop[5]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-descoberta-1",
+          "titulo": "Campo de batalha",
+          "texto": "Examine os corpos e os recipientes no campo de batalha. O saque pode ajudar a conseguir dinheiro no início da campanha. Referência de orientação: a leste da placa Ponte da Risada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "colecionaveis",
+          "x": 2138.999,
+          "y": 652.005,
+          "coordenada_original": [
+            -49.611,
+            7.998
+          ],
+          "referencia_original": "poi[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-descoberta-2",
+          "titulo": "Diagrama · espada de aço da Escola da Víbora",
+          "texto": "Nas ruínas ocupadas por bandidos, procure o baú com o diagrama da espada de aço e leia o relatório recolhido. Confira o diagrama no menu de fabricação. Referência de orientação: a oeste da placa Vila Saqueada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "colecionaveis",
+          "x": 1854.578,
+          "y": 1219.935,
+          "coordenada_original": [
+            -72.5,
+            -17
+          ],
+          "referencia_original": "poi[1]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-descoberta-3",
+          "titulo": "Diagrama · espada de prata da Escola da Víbora",
+          "texto": "No cemitério próximo ao Moinho, entre na cripta sob a capela. Quebre a porta com Aard ou golpes e examine os restos de Kolgrim. Recolha o diagrama e a carta; confira o diagrama no menu de fabricação. Referência de orientação: ao norte da placa Moinho. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "colecionaveis",
+          "x": 965.495,
+          "y": 397.495,
+          "coordenada_original": [
+            -32.953,
+            -95.142
+          ],
+          "referencia_original": "poi[2]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-descoberta-4",
+          "titulo": "Caveira de cristal",
+          "texto": "Antes de deixar Pomar Branco, volte à área inicial próxima à Encruzilhada e procure o objeto no chão com os sentidos de bruxo. Confira a caveira de cristal no inventário antes de marcar. Referência de orientação: ao nordeste da placa Encruzilhada. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "colecionaveis",
+          "x": 2070.756,
+          "y": 858.523,
+          "coordenada_original": [
+            -60,
+            2
+          ],
+          "referencia_original": "poi[3]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-comerciante-1",
+          "titulo": "Bram · cartas e equipamentos",
+          "texto": "Depois do resgate no início da história, Bram fica perto da Ponte da Canção Lamuriosa. Examine seu estoque; nas versões corrigidas, ele oferece as cartas perdidas da taverneira. Confira as alternativas da edição no guia e marque cada carta no checklist. Referência de orientação: perto da placa Ponte da Canção Lamuriosa. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 1186.998,
+          "y": 1018.504,
+          "coordenada_original": [
+            -66.32,
+            -75.674
+          ],
+          "referencia_original": "shopkeeper[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-comerciante-2",
+          "titulo": "Comerciante da Serraria",
+          "texto": "Liberte o local abandonado próximo à Serraria e procure o comerciante que retorna. Ele vende ingredientes, pedras rúnicas e comida. Referência de orientação: a oeste da placa Serraria. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "servicos",
+          "x": 277.003,
+          "y": 1019.014,
+          "coordenada_original": [
+            -66.338,
+            -155.654
+          ],
+          "referencia_original": "shopkeeper[1]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-1",
+          "titulo": "Viagem rápida · Vila Abandonada",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 1071.002,
+          "y": 1523.026,
+          "coordenada_original": [
+            -78.955,
+            -85.869
+          ],
+          "referencia_original": "signpost[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-2",
+          "titulo": "Viagem rápida · Ponte Quebrada",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 798.504,
+          "y": 1464.018,
+          "coordenada_original": [
+            -77.916,
+            -109.819
+          ],
+          "referencia_original": "signpost[1]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-3",
+          "titulo": "Viagem rápida · Ponte da Canção Lamuriosa",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 1226.502,
+          "y": 1042.005,
+          "coordenada_original": [
+            -67.136,
+            -72.202
+          ],
+          "referencia_original": "signpost[2]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-4",
+          "titulo": "Viagem rápida · Serraria",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 434.005,
+          "y": 994,
+          "coordenada_original": [
+            -65.44,
+            -141.855
+          ],
+          "referencia_original": "signpost[3]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-5",
+          "titulo": "Viagem rápida · Moinho",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 1025.001,
+          "y": 613.003,
+          "coordenada_original": [
+            -47.339,
+            -89.912
+          ],
+          "referencia_original": "signpost[4]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-6",
+          "titulo": "Viagem rápida · Guarnição Nilfgaardiana",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 304.003,
+          "y": 237.998,
+          "coordenada_original": [
+            -20.468,
+            -153.281
+          ],
+          "referencia_original": "signpost[5]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-7",
+          "titulo": "Viagem rápida · Ponte da Risada",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 1897.006,
+          "y": 591.996,
+          "coordenada_original": [
+            -46.073,
+            -13.271
+          ],
+          "referencia_original": "signpost[6]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-8",
+          "titulo": "Viagem rápida · Encruzilhada",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 1997.005,
+          "y": 930.497,
+          "coordenada_original": [
+            -63.015,
+            -4.482
+          ],
+          "referencia_original": "signpost[7]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-9",
+          "titulo": "Viagem rápida · Vau",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 1623.996,
+          "y": 1070.997,
+          "coordenada_original": [
+            -68.106,
+            -37.266
+          ],
+          "referencia_original": "signpost[8]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-placa-10",
+          "titulo": "Viagem rápida · Vila Saqueada",
+          "texto": "Aproxime-se da placa para descobrir o ponto de viagem rápida. Use uma placa já descoberta para viajar a outra.",
+          "camada": "viagem",
+          "x": 2061.995,
+          "y": 1179.994,
+          "coordenada_original": [
+            -71.413,
+            1.23
+          ],
+          "referencia_original": "signpost[9]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-contrabandistas-1",
+          "titulo": "Esconderijo de contrabandistas 1",
+          "texto": "Procure os recipientes de saque próximos à água. Confira o fôlego e a presença de monstros antes de mergulhar. Referência de orientação: ao sul da placa Vau. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 1693.002,
+          "y": 1401.989,
+          "coordenada_original": [
+            -76.72,
+            -31.201
+          ],
+          "referencia_original": "smugglers[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-despojos-1",
+          "titulo": "Despojos de guerra 1",
+          "texto": "Procure o saque na água e examine os recipientes com os sentidos de bruxo. Recupere o fôlego na superfície entre os mergulhos. Referência de orientação: a leste da placa Guarnição Nilfgaardiana. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "tesouros",
+          "x": 586.502,
+          "y": 145.999,
+          "coordenada_original": [
+            -12.726,
+            -128.452
+          ],
+          "referencia_original": "spoils[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "pomar-missao-forja",
+          "titulo": "Willis · missão do incêndio",
+          "texto": "Na forja da vila, fale com Willis sobre o incêndio. Aceite investigar, faça um save manual e use os sentidos de bruxo atrás da forja para seguir as pistas. Confira a atualização no diário antes de retornar ao armeiro. Referência de orientação: a oeste da placa Ponte da Canção Lamuriosa. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "missoes",
+          "x": 1036.004,
+          "y": 1101.014,
+          "coordenada_original": [
+            -69.069,
+            -88.945
+          ],
+          "referencia_original": "armourer[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null,
+          "fonte_complementar": "https://www.gamebanshee.com/thewitcher3/walkthrough/location-whiteorchard.php"
+        },
+        {
+          "identificador": "pomar-missao-tomira",
+          "titulo": "Tomira · paciente na cabana",
+          "texto": "Durante a busca pelos ingredientes para a caçada ao grifo, converse com Tomira sobre a mulher ferida na cabana. Faça um save manual antes de decidir como ajudar e acompanhe a missão no diário. Referência de orientação: a leste da placa Serraria. A direção é aproximada; confira o terreno no jogo.",
+          "camada": "missoes",
+          "x": 538.999,
+          "y": 1017.004,
+          "coordenada_original": [
+            -66.267,
+            -132.627
+          ],
+          "referencia_original": "herbalist[0]",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null,
+          "fonte_complementar": "https://www.gamebanshee.com/thewitcher3/walkthrough/location-whiteorchard.php"
+        }
+      ]
+    }
+  ]
+}

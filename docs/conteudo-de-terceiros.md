@@ -73,6 +73,8 @@ Os vídeos permanecem hospedados no YouTube e usam o player incorporado da plata
 
 ## Mapa piloto de The Witcher 3
 
+**Atualização de 6 de dezembro de 2026.** A primeira etapa de Pomar Branco foi incluída com dados comunitários adaptados e uma carta esquemática original. Os tiles e os ícones extraídos continuam pendentes de autorização e não fazem parte da entrega. O registro abaixo descreve a investigação anterior; a decisão atual, os materiais efetivamente usados, as condições de uso não comercial e os créditos estão em [Mapa de Pomar Branco](mapa-de-pomar-branco.md). O [arquivo de licença incluído](../public/licencas/mapa-pomar-branco.txt) contém a atribuição e o texto integral da CC BY-NC-SA 4.0. O motor reutiliza o código Leaflet já existente no aplicativo, sem incorporar código do projeto comunitário.
+
 **Situação em 30 de novembro de 2026.** O mapa de **The Witcher 3: Wild Hunt** fica pendente. As fontes consultadas não confirmam a permissão para adaptar e redistribuir as cartas do jogo em um pacote offline do aplicativo. O Arquipélago do Âmbar é o exemplo com mapa da v0.5.0. [Pacote fictício](../exemplos/pacotes/arquipelago-do-ambar.json)
 
 | Recurso | Procedência, autoria e permissão | Fontes |

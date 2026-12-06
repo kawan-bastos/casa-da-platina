@@ -39,6 +39,7 @@
     "icon": ["icones/aplicativo.ico"],
     "resources": {
       "../public/licencas/leaflet.txt": "licencas/leaflet.txt",
+      "../public/licencas/mapa-pomar-branco.txt": "licencas/mapa-pomar-branco.txt",
       "../public/licencas/paper-shaders.txt": "licencas/paper-shaders.txt"
     },
     "windows": {
