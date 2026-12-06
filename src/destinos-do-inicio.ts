@@ -1,3 +1,4 @@
+import { caminhoDoCuphead, jogoDoCuphead } from './guia-do-cuphead';
 import { caminhoDosJogos, filtrosIniciais, type Filtros } from './catalogo';
 import { caminhoDoPiloto, guiaPublicado, partesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { caminhoDoSilentHill, jogoDoSilentHill } from './guia-do-silent-hill';
@@ -80,13 +81,14 @@ export function caminhoDoJogo(jogo: string, destino?: DestinoDoJogo, origem?: Or
 }
 
 export function caminhoDaFicha(jogo: Pacote['jogo'], destino?: DestinoDoJogo, origem?: OrigemDaFicha) {
+  if (jogo === jogoDoCuphead) return caminhoComDestino(caminhoDoCuphead, destino, origem);
   if (jogo === jogoDoSilentHill) return caminhoComDestino(caminhoDoSilentHill, destino, origem);
   return jogo === guiaPublicado.jogo ? caminhoComDestino(caminhoDoPiloto, destino, origem)
     : caminhoDoJogo(jogo.identificador, destino, origem);
 }
 
 export function destinoParaAbrirGuia(jogo: Pacote['jogo']): DestinoDoJogo {
-  return { secao: jogo === guiaPublicado.jogo || jogo === jogoDoSilentHill ? 'guia' : 'roteiro' };
+  return { secao: jogo === guiaPublicado.jogo || jogo === jogoDoSilentHill || jogo === jogoDoCuphead ? 'guia' : 'roteiro' };
 }
 
 function caminhoComDestino(pagina: string, destino?: DestinoDoJogo, origem?: OrigemDaFicha) {
@@ -106,13 +108,13 @@ export function destinoDoJogo(caminho: string): DestinoDoJogo | undefined {
   const [pagina, parametros] = caminho.split('?');
   const consulta = new URLSearchParams(parametros);
   const secao = consulta.get('abrir');
-  if (secao === 'guia' && (pagina === caminhoDoPiloto || pagina === caminhoDoSilentHill)) {
+  if (secao === 'guia' && (pagina === caminhoDoPiloto || pagina === caminhoDoSilentHill || pagina === caminhoDoCuphead)) {
     const alvo = consulta.get('alvo');
     return { secao, parte: partesDoGuia.find(({ identificador }) => identificador === consulta.get('parte'))?.identificador,
       alvo: alvo && /^guia-(?:etapa|lista|conquista|item)-[a-z0-9-]+$/.test(alvo) ? alvo : undefined };
   }
   if (secao === 'roteiro') {
-    const etapa = pagina === caminhoDoSilentHill ? consulta.get('etapa') : null;
+    const etapa = (pagina === caminhoDoSilentHill || pagina === caminhoDoCuphead) ? consulta.get('etapa') : null;
     return { secao, etapa: etapa && /^[a-z0-9-]+$/.test(etapa) ? etapa : undefined };
   }
   if (secao === 'mapa' || secao === 'checklists') return { secao };

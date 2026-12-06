@@ -19,9 +19,10 @@ pub(crate) use cache::identificador_de_conquista_valido;
 
 pub const ID_APLICATIVO: u32 = 292030;
 pub const ID_SILENT_HILL: u32 = 2124490;
+pub const ID_CUPHEAD: u32 = 268910;
 
 pub fn ler_definicoes_locais(id_aplicativo: u32) -> Option<Vec<DefinicaoConquistaSteam>> {
-    if !matches!(id_aplicativo, ID_APLICATIVO | ID_SILENT_HILL) {
+    if !matches!(id_aplicativo, ID_APLICATIVO | ID_SILENT_HILL | ID_CUPHEAD) {
         return None;
     }
     let pasta = detectar_instalacao(None)?.pasta;
@@ -485,8 +486,10 @@ mod testes {
         let dados = tempfile::tempdir().unwrap();
         let mut witcher = RastreadorSteam::abrir(dados.path()).unwrap();
         let mut silent_hill = RastreadorSteam::abrir_para(dados.path(), ID_SILENT_HILL).unwrap();
+        let mut cuphead = RastreadorSteam::abrir_para(dados.path(), ID_CUPHEAD).unwrap();
         witcher.iniciar().unwrap();
         silent_hill.iniciar().unwrap();
+        cuphead.iniciar().unwrap();
         let confirmado = DadosConfirmados {
             definicoes: vec![],
             desbloqueios: [("EXEMPLO".into(), Some(1))].into(),
@@ -494,10 +497,16 @@ mod testes {
         silent_hill.salvar_confirmados(1, &confirmado).unwrap();
         assert!(witcher.ler_confirmados(1).unwrap().is_none());
         assert!(silent_hill.ler_confirmados(2).unwrap().is_none());
+        assert!(cuphead.ler_confirmados(1).unwrap().is_none());
+        cuphead.salvar_confirmados(2, &confirmado).unwrap();
+        assert!(cuphead.ler_confirmados(1).unwrap().is_none());
         witcher.desistir().unwrap();
         let reaberto = RastreadorSteam::abrir_para(dados.path(), ID_SILENT_HILL).unwrap();
         assert_eq!(reaberto.estado().situacao, SituacaoDoRastreamento::Procurando);
         assert_eq!(reaberto.ler_confirmados(1).unwrap().unwrap().desbloqueios, confirmado.desbloqueios);
+        let cuphead_reaberto = RastreadorSteam::abrir_para(dados.path(), ID_CUPHEAD).unwrap();
+        assert_eq!(cuphead_reaberto.estado().situacao, SituacaoDoRastreamento::Procurando);
+        assert_eq!(cuphead_reaberto.ler_confirmados(2).unwrap().unwrap().desbloqueios, confirmado.desbloqueios);
     }
 
     #[test]

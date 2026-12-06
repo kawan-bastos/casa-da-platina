@@ -1,3 +1,4 @@
+import { capaDoCuphead, guiaPublicadoDoCuphead } from './guia-do-cuphead';
 import { useMemo, useRef, useState, type Ref } from 'react';
 import { caminhoDasConquistasSteam } from './conquistas-steam';
 import { jogosLocaisReais, resumirGuiasPorJogo, type EstadoCatalogo } from './dados-do-inicio';
@@ -34,7 +35,7 @@ const filtros: { valor: Filtro; rotulo: string }[] = [
 
 export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPiloto, jogos }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
-  const fichas = useMemo(() => [guiaPublicado, guiaPublicadoDoSilentHill, ...jogosLocaisReais(pacotes).sort((primeiro, segundo) =>
+  const fichas = useMemo(() => [guiaPublicado, guiaPublicadoDoSilentHill, guiaPublicadoDoCuphead, ...jogosLocaisReais(pacotes).sort((primeiro, segundo) =>
     ordem.compare(primeiro.jogo.titulo, segundo.jogo.titulo))], [pacotes]);
   const guias = useMemo(() => fichas.filter((pacote): pacote is PacoteComGuia => Boolean(pacote.guia)), [fichas]);
   const { estado, recarregar, registrarAlteracaoConfirmada } = useProgressoDosGuias(guias);
@@ -117,7 +118,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                     {lista.map(({ pacote, etapa: etapaSalva, objetivos, situacao, steam }) => {
                       const capa = classeDaCapa(pacote.jogo.identificador);
                       const capaIncluida = pacote === guiaPublicado ? imagensIncluidasDoWitcher.capa
-                        : pacote === guiaPublicadoDoSilentHill ? capaDoSilentHill : undefined;
+                        : pacote === guiaPublicadoDoSilentHill ? capaDoSilentHill : pacote === guiaPublicadoDoCuphead ? capaDoCuphead : undefined;
                       const destino = steam?.ativa && pacote === guiaPublicado ? caminhoDasConquistasSteam({ origem: 'progresso' })
                         : caminhoDaFicha(pacote.jogo, { secao: steam?.ativa ? 'conquistas' : 'roteiro' }, 'progresso');
                       return (

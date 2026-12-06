@@ -220,15 +220,16 @@ fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
         Some("www.silenthillmemories.net") => url.path().starts_with("/sh2_remake/"),
         Some("www.playstation.com") => url.path() == "/pt-br/games/silent-hill-2/",
         Some("www.xbox.com") => url.path() == "/pt-br/games/store/SILENT-HILL-2/9PNVDQKPJRQV",
-        Some("www.trueachievements.com") => url.path() == "/game/Silent-Hill-2/achievements",
+        Some("www.trueachievements.com") => matches!(url.path(), "/game/Silent-Hill-2/achievements" | "/game/Cuphead/achievements"),
         Some("www.konami.com") => {
             url.path().starts_with("/games/silenthill/2r/news/")
                 || url.path() == "/games/us/en/topics/3041/"
         }
         Some("steamcommunity.com") => {
-            url.path().starts_with("/games/2124490/announcements/detail/")
+            url.path() == "/achievements/268910"
+                || url.path().starts_with("/games/2124490/announcements/detail/")
                 || (url.path() == "/sharedfiles/filedetails/"
-                    && url.query_pairs().any(|(chave, valor)| chave == "id" && valor == "852367583"))
+                    && url.query_pairs().any(|(chave, valor)| chave == "id" && (valor == "852367583" || valor == "1171764485")))
         }
         Some("gamergeek.com.br") => {
             url.path() == "/topico/2782/the-witcher-3-como-conseguir-todas-as-cartas-de-gwent-dos-dlcs"
@@ -239,12 +240,14 @@ fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
                     chave == "v"
                         && matches!(
                             valor.as_ref(),
-                            "2SJtURpWQ68" | "JH1s3UYiDbU" | "65_LQY0JNx0" | "TPWRiM1CTfM" | "89Mcjah5Q6s"
+                            "TQ42y7pYB9Y" | "JmEAgMFnbl4" | "yA8z7XIq1ew" | "xU4BT1bvSzw" | "SLMhIWLI9Rg" | "2SJtURpWQ68" | "JH1s3UYiDbU" | "65_LQY0JNx0" | "TPWRiM1CTfM" | "89Mcjah5Q6s"
                         )
                 })
         }
         Some("store.steampowered.com") => {
-            url.path() == "/app/292030/"
+            url.path() == "/app/268910/"
+                || url.path() == "/app/1117850/"
+                || url.path() == "/app/292030/"
                 || url.path() == "/app/2124490/"
                 || url.path() == "/app/378648/The_Witcher_3_Wild_Hunt__Blood_and_Wine/"
         }

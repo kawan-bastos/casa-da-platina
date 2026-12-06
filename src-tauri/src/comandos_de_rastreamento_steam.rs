@@ -1,11 +1,11 @@
 use std::{collections::BTreeMap, path::Path, sync::Mutex, thread, time::Duration};
 
-use casa_da_platina::rastreamento_steam::{EstadoDoRastreamento, RastreadorSteam, ID_APLICATIVO, ID_SILENT_HILL};
+use casa_da_platina::rastreamento_steam::{EstadoDoRastreamento, RastreadorSteam, ID_APLICATIVO, ID_SILENT_HILL, ID_CUPHEAD};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
-const JOGOS: [u32; 2] = [ID_APLICATIVO, ID_SILENT_HILL];
+const JOGOS: [u32; 3] = [ID_APLICATIVO, ID_SILENT_HILL, ID_CUPHEAD];
 const EVENTO: &str = "rastreamento-steam-atualizado";
 const ERRO: &str = "Não foi possível acessar o rastreamento Steam.";
 

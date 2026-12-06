@@ -1,3 +1,4 @@
+import { caminhoDoCuphead, idSteamDoCuphead, slugDoCuphead } from './guia-do-cuphead';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import type { QualidadeDasCapas } from './preferencias-de-desempenho';
@@ -33,6 +34,7 @@ const rotaAntigaDoJogoOnline = '#/catalogo/igdb/';
 
 export function caminhoDoJogoOnline(jogo: JogoOnline | number) {
   if (typeof jogo === 'number') return `${rotaDoJogoOnline}${jogo}`;
+  if (jogo.id_aplicativo_steam === idSteamDoCuphead || jogo.slug === slugDoCuphead) return caminhoDoCuphead;
   if (jogo.id_aplicativo_steam === idSteamDoSilentHill || jogo.slug === slugDoSilentHill
     || jogo.slug === 'silent-hill-2-deluxe-edition') return caminhoDoSilentHill;
   return temConquistasSteam(jogo) ? caminhoDoPiloto : `${rotaDoJogoOnline}${jogo.identificador}`;

@@ -1,3 +1,4 @@
+import { arteDoCuphead, idSteamDoCuphead } from './guia-do-cuphead';
 import { useEffect, useRef, useState, useSyncExternalStore, type Ref, type RefObject } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
@@ -47,7 +48,7 @@ const secoesDoCatalogo = [
 function ImagemDoCartao({ jogo, variante }: { jogo: DadosDoJogoOnline; variante: QualidadeDasCapas }) {
   const arte = useImagemDoJogoOnline({ identificador: jogo.id_arte, panoramica: true, variante,
     incluida: temConquistasSteam(jogo) ? imagensIncluidasDoWitcher.destaque
-      : jogo.id_aplicativo_steam === idSteamDoSilentHill ? arteDoSilentHill : undefined });
+      : jogo.id_aplicativo_steam === idSteamDoSilentHill ? arteDoSilentHill : jogo.id_aplicativo_steam === idSteamDoCuphead ? arteDoCuphead : undefined });
   const capa = useImagemDoJogoOnline({ identificador: !jogo.id_arte || arte.url === null ? jogo.id_capa : null, variante });
   const imagem = arte.url ? arte : capa;
 

@@ -1,3 +1,4 @@
+import { arteDoCuphead, capaDoCuphead, guiaPublicadoDoCuphead, idSteamDoCuphead } from './guia-do-cuphead';
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { BordaDoResumo } from './borda-do-resumo';
 import { jogosLocaisReais, percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
@@ -189,6 +190,9 @@ type Propriedades = {
 };
 
 const destaquesDoInicio = [
+  { pacote: guiaPublicadoDoCuphead, plataformas: guiaPublicadoDoCuphead.jogo.plataformas,
+    imagens: { capa: capaDoCuphead, destaque: arteDoCuphead },
+    jogo: buscarNoCatalogoIncluido().find(({ id_aplicativo_steam }) => id_aplicativo_steam === idSteamDoCuphead)! },
   { pacote: guiaPublicado, plataformas: plataformasDoGuiaPublicado, imagens: imagensIncluidasDoWitcher, jogo: dadosDoPiloto },
   { pacote: guiaPublicadoDoSilentHill, plataformas: guiaPublicadoDoSilentHill.jogo.plataformas,
     imagens: { capa: capaDoSilentHill, destaque: arteDoSilentHill },
@@ -199,7 +203,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : pacotesVazios;
   const ordenados = useMemo(() => jogosLocaisReais(pacotes).sort((primeiro, segundo) => ordemDeTitulos.compare(primeiro.jogo.titulo, segundo.jogo.titulo)), [pacotes]);
   const guiasLocais = useMemo(() => ordenados.filter(({ guia }) => guia), [ordenados]);
-  const guias = useMemo(() => [guiaPublicado, guiaPublicadoDoSilentHill, ...guiasLocais], [guiasLocais]);
+  const guias = useMemo(() => [guiaPublicado, guiaPublicadoDoSilentHill, guiaPublicadoDoCuphead, ...guiasLocais], [guiasLocais]);
   const { estado: jornadas, recarregar: recarregarProgresso } = useProgressoDosGuias(guias);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
 

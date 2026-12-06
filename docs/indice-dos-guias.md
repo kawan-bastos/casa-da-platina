@@ -6,6 +6,22 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 | --- | --- | --- |
 | [The Witcher 3: Wild Hunt](#the-witcher-3-wild-hunt) | Steam, Xbox e PlayStation | Disponível na v0.11.0. Validação em uma campanha completa pendente. |
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
+| [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Em preparação: jogo base e The Delicious Last Course. |
+
+## Cuphead
+
+Escopo: Steam (Windows/macOS, AppID `268910`), Xbox One / Series por retrocompatibilidade e PS4 / PS5 por retrocompatibilidade. Jogo base: 28 conquistas; PlayStation acrescenta a platina (29 troféus). The Delicious Last Course acrescenta 14 objetivos: 42 na Steam/Xbox e 43 no PlayStation. A expansão é necessária para 100% das listas atuais, mas não para a platina. Nintendo Switch fica fora do acompanhamento de conquistas deste guia.
+
+Rota editorial: tutorial e compras iniciais → Ilhas I, II e III no Regular → cassino e dois desfechos → notas A e desafios especiais → todos os chefes base no Expert e uma nota S → Ilha IV, torneio, segredo e desafios do DLC. As fases podem ser repetidas; não há perdível definitivo. Salvamento automático, sem recomendar saves manuais inexistentes.
+
+Fontes de pesquisa consultadas em 6 de dezembro de 2026:
+
+- [Loja e idiomas Steam](https://store.steampowered.com/app/268910/?l=brazilian) e [catálogo oficial Steam](https://steamcommunity.com/achievements/268910).
+- [Listas completas Steam](https://www.exophase.com/game/cuphead-steam/achievements/), [PlayStation](https://www.playstationtrophies.org/game/cuphead/trophies/) e [Xbox](https://www.trueachievements.com/game/Cuphead/achievements).
+- [Roteiro base e DLC](https://www.playstationtrophies.org/game/cuphead/guide/), [guia de fases](https://www.neoseeker.com/cuphead/walkthrough), [moedas e segredos](https://steamcommunity.com/sharedfiles/filedetails/?id=1171764485).
+- [40 moedas, Maka91Productions](https://www.youtube.com/watch?v=yA8z7XIq1ew), [chefes base e DLC sem dano, packattack04082](https://www.youtube.com/watch?v=xU4BT1bvSzw), [Ilha IV com comentários, Byakko](https://www.youtube.com/watch?v=SLMhIWLI9Rg).
+
+Validação pendente: implementação no app, identificação dos ícones oficiais, revisão individual dos pontos de coleta, ensaio das três plataformas, reprodução dos vídeos e campanha completa no jogo. Não foram executadas partidas nesta revisão. Os nomes em inglês ficam junto dos nomes usados no roteiro para reconhecer fases e objetivos quando a tradução da plataforma divergir.
 
 ## The Witcher 3: Wild Hunt
 

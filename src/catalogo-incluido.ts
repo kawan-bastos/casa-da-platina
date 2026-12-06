@@ -1,3 +1,4 @@
+import { jogoDoCuphead, slugDoCuphead } from './guia-do-cuphead';
 import { normalizarTextoDeBusca } from './busca';
 import type { ColecaoDoCatalogo } from './destinos-do-inicio';
 import { guiaPublicado, slugDoPiloto } from './guia-publicado';
@@ -17,6 +18,9 @@ const semImagens = { id_capa: null, id_arte: null };
 type ColecaoEditorial = Exclude<ColecaoDoCatalogo, 'todos'>;
 
 const selecionados = [
+  { colecao: 'descobrir' as const, jogo: { identificador: -268910, titulo: jogoDoCuphead.titulo,
+    edicao: 'Jogo base + The Delicious Last Course', slug: slugDoCuphead, id_aplicativo_steam: 268910, ...semImagens },
+    plataformas: [6, 48, 49, 167, 169] },
   {
     colecao: 'descobrir' as const,
     jogo: {

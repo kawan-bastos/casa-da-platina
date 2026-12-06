@@ -1,3 +1,4 @@
+import { capaDoCuphead, guiaPublicadoDoCuphead } from './guia-do-cuphead';
 import { useId, useState } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
@@ -21,7 +22,7 @@ function capaDaPlatina(pacote: Pacote, jogos: readonly JogoOnline[]) {
 function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Jornada; capa?: string | null; origem?: OrigemDaFicha }) {
   const { pacote, etapa, objetivos } = jornada;
   const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: capa,
-    incluida: pacote === guiaPublicado ? imagensIncluidasDoWitcher.capa : pacote === guiaPublicadoDoSilentHill ? capaDoSilentHill : undefined });
+    incluida: pacote === guiaPublicado ? imagensIncluidasDoWitcher.capa : pacote === guiaPublicadoDoSilentHill ? capaDoSilentHill : pacote === guiaPublicadoDoCuphead ? capaDoCuphead : undefined });
   const local = classeDaCapa(pacote.jogo.identificador);
   const rotulo = pacote === guiaPublicado ? 'Progresso do roteiro Steam' : 'Progresso do guia';
   return (

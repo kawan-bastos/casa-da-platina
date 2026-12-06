@@ -1,3 +1,4 @@
+import { arteDoCuphead, estimativasDoCuphead, fontesDoCuphead, guiaPublicadoDoCuphead } from './guia-do-cuphead';
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
@@ -24,6 +25,11 @@ type Faixa = (typeof dificuldadesDosGuias)[number];
 const classificador = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const plataformasParaBusca = [...plataformasDoGuiaPublicado, 'PC (Windows)', 'Xbox One', 'Xbox Series X|S', 'PlayStation 4', 'PlayStation 5'];
 const cartoes = [
+  { pacote: guiaPublicadoDoCuphead, plataformas: guiaPublicadoDoCuphead.jogo.plataformas,
+    estimativas: estimativasDoCuphead, filtros: plataformasParaBusca, busca: 'PS4 PS5 DLC The Delicious Last Course',
+    imagem: arteDoCuphead, semPerdiveis: true,
+    fonte: { nome: 'PlayStationTrophies', url: fontesDoCuphead.dificuldade },
+    descricao: '25–50 h para o jogo base; DLC: mais 8–15 h. Estimativa editorial para iniciantes.' },
   {
     pacote: guiaPublicado, plataformas: plataformasDoGuiaPublicado, filtros: plataformasParaBusca,
     busca: 'PS4 PS5', estimativas: estimativasDoGuiaPublicado, imagem: imagensIncluidasDoWitcher.destaque,
@@ -85,7 +91,7 @@ function CartaoDoGuia({ cartao, arte, situacao }: { cartao: (typeof cartoes)[num
           <dl className="dados-do-guia">
             <div><dt>Dificuldade</dt><dd>{valorDaDificuldade(dificuldade)}</dd></div>
             <div><dt>Tempo estimado</dt><dd>{valorDoTempo(tempo)}</dd></div>
-            <div><dt>Perdíveis</dt><dd className="guia-com-perdiveis">Sim</dd></div>
+            <div><dt>Perdíveis</dt><dd className={'semPerdiveis' in cartao && cartao.semPerdiveis ? undefined : 'guia-com-perdiveis'}>{'semPerdiveis' in cartao && cartao.semPerdiveis ? 'Não' : 'Sim'}</dd></div>
           </dl>
           <p className="descricao-do-guia">{descricao}</p>
           {erroAoAbrirFonte && <p className="erro-fonte-do-guia" role="alert">Não foi possível abrir o navegador.</p>}
@@ -150,7 +156,7 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
     const salvo = salvos?.[indice];
     const situacao = salvo && resumirProgressoDoGuia(pacote.guia, salvo).situacao;
     const indiceDeBusca = normalizarTextoDeBusca([pacote.jogo.titulo, ...filtros, busca].join(' '));
-    const exibir = !opcoes.semPerdiveis && (!situacaoSelecionada || situacao === situacaoSelecionada)
+    const exibir = (!opcoes.semPerdiveis || ('semPerdiveis' in cartao && cartao.semPerdiveis)) && (!situacaoSelecionada || situacao === situacaoSelecionada)
       && (!plataformaSelecionada || filtros.some((nome) => normalizarTextoDeBusca(nome) === plataformaSelecionada))
       && naFaixa(estimativas.dificuldade, dificuldade) && naFaixa(estimativas.tempo, tempo)
       && termos.every((termo) => indiceDeBusca.includes(termo));
@@ -171,7 +177,7 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
       <h1 className="titulo-dos-guias" ref={titulo} tabIndex={-1}><Icone nome="trofeu" />Guias de Platina</h1>
       {!conectado && <p className="aviso-offline-inicio" role="status">Você está offline. Os roteiros e checklists continuam disponíveis.</p>}
       {jornada && <FaixaDeRetomada jornada={jornada} imagem={cartaoDaJornada?.imagem}
-        arte={jornada.pacote === guiaPublicado ? arte : arteSilentHill} />}
+        arte={jornada.pacote === guiaPublicado ? arte : jornada.pacote === guiaPublicadoDoSilentHill ? arteSilentHill : undefined} />}
       {progresso?.tipo === 'erro' && (
         <p className="aviso aviso-erro" role="alert">{progresso.mensagem}{' '}
           <button type="button" className="ligacao-inicio" onClick={recarregarProgresso}>Tentar carregar progresso</button>
@@ -211,7 +217,7 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
         ) : (
           <ul className="cartoes-de-guias">
             {visiveis.map(({ cartao, situacao }) => <CartaoDoGuia key={cartao.pacote.jogo.identificador}
-              cartao={cartao} situacao={situacao} arte={cartao.pacote === guiaPublicado ? arte : arteSilentHill} />)}
+              cartao={cartao} situacao={situacao} arte={cartao.pacote === guiaPublicado ? arte : cartao.pacote === guiaPublicadoDoSilentHill ? arteSilentHill : undefined} />)}
           </ul>
         )}
 

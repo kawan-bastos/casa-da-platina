@@ -1,3 +1,4 @@
+import { idSteamDoCuphead } from './guia-do-cuphead';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -84,7 +85,8 @@ const ContextoDoRastreamento = createContext<Readonly<Record<number, ReturnType<
 export function ProvedorDoRastreamentoSteam({ children }: { children: ReactNode }) {
   const witcher = usarControleDoRastreamento(idDoPilotoSteam);
   const silentHill = usarControleDoRastreamento(idSteamDoSilentHill);
-  return <ContextoDoRastreamento.Provider value={{ [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill }}>{children}</ContextoDoRastreamento.Provider>;
+  const cuphead = usarControleDoRastreamento(idSteamDoCuphead);
+  return <ContextoDoRastreamento.Provider value={{ [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill, [idSteamDoCuphead]: cuphead }}>{children}</ContextoDoRastreamento.Provider>;
 }
 
 export function useRastreamentoSteam(idAplicativo = idDoPilotoSteam) {
@@ -96,10 +98,12 @@ export function useRastreamentoSteam(idAplicativo = idDoPilotoSteam) {
 export function usePlatinasSteam() {
   const witcher = useRastreamentoSteam(idDoPilotoSteam);
   const silentHill = useRastreamentoSteam(idSteamDoSilentHill);
+  const cuphead = useRastreamentoSteam(idSteamDoCuphead);
   return useMemo(() => new Map<number, PlatinaSteamAtiva>([
+    [idSteamDoCuphead, { ativa: cuphead.ativo, progresso: cuphead.progresso }],
     [idDoPilotoSteam, { ativa: witcher.ativo, progresso: witcher.progresso }],
     [idSteamDoSilentHill, { ativa: silentHill.ativo, progresso: silentHill.progresso }],
-  ]), [witcher.ativo, witcher.progresso, silentHill.ativo, silentHill.progresso]);
+  ]), [witcher.ativo, witcher.progresso, silentHill.ativo, silentHill.progresso, cuphead.ativo, cuphead.progresso]);
 }
 
 type JogoRastreado = { idAplicativo?: number };
