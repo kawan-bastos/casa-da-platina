@@ -41,3 +41,5 @@ Para regenerar os dados e a carta: `node scripts/gerar-mapa-pomar-branco.mjs`. O
 Teste a busca por `Quen`, confira os dois pontos, conclua só um e ative **Ocultar concluídos**. Reabra o app e confira a persistência. Troque Steam, Xbox e PS4/PS5; confirme a independência. Na Steam, confira também duas contas reconhecidas pelo rastreador e o perfil local sem conta. Ative os três modos de spoilers e teste o link do contrato antes/depois da revelação. Abra o passo pelo mapa, volte pelo link do passo e teste os links individuais das cinco compras de Elsa e de Zoltan. Uma busca sem correspondência deve informar resultado vazio. Ao indisponibilizar a carta, os marcadores e o botão para tentar novamente permanecem acessíveis.
 
 Consulte os resultados efetivamente executados em [Verificações de versão](verificacoes-de-versao.md). Permanecem pendentes a validação presencial no jogo, a localização integral dos nomes de placas, o inventário completo de missões e o uso de cartografia oficial autorizada.
+
+![Mapa no executável Windows, com a carta esquemática, categorias e 58 marcadores no modo completo.](capturas/mapa-pomar-branco.png)

@@ -12,6 +12,38 @@ const ETAPA: &str = "ler-os-registros";
 const EXEMPLO: &str = include_str!("../../exemplos/pacotes/estacao-dos-ventos.json");
 
 #[test]
+fn reabre_pontos_de_pomar_branco_sem_misturar_contas_edicoes_ou_conquistas() {
+    let pasta = tempdir().unwrap();
+    let perfil = "mapa-the-witcher-3-steam-conta-1";
+    {
+        let banco = ProgressoLocal::abrir(pasta.path()).unwrap();
+        banco
+            .atualizar(
+                perfil,
+                AlteracaoProgresso::ItemDeLista {
+                    identificador: "pomar-poder-1".into(),
+                    concluido: true,
+                },
+            )
+            .unwrap();
+    }
+    let banco = ProgressoLocal::abrir(pasta.path()).unwrap();
+    let salvo = banco.ler(perfil).unwrap();
+    assert_eq!(salvo.itens_concluidos, ["pomar-poder-1"]);
+    assert!(salvo.conquistas_concluidas.is_empty());
+    for outro in [
+        "mapa-the-witcher-3-steam-conta-2",
+        "mapa-the-witcher-3-steam-local",
+        "mapa-the-witcher-3-playstation-ps4",
+        "mapa-the-witcher-3-playstation-ps5",
+        "mapa-the-witcher-3-xbox-complete",
+        "guia-casa-the-witcher-3-remastered-steam-292030",
+    ] {
+        assert_eq!(banco.ler(outro).unwrap(), ProgressoDoJogo::default());
+    }
+}
+
+#[test]
 fn usa_o_modo_sem_spoilers_em_um_jogo_sem_progresso() {
     let pasta = tempdir().unwrap();
     let banco = ProgressoLocal::abrir(pasta.path()).unwrap();
