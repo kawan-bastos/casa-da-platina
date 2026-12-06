@@ -20,14 +20,13 @@ type EstadoDoRastreamento = {
 };
 type Leitura = { id_aplicativo: number; revisao: number; estado: EstadoDoRastreamento };
 
-const orientacoes: Record<Exclude<Situacao, 'inativo'>, string> = {
+const orientacoes: Record<Exclude<Situacao, 'inativo' | 'acompanhando'>, string> = {
   procurando: 'Procurando a Steam e a conta em uso…',
   sem_instalacao: 'Localize a pasta que contém steam.exe. No Windows, clique com o botão direito no atalho da Steam e escolha Abrir local do arquivo.',
   sem_conta: 'Abra a Steam e entre na conta que você usa para jogar.',
   escolher_conta: 'Selecione a conta Steam usada para jogar.',
   aguardando_cache: 'Abra o jogo pela Steam para carregar suas conquistas',
   cache_indisponivel: 'Aguardando uma nova leitura do cache da Steam.',
-  acompanhando: 'Acompanhamento local ativo.',
 };
 
 function usarControleDoRastreamento(idAplicativo: number) {
@@ -135,11 +134,11 @@ export function SituacaoDaPlatinaSteam({ idAplicativo }: JogoRastreado) {
   }
   return (
     <div className="situacao-da-platina-steam">
-      <p role="status">
+      {estado.situacao !== 'acompanhando' && <p role="status">
         {estado.conta && <><strong>{estado.conta.nome}</strong> · </>}
         {orientacoes[estado.situacao]}
-        {progresso && estado.situacao !== 'acompanhando' && ' Exibindo o último progresso confirmado.'}
-      </p>
+        {progresso && ' Exibindo o último progresso confirmado.'}
+      </p>}
       {estado.situacao === 'sem_instalacao' && (
         <button className="botao botao-secundario" type="button" disabled={ocupado}
           onClick={() => void executar('localizar_instalacao_steam')}>Localizar Steam</button>

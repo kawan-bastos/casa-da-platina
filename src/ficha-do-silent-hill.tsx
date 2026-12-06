@@ -184,7 +184,7 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
     { secao: 'conquistas', conquista: conquista && chaveDaConquista(conquista.identificador) }, origem);
   const alvo = destino?.secao === 'conquistas' ? destino.conquista : undefined;
   const tituloDasConquistas = plataforma === 'playstation' ? 'Trof\u00e9us PlayStation'
-    : plataforma === 'xbox' ? 'Conquistas Xbox' : 'Conquistas Steam';
+    : 'Conquistas';
 
   return <div className={`ficha-piloto ${secao === 'geral' ? 'ficha-piloto-com-historico' : secao === 'guia' ? 'ficha-piloto-com-guia' : ''}`}>
     {secao === 'guia' ? <TopoDaFichaDoGuia titulo={jogoDoSilentHill.titulo} tituloRef={titulo}

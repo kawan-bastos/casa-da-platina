@@ -118,7 +118,7 @@ export function CartaoDeConquistaDaFicha({ id, titulo, descricao, icone, childre
 }
 
 export function ConquistasSteam({ jogo, definicoes, dadosIncluidos, conquistaSelecionada, resumida, origem,
-  tituloDaSecao = 'Conquistas Steam', caminhoParaConquistas, aoAbrirLista, progressoDeConsole }: Propriedades) {
+  tituloDaSecao = 'Conquistas', caminhoParaConquistas, aoAbrirLista, progressoDeConsole }: Propriedades) {
   const rastreamento = useRastreamentoSteam(jogo.id_aplicativo_steam);
   const { estado, consultar } = definicoes ?? {};
   const caminho = caminhoParaConquistas ?? ((conquista?: DefinicaoConquistaSteam) => caminhoDasConquistasSteam({ conquista, origem }));
@@ -228,8 +228,8 @@ export function ConquistasSteam({ jogo, definicoes, dadosIncluidos, conquistaSel
                   return (
                     <CartaoDeConquistaDaFicha key={chave} id={chave} titulo={nome} descricao={descricao}
                       icone={<IconeDaConquista key={icone} arquivo={icone} idAplicativo={jogo.id_aplicativo_steam} />}>
-                      {(desbloqueios || progressoDeConsole?.has(identificador)) && (
-                        <small>{estaDesbloqueada(identificador) ? (progressoDeConsole ? 'Conclu\u00edda' : 'Desbloqueada na Steam') : 'Pendente na Steam'}</small>
+                      {estaDesbloqueada(identificador) && (
+                        <small>{progressoDeConsole ? 'Concluída' : 'Desbloqueada na Steam'}</small>
                       )}
                     </CartaoDeConquistaDaFicha>
                   );
