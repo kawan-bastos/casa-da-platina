@@ -4,6 +4,30 @@ Registro dos testes e ambientes usados em cada entrega. A revisão anterior da e
 
 ## Verificação da v0.11.0
 
+### Guia de Cuphead e The Delicious Last Course
+
+**Correção dos ícones.** O componente compartilhado reconhecia URL absoluta apenas para `m.exophase.com/psn/awards/`. As URLs `steam/awards/` cadastradas para Cuphead eram prefixadas novamente com o endereço da CDN Steam e falhavam. A resolução agora preserva URLs HTTPS das fontes de ícones permitidas, mantém o suporte a nomes de arquivo e reinicia o estado de falha quando a origem muda. Três testes de regressão conferem as 43 URLs de Cuphead, arquivos Steam dos três jogos e a rejeição de outras origens. TypeScript e os 30 testes selecionados passaram. As imagens continuam dependendo de conexão com as fontes remotas; não foi possível confirmar sua reprodução na rede restrita do ensaio.
+
+Setup corrigido: `src-tauri/target/release/bundle/nsis/casa-da-platina-0.11.0-cuphead-icones-x64-setup.exe`, 8.346.646 bytes, SHA-256 `8A52B93C86BE572BFDCC7CD81B898E61B43D530060A7760E1525B80FA1B2F5F7`. O 7-Zip aprovou a integridade e a extração; o executável extraído coincide com o build (`0D1875B70A9226F4261BB27B5B552C77893C5E02C33A4EC16F1A8F70862AE8B3`). A tentativa de commit da correção também foi bloqueada pela permissão de `.git` desta sessão.
+
+Entrega local em 6 de dezembro de 2026, mantendo a versão do aplicativo em 0.11.0. O guia tem 15 capítulos e cobre os 28 objetivos base, os 14 do DLC e a platina exclusiva do PlayStation. As 56 moedas têm entradas individuais; notas, Expert e pacifismo possuem listas distintas.
+
+| Verificação | Resultado |
+| --- | --- |
+| TypeScript | `node node_modules/typescript/bin/tsc --noEmit` passou. |
+| Frontend Vite | Compilou, com o aviso de tamanho do chunk principal. A restrição de canonicalização do ambiente exigiu `preserveSymlinks` e a resolução explícita de scheduler num script temporário de build. A configuração normal do projeto foi preservada. |
+| Testes selecionados | 27 passaram, zero falhas: Cuphead, Silent Hill 2, The Witcher 3 e painel inicial. Conferem totais, vínculos, moedas, progresso por plataforma e alternativas de vídeo permitidas pelo aplicativo nativo. |
+| Rastreamento Steam em Rust | Seis testes passaram no ensaio; a cobertura de isolamento foi estendida para o AppID 268910 e contas distintas. Desbloqueios reais com Cuphead aberto não foram exercitados. |
+| Executável Windows | Build release x64 com interface incorporada e identidade `com.casadaplatina.app`. ProductName Casa da Platina, ProductVersion e FileVersion 0.11.0. Uma cópia temporária do projeto usou os mesmos ajustes locais de dependências Tauri já documentados na revisão de Silent Hill 2 para resolver os caminhos do SDK. Cargo.toml e Cargo.lock do repositório permaneceram sem troca de dependências. |
+| Ensaio nativo isolado | O Início mostrou Cuphead, três plataformas e alternância automática. O cartão dos guias mostrou 9/10, 25–50 h base e sem perdíveis. O filtro Sem perdíveis deixou apenas Cuphead. O ensaio não cobriu integralmente as três abas, a persistência de cada opção nem a janela estreita. |
+| Instalador NSIS | O compilador NSIS de 32 bits segue impedido pelo erro de realocação de DLL deste ambiente. Foi reutilizado o instalador local 0.11.0, substituindo seu payload pelo executável final e recalculando offsets e CRC. O 7-Zip verificou e extraiu o pacote com sucesso; o SHA-256 do executável extraído coincide com o compilado. Instalação/atualização de ponta a ponta desta entrega ainda não ensaiada. |
+
+Arquivo: `src-tauri/target/release/bundle/nsis/casa-da-platina-0.11.0-cuphead-x64-setup.exe`, 8.141.677 bytes. SHA-256: `D53A62DB7CD54388EB6F9710D2AEECBB55957597DA881E08A39B3462FBF5ECE5`. Executável incluído: `ADB1637AAFB5D49B4704390CAC4164D764A259BF75530252E18325A34D53A389`.
+
+A suíte JavaScript completa foi tentada anteriormente: os casos que consultam serviços HTTP locais encontraram `EACCES` no loopback. A validação editorial usa fontes, não uma campanha jogada. As mídias remotas e a reprodução com rede disponível continuam pendentes, conforme o [índice](indice-dos-guias.md#cuphead).
+
+O commit local `be7b436` contém a implementação inicial. As correções finais desta sessão ficaram no diretório de trabalho: o ambiente negou ao Git a criação de `.git/index.lock`. Nenhum commit final nem envio remoto foi realizado por esta sessão.
+
 ### Revisão do guia de The Witcher 3 e da coleção de Gwent
 
 Em 6 de dezembro de 2026, a compilação TypeScript e Vite, o build Windows e os 70 testes JavaScript passaram. Também passaram os 22 testes Rust das suítes de validação dos guias, persistência e sincronização da Steam. Os testes HTTP foram executados com acesso às portas locais usadas pelos serviços fictícios. A comparação com a versão anterior confirmou que as 255 chaves de cartas permanecem iguais.

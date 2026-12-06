@@ -8,6 +8,7 @@ import { useRastreamentoSteam } from './rastreamento-steam';
 import { lerDefinicoesConquistasSteam, lerErroSteam, type DefinicaoConquistaSteam } from './steam';
 import { conquistaDesbloqueadaNaSteam } from './vinculos-com-a-steam';
 import './conquistas-steam.css';
+import { urlDoIconeDaConquista } from './url-do-icone-da-conquista';
 
 export type DefinicoesCarregadas = { jogo: DadosDoJogoOnline; dados: DefinicaoConquistaSteam[] };
 
@@ -76,8 +77,8 @@ type Propriedades = {
 
 export function IconeDaConquista({ arquivo, idAplicativo }: { arquivo: string | null; idAplicativo: number }) {
   const [falhou, definirFalha] = useState(false);
-  const url = arquivo?.startsWith('https://m.exophase.com/psn/awards/')
-    ? arquivo : arquivo && `https://shared.fastly.steamstatic.com/community_assets/images/apps/${idAplicativo}/${arquivo}`;
+  const url = urlDoIconeDaConquista(arquivo, idAplicativo);
+  useEffect(() => definirFalha(false), [url]);
   return (
     <span className="icone-ficha-atalho icone-conquista-steam">
       {url && !falhou ? (

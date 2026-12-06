@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync, existsSync } from 'node:fs';
+import { videosDoCuphead } from '../src/midias-do-cuphead.ts';
 import {
   capitulosDoCuphead, catalogoDoCuphead, caminhoDoCuphead, guiasDoCuphead, idsDeProgressoDoCuphead,
   idSteamDoCuphead, plataformaDoCupheadSalva,
@@ -9,10 +10,20 @@ import {
 test('Cuphead separa 28 objetivos base e 14 DLC, com platina exclusiva do PlayStation', () => {
   assert.equal(caminhoDoCuphead, `#/jogos/steam/${idSteamDoCuphead}`);
   assert.deepEqual(Object.values(guiasDoCuphead).map(g => g.conquistas.length), [42, 42, 43]);
+  assert.equal(guiasDoCuphead.playstation.conquistas.find(c=>c.identificador === 'a-kings-admiration').titulo, 'Endure');
   for (const [plataforma, g] of Object.entries(guiasDoCuphead)) {
     assert.equal(g.conquistas.filter(c => !c.dlc).length, plataforma === 'playstation' ? 29 : 28);
     assert.equal(g.conquistas.filter(c => c.dlc).length, 14);
     assert.equal(g.conquistas.some(c => c.identificador === 'grand-uproar'), plataforma === 'playstation');
+  }
+});
+test('os vídeos dos passos têm alternativa permitida no navegador nativo', () => {
+  const rust = readFileSync(new URL('../src-tauri/src/main.rs', import.meta.url), 'utf8');
+  const titulos = new Set(capitulosDoCuphead.flatMap(c=>c.passos.map(p=>p.titulo)));
+  for (const [titulo, video] of Object.entries(videosDoCuphead)) {
+    assert.ok(titulos.has(titulo), titulo);
+    assert.ok(rust.includes(`"${video.video}"`), video.video);
+    assert.ok(video.canal && Number.isInteger(video.inicio) && video.inicio >= 0);
   }
 });
 test('Cuphead mantém vínculos íntegros entre conquistas, capítulos, listas e itens', () => {

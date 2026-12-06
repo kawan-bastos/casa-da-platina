@@ -240,6 +240,7 @@ fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
                     chave == "v"
                         && matches!(
                             valor.as_ref(),
+                            "ntvxkfA4Xfs" | "ty7LZJQYkXg" | "wHp7-i0JlVc" | "aSH9mLKbqi4" |
                             "TQ42y7pYB9Y" | "JmEAgMFnbl4" | "yA8z7XIq1ew" | "xU4BT1bvSzw" | "SLMhIWLI9Rg" | "2SJtURpWQ68" | "JH1s3UYiDbU" | "65_LQY0JNx0" | "TPWRiM1CTfM" | "89Mcjah5Q6s"
                         )
                 })

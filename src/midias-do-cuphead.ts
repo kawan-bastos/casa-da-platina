@@ -17,6 +17,4 @@ export const videosDoCuphead: Readonly<Record<string, NonNullable<PassoCuphead['
   'Rugged Ridge: planeje a fuga final': { video: 'aSH9mLKbqi4', inicio: 12, titulo: 'Rugged Ridge: cinco moedas e fuga', canal: 'Jun Guides' },
   'Encontre a moeda do quiosque e compre os itens base': moedas(227, 'Ilha III: bilheteria perto de Cala Maria'),
   'Pegue a última moeda antes da porta': moedas(237, 'Cassino: moeda à esquerda da entrada'),
-  'Bispo, Torre e Rainha: termine os cinco campeões': { video: 'SLMhIWLI9Rg', inicio: 1585,
-    titulo: 'Rainha: usar os canhões para concluir o quinto desafio', canal: 'Byakko' },
 };

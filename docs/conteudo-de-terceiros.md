@@ -1,5 +1,13 @@
 # Conteúdo de terceiros
 
+## Cuphead
+
+Texto do guia e os três esquemas SVG são da Casa da Platina. Os esquemas mostram controles, critérios de notas e a referência central do cemitério; não são capturas de gameplay.
+
+As artes, capa e capturas oficiais StudioMDHR são carregadas por URL da página Steam do AppID 268910; os arquivos não foram redistribuídos no instalador. Ícones oficiais dos 42 objetivos Steam usam referências do [Exophase](https://www.exophase.com/game/cuphead-steam/achievements/); Grand Uproar usa a arte da [lista PS4](https://www.exophase.com/game/cuphead-psn/trophies/). A licença GPL do código não atribui licença às artes do jogo. Uso offline dessas imagens exige obter autorização ou material próprio.
+
+Os vídeos permanecem no YouTube, com canal e início do trecho no player compartilhado. [Philderan Series](https://www.youtube.com/watch?v=TQ42y7pYB9Y): tutorial, moedas de NPCs e mapa, e Perilous Piers. Jun Guides: [Forest Follies](https://www.youtube.com/watch?v=JmEAgMFnbl4), [Treetop Trouble](https://www.youtube.com/watch?v=ntvxkfA4Xfs), [Funfair Fever](https://www.youtube.com/watch?v=ty7LZJQYkXg), [Funhouse Frazzle](https://www.youtube.com/watch?v=wHp7-i0JlVc) e [Rugged Ridge](https://www.youtube.com/watch?v=aSH9mLKbqi4). Os tempos seguem o índice publicado por cada autor; a reprodução integral no WebView2 com rede disponível permanece pendente. Não foram baixados nem incluídos vídeos de terceiros.
+
 ## Silent Hill 2 Remake
 
 | Recurso | Autoria, edição e fonte |

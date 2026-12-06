@@ -6,7 +6,7 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 | --- | --- | --- |
 | [The Witcher 3: Wild Hunt](#the-witcher-3-wild-hunt) | Steam, Xbox e PlayStation | Disponível na v0.11.0. Validação em uma campanha completa pendente. |
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
-| [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Em preparação: jogo base e The Delicious Last Course. |
+| [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Guia incluído: jogo base e The Delicious Last Course. Campanha completa de validação pendente. |
 
 ## Cuphead
 
@@ -19,9 +19,13 @@ Fontes de pesquisa consultadas em 6 de dezembro de 2026:
 - [Loja e idiomas Steam](https://store.steampowered.com/app/268910/?l=brazilian) e [catálogo oficial Steam](https://steamcommunity.com/achievements/268910).
 - [Listas completas Steam](https://www.exophase.com/game/cuphead-steam/achievements/), [PlayStation](https://www.playstationtrophies.org/game/cuphead/trophies/) e [Xbox](https://www.trueachievements.com/game/Cuphead/achievements).
 - [Roteiro base e DLC](https://www.playstationtrophies.org/game/cuphead/guide/), [guia de fases](https://www.neoseeker.com/cuphead/walkthrough), [moedas e segredos](https://steamcommunity.com/sharedfiles/filedetails/?id=1171764485).
-- [40 moedas, Maka91Productions](https://www.youtube.com/watch?v=yA8z7XIq1ew), [chefes base e DLC sem dano, packattack04082](https://www.youtube.com/watch?v=xU4BT1bvSzw), [Ilha IV com comentários, Byakko](https://www.youtube.com/watch?v=SLMhIWLI9Rg).
+- [40 moedas, Maka91Productions](https://www.youtube.com/watch?v=yA8z7XIq1ew) e [40 moedas com índice temporal, Philderan Series](https://www.youtube.com/watch?v=TQ42y7pYB9Y). Os passos também usam demonstrações de Jun Guides, registradas no arquivo de mídias.
 
-Validação pendente: implementação no app, identificação dos ícones oficiais, revisão individual dos pontos de coleta, ensaio das três plataformas, reprodução dos vídeos e campanha completa no jogo. Não foram executadas partidas nesta revisão. Os nomes em inglês ficam junto dos nomes usados no roteiro para reconhecer fases e objetivos quando a tradução da plataforma divergir.
+Arquivos: [15 capítulos](../src/capitulos-do-cuphead.ts), [listas e metadados](../src/guia-do-cuphead.ts), [ficha](../src/ficha-do-cuphead.tsx), [interface compartilhada do roteiro](../src/interface-do-guia-cuphead.tsx), [vídeos por passo](../src/midias-do-cuphead.ts) e [testes](../testes/guia-do-cuphead.test.mjs). Há 56 moedas individuais, listas separadas de notas A, vitórias Expert, pacifismo, Cálice e relíquia.
+
+Conferido: totais 42/42/43, vínculos e IDs separados por plataforma; ícones Steam oficiais por referência ao Exophase e ícone da platina PS4; pontos de coleta confrontados com as páginas de cada Run & Gun do Neoseeker. No PlayStation, o objetivo do Gauntlet usa o título Endure, mantendo seu identificador interno. O cartão apareceu no executável Windows, com dificuldade 9/10, faixa editorial 25–50 h base e sem perdíveis. O filtro Sem perdíveis manteve Cuphead e retirou os outros dois guias. O Início exibiu as três plataformas e alternou os destaques.
+
+Pendências: percorrer a campanha no jogo; ensaiar desbloqueios reais em cada plataforma e a persistência de todas as opções na interface; conferir reprodução dos vídeos com rede disponível e a resolução efetiva das três capturas externas. A rede do ensaio nativo não carregou as artes externas. O guia, os checklists e três esquemas ficam incluídos offline; as artes oficiais são referências remotas, sem redistribuição de arquivos de terceiros. Os títulos oficiais consultados estão em inglês e as condições são explicadas em português.
 
 ## The Witcher 3: Wild Hunt
 
