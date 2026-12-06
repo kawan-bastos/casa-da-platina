@@ -39,7 +39,7 @@ export type Conquista = {
   identificador_conquista_steam?: string | null;
 };
 
-export type ItemDeLista = { identificador: string; texto: string; spoiler: Spoiler | null };
+export type ItemDeLista = { identificador: string; texto: string; spoiler: Spoiler | null; automatico?: true };
 
 export type ListaDeVerificacao = {
   identificador: string;

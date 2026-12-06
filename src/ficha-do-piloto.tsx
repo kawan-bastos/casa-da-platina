@@ -87,7 +87,8 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const progressoSteam = rastreamento.progresso;
   const itensMarcados = progressoGuia.estado.estado === 'pronto' ? new Set(progressoGuia.estado.progresso.itens_concluidos) : undefined;
   const progressoChecklist = itensMarcados
-    ? { marcados: itensDoGuia.filter(({ identificador }) => itensMarcados.has(identificador)).length, total: itensDoGuia.length }
+    ? { marcados: itensDoGuia.filter(({ identificador, automatico }) => automatico || itensMarcados.has(identificador)).length,
+      total: itensDoGuia.length }
     : undefined;
   const abas = [
     { alvo: 'geral', href: geral, rotulo: 'Visão geral' },

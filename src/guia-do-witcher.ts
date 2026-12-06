@@ -51,12 +51,17 @@ const listasDeCartas = new Map<string, ListaDeVerificacao>();
 const normalizarChave = (texto: string) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/u, '');
 
-for (const [nome, faccao, grupo, origem] of cartas) {
+for (const [chaveAnterior, nome, faccao, grupo, origem] of cartas) {
   const identificador = `gwent-cartas-${normalizarChave(faccao)}-${normalizarChave(grupo)}`;
   const lista = listasDeCartas.get(identificador) ?? {
     identificador, titulo: `${faccao} · ${grupo}`, dlc: grupo === 'Jogo base' || grupo === 'Bônus' ? null : grupo, itens: [],
   };
-  lista.itens.push({ identificador: `${identificador}-${normalizarChave(nome)}`, texto: `${nome} · ${origem}`, spoiler: null });
+  lista.itens.push({
+    identificador: `${identificador}-${normalizarChave(chaveAnterior)}`,
+    texto: `${nome} · ${origem}`,
+    spoiler: null,
+    ...(origem === 'Baralho inicial' && { automatico: true }),
+  });
   listasDeCartas.set(identificador, lista);
 }
 const listas = [

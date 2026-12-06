@@ -26,9 +26,14 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 | Roteiro | [Texto dos capítulos e referências](../src/capitulos-do-witcher.ts) e [etapas, objetivos e checklists](../conteudo/roteiro-the-witcher-3.json). |
 | Plataformas | [Seleção das edições e montagem do guia](../src/guia-do-witcher.ts) e [metadados de Xbox e PlayStation](../conteudo/plataformas-the-witcher-3.json). |
 | Steam | [Catálogo de conquistas](../conteudo/conquistas-the-witcher-3.json) e [referências dos ícones](../conteudo/icones-das-conquistas-do-witcher.json). |
-| Gwent | [Coleção de cartas](../conteudo/cartas-de-gwent.json) e [pacote original com o checklist de Zoltan](../conteudo/the-witcher-3-remastered.json). |
+| Gwent | [Coleção em português, com uma entrada por cópia](../conteudo/cartas-de-gwent.json) e [pacote original com o checklist de Zoltan](../conteudo/the-witcher-3-remastered.json). |
 | Interface e mídia | [Tela do guia](../src/guia-do-piloto.tsx) e [esquemas ilustrados](../public/guias/). |
 | Fontes e testes | [Verificações da v0.11.0](verificacoes-de-versao.md#verificação-da-v0110), com os catálogos de cada edição, as fontes do roteiro e os resultados dos ensaios no app. |
+
+### Localização e baralho inicial de Gwent
+
+- Os 181 nomes distintos do checklist, distribuídos em 255 entradas por cópia, foram conferidos nos arquivos `br.w3strings` e `en.w3strings` do build Steam `26940956`. Os títulos foram associados às definições de cartas e líderes de `xml.bundle`. Para Elfo misterioso e Crach an Craite, a definição contém um nome literal. As grafias também foram conferidas na tabela de idioma. Carpeado usa a mesma chave de localização da montaria. As chaves antigas de progresso continuam em uso, separadas do nome exibido. [Guia brasileiro do jogo base, Comunidade Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=852367583) · [Guia brasileiro das expansões, GamerGeek](https://gamergeek.com.br/topico/2782/the-witcher-3-como-conseguir-todas-as-cartas-de-gwent-dos-dlcs)
+- O guia pré-marca 35 cópias do início da campanha, incluindo os quatro líderes iniciais e duas cópias de cada carta de clima. A lista de unidades e clima foi cruzada com a definição `North` do jogo e com o registro de uma campanha nova que distingue as cartas equipadas das duas unidades entregues como reserva. Cartas compradas, a recompensa de Aldert e o baralho de Skellige que Monnier entrega em Toussaint continuam com marcação manual. [Registro da campanha nova](https://www.reddit.com/r/Gwent_TL_Cardgame/comments/1qj7bma/starting_witcher_3_deck/) · [Lista do prólogo, Guides4Gamers](https://guides4gamers.com/witcher-3-wild-hunt/quests/collect-em-all/)
 
 ### O que falta validar
 

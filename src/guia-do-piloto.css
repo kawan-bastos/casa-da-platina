@@ -119,6 +119,7 @@
   line-height: 1.45;
 }
 .guia-publicado .marcacao-guia:hover { background: #152a38; }
+.guia-publicado .marcacao-guia:has(input:disabled) { cursor: default; }
 .guia-publicado .marcacao-guia input {
   appearance: none;
   display: grid;

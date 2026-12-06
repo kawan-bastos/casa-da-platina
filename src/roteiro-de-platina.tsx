@@ -61,7 +61,8 @@ export function ListasDeVerificacao({ listas, controles, idDoItem }: {
               <label className="marcacao-guia">
                 <input
                   id={idDoItem?.(item.identificador)}
-                  type="checkbox" checked={controles.itens.has(item.identificador)} aria-disabled={controles.gravando}
+                  type="checkbox" checked={item.automatico || controles.itens.has(item.identificador)}
+                  disabled={item.automatico} aria-disabled={controles.gravando || undefined}
                   onChange={(evento) => void controles.aoSalvar({
                     tipo: 'item_de_lista', identificador: item.identificador, concluido: evento.currentTarget.checked,
                   })}

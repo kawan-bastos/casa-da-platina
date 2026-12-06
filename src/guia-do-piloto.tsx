@@ -431,7 +431,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                       <details>
                         <summary id={idDaColecaoDeGwent}>Coleção de cartas</summary>
                         <div className="conteudo-capitulo-publicado">
-                          <p>Confira o Baralho de Gwent e marque cada cópia que você já tem. As cartas do baralho inicial também aparecem aqui. Para Colecionador de cartas, acompanhe o livro de Gwent do jogo e as listas de missões do jogo base.</p>
+                          <p>As cartas que você recebe no começo da campanha já vêm marcadas. Marque as outras cópias conforme forem obtidas. Em Blood and Wine, marque as cartas entregues em conjunto depois de receber o baralho de Skellige em Toussaint.</p>
+                          <p>Para Colecionador de cartas, confira as regiões pendentes no livro Um guia miraculoso de gwent. As cartas das expansões têm listas próprias.</p>
                           {verChecklists(guia.listas.filter(({ identificador }) => identificador.startsWith('gwent-cartas-')))}
                         </div>
                       </details>

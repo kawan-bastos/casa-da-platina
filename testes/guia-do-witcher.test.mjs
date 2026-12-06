@@ -110,8 +110,28 @@ testar('oferece a coleção de Gwent nas três plataformas com uma marcação po
     const cartas = listas.flatMap(({ itens }) => itens);
     assert.equal(new Set(cartas.map(({ identificador }) => identificador)).size, cartas.length);
     assert.ok(cartas.every(({ identificador }) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(identificador)));
-    assert.equal(cartas.filter(({ texto }) => texto.startsWith('Skellige Storm')).length, 3);
+    assert.equal(cartas.filter(({ texto }) => texto.startsWith('Tempestade de Skellige')).length, 3);
     assert.ok(cartas.some(({ texto }) => texto.startsWith('Zoltan Chivay')));
+  }
+});
+
+testar('pré-marca apenas as cópias iniciais da campanha e preserva as chaves das cartas localizadas', () => {
+  for (const { listas } of Object.values(guiasDoWitcher)) {
+    const cartas = listas.filter(({ identificador }) => identificador.startsWith('gwent-cartas-'))
+      .flatMap(({ itens }) => itens);
+    assert.equal(cartas.filter(({ automatico }) => automatico).length, 35);
+    const porChave = new Map(cartas.map((carta) => [carta.identificador, carta]));
+    const listrasAzuis = 'gwent-cartas-reinos-do-norte-jogo-base-blue-stripes-commando';
+    assert.deepEqual([1, 2, 3].map((copia) => porChave.get(`${listrasAzuis}-${copia}-de-3`).automatico),
+      [true, true, undefined]);
+    assert.match(porChave.get(`${listrasAzuis}-3-de-3`).texto, /^Comando dos Listras Azuis.*Elsa/);
+    const clima = 'gwent-cartas-neutras-e-especiais-jogo-base';
+    assert.match(porChave.get(`${clima}-clear-weather-2-de-3`).texto, /^Tempo Claro/);
+    assert.equal(porChave.get(`${clima}-clear-weather-2-de-3`).automatico, true);
+    assert.equal(porChave.get(`${clima}-zoltan-chivay`).automatico, undefined);
+    const berserker = porChave.get('gwent-cartas-skellige-blood-and-wine-berserker');
+    assert.match(berserker.texto, /Recebida com o baralho de Skellige/);
+    assert.equal(berserker.automatico, undefined);
   }
 });
 
