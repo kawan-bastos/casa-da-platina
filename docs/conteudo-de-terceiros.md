@@ -5,12 +5,15 @@
 | Recurso | Autoria, edição e fonte |
 | --- | --- |
 | Capa e destaque do catálogo | KONAMI e Bloober Team. Artes promocionais da versão Steam do remake, AppID `2124490`, nos endereços originais da biblioteca. [Ficha Steam](https://store.steampowered.com/app/2124490/) |
-| Galeria da ficha | KONAMI e Bloober Team. Capturas promocionais do remake na página brasileira da PlayStation, com descrições alternativas no app. [Galeria PlayStation](https://www.playstation.com/pt-br/games/silent-hill-2/) |
+| Galeria da ficha e passo do mirante | KONAMI e Bloober Team. Três capturas promocionais da Steam conferidas a 1.920 × 1.080. A captura do estacionamento também ilustra o passo de encontrar o carro e a trilha. [Galeria oficial na Steam](https://store.steampowered.com/app/2124490/) |
+| Ícones das conquistas | As 43 imagens vêm dos arquivos oficiais do AppID 2124490 na Comunidade Steam. O guia usa a mesma arte para os objetivos equivalentes no Xbox e PlayStation e a arte oficial de PS5 para a platina exclusiva. [Comunidade Steam](https://steamcommunity.com/achievements/2124490) · [Lista PlayStation](https://www.exophase.com/game/silent-hill-2-psn/trophies/) |
 | Capturas de coleta e mapas por etapa | PowerPyx. Capturas e mapas ficam nas páginas originais de cada área, identificados com o nome da fonte. [Índice dos capítulos](https://www.powerpyx.com/silent-hill-2-remake-collectible-guide-100-walkthrough/) |
-| Vídeo de coleta e progressão | PowerPyx. Demonstração do remake de 2024, com link para o início de cada área. [Vídeo e marcações de tempo](https://www.youtube.com/watch?v=2SJtURpWQ68) |
+| Vídeos incorporados | PowerPyx, para o [início de cada área](https://www.youtube.com/watch?v=2SJtURpWQ68) e para os passos do [mirante](https://www.youtube.com/watch?v=BohWHK6hx-0), [balões](https://www.youtube.com/watch?v=Dokpr3kmZyI), [pizza](https://www.youtube.com/watch?v=NGrO3wJLabs) e [quarto 106](https://www.youtube.com/watch?v=ncPQrnf8ez8). ZaFrostPet, para o [cadeado do Brookhaven em 10:43](https://www.youtube.com/watch?v=qFmeWDLAUBQ&t=643s) e o [gerador em 15:21](https://www.youtube.com/watch?v=qFmeWDLAUBQ&t=921s). |
 | Demonstrações dos finais | Silent Hill Memories. Vídeos e condições dos finais do remake no artigo original. [Finais do remake](https://www.silenthillmemories.net/sh2_remake/endings_en.htm) |
 
 A ficha carrega as imagens diretamente das fontes oficiais. Os arquivos das imagens e vídeos permanecem com seus titulares. O pacote inclui o texto original do guia, seus checklists e as referências.
+
+Os esquemas de Wood Side, Blue Creek e Hotel Lakeview são ilustrações da Casa da Platina. Eles mostram as posições e números necessários para seguir os passos do remake. [Soluções por dificuldade](https://www.silenthillmemories.net/sh2_remake/puzzles_en.htm)
 
 ## Imagens incluídas na beta v0.11.0
 

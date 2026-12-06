@@ -5,7 +5,7 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 | Jogo | Plataformas | Situação |
 | --- | --- | --- |
 | [The Witcher 3: Wild Hunt](#the-witcher-3-wild-hunt) | Steam, Xbox e PlayStation | Disponível na v0.11.0. Validação em uma campanha completa pendente. |
-| [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Primeira revisão incluída na v0.11.0 local. Validação no jogo pendente. |
+| [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
 
 ## The Witcher 3: Wild Hunt
 
@@ -38,7 +38,7 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 
 ## Silent Hill 2 Remake
 
-Abra **Guias de Platina → Silent Hill 2 Remake → Guia de Platina**. O cartão mostra **3/10**, **20–30 h** e **perdíveis**. O tempo estimado é para a platina ou 100% do jogo base. No Xbox, o catálogo de referência indica **20–25 h**. [Estimativa PS5, PowerPyx](https://www.powerpyx.com/silent-hill-2-remake-trophy-guide-roadmap/) · [Lista e estimativa Xbox, TrueAchievements](https://www.trueachievements.com/game/Silent-Hill-2/achievements)
+Abra **Guias de Platina → Silent Hill 2 Remake → Guia de Platina**, **Catálogo de Jogos → Remakes** ou os destaques do **Início**. O cartão mostra **3/10**, **20-30 h** e **perdíveis**. O tempo estimado é para a platina ou 100% do jogo base. No Xbox, o catálogo de referência indica **20-25 h**. [Estimativa PS5, PowerPyx](https://www.powerpyx.com/silent-hill-2-remake-trophy-guide-roadmap/) · [Lista e estimativa Xbox, TrueAchievements](https://www.trueachievements.com/game/Silent-Hill-2/achievements)
 
 | Plataforma | Edições cobertas | Meta |
 | --- | --- | --- |
@@ -46,20 +46,46 @@ Abra **Guias de Platina → Silent Hill 2 Remake → Guia de Platina**. O cartã
 | Xbox | Series X\|S e Xbox Play Anywhere no Windows, Standard e Deluxe | 43 conquistas, 1.000 G. [Ficha Xbox](https://www.xbox.com/pt-br/games/store/SILENT-HILL-2/9PNVDQKPJRQV) · [Catálogo de conquistas](https://www.exophase.com/game/silent-hill-2-xbox/achievements/) |
 | PlayStation | PS5, Standard e Deluxe | 43 troféus do jogo base e a platina. [Ficha PlayStation](https://www.playstation.com/pt-br/games/silent-hill-2/) · [Catálogo em português](https://www.exophase.com/game/silent-hill-2-psn/trophies/pt-BR/) |
 
-O roteiro usa combate e enigmas no Leve. A primeira campanha concentra os 68 memorandos, as 26 fotos e os 26 vislumbres. O Novo Jogo+ concentra os desafios e os finais adicionais. A platina exige seis finais, e o roteiro também cobre os dois opcionais. A Carta Críptica de Novo Jogo+ substitui o memorando de Achados e Perdidos para quem decidir refazer a coleta nessa modalidade. [Coletáveis por área, PowerPyx](https://www.powerpyx.com/silent-hill-2-remake-collectible-guide-100-walkthrough/) · [Enigmas por dificuldade, Silent Hill Memories](https://www.silenthillmemories.net/sh2_remake/puzzle_solutions_en.htm) · [Condições dos oito finais, Silent Hill Memories](https://www.silenthillmemories.net/sh2_remake/endings_en.htm)
+O roteiro usa combate e enigmas no Leve. A primeira campanha concentra os 68 memorandos, as 26 fotos e os 26 vislumbres. O Novo Jogo+ concentra os desafios e os finais adicionais. A platina exige seis finais, e o roteiro também cobre os dois opcionais. A Carta Críptica de Novo Jogo+ substitui o memorando de Achados e Perdidos para quem decidir refazer a coleta nessa modalidade. [Coletáveis por área, PowerPyx](https://www.powerpyx.com/silent-hill-2-remake-collectible-guide-100-walkthrough/) · [Enigmas por dificuldade, Silent Hill Memories](https://www.silenthillmemories.net/sh2_remake/puzzles_en.htm) · [Condições dos oito finais, Silent Hill Memories](https://www.silenthillmemories.net/sh2_remake/endings_en.htm)
 
 ### Arquivos e referências
 
 | Área | Onde encontrar |
 | --- | --- |
-| Roteiro e checklists | [Capítulos, avisos, instruções e itens](../conteudo/roteiro-silent-hill-2.json) |
-| Catálogos e edições | [Objetivos do jogo base](../conteudo/conquistas-silent-hill-2.json) e [montagem das listas por plataforma](../src/guia-do-silent-hill.ts) |
-| Ficha, galeria e mídias do roteiro | [Interface da ficha e fontes por etapa](../src/ficha-do-silent-hill.tsx) · [Créditos das mídias](conteudo-de-terceiros.md#silent-hill-2-remake) |
+| Roteiro e checklists | [Capítulos, avisos, instruções e itens](../conteudo/roteiro-silent-hill-2.json) · [Locais e confirmações dos passos](../src/passos-do-silent-hill.ts) |
+| Catálogos e edições | [Objetivos do jogo base](../conteudo/conquistas-silent-hill-2.json), [ícones oficiais](../conteudo/icones-das-conquistas-do-silent-hill.json) e [montagem das listas por plataforma](../src/guia-do-silent-hill.ts) |
+| Ficha, galeria e mídias do roteiro | [Ficha](../src/ficha-do-silent-hill.tsx) · [Guia e fontes por etapa](../src/interface-do-guia-silent-hill.tsx) · [Créditos das mídias](conteudo-de-terceiros.md#silent-hill-2-remake) |
 | Testes | [Totais, vínculos e isolamento das chaves de progresso](../testes/guia-do-silent-hill.test.mjs) |
 
 ### Alcance da revisão
 
 - Em 5 de dezembro de 2026, os totais e as condições foram comparados com os catálogos das três plataformas. O roteiro se apoia em demonstrações gravadas em PS5/PC e no catálogo do lançamento Xbox de 21 de novembro de 2025. Os títulos em português foram conferidos nos catálogos Steam e PS5. A ficha Xbox usa títulos em português como referência e inclui o nome em inglês da lista consultada.
-- As marcações da aba Steam são manuais e compartilham o progresso do guia Steam. O rastreamento automático deste AppID permanece pendente.
-- As capturas e os vídeos selecionados são externos. Os trechos em vídeo têm marcações de tempo por área. Capturas próprias do rádio no primeiro encontro, do vislumbre no telhado e do ponto das nove marcas vermelhas melhorariam a leitura offline.
-- Falta percorrer a rota do início ao fim no jogo, com atenção às transições do hospital, aos finais que dependem de pontuação e aos desbloqueios na edição Xbox. O histórico da ficha reúne notas oficiais verificadas e o lançamento Xbox. A numeração de patches posteriores e as versões específicas do Xbox aguardam notas públicas confirmadas.
+- **Interface.** A aba Conquistas usa os mesmos cartões, a busca e os filtros da ficha de The Witcher 3. O Jogo base usa objetivos recolhidos com busca e modo de spoilers. O fim de cada capítulo mostra os cartões de conquista e agrupa os colecionáveis com links para os itens no checklist.
+- **Acompanhamento.** O botão **Iniciar platina** ativa a leitura contínua do AppID 2124490. Os desbloqueios confirmados na Steam aparecem na aba Conquistas, no Jogo base e nos cartões do roteiro. O armazenamento do Steam usa chaves de jogo e conta, e o checklist continua separado por plataforma. As marcações anteriores permanecem no banco local.
+- **Mídias.** A galeria usa três capturas oficiais Full HD. O roteiro mostra a captura do mirante e os esquemas ampliáveis do cofre do 206, do relógio do 212 e das nove marcas vermelhas. O player incorporado tem trechos de coleta, perdíveis e da caixa do Brookhaven. Capturas próprias do primeiro rádio e do vislumbre no telhado e trechos específicos dos chefes ainda faltam.
+- Falta percorrer a rota completa no jogo, com atenção às transições do Brookhaven, aos finais que dependem de pontuação e aos desbloqueios no Xbox. O histórico inclui os patches 1.07 e 1.08 do PS5 e a publicação de lançamento do Xbox. O histórico de patches específico do Xbox ainda carece de notas oficiais confirmadas. [Notas oficiais do PS5 1.08](https://www.konami.com/games/silenthill/2r/news/jp/ja/update_108_ps)
+
+### Conferência anterior à revisão de layout
+
+- Comparei no app os dois cartões e as abas Visão geral, Conquistas e Guia de Platina. Abri um passo expandido de The Witcher 3 e conferi novamente seu roteiro após extrair o cartão compartilhado. No Silent Hill 2, validei o aviso amarelo na abertura, a busca, os controles de situação e spoilers e a ampliação do cofre de Wood Side.
+- Abri um passo com Tab e Enter na janela normal. Na compilação de teste com 431 px de largura, a interface ficou sem rolagem horizontal e o link do capítulo Vale Sul leste abriu a lista de memorandos e colocou o foco no cabeçalho. O vídeo de Wood Side aponta para 13 min e 50 s.
+- Marquei um memorando no PlayStation, troquei para Xbox e Steam e conferi que a marcação ficou isolada. Após fechar e reabrir o executável com o mesmo perfil de teste, a plataforma PlayStation e o memorando marcado foram recuperados. Os três totais foram conferidos.
+- A checagem TypeScript, a compilação do frontend e os 12 testes dos guias passaram. Passaram também cinco testes Rust do leitor do cache Steam. O build Windows usado no ensaio utilizou um perfil separado e cópias temporárias das dependências Tauri para contornar a falha de resolução de caminhos deste ambiente.
+
+
+### Revisão de layout no Windows em 6 de dezembro de 2026
+
+- Comparei os dois cartões, as três abas e o Jogo base. No executável de teste, conferi o destaque de Silent Hill 2 no Início e em Guias em destaque, a entrada em Remakes e a ausência em Descobrir. Os 43 objetivos Steam abriram recolhidos, assim como os 52 do jogo base de The Witcher 3.
+- O roteiro manteve os passos recolhidos e seus títulos focáveis. Em janela de 431 px, o link no cartão de colecionáveis abriu o checklist com foco na sua caixa. A marca PlayStation permaneceu separada do Xbox e da Steam e foi recuperada ao reabrir o app.
+- Em um perfil isolado, **Iniciar platina** cadastrou apenas o AppID do Silent Hill 2. Um desbloqueio escrito no cache de teste apareceu na aba Conquistas, riscou o nome em Jogo base e atualizou o cartão no roteiro. O painel voltou a mostrar uma platina em andamento quando apenas um jogo estava iniciado. A conta real e os saves do jogo não foram usados no ensaio.
+- Verifiquei a abertura e o fechamento do player no passo dos balões e a URL do trecho. Conferi a resolução de 1.920 × 1.080 na galeria oficial. A rede do ensaio Windows bloqueou o streaming e as imagens externas. A reprodução com rede, os desbloqueios com o jogo aberto e a campanha completa continuam pendentes.
+- O build Windows, a verificação TypeScript, os testes de guia e painel e os seis testes Rust de rastreamento passaram. Os testes que consultam serviços HTTP locais foram bloqueados pelo ambiente.
+
+### Revisão editorial para iniciantes
+
+- No executável de teste do Windows, conferi a preparação, a ordem da foto antes do ponto sem retorno no hotel e o roteiro em uma janela de 431 px. O passo do hospital iniciou recolhido, recebeu foco e exibiu as instruções em lista numerada ao abrir. O link de memorando abriu o item correspondente no checklist.
+- A checagem TypeScript, o build do frontend e os 12 testes dos guias de Silent Hill 2 e The Witcher 3 passaram.
+- A preparação explica a diferença entre combate e enigmas, como registrar vislumbres, quais saves guardar e por que separar a campanha de coleta do Novo Jogo+.
+- A revisão detalhou os trajetos e itens obrigatórios da jukebox, dos apartamentos, do Brookhaven, da Prisão Toluca, do Labirinto e do Hotel Lakeview. Os avisos antecipam a tempestade em Vale Sul, os fechos separados da caixa do Brookhaven e a obtenção da alavanca na prisão.
+- Algumas referências vagas de coleta ganharam pontos de partida e marcos, como o corpo da Martin Street, a entrada de Wood Side, o barril da escada e a passarela do hotel. Uma conferência individual dos 120 itens dentro do jogo continua pendente.
+- As rotas e os finais foram conferidos em referências textuais para o remake. As localizações preservam a ordem e os identificadores usados pelo progresso salvo. [Coleta por área](https://www.powerpyx.com/silent-hill-2-remake-collectible-guide-100-walkthrough/) · [Enigmas](https://www.silenthillmemories.net/sh2_remake/puzzles_en.htm) · [Finais](https://www.silenthillmemories.net/sh2_remake/endings_en.htm)

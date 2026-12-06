@@ -3,6 +3,7 @@ import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import type { resumirJornadas } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDosGuias, type OrigemDaFicha } from './destinos-do-inicio';
+import { capaDoSilentHill, guiaPublicadoDoSilentHill } from './guia-do-silent-hill';
 import { guiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
@@ -20,7 +21,7 @@ function capaDaPlatina(pacote: Pacote, jogos: readonly JogoOnline[]) {
 function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Jornada; capa?: string | null; origem?: OrigemDaFicha }) {
   const { pacote, etapa, objetivos } = jornada;
   const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: capa,
-    incluida: pacote === guiaPublicado ? imagensIncluidasDoWitcher.capa : undefined });
+    incluida: pacote === guiaPublicado ? imagensIncluidasDoWitcher.capa : pacote === guiaPublicadoDoSilentHill ? capaDoSilentHill : undefined });
   const local = classeDaCapa(pacote.jogo.identificador);
   const rotulo = pacote === guiaPublicado ? 'Progresso do roteiro Steam' : 'Progresso do guia';
   return (

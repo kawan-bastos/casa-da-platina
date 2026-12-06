@@ -2,12 +2,37 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test as testar } from 'node:test';
 import { buscarNoInicio } from '../src/busca.ts';
-import { percentualDoProgresso, resumirJornadas, resumirProgressoDoGuia } from '../src/dados-do-inicio.ts';
+import { jogosLocaisReais, percentualDoProgresso, resumirJornadas, resumirProgressoDoGuia } from '../src/dados-do-inicio.ts';
 
 const arquipelago = JSON.parse(readFileSync(new URL('../exemplos/pacotes/arquipelago-do-ambar.json', import.meta.url), 'utf8'));
 // Exercita o painel com um checklist vinculado à conquista.
 arquipelago.guia.conquistas[0].listas = ['preparativos-da-rota'];
 const semMarcacoes = { etapa_atual: null, modo_spoilers: 'sem_spoilers', conquistas_concluidas: [], itens_concluidos: [] };
+
+testar('conta uma platina por jogo e exclui pacotes de demonstração do painel', () => {
+  const guiaLocal = {
+    ...arquipelago,
+    jogo: { ...arquipelago.jogo, identificador: 'witcher-pacote', id_aplicativo_steam: 292030 },
+    manifesto: { ...arquipelago.manifesto, identificador: 'witcher-local' },
+  };
+  const guiaPublicado = { ...guiaLocal, jogo: { ...guiaLocal.jogo, identificador: 'witcher-publicado' } };
+  const silentHill = { ...guiaLocal, jogo: { ...guiaLocal.jogo, identificador: 'silent-hill-2', id_aplicativo_steam: 2124490 } };
+  const progressoSalvo = { ...semMarcacoes, etapa_atual: 'atravessar-o-canal' };
+  const pacotes = [arquipelago, guiaLocal, guiaPublicado];
+  assert.deepEqual(jogosLocaisReais(pacotes), [guiaLocal, guiaPublicado]);
+  const resumo = resumirJornadas([...jogosLocaisReais(pacotes), silentHill],
+    [progressoSalvo, progressoSalvo, semMarcacoes],
+    new Map([[292030, { ativa: true, progresso: { marcados: 4, total: 78 } }]]));
+  assert.equal(resumo.emAndamento.length, 1);
+  assert.deepEqual(resumo.emAndamento[0].objetivos, { marcados: 4, total: 78 });
+  const inativas = resumirJornadas([guiaPublicado, silentHill],
+    [{ ...progressoSalvo, itens_concluidos: ['diario-da-rota'] }, semMarcacoes],
+    new Map([[292030, { ativa: false }], [2124490, { ativa: false }]]));
+  assert.equal(inativas.emAndamento.length, 0);
+  assert.equal(inativas.porJogo.get('witcher-publicado').marcados, 1);
+  assert.equal(resumirJornadas([silentHill], [semMarcacoes],
+    new Map([[2124490, { ativa: true }]])).emAndamento.length, 1);
+});
 
 testar('busca jogos, guias e conquistas locais sem exigir acentos', () => {
   assert.deepEqual(buscarNoInicio([arquipelago], ' ambar ').map(({ tipo }) => tipo), ['Jogo', 'Guia']);

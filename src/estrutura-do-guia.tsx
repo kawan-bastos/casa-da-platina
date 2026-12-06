@@ -1,5 +1,8 @@
-import type { ComponentProps, MouseEvent, ReactNode } from 'react';
+import { useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
+import { normalizarTextoDeBusca } from './busca';
+import { ConsultaExterna } from './consulta-externa';
 import { Icone } from './inicio';
+import type { Conquista, ListaDeVerificacao } from './pacotes';
 import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import './guia-do-piloto.css';
 
@@ -98,12 +101,101 @@ export function InstrucoesDoGuia({ texto }: { texto: string }) {
   </ol>;
 }
 
-export function PassoDoGuia({ titulo, onde, antes, midia, como, conferir, children }: {
-  titulo: string; onde: string; antes?: string; midia?: ReactNode; como: string; conferir?: string; children?: ReactNode;
+export function ObjetivosDoGuia({ objetivos, concluidas, sincronizadas, rotulo, alvo, controles, resumo, detalhes, icone, descricao }: {
+  objetivos: readonly (Conquista & { gamerscore?: number; grau?: string })[];
+  concluidas: ReadonlySet<string>;
+  sincronizadas: ReadonlySet<string>;
+  rotulo: string;
+  alvo?: string;
+  controles?: ReactNode;
+  resumo?: ReactNode;
+  detalhes: (objetivo: Conquista) => ReactNode;
+  icone?: (objetivo: Conquista) => ReactNode;
+  descricao?: (objetivo: Conquista) => string | null;
 }) {
+  const [busca, definirBusca] = useState('');
+  const termo = normalizarTextoDeBusca(busca);
+  const resultados = objetivos.filter(({ identificador, titulo }) => alvo === `guia-conquista-${identificador}`
+    || normalizarTextoDeBusca(titulo).includes(termo));
+  return <>
+    <p role="status">{objetivos.filter(({ identificador }) => concluidas.has(identificador)).length} de {objetivos.length} {rotulo}{resumo}</p>
+    <div className="controles-dos-objetivos-guia">
+      <label className="campo busca-do-guia">Buscar {rotulo} neste grupo
+        <input type="search" value={busca} onChange={(evento) => definirBusca(evento.currentTarget.value)} />
+      </label>
+      {controles}
+    </div>
+    <div className="capitulos-guia-publicado">
+      {resultados.map((objetivo) => {
+        const { identificador, titulo, texto, gamerscore, grau } = objetivo;
+        const concluida = concluidas.has(identificador);
+        const condicao = descricao ? descricao(objetivo) : texto;
+        return <details key={identificador}>
+          <summary id={`guia-conquista-${identificador}`}>
+            <span className={concluida ? 'objetivo-do-guia-concluido' : undefined}>{titulo}</span>
+            {Boolean(gamerscore) && <small>{gamerscore} G</small>}
+            {grau && <small>{grau}</small>}
+            {concluida && <small>{sincronizadas.has(identificador) ? 'Desbloqueada na Steam' : 'Concluída'}</small>}
+          </summary>
+          <div className="conteudo-capitulo-publicado">
+            {condicao === null ? <p>Detalhes ocultos pelo modo de spoilers.</p> : <>
+              {icone ? <div className="condicao-do-objetivo-guia">{icone(objetivo)}<InstrucoesDoGuia texto={condicao} /></div>
+                : <InstrucoesDoGuia texto={condicao} />}
+              {detalhes(objetivo)}
+            </>}
+          </div>
+        </details>;
+      })}
+    </div>
+    {resultados.length === 0 && <p role="status">Nenhum objetivo encontrado.</p>}
+  </>;
+}
+
+export function ColecionaveisDoCapitulo({ listas, destino }: {
+  listas: readonly ListaDeVerificacao[];
+  destino: (lista: ListaDeVerificacao, item?: ListaDeVerificacao['itens'][number]) => string;
+}) {
+  if (!listas.length) return null;
+  return <section className="colecionaveis-do-capitulo" aria-label="Colecionáveis deste capítulo">
+    <h5><Icone nome="lista" /> Colecionáveis deste capítulo</h5>
+    {listas.map((lista) => <div key={lista.identificador}>
+      <h6>{lista.titulo.split(' · ')[0]}</h6>
+      <ul>{lista.itens.map((item) => <li key={item.identificador}>
+        <a href={destino(lista, item)}>{item.texto.split(' \u00b7 ')[0]}</a>
+      </li>)}</ul>
+    </div>)}
+  </section>;
+}
+
+export function VideoDoPasso({ video, inicio, fim, titulo, canal, resumo }: {
+  video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string;
+}) {
+  const [reproduzir, definirReproducao] = useState(false);
+  const trecho = new URLSearchParams({ start: String(inicio), autoplay: '1', rel: '0' });
+  if (fim !== undefined) trecho.set('end', String(fim));
+  return <section className="video-do-passo" aria-label={titulo}>
+    <strong>{titulo}</strong>
+    <p>{canal}{resumo && ` · ${resumo}`}</p>
+    <button className="botao botao-secundario" type="button" aria-expanded={reproduzir} onClick={() => definirReproducao(!reproduzir)}>
+      {reproduzir ? 'Fechar player' : `Reproduzir a partir de ${Math.floor(inicio / 60)}:${String(inicio % 60).padStart(2, '0')}`}
+    </button>
+    {reproduzir && <>
+      <iframe title={titulo} src={`https://www.youtube-nocookie.com/embed/${video}?${trecho}`}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin" />
+      <small><ConsultaExterna endereco={`https://www.youtube.com/watch?v=${video}&t=${inicio}s`}>Abrir trecho no YouTube</ConsultaExterna></small>
+    </>}
+  </section>;
+}
+
+export function PassoDoGuia({ titulo, onde, antes, midia, como, conferir, video, children }: {
+  titulo: string; onde: string; antes?: string; midia?: ReactNode; como: string; conferir?: string;
+  video?: ReactNode; children?: ReactNode;
+}) {
+  const [aberto, definirAberto] = useState(false);
   return (
     <li>
-      <details className="passo-do-capitulo">
+      <details className="passo-do-capitulo" onToggle={video ? (evento) => definirAberto(evento.currentTarget.open) : undefined}>
         <summary>
           <span className="rotulo-do-passo">
             <strong>{titulo}</strong>
@@ -116,6 +208,7 @@ export function PassoDoGuia({ titulo, onde, antes, midia, como, conferir, childr
           {midia}
           <InstrucoesDoGuia texto={como} />
           {conferir && <p className="confirmacao-do-passo"><strong>Confira antes de seguir</strong> {conferir}</p>}
+          {aberto && video}
           {children}
         </div>
       </details>

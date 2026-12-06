@@ -138,6 +138,11 @@
 }
 
 .lista-conquistas-steam h3 { font-size: 1rem; }
+.vinculos-conquista-silent-hill {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.9rem;
+}
 .lista-conquistas-steam p, .conquistas-protegidas > span:last-child { font-size: 0.875rem; }
 .conquistas-protegidas > span:last-child { color: var(--texto-inicio); }
 .lista-conquistas-steam .icone-ficha-atalho,

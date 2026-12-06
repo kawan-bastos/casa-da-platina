@@ -181,6 +181,23 @@
   border-bottom: 1px solid var(--borda);
 }
 .topo-ficha-do-guia h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 600; }
+.topo-ficha-do-guia { position: relative; isolation: isolate; padding-inline: 1rem; }
+.arte-do-topo-do-guia {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 0.65rem 0.65rem 0 0;
+  overflow: hidden;
+}
+.arte-do-topo-do-guia img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.arte-do-topo-do-guia::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b1117 5%, rgb(11 17 23 / 88%) 34%, rgb(11 17 23 / 35%) 76%, rgb(11 17 23 / 70%));
+}
+.identidade-do-topo-do-guia { min-width: 0; }
 
 .guia-publicado {
   container-type: inline-size;
@@ -460,3 +477,37 @@
 .instrucoes-do-objetivo { display: grid; gap: 0.75rem; margin: 0; padding-inline-start: 1.5rem; line-height: 1.65; }
 .guia-publicado .capitulos-guia-publicado details { border-color: var(--borda-do-roteiro); background: var(--fundo-do-roteiro); }
 .guia-publicado .capitulos-guia-publicado details[open] > summary { background: #1e2934; }
+.objetivo-do-guia-concluido { text-decoration: line-through; }
+.condicao-do-objetivo-guia { display: flex; align-items: center; gap: 0.85rem; }
+.leitura-do-capitulo .corpo-do-passo {
+  gap: 0.95rem;
+  padding: 0.9rem clamp(0.75rem, 5cqi, 3.25rem) 1.5rem;
+  font-size: 1rem;
+}
+.leitura-do-capitulo .instrucoes-do-objetivo { gap: 0.9rem; line-height: 1.7; }
+.video-do-passo, .colecionaveis-do-capitulo {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.95rem 1rem;
+  background: var(--fundo-do-roteiro);
+  border: 1px solid var(--borda-do-roteiro);
+  border-radius: 0.7rem;
+  min-width: 0;
+}
+.video-do-passo p { font-size: 0.9rem; color: var(--secundario-do-roteiro); }
+.video-do-passo button { justify-self: start; }
+.video-do-passo iframe {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0.45rem;
+}
+.colecionaveis-do-capitulo h5, .colecionaveis-do-capitulo h6 { margin: 0; color: var(--texto-do-roteiro); }
+.colecionaveis-do-capitulo h5 { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
+.colecionaveis-do-capitulo h6 { font-size: 0.9rem; margin-block-end: 0.2rem; }
+.colecionaveis-do-capitulo ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.25rem; }
+.colecionaveis-do-capitulo li::marker { color: #97b6ca; }
+.colecionaveis-do-capitulo a { display: inline-block; padding: 0.1rem 0.25rem; border-radius: 0.25rem; color: inherit; text-decoration: none; }
+.colecionaveis-do-capitulo a:hover, .colecionaveis-do-capitulo a:focus-visible { background: #223441; color: var(--texto-do-roteiro); }

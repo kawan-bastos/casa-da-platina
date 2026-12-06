@@ -7,10 +7,10 @@
       "segundos": 0,
       "alerta": "Antes de seguir a placa de Silent Hill, vá na direção oposta até a estrada devolver James ao caminho.",
       "acoes": [
-        "Comece em Novo Jogo, de preferência com combate e enigmas no Leve. Os códigos desta rota usam essa dificuldade.",
-        "Assim que assumir o controle, vire para a estrada atrás do mirante e caminhe até o limite para obter Não Tem Mais Volta.",
-        "Volte ao carro, pegue o mapa e desça pela trilha do lado da saída do mirante.",
-        "Salve no poço e atravesse o cemitério até a estrada do rancho."
+        "No menu principal, selecione Novo Jogo. Ajuste a dificuldade de combate e a de enigmas para Leve. São duas opções separadas.\nA dificuldade dos enigmas determina quais códigos funcionam. Use os números deste roteiro com os enigmas no Leve.",
+        "Assim que puder mover James, fique no estacionamento e olhe para a estrada asfaltada. Siga pela estrada na direção contrária à cidade, sem descer a trilha ainda.\nContinue até o jogo virar James de volta para o mirante. Confira o desbloqueio de Não Tem Mais Volta.",
+        "Volte ao estacionamento e procure o carro azul-esverdeado de James. Pegue o mapa pelo lado do motorista.\nCom o mapa no inventário, desça pela trilha que sai do mirante em direção ao bosque.",
+        "Siga pela trilha até o poço e interaja com a marca vermelha para criar seu primeiro save manual.\nContinue até o cemitério. Depois do encontro com Angela, atravesse o portão que leva à estrada do rancho."
       ],
       "conferencia": "A plataforma registra Não Tem Mais Volta no limite da estrada. O poço fica na trilha que leva ao cemitério."
     },
@@ -19,31 +19,31 @@
       "titulo": "Jukebox e primeira exploração",
       "local": "Vale Sul leste · Wiltse Road, Katz Street e Neely’s Bar",
       "segundos": 52,
-      "alerta": "Confira os 18 memorandos, 2 fotos e 5 vislumbres antes de entrar em Wood Side. Se estiver fazendo Silêncio no Rádio, desligue o rádio ainda no primeiro encontro.",
+      "alerta": "Antes de passar por baixo da porta de garagem no primeiro encontro, examine o túnel barrado do rancho e a placa da Vachss Road. Confira a coleta antes de pegar a chave de Wood Side: a tempestade fecha alguns prédios.",
       "acoes": [
-        "Pegue a chave em Best Auto Parts e atravesse o portão do rancho. Na cidade, siga o rastro até a casa onde James pega a tábua e o rádio.",
-        "Explore o leste antes de resolver a jukebox. Pegue a moeda no Texan Cafe, o botão no prédio da Saul Street e metade do disco mais a cola em Groovy Music.",
-        "Recolha a outra metade na jukebox de Neely’s Bar. Una as duas partes com a cola no inventário. Coloque o disco, o botão e a moeda na máquina, depois selecione C e 2.",
-        "Abra a porta do bar com a chave obtida. Empurre o carrinho no depósito, atravesse a abertura e vasculhe o pátio junto ao carro para pegar a chave de Wood Side.",
-        "Salve em Neely’s Bar antes de entrar em Wood Side pela Katz Street."
+        "Chegue ao portão trancado no fim do rancho, vire à esquerda e entre em Best Auto Parts. Abra a gaveta para pegar a chave e volte ao portão.\nAssim que passar, vá em frente e examine o túnel barricadado antes da próxima cerca. Já na cidade, pegue o papel sobre a mesa da floricultura e siga a criatura até Vachss Road.\nExamine a placa de entrada proibida na cerca de arame antes de rastejar sob a porta da garagem. Na casa, pegue a tábua e, se estiver tentando Silêncio no Rádio, desligue o rádio no inventário assim que o receber.",
+        "No Texan Cafe, interaja com a caixa registradora atrás do balcão. Rode a chave e pressione o botão para retirar a moeda da jukebox.\nNos apartamentos da Saul Street, afaste a estante do térreo para entrar na recepção e pegue a chave. Suba, use a chave para prosseguir e atravesse as aberturas até o apartamento 9. Examine o buraco do banheiro até encontrar o botão 2.\nNa Groovy Music, quebre o vidro que separa a parte de trás da loja. Na mesa, recolha a metade do disco e a cola.",
+        "Abra a jukebox do Neely’s Bar e retire a metade do disco que ficou nela. No inventário, combine as duas metades com a cola.\nNa jukebox, mova o cilindro verde para encaixar o braço vermelho. Afaste o cilindro, abaixe a peça azul e gire o cilindro duas vezes para expor o suporte do disco. Encaixe o disco reparado.\nInstale o botão 2, insira a moeda e pressione C e depois 2. A máquina toca e entrega a chave do bar.",
+        "Use a chave da jukebox para abrir a porta trancada do bar. Mova o carrinho para a direita e suba pela abertura alta. Pegue a carta na mesa.\nAntes de sair para o pátio, confira no checklist os 18 memorandos, 2 fotos e 5 vislumbres. A tempestade começa quando você pega a chave dos apartamentos e alguns prédios fecham.\nAtravesse o pátio, vá pela porta no fim do caminho e examine as roupas manchadas de sangue junto ao carro. A chave de Wood Side entra no inventário.",
+        "Se já tiver conferido toda a coleta, vá à entrada de Wood Side pela Katz Street e use a chave na porta. A entrada encerra o acesso a esta área.\nSe notar uma falta depois da tempestade e a porta do prédio estiver fechada, carregue o save anterior à chave e faça a coleta antes de repetir a saída."
       ],
-      "conferencia": "A jukebox entrega a chave de Neely’s Bar. A chave do pátio abre a entrada de Wood Side, onde Belo e Aconchegante é registrado."
+      "conferencia": "A jukebox entrega a chave do bar. As roupas no pátio escondem a chave que abre Wood Side. A entrada dos apartamentos registra Belo e Aconchegante."
     },
     {
       "id": "wood-side",
       "titulo": "Moedas e os 11 balões",
       "local": "Apartamentos Wood Side · 102, 207, 217 e 201",
       "segundos": 830,
-      "alerta": "Salve antes de entrar no 207. Estoure os 11 balões a tiros e confira o desbloqueio antes de abrir a porta vermelha no 201.",
+      "alerta": "Abra o atalho da escada de incêndio e salve na recepção antes de gastar munição no 207. Antes de tocar no lenço do 201, confira fotos, memorandos e vislumbres: a cena tranca o apartamento.",
       "acoes": [
-        "Pegue o mapa no saguão e procure a lanterna no 202. Use a exploração do pátio e a chave do corredor para acessar o segundo andar.",
-        "Pegue a pistola no 217. Reúna pelo menos 11 balas e volte ao 207 para estourar um balão por tiro.",
-        "Abra o cofre do 206 com 15 para a direita, 11 para a esquerda e 13 para a direita. Confira a moeda do homem.",
-        "Pegue a moeda da mulher no duto de lixo com o suco em lata e a da cobra no carrinho da piscina do pátio.",
-        "Resolva o gabinete na recepção conforme os versos. No Leve, use as casas 1, 3 e 5. A ordem é Homem, Mulher, Flor na primeira rodada. Depois use Espada, Mulher, Cobra. Por fim, use Cobra, Lápide, Homem. No último verso, ponha a Mulher no alto para favorecer Maria.",
-        "Use a chave do gabinete no 201. Faça a última conferência de peças antes da porta vermelha."
+        "Pegue o mapa na parede em frente à recepção. No 202, siga a luz até o manequim. Recolha a lanterna e abra a gaveta atrás dele para pegar a chave do pátio.\nNo térreo, abra o corredor ao norte da recepção. Mova o carrinho no pátio, suba pela janela e examine a chave atrás das grades no fim do corredor. Depois da cena, volte à recepção e procure a chave pelo corredor que abriu à direita.\nUse a chave no corredor do segundo andar. No 213, confira a parede riscada do quarto. Vá até o 217 para pegar a pistola e depois volte ao 213. A chave do 212 aparece no móvel ao lado da TV.\nEntre no 212 e use a varanda para alcançar o 210. Pegue a foto no último parapeito da sala. Volte pelo corredor rumo ao 207.",
+        "Pegue a pistola no carrinho vermelho do 217. Separe 11 tiros para a conquista e confira a munição no 217, no 210, no 207 e na sala de save do térreo.\nAntes de entrar no 207, acione a alavanca da escada de incêndio próxima. Desça até a recepção e salve em outro espaço.\nDentro do 207, aponte a pistola para cada um dos 11 balões que formam a mensagem Welcome Home. Se faltar uma bala, recarregue o save e recolha a munição antes de repetir.",
+        "Interaja com a maçaneta dourada do guarda-roupa do 108 para recolhê-la. No 208, encaixe a maçaneta no outro guarda-roupa e empurre o móvel para revelar a abertura na parede.\nEntre no 206 sabendo que a saída fica bloqueada até abrir o cofre. Na dificuldade Leve, gire o disco para a direita até 15, para a esquerda até 11 e para a direita até 13, confirmando cada número.\nPegue a moeda do homem e use a chave de aço do cofre para sair.",
+        "Pegue a chave da escada pequena no 205. Passe pela abertura do 213, destranque a escada e alcance a lavanderia pela ventilação depois do 312. Jogue o suco em lata no duto e recolha a moeda da mulher no chão do pátio central. Saia pela janela do 116 e pegue a moeda da cobra no carrinho dentro da piscina.",
+        "Leve as três moedas ao gabinete atrás da recepção. Conte as casas da esquerda para a direita. Para as três primeiras respostas, use apenas as casas 1, 3 e 5.\nColoque Homem, Mulher e Flor, nessa ordem. Vire as moedas quando precisar mostrar o outro desenho.\nNo segundo verso, deixe Espada, Mulher e Cobra. No terceiro, troque a posição das moedas das pontas e vire o necessário para formar Cobra, Lápide e Homem.\nNo último verso, escolha a moeda para o encaixe do alto. Use Mulher se estiver preparando Maria. Pegue a chave do 201.",
+        "Antes de entrar no 201, confira os itens do prédio e salve na recepção. Use a chave do gabinete no 201. Interaja com o lenço na mesa apenas quando estiver pronto para sair da área. Depois da cena, pegue o lenço no chão e abra a porta vermelha."
       ],
-      "conferencia": "NADA de Festejar! aparece após o último balão. A porta do 201 leva a Blue Creek."
+      "conferencia": "NADA de Festejar! aparece após o último balão. A porta vermelha do 201 leva a Blue Creek."
     },
     {
       "id": "blue-creek",
@@ -52,10 +52,10 @@
       "segundos": 1625,
       "alerta": "Recolha as duas fotos. Examine o corpo da escada depois de ajustar o relógio e antes de passar pela porta S.",
       "acoes": [
-        "Comece no relógio do 212. No 307, use a válvula para derrubar o rádio suspenso e pegar o ponteiro das horas. Coloque-o no 9.",
-        "Passe pela porta H e obtenha o ponteiro dos minutos no banheiro do 210. No relógio, coloque-o no 2. Abra o acesso da área com o quebra-cabeça das aves para continuar pela escada.",
-        "Passe pela porta M e use 582 no Leve para abrir o cadeado das mariposas. Ponha o ponteiro dos segundos no 3 para completar 9:10:15.",
-        "Examine o corpo na escada. Salve antes da porta S e sobreviva ao encontro com Pyramid Head. Desvie dos golpes e mantenha distância."
+        "Pegue o mapa na parede do corredor inicial e localize o relógio no 212, onde há um ponto de save.\nNo 307, identifique o rádio suspenso e atravesse a varanda para chegar aos fundos do 305. Pegue a chave do 306 na mesinha.\nEntre no 306 e acesse o 304 para retirar a válvula da parede. Volte ao rádio no 307 e use a válvula para baixá-lo.\nLeve o ponteiro encontrado no rádio ao relógio do 212 e aponte para o 9. A porta H fica liberada.",
+        "Entre no 210 pela porta H. Quebre a parede da cozinha para chegar ao banheiro e examine o vaso sanitário até retirar o ponteiro dos minutos.\nPegue o pombo numa prateleira do 210. No 211, pegue a cabeça do cisne no fundo do cômodo. No banheiro do 209, quebre o vidro da banheira para retirar a peça que forma o corpo.\nCombine as duas peças do cisne. Coloque o pombo e o cisne na gangorra do 210 e ponha o cisne no segundo encaixe para equilibrá-la.\nAbra a passagem com a chave alada e desça pelo buraco para chegar ao 110. Examine o móvel de TV quebrado, passe pelo 109 e pegue a chave sobre a mesa depois da cena com Angela.\nVolte ao 212 e coloque o ponteiro dos minutos no 2. A porta M fica liberada.",
+        "Passe pela porta M do 202. Nas mariposas, digite 582 no cadeado com a dificuldade de enigmas em Leve. Atravesse a porta e examine três vezes o buraco na parede para obter o ponteiro.\nVolte ao 212. Confira a foto no chão do quarto quando o apartamento mudar. Depois, aponte o ponteiro dos segundos para o 3. O relógio fica em 9:10:15 e libera a porta S.",
+        "Com o relógio ajustado, volte à escadaria do térreo e examine o corpo que apareceu perto do caminho para a porta S. Confira as duas fotos e os dois vislumbres deste prédio.\nSalve no 212 em outro espaço antes de abrir a porta S. No encontro com Pyramid Head, mantenha distância e desvie quando ele começar a balançar a arma. Você pode sobreviver até ele ir embora."
       ],
       "conferencia": "Com os três ponteiros, a porta S fica acessível. Passou é registrado depois do confronto."
     },
@@ -64,12 +64,12 @@
       "titulo": "Encontro com Maria e ida ao hospital",
       "local": "Vale Sul oeste · Rosewater, Jack’s Inn e Reverie Theater",
       "segundos": 2080,
-      "alerta": "Passe no Pete’s Bowl-O-Rama e examine a pizza antes do hospital. Para favorecer Maria, vá atrás das conversas deste trecho e proteja-a durante a travessia.",
+      "alerta": "Examine a caixa de pizza antes de deixar o oeste de Vale Sul. Termine a coleta perto de Jack’s Inn antes de avançar por Katz Street. Pegue a foto de Heaven’s Night antes do bosque, a do bosque antes do cinema e a do cinema antes de sair atrás de Laura.",
       "acoes": [
-        "Encontre Maria no píer do Rosewater Park. Passe pelo boliche e recolha os itens opcionais da região antes de avançar.",
-        "No Jack’s Inn, visite o quarto 108 para a conversa do vestido. Atravesse a parede para o 107 e use 0451 no cofre da recepção no Leve.",
+        "No Rosewater Park, siga até o píer e conheça Maria. No Novo Jogo+, se estiver preparando UFO, use a gema no canto nordeste do píer antes desse encontro.\nSiga para oeste pela Nathan Avenue e entre no Pete’s Bowl-O-Rama. A caixa de pizza aberta fica sobre o banco no fundo, à esquerda. Examine-a e marque o vislumbre.",
+        "Suba no Jack’s Inn e quebre a janela do 108 para entrar. Se estiver preparando Maria, converse com ela quando perguntar sobre o vestido.\nQuebre a parede interna para entrar no 107 e leia a pista na mesa. Volte à recepção, digite 0451 no cofre e pegue a chave.\nConfira a coleta na região antes de usar a chave no portão no canto do estacionamento e seguir por Katz Street.",
         "Tente entrar na Sociedade Histórica e procure Maria junto à entrada da Mansão Baldwin para interações opcionais.",
-        "Passe por Heaven’s Night e Moonlight Grove. No Reverie Theater, confira a poltrona atrás de Eddie antes de seguir Laura.",
+        "Em Heaven’s Night, olhe o espelho do camarim antes de sair para Moonlight Grove. No bosque, após a cena, siga pela trilha sul e pegue a foto ao lado da fonte.\nNo Reverie Theater, entre pela fileira do lado direito da sala, alguns degraus acima de Eddie. Pegue a foto na área das poltronas antes de sair atrás de Laura.",
         "Salve antes de entrar no Brookhaven."
       ],
       "conferencia": "A pizza rende Sobras e um vislumbre. Chegar ao hospital registra Internado."
@@ -81,11 +81,11 @@
       "segundos": 2419,
       "alerta": "Há dois perdíveis imediatos no telhado. Veja o vislumbre na passarela antes de abrir a próxima porta. Depois de cair, pegue a página no chão antes de sair da sala.",
       "acoes": [
-        "Abra o armário da recepção com 287 no Leve. No segundo andar, pegue a escopeta no vestiário feminino. Visite Maria no C5 após a primeira pulseira e antes de subir ao telhado depois de obter a chave.",
-        "Pegue a pulseira marcada no Arquivo Médico, acessível por L1. Drene a piscina e quebre a parede manchada para pegar a ensanguentada.",
-        "Abra o Posto de Enfermagem com 3578. Recolha as duas radiografias que faltam, incluindo a da banheira. Limpe a da banheira com o removedor de mofo da cozinha. Alinhe as peças pelas marcas no visor. Use 4 direita, 37 esquerda, 12 direita em D1 para pegar a terceira pulseira.",
+        "Pegue o mapa no suporte em frente à entrada. No escritório da recepção, use 287 no armário das chaves para abrir o porão.\nDesça pela escada a sudeste. Na sala da caldeira, pegue o galão vazio nos estrados. No depósito, mova o carrinho de lavanderia e atravesse a abertura para encher o galão na mangueira vermelha.\nAbasteça e ligue o gerador. Use o elevador ao lado da sala técnica para chegar ao segundo andar.\nNo vestiário feminino, pegue a escopeta no armário aberto e examine o ursinho na cadeira para retirar a agulha torta. Se estiver preparando Maria, visite-a no C5 após obter a primeira pulseira e antes de subir ao telhado.",
+        "Pegue a chave do L1 na mesa da sala de descanso das enfermeiras. Entre no L1 e passe pelo vão na parede até o Arquivo Médico no térreo. A pulseira marcada está sobre um livro vermelho num canto da sala.\nNo terceiro andar, quebre a janela da Sala de Exame 5 e pegue na mesa a chave da ala interna. Use-a no saguão do térreo.\nPasse pela sala de convivência e pela janela da farmácia. Atravesse jardim e estufa até a piscina. Nos chuveiros da piscina, retire o tubo médico da torneira e combine-o com a agulha torta.\nUse o conjunto no ralo da farmácia para pescar a chave de manutenção. Abra a tampa de drenagem junto à piscina, desça e quebre a parede com o olho que chora. Pegue a pulseira ensanguentada.",
+        "Pegue a radiografia da pelve no banco da Sala de Raio X, sob o memorando. Pegue o removedor de mofo na cozinha no lado oeste do térreo.\nNo segundo andar, digite 3578 no Posto de Enfermagem. Na Sala de Tratamento, retire a radiografia da banheira e limpe-a no inventário com o removedor.\nVolte ao visor e gire as chapas para alinhar as marcas e revelar os números. No cadeado do D1, gire para a direita até 4, à esquerda até 37 e à direita até 12. A pulseira suja está na cama.",
         "Coloque as pulseiras ensanguentada, marcada e suja no braço da diretoria e alinhe 92, 45 e 71. Pegue o botão do cofre na sala que a chave abre e rearranje os livros para identificar os símbolos.",
-        "Abra o cofre pelos símbolos equivalentes a 92, 45 e 71. Salve antes de subir ao telhado. Examine a passarela, recolha o papel após a queda e confira o vislumbre em I3.",
+        "Encaixe o botão no cofre e digite os símbolos que os livros associam aos números 92, 45 e 71. Pegue a chave do telhado e o memorando dentro do cofre.\nSalve em um espaço separado antes de subir. No telhado, siga primeiro pela passarela do lado oposto à porta e examine o vislumbre. Só então volte para a porta.\nApós a queda, pegue a página no chão antes de sair da sala. Passe pelo I3 e examine a parede atrás da porta antes de continuar.",
         "Enfrente Flesh Lip. Afaste-se quando a grade do teto mexer e ataque quando ele estiver ao alcance."
       ],
       "conferencia": "O cofre entrega a chave do telhado. Após Flesh Lip, De Causar Pesadelos confirma a passagem ao Outro Mundo."
@@ -95,12 +95,12 @@
       "titulo": "Caixa acorrentada e os dois anéis",
       "local": "Hospital Brookhaven · Outro Mundo",
       "segundos": 3458,
-      "alerta": "Depois de abrir a porta dos anéis, pare no primeiro patamar para pegar o papel. A descida completa inicia a fuga e fecha o acesso.",
+      "alerta": "Cada peça usada na caixa fecha o caminho correspondente. Recolha os itens de cada ala antes de usar a chave ou os códigos. Na porta dos anéis, pare no primeiro patamar da escada para pegar o bilhete antes que comece a fuga.",
       "acoes": [
         "Pegue a ficha na cadeira de rodas ao entrar. Siga até o segundo andar e localize a caixa acorrentada.",
-        "Pelo lado oeste, siga para a Sala de Raio X e use a rota da maca para obter a chave do olho. No caminho sul, entre em M3 e siga as pistas do calendário e do relógio. No Leve, use 1622 no cadeado esquerdo.",
-        "Pelo corredor leste, atravesse a lavanderia e L3 até a diretoria. Suba a escada para I7, siga o cabo até o gerador e ative a máquina em I7 para ler 9659.",
-        "Abra a caixa pelos dois códigos e pela chave. Recolha os anéis no caminho do subsolo e da área dos médicos e coloque-os na porta junto à caixa.",
+        "A partir da caixa, siga para oeste pelo Posto de Enfermagem. Suba à Sala de Raio X e pegue o memorando na mesa. Na sala seguinte, recolha o instrumento de força ao lado do manequim sentado.\nDesça pela escada de mão até a cozinha e siga pelo depósito até o Arquivo Médico. Pegue a chave no buraco da parede. Volte ao manequim e use as duas ferramentas para retirar a Chave do Olho.\nRecolha tudo nesse lado antes de usar a chave na caixa. Para o cadeado esquerdo, vá para o sul, quebre a parede de M3 para pegar o memorando e examine as mãos marcadas na parede leste de M5 antes de digitar 1622.",
+        "Siga para leste a partir da caixa. Quebre a parede da lavanderia, mova o carrinho e suba pela abertura para chegar a L3. Na Sala de Observação, pegue a chave da diretoria no chão diante da TV.\nPela abertura em frente, entre em C5 e abra a gaveta do criado-mudo para pegar a foto. Na diretoria, pegue o bilhete no banco e suba pela escada de mão até I7.\nSiga o cabo vermelho até o gerador e ligue-o. Atravesse a passagem ao lado para pegar o papel no chão do banheiro. Volte a I7 e interaja com a maca para ver o código 9659.",
+        "Abra os três fechos da caixa com a Chave do Olho, 1622 à esquerda e 9659 à direita. Pegue o botão −1 e encaixe-o no elevador para descer.\nNa sala de bombas do porão, pegue o anel de cobre sobre a caixa. Suba, confira o banco no fundo da piscina e atravesse os chuveiros até a Sala dos Médicos. O anel de chumbo está no congelador.\nConfira a coleta restante antes de colocar os dois anéis na porta junto à caixa. Depois de abri-la, resta apenas a escadaria da fuga.",
         "Antes de descer, confirme M5, a foto de C5 e a da piscina. Pegue o bilhete no primeiro patamar da escada, então corra na fuga."
       ],
       "conferencia": "Os anéis abrem a passagem. Sozinho de Novo é registrado após a fuga."
@@ -113,9 +113,9 @@
       "alerta": "Atenda ao telefone da Martin Street e explore Neely’s Bar antes de passar de volta por Rosewater Park.",
       "acoes": [
         "Depois do túnel, pare no motorhome à direita. Pegue o papel sobre a mesa e use o ponto de save.",
-        "Atenda ao telefone que toca perto de Martin Street.",
-        "Procure a foto no banco do motorista do carro em frente ao Lucky Jade, na Katz Street.",
-        "Entre no Neely’s Bar e examine o mapa antigo sobre o balcão. Siga até Rosewater Park."
+        "Na Martin Street, siga o som do telefone público e atenda. A carta vem com a ligação. Antes de sair, pegue também a chave inglesa junto ao telefone.",
+        "Siga até o fim da Katz Street e procure o carro diante do Lucky Jade. Quebre a janela do motorista para pegar a foto no banco.",
+        "Entre no Neely’s Bar e examine o mapa antigo sobre o balcão.\nAntes de usar a chave inglesa para liberar a passagem do túnel, confira o memorando do motorhome, a carta do telefone, a foto do carro e o vislumbre do bar. Atravesse o túnel para voltar ao lado de Rosewater Park."
       ],
       "conferencia": "A carta do telefone e o papel do motorhome entram no inventário. Examinar o mapa produz o efeito de vislumbre."
     },
@@ -126,7 +126,7 @@
       "segundos": 4151,
       "alerta": "Antes de entrar na Sociedade Histórica, visite o 106 do Jack’s Inn. A parede válida aparece nesta segunda passagem.",
       "acoes": [
-        "Reencontre a rota a partir de Rosewater Park e obtenha a chave da Sociedade Histórica sob a estátua quando o jogo levar James até ela.",
+        "Depois da cena em Rosewater Park, examine a base da estátua para pegar a chave da Sociedade Histórica. Confira a chave no inventário antes de sair do parque.",
         "Atravesse até Jack’s Inn, entre no quarto 106 e examine a parede danificada atrás da cama.",
         "Confirme o desbloqueio, então siga para a Sociedade Histórica."
       ],
@@ -140,7 +140,7 @@
       "alerta": "Colete a foto do mostruário antes de descer a longa escadaria. Salve no ponto disponível antes de continuar para a prisão.",
       "acoes": [
         "Entre no salão à esquerda, quebre o vidro do mostruário e pegue a foto. No NG+, confira também o Cálice de Obsidiana no salão principal.",
-        "Desça as escadas até o fundo. Na sala dos insetos, pegue a chave e teste permutações de 2, 3 e 9 no teclado, que varia entre partidas.",
+        "Desça a escadaria longa e continue até o poço. Depois de cair, procure a parte quebrável da parede e abra uma passagem a golpes.\nSiga pelo corredor e vire à direita pelas portas até ver uma chave no chão iluminado de vermelho. Ao pegá-la, você fica preso na sala dos insetos.\nPara sair, use os três números limpos no teclado. Se forem 2, 3 e 9, teste 239, 293, 329, 392, 923 e 932 até abrir.",
         "Abra o alçapão com a chave obtida e desça."
       ],
       "conferencia": "Abismo Adentro é registrado na escadaria. O salto subsequente deixa James no refeitório da prisão."
@@ -150,13 +150,13 @@
       "titulo": "Pesos, celas, rifle e forcas",
       "local": "Prisão Toluca · pátio, arsenal e alas de celas",
       "segundos": 4309,
-      "alerta": "Elimine um inimigo com o rifle antes de sair se estiver fazendo James Para Toda Obra. Finalize a coleta antes de confirmar a forca correta.",
+      "alerta": "Faça a coleta e a morte com o rifle antes de equilibrar a balança pela última vez. A prisão fecha o acesso às outras alas quando você obtém a alavanca do patíbulo.",
       "acoes": [
-        "Ao cair no refeitório, examine a mesa à direita. Passe pelo arsenal para pegar os mapas e o memorando do armário. O rifle fica trancado até encontrar a chave.",
-        "Pegue o peso na capela e leve-o à balança do pátio. O ponteiro da balança identifica a próxima porta, na ordem Serpente, Boi, Javali e Pomba.",
-        "Na ala da Serpente, alinhe as chaves do painel da Sala de Testemunhas para sobrecarregar o circuito e acione a alavanca. Pegue o peso mais pesado na cadeira e procure a chave do arsenal na passagem pela E1 rumo à E10.",
-        "Na ala do Boi, explore as celas e vá aos chuveiros para obter o peso pesado. Na do Javali, procure o peso leve no fundo da enfermaria. Na da Pomba, use o controle do porão para abrir F6 e obter o peso mais leve.",
-        "Balanceie a balança para obter a alavanca. No patíbulo, complete os poemas com as metades que correspondem à história e escolha a corda da justificativa menos maliciosa. Os versos podem variar."
+        "Assim que cair no refeitório, vire à direita e examine a mesa de jantar para registrar o primeiro vislumbre da prisão.\nSiga em frente até o arsenal. Pegue o mapa na parede e o aviso ao lado do armário do rifle. Volte a esse armário quando tiver a chave.",
+        "Pegue o peso mais pesado no altar da capela e leve-o à balança no meio do pátio. Deixe o peso pequeno que já estava na balança à esquerda e coloque o da capela à direita.\nQuando o ponteiro indicar a Serpente, volte ao bloco A e atravesse a porta com esse símbolo.",
+        "Na Sala de Testemunhas, acione as chaves do painel até todas ficarem ligadas ao mesmo tempo. Puxe a alavanca e recolha o peso médio na cadeira da câmara de execução.\nAbra caminho quebrando a parede da cela E1. Passe pela E13 para pegar a foto da prateleira e pela abertura da E10 para chegar ao posto de controle. A chave do arsenal está no armário de chaves.\nVolte ao arsenal e pegue o rifle. Na balança, deixe o peso mais pesado e o menor à esquerda e o peso médio à direita para abrir a porta do Boi.",
+        "Atravesse a porta do Boi no bloco A. Pegue a chave do bloco D na gaveta da sala da guarda no fim do bloco C. Na cela D5, recolha a chave improvisada no recipiente laranja. Use-a na C4 e passe pela abertura rumo ao vestiário e aos chuveiros.\nNo fundo dos chuveiros, examine o buraco na parede até tirar o peso pesado. Leve os pesos à balança e deixe só o menor à esquerda para abrir a porta do Javali no bloco B.\nAtravesse a ala administrativa até a sala atrás da enfermaria. Pegue na escrivaninha a chave do andar superior e use-a na escada ao sul do térreo. No terceiro andar, pressione quatro teclas na máquina de escrever da direção e recolha o peso leve na gaveta.\nNa balança, deixe apenas o peso médio à direita para abrir a porta da Pomba. No porão, use o painel para destrancar F6. Pegue o peso no chão e leia o papel na parede antes de sair.",
+        "Antes de equilibrar a balança, salve em outro espaço, confira a coleta da prisão e use o rifle para matar um inimigo se estiver fazendo James Para Toda Obra.\nDivida os pesos entre os pratos até o ponteiro ficar no meio. Pegue a alavanca e encaixe-a no patíbulo.\nCombine as duas metades de cada poema pelo que aconteceu na história. Depois, escolha a corda com o mesmo número do poema que justifica a ação por necessidade ou defesa. Os versos podem mudar. Se cair entre inimigos, volte ao pátio e tente outra corda."
       ],
       "conferencia": "A balança entrega a alavanca após as quatro alas. A corda correta leva ao Labirinto."
     },
@@ -168,8 +168,8 @@
       "alerta": "Pegue a segunda foto na terceira visita ao cubo, quando for possível alinhá-lo ao símbolo riscado. Salve antes de seguir para o confronto na câmara frigorífica.",
       "acoes": [
         "Contra Abstract Daddy, fique em movimento, desvie das investidas e responda quando o inimigo passar. Ao achar o cubo, alinhe a entrada ao símbolo dos triângulos.",
-        "Na área podre, procure as peças do isqueiro para queimar a corda da gaiola. Antes de sair, quebre a parede à direita do caminho oeste da gaiola e examine o laço.",
-        "No retorno, alinhe o símbolo de infinito para a Área Desolada. Na câmara octogonal, suba pela escada VI para a foto e avance até a câmara de Pyramid Head.",
+        "Use a sala da gaiola suspensa como referência. Pela saída oeste, quebre a primeira parede à direita e examine o laço do outro lado.\nPela saída sul, siga até o apartamento e examine o buraco na parede para achar o pavio. Ao sair, entre no cômodo à direita e pegue a chave de ferro na escrivaninha.\nPela saída leste, pegue o combustível na geladeira do apartamento. Volte à porta trancada no início desse caminho, abra-a com a chave de ferro e passe pelo vão até a válvula. Gire-a e volte à banheira para pegar o isqueiro.\nCombine as três peças no inventário e queime a corda da gaiola. Antes de descer pelo buraco, confirme que já examinou o laço.",
+        "Alinhe os símbolos de infinito no cubo e suba a escada à direita para entrar na Área Desolada. No nível alagado, siga pela rota a partir da terceira escada de mão e pegue a chave pequena.\nNa câmara octogonal com insetos, suba a escada VI no lado esquerdo e procure a foto no cômodo seguinte. Volte e quebre a parede da saleta no fundo para prosseguir.\nNa saída da área octogonal, pegue o alicate na caixa elétrica. Volte ao nível alagado e corte os fios no extremo norte do mapa. Confira a foto antes de saltar pelo buraco.",
         "Na terceira visita, alinhe o símbolo riscado e desça para a foto. Volte e alinhe os triângulos invertidos para a área final do cubo. Em cada regresso indicado, visite o quarto de Maria se está preparando o final dela.",
         "Contra Eddie, use as carcaças como cobertura. Ouça de onde vêm os tiros e ataque depois de alcançar uma posição segura."
       ],
@@ -193,15 +193,15 @@
       "titulo": "Caixa de música, funcionários e quarto 312",
       "local": "Hotel Lakeview · jardim, recepção, elevador e terceiro andar",
       "segundos": 5751,
-      "alerta": "Pegue o memorando de Achados e Perdidos na campanha normal. Examine a bandeja da cozinha antes de deixar a área dos funcionários. Preserve um save antes de entrar no 312.",
+      "alerta": "Examine os pães antes de encerrar a busca na área dos funcionários. Pegue o memorando de Achados e Perdidos na campanha normal. Use um espaço separado antes de entrar no 312.",
       "acoes": [
-        "No jardim, examine a câmera na fonte. Pegue o mapa e as chaves na recepção. Quebre a parede do Café Toluca para acessar Achados e Perdidos.",
+        "No jardim, examine a câmera junto à fonte para marcar o vislumbre. Antes de entrar, confira também o banco junto à árvore no caminho da direita se for usar a maçã podre em outro final.\nNa recepção do hotel, pegue o mapa no balcão e as chaves do 312 e da caixa de música no armário de chaves. Na sala de utilidades, procure na escrivaninha a chave da Ala do Nascer do Sol para acessar a Sala de Leitura.\nNo Café Toluca, quebre a parede para entrar em Achados e Perdidos e recolha o memorando da prateleira na campanha normal.",
         "Na Sala de Leitura, reúna os livros. Na estante, coloque Revelations e The One Who Soared em cima, Stalwart to the End e Pride Before the Fall embaixo, da esquerda para a direita.",
-        "No 202, encaixe o fragmento no espelho. Coloque a maçã madura no prato para favorecer Maria. Para a outra rota, confira os efeitos da maçã podre na seção de finais. Recolha a estatueta liberada.",
-        "Na sala secreta da estante, use a lâmpada pintada de vermelho para ler a senha da mala. No Leve, use DARK WISH. Abra a mala para pegar a chave do elevador de funcionários.",
-        "Guarde o equipamento no armário do elevador. Junte as gemas da área, posicione verde no alto à esquerda, vermelha no alto à direita e azul embaixo à esquerda na gerência. Use 7414 no cofre da sala de descanso.",
-        "Examine os pães na cozinha. Recolha a fita e, no porão, use a válvula até chegar ao Venus Tears Bar. Pegue o equipamento de volta na saída da área.",
-        "Coloque Sereia em cima, Cinderela à direita e Branca de Neve à esquerda na caixa de música. Alinhe as trilhas até as portas. No Leve, gire as chaves 7, 2 e 1 vezes. Salve antes do quarto 312."
+        "Acesse o salão pelo vestiário. Pegue a chave do 202 no sofá e a maçã madura na mesinha do fundo. Se pretende experimentar finais diferentes, faça um save separado antes de usar uma maçã.\nNo 202, recolha o fragmento junto à cama. No espelho, gire os pedaços até completar o contorno. Coloque a maçã madura no prato para favorecer Maria ou use a podre na rota alternativa.\nVá ao 201 e pegue a estatueta de Branca de Neve na mesa.",
+        "Pegue o alicate de corte na sala de utilidades do terceiro andar. Use-o no portão do jardim e recolha a lâmpada na estátua do peixe.\nNo segundo andar, vá à varanda do 217 e observe o livro sobre a claraboia rachada. Quando ele cair, volte ao restaurante e abra-o para pegar o abridor de latas. Se o vidro continuar inteiro, atire só no vidro.\nNo 107, confira a entrada e siga para o gazebo do jardim para pegar a chave da lareira. Abra a lareira da sala de conferências para obter a Cinderela.\nA partir da sala de conferências, quebre a parede do 316 e atravesse a varanda para recolher a tinta no 318. Abra a lata com o abridor e combine a tinta com a lâmpada no inventário.\nNa sala secreta atrás da estante, use a lâmpada vermelha no espelho para revelar DARK WISH no Leve. Use a frase na mala sobre a cama e pegue a chave do elevador dos funcionários.",
+        "No segundo andar, destranque o elevador dos funcionários e guarde seus itens no armário ao lado. Desça e pegue o mapa na parede da sala de descanso.\nPegue a gema azul no congelador aberto. Passe pelo duto até a cozinha, examine as bandejas de pão e pegue a gema verde no balcão. A gema vermelha está na saleta da gerência, acessível ao empurrar um móvel na sala de TV.\nNa caixa sobre a mesa da gerência, coloque a gema verde no alto à esquerda, a vermelha no alto à direita e a azul embaixo à esquerda. Digite 7414 no cofre da sala de descanso para receber a fita e a chave do porão.",
+        "Com a chave do porão, abra a escada ao norte da sala de descanso. Pela fenda da sala de manutenção, recolha a válvula sobre a mesa. Use-a para entrar na sala da caldeira e retire a chave do bar presa ao cano vermelho.\nAntes de usar a válvula na cozinha do Venus Tears, confira se já examinou os pães e pegou o bilhete da despensa. A passagem fecha o retorno à ala dos funcionários.\nAtravesse a cozinha e vire à direita para procurar a foto atrás do balcão. Pegue a Sereia em frente à jukebox. Volte ao segundo andar e recupere seu equipamento no armário junto ao elevador.",
+        "No saguão, use a chave ornamental para abrir a caixa de música. Coloque a Sereia em cima, Cinderela à direita e Branca de Neve à esquerda.\nGire os discos até as trilhas ligarem as figuras às portas. Pressione o botão no canto inferior direito. No Leve, gire a primeira chave 7 vezes, a segunda 2 vezes e a terceira 1 vez.\nPegue a chave do corredor do terceiro andar. Salve no saguão em um espaço separado antes de entrar no 312. Veja a fita no quarto quando quiser avançar para o hotel em ruínas."
       ],
       "conferencia": "O relógio mecânico libera a chave do corredor do terceiro andar. Entrar no 312 registra Realmente Especial. Confira É Pão na plataforma."
     },
@@ -212,11 +212,11 @@
       "segundos": 6956,
       "alerta": "Guarde o save das nove marcas vermelhas. A segunda foto do trecho fica após esse save, no começo da passarela final. Pegue-a em cada ramo onde quiser concluir a coleta.",
       "acoes": [
-        "Depois da fita, visite a Sala de Leitura e examine o sofá para o último vislumbre.",
-        "No 302, desloque o carrinho para entrar no banheiro. Pegue a primeira foto deste trecho na pia.",
-        "No gabinete da gerência, acesse a escrivaninha pelo caminho do porão alagado. Pegue o último memorando.",
+        "Depois de assistir à fita, localize o quarto 302. Afaste o carrinho para liberar a entrada do banheiro e pegue a foto na pia.\nFaça isso antes de empurrar o carrinho para o corredor em frente ao 304. Quando o piso ceder, a próxima parte fica no andar de baixo.",
+        "Leve o carrinho até a área em frente ao 304 e desça pelo piso que cede. No segundo andar, volte à Sala de Leitura e examine o sofá para registrar o último vislumbre.\nSe deixou a foto no banheiro do 302, o save anterior ao quarto 312 permite refazer esse trecho.",
+        "Pegue o elevador do segundo andar para o porão. Atravesse a parte alagada e suba para a ala dos funcionários.\nEntre na gerência e pegue o papel queimado na escrivaninha. Confira Arquivista se recolheu todos os memorandos da campanha.",
         "Salve no local com nove quadrados vermelhos. Enfrente a dupla de Pyramid Heads mantendo distância. No pós-luta, use os ovos nas portas e siga o ramo de final desejado.",
-        "Depois do corredor, recolha a foto no início da passarela metálica e só então avance até o chefe."
+        "Depois da conversa no corredor, vá pela passarela de metal e contorne o caminho pela direita em vez de subir a primeira escada.\nPegue a foto antes da escada que desce à água. Confira se completou a coleta antes de prosseguir para a luta final."
       ],
       "conferencia": "Confira os desbloqueios de 68 memorandos, 26 fotos e 26 vislumbres. A vitória contra os dois Pyramid Heads rende Obsoleto."
     },
@@ -242,7 +242,7 @@
       "acoes": [
         "Mate um inimigo com a tábua do primeiro confronto.",
         "Pegue a pistola no apartamento 217 e mate um inimigo com ela.",
-        "Use o cano que James pega durante a travessia com Maria após Jack’s Inn.",
+        "Depois de atravessar o portão de Jack’s Inn e avançar por Katz Street, espere a cena em que James pega o cano para se defender. Ele entra no lugar da tábua.\nNo próximo combate, use o cano até dar o golpe final em um inimigo e marque esse item na lista das cinco armas.",
         "Pegue a escopeta no vestiário feminino do hospital e mate um inimigo com ela.",
         "Abra o armário da prisão com a chave do arsenal e mate um inimigo com o rifle."
       ],
@@ -255,9 +255,9 @@
       "segundos": null,
       "alerta": "Prepare Maria desde Rosewater. Mantenha o save das nove marcas e, se possível, um anterior ao espelho do hotel. O sistema de pontuação pode exigir voltar além do último save.",
       "acoes": [
-        "Para Maria, proteja a acompanhante, procure as conversas opcionais em Jack’s Inn, Baldwin, hospital e Labirinto. Use a maçã madura no espelho. Abra o caminho pelo ovo escarlate e atravesse o corredor antes de a conversa terminar.",
-        "Para Leave, recarregue o save. Examine a carta e a foto de Mary, mantenha James saudável e espere a conversa inteira no corredor antes de enfrentar o último chefe.",
-        "Para In Water, carregue o save, examine a faca de Angela, passe pela porta do ovo enferrujado e ouça a conversa inteira. Mantenha James com pouca vida enquanto prepara esse ramo, curando conforme precisar para vencer o confronto.",
+        "Comece a preparar Maria quando encontrá-la no píer de Rosewater. Proteja-a nos encontros com inimigos e aceite as conversas opcionais na garagem, no quarto 108 de Jack’s Inn e junto à Mansão Baldwin.\nVisite Maria no C5 do Brookhaven durante a busca pelas pulseiras, antes de subir ao telhado. Sempre que voltar ao centro do Labirinto, revisite a sala dela.\nEscolha a maçã madura no espelho do 202. Depois dos dois Pyramid Heads, passe pela porta em que colocou o ovo escarlate e atravesse o corredor até a saída antes que a fala termine.",
+        "Carregue o arquivo das nove marcas vermelhas. No inventário, examine a carta e a foto de Mary e mantenha a vida de James alta.\nColoque os ovos nas portas e passe pela porta do ovo enferrujado. Pare no corredor e espere a fala de Mary terminar antes de sair para enfrentar o chefe.\nConfira o final nos créditos. Se repetir Maria, retome um save anterior ao espelho e reduza as interações opcionais com Maria desde onde for possível.",
+        "Carregue o arquivo das nove marcas. No inventário, examine a faca de Angela. Mantenha James com pouca vida durante esse ramo, curando apenas o necessário para concluir a luta.\nPasse pela porta do ovo enferrujado e espere a fala de Mary terminar antes de deixar o corredor.\nSe o jogo voltar a dar Leave, use um save mais antigo, coloque a maçã podre no espelho do 202 e mantenha a saúde baixa por mais tempo.",
         "Se um final insistir em se repetir, retome um save mais antigo. Para Leave, reduza interações opcionais com Maria e cure com frequência. Para In Water, use a maçã podre e deixe a saúde baixa por mais tempo.",
         "Deixe os créditos terminarem e confira o final no resumo. Preserve o perfil de jogo com os finais anteriores registrados."
       ],
@@ -270,11 +270,11 @@
       "segundos": null,
       "alerta": "Selecione Novo Jogo+ no menu após ver um final. Desligue o rádio no inventário imediatamente ao recebê-lo. Evite matar qualquer inimigo com armas de fogo.",
       "acoes": [
+        "Na primeira travessia do cemitério, siga até o canto nordeste, à beira da água, e procure o livro vermelho diante do túmulo isolado. Faça isso antes de pegar a motosserra no rancho.",
         "Pegue a motosserra nas toras do Rancho Silent Hill logo depois do cemitério.",
         "Para o ramo Stillness, que exige In Water anterior, quebre a janela traseira do carro verde logo depois do túnel de Wiltse Road e pegue a Chave da Tristeza.",
-        "Use a motosserra em combate e passe direto por desvios da coleta. Confira o cronômetro na tela de save e avance antes de atingir dez horas.",
-        "No leste, visite o Pet Center para a primeira parte da chave do cachorro. Quebre a vitrine esquerda da joalheria ao lado para pegar a gema azul e examine-a no terraço dos apartamentos Saul Street junto ao desenho do olho.",
-        "Pegue o livro ritual no túmulo isolado à beira d’água no cemitério antes de deixar a região. Continue com o checklist dos finais extras."
+        "Na casa do primeiro inimigo, desligue o rádio no inventário imediatamente ao recebê-lo e deixe a opção desligada até os créditos.\nMate com a motosserra e siga pelos caminhos obrigatórios entre as paradas dos finais. Confira o tempo na tela de save. Evite gastar dez minutos no lago nessa campanha.",
+        "No leste, visite o Pet Center para a primeira parte da chave do cachorro. Quebre a vitrine esquerda da joalheria ao lado para pegar a gema azul e examine-a no terraço dos apartamentos Saul Street junto ao desenho do olho."
       ],
       "conferencia": "Confira Lenhador no rancho. Silêncio no Rádio, Mais Ágil que a Névoa e Contato Próximo são confirmados ao concluir uma rota que cumpra as condições."
     },
@@ -283,13 +283,13 @@
       "titulo": "Finais de Novo Jogo+",
       "local": "Rosewater, Sociedade Histórica e Hotel Lakeview",
       "segundos": null,
-      "alerta": "Salve após resolver a caixa de música, antes de usar a fita e antes de pegar o livro de Achados e Perdidos. Guarde o save original para alternar Dog, UFO, Rebirth e os dois extras.",
+      "alerta": "Guarde um save antes de pegar o quarto item do ritual para preservar a opção de um final normal. Depois de resolver a caixa de música, salve no saguão antes de ir ao quarto 312. Volte a esse save entre Dog, UFO, Bliss, Rebirth e Stillness.",
       "acoes": [
-        "Dog · Depois de Jack’s Inn, procure o portão com osso perto da primeira casa de Katz Street. Pegue a segunda metade na casinha de cachorro. Combine as duas metades e abra a sala de observação ao lado do 312.",
-        "UFO · Após usar a gema no terraço da Saul Street, examine-a no píer de Rosewater antes de falar com Maria, no desembarque do hotel e dentro do quarto 312. O brilho confirma cada uso.",
-        "Rebirth · Reúna o livro do cemitério, o frasco branco na mesa junto à entrada da Mansão Baldwin e o cálice preto no salão da Sociedade Histórica. Pegue o livro de Achados e Perdidos só neste ramo e derrote o chefe normalmente.",
+        "Depois de atravessar Jack’s Inn, procure um portão com um osso perto da primeira casa de Katz Street. Entre no quintal e pegue a segunda metade da chave na casinha do cachorro.\nCombine as duas metades no inventário. No hotel, use a chave na Sala de Observação ao lado do 312. A abertura dessa porta inicia o final Dog.",
+        "Examine a gema azul no inventário junto ao desenho de olho no terraço dos apartamentos Saul Street. Faça a segunda inspeção no canto nordeste do píer de Rosewater, antes de encontrar Maria.\nFaça a terceira ao desembarcar no cais do Hotel Lakeview. Guarde o save do saguão e use a gema pela última vez dentro do quarto 312 para iniciar UFO.\nEm cada parada, confira o som diferente e o brilho ao examinar a gema.",
+        "Recolha o livro no cemitério, o frasco branco sobre a mesa perto da entrada da Mansão Baldwin e o cálice preto no salão da Sociedade Histórica.\nNo Café Toluca do hotel, quebre a parede e recolha em Achados e Perdidos o último livro do ritual. Para manter a opção de um final normal, mantenha um save de antes dessa coleta.\nVeja a fita no 312 e siga até derrotar o último chefe. Guarde o cartão-postal no cofre se quiser Rebirth.",
         "Bliss, extra · Abra o cofre do Pete’s Bowl-O-Rama com 1887 para obter a chave. Pegue o baú no gazebo do jardim do Brookhaven e combine ambos no inventário. Use o conteúdo no quarto 312 antes da fita.",
-        "Stillness, extra · Com a Chave da Tristeza, abra o cofre da gerência do hotel em ruínas. Gire direita a 3, esquerda a 1, direita a 4. Pegue e examine o cartão-postal e termine a campanha. Para preservar Rebirth, guarde esse cartão para o ramo separado.",
+        "Com a Chave da Tristeza, abra a fechadura do cofre no canto da gerência do hotel em ruínas. Gire à direita até 3, à esquerda até 1 e à direita até 4. Pegue o cartão-postal e termine a campanha. Para preservar Rebirth, deixe o cartão no cofre naquele ramo: a presença dele no inventário dá prioridade a Stillness.",
         "Se faltar um final normal, recarregue o save anterior ao último item ritual e siga sem usar os gatilhos dos finais especiais. Confira os seis finais clássicos no mesmo perfil."
       ],
       "conferencia": "Os finais Dog, UFO e Rebirth completam a meta clássica. Bliss e Stillness são finais opcionais do remake, sem troféu ou conquista próprios."
@@ -301,8 +301,8 @@
       "tipo": "memorandos",
       "itens": [
         "Floricultura · Depois do mapa, entre na loja e confira o papel sobre a mesa.",
-        "Martin Street · Pegue a caixa de fósforos no chão, ao lado do corpo.",
-        "Martin Street · Procure o papel alguns passos ao norte do corpo.",
+        "Martin Street · Ao sair da casa do primeiro combate, continue pelo trajeto principal até o corpo estendido no asfalto. Pegue a caixa de fósforos no chão ao lado dele.",
+        "Martin Street · A partir do corpo junto à caixa de fósforos, ande alguns passos para o norte pelo asfalto. Pegue o segundo papel no chão.",
         "Big Jay’s · Pegue o papel sobre uma das mesas do restaurante.",
         "Groovy Music · Examine o bilhete junto ao balcão.",
         "Katz Street · Recolha o folheto do Texan Cafe no chão próximo da entrada de Wood Side.",
@@ -324,7 +324,7 @@
       "etapa": "vale-leste",
       "tipo": "fotos",
       "itens": [
-        "Katz Street · Procure junto à entrada de Wood Side, no lado esquerdo.",
+        "Katz Street · De frente para a entrada de Wood Side, olhe atrás da cerca à esquerda. A foto está no chão entre o poste e o barril azul, perto dos sacos de lixo.",
         "Neely Street · Quebre a vitrine à direita da The Dance Company para alcançar a foto."
       ]
     },
@@ -367,7 +367,7 @@
       "etapa": "blue-creek",
       "tipo": "fotos",
       "itens": [
-        "Escadaria do térreo · Procure no chão atrás da escada.",
+        "Escadaria do térreo · Depois da cena no 109, procure no chão junto ao barril da escada do térreo.",
         "Apartamento 212 · Após obter o ponteiro dos segundos, confira o chão do quarto."
       ]
     },
@@ -376,7 +376,7 @@
       "tipo": "vislumbres",
       "itens": [
         "Apartamento 110 · Após descer pelo buraco, examine o móvel de TV quebrado.",
-        "Escadaria · Depois de acertar o relógio, examine o corpo antes de passar pela porta S."
+        "Escada da porta S · Acerte os três ponteiros no apartamento 212 e desça à escadaria do térreo. Examine o corpo que aparece nesse caminho antes do confronto."
       ]
     },
     {
@@ -604,7 +604,7 @@
       "tipo": "fotos",
       "itens": [
         "Quarto 302 · Afaste o carrinho e procure na pia do banheiro.",
-        "Passarela para o último chefe · Procure logo no início da estrutura metálica."
+        "Passarela metálica · Ao sair do corredor da fala de Mary, deixe a primeira escada de subida de lado e contorne a passarela pela direita. A foto fica antes da escada que desce à água."
       ]
     },
     {

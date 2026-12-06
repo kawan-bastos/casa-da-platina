@@ -120,6 +120,7 @@ function Aplicativo() {
   const guiaDoPiloto = paginaPiloto && !mostrarPacoteDoPiloto;
   const pacoteDaSecao = pacoteDaPagina ?? (mostrarPacoteDoPiloto ? pacoteDoPiloto : undefined);
   const abriuSecao = (paginaPiloto && conquistaSelecionada !== null)
+    || (paginaSilentHill && (destino?.secao === 'guia' || (destino?.secao === 'conquistas' && Boolean(destino.conquista))))
     || Boolean(destino && (destino.secao === 'mapa' ? pacoteDaSecao?.mapas?.length : pacoteDaSecao?.guia || guiaDoPiloto
       || (paginaSilentHill && ['roteiro', 'checklists'].includes(destino.secao))));
 

@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState, type Ref } from 'react';
 import { caminhoDasConquistasSteam } from './conquistas-steam';
-import { resumirProgressoDoGuia, type EstadoCatalogo } from './dados-do-inicio';
+import { jogosLocaisReais, resumirGuiasPorJogo, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha } from './destinos-do-inicio';
+import { capaDoSilentHill, guiaPublicadoDoSilentHill } from './guia-do-silent-hill';
 import { guiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
@@ -9,7 +10,7 @@ import { CapaDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
 import type { Guia, Pacote } from './pacotes';
 import { atualizarProgresso, type AlteracaoProgresso } from './progresso';
-import { SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { SituacaoDaPlatinaSteam, usePlatinasSteam } from './rastreamento-steam';
 import { PainelDeRetomada } from './retomada-da-platina';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './meu-progresso.css';
@@ -33,11 +34,11 @@ const filtros: { valor: Filtro; rotulo: string }[] = [
 
 export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPiloto, jogos }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
-  const fichas = useMemo(() => [guiaPublicado, ...[...pacotes].sort((primeiro, segundo) =>
+  const fichas = useMemo(() => [guiaPublicado, guiaPublicadoDoSilentHill, ...jogosLocaisReais(pacotes).sort((primeiro, segundo) =>
     ordem.compare(primeiro.jogo.titulo, segundo.jogo.titulo))], [pacotes]);
   const guias = useMemo(() => fichas.filter((pacote): pacote is PacoteComGuia => Boolean(pacote.guia)), [fichas]);
   const { estado, recarregar, registrarAlteracaoConfirmada } = useProgressoDosGuias(guias);
-  const rastreamento = useRastreamentoSteam();
+  const platinasSteam = usePlatinasSteam();
   const [filtro, definirFiltro] = useState<Filtro>('em-andamento');
   const [guiaEmEdicao, definirGuiaEmEdicao] = useState<string>();
   const [platinaSelecionada, definirPlatinaSelecionada] = useState<string>();
@@ -45,9 +46,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
   const [erroAoSalvar, definirErroAoSalvar] = useState<string | null>(null);
   const gravacaoEmAndamento = useRef(false);
   const tituloRoteiros = useRef<HTMLHeadingElement>(null);
-  const resumos = estado?.tipo === 'pronto' ? guias.map((pacote, indice) => ({
-    pacote, ...resumirProgressoDoGuia(pacote.guia, estado.progressos[indice]),
-  })) : [];
+  const resumos = estado?.tipo === 'pronto' ? resumirGuiasPorJogo(guias, estado.progressos, platinasSteam) : [];
   const emAndamento = resumos.filter(({ situacao }) => situacao === 'em-andamento');
   const concluidos = resumos.filter(({ situacao }) => situacao === 'concluido');
   const retomada = emAndamento.find(({ pacote }) => pacote.jogo.identificador === platinaSelecionada) ?? emAndamento[0];
@@ -56,14 +55,8 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
   const itensDaEtapa = destaque?.pacote.guia.listas
     .filter(({ identificador }) => etapa?.listas.includes(identificador)).flatMap(({ itens }) => itens) ?? [];
   const conquistaDosGuias = resumos.reduce((total, resumo) => total + resumo.conquistasMarcadas, 0);
-  const eGuiaDaPlatinaSteam = (pacote: Pacote) => rastreamento.ativo && pacote === guiaPublicado;
-  const progressoSteam = rastreamento.progresso;
-  const platinaSteamConcluida = Boolean(progressoSteam && progressoSteam.marcados === progressoSteam.total);
-  const mostrarPlatinaSteam = rastreamento.ativo && platinaSteamConcluida === (filtro === 'concluido');
-  const totalEmAndamento = emAndamento.filter(({ pacote }) => !eGuiaDaPlatinaSteam(pacote)).length
-    + Number(rastreamento.ativo && !platinaSteamConcluida);
-  const lista = (filtro === 'concluido' ? concluidos : emAndamento.filter((resumo) => resumo !== retomada))
-    .filter(({ pacote }) => !eGuiaDaPlatinaSteam(pacote));
+  const totalEmAndamento = emAndamento.length;
+  const lista = filtro === 'concluido' ? concluidos : emAndamento.filter((resumo) => resumo !== retomada || resumo.steam?.ativa);
   const carregando = !estado || catalogo.estado === 'carregando';
   const dadosDoResumo = !carregando && estado?.tipo === 'pronto';
 
@@ -119,41 +112,30 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                     <button key={valor} type="button" aria-pressed={filtro === valor} onClick={() => definirFiltro(valor)}>{rotulo}</button>
                   ))}
                 </div>
-                {lista.length || mostrarPlatinaSteam ? (
+                {lista.length ? (
                   <ul className="lista-meus-roteiros">
-                    {mostrarPlatinaSteam && (
-                      <li className="platina-steam-no-progresso">
-                        <a href={caminhoDasConquistasSteam({ origem: 'progresso' })}>
-                          <CapaDoJogoOnline classe="imagem-meus-roteiros" identificador={jogoDoPiloto?.id_capa}
-                            incluida={imagensIncluidasDoWitcher.capa} />
-                          <div>
-                            <h3>{guiaPublicado.jogo.titulo}</h3>
-                            <p>{progressoSteam
-                              ? `${progressoSteam.marcados} de ${progressoSteam.total} conquistas desbloqueadas`
-                              : 'Aguardando progresso da Steam'}</p>
-                            {progressoSteam && <BarraDoInicio progresso={progressoSteam} rotulo="Progresso das conquistas Steam" />}
-                          </div>
-                          <Icone nome="avancar" />
-                        </a>
-                        <SituacaoDaPlatinaSteam />
-                      </li>
-                    )}
-                    {lista.map(({ pacote, etapa: etapaSalva, objetivos, situacao }) => {
+                    {lista.map(({ pacote, etapa: etapaSalva, objetivos, situacao, steam }) => {
                       const capa = classeDaCapa(pacote.jogo.identificador);
+                      const capaIncluida = pacote === guiaPublicado ? imagensIncluidasDoWitcher.capa
+                        : pacote === guiaPublicadoDoSilentHill ? capaDoSilentHill : undefined;
+                      const destino = steam?.ativa && pacote === guiaPublicado ? caminhoDasConquistasSteam({ origem: 'progresso' })
+                        : caminhoDaFicha(pacote.jogo, { secao: steam?.ativa ? 'conquistas' : 'roteiro' }, 'progresso');
                       return (
-                        <li key={pacote.jogo.identificador}>
-                          <a href={caminhoDaFicha(pacote.jogo, { secao: 'roteiro' }, 'progresso')}>
-                            {pacote === guiaPublicado ? <CapaDoJogoOnline classe="imagem-meus-roteiros" identificador={jogoDoPiloto?.id_capa}
-                              incluida={imagensIncluidasDoWitcher.capa} />
+                        <li key={pacote.jogo.identificador} className={steam?.ativa ? 'platina-steam-no-progresso' : undefined}>
+                          <a href={destino}>
+                            {capaIncluida ? <CapaDoJogoOnline classe="imagem-meus-roteiros"
+                              identificador={pacote === guiaPublicado ? jogoDoPiloto?.id_capa : undefined} incluida={capaIncluida} />
                               : capa && <span className={`imagem-meus-roteiros ${capa}`} aria-hidden="true" />}
                             <div>
                               <h3>{pacote.jogo.titulo}</h3>
-                              <p>{situacao === 'concluido' ? (pacote === guiaPublicado ? 'Roteiro Steam concluído' : 'Guia concluído')
+                              <p>{steam?.ativa ? steam.progresso ? `${steam.progresso.marcados} de ${steam.progresso.total} conquistas desbloqueadas`
+                                : 'Aguardando progresso da Steam' : situacao === 'concluido' ? (pacote === guiaPublicado ? 'Roteiro Steam concluído' : 'Guia concluído')
                                 : etapaSalva?.titulo ?? pacote.guia.etapas[0]?.titulo}</p>
                               <BarraDoInicio progresso={objetivos} rotulo={`Progresso de ${pacote.jogo.titulo}`} />
                             </div>
                             <Icone nome="avancar" />
                           </a>
+                          {steam?.ativa && <SituacaoDaPlatinaSteam idAplicativo={pacote.jogo.id_aplicativo_steam} />}
                         </li>
                       );
                     })}

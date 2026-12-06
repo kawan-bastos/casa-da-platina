@@ -17,10 +17,11 @@ use instalacao::{detectar_instalacao, ler_arquivo, pasta_da_steam, ContaSteam, I
 
 pub(crate) use cache::identificador_de_conquista_valido;
 
-const ID_APLICATIVO: u32 = 292030;
+pub const ID_APLICATIVO: u32 = 292030;
+pub const ID_SILENT_HILL: u32 = 2124490;
 
 pub fn ler_definicoes_locais(id_aplicativo: u32) -> Option<Vec<DefinicaoConquistaSteam>> {
-    if id_aplicativo != ID_APLICATIVO {
+    if !matches!(id_aplicativo, ID_APLICATIVO | ID_SILENT_HILL) {
         return None;
     }
     let pasta = detectar_instalacao(None)?.pasta;
@@ -30,6 +31,7 @@ pub fn ler_definicoes_locais(id_aplicativo: u32) -> Option<Vec<DefinicaoConquist
     let bytes = ler_arquivo(&caminho, 4 * 1024 * 1024).ok()?;
     Some(Esquema::ler(&bytes, id_aplicativo)?.definicoes())
 }
+
 const ERRO_DADOS: &str = "Não foi possível acessar o rastreamento Steam neste dispositivo.";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -85,10 +87,10 @@ struct ArquivosDoJogo {
 }
 
 impl ArquivosDoJogo {
-    fn ler(pasta: &Path, conta: u32) -> Self {
+    fn ler_aplicativo(pasta: &Path, conta: u32, id_aplicativo: u32) -> Self {
         let pasta = pasta.join("appcache/stats");
-        let esquema = pasta.join(format!("UserGameStatsSchema_{ID_APLICATIVO}.bin"));
-        let jogador = pasta.join(format!("UserGameStats_{conta}_{ID_APLICATIVO}.bin"));
+        let esquema = pasta.join(format!("UserGameStatsSchema_{id_aplicativo}.bin"));
+        let jogador = pasta.join(format!("UserGameStats_{conta}_{id_aplicativo}.bin"));
         Self {
             esquema: ler_arquivo(&esquema, 4 * 1024 * 1024).map_err(|erro| erro.kind()),
             jogador: ler_arquivo(&jogador, 512 * 1024).map_err(|erro| erro.kind()),
@@ -97,6 +99,7 @@ impl ArquivosDoJogo {
 }
 
 pub struct RastreadorSteam {
+    id_aplicativo: u32,
     conexao: Connection,
     configuracao: Option<Configuracao>,
     estado: EstadoDoRastreamento,
@@ -107,10 +110,14 @@ pub struct RastreadorSteam {
 
 impl RastreadorSteam {
     pub fn abrir(pasta_dados: &Path) -> Result<Self, String> {
+        Self::abrir_para(pasta_dados, ID_APLICATIVO)
+    }
+
+    pub fn abrir_para(pasta_dados: &Path, id_aplicativo: u32) -> Result<Self, String> {
         let conexao = abrir_conexao(pasta_dados)?;
         let configuracao = conexao.query_row(
             "SELECT pasta_steam, conta_escolhida FROM jogos_rastreados_steam WHERE id_aplicativo = ?1",
-            [ID_APLICATIVO],
+            [id_aplicativo],
             |linha| Ok(Configuracao {
                 pasta_steam: linha.get::<_, Option<String>>(0)?.map(PathBuf::from),
                 conta_escolhida: linha.get(1)?,
@@ -122,6 +129,7 @@ impl RastreadorSteam {
             SituacaoDoRastreamento::Inativo
         };
         Ok(Self {
+            id_aplicativo,
             conexao,
             configuracao,
             estado: EstadoDoRastreamento::inicial(situacao),
@@ -146,7 +154,7 @@ impl RastreadorSteam {
         self.conexao
             .execute(
                 "DELETE FROM jogos_rastreados_steam WHERE id_aplicativo = ?1",
-                [ID_APLICATIVO],
+                [self.id_aplicativo],
             )
             .map_err(|_| ERRO_DADOS)?;
         self.configuracao = None;
@@ -198,7 +206,7 @@ impl RastreadorSteam {
              VALUES (?1, ?2, ?3) ON CONFLICT (id_aplicativo) DO UPDATE SET
              pasta_steam = excluded.pasta_steam, conta_escolhida = excluded.conta_escolhida",
                 params![
-                    ID_APLICATIVO,
+                    self.id_aplicativo,
                     configuracao
                         .pasta_steam
                         .as_ref()
@@ -282,13 +290,13 @@ impl RastreadorSteam {
         let identificador = conta.identificador;
         self.estado.conta = Some(conta);
         self.estado.opcoes_de_conta = opcoes_de_conta;
-        let arquivos = ArquivosDoJogo::ler(&instalacao.pasta, identificador);
+        let arquivos = ArquivosDoJogo::ler_aplicativo(&instalacao.pasta, identificador, self.id_aplicativo);
         if self.ultimos_arquivos.as_ref() == Some(&arquivos) {
             return Ok(());
         }
         // Releitura de arquivos alterados para evitar aceitar uma geração intermediária do cache.
         thread::sleep(Duration::from_millis(80));
-        if arquivos != ArquivosDoJogo::ler(&instalacao.pasta, identificador) {
+        if arquivos != ArquivosDoJogo::ler_aplicativo(&instalacao.pasta, identificador, self.id_aplicativo) {
             self.ultimos_arquivos = None;
             self.estado.situacao = SituacaoDoRastreamento::CacheIndisponivel;
             return Ok(());
@@ -305,7 +313,7 @@ impl RastreadorSteam {
             .esquema
             .as_deref()
             .ok()
-            .and_then(|bytes| Esquema::ler(bytes, ID_APLICATIVO));
+            .and_then(|bytes| Esquema::ler(bytes, self.id_aplicativo));
         let Some(esquema) = esquema else {
             self.estado.situacao = if arquivos.esquema == Err(ErrorKind::NotFound) {
                 AguardandoCache
@@ -352,7 +360,7 @@ impl RastreadorSteam {
     fn ler_confirmados(&self, conta: u32) -> Result<Option<DadosConfirmados>, String> {
         let dados: Option<String> = self.conexao.query_row(
             "SELECT dados FROM conquistas_confirmadas_steam WHERE id_aplicativo = ?1 AND id_conta = ?2",
-            params![ID_APLICATIVO, conta],
+            params![self.id_aplicativo, conta],
             |linha| linha.get(0),
         ).optional().map_err(|_| ERRO_DADOS)?;
         Ok(dados.and_then(|dados| serde_json::from_str(&dados).ok()))
@@ -363,7 +371,7 @@ impl RastreadorSteam {
         self.conexao.execute(
             "INSERT INTO conquistas_confirmadas_steam (id_aplicativo, id_conta, dados) VALUES (?1, ?2, ?3)
              ON CONFLICT (id_aplicativo, id_conta) DO UPDATE SET dados = excluded.dados",
-            params![ID_APLICATIVO, conta, dados],
+            params![self.id_aplicativo, conta, dados],
         ).map_err(|_| ERRO_DADOS)?;
         Ok(())
     }
@@ -470,6 +478,26 @@ mod testes {
                 .situacao,
             SituacaoDoRastreamento::Inativo
         );
+    }
+
+    #[test]
+    fn cadastros_e_cache_isolados_por_jogo_ao_reabrir() {
+        let dados = tempfile::tempdir().unwrap();
+        let mut witcher = RastreadorSteam::abrir(dados.path()).unwrap();
+        let mut silent_hill = RastreadorSteam::abrir_para(dados.path(), ID_SILENT_HILL).unwrap();
+        witcher.iniciar().unwrap();
+        silent_hill.iniciar().unwrap();
+        let confirmado = DadosConfirmados {
+            definicoes: vec![],
+            desbloqueios: [("EXEMPLO".into(), Some(1))].into(),
+        };
+        silent_hill.salvar_confirmados(1, &confirmado).unwrap();
+        assert!(witcher.ler_confirmados(1).unwrap().is_none());
+        assert!(silent_hill.ler_confirmados(2).unwrap().is_none());
+        witcher.desistir().unwrap();
+        let reaberto = RastreadorSteam::abrir_para(dados.path(), ID_SILENT_HILL).unwrap();
+        assert_eq!(reaberto.estado().situacao, SituacaoDoRastreamento::Procurando);
+        assert_eq!(reaberto.ler_confirmados(1).unwrap().unwrap().desbloqueios, confirmado.desbloqueios);
     }
 
     #[test]

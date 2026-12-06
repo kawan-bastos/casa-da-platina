@@ -4,7 +4,7 @@ import type { QualidadeDasCapas } from './preferencias-de-desempenho';
 import { normalizarTextoDeBusca } from './busca';
 import { buscarNoCatalogoIncluido } from './catalogo-incluido';
 import { caminhoDoPiloto, guiaPublicado, slugDoPiloto } from './guia-publicado';
-import { caminhoDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
+import { caminhoDoSilentHill, idSteamDoSilentHill, slugDoSilentHill } from './guia-do-silent-hill';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import type { Pacote } from './pacotes';
 
@@ -33,7 +33,8 @@ const rotaAntigaDoJogoOnline = '#/catalogo/igdb/';
 
 export function caminhoDoJogoOnline(jogo: JogoOnline | number) {
   if (typeof jogo === 'number') return `${rotaDoJogoOnline}${jogo}`;
-  if (jogo.id_aplicativo_steam === idSteamDoSilentHill) return caminhoDoSilentHill;
+  if (jogo.id_aplicativo_steam === idSteamDoSilentHill || jogo.slug === slugDoSilentHill
+    || jogo.slug === 'silent-hill-2-deluxe-edition') return caminhoDoSilentHill;
   return temConquistasSteam(jogo) ? caminhoDoPiloto : `${rotaDoJogoOnline}${jogo.identificador}`;
 }
 

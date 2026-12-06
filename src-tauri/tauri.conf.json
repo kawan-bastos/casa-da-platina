@@ -20,7 +20,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; img-src 'self' blob: https://shared.fastly.steamstatic.com/community_assets/images/apps/292030/ https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/ https://gmedia.playstation.com/is/image/SIEPDC/ https://wicher3-1.up.seesaa.net/image/2016-02-11_00007.jpg https://cdn.mos.cms.futurecdn.net/DyEgjihUZNbqx3XAbRUzSd.jpg https://static1.millenium.org/articles/9/19/52/19/%40/1453539-zoltan-chivay-article_m-1.jpg; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'"
+      "csp": "default-src 'self'; img-src 'self' blob: https://shared.fastly.steamstatic.com/community_assets/images/apps/292030/ https://shared.fastly.steamstatic.com/community_assets/images/apps/2124490/ https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/ https://gmedia.playstation.com/is/image/SIEPDC/ https://wicher3-1.up.seesaa.net/image/2016-02-11_00007.jpg https://cdn.mos.cms.futurecdn.net/DyEgjihUZNbqx3XAbRUzSd.jpg https://static1.millenium.org/articles/9/19/52/19/%40/1453539-zoltan-chivay-article_m-1.jpg https://m.exophase.com/psn/awards/; connect-src 'self' ipc: http://ipc.localhost; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'"
     }
   },
   "plugins": {

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type Ref, type RefObject } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
-import { buscarNoCatalogoIncluido } from './catalogo-incluido';
+import { buscarNoCatalogoIncluido, combinarComOIncluido, jogosNaColecaoEditorial } from './catalogo-incluido';
+import { jogosLocaisReais } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaColecaoDoCatalogo, caminhoDoCatalogo, caminhoDoJogo, type ColecaoDoCatalogo } from './destinos-do-inicio';
 import { plataformasDoFiltro, validarPlataformaDoCatalogo } from './filtros-de-navegacao';
@@ -37,9 +38,9 @@ type PropriedadesDaBusca = {
 };
 
 const secoesDoCatalogo = [
-  { colecao: 'novos', titulo: 'Jogos novos', aviso: 'Datas de lançamento por plataforma ainda indisponíveis.' },
-  { colecao: 'atualizados', titulo: 'Recém-atualizados', aviso: 'Histórico de atualizações ainda indisponível nesta coleção.' },
-  { colecao: 'remakes', titulo: 'Remakes', aviso: 'Classificação de remakes ainda indisponível.' },
+  { colecao: 'novos', titulo: 'Jogos novos' },
+  { colecao: 'atualizados', titulo: 'Recém-atualizados' },
+  { colecao: 'remakes', titulo: 'Remakes' },
   { colecao: 'descobrir', titulo: 'Jogos para descobrir' },
 ] as const;
 
@@ -92,14 +93,14 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   rolagemAutomatica, qualidadeDasCapas }: PropriedadesDaBusca) {
   const resultados = useRef<HTMLUListElement>(null);
   const novoCartao = useRef<number | null>(null);
-  const { jogos, primeiraPagina, carregando, conectado, erro, temMais, tentarNovamente, carregarMais,
+  const { jogos: jogosOnline, primeiraPagina, carregando, conectado, erro, temMais, tentarNovamente, carregarMais,
     usandoIncluido, consultaOnlineDesativada } = lista;
   const secaoAberta = secoesDoCatalogo.find((secao) => secao.colecao === colecao);
-  const avisoDaColecao = secaoAberta && 'aviso' in secaoAberta ? secaoAberta.aviso : undefined;
   const mostrarTodos = colecao === 'todos' || (!colecao && Boolean(termoAplicado || plataforma));
   const mostrarDescoberta = !colecao && !mostrarTodos;
   const mostrarDisponiveisNoDispositivo = mostrarTodos || (mostrarDescoberta && (!conectado || erro != null));
-  const jogosParaDescobrir = primeiraPagina.filter(temConquistasSteam);
+  const jogos = combinarComOIncluido(jogosOnline, buscarNoCatalogoIncluido(termoAplicado, plataforma));
+  const jogosParaDescobrir = combinarComOIncluido(primeiraPagina.filter(temConquistasSteam), jogosNaColecaoEditorial('descobrir'));
   const fileira = useRolagemDaFileira(mostrarDescoberta ? jogosParaDescobrir.length : 0, rolagemAutomatica);
   const termoNormalizado = normalizarTextoDeBusca(termoAplicado);
   const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
@@ -107,7 +108,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
   const mostrarGuiaLocal = (!plataforma || plataforma === 6) && !jogos.some(temConquistasSteam)
     && normalizarTextoDeBusca(guiaPublicado.jogo.titulo).includes(termoNormalizado);
-  const instaladosSemDuplicar = pacotes.filter((pacote) => (
+  const instaladosSemDuplicar = jogosLocaisReais(pacotes).filter((pacote) => (
     normalizarTextoDeBusca(pacote.jogo.titulo).includes(termoNormalizado)
       && (!filtroLocal || pacote.jogo.plataformas.some((nome) => filtroLocal.test(
         normalizarTextoDeBusca(nome).replace(/[^a-z0-9]+/g, ' ').trim(),
@@ -130,7 +131,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   function buscar(termo: string, plataformaEscolhida: number | null) {
     novoCartao.current = null;
     aoBuscar(termo, plataformaEscolhida);
-    if (avisoDaColecao) window.location.hash = caminhoDaColecaoDoCatalogo('todos');
+    if (secaoAberta) window.location.hash = caminhoDaColecaoDoCatalogo('todos');
   }
 
   const estadoDaLista = usandoIncluido
@@ -175,7 +176,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
           <Icone nome="chevron" /> Explorar catálogo
         </a>
       )}
-      {!avisoDaColecao && (estadoDaLista || (conectado && erro != null)) && (
+      {!secaoAberta && (estadoDaLista || (conectado && erro != null)) && (
         <div className="situacao-catalogo-online">
           {estadoDaLista && <p role="status">{estadoDaLista}</p>}
           {conectado && usandoIncluido && !consultaOnlineDesativada && (
@@ -205,9 +206,11 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
                     aria-label={`Ver todos: ${secao.titulo}`}>Ver todos <Icone nome="avancar" /></a>
                 )}
               </header>
-              {'aviso' in secao ? <p className="aviso-da-colecao-catalogo">{secao.aviso}</p>
-                : <ListaDoCatalogo jogos={jogosParaDescobrir} colecao={secaoAberta?.colecao} qualidadeDasCapas={qualidadeDasCapas}
-                    fileira={mostrarDescoberta ? fileira : undefined} />}
+              {secao.colecao === 'descobrir' ? <ListaDoCatalogo jogos={jogosParaDescobrir} colecao={secao.colecao}
+                qualidadeDasCapas={qualidadeDasCapas} fileira={mostrarDescoberta ? fileira : undefined} />
+                : jogosNaColecaoEditorial(secao.colecao).length ? <ListaDoCatalogo jogos={jogosNaColecaoEditorial(secao.colecao)}
+                  colecao={secao.colecao} qualidadeDasCapas={qualidadeDasCapas} />
+                  : <p className="aviso-da-colecao-catalogo">Nenhum jogo nesta coleção por enquanto.</p>}
             </section>
           ))}
           {mostrarDescoberta && (

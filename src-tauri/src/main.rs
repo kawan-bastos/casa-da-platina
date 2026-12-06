@@ -7,6 +7,8 @@ mod catalogo_online;
 mod comandos_de_backup;
 mod comandos_de_rastreamento_steam;
 mod inicializacao_windows;
+#[cfg(windows)]
+mod player_do_guia;
 
 use std::path::Path;
 
@@ -308,6 +310,10 @@ fn main() {
         .setup(|aplicativo| {
             let pasta = aplicativo.path().app_local_data_dir()?;
             comandos_de_rastreamento_steam::preparar(aplicativo.handle(), &pasta);
+            #[cfg(windows)]
+            if let Some(janela) = aplicativo.get_webview_window("principal") {
+                player_do_guia::preparar(&janela);
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

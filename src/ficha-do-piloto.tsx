@@ -4,7 +4,7 @@ import { caminhoDasConquistasSteam, ConquistasSteam, type useDefinicoesSteam } f
 import type { ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
-import { AbasDaFicha } from './estrutura-da-ficha';
+import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import { focarAoReabrirGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import {
   etapaDaCartaDeZoltan, guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia,
@@ -12,7 +12,7 @@ import {
 } from './guia-do-witcher';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
-import { fonteDasImagensDoWitcher } from './imagens-do-witcher';
+import { fonteDasImagensDoWitcher, imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone, TrofeuDaCasa } from './inicio';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import { AcaoDaPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
@@ -108,13 +108,10 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   return (
     <>
       <div className={`ficha-piloto${secao === 'geral' ? ' ficha-piloto-com-historico' : mostraGuiaPublicado ? ' ficha-piloto-com-guia' : ''}`}>
-        {mostraGuiaPublicado ? <header className="topo-ficha-do-guia">
-          <div>
-            <h1 ref={titulo} tabIndex={-1}>The Witcher 3: Wild Hunt</h1>
-            <p className="contexto-destaque-de-jogo">{plataformasDaFicha}</p>
-          </div>
+        {mostraGuiaPublicado ? <TopoDaFichaDoGuia titulo={guiaPublicado.jogo.titulo} tituloRef={titulo}
+          plataformas={plataformasDaFicha} arte={imagensIncluidasDoWitcher.destaque}>
           {mostraSteam && <AcaoDaPlatinaSteam />}
-        </header> : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha"
+        </TopoDaFichaDoGuia> : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha"
           contexto={plataformasDaFicha}>
           {mostraSteam && <AcaoDaPlatinaSteam />}
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}

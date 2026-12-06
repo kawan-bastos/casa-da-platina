@@ -14,6 +14,22 @@ export type ObjetivoPendente = {
 };
 
 export type ProgressoMedido = { marcados: number; total: number };
+export type PlatinaSteamAtiva = { ativa: boolean; progresso?: ProgressoMedido };
+
+const pacotesDeDemonstracao = new Set([
+  'casa-da-platina-arquipelago-do-ambar',
+  'casa-da-platina-estacao-dos-ventos',
+  'casa-da-platina-farol-da-neblina',
+  'casa-da-platina-metro-da-aurora',
+]);
+
+export function jogosLocaisReais(pacotes: readonly Pacote[]) {
+  return pacotes.filter(({ manifesto }) => !pacotesDeDemonstracao.has(manifesto.identificador));
+}
+
+function chaveDoJogo({ jogo }: Pacote) {
+  return jogo.id_aplicativo_steam ?? jogo.identificador;
+}
 
 export function percentualDoProgresso({ marcados, total }: ProgressoMedido) {
   return total > 0 ? Math.floor(marcados * 100 / total) : null;
@@ -30,23 +46,43 @@ export function resumirProgressoDoGuia(guia: Guia, progresso: ProgressoDoJogo) {
   const iniciado = Boolean(etapa) || conquistasMarcadas > 0 || itensMarcados > 0;
   const temObjetivo = guia.conquistas.length > 0 || itens.length > 0;
   const terminou = temObjetivo && conquistasPendentes.length === 0 && itensMarcados === itens.length;
-  const situacao = terminou ? 'concluido' : iniciado ? 'em-andamento' : 'nao-iniciado';
+  const situacao: 'concluido' | 'em-andamento' | 'nao-iniciado' = terminou ? 'concluido' : iniciado ? 'em-andamento' : 'nao-iniciado';
   const objetivos = { marcados: conquistasMarcadas + itensMarcados, total: guia.conquistas.length + itens.length };
   return { etapa, situacao, conquistasPendentes, conquistasMarcadas, itensSalvos, objetivos };
 }
 
-export function resumirJornadas(guias: Pacote[], progressos: ProgressoDoJogo[]) {
+export function resumirGuiasPorJogo<ComGuia extends Pacote>(guias: readonly ComGuia[], progressos: readonly ProgressoDoJogo[],
+  platinasSteam: ReadonlyMap<number, PlatinaSteamAtiva>) {
+  const porJogo = new Map<string | number, ReturnType<typeof resumirProgressoDoGuia> & { pacote: ComGuia; steam?: PlatinaSteamAtiva }>();
+  for (const [indice, pacote] of guias.entries()) {
+    const progresso = progressos[indice];
+    if (!pacote.guia || !progresso) continue;
+    const resumo = resumirProgressoDoGuia(pacote.guia, progresso);
+    const chave = chaveDoJogo(pacote);
+    const steam = typeof chave === 'number' ? platinasSteam.get(chave) : undefined;
+    let situacao = resumo.situacao;
+    if (steam?.ativa) {
+      situacao = steam.progresso && steam.progresso.total > 0 && steam.progresso.marcados === steam.progresso.total
+        ? 'concluido' : 'em-andamento';
+    } else if (steam && situacao === 'em-andamento') {
+      situacao = 'nao-iniciado';
+    }
+    const jornada = { ...resumo, pacote, situacao, objetivos: steam?.progresso ?? resumo.objetivos, steam };
+    const anterior = porJogo.get(chave);
+    const prioridade = { 'nao-iniciado': 0, 'em-andamento': 1, concluido: 2 };
+    if (!anterior || prioridade[situacao] > prioridade[anterior.situacao]) porJogo.set(chave, jornada);
+  }
+  return [...porJogo.values()];
+}
+
+export function resumirJornadas(guias: Pacote[], progressos: ProgressoDoJogo[], platinasSteam = new Map<number, PlatinaSteamAtiva>()) {
   let guiasConcluidos = 0;
   const emAndamento = [];
   const pendentes: ObjetivoPendente[] = [];
   const porJogo = new Map<string, ProgressoMedido>();
 
-  for (const [indice, pacote] of guias.entries()) {
-    const progresso = progressos[indice];
-    const guia = pacote.guia;
-    if (!guia || !progresso) continue;
-
-    const { etapa, situacao, conquistasPendentes, itensSalvos, objetivos } = resumirProgressoDoGuia(guia, progresso);
+  for (const { pacote, etapa, situacao, conquistasPendentes, itensSalvos, objetivos } of resumirGuiasPorJogo(guias, progressos, platinasSteam)) {
+    const guia = pacote.guia!;
     porJogo.set(pacote.jogo.identificador, objetivos);
     if (situacao === 'concluido') guiasConcluidos += 1;
     if (situacao !== 'em-andamento') continue;

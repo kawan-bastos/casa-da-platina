@@ -4,7 +4,7 @@ import type { Conquista, Etapa, Guia, ListaDeVerificacao, Pacote } from './pacot
 
 export const idSteamDoSilentHill = 2124490;
 export const caminhoDoSilentHill = '#/jogos/steam/2124490';
-export const slugDoSilentHill = 'silent-hill-2-remake';
+export const slugDoSilentHill = 'silent-hill-2--1';
 export const plataformasDoSilentHill = ['Steam', 'Xbox', 'PlayStation'];
 export const jogoDoSilentHill = {
   identificador: 'guia-casa-silent-hill-2-steam-2124490',
@@ -23,7 +23,7 @@ export const fontesDoSilentHill = {
   listaSteam: 'https://www.exophase.com/game/silent-hill-2-steam/achievements/pt-BR/',
   listaXbox: 'https://www.exophase.com/game/silent-hill-2-xbox/achievements/',
   listaPlayStation: 'https://www.exophase.com/game/silent-hill-2-psn/trophies/pt-BR/',
-  enigmas: 'https://www.silenthillmemories.net/sh2_remake/puzzle_solutions_en.htm',
+  enigmas: 'https://www.silenthillmemories.net/sh2_remake/puzzles_en.htm',
   finais: 'https://www.silenthillmemories.net/sh2_remake/endings_en.htm',
   coletaveis: 'https://www.powerpyx.com/silent-hill-2-remake-collectible-guide-100-walkthrough/',
   video: 'https://www.youtube.com/watch?v=2SJtURpWQ68',
@@ -33,15 +33,28 @@ export const estimativasDoSilentHill = { dificuldade: { minimo: 3 }, tempo: { mi
 export const arteDoSilentHill = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/library_hero.jpg?t=1744248682';
 export const capaDoSilentHill = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/library_600x900_2x.jpg?t=1744248682';
 
-const origemDasCapturas = 'https://gmedia.playstation.com/is/image/SIEPDC/';
-const varianteDaGaleria = '?%24100px%24=';
+const objetivosPublicos = new Set([
+  'you-never-know', 'shattered', 'blunt-force-trauma', 'no-big-deal', 'merciless',
+  'i-saw-that-town', 'faster-than-fog', 'radio-silence', 'as-close-as-you-like', 'archivist',
+]);
+
+export function podeOcultarConquistaDoSilentHill(id: string) {
+  return !objetivosPublicos.has(id);
+}
+
+const origemDasCapturas = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/';
 export const capturasDoSilentHill = [
-  { arquivo: 'silent-hill-2-screen-05-en-06oct22', descricao: 'Rua deserta de Silent Hill coberta de neblina.' },
-  { arquivo: 'silent-hill-2-screenshot-hallway-en-29may24', descricao: 'James ilumina um manequim com a lanterna em um corredor escuro.' },
-  { arquivo: 'silent-hill-2-screenshot-desk-en-29may24', descricao: 'James examina uma mesa de trabalho coberta de papéis.' },
-].map(({ arquivo, descricao }) => ({ url: `${origemDasCapturas}${arquivo}${varianteDaGaleria}`, descricao }));
+  { arquivo: 'ss_002b780c7a34d50f186456adcc87dc6012741f97', descricao: 'James caminha por uma rua de Silent Hill coberta de neblina.' },
+  { arquivo: 'ss_b20363454a190d737e5ff8e6410d66f0034bd807', descricao: 'Mirante com o carro de James no estacionamento, a mureta e o prédio dos banheiros.' },
+  { arquivo: 'ss_1fdda21610fa23d0ce20b5c44fab8aebd509c5cb', descricao: 'James empunha uma tábua diante de um inimigo na rua.' },
+].map(({ arquivo, descricao }) => ({ url: `${origemDasCapturas}${arquivo}.1920x1080.jpg?t=1744248682`, descricao }));
 
 export const atualizacoesDoSilentHill = [
+  { data: '2026-11-10', titulo: 'Patch 1.08 · PS5 e PS5 Pro',
+    resumo: 'Corrige problemas no modo Desempenho, melhora iluminação e sombras e corrige falhas ao obter alguns itens.',
+    endereco: 'https://www.konami.com/games/silenthill/2r/news/jp/ja/update_108_ps' },
+  { data: '2026-08-06', titulo: 'Patch 1.07 · PS5 e PS5 Pro',
+    endereco: 'https://www.konami.com/games/silenthill/2r/news/jp/ja/update_107_ps' },
   { data: '2025-11-21', titulo: 'Lançamento · Xbox Series X|S e Xbox Play Anywhere',
     endereco: 'https://www.konami.com/games/us/en/topics/3041/' },
   { data: '2025-01-30', titulo: 'Patch 1.07 · Steam',

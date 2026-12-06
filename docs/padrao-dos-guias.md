@@ -6,11 +6,12 @@ Use The Witcher 3 como referência do produto. O [padrão de interface](interfac
 
 ## Entrega de um jogo novo
 
-Complete as três áreas do aplicativo em todo guia novo.
+Complete o catálogo, a ficha e o guia. Antes de editar, abra as imagens de exemplo no [padrão de interface](interface-dos-guias.md) e compare Jogo base e um passo aberto em The Witcher 3.
 
 | Área | O que preencher |
 | --- | --- |
 | **Cartão na seção Guias de Platina do aplicativo** | Título, arte, plataformas cobertas, dificuldade na escala de 1 a 10, intervalo de tempo estimado e indicação de perdíveis. Informe se a estimativa é para a platina do jogo base ou para 100% com expansões. Registre as fontes e confira que os valores funcionam nos filtros do catálogo. |
+| **Catálogo de Jogos e Início** | Inclua o jogo em Todos os jogos, na busca e na coleção editorial adequada, como Remakes, Jogos novos ou Recém-atualizados. O painel inicial e Guias em destaque usam uma seleção editorial. |
 | **Página do jogo** | Mostre no cabeçalho todas as plataformas cobertas pelo guia. Em **Informações do jogo**, informe plataformas, gênero, modo, desenvolvedora, idioma e edição. Preencha **Sobre o jogo**, a galeria de capturas do jogo, **Sobre a platina**, **Conquistas Steam** e **Histórico de atualizações**. Use os componentes do [padrão de interface](interface-dos-guias.md). |
 | **Guia de Platina na página do jogo** | Prepare **Antes de começar**, o roteiro, as listas de conquistas e troféus, os checklists e as referências visuais e em vídeo deste padrão. |
 
@@ -22,7 +23,8 @@ Use capturas representativas do próprio jogo na galeria da ficha e mídias inst
 
 - **Antes de começar.** Abra o guia nesta seção. Explique a edição e as plataformas cobertas, o que vale para platina ou 100%, a dificuldade necessária e quando fazer saves manuais. Dê destaque ao aviso de spoilers, pois o roteiro antecipará escolhas e acontecimentos da história.
 - **Roteiro.** Organize os capítulos pela ordem em que o jogador deve avançar. Quando houver mais de uma rota, indique qual está sendo seguida e em que ponto a outra se torna necessária. Deixe os passos recolhidos com título e local visíveis.
-- **Jogo base e expansões.** Use os nomes da plataforma e da edição selecionadas. Para cada objetivo, explique a condição de desbloqueio e vincule o passo correspondente. Diferencie troféu de platina, 100% da lista e progresso do guia.
+- **Fim do capítulo.** Mostre as conquistas previstas com o ícone oficial, o nome e a condição de desbloqueio. Quando houver coleta, reúna os itens em **Colecionáveis deste capítulo** e faça o nome de cada item abrir a entrada correspondente no checklist.
+- **Jogo base e expansões.** Use os nomes da plataforma e da edição selecionadas. Para cada objetivo, explique a condição de desbloqueio e vincule o passo correspondente. Os desbloqueios Steam surgem na ficha e no guia a partir do mesmo acompanhamento. As conquistas ficam sem controles de marcação no guia. Diferencie troféu de platina, 100% da lista e progresso do roteiro.
 - **Checklist.** Reúna as listas de acompanhamento em um lugar e organize por atividade. Quando a tarefa exigir cópias de um item, diga se são necessárias várias cópias e permita marcar cada uma conforme o caso. O checklist registra o progresso do jogador.
 
 ## Como escrever cada passo
@@ -39,9 +41,13 @@ Use capturas representativas do próprio jogo na galeria da ficha e mídias inst
 | Recurso | Quando usar | Como apresentar |
 | --- | --- | --- |
 | **Imagem** | Para reconhecer um NPC, entrada, item, opção de menu, alvo ou posição no mapa. | Prefira captura do jogo da edição coberta. Mostre o ponto de referência no enquadramento e indique o detalhe importante com uma legenda ou marcação. Escreva texto alternativo que descreva a informação necessária para seguir o passo. Identifique diagramas como esquemas. |
-| **Vídeo** | Para demonstrar movimento, timing, um salto, a ordem de uma sequência ou uma luta difícil de explicar com imagens estáticas. | Use o vídeo próprio ou de terceiros que melhor mostre o trecho. Informe o canal e coloque o link no instante relevante. Se aquele trecho revelar algo além da etapa, avise antes do link. |
+| **Vídeo** | Para demonstrar movimento, timing, um salto, a ordem de uma sequência ou uma luta difícil de explicar com imagens estáticas. | Use o player incorporado no passo, com o canal e o início no instante relevante. Se o trecho revelar acontecimentos posteriores, avise antes do player. Use o link para a fonte como alternativa quando a reprodução incorporada estiver indisponível. |
 
 Em cada capítulo, pergunte onde um iniciante precisaria ver a tela para reconhecer o que procura ou entender como agir. Um mesmo recurso pode ser reaproveitado em passos, plataformas ou edições quando a cena e as instruções coincidirem. Se faltar uma mídia que faz diferença em um passo, registre a pendência com o nome do capítulo e o que precisa ser mostrado.
+
+Para cada colecionável, indique o ponto exato. Nomeie a área e o cômodo ou a rua, indique o caminho a partir de uma entrada ou ponto de referência e identifique o objeto que distingue o local. Se houver vários corpos no mesmo corredor, explique qual deles procurar e de que lado está o item.
+
+Na galeria da ficha, carregue a versão original em alta resolução, de preferência a partir de 1.920 × 1.080. Confira a resolução efetiva ao ampliar as imagens. Registre a fonte do ícone de cada conquista e de troféus exclusivos da plataforma.
 
 Guarde a fonte, autoria, edição e condições de uso de cada mídia. Use o link original para vídeos de terceiros. Antes de incluir uma imagem de terceiros no pacote, confirme as condições de redistribuição e mantenha os créditos. Quando a permissão de inclusão estiver incerta, use um link para a fonte, procure um recurso autorizado ou registre a pendência. Consulte [Conteúdo de terceiros](conteudo-de-terceiros.md).
 

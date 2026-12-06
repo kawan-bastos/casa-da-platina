@@ -46,9 +46,10 @@ function DetalheComSpoiler({ texto }: { texto: string | null }) {
   return <p className="detalhe-com-spoiler"><strong>Spoiler</strong>{texto}</p>;
 }
 
-export function ListasDeVerificacao({ listas, controles }: {
+export function ListasDeVerificacao({ listas, controles, idDoItem }: {
   listas: ListaDeVerificacao[];
   controles: Pick<ControlesDoRoteiro, 'itens' | 'gravando' | 'aoSalvar' | 'textoDoSpoiler'>;
+  idDoItem?: (identificador: string) => string;
 }) {
   return (
     <div className="listas-do-guia">
@@ -59,6 +60,7 @@ export function ListasDeVerificacao({ listas, controles }: {
             <div key={item.identificador}>
               <label className="marcacao-guia">
                 <input
+                  id={idDoItem?.(item.identificador)}
                   type="checkbox" checked={controles.itens.has(item.identificador)} aria-disabled={controles.gravando}
                   onChange={(evento) => void controles.aoSalvar({
                     tipo: 'item_de_lista', identificador: item.identificador, concluido: evento.currentTarget.checked,

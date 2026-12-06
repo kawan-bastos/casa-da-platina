@@ -1,12 +1,11 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { normalizarTextoDeBusca } from './busca';
 import { capitulosDasExpansoes, capitulosDoWitcher, type EsquemaDoCapitulo } from './capitulos-do-witcher';
-import { caminhoDasConquistasSteam, IconeDaConquista } from './conquistas-steam';
+import { caminhoDasConquistasSteam, CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, EstruturaDoGuia, InstrucoesDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia,
+  ObjetivosDoGuia, AvisoDoGuia, EstruturaDoGuia, InstrucoesDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia,
 } from './estrutura-do-guia';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
 import {
@@ -15,7 +14,7 @@ import {
 } from './guia-do-witcher';
 import { Icone } from './inicio';
 import { capturasDosPassos } from './imagens-do-witcher';
-import { focarNoGuia, idDaParte, IndiceDoGuiaDoWitcher, LinkDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
+import { focarAoReabrirGuia, focarNoGuia, idDaParte, IndiceDoGuiaDoWitcher, LinkDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import type { ListaDeVerificacao } from './pacotes';
 import { SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { ListasDeVerificacao } from './roteiro-de-platina';
@@ -172,8 +171,6 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     ?? etapasDoRoteiro[0];
   const indiceDoCapitulo = etapasDoRoteiro.indexOf(etapaAberta);
   const capitulo = capitulos[etapaAberta.identificador];
-  const [termoDeBusca, definirTermoDeBusca] = useState({ parte: parteExibida, valor: '' });
-  const busca = termoDeBusca.parte === parteExibida ? termoDeBusca.valor : '';
   const trofeus = plataforma === 'playstation';
   const objetivos = trofeus ? 'troféus' : 'conquistas';
 
@@ -212,13 +209,12 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     if (!conquista) return null;
     const icones = iconesDasConquistas[conquista.identificador];
     const arquivo = icones?.[concluidas.has(conquista.identificador) ? 'desbloqueado' : 'pendente'] ?? null;
-    const descricao = conquista.texto.split('\n')[0];
+    const alvo = `guia-conquista-${conquista.identificador}`;
     return (
-      <LinkDoGuia parte={parteDaConquista(conquista.dlc)} alvo={`guia-conquista-${conquista.identificador}`} origem={origem}
-        classe="cartao-conquista-do-passo">
-        <IconeDaConquista key={arquivo} arquivo={arquivo} idAplicativo={idDoPilotoSteam} />
-        <span><strong>{conquista.titulo}</strong><span>{descricao}</span></span>
-      </LinkDoGuia>
+      <CartaoDeConquistaDoPasso titulo={conquista.titulo} descricao={conquista.texto.split('\n')[0]}
+        href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia', parte: parteDaConquista(conquista.dlc), alvo }, origem)}
+        onClick={(evento) => focarAoReabrirGuia(evento, alvo)}
+        icone={<IconeDaConquista key={arquivo} arquivo={arquivo} idAplicativo={idDoPilotoSteam} />} />
     );
   }
 
@@ -316,10 +312,10 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                 <h4>Progresso neste guia</h4>
                 <p>Use os checklists para registrar o que você já fez. Cada {trofeus ? 'troféu é concedido pela PSN' : 'conquista é desbloqueada na plataforma'} quando você cumpre os requisitos dentro do jogo.</p>
                 <p>{plataforma === 'steam'
-                  ? 'Use Iniciar platina para ler os desbloqueios locais da Steam. Você também pode marcar conquistas manualmente no guia.'
+                  ? 'Use Iniciar platina para acompanhar os desbloqueios locais da Steam neste guia.'
                   : trofeus
-                    ? 'Marque os troféus após confirmá-los na PSN. Cada edição tem seu próprio progresso no guia. Se jogar a versão PS4 por retrocompatibilidade, use a edição PS4. A Remastered mantém os troféus da lista PS5.'
-                    : 'Marque as conquistas após confirmá-las no Xbox. Use a lista Complete Edition / GOTY ou sua atualização Remastered. A edição original tem outra lista e pode mostrar Mandou ver em Atualização de título.'}</p>
+                    ? 'Confira os desbloqueios dos troféus na PSN. Cada edição tem seu próprio progresso no guia. Se jogar a versão PS4 por retrocompatibilidade, use a edição PS4. A Remastered mantém os troféus da lista PS5.'
+                    : 'Confira os desbloqueios das conquistas no Xbox. Use a lista Complete Edition / GOTY ou sua atualização Remastered. A edição original tem outra lista e pode mostrar Mandou ver em Atualização de título.'}</p>
               </li>
               <li>
                 <h4>Dificuldade e ordem de jogo</h4>
@@ -458,53 +454,23 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                 {parte === 'blood-and-wine' && <p>Comece depois da campanha, em geral a partir do nível 34. Consulte os avisos antes do
                   {' '}<LinkDoGuia parte="roteiro" alvo="guia-etapa-baw-inicio" origem={origem}>primeiro combate em Toussaint</LinkDoGuia> e
                   {' '}<LinkDoGuia parte="roteiro" alvo="guia-etapa-baw-finais" origem={origem}>dos finais alternativos</LinkDoGuia>.</p>}
-                {salvo && <p>{conquistas.filter(({ identificador }) => concluidas.has(identificador)).length} de {conquistas.length} {objetivos}
-                  {plataforma === 'xbox' && ` · ${conquistas.filter(({ identificador }) => concluidas.has(identificador))
-                    .reduce((total, item) => total + (item.gamerscore ?? 0), 0)} G`}</p>}
-                <div className="controles-dos-objetivos-guia">
-                  <label className="campo busca-do-guia">
-                    Buscar {objetivos} neste grupo
-                    <input type="search" value={busca} onChange={(evento) => definirTermoDeBusca({ parte, valor: evento.currentTarget.value })} />
-                  </label>
-                  {salvo && <SeletorDeSpoilers modo={salvo.modo_spoilers} gravando={gravando}
+                <ObjetivosDoGuia key={parte} objetivos={conquistas} concluidas={concluidas} sincronizadas={desbloqueios}
+                  rotulo={objetivos} alvo={alvoDoDestino}
+                  resumo={plataforma === 'xbox' && ` · ${conquistas.filter(({ identificador }) => concluidas.has(identificador))
+                    .reduce((total, item) => total + (item.gamerscore ?? 0), 0)} G`}
+                  controles={salvo && <SeletorDeSpoilers modo={salvo.modo_spoilers} gravando={gravando}
                     aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
-                </div>
-                <div className="capitulos-guia-publicado">
-                  {conquistas.filter(({ titulo, identificador }) =>
-                    normalizarTextoDeBusca(titulo).includes(normalizarTextoDeBusca(busca))
-                    || alvoDoDestino === `guia-conquista-${identificador}`).map((conquista) => {
-                    const { identificador, titulo, texto, spoiler, gamerscore, grau } = conquista;
-                    const detalhe = consultarSpoiler(spoiler);
-                    const desbloqueada = desbloqueios.has(identificador);
-                    const etapa = etapasDoRoteiro.find((entrada) => entrada.conquistas.includes(identificador));
-                    return (
-                      <details key={identificador}>
-                        <summary id={`guia-conquista-${identificador}`}>
-                          {titulo}
-                          {gamerscore && <small>{gamerscore} G</small>}
-                          {grau && <small>{grau}</small>}
-                          {concluidas.has(identificador) && <small>{desbloqueada ? 'Desbloqueada na Steam' : 'Marcado'}</small>}
-                        </summary>
-                        <div className="conteudo-capitulo-publicado">
-                          <InstrucoesDoGuia texto={texto} />
-                          {detalhe && <p className="detalhe-com-spoiler">{detalhe}</p>}
-                          {salvo && <label className="marcacao-guia">
-                            <input type="checkbox" checked={concluidas.has(identificador)} disabled={desbloqueada}
-                              aria-disabled={gravando || undefined}
-                              onChange={(evento) => void salvar({
-                                tipo: 'conquista', identificador, concluida: evento.currentTarget.checked,
-                              }, 'roteiro')} />
-                            {desbloqueada ? 'Desbloqueada na Steam' : trofeus ? 'Marcar troféu' : 'Marcar conquista'}
-                          </label>}
-                          {etapa && <LinkDoGuia parte="roteiro" alvo={`guia-etapa-${etapa.identificador}`} origem={origem}>
-                            Ver no roteiro: {etapa.titulo}
-                          </LinkDoGuia>}
-                          {vinculos(conquista.listas, 'lista')}
-                        </div>
-                      </details>
-                    );
-                  })}
-                </div>
+                  detalhes={(conquista) => {
+                    const detalhe = consultarSpoiler(conquista.spoiler);
+                    const etapa = etapasDoRoteiro.find((entrada) => entrada.conquistas.includes(conquista.identificador));
+                    return <>
+                      {detalhe && <p className="detalhe-com-spoiler">{detalhe}</p>}
+                      {etapa && <LinkDoGuia parte="roteiro" alvo={`guia-etapa-${etapa.identificador}`} origem={origem}>
+                        Ver no roteiro: {etapa.titulo}
+                      </LinkDoGuia>}
+                      {vinculos(conquista.listas, 'lista')}
+                    </>;
+                  }} />
               </SecaoDoGuia>
             );
           })}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import type { OrigemDaFicha } from './destinos-do-inicio';
 import { caminhoDoPiloto } from './guia-publicado';
@@ -26,7 +26,7 @@ type EstadoDasDefinicoes =
   | { tipo: 'erro'; jogo: DadosDoJogoOnline; mensagem: string }
   | ({ tipo: 'pronto' } & DefinicoesCarregadas);
 
-function chaveDaConquista(identificador: string) {
+export function chaveDaConquista(identificador: string) {
   const bytes = new TextEncoder().encode(identificador);
   return 'steam-' + Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
@@ -41,7 +41,7 @@ export function useDefinicoesSteam() {
   const [estado, definirEstado] = useState<EstadoDasDefinicoes>();
   const emAndamento = useRef(false);
 
-  const consultar = useCallback(async (jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 }) => {
+  const consultar = useCallback(async (jogo: DadosDoJogoOnline & { id_aplicativo_steam: number }) => {
     if (emAndamento.current) return;
     emAndamento.current = true;
     definirEstado({ tipo: 'carregando', jogo });
@@ -62,8 +62,13 @@ export function useDefinicoesSteam() {
 }
 
 type Propriedades = {
-  jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 };
-  definicoes: ReturnType<typeof useDefinicoesSteam>;
+  jogo: DadosDoJogoOnline & { id_aplicativo_steam: number };
+  definicoes?: ReturnType<typeof useDefinicoesSteam>;
+  dadosIncluidos?: readonly DefinicaoConquistaSteam[];
+  tituloDaSecao?: string;
+  caminhoParaConquistas?: (conquista?: DefinicaoConquistaSteam) => string;
+  aoAbrirLista?: () => void;
+  progressoDeConsole?: ReadonlySet<string>;
   conquistaSelecionada: string | null;
   resumida: boolean;
   origem?: OrigemDaFicha;
@@ -71,10 +76,12 @@ type Propriedades = {
 
 export function IconeDaConquista({ arquivo, idAplicativo }: { arquivo: string | null; idAplicativo: number }) {
   const [falhou, definirFalha] = useState(false);
+  const url = arquivo?.startsWith('https://m.exophase.com/psn/awards/')
+    ? arquivo : arquivo && `https://shared.fastly.steamstatic.com/community_assets/images/apps/${idAplicativo}/${arquivo}`;
   return (
     <span className="icone-ficha-atalho icone-conquista-steam">
-      {arquivo && !falhou ? (
-        <img src={`https://shared.fastly.steamstatic.com/community_assets/images/apps/${idAplicativo}/${arquivo}`}
+      {url && !falhou ? (
+        <img src={url}
           alt="" width={56} height={56} loading="lazy" decoding="async" referrerPolicy="no-referrer"
           onError={() => definirFalha(true)} />
       ) : <Icone nome="trofeu" />}
@@ -84,6 +91,15 @@ export function IconeDaConquista({ arquivo, idAplicativo }: { arquivo: string | 
 
 export function ListaDeConquistasDaFicha({ children }: { children: ReactNode }) {
   return <ul className="lista-conquistas-steam">{children}</ul>;
+}
+
+export function CartaoDeConquistaDoPasso({ href, titulo, descricao, icone, concluida, onClick }: {
+  href: string; titulo: string; descricao: string; icone: ReactNode; concluida?: boolean; onClick?: MouseEventHandler<HTMLAnchorElement>;
+}) {
+  return <a className="cartao-conquista-do-passo" href={href} onClick={onClick}>
+    {icone}<span><strong className={concluida ? 'objetivo-do-guia-concluido' : undefined}>{titulo}</strong>
+      <span>{descricao}</span>{concluida && <small>Concluída</small>}</span>
+  </a>;
 }
 
 export function CartaoDeConquistaDaFicha({ id, titulo, descricao, icone, children }: {
@@ -101,17 +117,20 @@ export function CartaoDeConquistaDaFicha({ id, titulo, descricao, icone, childre
   );
 }
 
-export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conquistaSelecionada, resumida, origem }: Propriedades) {
-  const rastreamento = useRastreamentoSteam();
+export function ConquistasSteam({ jogo, definicoes, dadosIncluidos, conquistaSelecionada, resumida, origem,
+  tituloDaSecao = 'Conquistas Steam', caminhoParaConquistas, aoAbrirLista, progressoDeConsole }: Propriedades) {
+  const rastreamento = useRastreamentoSteam(jogo.id_aplicativo_steam);
+  const { estado, consultar } = definicoes ?? {};
+  const caminho = caminhoParaConquistas ?? ((conquista?: DefinicaoConquistaSteam) => caminhoDasConquistasSteam({ conquista, origem }));
   const titulo = useRef<HTMLHeadingElement>(null);
   const [semSpoilers, definirSemSpoilers] = useState(true);
   const [filtro, definirFiltro] = useState<Filtro>('todas');
   const [busca, definirBusca] = useState('');
-  const dados = rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes : estado?.tipo === 'pronto' ? estado.dados : undefined;
-  const desbloqueios = rastreamento.estado?.desbloqueios;
-  const podeFiltrar = Boolean(desbloqueios);
+  const dados = dadosIncluidos ?? (rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes : estado?.tipo === 'pronto' ? estado.dados : undefined);
+  const desbloqueios = progressoDeConsole ? undefined : rastreamento.estado?.desbloqueios;
+  const podeFiltrar = Boolean(desbloqueios || progressoDeConsole?.size);
   const filtroAplicado = podeFiltrar ? filtro : 'todas';
-  const estaDesbloqueada = (identificador: string) => conquistaDesbloqueadaNaSteam(desbloqueios, identificador);
+  const estaDesbloqueada = (identificador: string) => progressoDeConsole?.has(identificador) ?? conquistaDesbloqueadaNaSteam(desbloqueios, identificador);
   const temOcultas = dados?.some(({ oculta }) => oculta);
   const termo = normalizarTextoDeBusca(busca);
   const correspondentes = dados?.filter(({ identificador }) => resumida || filtroAplicado === 'todas'
@@ -126,39 +145,40 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
   const protegidas = !resumida && semSpoilers && !termo ? correspondentes?.filter(({ oculta }) => oculta).length ?? 0 : 0;
 
   useEffect(() => {
-    if (!estado) void consultar(jogo);
-  }, [consultar, estado, jogo]);
+    if (!dadosIncluidos && !estado) void consultar?.(jogo);
+  }, [consultar, dadosIncluidos, estado, jogo]);
 
   useEffect(() => {
     if (conquistaSelecionada !== null) titulo.current?.focus();
+    if (conquistaSelecionada) definirSemSpoilers(false);
   }, [conquistaSelecionada]);
 
   useEffect(() => {
     if (!dados || !conquistaSelecionada || !/^steam-(?:[0-9a-f]{2}){1,128}$/.test(conquistaSelecionada)) return;
     const quadro = requestAnimationFrame(() => document.getElementById(conquistaSelecionada)?.focus());
     return () => cancelAnimationFrame(quadro);
-  }, [conquistaSelecionada, dados]);
+  }, [conquistaSelecionada, dados, semSpoilers]);
 
   return (
     <section className={resumida ? 'definicoes-conquistas-steam previa-conquistas-steam' : 'definicoes-conquistas-steam conquistas-steam-completas'}
       aria-labelledby={idTituloConquistasSteam}>
       <header className="cabecalho-conquistas-steam">
-        <h2 id={idTituloConquistasSteam} ref={titulo} tabIndex={-1}><Icone nome="trofeu" /> Conquistas Steam</h2>
+        <h2 id={idTituloConquistasSteam} ref={titulo} tabIndex={-1}><Icone nome="trofeu" /> {tituloDaSecao}</h2>
         {Boolean(dados?.length) && (
           <div className="busca-conquistas-steam">
             <Icone nome="busca" />
-            <input type="search" aria-label="Buscar conquistas Steam" value={busca} maxLength={120} placeholder="Buscar conquistas…"
+            <input type="search" aria-label={`Buscar em ${tituloDaSecao}`} value={busca} maxLength={120} placeholder="Buscar conquistas…"
               onChange={(evento) => definirBusca(evento.currentTarget.value)} />
           </div>
         )}
       </header>
-      {rastreamento.ativo && rastreamento.progresso && (
+      {!progressoDeConsole && rastreamento.ativo && rastreamento.progresso && (
         <p role="status">{rastreamento.progresso.marcados} de {rastreamento.progresso.total} desbloqueadas</p>
       )}
       {!dados && estado?.tipo === 'erro' ? (
         <>
           <p role="alert">{estado.mensagem}</p>
-          <button className="botao botao-secundario" type="button" onClick={() => void consultar(jogo)}>Tentar novamente</button>
+          <button className="botao botao-secundario" type="button" onClick={() => void consultar?.(jogo)}>Tentar novamente</button>
         </>
       ) : !dados ? <p role="status">Carregando conquistas da Steam…</p>
         : dados.length === 0 ? <p role="status">A Steam não retornou conquistas para este jogo.</p>
@@ -169,7 +189,7 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                 <ul className="lista-previa-steam">
                   {ordenadas.slice(0, 2).map((conquista) => (
                     <li key={conquista.identificador}>
-                      <a className="ficha-atalho" href={caminhoDasConquistasSteam({ conquista, origem })}>
+                      <a className="ficha-atalho" href={caminho(conquista)} onClick={aoAbrirLista}>
                         <IconeDaConquista key={conquista.icone} arquivo={conquista.icone} idAplicativo={jogo.id_aplicativo_steam} />
                         <strong>{conquista.titulo ?? conquista.identificador}</strong>
                         <Icone nome="avancar" />
@@ -179,7 +199,7 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                 </ul>
               ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.' : 'As conquistas deste jogo estão ocultas.'}</p>}
               {Boolean(visiveis && visiveis.length > 2) && (
-                <a className="ligacao-inicio ver-todas-conquistas" href={caminhoDasConquistasSteam({ origem })}>
+                <a className="ligacao-inicio ver-todas-conquistas" href={caminho()} onClick={aoAbrirLista}>
                   {termo ? 'Ver todos os resultados' : 'Ver todas as conquistas'} <Icone nome="avancar" />
                 </a>
               )}
@@ -208,8 +228,8 @@ export function ConquistasSteam({ jogo, definicoes: { estado, consultar }, conqu
                   return (
                     <CartaoDeConquistaDaFicha key={chave} id={chave} titulo={nome} descricao={descricao}
                       icone={<IconeDaConquista key={icone} arquivo={icone} idAplicativo={jogo.id_aplicativo_steam} />}>
-                      {rastreamento.ativo && desbloqueios && (
-                        <small>{estaDesbloqueada(identificador) ? 'Desbloqueada na Steam' : 'Pendente na Steam'}</small>
+                      {(desbloqueios || progressoDeConsole?.has(identificador)) && (
+                        <small>{estaDesbloqueada(identificador) ? (progressoDeConsole ? 'Conclu\u00edda' : 'Desbloqueada na Steam') : 'Pendente na Steam'}</small>
                       )}
                     </CartaoDeConquistaDaFicha>
                   );

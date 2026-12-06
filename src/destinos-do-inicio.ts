@@ -106,11 +106,10 @@ export function destinoDoJogo(caminho: string): DestinoDoJogo | undefined {
   const [pagina, parametros] = caminho.split('?');
   const consulta = new URLSearchParams(parametros);
   const secao = consulta.get('abrir');
-  if (secao === 'guia' && pagina === caminhoDoSilentHill) return { secao };
-  if (secao === 'guia' && pagina === caminhoDoPiloto) {
+  if (secao === 'guia' && (pagina === caminhoDoPiloto || pagina === caminhoDoSilentHill)) {
     const alvo = consulta.get('alvo');
     return { secao, parte: partesDoGuia.find(({ identificador }) => identificador === consulta.get('parte'))?.identificador,
-      alvo: alvo && /^guia-(?:etapa|lista|conquista)-[a-z0-9-]+$/.test(alvo) ? alvo : undefined };
+      alvo: alvo && /^guia-(?:etapa|lista|conquista|item)-[a-z0-9-]+$/.test(alvo) ? alvo : undefined };
   }
   if (secao === 'roteiro') {
     const etapa = pagina === caminhoDoSilentHill ? consulta.get('etapa') : null;
