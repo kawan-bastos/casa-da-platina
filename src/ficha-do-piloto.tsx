@@ -18,6 +18,7 @@ import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
+import { MapaDoWitcher } from './interface-do-mapa-witcher';
 
 const GuiaDoPiloto = lazy(() => import('./guia-do-piloto').then(({ GuiaDoPiloto }) => ({ default: GuiaDoPiloto })));
 
@@ -61,9 +62,10 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const roteiro = caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro' }, origem);
   const checklist = caminhoDaFicha(guiaPublicado.jogo, { secao: 'checklists' }, origem);
   const caminhoDoPacote = `${caminhoDoPiloto}?conteudo=instalado${origem ? `&origem=${origem}` : ''}`;
-  const destinoPublicado = destino?.secao === 'mapa' ? undefined : destino;
+  const mostraMapa = destino?.secao === 'mapa';
+  const destinoPublicado = mostraMapa ? undefined : destino;
   const secao = conquistaSelecionada !== null ? 'conquistas' : pacoteInstalado || destinoPublicado ? 'guia' : 'geral';
-  const mostraGuiaPublicado = secao === 'guia' && !pacoteInstalado;
+  const mostraGuiaPublicado = (secao === 'guia' || mostraMapa) && !pacoteInstalado;
   const rastreamento = useRastreamentoSteam();
   const dados = rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes
     : definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
@@ -108,7 +110,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
 
   return (
     <>
-      <div className={`ficha-piloto${secao === 'geral' ? ' ficha-piloto-com-historico' : mostraGuiaPublicado ? ' ficha-piloto-com-guia' : ''}`}>
+      <div className={`ficha-piloto${mostraGuiaPublicado ? ' ficha-piloto-com-guia' : secao === 'geral' ? ' ficha-piloto-com-historico' : ''}`}>
         {mostraGuiaPublicado ? <TopoDaFichaDoGuia titulo={guiaPublicado.jogo.titulo} tituloRef={titulo}
           plataformas={plataformasDaFicha} arte={imagensIncluidasDoWitcher.destaque}>
           {<AcaoDaPlatina plataforma={chaveDoGuia} />}
@@ -117,10 +119,15 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           {<AcaoDaPlatina plataforma={chaveDoGuia} />}
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
         </DestaqueDoJogo>}
-        <AbasDaFicha abas={abas} selecionada={secao} />
+        <AbasDaFicha abas={abas} selecionada={mostraMapa ? 'mapa' : secao} />
         <div className="conteudo-ficha">
+          <p><a className="ligacao-inicio" aria-current={mostraMapa ? 'page' : undefined} href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa' }, origem)}>
+            <Icone nome="mapa" /> Mapa interativo · Pomar Branco
+          </a></p>
+          {mostraMapa && <MapaDoWitcher plataforma={escolha.plataforma} edicao={escolha.edicao}
+            aoEscolher={escolherPlataforma} guia={progressoGuia} origem={origem} marcador={destino.marcador} avisoDaEscolha={avisoDaEscolha} />}
           {!mostraGuiaPublicado && mostraSteam && <SituacaoDaPlatinaSteam />}
-          {secao === 'geral' && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length || undefined} />}
+          {secao === 'geral' && !mostraMapa && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length || undefined} />}
           {secao === 'guia' && (pacoteInstalado || (
             <>
               <Suspense fallback={<p role="status">Abrindo o roteiro…</p>}>
@@ -130,7 +137,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
               {temPacote && <p><a className="ligacao-inicio" href={caminhoDoPacote}>Ver pacote instalado</a></p>}
             </>
           ))}
-          <div hidden={secao === 'guia'}>
+          <div hidden={secao === 'guia' || mostraMapa}>
             <ConquistasSteam key={conquistaSelecionada || ''} jogo={jogo} definicoes={definicoes}
               conquistaSelecionada={conquistaSelecionada} resumida={secao !== 'conquistas'} origem={origem} />
           </div>
@@ -184,7 +191,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
             </section>
           )}
         </aside>}
-        {secao === 'geral' && <HistoricoDoPiloto idAplicativo={jogo.id_aplicativo_steam} />}
+        {secao === 'geral' && !mostraMapa && <HistoricoDoPiloto idAplicativo={jogo.id_aplicativo_steam} />}
       </div>
     </>
   );

@@ -188,15 +188,15 @@ export function VideoDoPasso({ video, inicio, fim, titulo, canal, resumo }: {
   </section>;
 }
 
-export function PassoDoGuia({ titulo, onde, antes, midia, como, conferir, video, children }: {
+export function PassoDoGuia({ titulo, onde, antes, midia, como, conferir, video, children, id }: {
   titulo: string; onde: string; antes?: string; midia?: ReactNode; como: string; conferir?: string;
-  video?: ReactNode; children?: ReactNode;
+  video?: ReactNode; children?: ReactNode; id?: string;
 }) {
   const [aberto, definirAberto] = useState(false);
   return (
     <li>
       <details className="passo-do-capitulo" onToggle={video ? (evento) => definirAberto(evento.currentTarget.open) : undefined}>
-        <summary>
+        <summary id={id}>
           <span className="rotulo-do-passo">
             <strong>{titulo}</strong>
             <span className="local-do-passo">{onde}</span>

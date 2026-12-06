@@ -21,6 +21,13 @@
 }
 
 .filtro-de-concluidos { justify-self: start; }
+.mapa-do-witcher { display: grid; gap: 0.9rem; min-width: 0; }
+.mapa-do-witcher p { line-height: 1.6; }
+.aviso-do-mapa { padding: 1rem; border-left: 3px solid var(--azul-claro); background: #122633; }
+.mapa-do-witcher .mapas-do-jogo { margin-block: 0; }
+.mapa-do-witcher .vinculos-guia-publicado { display: grid; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.85rem; }
+.cartao-do-mapa-incluido img { width: 100%; height: 9rem; object-fit: cover; border-radius: 0.5rem; }
+.creditos-do-mapa { padding-top: 0.75rem; }
 
 .camadas-mapa {
   display: flex;

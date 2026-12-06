@@ -34,13 +34,13 @@ import { lerEfeitosVisuais, lerQualidadeDasCapas, lerRolagemAutomatica, salvarEf
 import { lerMinimizarAoFechar, lerPaginaDeAbertura, lerPreferenciaDoTamanho, salvarMinimizarAoFechar,
   salvarPreferenciaDoTamanho } from './preferencias-gerais';
 import { SaibaMais } from './saiba-mais';
+import { PaginaDosMapas } from './pagina-dos-mapas';
 import './estilos.css';
 
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: string };
 type PacoteParaRemover = Pick<ReferenciaDePacote, 'identificador' | 'identificador_jogo' | 'titulo'>;
 const semPacotes: Pacote[] = [];
 const titulosEmManutencao = new Map([
-  [caminhoDosMapas, 'Mapas Interativos'],
   [caminhoDaComunidade, 'Comunidade'],
 ]);
 
@@ -65,6 +65,7 @@ function Aplicativo() {
   const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
   const paginaGuias = caminho === caminhoDosGuias;
   const paginaProgresso = caminho === caminhoDoMeuProgresso;
+  const paginaMapas = caminho === caminhoDosMapas;
   const rotaOnline = lerRotaDoJogoOnline(caminho);
   const identificadorOnline = rotaOnline?.identificador;
   const [pagina, parametros] = caminho.split('?');
@@ -83,7 +84,7 @@ function Aplicativo() {
   const paginaSaibaMais = pagina === caminhoDoSobreMais;
   const tituloEmManutencao = titulosEmManutencao.get(caminho);
   const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso
-    || paginaConfiguracoes || paginaSaibaMais || tituloEmManutencao !== undefined;
+    || paginaConfiguracoes || paginaSaibaMais || paginaMapas || tituloEmManutencao !== undefined;
   const caminhoAtivoNaLateral = paginaInicio ? caminhoDoInicio
     : paginaCatalogoOnline ? caminhoDoCatalogo : paginaConfiguracoes ? caminhoDasConfiguracoes : paginaSaibaMais ? pagina : caminho;
   const identificadorJogo = jogoDaPagina(caminho);
@@ -124,7 +125,7 @@ function Aplicativo() {
   const pacoteDaSecao = pacoteDaPagina ?? (mostrarPacoteDoPiloto ? pacoteDoPiloto : undefined);
   const abriuSecao = (paginaPiloto && conquistaSelecionada !== null)
     || ((paginaSilentHill || paginaCuphead) && (destino?.secao === 'guia' || (destino?.secao === 'conquistas' && Boolean(destino.conquista))))
-    || Boolean(destino && (destino.secao === 'mapa' ? pacoteDaSecao?.mapas?.length : pacoteDaSecao?.guia || guiaDoPiloto
+    || Boolean(destino && (destino.secao === 'mapa' ? guiaDoPiloto || pacoteDaSecao?.mapas?.length : pacoteDaSecao?.guia || guiaDoPiloto
       || ((paginaSilentHill || paginaCuphead) && ['roteiro', 'checklists'].includes(destino.secao))));
 
   useEffect(() => {
@@ -344,6 +345,9 @@ function Aplicativo() {
     conteudoPrincipal = <GuiasDePlatina opcoes={opcoesDosGuias} aoMudar={alterarOpcoesDosGuias}
       selecao={selecao}
       titulo={tituloPagina} />;
+  } else if (paginaMapas) {
+    titulo = 'Mapas Interativos';
+    conteudoPrincipal = <PaginaDosMapas titulo={tituloPagina} pacotes={pacotes} />;
   } else if (paginaProgresso) {
     conteudoPrincipal = <MeuProgresso key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
       aoRecarregarCatalogo={recarregarCatalogo} jogoDoPiloto={jogosConhecidos.find(temConquistasSteam)} jogos={selecao.primeiraPagina} />;
@@ -501,7 +505,7 @@ function Aplicativo() {
               <span aria-hidden="true">← </span>{textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
           )}
-          {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && !paginaConfiguracoes && !paginaSaibaMais && (
+          {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && !paginaConfiguracoes && !paginaSaibaMais && !paginaMapas && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
               {paginaCatalogo && <Icone nome="catalogo" />}{titulo}
             </h1>

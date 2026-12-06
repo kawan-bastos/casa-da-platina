@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { marcadorConcluido, revelarMarcadores, type MarcacoesDoMapa, type MarcadorVisivel } from './marcadores-do-mapa';
 import type { Guia, Mapa, RegiaoDeMapa } from './pacotes';
@@ -11,9 +11,18 @@ const MapaDaRegiao = lazy(() => import('./mapa-da-regiao'));
 const coresDeCamadas = ['#7dd3fc', '#fbd180', '#b7e480', '#fcafab', '#86e2d5', '#f6efd2'];
 const tamanhoDaPagina = 40;
 
-type ContextoDoMapa = { pacote: string; guia?: Guia; controle: ControleDoProgresso; conquistasSteam: ReadonlySet<string> };
+type ContextoDoMapa = {
+  pacote: string; guia?: Guia; controle: ControleDoProgresso; conquistasSteam: ReadonlySet<string>;
+  imagemIncluida?: string;
+  conclusaoIndividual?: boolean;
+  marcadorInicial?: string;
+  etapaAtual?: string | null;
+  renderizarVinculos?: (marcador: MarcadorVisivel) => ReactNode;
+};
 
-export function MapasDoJogo({ mapas, abrirAoEntrar = false, ...contexto }: ContextoDoMapa & { mapas?: Mapa[]; abrirAoEntrar?: boolean }) {
+export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true, ...contexto }: ContextoDoMapa & {
+  mapas?: Mapa[]; abrirAoEntrar?: boolean; focarAoAbrir?: boolean;
+}) {
   const [aberto, definirAberto] = useState(abrirAoEntrar);
   const focarAoEntrar = useRef(abrirAoEntrar);
   const [identificadorMapa, definirMapa] = useState('');
@@ -22,12 +31,12 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, ...contexto }: Conte
   const mapa = mapas?.find((entrada) => entrada.identificador === identificadorMapa) ?? mapas?.[0];
 
   useEffect(() => {
-    if (aberto) secao.current?.scrollIntoView({ block: 'start' });
-    if (focarAoEntrar.current) {
+    if (aberto && focarAoAbrir) secao.current?.scrollIntoView({ block: 'start' });
+    if (focarAoEntrar.current && focarAoAbrir) {
       focarAoEntrar.current = false;
       titulo.current?.focus();
     }
-  }, [aberto]);
+  }, [aberto, focarAoAbrir]);
 
   return (
     <section ref={secao} className="painel mapas-do-jogo" aria-labelledby="titulo-mapas">
@@ -63,7 +72,8 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, ...contexto }: Conte
   );
 }
 
-function MapaAberto({ pacote, mapa, guia, controle, conquistasSteam }: ContextoDoMapa & { mapa: Mapa }) {
+function MapaAberto({ mapa, ...contexto }: ContextoDoMapa & { mapa: Mapa }) {
+  const { guia, controle } = contexto;
   const [identificadorRegiao, definirRegiao] = useState(mapa.regioes[0].identificador);
   const [camadasOcultas, definirCamadasOcultas] = useState<ReadonlySet<string>>(() => new Set());
   const [ocultarConcluidos, definirOcultarConcluidos] = useState(false);
@@ -110,8 +120,8 @@ function MapaAberto({ pacote, mapa, guia, controle, conquistasSteam }: ContextoD
           Ocultar concluídos
         </label>
       )}
-      <NavegacaoDaRegiao key={regiao.identificador} pacote={pacote} mapa={mapa} regiao={regiao}
-        guia={guia} controle={controle} conquistasSteam={conquistasSteam} cores={cores} camadasOcultas={camadasOcultas}
+      <NavegacaoDaRegiao key={regiao.identificador} {...contexto} mapa={mapa} regiao={regiao}
+        cores={cores} camadasOcultas={camadasOcultas}
         alternarCamada={alternarCamada} ocultarConcluidos={ocultarConcluidos} />
     </>
   );
@@ -128,13 +138,18 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
 
 function NavegacaoDaRegiao({
   pacote, mapa, regiao, guia, controle, conquistasSteam, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
+  imagemIncluida, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
 }: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
-  const [selecionado, definirSelecionado] = useState<string | null>(null);
+  const [selecionado, definirSelecionado] = useState<string | null>(marcadorInicial ?? null);
   const [limite, definirLimite] = useState(tamanhoDaPagina);
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : null;
   const modoSpoilers = progresso?.modo_spoilers ?? 'sem_spoilers';
-  const etapaSalva = progresso?.etapa_atual ?? null;
+  const etapaSalva = etapaAtual === undefined ? progresso?.etapa_atual ?? null : etapaAtual;
+  useEffect(() => {
+    definirSelecionado(marcadorInicial ?? null);
+    definirBusca('');
+  }, [marcadorInicial]);
   const conquistasConcluidas = progresso?.conquistas_concluidas;
   const itensConcluidos = progresso?.itens_concluidos;
   const marcacoesManuais = useMemo(() => ({
@@ -156,11 +171,12 @@ function NavegacaoDaRegiao({
     const encontrados: MarcadorVisivel[] = [];
     for (const { marcador, indice } of catalogo) {
       if (camadasOcultas.has(marcador.camada) || !indice.includes(consulta)) continue;
-      const concluido = marcadorConcluido(marcador, marcacoes);
+      const concluido = conclusaoIndividual
+        ? marcacoes.itens.has(marcador.identificador) : marcadorConcluido(marcador, marcacoes);
       if (!ocultarConcluidos || !concluido) encontrados.push({ ...marcador, concluido });
     }
     return encontrados;
-  }, [catalogo, camadasOcultas, consulta, marcacoes, ocultarConcluidos]);
+  }, [catalogo, camadasOcultas, consulta, marcacoes, ocultarConcluidos, conclusaoIndividual]);
   const detalhe = resultados.find(({ identificador }) => identificador === selecionado);
 
   return (
@@ -184,7 +200,7 @@ function NavegacaoDaRegiao({
       <div className="navegacao-regiao">
         <Suspense fallback={<p className="estado-abertura" role="status">Carregando mapa…</p>}>
           <MapaDaRegiao pacote={pacote} mapa={mapa.identificador} regiao={regiao} marcadores={resultados}
-            cores={cores} selecionado={detalhe?.identificador ?? null} aoSelecionar={definirSelecionado} />
+            imagemIncluida={imagemIncluida} cores={cores} selecionado={detalhe?.identificador ?? null} aoSelecionar={definirSelecionado} />
         </Suspense>
         <aside className="marcadores-mapa" aria-label="Marcadores da região">
           <label className="campo">
@@ -196,6 +212,8 @@ function NavegacaoDaRegiao({
             }} />
           </label>
           <p className="contagem" role="status">{resultados.length === 1 ? '1 marcador' : `${resultados.length} marcadores`}</p>
+          {marcadorInicial && !catalogo.some(({ marcador }) => marcador.identificador === marcadorInicial) &&
+            <p role="status">O ponto solicitado está oculto pelo modo de spoilers ou não está disponível nesta região. Para revelar descobertas, altere o modo de spoilers.</p>}
           <div className="anuncio-do-marcador" aria-live="polite">
             {detalhe && (
               <div className="detalhe-marcador">
@@ -206,7 +224,14 @@ function NavegacaoDaRegiao({
                   {detalhe.textoDoSpoiler && (
                     <p className="spoiler-do-marcador"><strong>Spoiler</strong>{detalhe.textoDoSpoiler}</p>
                   )}
-                  {guia && <VinculosDoMarcador guia={guia} marcador={detalhe} marcacoes={marcacoesManuais}
+                  {conclusaoIndividual && <label className="marcacao-guia">
+                    <input type="checkbox" checked={detalhe.concluido} disabled={!progresso || controle.gravando}
+                      onChange={(evento) => void controle.salvar({ tipo: 'item_de_lista', identificador: detalhe.identificador,
+                        concluido: evento.currentTarget.checked }, 'mapa')} />
+                    Concluí este ponto
+                  </label>}
+                  {renderizarVinculos?.(detalhe)}
+                  {!conclusaoIndividual && guia && <VinculosDoMarcador guia={guia} marcador={detalhe} marcacoes={marcacoesManuais}
                     conquistasSteam={conquistasSteam} controle={controle} />}
                 </div>
                 <button className="fechar-detalhe-marcador" type="button" aria-label="Fechar detalhes do marcador"

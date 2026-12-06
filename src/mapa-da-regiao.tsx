@@ -13,6 +13,7 @@ type Propriedades = {
   cores: ReadonlyMap<string, string>;
   selecionado: string | null;
   aoSelecionar: (identificador: string) => void;
+  imagemIncluida?: string;
 };
 
 type InstanciaDeMapa = {
@@ -24,7 +25,7 @@ type InstanciaDeMapa = {
 
 const margem = { padding: [12, 12] as [number, number], animate: false };
 
-export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar }: Propriedades) {
+export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar, imagemIncluida }: Propriedades) {
   const area = useRef<HTMLDivElement>(null);
   const instancia = useRef<InstanciaDeMapa | null>(null);
   const [tentativa, definirTentativa] = useState(0);
@@ -75,10 +76,15 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
     let vigente = true;
     let endereco: string | undefined;
     let fundo: ImageOverlay | undefined;
-    lerImagemDeMapa(pacote, mapa, identificador).then((dados) => {
-      if (!vigente) return;
+    definirImagem('carregando');
+    const carregamento = imagemIncluida ? Promise.resolve(imagemIncluida) : lerImagemDeMapa(pacote, mapa, identificador).then((dados) => {
+      if (!vigente) return '';
       endereco = URL.createObjectURL(new Blob([dados], { type: 'image/png' }));
-      fundo = imageOverlay(endereco, motor.limites, { alt: `Carta de ${titulo}` })
+      return endereco;
+    });
+    carregamento.then((url) => {
+      if (!vigente) return;
+      fundo = imageOverlay(url, motor.limites, { alt: `Carta de ${titulo}` })
         .once('load', () => definirImagem('pronta'))
         .once('error', () => definirImagem('erro'))
         .addTo(motor.mapa);
@@ -90,7 +96,7 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       fundo?.off().remove();
       if (endereco) URL.revokeObjectURL(endereco);
     };
-  }, [pacote, mapa, identificador, titulo, tentativa, altura, largura]);
+  }, [pacote, mapa, identificador, titulo, tentativa, altura, largura, imagemIncluida]);
 
   useEffect(() => {
     const motor = instancia.current;
@@ -98,6 +104,8 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
     motor.camada.clearLayers();
     motor.pontos.clear();
     for (const marcador of marcadores) {
+      const rotulo = document.createElement('span');
+      rotulo.textContent = marcador.titulo;
       const ponto = circleMarker([-marcador.y, marcador.x], {
         radius: 6,
         weight: 2,
@@ -106,7 +114,7 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
         fillOpacity: marcador.concluido ? 0.35 : 1,
         dashArray: marcador.concluido ? '2 2' : undefined,
         bubblingMouseEvents: false,
-      }).on('click', () => aoSelecionar(marcador.identificador)).addTo(motor.camada);
+      }).bindTooltip(rotulo).on('click', () => aoSelecionar(marcador.identificador)).addTo(motor.camada);
       motor.pontos.set(marcador.identificador, ponto);
     }
   }, [marcadores, cores, aoSelecionar, altura, largura]);

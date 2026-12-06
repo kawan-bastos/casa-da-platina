@@ -24,6 +24,7 @@ import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a-steam';
+import { alvoDoPassoDoMapa, marcadorDoPassoDoWitcher } from './mapa-do-witcher';
 
 const tituloDoGuia = 'titulo-guia-publicado';
 const idDaColecaoDeGwent = 'guia-lista-colecao-de-cartas';
@@ -172,7 +173,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   const carregandoRetomada = secaoDoDestino === 'roteiro' && estado.estado === 'carregando';
   const parteExibida = secaoDoDestino === 'roteiro' && etapaSalva === etapaDaCartaDeZoltan.identificador
     ? 'checklist' : parteDoGuiaPublicada(destino);
-  const etapaSolicitada = alvoDoDestino?.startsWith('guia-etapa-') ? alvoDoDestino.slice('guia-etapa-'.length) : undefined;
+  const etapaSolicitada = alvoDoDestino?.startsWith('guia-etapa-')
+    ? alvoDoDestino.slice('guia-etapa-'.length).replace(/-passo-\d+$/, '') : undefined;
   const etapaAberta = etapasDoRoteiro.find(({ identificador }) => identificador === (etapaSolicitada ?? etapaSalva))
     ?? etapasDoRoteiro[0];
   const indiceDoCapitulo = etapasDoRoteiro.indexOf(etapaAberta);
@@ -257,6 +259,12 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   itens: itensMarcados, gravando: !salvo || gravando,
                   aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: (spoiler) => spoiler?.texto ?? null,
                 }} />
+                {lista.itens.some(({ texto }) => texto.includes('Comprar de Elsa,') || texto.startsWith('Zoltan Chivay ·')
+                  || texto.startsWith('Demônio do Poço ·')) && <a className="ligacao-inicio"
+                    href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa', marcador: marcadorDoPassoDoWitcher(
+                      lista.identificador === 'contratos-base' ? 6 : lista.identificador.includes('neutras') ? 3 : 2) }, origem)}>
+                    Ver locais em Pomar Branco no mapa
+                  </a>}
                 {vinculos(guia.conquistas.filter((conquista) => conquista.listas.includes(lista.identificador))
                   .map(({ identificador }) => identificador), 'conquista')}
               </div>
@@ -385,8 +393,9 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               </figure>
 
               <ol className="passos-do-capitulo">
-                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, video }) => (
+                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, video }, indice) => (
                   <PassoDoGuia key={titulo} titulo={titulo} onde={onde} antes={antes} como={como} conferir={conferir}
+                    id={etapaAberta.identificador === 'pomar-branco' ? alvoDoPassoDoMapa(indice + 1) : undefined}
                     video={video && <VideoDoPasso {...video} />}
                     midia={captura ? <CapturaDoPasso captura={capturasDosPassos[captura]} esquema={imagem} />
                       : imagem && <EsquemaDoPasso esquema={imagem} />}>
@@ -401,6 +410,10 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                           </p>
                         )}
                         {cartaoDaConquista(conquista)}
+                        {etapaAberta.identificador === 'pomar-branco' && marcadorDoPassoDoWitcher(indice + 1) &&
+                          <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, {
+                            secao: 'mapa', marcador: marcadorDoPassoDoWitcher(indice + 1),
+                          }, origem)}>Ver este local no mapa de Pomar Branco</a>}
                         {(checklist || conquista === 'card-collector' || conquista === 'i-have-a-gwent-problem') && <div className="acoes-do-passo">
                           {checklist && vinculos([checklist], 'lista')}
                           {(conquista === 'card-collector' || conquista === 'i-have-a-gwent-problem') &&
