@@ -12,7 +12,7 @@ The Witcher 3 é a referência do aplicativo. Abra o jogo pelo catálogo **Guias
 
 As capturas foram feitas em 1.270 px com dados simulados de progresso e conquistas.
 
-Abra também as duas imagens de exemplo enviadas na revisão de Silent Hill 2. Elas mostram o [Jogo base de The Witcher 3 com os objetivos recolhidos](https://chatgpt.com/library?file_id=libfile_c8ac2e1842588191b98673546e70bf67&account_id=personal) e [um passo expandido com aviso, ações, conferência e cartão de conquista](https://chatgpt.com/library?file_id=libfile_20470b2ea19c81918d05779e29673d82&account_id=personal). Reproduza a hierarquia e o espaçamento usando os componentes compartilhados. Abra as mesmas seções no app caso os anexos estejam indisponíveis.
+Abra também as referências capturadas no executável Windows. O [Jogo base com os objetivos recolhidos](capturas/referencia-witcher-jogo-base.png) mostra a busca e o controle de spoilers. O [passo expandido da preparação](capturas/referencia-witcher-passo-expandido.png) mostra a ordem do aviso, das ações, da conferência e do cartão de conquista. Compare a hierarquia e o espaçamento usando os componentes compartilhados.
 
 ## O que reutilizar
 

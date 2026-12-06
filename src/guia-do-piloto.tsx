@@ -5,11 +5,12 @@ import { ConsultaExterna } from './consulta-externa';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  ObjetivosDoGuia, AvisoDoGuia, EstruturaDoGuia, InstrucoesDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia,
+  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia,
+  SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
 import {
-  conquistaDaPlatina, edicoesPlayStation, etapaDaCartaDeZoltan, guiasDoWitcher, listaDaCartaDeZoltan,
+  colecionaveisDoCapituloDoWitcher, conquistaDaPlatina, edicoesPlayStation, etapaDaCartaDeZoltan, guiasDoWitcher, listaDaCartaDeZoltan,
   nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
 import { Icone } from './inicio';
@@ -30,7 +31,12 @@ const opcoesDePlataforma = (Object.keys(nomesDasPlataformasDoGuia) as Plataforma
   valor, rotulo: nomesDasPlataformasDoGuia[valor], simbolo: valor,
 }));
 const iconesDasConquistas: Readonly<Partial<Record<string, { desbloqueado: string; pendente: string }>>> = iconesDoWitcher;
+const iconeDaPlatinaPorEdicao: Record<EdicaoPlayStation, string> = {
+  ps4: 'https://m.exophase.com/psn/awards/s/460j8d.png',
+  ps5: 'https://m.exophase.com/psn/awards/s/6463415.png',
+};
 const eChecklistDeGwent = (id: string) => id === listaDaCartaDeZoltan.identificador || id.startsWith('gwent-');
+const idDoItem = (identificador: string) => `guia-lista-item-${identificador}`;
 
 const grupos = [
   { parte: 'jogo-base', dlc: null },
@@ -171,6 +177,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     ?? etapasDoRoteiro[0];
   const indiceDoCapitulo = etapasDoRoteiro.indexOf(etapaAberta);
   const capitulo = capitulos[etapaAberta.identificador];
+  const colecionaveis = parteExibida === 'roteiro' ? colecionaveisDoCapituloDoWitcher(etapaAberta) : [];
   const trofeus = plataforma === 'playstation';
   const objetivos = trofeus ? 'troféus' : 'conquistas';
 
@@ -204,17 +211,22 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     );
   }
 
+  function iconeDoObjetivo(identificador: string) {
+    const arquivos = iconesDasConquistas[identificador];
+    const arquivo = identificador === conquistaDaPlatina ? iconeDaPlatinaPorEdicao[edicao]
+      : arquivos?.[concluidas.has(identificador) ? 'desbloqueado' : 'pendente'] ?? null;
+    return <IconeDaConquista key={arquivo} arquivo={arquivo} idAplicativo={idDoPilotoSteam} />;
+  }
+
   function cartaoDaConquista(identificador: string | undefined) {
     const conquista = guia.conquistas.find((item) => item.identificador === identificador);
     if (!conquista) return null;
-    const icones = iconesDasConquistas[conquista.identificador];
-    const arquivo = icones?.[concluidas.has(conquista.identificador) ? 'desbloqueado' : 'pendente'] ?? null;
     const alvo = `guia-conquista-${conquista.identificador}`;
     return (
       <CartaoDeConquistaDoPasso titulo={conquista.titulo} descricao={conquista.texto.split('\n')[0]}
         href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia', parte: parteDaConquista(conquista.dlc), alvo }, origem)}
         onClick={(evento) => focarAoReabrirGuia(evento, alvo)}
-        icone={<IconeDaConquista key={arquivo} arquivo={arquivo} idAplicativo={idDoPilotoSteam} />} />
+        icone={iconeDoObjetivo(conquista.identificador)} />
     );
   }
 
@@ -241,7 +253,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   </p>}
                   {gravarEtapa(etapaDaCartaDeZoltan.identificador)}
                 </>}
-                <ListasDeVerificacao listas={[lista]} controles={{
+                <ListasDeVerificacao listas={[lista]} idDoItem={idDoItem} controles={{
                   itens: itensMarcados, gravando: !salvo || gravando,
                   aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: (spoiler) => spoiler?.texto ?? null,
                 }} />
@@ -373,8 +385,9 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               </figure>
 
               <ol className="passos-do-capitulo">
-                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura }) => (
+                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, video }) => (
                   <PassoDoGuia key={titulo} titulo={titulo} onde={onde} antes={antes} como={como} conferir={conferir}
+                    video={video && <VideoDoPasso {...video} />}
                     midia={captura ? <CapturaDoPasso captura={capturasDosPassos[captura]} esquema={imagem} />
                       : imagem && <EsquemaDoPasso esquema={imagem} />}>
                         {etapaAberta.identificador === 'pomar-branco' && conquista === 'card-collector' && (
@@ -398,15 +411,15 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               </ol>
 
               <AjudaDoCapitulo consulta={capitulo.consulta} />
-              <details className="metas-do-capitulo">
-                <summary>{objetivos === 'troféus' ? 'Troféus' : 'Conquistas'} e checklists deste capítulo</summary>
-                {etapaAberta.conquistas.length > 0 && (
-                  <ul className="cartoes-das-metas" aria-label={`${objetivos} deste capítulo`}>
-                    {etapaAberta.conquistas.map((identificador) => <li key={identificador}>{cartaoDaConquista(identificador)}</li>)}
-                  </ul>
-                )}
-                {vinculos(etapaAberta.listas, 'lista')}
-              </details>
+              {etapaAberta.conquistas.length > 0 && (
+                <ul className="cartoes-das-metas" aria-label={`${objetivos} deste capítulo`}>
+                  {etapaAberta.conquistas.map((identificador) => <li key={identificador}>{cartaoDaConquista(identificador)}</li>)}
+                </ul>
+              )}
+              <ColecionaveisDoCapitulo listas={colecionaveis} destino={(lista, item) => caminhoDaFicha(guiaPublicado.jogo, {
+                secao: 'guia', parte: 'checklist', alvo: item ? idDoItem(item.identificador) : `guia-lista-${lista.identificador}`,
+              }, origem)} />
+              {vinculos(etapaAberta.listas.filter((id) => !colecionaveis.some(({ identificador }) => identificador === id)), 'lista')}
               <nav className="continuar-capitulo" aria-label="Continuar o roteiro">
                 {[etapasDoRoteiro[indiceDoCapitulo - 1], etapasDoRoteiro[indiceDoCapitulo + 1]].map((etapa, lado) => etapa && (
                   <LinkDoGuia key={etapa.identificador} parte="roteiro" alvo={`guia-etapa-${etapa.identificador}`} origem={origem}
@@ -456,7 +469,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   {' '}<LinkDoGuia parte="roteiro" alvo="guia-etapa-baw-inicio" origem={origem}>primeiro combate em Toussaint</LinkDoGuia> e
                   {' '}<LinkDoGuia parte="roteiro" alvo="guia-etapa-baw-finais" origem={origem}>dos finais alternativos</LinkDoGuia>.</p>}
                 <ObjetivosDoGuia key={parte} objetivos={conquistas} concluidas={concluidas} sincronizadas={desbloqueios}
-                  rotulo={objetivos} alvo={alvoDoDestino}
+                  rotulo={objetivos} alvo={alvoDoDestino} icone={(objetivo) => iconeDoObjetivo(objetivo.identificador)}
                   resumo={plataforma === 'xbox' && ` · ${conquistas.filter(({ identificador }) => concluidas.has(identificador))
                     .reduce((total, item) => total + (item.gamerscore ?? 0), 0)} G`}
                   controles={salvo && <SeletorDeSpoilers modo={salvo.modo_spoilers} gravando={gravando}
@@ -487,6 +500,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               <li><ConsultaExterna endereco={catalogos[trofeus ? edicao : plataforma]}>Lista de {objetivos} em português</ConsultaExterna></li>
               <li><ConsultaExterna endereco={fonteDoGuia}>Notas do patch 5.02 · CD PROJEKT RED</ConsultaExterna></li>
               <li><ConsultaExterna endereco="https://gwentcards.github.io/">Checklist externo de cartas de Gwent</ConsultaExterna></li>
+              <li><ConsultaExterna endereco="https://steamcommunity.com/sharedfiles/filedetails/?id=852367583">Gwent em português · Jogo base</ConsultaExterna></li>
+              <li><ConsultaExterna endereco="https://gamergeek.com.br/topico/2782/the-witcher-3-como-conseguir-todas-as-cartas-de-gwent-dos-dlcs">Gwent em português · Expansões</ConsultaExterna></li>
               <li><ConsultaExterna endereco="https://cdn-l-thewitcher.cdprojektred.com/media/TW3/Pdf/GwentManuals/en-Manual-Gwent-ONLINE.pdf">
                 Manual ilustrado de Gwent · CD PROJEKT RED · em inglês
               </ConsultaExterna></li>

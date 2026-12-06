@@ -16,7 +16,7 @@
     {
       "identificador": "pomar-branco",
       "titulo": "Pomar Branco e Vízima",
-      "texto": "Aprender Gwent na taverna, vencer o estudioso se possível e obter o guia de cartas quando disponível.\nComprar todas as cartas do estoque da taverneira antes de partir. Caso perca o momento, verificar o comerciante resgatado Bram; versões corrigidas oferecem rotas alternativas.\nVisitar os seis locais de poder de Pomar Branco e ativar os cinco tipos em uma mesma janela de tempo para Poder para dar e vender.\nCompletar o contrato Devil by the Well (Demônio do Poço). Pode ser uma tentativa de O que é justo, é justo; confirmar desbloqueio posteriormente.\nConcluir o objetivo principal do grifo e obter Lilás e groselha. Não dependa de o grifo contar para O que é justo, é justo: reserve outros contratos.\nEm Vízima, desafiar o nobre no pátio e obter sua carta de líder de Foltest.\nLer livros, coletar fórmulas e explorar pontos de viagem rápida.",
+      "texto": "Aprender Gwent na taverna, vencer o estudioso se possível e obter o guia de cartas quando disponível.\nComprar todas as cartas do estoque da taverneira antes de partir. Caso perca o momento, verificar o comerciante resgatado Bram; versões corrigidas oferecem rotas alternativas.\nVisitar os seis locais de poder de Pomar Branco e ativar os cinco tipos em uma mesma janela de tempo para Poder para dar e vender.\nCompletar o contrato Demônio do Poço. Pode ser uma tentativa de O que é justo, é justo; confirmar desbloqueio posteriormente.\nConcluir o objetivo principal do grifo e obter Lilás e groselha. Não dependa de o grifo contar para O que é justo, é justo: reserve outros contratos.\nEm Vízima, desafiar o nobre no pátio e obter sua carta de líder de Foltest.\nLer livros, coletar fórmulas e explorar pontos de viagem rápida.",
       "dlc": null,
       "conquistas": ["lilac-and-gooseberries", "power-overwhelming", "card-collector", "even-odds"],
       "listas": ["gwent-regioes"],
@@ -38,22 +38,22 @@
         {"identificador": "keira-final","tipo": "perdivel","texto": "não concluir a última missão de Keira sem um save manual e sem garantir que a cadeia de recrutamento continuará disponível.","spoiler": null},
         {"identificador": "byways","tipo": "perdivel","texto": "Antes de encerrar The Mystery of the Byways Murders, interrogue os moradores e siga as pistas até o vampiro Sarasti. Reserve dois contratos para O que é justo, é justo e salve antes de cada tentativa sem sinais, poções, óleos, bombas ou mutagênicos.","spoiler": null}
       ],
-      "spoiler": {"revelar_na_etapa": "velen", "texto": "em For the Advancement of Learning, convença Keira a abandonar o plano dela e ir para Kaer Morhen. Não a mate nem permita que procure Radovid. O romance não é requisito da conquista Amizade colorida."}
+      "spoiler": {"revelar_na_etapa": "velen", "texto": "em Pelo avanço da aprendizagem, convença Keira a abandonar o plano dela e ir para Kaer Morhen. Não a mate nem permita que procure Radovid. O romance não é requisito da conquista Amizade colorida."}
     },
     {
       "identificador": "novigrad",
       "titulo": "Novigrad e Oxenfurt",
-      "texto": "Resgatar o personagem da história principal associado a Amigo é para essas coisas.\nIniciar e finalizar A Matter of Life and Death (Triss), vencendo as três partidas de Gwent do baile antes de avançar a festa.\nConcluir Now or Never; ajudar Triss e os magos. Romance não é obrigatório para Rapaziada.\nCompletar Redania's Most Wanted, An Eye for an Eye (manter Ves viva) e A Deadly Plot.\nCompletar A Dangerous Game de Zoltan e escolher as cartas, não dinheiro.\nFinalizar as cadeias Gwent: Playing Innkeeps, Big City Players e Old Pals; jogar com Thaler quando estiver disponível.\nFortalecer o baralho para High Stakes; levar a taxa de entrada de 1.000 coroas, salvar antes de entrar e vencer as quatro partidas.\nConcluir as três corridas do memorial Vegelbud e o Palio; salvar antes da competição final.\nVencer as lutas regionais e fazer contratos, incluindo An Elusive Thief e Doors Slamming Shut.",
+      "texto": "Resgatar o personagem da história principal associado a Amigo é para essas coisas.\nIniciar e finalizar Uma questão de vida e morte (Triss), vencendo as três partidas de Gwent do baile antes de avançar a festa.\nConcluir Agora ou nunca; ajudar Triss e os magos. Romance não é obrigatório para Rapaziada.\nCompletar A mais procurada de Redânia, Olho por olho (manter Ves viva) e Um plano letal.\nCompletar Um jogo perigoso de Zoltan e escolher as cartas, não dinheiro.\nFinalizar as cadeias Gwent: Jogando contra Taverneiros, Jogadores da Cidade Grande e Velhos Amigos; jogar com Thaler quando estiver disponível.\nFortalecer o baralho para Jogo grande; levar a taxa de entrada de 1.000 coroas, salvar antes de entrar e vencer as quatro partidas.\nConcluir as três corridas do memorial Vegelbud e o Palio; salvar antes da competição final.\nVencer as lutas regionais e fazer contratos, incluindo An Elusive Thief e Doors Slamming Shut.",
       "dlc": null,
       "conquistas": ["a-friend-in-need", "the-doppler-effect", "ashes-to-ashes", "gwent-master", "geralt-and-friends", "card-collector", "fast-and-furious", "brawl-master", "geralt-the-professional", "assassin-of-kings"],
       "listas": ["gwent-risco", "gwent-regioes", "contratos-base", "corridas-base", "lutas-base", "gwent-torneio-passiflora"],
       "pre_requisitos": [],
       "alertas": [
-        {"identificador": "triss-antes-da-ilha","tipo": "perdivel","texto": "Faça A Matter of Life and Death e Now or Never antes da Ilha das Névoas. Em Now or Never, ajude Triss a evacuar os magos.","spoiler": null},
+        {"identificador": "triss-antes-da-ilha","tipo": "perdivel","texto": "Faça Uma questão de vida e morte e Agora ou nunca antes da viagem à Ilha da Neblina. Em Agora ou nunca, ajude Triss a evacuar os magos.","spoiler": null},
         {"identificador": "baile-gwent","tipo": "perdivel","texto": "o torneio do baile só está disponível durante a missão. Vencer as três rodadas e confirmar as recompensas antes de sair.","spoiler": null},
         {"identificador": "zoltan-cartas","tipo": "perdivel","texto": "escolher as três cartas raras como recompensa do trabalho para Zoltan.","spoiler": null},
-        {"identificador": "passiflora","tipo": "perdivel","texto": "não aceitar derrotas no torneio High Stakes; carregar o save se perder. Não avançar a trama até confirmar os quatro líderes obtidos.","spoiler": null},
-        {"identificador": "ves","tipo": "perdivel","texto": "salvar antes de An Eye for an Eye; completar a missão preservando Ves.","spoiler": null},
+        {"identificador": "passiflora","tipo": "perdivel","texto": "não aceitar derrotas no torneio Jogo grande; carregar o save se perder. Não avançar a trama até confirmar os quatro líderes obtidos.","spoiler": null},
+        {"identificador": "ves","tipo": "perdivel","texto": "salvar antes de Olho por olho; completar a missão preservando Ves.","spoiler": null},
         {"identificador": "doppler","tipo": "perdivel","texto": "salvar antes da perseguição em An Elusive Thief e não deixar o alvo escapar.","spoiler": null},
         {"identificador": "provas-finitas","tipo": "perdivel","texto": "Salve antes do Palio e das finais das corridas. Nas lutas de punho, recuse propostas para perder e tente uma vitória sem dano enquanto houver adversários disponíveis.","spoiler": null}
       ],
@@ -62,27 +62,27 @@
     {
       "identificador": "skellige",
       "titulo": "Skellige",
-      "texto": "Avançar a história regional; concluir Nameless para Necromante.\nCompletar Possession, The Lord of Undvik, King's Gambit e Coronation.\nApoiar Cerys ou Hjalmar em King's Gambit; não abandonar os dois candidatos.\nConcluir Gwent: Skellige Style e Shock Therapy; comprar e ganhar cartas nos povoados.\nVencer as quatro corridas Heroes' Pursuits e as lutas da região, incluindo Olaf.\nCompletar In the Heart of the Woods: escolher a rota de Sven e derrotar o leshen.\nDestruir os cinco ninhos de Skellige para Dedetização; combinar com ninhos do continente para Bomba, bomba, olha a bomba!.\nConcluir contratos da região; terminar o campeonato de lutas após as três cadeias regionais.",
+      "texto": "Avançar a história regional; concluir Sem Nome para Necromante.\nCompletar Possessão, O Senhor de Undvik, A aposta do Rei e Coroação.\nApoiar Cerys ou Hjalmar em A aposta do Rei; não abandonar os dois candidatos.\nConcluir Gwent: à la Skellige e Terapia de choque; comprar e ganhar cartas nos povoados.\nVencer as quatro corridas Heroes' Pursuits e as lutas da região, incluindo Olaf.\nCompletar No coração da floresta: escolher a rota de Sven e derrotar o leshen.\nDestruir os cinco ninhos de Skellige para Dedetização; combinar com ninhos do continente para Bomba, bomba, olha a bomba!.\nConcluir contratos da região; terminar o campeonato de lutas após as três cadeias regionais.",
       "dlc": null,
       "conquistas": ["necromancer", "kingmaker", "fiend-or-foe", "woodland-spirit", "brawler", "brawl-master", "fast-and-furious", "pest-control", "card-collector", "geralt-the-professional", "full-crew"],
       "listas": ["gwent-regioes", "corridas-base", "lutas-base"],
       "pre_requisitos": [],
       "alertas": [
-        {"identificador": "sucessao-skellige","tipo": "perdivel","texto": "resolver a escolha do governante antes de partir para a Ilha das Névoas; essa cadeia também afeta a disponibilidade de um aliado.","spoiler": null},
-        {"identificador": "espirito-bosque","tipo": "perdivel","texto": "em In the Heart of the Woods, não escolher a solução pacífica de Harald se o objetivo for Espírito do bosque.","spoiler": null}
+        {"identificador": "sucessao-skellige","tipo": "perdivel","texto": "resolver a escolha do governante antes de partir para a Ilha da Neblina; essa cadeia também afeta a disponibilidade de um aliado.","spoiler": null},
+        {"identificador": "espirito-bosque","tipo": "perdivel","texto": "em No coração da floresta, não escolher a solução pacífica de Harald se o objetivo for Espírito do bosque.","spoiler": null}
       ],
       "spoiler": null
     },
     {
       "identificador": "antes-ilha",
-      "titulo": "Preparação para Ilha das Névoas",
-      "texto": "Conclua os checklists de aliados e de decisões políticas antes de embarcar. Algumas missões secundárias desaparecem do diário ao aceitar o aviso da Ilha das Névoas.",
+      "titulo": "Preparação para a Ilha da Neblina",
+      "texto": "Conclua os checklists de aliados e de decisões políticas antes de embarcar. Algumas missões secundárias desaparecem do diário ao aceitar o aviso da Ilha da Neblina.",
       "dlc": null,
       "conquistas": ["full-crew", "card-collector", "assassin-of-kings"],
       "listas": ["aliados-kaer-morhen", "rota-regicida"],
       "pre_requisitos": [],
       "alertas": [
-        {"identificador": "entrada-ilha","tipo": "ponto_de_nao_retorno","texto": "não entrar na Ilha das Névoas enquanto as tarefas críticas acima estiverem pendentes. Se algo estiver indisponível, volte a um save anterior.","spoiler": null}
+        {"identificador": "entrada-ilha","tipo": "ponto_de_nao_retorno","texto": "não entrar na Ilha da Neblina enquanto as tarefas críticas acima estiverem pendentes. Se algo estiver indisponível, volte a um save anterior.","spoiler": null}
       ],
       "spoiler": null
     },
@@ -95,9 +95,9 @@
       "listas": ["rota-regicida"],
       "pre_requisitos": [],
       "alertas": [
-        {"identificador": "dijkstra-dialogo","tipo": "perdivel","texto": "guardar save antes do diálogo com Dijkstra em Blindingly Obvious. Uma resolução violenta bloqueia a missão política posterior.","spoiler": null}
+        {"identificador": "dijkstra-dialogo","tipo": "perdivel","texto": "guardar save antes do diálogo com Dijkstra em Cegamente óbvio. Uma resolução violenta bloqueia a missão política posterior.","spoiler": null}
       ],
-      "spoiler": {"revelar_na_etapa": "final-campanha", "texto": "participar de Reason of State e chegar ao assassinato de Radovid. O desfecho político posterior não é o requisito principal da conquista Regicida."}
+      "spoiler": {"revelar_na_etapa": "final-campanha", "texto": "participar de Motivo de Estado e chegar ao assassinato de Radovid. O desfecho político posterior não é o requisito principal da conquista Regicida."}
     },
     {
       "identificador": "limpeza-base",
@@ -113,21 +113,21 @@
     {
       "identificador": "hos-inicio",
       "titulo": "Hearts of Stone: início, casamento e leilão",
-      "texto": "Iniciar Evil's Soft First Touches e concluir o combate principal inicial.\nEm Dead Man's Party, guardar save e realizar todas as atividades da festa antes de encerrá-la; fazer as opcionais primeiro.\nEm Open Sesame!, levar pelo menos 1.000 coroas e comprar os três itens do leilão.",
+      "texto": "Iniciar Primeiros toques delicados do Mal e concluir o combate principal inicial.\nEm Festa bem morta, guardar save e realizar todas as atividades da festa antes de encerrá-la; fazer as opcionais primeiro.\nEm Abre-te sésamo!, levar pelo menos 1.000 coroas e comprar os três itens do leilão.",
       "dlc": "Hearts of Stone",
       "conquistas": ["im-not-kissing-that", "let-the-good-times-roll", "shopaholic"],
       "listas": ["hos-casamento-lista", "hos-leilao-lista"],
       "pre_requisitos": [],
       "alertas": [
-        {"identificador": "casamento-hos","tipo": "perdivel","texto": "Antes de Dead Man’s Party, salve. Faça todas as atividades do casamento, começando pelas opcionais, antes de falar com quem encerra a festa.","spoiler": null},
-        {"identificador": "leilao-hos","tipo": "perdivel","texto": "Antes de Open Sesame!, faça um save separado e leve pelo menos 1.000 coroas. Arremate todos os três lotes.","spoiler": null}
+        {"identificador": "casamento-hos","tipo": "perdivel","texto": "Antes de Festa bem morta, salve. Faça todas as atividades do casamento, começando pelas opcionais, antes de falar com quem encerra a festa.","spoiler": null},
+        {"identificador": "leilao-hos","tipo": "perdivel","texto": "Antes de Abre-te sésamo!, faça um save separado e leve pelo menos 1.000 coroas. Arremate todos os três lotes.","spoiler": null}
       ],
       "spoiler": null
     },
     {
       "identificador": "hos-final",
       "titulo": "Hearts of Stone: mundo pintado e conclusão",
-      "texto": "Guardar save antes de Scenes From a Marriage.\nReconstruir as oito memórias, incluindo a primeira opcional no jardim.\nNo confronto dos seis pesadelos, provocar todos antes de derrotar qualquer um.\nTerminar a história da expansão.\nCompletar as demais conquistas de equipamento, acampamentos, combate, alquimia e Gwent.",
+      "texto": "Guardar save antes de Cenas de um casamento.\nReconstruir as oito memórias, incluindo a primeira opcional no jardim.\nNo confronto dos seis pesadelos, provocar todos antes de derrotar qualquer um.\nTerminar a história da expansão.\nCompletar as demais conquistas de equipamento, acampamentos, combate, alquimia e Gwent.",
       "dlc": "Hearts of Stone",
       "conquistas": ["curator-of-nightmares", "when-its-many-against-one", "pacta-sunt-servanda", "wild-rose-dethorned", "i-wore-ofieri-before-it-was-cool", "killed-it", "can-quit-anytime-i-want", "return-to-sender", "rad-steez-bro", "moo-rderer"],
       "listas": ["hos-memorias-lista", "hos-ofier-lista"],
@@ -140,23 +140,23 @@
     {
       "identificador": "baw-inicio",
       "titulo": "Blood and Wine: chegada e atividades",
-      "texto": "Salvar antes do combate inicial e matar Golyat com um disparo de besta no olho.\nConclua The Warble of a Smitten Knight, com vitória em cada prova, antes de avançar Capture the Castle.\nIniciar There Can Be Only One e planejar as cinco virtudes.\nEm Wine Wars, investigar as duas propriedades antes de entregar qualquer um dos trabalhos.\nIniciar Corvo Bianco, mutações, diagramas de grão-mestre e cartas do baralho Skellige.",
+      "texto": "Salvar antes do combate inicial e matar Golyat com um disparo de besta no olho.\nConclua O gorjeio de um cavaleiro ferido, com vitória em cada prova, antes de avançar Capture o castelo.\nIniciar Só pode haver um e planejar as cinco virtudes.\nEm Guerra dos Vinhos, investigar as duas propriedades antes de entregar qualquer um dos trabalhos.\nIniciar Corvo Bianco, mutações, diagramas de grão-mestre e cartas do baralho Skellige.",
       "dlc": "Blood and Wine",
       "conquistas": ["the-witchers-gone-south", "david-and-golyat", "a-knight-to-remember", "embodiment-of-the-five-virtues", "the-grapes-of-wrath-stomped"],
       "listas": ["baw-virtudes", "baw-vinhedos"],
       "pre_requisitos": [],
       "alertas": [
         {"identificador": "golyat","tipo": "perdivel","texto": "a primeira luta em Toussaint tem uma condição exclusiva de finalização. Se o alvo morrer de outro modo, recarregar imediatamente.","spoiler": null},
-        {"identificador": "torneio-toussaint","tipo": "perdivel","texto": "Salve antes de The Warble of a Smitten Knight. Ganhe todas as provas, continue competindo quando puder sair e conclua o torneio antes de avançar Capture the Castle.","spoiler": null},
+        {"identificador": "torneio-toussaint","tipo": "perdivel","texto": "Salve antes de O gorjeio de um cavaleiro ferido. Ganhe todas as provas, continue competindo quando puder sair e conclua o torneio antes de avançar Capture o castelo.","spoiler": null},
         {"identificador": "vinhedos","tipo": "perdivel","texto": "não entregar os problemas de uma propriedade isoladamente antes de descobrir a origem do conflito de ambas.","spoiler": null},
-        {"identificador": "virtudes-inicio","tipo": "perdivel","texto": "Antes da arena em The Beast of Toussaint e das escolhas da história, confira o checklist das cinco virtudes. Salve antes de decidir se poupa o Shaelmaar.","spoiler": null}
+        {"identificador": "virtudes-inicio","tipo": "perdivel","texto": "Antes da arena em A Fera de Toussaint e das escolhas da história, confira o checklist das cinco virtudes. Salve antes de decidir se poupa o Shaelmaar.","spoiler": null}
       ],
       "spoiler": null
     },
     {
       "identificador": "baw-finais",
       "titulo": "Blood and Wine: finais alternativos",
-      "texto": "Crie um save separado antes de The Night of Long Fangs. Em Beyond Hill and Dale, faça outro save antes de falar com a menina dos fósforos e de plantar os feijões.\nSe precisar consultar a sequência exata, selecione o modo Completo. Escolha a fita em uma tentativa e deixar a fita de lado na outra. Confirme os dois desbloqueios na sua plataforma antes de sobrescrever os saves.",
+      "texto": "Crie um save separado antes de A noite das longas presas. Em Beyond Hill and Dale, faça outro save antes de falar com a menina dos fósforos e de plantar os feijões.\nSe precisar consultar a sequência exata, selecione o modo Completo. Escolha a fita em uma tentativa e deixar a fita de lado na outra. Confirme os dois desbloqueios na sua plataforma antes de sobrescrever os saves.",
       "dlc": "Blood and Wine",
       "conquistas": ["last-action-hero", "kling-of-the-clink"],
       "listas": [],
@@ -164,12 +164,12 @@
       "alertas": [
         {"identificador": "finais-baw","tipo": "ponto_de_nao_retorno","texto": "guardar um save que permita escolher duas resoluções diferentes. Não sobrescrevê-lo antes de obter ambas as conquistas.","spoiler": null}
       ],
-      "spoiler": {"revelar_na_etapa": "baw-finais", "texto": "Criar save antes de The Night of Long Fangs; escolher a rota que leva à busca por Syanna.\nCriar outro save em Beyond Hill and Dale antes de interagir com a menina dos fósforos e antes de plantar os feijões.\nConcluir a rota obtendo a fita; confirmar O último grande herói.\nRecarregar o save anterior à fita e concluir a rota sem obtê-la; confirmar Freguês do xadrez.\nRetomar o save final preferido.\na fita protege Syanna no confronto posterior. Com ela, Geralt pode receber a condecoração; sem ela, Syanna morre e Geralt vai para a prisão. A medalha e a prisão são desfechos incompatíveis em uma única linha de save."}
+      "spoiler": {"revelar_na_etapa": "baw-finais", "texto": "Criar save antes de A noite das longas presas; escolher a rota que leva à busca por Syanna.\nCriar outro save em Beyond Hill and Dale antes de interagir com a menina dos fósforos e antes de plantar os feijões.\nConcluir a rota obtendo a fita; confirmar O último grande herói.\nRecarregar o save anterior à fita e concluir a rota sem obtê-la; confirmar Freguês do xadrez.\nRetomar o save final preferido.\na fita protege Syanna no confronto posterior. Com ela, Geralt pode receber a condecoração; sem ela, Syanna morre e Geralt vai para a prisão. A medalha e a prisão são desfechos incompatíveis em uma única linha de save."}
     },
     {
       "identificador": "baw-limpeza",
       "titulo": "Limpeza de Toussaint",
-      "texto": "Completar There Can Be Only One e confirmar Aerondight.\nFinalizar a resolução conjunta de Wine Wars e voltar para receber a homenagem.\nFazer as nove melhorias de Corvo Bianco.\nEncontrar todos os diagramas de grão-mestre e equipar um conjunto de seis peças.\nDesenvolver uma mutação e completar o baralho Skellige.\nConcluir Hasta la Vista™.",
+      "texto": "Completar Só pode haver um e confirmar Aerondight.\nFinalizar a resolução conjunta de Guerra dos Vinhos e voltar para receber a homenagem.\nFazer as nove melhorias de Corvo Bianco.\nEncontrar todos os diagramas de grão-mestre e equipar um conjunto de seis peças.\nDesenvolver uma mutação e completar o baralho Skellige.\nConcluir Hasta la Vista™.",
       "dlc": "Blood and Wine",
       "conquistas": ["embodiment-of-the-five-virtues", "the-grapes-of-wrath-stomped", "playing-house", "weapon-w", "turned-every-stone", "dressed-to-kill", "i-have-a-gwent-problem", "hasta-la-vista"],
       "listas": ["baw-virtudes", "baw-vinhedos", "baw-corvo-bianco", "baw-diagramas"],
@@ -209,7 +209,7 @@
     {
       "identificador": "necromancer",
       "titulo": "Necromante",
-      "texto": "Termine Nameless com Yennefer em Skellige.",
+      "texto": "Termine Sem Nome com Yennefer em Skellige.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -218,7 +218,7 @@
     {
       "identificador": "something-more",
       "titulo": "Algo mais",
-      "texto": "Conclua a missão da Ilha das Névoas.",
+      "texto": "Conclua a missão da Ilha da Neblina.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -281,7 +281,7 @@
     {
       "identificador": "kingmaker",
       "titulo": "Realeza",
-      "texto": "Faça Possession e The Lord of Undvik, apoie um dos dois irmãos em King's Gambit e conclua Coronation.",
+      "texto": "Faça Possessão e O Senhor de Undvik, apoie um dos dois irmãos em A aposta do Rei e conclua Coroação.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -290,7 +290,7 @@
     {
       "identificador": "full-crew",
       "titulo": "Rapaziada",
-      "texto": "Conclua o checklist de aliados antes de entrar na Ilha das Névoas. Após o resgate, avance a preparação em Kaer Morhen até confirmar o desbloqueio.",
+      "texto": "Conclua o checklist de aliados antes de entrar na Ilha da Neblina. Após o resgate, avance a preparação em Kaer Morhen até confirmar o desbloqueio.",
       "dlc": null,
       "listas": ["aliados-kaer-morhen"],
       "spoiler": null,
@@ -299,7 +299,7 @@
     {
       "identificador": "assassin-of-kings",
       "titulo": "Regicida",
-      "texto": "Faça a cadeia política inicial; em Blindingly Obvious mantenha Dijkstra cooperativo. Termine Reason of State.",
+      "texto": "Faça a cadeia política inicial; em Cegamente óbvio mantenha Dijkstra cooperativo. Termine Motivo de Estado.",
       "dlc": null,
       "listas": ["rota-regicida"],
       "spoiler": null,
@@ -371,7 +371,7 @@
     {
       "identificador": "woodland-spirit",
       "titulo": "Espírito do bosque",
-      "texto": "Em In the Heart of the Woods, escolha Sven; rastreie e derrote o leshen. Não usar a solução de Harald.",
+      "texto": "Em No coração da floresta, escolha Sven; rastreie e derrote o leshen. Não usar a solução de Harald.",
       "dlc": null,
       "listas": [],
       "spoiler": null,
@@ -380,7 +380,7 @@
     {
       "identificador": "card-collector",
       "titulo": "Colecionador de cartas",
-      "texto": "Complete Collect ’Em All com as cartas do jogo base. Consulte o livro de Gwent para rastrear regiões e use os checklists para as partidas e compras que podem ser perdidas. Cartas das expansões ficam fora da coleção exigida.",
+      "texto": "Complete Colete Todos com as cartas do jogo base. Consulte o livro de Gwent para rastrear regiões e use os checklists para as partidas e compras que podem ser perdidas. Cartas das expansões ficam fora da coleção exigida.",
       "dlc": null,
       "listas": ["carta-de-zoltan", "gwent-risco", "gwent-regioes", "gwent-torneio-passiflora"],
       "spoiler": null,
@@ -389,7 +389,7 @@
     {
       "identificador": "gwent-master",
       "titulo": "Mestre do gwent",
-      "texto": "Vença os quatro adversários de High Stakes no Passiflora; não aceite derrota.",
+      "texto": "Vença os quatro adversários de Jogo grande no Passiflora; não aceite derrota.",
       "dlc": null,
       "listas": ["gwent-torneio-passiflora"],
       "spoiler": null,
@@ -650,7 +650,7 @@
     {
       "identificador": "im-not-kissing-that",
       "titulo": "Não vou beijar isso",
-      "texto": "Vença o chefe inicial da expansão em Evil's Soft First Touches.",
+      "texto": "Vença o chefe inicial da expansão em Primeiros toques delicados do Mal.",
       "dlc": "Hearts of Stone",
       "listas": [],
       "spoiler": null,
@@ -659,7 +659,7 @@
     {
       "identificador": "let-the-good-times-roll",
       "titulo": "Que os bons tempos continuem!",
-      "texto": "Realize as dez atividades da festa antes de terminar Dead Man's Party.",
+      "texto": "Realize as dez atividades da festa antes de terminar Festa bem morta.",
       "dlc": "Hearts of Stone",
       "listas": ["hos-casamento-lista"],
       "spoiler": null,
@@ -668,7 +668,7 @@
     {
       "identificador": "shopaholic",
       "titulo": "Viciado em compras",
-      "texto": "Compre os três lotes de Open Sesame!; faça um save antes do leilão, leve 1.000 ou mais coroas.",
+      "texto": "Compre os três lotes de Abre-te sésamo!; faça um save antes do leilão, leve 1.000 ou mais coroas.",
       "dlc": "Hearts of Stone",
       "listas": ["hos-leilao-lista"],
       "spoiler": null,
@@ -677,7 +677,7 @@
     {
       "identificador": "curator-of-nightmares",
       "titulo": "Curador de pesadelos",
-      "texto": "Reconstrua todas as oito cenas de memória de Scenes From a Marriage, inclusive a opcional no jardim.",
+      "texto": "Reconstrua todas as oito cenas de memória de Cenas de um casamento, inclusive a opcional no jardim.",
       "dlc": "Hearts of Stone",
       "listas": ["hos-memorias-lista"],
       "spoiler": null,
@@ -767,7 +767,7 @@
     {
       "identificador": "the-witchers-gone-south",
       "titulo": "O bruxo está à solta",
-      "texto": "Aceite a missão Envoys, Wineboys e chegue a Toussaint.",
+      "texto": "Aceite a missão Advindo dos vinhedos e chegue a Toussaint.",
       "dlc": "Blood and Wine",
       "listas": [],
       "spoiler": null,
@@ -785,7 +785,7 @@
     {
       "identificador": "a-knight-to-remember",
       "titulo": "Campeão dos campeões",
-      "texto": "Em The Warble of a Smitten Knight, vença tiro de besta, corrida e combate; continue o torneio quando for oferecida a opção de desistir.",
+      "texto": "Em O gorjeio de um cavaleiro ferido, vença tiro de besta, corrida e combate; continue o torneio quando for oferecida a opção de desistir.",
       "dlc": "Blood and Wine",
       "listas": [],
       "spoiler": null,
@@ -794,7 +794,7 @@
     {
       "identificador": "embodiment-of-the-five-virtues",
       "titulo": "A encarnação das cinco virtudes",
-      "texto": "Demonstre cinco virtudes durante missões de Toussaint; complete There Can Be Only One e receba Aerondight.",
+      "texto": "Demonstre cinco virtudes durante missões de Toussaint; complete Só pode haver um e receba Aerondight.",
       "dlc": "Blood and Wine",
       "listas": ["baw-virtudes"],
       "spoiler": null,
@@ -803,7 +803,7 @@
     {
       "identificador": "the-grapes-of-wrath-stomped",
       "titulo": "Colhendo as vinhas da ira",
-      "texto": "Investigue as duas propriedades de Wine Wars, encontre a causa comum antes de entregar as tarefas e conclua a cadeia conjunta. Volte após o prazo informado.",
+      "texto": "Investigue as duas propriedades de Guerra dos Vinhos, encontre a causa comum antes de entregar as tarefas e conclua a cadeia conjunta. Volte após o prazo informado.",
       "dlc": "Blood and Wine",
       "listas": ["baw-vinhedos"],
       "spoiler": null,
@@ -812,7 +812,7 @@
     {
       "identificador": "last-action-hero",
       "titulo": "O último grande herói",
-      "texto": "Faça um save manual antes de The Night of Long Fangs. Consulte Finais alternativos para repetir a escolha.",
+      "texto": "Faça um save manual antes de A noite das longas presas. Consulte Finais alternativos para repetir a escolha.",
       "dlc": "Blood and Wine",
       "listas": [],
       "spoiler": {"revelar_na_etapa": "baw-finais", "texto": "Guarde os saves indicados em Finais alternativos. A escolha da fita nessa rota permite obter a condecoração."},
@@ -821,7 +821,7 @@
     {
       "identificador": "kling-of-the-clink",
       "titulo": "Freguês do xadrez",
-      "texto": "Faça um save manual antes de The Night of Long Fangs. Consulte Finais alternativos para repetir a escolha.",
+      "texto": "Faça um save manual antes de A noite das longas presas. Consulte Finais alternativos para repetir a escolha.",
       "dlc": "Blood and Wine",
       "listas": [],
       "spoiler": {"revelar_na_etapa": "baw-finais", "texto": "Guarde os saves indicados em Finais alternativos. Recarregue o save anterior à escolha da fita e conclua a outra ramificação."},
@@ -839,7 +839,7 @@
     {
       "identificador": "weapon-w",
       "titulo": "A arma \"B\"",
-      "texto": "Faça Turn and Face the Strange após receber a carta; desbloqueie e desenvolva uma mutação com pontos e mutagênicos.",
+      "texto": "Faça Vire-se e encare o estranho após receber a carta; desbloqueie e desenvolva uma mutação com pontos e mutagênicos.",
       "dlc": "Blood and Wine",
       "listas": [],
       "spoiler": null,
@@ -866,7 +866,7 @@
     {
       "identificador": "i-have-a-gwent-problem",
       "titulo": "Quanto mais gwent melhor",
-      "texto": "Complete o baralho de Skellige seguindo Gwent: To Everything - Turn, Turn, Tournament! e a missão de coleta Gwent: Never Fear, Skellige's Here. Use a segunda como rastreador das cartas faltantes; vencer o torneio não é requisito da coleção.",
+      "texto": "Complete o baralho de Skellige seguindo Gwent: O jogo mortal e a missão de coleta Gwent: Nada tema, Skellige vale a pena. Use a segunda como rastreador das cartas faltantes; vencer o torneio não é requisito da coleção.",
       "dlc": "Blood and Wine",
       "listas": [],
       "spoiler": null,
@@ -898,16 +898,16 @@
       "itens": [
         {"identificador": "gwent-baile-dandelion","texto": "Dandelion · Torneio do baile de Triss: vencer todas as rodadas.","spoiler": null},
         {"identificador": "gwent-baile-milva","texto": "Milva · Mesmo torneio.","spoiler": null},
-        {"identificador": "gwent-baile-bruxa","texto": "Vampire: Bruxa · Mesmo torneio.","spoiler": null},
-        {"identificador": "gwent-zoltan-isengrim","texto": "Isengrim Faoiltiarna · A Dangerous Game: escolher cartas ao finalizar.","spoiler": null},
+        {"identificador": "gwent-baile-bruxa","texto": "Vampiro: Lâmia · Mesmo torneio.","spoiler": null},
+        {"identificador": "gwent-zoltan-isengrim","texto": "Isengrim Faoiltiarna · Um jogo perigoso: escolher cartas ao finalizar.","spoiler": null},
         {"identificador": "gwent-zoltan-natalis","texto": "John Natalis · Mesmo trabalho para Zoltan.","spoiler": null},
         {"identificador": "gwent-zoltan-fringilla","texto": "Fringilla Vigo · Mesmo trabalho para Zoltan.","spoiler": null},
         {"identificador": "gwent-barone","texto": "Sigismund Dijkstra · Jogar com o Barão antes que saia de cena.","spoiler": null},
-        {"identificador": "gwent-thaler","texto": "Geralt of Rivia · Jogar com Thaler assim que disponível.","spoiler": null},
-        {"identificador": "gwent-lambert","texto": "Triss Merigold · Jogar com Lambert durante Old Pals, antes de avançar a história.","spoiler": null},
+        {"identificador": "gwent-thaler","texto": "Geralt de Rívia · Jogar com Thaler assim que disponível.","spoiler": null},
+        {"identificador": "gwent-lambert","texto": "Triss Merigold · Jogar com Lambert durante Velhos Amigos, antes de avançar a história.","spoiler": null},
         {"identificador": "gwent-dijkstra","texto": "Esterad Thyssen · Jogar com Dijkstra na cadeia de Novigrad antes da resolução política.","spoiler": null},
-        {"identificador": "gwent-roche","texto": "Saesenthessis · Jogar com Vernon Roche na cadeia Old Pals.","spoiler": null},
-        {"identificador": "gwent-shock-therapy","texto": "Iorveth · Concluir Shock Therapy em Gedyneith.","spoiler": null},
+        {"identificador": "gwent-roche","texto": "Saesenthessis · Jogar com Vernon Roche na cadeia Velhos Amigos.","spoiler": null},
+        {"identificador": "gwent-shock-therapy","texto": "Iorveth · Concluir Terapia de choque em Gedyneith.","spoiler": null},
         {"identificador": "gwent-white-orchard","texto": "Compras e partida inicial · Conferir taverneira, Bram e estudioso em Pomar Branco.","spoiler": null},
         {"identificador": "gwent-vizima","texto": "Carta do nobre de Vízima · Vencer o nobre no pátio.","spoiler": null},
         {"identificador": "gwent-claywich","texto": "Estoque do comerciante de Claywich · Libertar o comerciante e conferir seu estoque na aldeia.","spoiler": null}
@@ -918,10 +918,10 @@
       "titulo": "Torneio do Passiflora",
       "dlc": null,
       "itens": [
-        {"identificador": "gwent-high-stakes-foltest","texto": "Foltest: The Steel-Forged · Derrotar Bernard Tulle no Passiflora.","spoiler": null},
-        {"identificador": "gwent-high-stakes-emhyr","texto": "Emhyr var Emreis: The Relentless · Derrotar Sasha.","spoiler": null},
-        {"identificador": "gwent-high-stakes-francesca","texto": "Francesca Findabair: Queen of Dol Blathanna · Derrotar Finneas.","spoiler": null},
-        {"identificador": "gwent-high-stakes-eredin","texto": "Eredin: Bringer of Death · Derrotar Tybalt.","spoiler": null}
+        {"identificador": "gwent-high-stakes-foltest","texto": "Foltest — Nascido do Aço · Derrotar Bernard Tulle no Passiflora.","spoiler": null},
+        {"identificador": "gwent-high-stakes-emhyr","texto": "Emhyr var Emreis — o Implacável · Derrotar Sasha.","spoiler": null},
+        {"identificador": "gwent-high-stakes-francesca","texto": "Francesca Findabair — Rainha de Dol Blathanna · Derrotar Finneas.","spoiler": null},
+        {"identificador": "gwent-high-stakes-eredin","texto": "Eredin — Arauto da Morte · Derrotar Tybalt.","spoiler": null}
       ]
     },
     {
@@ -932,14 +932,14 @@
         {"identificador": "gwent-pomar","texto": "Pomar Branco: tutorial, compras e oponentes.","spoiler": null},
         {"identificador": "gwent-vizima-regiao","texto": "Vízima: partida do nobre.","spoiler": null},
         {"identificador": "gwent-velen-regiao","texto": "Velen Players; Poleiro do Corvo, Estalagem da Encruzilhada, Lindenvale, Midcopse e Claywich.","spoiler": null},
-        {"identificador": "gwent-taverneiros","texto": "Playing Innkeeps, incluindo Stjepan em Oxenfurt.","spoiler": null},
-        {"identificador": "gwent-cidade-grande","texto": "Big City Players, incluindo Vimme Vivaldi e adversários seguintes.","spoiler": null},
-        {"identificador": "gwent-velhos-amigos","texto": "Old Pals, incluindo Zoltan, Roche, Lambert e Thaler.","spoiler": null},
-        {"identificador": "gwent-festa","texto": "A Matter of Life and Death: três cartas.","spoiler": null},
-        {"identificador": "gwent-jogo-perigoso","texto": "A Dangerous Game: três cartas.","spoiler": null},
-        {"identificador": "gwent-torneio","texto": "High Stakes: quatro líderes.","spoiler": null},
-        {"identificador": "gwent-skellige-regiao","texto": "Skellige Style, incluindo Ermion, Gremist e demais adversários.","spoiler": null},
-        {"identificador": "gwent-terapia","texto": "Shock Therapy.","spoiler": null},
+        {"identificador": "gwent-taverneiros","texto": "Jogando contra Taverneiros, incluindo Stjepan em Oxenfurt.","spoiler": null},
+        {"identificador": "gwent-cidade-grande","texto": "Jogadores da Cidade Grande, incluindo Vimme Vivaldi e adversários seguintes.","spoiler": null},
+        {"identificador": "gwent-velhos-amigos","texto": "Velhos Amigos, incluindo Zoltan, Roche, Lambert e Thaler.","spoiler": null},
+        {"identificador": "gwent-festa","texto": "Uma questão de vida e morte: três cartas.","spoiler": null},
+        {"identificador": "gwent-jogo-perigoso","texto": "Um jogo perigoso: três cartas.","spoiler": null},
+        {"identificador": "gwent-torneio","texto": "Jogo grande: quatro líderes.","spoiler": null},
+        {"identificador": "gwent-skellige-regiao","texto": "Skellige Style, incluindo Arminho, Gremist e demais adversários.","spoiler": null},
+        {"identificador": "gwent-terapia","texto": "Terapia de choque.","spoiler": null},
         {"identificador": "gwent-random","texto": "Adversários comuns restantes e estoques não visitados; conferir livro.","spoiler": null},
         {"identificador": "gwent-confirmacao","texto": "Colecionador de cartas desbloqueada na plataforma.","spoiler": null}
       ]
@@ -949,7 +949,7 @@
       "titulo": "Contratos",
       "dlc": null,
       "itens": [
-        {"identificador": "contrato-devil-by-the-well","texto": "Devil by the Well · Pomar Branco (extra de segurança)","spoiler": null},
+        {"identificador": "contrato-devil-by-the-well","texto": "Demônio do Poço · Pomar Branco (extra de segurança)","spoiler": null},
         {"identificador": "contrato-jenny","texto": "Jenny o' the Woods · Velen","spoiler": null},
         {"identificador": "contrato-missing-brother","texto": "Missing Brother · Velen","spoiler": null},
         {"identificador": "contrato-mysterious-tracks","texto": "Mysterious Tracks · Velen","spoiler": null},
@@ -1064,7 +1064,7 @@
       "titulo": "Ofier",
       "dlc": "Hearts of Stone",
       "itens": [
-        {"identificador": "ofier-diagramas","texto": "Completar From Ofier's Distant Shores e obter traduções com comerciante de Upper Mill.","spoiler": null},
+        {"identificador": "ofier-diagramas","texto": "Completar Das margens distantes de Ofier e obter traduções com comerciante de Moinho Superior.","spoiler": null},
         {"identificador": "ofier-armadura","texto": "Fabricar peitoral ofieri.","spoiler": null},
         {"identificador": "ofier-luvas","texto": "Fabricar manoplas ofieri.","spoiler": null},
         {"identificador": "ofier-calcas","texto": "Fabricar calças ofieri.","spoiler": null},
@@ -1080,7 +1080,7 @@
       "titulo": "Cinco virtudes — rota segura",
       "dlc": "Blood and Wine",
       "itens": [
-        {"identificador": "virtude-compaixao","texto": "Poupar o Shaelmaar após a luta da arena em The Beast of Toussaint.","spoiler": null},
+        {"identificador": "virtude-compaixao","texto": "Poupar o Shaelmaar após a luta da arena em A Fera de Toussaint.","spoiler": null},
         {"identificador": "virtude-generosidade","texto": "Dar gorjeta ao mensageiro que entrega a carta ou pagar pela informação do engraxate quando solicitado.","spoiler": null},
         {"identificador": "virtude-honra","texto": "Aceitar e vencer o duelo do torneio ou contar a verdade ao contratante em Till Death Do You Part.","spoiler": null},
         {"identificador": "virtude-sabedoria","texto": "Em La Cage au Fou, investigar a maldição e escolher a resolução sem colheres.","spoiler": null},
@@ -1093,9 +1093,9 @@
       "titulo": "Vinhedos",
       "dlc": "Blood and Wine",
       "itens": [
-        {"identificador": "vinhedos-iniciar","texto": "Iniciar Wine Wars e aceitar as tarefas de Coronata e Vermentino.","spoiler": null},
+        {"identificador": "vinhedos-iniciar","texto": "Iniciar Guerra dos Vinhos e aceitar as tarefas de Coronata e Vermentino.","spoiler": null},
         {"identificador": "vinhedos-investigar","texto": "Investigar ambos os conjuntos de problemas e ler as pistas do sabotador; não entregar nenhuma das duas isoladamente.","spoiler": null},
-        {"identificador": "vinhedos-machina","texto": "Resolver The Deus in the Machina.","spoiler": null},
+        {"identificador": "vinhedos-machina","texto": "Resolver Guerra dos Vinhos: O deus na máquina.","spoiler": null},
         {"identificador": "vinhedos-consorting","texto": "Completar Consorting e as tarefas conjuntas de Belgaard.","spoiler": null},
         {"identificador": "vinhedos-homenagem","texto": "Aguardar três dias no jogo, voltar aos proprietários e confirmar a homenagem.","spoiler": null}
       ]
@@ -1131,19 +1131,19 @@
     },
     {
       "identificador": "aliados-kaer-morhen",
-      "titulo": "Antes da Ilha das Névoas",
+      "titulo": "Antes da Ilha da Neblina",
       "dlc": null,
       "itens": [
         {"identificador": "aliados-passo-1","texto": "Criar save manual separado antes de iniciar a viagem.","spoiler": null},
         {"identificador": "aliados-passo-2","texto": "Keira enviada a Kaer Morhen.","spoiler": null},
-        {"identificador": "aliados-passo-3","texto": "Triss: A Matter of Life and Death e Now or Never concluídas.","spoiler": null},
-        {"identificador": "aliados-passo-4","texto": "Roche e Ves: An Eye for an Eye concluída com Ves viva.","spoiler": null},
-        {"identificador": "aliados-passo-5","texto": "Zoltan consultado em Brothers in Arms: Novigrad.","spoiler": null},
-        {"identificador": "aliados-passo-6","texto": "Roche consultado em Brothers in Arms: Novigrad.","spoiler": null},
-        {"identificador": "aliados-passo-7","texto": "Ermion (Arminho) recrutado em Skellige.","spoiler": null},
+        {"identificador": "aliados-passo-3","texto": "Triss: Uma questão de vida e morte e Agora ou nunca concluídas.","spoiler": null},
+        {"identificador": "aliados-passo-4","texto": "Roche e Ves: Olho por olho concluída com Ves viva.","spoiler": null},
+        {"identificador": "aliados-passo-5","texto": "Zoltan consultado em Irmãos de guerra: Novigrad.","spoiler": null},
+        {"identificador": "aliados-passo-6","texto": "Roche consultado em Irmãos de guerra: Novigrad.","spoiler": null},
+        {"identificador": "aliados-passo-7","texto": "Arminho (Arminho) recrutado em Skellige.","spoiler": null},
         {"identificador": "aliados-passo-8","texto": "Sucessão concluída e Hjalmar recrutado por meio do governante.","spoiler": null},
-        {"identificador": "aliados-passo-9","texto": "Trama política inicial: Redania's Most Wanted, An Eye for an Eye e A Deadly Plot concluídas.","spoiler": null},
-        {"identificador": "aliados-passo-10","texto": "Baile de Gwent e A Dangerous Game resolvidos; confirmar cartas de NPCs que podem sair de cena.","spoiler": null},
+        {"identificador": "aliados-passo-9","texto": "Trama política inicial: A mais procurada de Redânia, Olho por olho e Um plano letal concluídas.","spoiler": null},
+        {"identificador": "aliados-passo-10","texto": "Baile de Gwent e Um jogo perigoso resolvidos; confirmar cartas de NPCs que podem sair de cena.","spoiler": null},
         {"identificador": "aliados-passo-11","texto": "Verificar diário de missões para outras pendências sensíveis.","spoiler": null}
       ]
     },
@@ -1152,11 +1152,11 @@
       "titulo": "Decisões para Regicida",
       "dlc": null,
       "itens": [
-        {"identificador": "regicida-redania","texto": "Conclua Redania’s Most Wanted antes da Ilha das Névoas.","spoiler": null},
-        {"identificador": "regicida-ves","texto": "Conclua An Eye for an Eye com Ves viva antes da Ilha das Névoas.","spoiler": null},
-        {"identificador": "regicida-trama","texto": "Conclua A Deadly Plot antes da Ilha das Névoas.","spoiler": null},
-        {"identificador": "regicida-dialogo","texto": "Salve antes do diálogo com Dijkstra em Blindingly Obvious. Escolha a saída pacífica.","spoiler": {"revelar_na_etapa": "final-campanha","texto": "Ofereça a Dijkstra informações sobre os planos de Emhyr. Agredi-lo bloqueia a missão seguinte."}},
-        {"identificador": "regicida-reason","texto": "Conclua Reason of State assim que estiver disponível.","spoiler": null}
+        {"identificador": "regicida-redania","texto": "Conclua A mais procurada de Redânia antes da viagem à Ilha da Neblina.","spoiler": null},
+        {"identificador": "regicida-ves","texto": "Conclua Olho por olho com Ves viva antes da viagem à Ilha da Neblina.","spoiler": null},
+        {"identificador": "regicida-trama","texto": "Conclua Um plano letal antes da viagem à Ilha da Neblina.","spoiler": null},
+        {"identificador": "regicida-dialogo","texto": "Salve antes do diálogo com Dijkstra em Cegamente óbvio. Escolha a saída pacífica.","spoiler": {"revelar_na_etapa": "final-campanha","texto": "Ofereça a Dijkstra informações sobre os planos de Emhyr. Agredi-lo bloqueia a missão seguinte."}},
+        {"identificador": "regicida-reason","texto": "Conclua Motivo de Estado assim que estiver disponível.","spoiler": null}
       ]
     }
   ]

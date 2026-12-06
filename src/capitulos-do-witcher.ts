@@ -12,6 +12,7 @@ type PassoDoCapitulo = {
   checklist?: string;
   imagem?: EsquemaDoCapitulo;
   captura?: keyof typeof capturasDosPassos;
+  video?: { video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string };
 };
 
 type CapituloDoWitcher = {
@@ -85,14 +86,14 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
   },
   'pomar-branco': {
     objetivo: 'Saia da primeira região com a carta do estudioso, as compras da taverna e a preparação de combate feitas.',
-    percurso: ['Chegada à taverna', 'Elsa no balcão', 'Aldert em uma mesa', 'Nobre no pátio de Vizima'],
+    percurso: ['Chegada à taverna', 'Elsa no balcão', 'Aldert em uma mesa', 'Nobre no pátio de Vizíma'],
     passos: [
       {
         titulo: 'Encontre a taverna e faça um save manual',
         onde: 'Missão Lilás e Groselha, primeira parada com Vesemir',
         antes: 'Faça as compras, vença Aldert e confira Zoltan antes de falar com Vesemir na taverna depois de matar o grifo. Essa conversa inicia O Incidente em Pomar Branco. Quando a história avançar, Elsa e Aldert saem da taverna.',
         como: [
-          'No Diário, acompanhe Lilás e Groselha. Depois do encontro com o grifo na estrada, siga Vesemir até a taverna da aldeia, perto da placa de viagem rápida da ponte (Woesong Bridge).',
+          'No Diário, acompanhe Lilás e Groselha. Depois do encontro com o grifo na estrada, siga Vesemir até a taverna da aldeia, perto da placa de viagem rápida da Ponte da Canção do Desalento.',
           'Quando terminar a conversa inicial e voltar a controlar Geralt, pause e escolha Salvar jogo. Se a opção estiver bloqueada, espere a conversa ou o combate acabar.',
           'Escolha um espaço manual novo. Guarde esse arquivo até confirmar as compras e a carta de Zoltan.',
         ].join('\n'),
@@ -104,8 +105,8 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         imagem: imagemDaTaverna,
         como: [
           'Dentro da taverna, vá ao balcão e fale com Elsa. Escolha a opção de ver o que ela tem à venda e destaque cada carta na loja para ler seu nome.',
-          'Compre Isca (Decoy), Catapulta (Catapult), Blue Stripes Commando, Crinfrid Reavers Dragon Hunter e Foltest: Lord Commander of the North. As três últimas são o comando das Listras Azuis, os caçadores de dragões de Crinfrid e a carta de líder Foltest. Confira pelo nome e pelo tipo de carta se o seu jogo estiver em português.',
-          'Se faltarem coroas, volte para comprar o restante antes de entregar a caçada ao grifo. Se Elsa já tiver saído, procure Bram perto da ponte, na entrada da aldeia. Ele vende as quatro cartas de Reinos do Norte que faltarem. Se deixou a Isca para trás, procure outra com o intendente da fortaleza do Poleiro do Corvo, em Velen.',
+          'Compre Isca, Catapulta, Comando dos Listras Azuis, Caçador de Dragões Saqueadores de Crinfrid e a carta de líder Foltest — Comandante do Norte.',
+          'Se faltarem coroas, volte antes de entregar a caçada ao grifo. Se Elsa já tiver saído, procure Bram, o mercador que você salvou do grifo, na entrada da aldeia perto da ponte. Confira o estoque dele antes de viajar para outra região.',
         ].join('\n'),
         conferir: 'Revise as cinco compras antes de sair da região. Zoltan vem da partida contra Aldert.',
         checklist: 'gwent-regioes',
@@ -122,6 +123,8 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
           'Se Aldert passar primeiro e você estiver atrás por pouco, jogue só o suficiente para ultrapassar a pontuação dele e passe. Como a mão precisa durar até o fim da partida, guarde algumas cartas fortes para a próxima rodada.',
         ].join('\n'),
         conferir: 'Ao vencer a partida, procure Zoltan Chivay na recompensa. Confirme no baralho no próximo passo.',
+        video: { video: 'JH1s3UYiDbU', inicio: 0, titulo: 'Como jogar uma partida contra Aldert', canal: 'Echolallies',
+          resumo: 'Interface em inglês. O vídeo demonstra as rodadas contra o estudioso com cartas disponíveis em Pomar Branco.' },
       },
       {
         titulo: 'Confirme que Zoltan Chivay entrou na coleção',
@@ -143,7 +146,17 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       { titulo: 'Aprenda a usar os Locais de Poder', onde: 'Pedras altas marcadas entre os pontos de interesse do mapa', como: 'Interaja segurando o botão até Geralt absorver o poder. Ative os bônus dos cinco sinais antes que o primeiro expire: Aard, Axii, Igni, Quen e Yrden. Pomar Branco tem seis pedras porque um sinal se repete. Se estiver difícil chegar a todas, descubra as placas de viagem primeiro e repita o trajeto com calma.', conquista: 'power-overwhelming' },
       { titulo: 'Resolva o contrato do poço e a caçada ao grifo', captura: 'grifo', onde: 'Quadro de avisos da vila e marcadores da missão principal', como: 'Leia o aviso do Demônio do Poço e siga a investigação com os sentidos de bruxo. Para o grifo, siga o diário até falar com a herbalista e encontre o caçador que mostra a área de ataque. Conclua a caçada antes de voltar à taverna. Se usar sinais ou óleo no poço, faça O que é justo, é justo mais tarde com outros contratos.', conquista: 'even-odds' },
-      { titulo: 'Desafie o nobre em Vizima', onde: 'Pátio do palácio, depois de avançar com Yennefer', como: 'Yennefer é a feiticeira que procura Geralt no fim do prólogo. Quando puder circular no palácio, procure o nobre sentado no pátio e escolha jogar Gwent. A vitória dá uma carta de líder de Foltest. Se o baralho ainda estiver fraco, anote a partida e volte depois.', conferir: 'Confira a carta no baralho de Reinos do Norte. Se tiver o livro de Gwent, use as contagens dele para encontrar regiões pendentes.', checklist: 'gwent-risco' },
+      {
+        titulo: 'Desafie o nobre em Vizíma',
+        onde: 'Pátio do Castelo Real de Vizíma, depois da audiência com Emhyr',
+        como: [
+          'Depois da audiência, quando o jogo deixar você circular pelo castelo, procure o nobre nilfgaardiano sentado num banco no pátio.',
+          'Fale com ele e escolha jogar Gwent. Se o seu baralho ainda estiver fraco, volte pelo ponto de viagem do castelo depois de reforçá-lo.',
+          'Ao vencer, abra Baralho de Gwent, selecione Reinos do Norte e confira Foltest — Mestre do Cerco entre os líderes.',
+        ].join('\n'),
+        conferir: 'A carta dá força dobrada às suas unidades de cerco quando você usa a habilidade do líder.',
+        checklist: 'gwent-risco',
+      },
     ],
     consulta: { rotulo: 'Ver Aldert, Elsa e Bram no guia ilustrado', autor: 'Prima Games · em inglês', url: 'https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/the-gwentlefolk-of-the-northern-realms/the-gwentlefolk-of-white-orchard' },
   },
@@ -170,10 +183,10 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
           legenda: 'Esquema de apoio. Recrute Keira.',
         },
         onde: 'Cadeia da feiticeira encontrada em Hunting a Witch',
-        antes: 'Salve antes de conversar com Keira na torre em For the Advancement of Learning. A decisão final pode impedir que ela ajude mais tarde.',
+        antes: 'Salve antes de conversar com Keira na torre em Pelo avanço da aprendizagem. A decisão final pode impedir que ela ajude mais tarde.',
         como: [
           'Siga Hunting a Witch até encontrar Keira, a feiticeira que mora em Velen. Avance a história até receber An Invitation from Keira Metz.',
-          'Termine A Towerful of Mice e A Favor for a Friend. Em For the Advancement of Learning, salve do lado de fora da torre antes de falar com ela.',
+          'Termine Uma torre repleta de ratazanas e Um favor para uma amiga. Em Pelo avanço da aprendizagem, salve do lado de fora da torre antes de falar com ela.',
           'Pergunte sobre as anotações e alerte Keira sobre o risco de procurar Radovid. Sugira que vá a Kaer Morhen e confirme que aceitou.',
         ].join('\n'),
         conferir: 'Keira deve aceitar ir à fortaleza. O romance é opcional.',
@@ -204,10 +217,10 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Faça as corridas e lutas locais',
-        onde: 'Quadro no Poleiro do Corvo e cadeia Fists of Fury: Velen',
+        onde: 'Quadro no Poleiro do Corvo e cadeia Punhos da Fúria: Velen',
         como: [
           'Procure o organizador das corridas no Poleiro do Corvo. Na prova, passe pelos portões em ordem e alivie o galope nas curvas para recuperar vigor.',
-          'Em Fists of Fury: Velen, ative a missão e siga os marcadores dos lutadores. Salve antes de aceitar o desafio.',
+          'Em Punhos da Fúria: Velen, ative a missão e siga os marcadores dos lutadores. Salve antes de aceitar o desafio.',
           'Mantenha distância, espere a guarda abrir e responda com golpes curtos. Marque a vitória no checklist.',
         ].join('\n'),
         checklist: 'lutas-base',
@@ -226,32 +239,32 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
           descricao: 'Entrada dos Vegelbud — salve. Mesas da festa — vença as três partidas. Confira as cartas antes de seguir Triss.',
           legenda: 'Esquema de apoio. Gwent no baile.',
         },
-        onde: 'A Matter of Life and Death, festa na propriedade dos Vegelbud',
+        onde: 'Uma questão de vida e morte, festa na propriedade dos Vegelbud',
         antes: 'Salve antes de entrar no baile. Faça as três partidas antes de seguir Triss para o objetivo principal da festa.',
         como: [
           'Acompanhe a missão de Triss, a feiticeira que pede ajuda em Novigrad, até a propriedade dos Vegelbud. Salve antes de entrar.',
           'Quando puder circular na festa, encontre o grupo de jogadores de Gwent perto das mesas e fale com quem organiza as partidas.',
           'Vença os três adversários e confira as cartas antes de continuar com Triss. Se uma derrota encerrar o torneio, recarregue o save da entrada.',
         ].join('\n'),
-        conferir: 'Tenha Dandelion, Milva e Vampire: Bruxa na coleção antes de sair.',
+        conferir: 'Tenha Dandelion, Milva e Vampiro: Lâmia na coleção antes de sair.',
         checklist: 'gwent-risco',
       },
       {
         titulo: 'Ajude Triss a evacuar os magos',
-        onde: 'Now or Never, após o baile',
+        onde: 'Agora ou nunca, após o baile',
         como: [
-          'Depois do baile, ative Now or Never e volte a falar com Triss. Aceite ajudar os magos a fugir.',
+          'Depois do baile, ative Agora ou nunca e volte a falar com Triss. Aceite ajudar os magos a fugir.',
           'Siga os marcadores da evacuação até o cais e termine a conversa depois da fuga.',
-          'Confira se a missão aparece em Concluídas antes da Ilha das Névoas. A escolha romântica fica a seu critério.',
+          'Confira se a missão aparece em Concluídas antes da viagem à Ilha da Neblina. A escolha romântica fica a seu critério.',
         ].join('\n'),
         checklist: 'aliados-kaer-morhen',
       },
       {
         titulo: 'Peça cartas como pagamento a Zoltan',
-        onde: 'A Dangerous Game, conversa com Zoltan em Novigrad',
+        onde: 'Um jogo perigoso, conversa com Zoltan em Novigrad',
         antes: 'Salve antes de entregar os itens da missão. Na escolha da recompensa, selecione as cartas.',
         como: [
-          'Em Novigrad, procure Zoltan, o anão amigo de Geralt, e acompanhe A Dangerous Game. Recupere as três cartas seguindo o Diário.',
+          'Em Novigrad, procure Zoltan, o anão amigo de Geralt, e acompanhe Um jogo perigoso. Recupere as três cartas seguindo o Diário.',
           'Crie um save antes da conversa de entrega. Quando Zoltan oferecer dinheiro ou cartas, escolha as cartas.',
           'Procure Isengrim Faoiltiarna, John Natalis e Fringilla Vigo na coleção.',
         ].join('\n'),
@@ -260,26 +273,27 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Deixe as missões políticas prontas',
-        onde: 'Diário → Redania’s Most Wanted, An Eye for an Eye e A Deadly Plot',
-        antes: 'Salve antes do combate em An Eye for an Eye. Corra para ajudar Ves e mantenha-a viva.',
+        onde: 'Diário → A mais procurada de Redânia, Olho por olho e Um plano letal',
+        antes: 'Salve antes do combate em Olho por olho. Corra para ajudar Ves e mantenha-a viva.',
         como: [
-          'Conclua Redania’s Most Wanted, An Eye for an Eye e A Deadly Plot antes da Ilha das Névoas. Ative uma por vez no Diário para localizar os encontros.',
-          'Em An Eye for an Eye, Roche pede ajuda para salvar Ves. Na luta, vá direto até ela e elimine primeiro os inimigos à volta.',
-          'Em A Deadly Plot, liberte Thaler. Quando puder conversar com ele depois do resgate, desafie-o para ganhar Geralt of Rivia.',
+          'Conclua A mais procurada de Redânia, Olho por olho e Um plano letal antes da viagem à Ilha da Neblina. Ative uma por vez no Diário para localizar os encontros.',
+          'Em Olho por olho, Roche pede ajuda para salvar Ves. Na luta, vá direto até ela e elimine primeiro os inimigos à volta.',
+          'Em Um plano letal, liberte Thaler. Quando puder conversar com ele depois do resgate, desafie-o para ganhar Geralt de Rívia.',
         ].join('\n'),
         checklist: 'rota-regicida',
       },
       {
         titulo: 'Entre no Passiflora com o baralho reforçado',
-        onde: 'High Stakes, torneio no bordel Passiflora',
+        onde: 'Jogo grande, torneio no bordel Passiflora',
         antes: 'Salve antes de pagar a inscrição de 1.000 coroas. Perder uma partida impede avançar no torneio para obter todos os líderes.',
         como: [
           'Reforce o baralho com as cadeias de taverneiros, jogadores da cidade e velhos amigos. Espiões ajudam a comprar cartas e guardar unidades fortes para a última rodada.',
-          'Salve antes da inscrição de High Stakes no Passiflora. Vença Bernard Tulle, Sasha, Finneas e Tybalt.',
+          'Salve antes da inscrição de Jogo grande no Passiflora. Vença Bernard Tulle, Sasha, Finneas e Tybalt.',
           'Confira cada líder no checklist do torneio. Se a carta de Eredin faltar depois da final na Remastered, confira se instalou o patch 5.02.',
         ].join('\n'),
         conquista: 'gwent-master',
         checklist: 'gwent-torneio-passiflora',
+        video: { video: '65_LQY0JNx0', inicio: 0, titulo: 'As partidas do torneio do Passiflora', canal: 'PSNTroféus' },
       },
       {
         titulo: 'Corra no memorial Vegelbud e no Palio',
@@ -301,11 +315,11 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     passos: [
       {
         titulo: 'Viaje às ilhas e encontre Yennefer',
-        onde: 'Missão principal Destination: Skellige no porto de Novigrad',
+        onde: 'Missão principal Destino: Skellige no porto de Novigrad',
         como: [
-          'Ative Destination: Skellige e procure o capitão indicado no porto de Novigrad. Tenha 1.000 coroas para pagar a travessia.',
+          'Ative Destino: Skellige e procure o capitão indicado no porto de Novigrad. Tenha 1.000 coroas para pagar a travessia.',
           'Ao chegar às ilhas, siga o Diário para reencontrar Yennefer, a feiticeira aliada de Geralt.',
-          'Continue a investigação até concluir Nameless e confira o desbloqueio.',
+          'Continue a investigação até concluir Sem Nome e confira o desbloqueio.',
         ].join('\n'),
         conquista: 'necromancer',
       },
@@ -317,22 +331,22 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
           legenda: 'Esquema de apoio. Sucessão de Skellige.',
         },
         onde: 'Kaer Trolde, fortaleza do clã an Craite',
-        antes: 'Salve antes de King’s Gambit. Aceite investigar com Cerys ou com Hjalmar quando o jogo oferecer essa escolha.',
+        antes: 'Salve antes da missão A aposta do Rei. Aceite investigar com Cerys ou com Hjalmar quando o jogo oferecer essa escolha.',
         como: [
-          'Em Kaer Trolde, complete Possession para Cerys e The Lord of Undvik para Hjalmar. Os dois são irmãos e disputam a sucessão.',
-          'Volte para King’s Gambit e salve antes do banquete. Depois da confusão, escolha investigar com um dos irmãos e siga o marcador dele.',
-          'Compareça à coroação e confira Realeza. Em Irmãos de Armas, fale com quem governa em Kaer Trolde para obter o apoio de Hjalmar.',
+          'Em Kaer Trolde, complete Possessão para Cerys e O Senhor de Undvik para Hjalmar. Os dois são irmãos e disputam a sucessão.',
+          'Volte para A aposta do Rei e salve antes do banquete. Depois da confusão, escolha investigar com um dos irmãos e siga o marcador dele.',
+          'Compareça à coroação e confira Realeza. Em Irmãos de guerra, fale com quem governa em Kaer Trolde para obter o apoio de Hjalmar.',
         ].join('\n'),
-        conferir: 'Confirme Realeza. Depois volte ao governante quando Irmãos de Armas estiver disponível para pedir Hjalmar como aliado.',
+        conferir: 'Confirme Realeza. Depois volte ao governante quando Irmãos de guerra estiver disponível para pedir Hjalmar como aliado.',
         conquista: 'kingmaker',
         checklist: 'aliados-kaer-morhen',
       },
       {
         titulo: 'Recolha as cartas das ilhas',
-        onde: 'Gwent: Skellige Style e Gedyneith',
+        onde: 'Gwent: à la Skellige e Gedyneith',
         como: [
-          'Ative Gwent: Skellige Style e siga os marcadores dos oponentes. Procure os druidas Ermion e Gremist quando aparecerem no Diário.',
-          'Em Gedyneith, aceite Shock Therapy. Observe Egill e use o ambiente para assustá-lo durante as três rotinas da missão.',
+          'Ative Gwent: à la Skellige e siga os marcadores dos oponentes. Procure os druidas Arminho e Gremist quando aparecerem no Diário.',
+          'Em Gedyneith, aceite Terapia de choque. Observe Egill e use o ambiente para assustá-lo durante as três rotinas da missão.',
           'Pegue Iorveth como recompensa e confira o checklist de Gwent antes de sair das ilhas.',
         ].join('\n'),
         checklist: 'gwent-regioes',
@@ -340,10 +354,10 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       {
         titulo: 'Siga Sven no contrato do espírito',
         captura: 'leshen',
-        onde: 'In the Heart of the Woods, aldeia de Fayrlund',
+        onde: 'No coração da floresta, aldeia de Fayrlund',
         antes: 'Salve antes de escolher entre Sven e Harald. Para Espírito do bosque, siga a investigação de Sven.',
         como: [
-          'Vá a Fayrlund em In the Heart of the Woods e use os sentidos de bruxo na trilha para identificar o leshen.',
+          'Vá a Fayrlund em No coração da floresta e use os sentidos de bruxo na trilha para identificar o leshen.',
           'Salve ao voltar à aldeia. Para Espírito do bosque, aceite ajudar Sven quando tiver de escolher entre ele e Harald.',
           'Siga os marcadores da investigação de Sven até derrotar o leshen. Confira o desbloqueio antes de abandonar o save.',
         ].join('\n'),
@@ -351,10 +365,10 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Termine as provas e destrua os ninhos',
-        onde: 'Cadeias Heroes’ Pursuits e Fists of Fury, mais os pontos de interesse das ilhas',
+        onde: 'Cadeias As Perseguições dos Heróis e Punhos da Fúria, mais os pontos de interesse das ilhas',
         como: [
-          'Em Heroes’ Pursuits, vença as três primeiras corridas para abrir a final. Marque as quatro provas ao concluir.',
-          'Em Fists of Fury, vença os três lutadores iniciais de Skellige antes de desafiar Olaf. Confira se há uma final liberada no Diário.',
+          'Em As Perseguições dos Heróis, vença as três primeiras corridas para abrir a final. Marque as quatro provas ao concluir.',
+          'Em Punhos da Fúria, vença os três lutadores iniciais de Skellige antes de desafiar Olaf. Confira se há uma final liberada no Diário.',
           'Fabrique bombas capazes de destruir ninhos, como Metralha. Derrote os monstros ao redor dos cinco ninhos de Skellige e use a ação de destruir ao se aproximar.',
         ].join('\n'),
         checklist: 'corridas-base',
@@ -363,20 +377,20 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver a rota do banquete e as escolhas em Kaer Trolde', autor: 'Prima Games · em inglês', url: 'https://primagames.com/eguides/the-witcher-3-wild-hunt-eguide/quest-walkthrough-act-i-skellige/secondary-quest-kings-gambit/at-a-good-feast-mead-and-blood-flow-in-equal-measure' },
   },
   'antes-ilha': {
-    objetivo: 'Conclua a preparação para Rapaziada e Regicida antes de aceitar o aviso de viagem da Ilha das Névoas.',
-    percurso: ['Save separado', 'Aliados de Novigrad', 'Aliados de Skellige', 'Aviso da Ilha das Névoas'],
+    objetivo: 'Conclua a preparação para Rapaziada e Regicida antes de aceitar o aviso de viagem da Ilha da Neblina.',
+    percurso: ['Save separado', 'Aliados de Novigrad', 'Aliados de Skellige', 'Aviso da Ilha da Neblina'],
     passos: [
       {
         titulo: 'Faça um save antes de viajar',
         imagem: {
           arquivo: 'antes-ilha-esquema.svg',
           descricao: 'Pare na confirmação de viagem. Guarde um save manual separado. Revise aliados, cartas e missões políticas.',
-          legenda: 'Esquema de apoio. Antes da Ilha das Névoas.',
+          legenda: 'Esquema de apoio. Antes da Ilha da Neblina.',
         },
-        onde: 'Missão The Isle of Mists no diário',
-        antes: 'Pare no aviso da Ilha das Névoas. Ao confirmar a entrada, o jogo encerra missões secundárias pendentes.',
+        onde: 'Missão A Ilha da Neblina no diário',
+        antes: 'Pare no aviso da Ilha da Neblina. Ao confirmar a entrada, o jogo encerra missões secundárias pendentes.',
         como: [
-          'Ative The Isle of Mists apenas para localizar a viagem. Pare antes de confirmar o aviso de entrada.',
+          'Ative A Ilha da Neblina apenas para localizar a viagem. Pare antes de confirmar o aviso de entrada.',
           'Crie um save manual em um espaço novo. Guarde-o até conferir recrutamento e trama política.',
           'Abra o Diário e revise as pendências dos próximos passos antes de confirmar a viagem.',
         ].join('\n'),
@@ -384,29 +398,29 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Confirme Keira, Triss, Roche, Ves e Zoltan',
-        onde: 'Irmãos de Armas: Novigrad e missões anteriores',
+        onde: 'Irmãos de guerra: Novigrad e missões anteriores',
         como: [
           'Confira se Keira aceitou ir a Kaer Morhen e se o baile e a evacuação de Triss aparecem em Concluídas.',
-          'Em An Eye for an Eye, mantenha Ves viva. Depois, ative Irmãos de Armas: Novigrad e siga o marcador até Roche para pedir ajuda.',
+          'Em Olho por olho, mantenha Ves viva. Depois, ative Irmãos de guerra: Novigrad e siga o marcador até Roche para pedir ajuda.',
           'Vá ao marcador de Zoltan e convide-o. Marque cada aliado confirmado no checklist.',
         ].join('\n'),
         conquista: 'full-crew',
       },
       {
-        titulo: 'Peça ajuda a Ermion e Hjalmar',
-        onde: 'Irmãos de Armas: Skellige',
+        titulo: 'Peça ajuda a Arminho e Hjalmar',
+        onde: 'Irmãos de guerra: Skellige',
         como: [
-          'Ative Irmãos de Armas: Skellige. Fale com Ermion no marcador da missão e peça ajuda para defender Kaer Morhen.',
+          'Ative Irmãos de guerra: Skellige. Fale com Arminho no marcador da missão e peça ajuda para defender Kaer Morhen.',
           'Em Kaer Trolde, fale com quem foi coroado e trate do apoio de Hjalmar.',
-          'Se a conversa ainda não estiver disponível, conclua King’s Gambit e a coroação antes da viagem.',
+          'Se a conversa ainda não estiver disponível, conclua A aposta do Rei e a coroação antes da viagem.',
         ].join('\n'),
       },
       {
         titulo: 'Revise as cartas e a trama política',
         onde: 'Missões secundárias e coleção de Gwent',
         como: [
-          'No baralho, verifique Dandelion, Milva e Vampire: Bruxa, do baile. Confira também Isengrim Faoiltiarna, John Natalis e Fringilla Vigo, da recompensa de Zoltan.',
-          'No Diário, confira Redania’s Most Wanted, An Eye for an Eye e A Deadly Plot em Concluídas.',
+          'No baralho, verifique Dandelion, Milva e Vampiro: Lâmia, do baile. Confira também Isengrim Faoiltiarna, John Natalis e Fringilla Vigo, da recompensa de Zoltan.',
+          'No Diário, confira A mais procurada de Redânia, Olho por olho e Um plano letal em Concluídas.',
           'Resolva as pendências antes de confirmar a viagem. Para um evento de cartas encerrado, preserve o save anterior.',
         ].join('\n'),
         checklist: 'rota-regicida',
@@ -415,14 +429,14 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver onde encontrar e convidar cada aliado', autor: 'PowerPyx · em inglês', url: 'https://www.powerpyx.com/guide/the-witcher-3-wild-hunt-full-crew-trophy-achievement-guide.html' },
   },
   'final-campanha': {
-    objetivo: 'Termine o recrutamento, desbloqueie Reason of State e conclua a campanha em Marcha da Morte.',
-    percurso: ['Ilha das Névoas', 'Kaer Morhen', 'Dijkstra em Novigrad', 'Créditos'],
+    objetivo: 'Termine o recrutamento, desbloqueie Motivo de Estado e conclua a campanha em Marcha da Morte.',
+    percurso: ['A Ilha da Neblina', 'Kaer Morhen', 'Dijkstra em Novigrad', 'Créditos'],
     passos: [
       {
         titulo: 'Volte para Kaer Morhen com os aliados',
-        onde: 'Sequência principal depois da Ilha das Névoas',
+        onde: 'Sequência principal depois da Ilha da Neblina',
         como: [
-          'Siga a história depois da Ilha das Névoas até reencontrar os aliados em Kaer Morhen.',
+          'Siga a história depois da Ilha da Neblina até reencontrar os aliados em Kaer Morhen.',
           'Antes da batalha, confira Rapaziada na lista da plataforma. Se estiver pendente, compare com a lista de aliados.',
           'Para corrigir um convite deixado para trás, carregue o save de antes da entrada na ilha.',
         ].join('\n'),
@@ -433,15 +447,15 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         titulo: 'Fale com Dijkstra sem partir para a briga',
         imagem: {
           arquivo: 'final-campanha-esquema.svg',
-          descricao: 'Blindingly Obvious — salve antes do fim. Compartilhe informações sobre Emhyr. Diário. Motivo de Estado.',
+          descricao: 'Cegamente óbvio — salve antes do fim. Compartilhe informações sobre Emhyr. Diário. Motivo de Estado.',
           legenda: 'Esquema de apoio. Conversa com Dijkstra.',
         },
-        onde: 'Blindingly Obvious, uma das missões das preparações finais',
+        onde: 'Cegamente óbvio, uma das missões das preparações finais',
         antes: 'Salve antes do diálogo final com Dijkstra. Usar a força nessa conversa fecha o acesso à missão seguinte.',
         como: [
-          'Em Blindingly Obvious, acompanhe a busca por Philippa até o encontro com Dijkstra, ex-espião de Novigrad. Salve antes de concluir a missão.',
+          'Em Cegamente óbvio, acompanhe a busca por Philippa até o encontro com Dijkstra, ex-espião de Novigrad. Salve antes de concluir a missão.',
           'No diálogo, compartilhe informações sobre Emhyr, em vez de afastar Dijkstra à força.',
-          'Abra Reason of State no Diário e conclua a missão antes do fim da campanha. Confira Regicida na sua plataforma.',
+          'Abra Motivo de Estado no Diário e conclua a missão antes do fim da campanha. Confira Regicida na sua plataforma.',
         ].join('\n'),
         conquista: 'assassin-of-kings',
         checklist: 'rota-regicida',
@@ -470,9 +484,9 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
           descricao: 'Inventário — leia o livro de Gwent. Anote as regiões com pendências. Checklist. Gwent — confira por facção.',
           legenda: 'Esquema de apoio. Conferência da coleção.',
         },
-        onde: 'Inventário → livros → A Miraculous Guide to Gwent',
+        onde: 'Inventário → livros → Um guia miraculoso de gwent',
         como: [
-          'Abra Inventário, procure A Miraculous Guide to Gwent entre os livros e anote as regiões com pendências.',
+          'Abra Inventário, procure Um guia miraculoso de gwent entre os livros e anote as regiões com pendências.',
           'No app, abra Checklist e depois Gwent. Compare os grupos por facção com o Baralho de Gwent e use a lista de regiões para achar vendedores e adversários.',
           'Se o livro indicar cartas de jogadores sem renome, enfrente taverneiros, mercadores e artesãos que ainda não venceu. Para eventos encerrados sem alternativa, volte a um save anterior.',
         ].join('\n'),
@@ -524,7 +538,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
         captura: 'sapo',
         onde: 'Quadro de avisos próximo à Estalagem dos Sete Gatos',
         como: [
-          'Procure o aviso de Evil’s Soft First Touches perto da Estalagem dos Sete Gatos e acompanhe a missão da expansão.',
+          'Procure o aviso de Primeiros toques delicados do Mal perto da Estalagem dos Sete Gatos e acompanhe a missão da expansão.',
           'Siga a investigação pelos marcadores do Diário até os esgotos de Oxenfurt. Salve antes do chefe.',
           'Mantenha distância durante os saltos, esquive quando o chefe atacar e aproxime-se nas aberturas. Confira o objetivo depois da vitória.',
         ].join('\n'),
@@ -538,10 +552,10 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
           descricao: 'Entrada — faça um save. Pátio, celeiro e piso de cima — confira as atividades. Fale com Gaunter depois das dez atividades.',
           legenda: 'Esquema de apoio. Casamento de Hearts of Stone.',
         },
-        onde: 'Festa bem morta (Dead Man’s Party), festa para a qual Shani leva Geralt',
+        onde: 'Festa bem morta, festa para a qual Shani leva Geralt',
         antes: 'Salve antes de entrar no casamento. Deixe a conversa com Gaunter O’Dimm para depois das dez atividades.',
         como: [
-          'Encontre Shani para Dead Man’s Party e salve antes de entrar na festa. Quando puder circular, abra o checklist Casamento.',
+          'Encontre Shani para Festa bem morta e salve antes de entrar na festa. Quando puder circular, abra o checklist Casamento.',
           'Comece pelos marcadores opcionais. Procure atividades ao redor do celeiro, suba pela escada e confira também os porcos, o sapato e o engolidor de fogo. Na mesa de Gwent, participar já conta.',
           'Compare as dez atividades com a lista antes de falar com Gaunter O’Dimm para encerrar a festa.',
         ].join('\n'),
@@ -550,11 +564,23 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
         checklist: 'hos-casamento-lista',
       },
       {
+        titulo: 'Pegue a carta Vaca no sótão do celeiro',
+        onde: 'Casamento de Brunwich, celeiro da festa de Shani',
+        como: [
+          'Entre no celeiro onde fica a pista de dança e procure a escada de madeira que leva ao piso de cima.',
+          'Suba até o sótão, ative os sentidos de bruxo e procure a carta na área de armazenamento da parte superior do celeiro.',
+          'Use a ação de pilhar. Abra Baralho de Gwent e procure Vaca entre as cartas neutras.',
+        ].join('\n'),
+        conferir: 'Vaca aparece na coleção de Hearts of Stone. Marque a carta no checklist ao fim do capítulo.',
+        video: { video: 'TPWRiM1CTfM', inicio: 144, titulo: 'Onde pegar a carta Vaca no celeiro', canal: 'PSNTroféus',
+          resumo: 'O vídeo também mostra cartas de outros trechos da expansão.' },
+      },
+      {
         titulo: 'Compre os três lotes dos Borsodi',
-        onde: 'Abre-te Sésamo! (Open Sesame!), casa de leilão em Oxenfurt',
+        onde: 'Abre-te Sésamo! (Abre-te sésamo!), casa de leilão em Oxenfurt',
         antes: 'Salve antes do leilão. Leve pelo menos 1.000 coroas para ter margem.',
         como: [
-          'Durante Open Sesame!, vá à casa de leilão em Oxenfurt. Tenha pelo menos 1.000 coroas e salve antes do evento.',
+          'Durante Abre-te sésamo!, vá à casa de leilão em Oxenfurt. Tenha pelo menos 1.000 coroas e salve antes do evento.',
           'Quando o leiloeiro mostrar um item, escolha dar um lance. Continue a cobrir as ofertas pela estatueta, pela pintura e pelos óculos.',
           'Confira se recebeu os três itens e a conquista ou troféu de comprar todos os lotes.',
         ].join('\n'),
@@ -576,10 +602,10 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
           descricao: 'Entrada — faça um save. Jardim — restaure a cena do pavilhão. Propriedade — complete as oito cenas.',
           legenda: 'Esquema de apoio. Ordem do Mundo Pintado.',
         },
-        onde: 'Cenas de um casamento (Scenes From a Marriage), propriedade de Iris e Olgierd',
+        onde: 'Cenas de um casamento, propriedade de Iris e Olgierd',
         antes: 'Salve antes de entrar no Mundo Pintado. Comece pelo jardim, onde fica a cena que é mais fácil de passar direto.',
         como: [
-          'Salve antes de entrar no Mundo Pintado em Scenes From a Marriage. Na propriedade pintada, vá primeiro ao pavilhão do jardim.',
+          'Salve antes de entrar no Mundo Pintado em Cenas de um casamento. Na propriedade pintada, vá primeiro ao pavilhão do jardim.',
           'Use os sentidos de bruxo para achar os objetos da cena. Pegue cada objeto e interaja com quem ou com o que estiver faltando na imagem.',
           'Depois de resolver o jardim, percorra a casa. Conte oito cenas restauradas com o checklist antes de seguir para a luta.',
         ].join('\n'),
@@ -601,7 +627,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Termine o arco de Olgierd e obtenha o equipamento ofieri',
-        onde: 'Diário da expansão e mercador no Moinho Superior (Upper Mill)',
+        onde: 'Diário da expansão e mercador no Moinho Superior',
         como: [
           'Conclua a história de Hearts of Stone e confira Pacta sunt servanda depois do desfecho.',
           'No Moinho Superior, fale com o mercador ofieri e aceite a busca pelos diagramas. Siga os marcadores e leve os achados a ele para traduzir.',
@@ -628,10 +654,10 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
     passos: [
       {
         titulo: 'Prepare a besta antes de viajar',
-        onde: 'Quadro de avisos em Velen, missão Envoys, Wineboys',
+        onde: 'Quadro de avisos em Velen, missão Advindo dos vinhedos',
         antes: 'Faça um save antes de aceitar a viagem a Toussaint. O primeiro combate acontece logo na chegada.',
         como: [
-          'Pegue o aviso de Envoys, Wineboys em Velen e acompanhe a missão.',
+          'Pegue o aviso de Advindo dos vinhedos em Velen e acompanhe a missão.',
           'Equipe a besta no inventário e confira o comando de mira manual nas opções de controle.',
           'Salve antes de aceitar viajar com os cavaleiros. Golyat ataca assim que você chega ao ducado.',
         ].join('\n'),
@@ -655,9 +681,9 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Poupe o monstro da arena',
-        onde: 'The Beast of Toussaint, luta contra o Shaelmaar',
+        onde: 'A Fera de Toussaint, luta contra o Shaelmaar',
         como: [
-          'Em The Beast of Toussaint, enfrente o Shaelmaar, a criatura encouraçada da arena. Esquive e ataque quando a parte desprotegida estiver exposta.',
+          'Em A Fera de Toussaint, enfrente o Shaelmaar, a criatura encouraçada da arena. Esquive e ataque quando a parte desprotegida estiver exposta.',
           'Após a luta, escolha poupar a criatura quando perguntarem o que fazer.',
           'Marque a escolha como exemplo de compaixão no checklist de Aerondight.',
         ].join('\n'),
@@ -666,9 +692,9 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
       {
         titulo: 'Procure Guillaume e vença todas as provas',
         onde: 'Tenda dos médicos no terreno do torneio, após a luta da arena',
-        antes: 'Conclua The Warble of a Smitten Knight antes de avançar Capture the Castle. Salve antes de se inscrever.',
+        antes: 'Conclua O gorjeio de um cavaleiro ferido antes de avançar Capture o castelo. Salve antes de se inscrever.',
         como: [
-          'Depois da arena, procure Guillaume na tenda dos médicos. Aceite The Warble of a Smitten Knight antes de Capture the Castle.',
+          'Depois da arena, procure Guillaume na tenda dos médicos. Aceite O gorjeio de um cavaleiro ferido antes de Capture o castelo.',
           'Salve antes de falar com o escrivão. Vença o tiro, a corrida e os combates. Na corrida, atravesse os portões e acerte os alvos para ganhar tempo.',
           'Se a missão oferecer a chance de sair por causa de Vivienne, escolha continuar competindo. Vença a final e confira o desbloqueio.',
         ].join('\n'),
@@ -676,12 +702,12 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Investigue os dois vinhedos antes de reportar',
-        onde: 'Ponte de Plegmund, início de Wine Wars: Belgaard',
+        onde: 'Ponte de Plegmund, início de Guerra dos Vinhos: Belgaard',
         antes: 'Evite entregar Coronata ou Vermentino separadamente. Primeiro encontre e leia as duas pistas de sabotagem.',
         como: [
           'Na Ponte de Plegmund, aceite ajudar Liam e Matilda. Ative Coronata e Vermentino alternadamente no Diário.',
           'Nos pontos de tesouro guardado, derrote os monstros e investigue os corpos para achar as correspondências. Leia as duas no inventário.',
-          'Antes de reportar qualquer resultado, confira se The Deus in the Machina apareceu no Diário.',
+          'Antes de reportar qualquer resultado, confira se Guerra dos Vinhos: O deus na máquina apareceu no Diário.',
         ].join('\n'),
         conquista: 'the-grapes-of-wrath-stomped',
         checklist: 'baw-vinhedos',
@@ -694,7 +720,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
     percurso: ['Save antes da noite', 'Rota de Syanna', 'Save antes da fita', 'Duas tentativas'],
     passos: [
       {
-        titulo: 'Crie um save antes de A Noite das Longas Presas',
+        titulo: 'Crie um save antes da missão A noite das longas presas',
         onde: 'Pausa antes da missão principal em Beauclair',
         antes: 'Use um espaço novo e conserve o arquivo até ter os dois desbloqueios.',
         como: [
@@ -752,9 +778,9 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
           descricao: 'Lac Célavy — fale com o eremita. Checklist — confira as cinco virtudes. Volte ao lago e vença o duelo.',
           legenda: 'Esquema de apoio. Como receber Aerondight.',
         },
-        onde: 'There Can Be Only One, eremita no lago de Lac Célavy',
+        onde: 'Só pode haver um, eremita no lago de Lac Célavy',
         como: [
-          'Ative There Can Be Only One pelo quadro de avisos ou procure o eremita no lago Lac Célavy. Fale com ele.',
+          'Ative Só pode haver um pelo quadro de avisos ou procure o eremita no lago Lac Célavy. Fale com ele.',
           'Abra o checklist Cinco virtudes e confira as opções de compaixão, generosidade, honra, sabedoria e valentia. Faça as que ainda faltarem.',
           'Volte ao lago após cumprir os requisitos e vença o duelo para receber Aerondight.',
         ].join('\n'),
@@ -763,9 +789,9 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Receba o vinho batizado em sua homenagem',
-        onde: 'Wine Wars, depois de abrir The Deus in the Machina',
+        onde: 'Diário, depois de abrir Guerra dos Vinhos: O deus na máquina',
         como: [
-          'Em The Deus in the Machina, siga as pistas de Coronata e Vermentino até esclarecer a sabotagem.',
+          'Em Guerra dos Vinhos: O deus na máquina, siga as pistas de Coronata e Vermentino até esclarecer a sabotagem.',
           'Volte aos produtores e conclua as pendências de Belgaard para os dois em conjunto. Faça a entrega indicada pelo Diário.',
           'Deixe passar três dias no jogo, retorne para a conversa sobre o vinho e confira o desbloqueio.',
         ].join('\n'),
@@ -785,23 +811,36 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
       },
       {
         titulo: 'Consiga os diagramas de grão-mestre e desenvolva uma mutação',
-        onde: 'Oficina de Lafargue em Beauclair e missão Turn and Face the Strange',
+        onde: 'Oficina de Lafargue em Beauclair e missão Vire-se e encare o estranho',
         como: [
           'Visite Lafargue em Beauclair e aceite as caçadas aos diagramas. Ative uma por vez no Diário e confira os achados no inventário.',
           'Fabrique as seis peças de uma escola para equipá-las juntas. Confira as duas espadas e as quatro peças de armadura.',
-          'Leia a carta que abre Turn and Face the Strange. Termine a missão, abra o menu de personagem e gaste pontos e mutagênicos para desenvolver a primeira mutação.',
+          'Leia a carta que abre Vire-se e encare o estranho. Termine a missão, abra o menu de personagem e gaste pontos e mutagênicos para desenvolver a primeira mutação.',
         ].join('\n'),
         checklist: 'baw-diagramas',
       },
       {
-        titulo: 'Complete o baralho Skellige e o último desafio de besta',
-        onde: 'Oponentes de Toussaint e combates disponíveis',
+        titulo: 'Receba e complete o baralho de Skellige',
+        onde: 'Terraço da taverna O Faisão, ao norte da embaixada nilfgaardiana em Beauclair',
         como: [
-          'Ative Gwent: Never Fear, Skellige’s Here e vença os oponentes indicados em Toussaint. Compare as cartas com o grupo Skellige do checklist.',
-          'Para Hasta la Vista™, equipe a bomba Vento do Norte e a besta. Enfraqueça um inimigo e salve se possível.',
+          'Procure o conde Martin Monnier no terraço. Aceite usar a facção de Skellige no torneio para receber o baralho que ele e o irmão criaram.',
+          'Abra Baralho de Gwent, escolha Skellige e compare as cartas recebidas com o checklist de Toussaint.',
+          'Ative Gwent: Nada tema, Skellige vale a pena no Diário e siga seus marcadores para desafiar os 19 oponentes que dão as demais cartas.',
+        ].join('\n'),
+        conferir: 'Confirme que a missão de coleta terminou e que Quanto mais gwent melhor foi desbloqueada.',
+        conquista: 'i-have-a-gwent-problem',
+        video: { video: '89Mcjah5Q6s', inicio: 0, titulo: 'Rota para coletar as cartas de Toussaint', canal: 'Ultrawide GC',
+          resumo: 'Demonstração da missão de coleta, com interface em inglês.' },
+      },
+      {
+        titulo: 'Congele um inimigo e finalize com a besta',
+        onde: 'Encontros de combate em Toussaint',
+        como: [
+          'Equipe a bomba Vento do Norte e a besta. Procure um inimigo comum que possa ser congelado.',
+          'Enfraqueça o alvo até ele estar perto de morrer. Se possível, faça um save manual antes do encontro e recarregue se precisar tentar outra vez.',
           'Congele o alvo com a bomba e dê o golpe final com a besta antes de o gelo acabar.',
         ].join('\n'),
-        conquista: 'i-have-a-gwent-problem',
+        conquista: 'hasta-la-vista',
       },
     ],
     consulta: { rotulo: 'Ver a cadeia dos vinhedos e a posição das pistas', autor: 'Gamepressure · em inglês', url: 'https://www.gamepressure.com/thewitcher3bloodandwine/wine-wars/z18a7a' },

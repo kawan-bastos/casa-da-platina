@@ -451,8 +451,6 @@
 }
 .referencia-do-capitulo svg { vertical-align: middle; }
 .consulta-do-capitulo .referencia-do-capitulo p { margin: 0; font-size: 0.875rem; color: var(--secundario-do-roteiro); }
-.metas-do-capitulo > summary { cursor: pointer; padding-block: 0.5rem; }
-.metas-do-capitulo > ul { margin-block: 0.75rem; }
 .cartoes-das-metas { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
 .continuar-capitulo { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .continuar-capitulo a {

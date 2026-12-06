@@ -3,7 +3,7 @@ import { test as testar } from 'node:test';
 import { existsSync } from 'node:fs';
 import catalogoSteam from '../conteudo/conquistas-the-witcher-3.json' with { type: 'json' };
 import {
-  conquistaDaPlatina, etapaDaCartaDeZoltan, guardarEscolhaDoGuia, guiasDoWitcher,
+  colecionaveisDoCapituloDoWitcher, conquistaDaPlatina, etapaDaCartaDeZoltan, guardarEscolhaDoGuia, guiasDoWitcher,
   identificadoresDoProgressoDoGuia, lerEscolhaDoGuia, listaDaCartaDeZoltan,
 } from '../src/guia-do-witcher.ts';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from '../src/vinculos-com-a-steam.ts';
@@ -139,7 +139,7 @@ testar('explica onde jogar a primeira partida de Gwent, a recompensa e quando sa
   const passos = capitulosDoWitcher['pomar-branco'].passos;
   assert.ok(passos[0].antes?.includes('Vesemir'));
   assert.match(passos[1].onde, /Elsa.*balcão/);
-  assert.match(passos[1].como, /Isca.*Catapulta.*Blue Stripes Commando.*Crinfrid Reavers Dragon Hunter.*Foltest/);
+  assert.match(passos[1].como, /Isca.*Catapulta.*Comando dos Listras Azuis.*Caçador de Dragões Saqueadores de Crinfrid.*Foltest/);
   assert.equal(passos[1].imagem.arquivo, 'pomar-branco-taverna.svg');
   assert.deepEqual(passos.slice(1, 4).map(({ captura }) => captura), ['elsa', 'aldert', 'cartaDeZoltan']);
   assert.match(passos[2].onde, /estudioso sentado a uma mesa/);
@@ -147,4 +147,24 @@ testar('explica onde jogar a primeira partida de Gwent, a recompensa e quando sa
   assert.match(passos[2].conferir, /Zoltan Chivay/);
   assert.match(passos[3].como, /combate corpo a corpo com força 5/);
   assert.equal(passos[3].checklist, 'carta-de-zoltan');
+});
+
+testar('liga os colecionáveis dos capítulos às cópias correspondentes no checklist', () => {
+  for (const { etapas, listas } of Object.values(guiasDoWitcher)) {
+    const porEtapa = new Map(etapas.map((etapa) => [etapa.identificador, colecionaveisDoCapituloDoWitcher(etapa)]));
+    for (const grupos of porEtapa.values()) {
+      for (const { identificador, itens } of grupos) {
+        assert.ok(itens.every((item) => listas.find((lista) => lista.identificador === identificador)?.itens.includes(item)));
+        assert.ok(itens.every(({ automatico }) => !automatico));
+      }
+    }
+    const pomar = porEtapa.get('pomar-branco').flatMap(({ itens }) => itens);
+    assert.equal(pomar.length, 7);
+    assert.ok(pomar.some(({ texto }) => texto.startsWith('Zoltan Chivay')));
+    assert.equal(porEtapa.get('hos-inicio')[0].itens[0].texto.split(' · ')[0], 'Vaca');
+    const toussaint = porEtapa.get('baw-limpeza').filter(({ identificador }) => identificador.startsWith('gwent-cartas-'))
+      .flatMap(({ itens }) => itens);
+    assert.equal(toussaint.length, 43);
+    assert.equal(toussaint.filter(({ texto }) => texto.includes(' · Vencer ')).length, 19);
+  }
 });

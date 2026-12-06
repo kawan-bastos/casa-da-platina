@@ -48,6 +48,20 @@ const etapas: Etapa[] = roteiro.etapas.map((etapa) => ({
   })),
 }));
 const listasDeCartas = new Map<string, ListaDeVerificacao>();
+const cartasPorCapitulo: Readonly<Partial<Record<string, readonly string[]>>> = {
+  'pomar-branco': [
+    'Catapult (1 de 2)', 'Blue Stripes Commando (3 de 3)', 'Crinfrid Reavers Dragon Hunter (1 de 3)',
+    'Decoy (1 de 3)', 'Foltest: Lord Commander of the North', 'Zoltan Chivay', 'Foltest: The Siegemaster',
+  ],
+  velen: ['Sigismund Dijkstra', 'Vernon Roche', 'Letho of Gulet', 'Crone: Weavess', 'Eredin: Destroyer of Worlds'],
+  novigrad: [
+    'Dandelion', 'Milva', 'Vampire: Bruxa', 'Isengrim Faoiltiarna', 'John Natalis', 'Fringilla Vigo',
+    'Geralt of Rivia', 'Foltest: The Steel-Forged', 'Emhyr var Emreis: The Relentless',
+    'Francesca Findabair: Queen of Dol Blathanna', 'Eredin: Bringer of Death',
+  ],
+  skellige: ['Draug', 'Mysterious Elf', 'Yaevinn', 'Vampire: Katakan', 'Emhyr var Emreis: The White Flame', 'Iorveth'],
+  'hos-inicio': ['Cow'],
+};
 const normalizarChave = (texto: string) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/u, '');
 
@@ -68,6 +82,19 @@ const listas = [
   listaDaCartaDeZoltan, ...roteiro.listas,
   ...Array.from(listasDeCartas.values()).sort((primeira, segunda) => primeira.titulo.localeCompare(segunda.titulo, 'pt-BR')),
 ];
+
+export function colecionaveisDoCapituloDoWitcher(etapa: Etapa) {
+  const chaves = cartasPorCapitulo[etapa.identificador] ?? [];
+  const idsDasCartas = new Set(cartas.filter(([chave, , , grupo]) => chaves.includes(chave)
+    || (etapa.identificador === 'baw-limpeza' && grupo === 'Blood and Wine'))
+    .map(([chave, , faccao, grupo]) => `gwent-cartas-${normalizarChave(faccao)}-${normalizarChave(grupo)}-${normalizarChave(chave)}`));
+  return listas.flatMap((lista) => {
+    if (etapa.listas.includes(lista.identificador) && ['hos-ofier-lista', 'baw-diagramas'].includes(lista.identificador)) return [lista];
+    const itens = lista.itens.filter(({ identificador }) => idsDasCartas.has(identificador));
+    return itens.length ? [{ ...lista, itens }] : [];
+  });
+}
+
 const etapasComGwent = etapas.flatMap((etapa) => etapa.identificador === 'velen' ? [etapaDaCartaDeZoltan, etapa] : [etapa]);
 const conquistasDoXbox: Readonly<Record<string, { titulo: string; gamerscore: number }>> = variantes.xbox;
 const trofeusDoPlayStation: Readonly<Record<string, { titulo: string; grau: string }>> = variantes.playstation;

@@ -225,10 +225,23 @@ fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
             url.path().starts_with("/games/silenthill/2r/news/")
                 || url.path() == "/games/us/en/topics/3041/"
         }
-        Some("steamcommunity.com") => url.path().starts_with("/games/2124490/announcements/detail/"),
+        Some("steamcommunity.com") => {
+            url.path().starts_with("/games/2124490/announcements/detail/")
+                || (url.path() == "/sharedfiles/filedetails/"
+                    && url.query_pairs().any(|(chave, valor)| chave == "id" && valor == "852367583"))
+        }
+        Some("gamergeek.com.br") => {
+            url.path() == "/topico/2782/the-witcher-3-como-conseguir-todas-as-cartas-de-gwent-dos-dlcs"
+        }
         Some("www.youtube.com") => {
             url.path() == "/watch"
-                && url.query_pairs().any(|(chave, valor)| chave == "v" && valor == "2SJtURpWQ68")
+                && url.query_pairs().any(|(chave, valor)| {
+                    chave == "v"
+                        && matches!(
+                            valor.as_ref(),
+                            "2SJtURpWQ68" | "JH1s3UYiDbU" | "65_LQY0JNx0" | "TPWRiM1CTfM" | "89Mcjah5Q6s"
+                        )
+                })
         }
         Some("store.steampowered.com") => {
             url.path() == "/app/292030/"

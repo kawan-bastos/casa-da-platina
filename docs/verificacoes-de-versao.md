@@ -4,6 +4,15 @@ Registro dos testes e ambientes usados em cada entrega. A revisão anterior da e
 
 ## Verificação da v0.11.0
 
+### Revisão do guia de The Witcher 3 e da coleção de Gwent
+
+Em 6 de dezembro de 2026, a compilação TypeScript e Vite, o build Windows e os 70 testes JavaScript passaram. Também passaram os 22 testes Rust das suítes de validação dos guias, persistência e sincronização da Steam. Os testes HTTP foram executados com acesso às portas locais usadas pelos serviços fictícios. A comparação com a versão anterior confirmou que as 255 chaves de cartas permanecem iguais.
+
+- No executável Windows com perfil isolado, o cartão do catálogo abriu a ficha, e as três capturas Full HD puderam ser exibidas na galeria. A abertura do Guia de Platina voltou a **Antes de começar**. Os 52 objetivos Steam do **Jogo base** apareceram recolhidos e sem caixa de marcação.
+- No roteiro, um passo recolhido abriu com Enter e mostrou o aviso antes das instruções. O link de Zoltan em **Colecionáveis deste capítulo** abriu o checklist e levou o foco à carta. O link de Cerys fez o mesmo no capítulo de Toussaint. A janela de 431 px foi conferida sem rolagem horizontal.
+- No checklist, as 35 cópias iniciais apareceram marcadas. Tentar alterar uma delas deixou a marca no lugar. O banco registrou só a carta marcada manualmente. As opções Steam, Xbox e PlayStation foram conferidas. Ao sair e reabrir, o app recuperou a edição PS4 e a marcação correspondente, preservou as marcações Steam, inclusive uma gravada pelo identificador antigo da Isca, e manteve a carta pendente no Xbox.
+- Os quatro players iniciaram dentro do WebView2. O vídeo da carta Vaca iniciou em 2:24. A conferência no jogo completo, a troca de conta Steam com a sessão real e a coleta de cartas nas edições de console ficam pendentes. [Fontes e alcance da revisão de Gwent](indice-dos-guias.md#localização-e-baralho-inicial-de-gwent)
+
 ### Revisão local com Silent Hill 2 Remake
 
 Em 5 de dezembro de 2026, a revisão incluiu a ficha, o cartão e o guia de 20 etapas de **Silent Hill 2 Remake** com as três listas por plataforma. O setup x64 está em `src-tauri/target/release/bundle/nsis/casa-da-platina-0.11.0-x64-setup.exe`. Ele tem **8.018.692 bytes** e SHA-256 `7E682D77C570F354C3A5E9A4F00BC10CD5FA4DDF2322054C75CF78D1DFC49C91`.

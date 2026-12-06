@@ -50,6 +50,19 @@ As imagens de Elsa, Aldert e da carta de Zoltan aparecem diretamente nos passos 
 | Aldert diante das cartas de Gwent | Imagem de divulgação de The Witcher 3 na [GamesRadar+](https://www.gamesradar.com/games-like-hearthstone/). |
 | Carta Zoltan Chivay de força 5 | Arte de The Witcher 3 no [catálogo de cartas da Millenium](https://www.millenium.org/guide/195219.html). |
 
+### Ícones e vídeos no guia de The Witcher 3
+
+Os ícones das 78 conquistas são os publicados pela CD PROJEKT RED na Steam. O guia usa a mesma arte para os objetivos equivalentes de Xbox e PlayStation. Para o troféu exclusivo **O limite das possibilidades**, a imagem vem da lista PlayStation da edição correspondente. [Comunidade Steam](https://steamcommunity.com/achievements/292030) · [PS4 Complete Edition](https://www.exophase.com/game/the-witcher-3-wild-hunt-complete-edition-ps4/trophies/pt-BR/) · [PS5](https://www.exophase.com/game/the-witcher-3-wild-hunt-psn/trophies/pt-BR/)
+
+Os vídeos permanecem hospedados no YouTube e usam o player incorporado da plataforma. O passo oferece o link original com o mesmo ponto de início para abrir no navegador.
+
+| Passo | Canal e trecho |
+| --- | --- |
+| Primeiras partidas contra Aldert, no jogo base | [Echolallies, início da demonstração](https://www.youtube.com/watch?v=JH1s3UYiDbU&t=0s). Interface em inglês. |
+| Torneio do Passiflora, no jogo base | [PSNTroféus, início do guia do torneio](https://www.youtube.com/watch?v=65_LQY0JNx0&t=0s). |
+| Carta Vaca, em Hearts of Stone | [PSNTroféus, entrada do trecho da carta em 2:24](https://www.youtube.com/watch?v=TPWRiM1CTfM&t=144s). O vídeo inclui cartas de outros trechos da expansão. |
+| Coleta de Skellige em Blood and Wine | [Ultrawide GC, início da demonstração da missão](https://www.youtube.com/watch?v=89Mcjah5Q6s&t=0s). Interface em inglês. |
+
 ## Mapa piloto de The Witcher 3
 
 **Situação em 30 de novembro de 2026.** O mapa de **The Witcher 3: Wild Hunt** fica pendente. As fontes consultadas não confirmam a permissão para adaptar e redistribuir as cartas do jogo em um pacote offline do aplicativo. O Arquipélago do Âmbar é o exemplo com mapa da v0.5.0. [Pacote fictício](../exemplos/pacotes/arquipelago-do-ambar.json)
