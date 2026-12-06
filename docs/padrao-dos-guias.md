@@ -19,6 +19,10 @@ O padrão de cobertura é **Steam, Xbox e PlayStation**. Liste as edições cobe
 
 Use capturas representativas do próprio jogo na galeria da ficha e mídias instrutivas nos passos do roteiro. Confirme o idioma por edição e diferencie interface, legendas e voz quando a disponibilidade variar. Quando um campo ou uma seção depender de dados ainda indisponíveis, indique o que falta e registre a pendência na entrada do [índice dos guias](indice-dos-guias.md).
 
+## Início e persistência da platina
+
+Todo jogo deve oferecer **Iniciar platina** em todas as plataformas e edições cobertas pelo guia, usando o componente compartilhado `AcaoDaPlatina`. A ausência de rastreamento de conquistas não impede iniciar uma jornada local. Preserve o progresso separado por jogo, plataforma e edição; na Steam, preserve também a separação por conta. Iniciar não apaga marcações existentes. Desistir mantém etapas e checklists salvos. O painel conta o jogo uma única vez enquanto houver alguma plataforma ativa.
+
 ## Estrutura
 
 - **Antes de começar.** Abra o guia nesta seção. Explique a edição e as plataformas cobertas, o que vale para platina ou 100%, a dificuldade necessária e quando fazer saves manuais. Dê destaque ao aviso de spoilers, pois o roteiro antecipará escolhas e acontecimentos da história.

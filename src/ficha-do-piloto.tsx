@@ -15,7 +15,7 @@ import { HistoricoDoPiloto } from './historico-do-piloto';
 import { fonteDasImagensDoWitcher, imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone, TrofeuDaCasa } from './inicio';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
-import { AcaoDaPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
 
@@ -83,7 +83,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const progressoGuia = { steam: progressoSteamDoGuia, xbox: progressoXbox, ps5: progressoPs5, ps4: progressoPs4 }[chaveDoGuia];
   const podeRetomar = progressoGuia.estado.estado === 'pronto'
     && Boolean(progressoGuia.estado.progresso.etapa_atual);
-  const mostraSteam = !mostraGuiaPublicado || chaveDoGuia === 'steam';
+  const mostraSteam = chaveDoGuia === 'steam';
   const progressoSteam = rastreamento.progresso;
   const itensMarcados = progressoGuia.estado.estado === 'pronto' ? new Set(progressoGuia.estado.progresso.itens_concluidos) : undefined;
   const progressoChecklist = itensMarcados
@@ -111,10 +111,10 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
       <div className={`ficha-piloto${secao === 'geral' ? ' ficha-piloto-com-historico' : mostraGuiaPublicado ? ' ficha-piloto-com-guia' : ''}`}>
         {mostraGuiaPublicado ? <TopoDaFichaDoGuia titulo={guiaPublicado.jogo.titulo} tituloRef={titulo}
           plataformas={plataformasDaFicha} arte={imagensIncluidasDoWitcher.destaque}>
-          {mostraSteam && <AcaoDaPlatinaSteam />}
+          {<AcaoDaPlatina plataforma={chaveDoGuia} />}
         </TopoDaFichaDoGuia> : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha"
           contexto={plataformasDaFicha}>
-          {mostraSteam && <AcaoDaPlatinaSteam />}
+          {<AcaoDaPlatina plataforma={chaveDoGuia} />}
           {podeRetomar && secao !== 'guia' && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
         </DestaqueDoJogo>}
         <AbasDaFicha abas={abas} selecionada={secao} />

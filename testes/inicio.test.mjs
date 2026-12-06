@@ -88,3 +88,12 @@ testar('classifica o guia pelo progresso manual válido, mesmo sem etapa salva',
     ...semMarcacoes, conquistas_concluidas: ['luz-da-enseada'], itens_concluidos: ['diario-da-rota', 'boia-de-sinalizacao'],
   }).situacao, 'concluido');
 });
+
+ testar('conta jornadas de console sem Steam e não conclui console com os desbloqueios Steam', () => {
+  const jogo = { ...arquipelago, jogo: { ...arquipelago.jogo, id_aplicativo_steam: 268910 } };
+  const resumir = (estado) => resumirJornadas([jogo, jogo], [semMarcacoes, semMarcacoes], new Map([[268910, estado]]));
+  assert.equal(resumir({ ativa: true, localAtiva: true }).emAndamento.length, 1);
+  assert.equal(resumir({ ativa: true, localAtiva: true, progresso: { marcados: 42, total: 42 } }).guiasConcluidos, 0);
+  assert.equal(resumir({ ativa: false, localAtiva: false }).emAndamento.length, 0);
+  assert.equal(resumir({ ativa: true, localAtiva: false }).emAndamento.length, 1);
+});

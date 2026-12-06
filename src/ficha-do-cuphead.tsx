@@ -15,7 +15,7 @@ import {
 } from './guia-do-cuphead';
 import { Icone } from './inicio';
 import { GuiaDoCuphead } from './interface-do-guia-cuphead';
-import { AcaoDaPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { GaleriaDoJogo } from './visao-geral-do-piloto';
@@ -168,8 +168,8 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
     }
   }
 
-  const mostrarSteam = secao === 'geral' || plataforma === 'steam';
-  const acoesSteam = mostrarSteam && <AcaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />;
+  const mostrarSteam = plataforma === 'steam';
+  const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoCuphead} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
   const dadosSteam = useMemo(() => dadosDasConquistas('steam', sincronizacao), [sincronizacao]);
   const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam

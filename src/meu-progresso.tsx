@@ -136,7 +136,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                             </div>
                             <Icone nome="avancar" />
                           </a>
-                          {steam?.ativa && <SituacaoDaPlatinaSteam idAplicativo={pacote.jogo.id_aplicativo_steam} />}
+                          {steam?.ativa && !steam.localAtiva && <SituacaoDaPlatinaSteam idAplicativo={pacote.jogo.id_aplicativo_steam} />}
                         </li>
                       );
                     })}

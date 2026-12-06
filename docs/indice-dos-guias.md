@@ -120,3 +120,9 @@ O roteiro usa combate e enigmas no Leve. A primeira campanha concentra os 68 mem
 - A revisão detalhou os trajetos e itens obrigatórios da jukebox, dos apartamentos, do Brookhaven, da Prisão Toluca, do Labirinto e do Hotel Lakeview. Os avisos antecipam a tempestade em Vale Sul, os fechos separados da caixa do Brookhaven e a obtenção da alavanca na prisão.
 - Algumas referências vagas de coleta ganharam pontos de partida e marcos, como o corpo da Martin Street, a entrada de Wood Side, o barril da escada e a passarela do hotel. Uma conferência individual dos 120 itens dentro do jogo continua pendente.
 - As rotas e os finais foram conferidos em referências textuais para o remake. As localizações preservam a ordem e os identificadores usados pelo progresso salvo. [Coleta por área](https://www.powerpyx.com/silent-hill-2-remake-collectible-guide-100-walkthrough/) · [Enigmas](https://www.silenthillmemories.net/sh2_remake/puzzles_en.htm) · [Finais](https://www.silenthillmemories.net/sh2_remake/endings_en.htm)
+
+## Iniciar platina em todas as plataformas — 6 de dezembro de 2026
+
+The Witcher 3 (Steam, Xbox, PS4 e PS5), Silent Hill 2 Remake e Cuphead (Steam, Xbox e PlayStation) usam a ação compartilhada no topo da ficha e do guia. As jornadas de console são registradas no banco local em `platinas-locais-<AppID>`, com uma entrada por plataforma/edição; não consultam a Steam. As chaves anteriores de etapas, checklists e contas Steam permanecem preservadas. O painel considera as jornadas locais sem duplicar o jogo.
+
+Validação: TypeScript e testes automatizados de guias e painel. Pendente: ensaio visual no executável Windows, reinício do app e restauração de backup com jornadas de console ativas.

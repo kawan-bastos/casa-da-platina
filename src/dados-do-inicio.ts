@@ -14,7 +14,7 @@ export type ObjetivoPendente = {
 };
 
 export type ProgressoMedido = { marcados: number; total: number };
-export type PlatinaSteamAtiva = { ativa: boolean; progresso?: ProgressoMedido };
+export type PlatinaSteamAtiva = { ativa: boolean; localAtiva?: boolean; progresso?: ProgressoMedido };
 
 const pacotesDeDemonstracao = new Set([
   'casa-da-platina-arquipelago-do-ambar',
@@ -63,7 +63,7 @@ export function resumirGuiasPorJogo<ComGuia extends Pacote>(guias: readonly ComG
     let situacao = resumo.situacao;
     if (steam?.ativa) {
       situacao = steam.progresso && steam.progresso.total > 0 && steam.progresso.marcados === steam.progresso.total
-        ? 'concluido' : 'em-andamento';
+        && !steam.localAtiva ? 'concluido' : 'em-andamento';
     } else if (steam && situacao === 'em-andamento') {
       situacao = 'nao-iniciado';
     }

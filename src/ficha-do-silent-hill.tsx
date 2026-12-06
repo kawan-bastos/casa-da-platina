@@ -16,7 +16,7 @@ import {
 } from './guia-do-silent-hill';
 import { Icone } from './inicio';
 import { GuiaDoSilentHill } from './interface-do-guia-silent-hill';
-import { AcaoDaPlatinaSteam, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { GaleriaDoJogo } from './visao-geral-do-piloto';
@@ -174,8 +174,8 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
     }
   }
 
-  const mostrarSteam = secao === 'geral' || plataforma === 'steam';
-  const acoesSteam = mostrarSteam && <AcaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />;
+  const mostrarSteam = plataforma === 'steam';
+  const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoSilentHill} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
   const dadosSteam = useMemo(() => dadosDasConquistas('steam', sincronizacao), [sincronizacao]);
   const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam

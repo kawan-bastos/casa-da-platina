@@ -1,3 +1,4 @@
+import { atualizarProgresso, lerProgresso } from './progresso';
 import { idSteamDoCuphead } from './guia-do-cuphead';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
@@ -82,11 +83,72 @@ function usarControleDoRastreamento(idAplicativo: number) {
 
 const ContextoDoRastreamento = createContext<Readonly<Record<number, ReturnType<typeof usarControleDoRastreamento>>> | null>(null);
 
+type ControleLocal = {
+  plataformas: Record<number, string[]>;
+  carregado: boolean;
+  erro?: string;
+  ocupado: boolean;
+  alterar: (jogo: number, plataforma: string, ativa: boolean) => Promise<boolean>;
+};
+const ContextoDasPlatinasLocais = createContext<ControleLocal | null>(null);
+
+function ProvedorDasPlatinasLocais({ children }: { children: ReactNode }) {
+  const [plataformas, definirPlataformas] = useState<Record<number, string[]>>({});
+  const [carregado, definirCarregado] = useState(false);
+  const [erro, definirErro] = useState<string>();
+  const [ocupado, definirOcupado] = useState(false);
+  const gravando = useRef(false);
+  useEffect(() => {
+    let vigente = true;
+    void Promise.all([idDoPilotoSteam, idSteamDoSilentHill, idSteamDoCuphead].map(async (jogo) =>
+      [jogo, (await lerProgresso(`platinas-locais-${jogo}`)).itens_concluidos] as const))
+      .then((dados) => { if (vigente) { definirPlataformas(Object.fromEntries(dados)); definirCarregado(true); } })
+      .catch((falha: unknown) => { if (vigente) definirErro(mensagemDeErro(falha, 'Não foi possível carregar as platinas locais.')); });
+    return () => { vigente = false; };
+  }, []);
+  async function alterar(jogo: number, plataforma: string, ativa: boolean) {
+    if (gravando.current || !carregado) return false;
+    gravando.current = true;
+    definirOcupado(true);
+    definirErro(undefined);
+    try {
+      await atualizarProgresso(`platinas-locais-${jogo}`, { tipo: 'item_de_lista', identificador: plataforma, concluido: ativa });
+      definirPlataformas((atual) => ({ ...atual, [jogo]: ativa
+        ? [...new Set([...(atual[jogo] ?? []), plataforma])]
+        : (atual[jogo] ?? []).filter((valor) => valor !== plataforma) }));
+      return true;
+    } catch (falha: unknown) {
+      definirErro(mensagemDeErro(falha, 'Não foi possível salvar a platina.'));
+      return false;
+    } finally { gravando.current = false; definirOcupado(false); }
+  }
+  return <ContextoDasPlatinasLocais.Provider value={{ plataformas, carregado, erro, ocupado, alterar }}>{children}</ContextoDasPlatinasLocais.Provider>;
+}
+
+export function AcaoDaPlatina({ idAplicativo = idDoPilotoSteam, plataforma }: { idAplicativo?: number; plataforma: string }) {
+  const local = useContext(ContextoDasPlatinasLocais)!;
+  const [confirmando, definirConfirmando] = useState(false);
+  if (plataforma === 'steam') return <AcaoDaPlatinaSteam idAplicativo={idAplicativo} />;
+  const ativa = local.plataformas[idAplicativo]?.includes(plataforma) ?? false;
+  return <div>
+    <button className={`botao ${ativa ? 'botao-secundario' : 'botao-principal'}`} type="button"
+      disabled={!local.carregado || local.ocupado}
+      onClick={() => ativa ? definirConfirmando(true) : void local.alterar(idAplicativo, plataforma, true)}>
+      {ativa ? 'Desistir da platina' : 'Iniciar platina'}
+    </button>
+    {local.erro && <p role="alert">{local.erro}</p>}
+    {confirmando && <Confirmacao titulo="Desistir da platina?"
+      descricao={local.erro ?? 'O acompanhamento desta plataforma será encerrado. Suas etapas e checklists continuam salvos.'}
+      textoAcao="Desistir da platina" ocupado={local.ocupado} aoCancelar={() => definirConfirmando(false)}
+      aoConfirmar={() => void local.alterar(idAplicativo, plataforma, false).then((salvou) => { if (salvou) definirConfirmando(false); })} />}
+  </div>;
+}
+
 export function ProvedorDoRastreamentoSteam({ children }: { children: ReactNode }) {
   const witcher = usarControleDoRastreamento(idDoPilotoSteam);
   const silentHill = usarControleDoRastreamento(idSteamDoSilentHill);
   const cuphead = usarControleDoRastreamento(idSteamDoCuphead);
-  return <ContextoDoRastreamento.Provider value={{ [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill, [idSteamDoCuphead]: cuphead }}>{children}</ContextoDoRastreamento.Provider>;
+  return <ContextoDoRastreamento.Provider value={{ [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill, [idSteamDoCuphead]: cuphead }}><ProvedorDasPlatinasLocais>{children}</ProvedorDasPlatinasLocais></ContextoDoRastreamento.Provider>;
 }
 
 export function useRastreamentoSteam(idAplicativo = idDoPilotoSteam) {
@@ -99,11 +161,17 @@ export function usePlatinasSteam() {
   const witcher = useRastreamentoSteam(idDoPilotoSteam);
   const silentHill = useRastreamentoSteam(idSteamDoSilentHill);
   const cuphead = useRastreamentoSteam(idSteamDoCuphead);
+  const locais = useContext(ContextoDasPlatinasLocais);
   return useMemo(() => new Map<number, PlatinaSteamAtiva>([
     [idSteamDoCuphead, { ativa: cuphead.ativo, progresso: cuphead.progresso }],
     [idDoPilotoSteam, { ativa: witcher.ativo, progresso: witcher.progresso }],
     [idSteamDoSilentHill, { ativa: silentHill.ativo, progresso: silentHill.progresso }],
-  ]), [witcher.ativo, witcher.progresso, silentHill.ativo, silentHill.progresso, cuphead.ativo, cuphead.progresso]);
+  ].map(([id, estado]) => {
+    const jogo = id as number;
+    const steam = estado as PlatinaSteamAtiva;
+    const localAtiva = Boolean(locais?.plataformas[jogo]?.length);
+    return [jogo, { ...steam, progresso: steam.ativa ? steam.progresso : undefined, ativa: steam.ativa || localAtiva, localAtiva }];
+  })), [locais?.plataformas, witcher.ativo, witcher.progresso, silentHill.ativo, silentHill.progresso, cuphead.ativo, cuphead.progresso]);
 }
 
 type JogoRastreado = { idAplicativo?: number };

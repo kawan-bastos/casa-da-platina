@@ -422,3 +422,12 @@ Validação local em Windows x64 com Node.js `24.22.3`, pnpm `10.34.9` e Rust `1
 | Fluxo na janela nativa com dados de teste isolados | Os dois arquivos de exemplo foram instalados no mesmo aplicativo. Busca, filtros, detalhes, avisos de importação, reabertura e remoção foram conferidos. |
 | `pnpm.cmd tauri build -- --locked` | Verificação TypeScript e compilação Vite concluídas. Executável e instalador `Casa da Platina_0.2.0_x64-setup.exe` gerados. |
 | Executável extraído do instalador | Versão `0.2.0` conferida. O catálogo abriu com o Vite desligado e continuou disponível após recarregar a página com a rede da WebView simulada como indisponível. |
+
+### Início de platina multiplataforma — 6 de dezembro de 2026
+
+- The Witcher 3, Silent Hill 2 Remake e Cuphead passaram a oferecer Iniciar/Desistir em todas as plataformas cobertas. O início de console usa marcações próprias no banco local, sem alterar etapas, checklists ou o acompanhamento Steam.
+- `pnpm exec tsc --noEmit`: passou. Testes de início e dos três guias: 28 passaram, incluindo contagem de jornada local sem Steam, deduplicação por jogo e preservação de jornada de console quando a Steam está completa.
+- `pnpm run compilar` foi bloqueado por EPERM na resolução de node_modules. A tentativa direta `pnpm exec vite build` também foi bloqueada por EPERM ao resolver src/principal.tsx. Não foi gerado instalador.
+- Pendente: validar os botões por teclado, troca de plataforma, persistência após reinício e restauração de backup no executável Windows.
+
+Setup multiplataforma gerado: src-tauri/target/release/bundle/nsis/casa-da-platina-0.11.0-multiplataforma-x64-setup.exe (8.597.853 bytes), SHA-256 303FC5C0E981564BA8DF5920E69216A2AF46EE08BA98A361CA4E71805A15E4BD. TypeScript e 31 testes passaram. Frontend compilado com o script temporário preserveSymlinks já utilizado para Cuphead; release Rust compilado offline com tauri/custom-protocol e as cópias temporárias das dependências Tauri já documentadas. Setup montado a partir do modelo NSIS 0.11.0 existente, com executável atualizado e CRC recalculado. O 7-Zip aprovou integridade e extração; o SHA-256 do executável extraído coincide com o build. FileVersion/ProductVersion: 0.11.0. Validação visual e instalação interativa permanecem pendentes.
