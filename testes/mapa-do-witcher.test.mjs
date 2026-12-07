@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test as testar } from 'node:test';
 import { mapasDoWitcher, identificadorDoProgressoDoMapa, passoDoMarcadorDoWitcher, marcadorDoPassoDoWitcher } from '../src/mapa-do-witcher.ts';
 import { guiasDoWitcher } from '../src/guia-do-witcher.ts';
 import { criarConsultaDeSpoilers } from '../src/spoilers.ts';
 import { revelarMarcadores } from '../src/marcadores-do-mapa.ts';
 import { aplicarAlteracaoAoProgresso } from '../src/progresso.ts';
+import { cartografiaDePomarBranco, posicaoDoPontoNoTerreno, tileTmsDoPonto } from '../src/cartografia-do-witcher.ts';
 
 const mapa = mapasDoWitcher[0];
 const regiao = mapa.regioes[0];
@@ -58,14 +59,41 @@ testar('marca um ponto sem completar irmãos, checklists ou conquistas', () => {
   assert.deepEqual(aplicarAlteracaoAoProgresso(salvo, { tipo: 'item_de_lista', identificador: ponto.identificador, concluido: false }), inicial);
 });
 
-testar('leva os vínculos aos passos certos e mantém carta e licença locais disponíveis', () => {
+testar('preserva vínculos e licença e remove a carta esquemática do pacote', () => {
   for (const numero of [2, 3, 5, 6]) {
     const ponto = regiao.marcadores.find(({ identificador }) => identificador === marcadorDoPassoDoWitcher(numero));
     assert.ok(ponto);
     assert.equal(passoDoMarcadorDoWitcher(ponto.camada, ponto.titulo), numero);
   }
-  const carta = readFileSync(new URL('../public/mapas/pomar-branco.svg', import.meta.url), 'utf8');
-  assert.match(carta, /carta esquemática/);
-  assert.doesNotMatch(carta, /<image|https?:\/\/.*\.(png|jpg)/);
+  assert.equal(existsSync(new URL('../public/mapas/pomar-branco.svg', import.meta.url)), false);
   assert.match(readFileSync(new URL('../public/licencas/mapa-pomar-branco.txt', import.meta.url), 'utf8'), /Attribution-NonCommercial-ShareAlike 4.0/);
+});
+
+testar('usa todas as coordenadas originais e os ícones por tipo sem alterar os IDs salvos', () => {
+  for (const ponto of regiao.marcadores) {
+    assert.deepEqual(cartografiaDePomarBranco.coordenadas.get(ponto.identificador), ponto.coordenada_original);
+    const icone = cartografiaDePomarBranco.icones.get(ponto.identificador);
+    assert.match(icone.endereco, /^https:\/\/raw\.githubusercontent\.com\/witcher3map\/witcher3map\/[0-9a-f]{40}\/assets\/images\/icons\/[a-z]+\.png$/);
+    assert.ok(icone.largura > 0 && icone.altura > 0);
+  }
+  assert.match(cartografiaDePomarBranco.icones.get('pomar-placa-1').endereco, /fasttravel\.png$/);
+  assert.match(cartografiaDePomarBranco.icones.get('pomar-poder-1').endereco, /pop\.png$/);
+  assert.match(cartografiaDePomarBranco.tiles, /\/white_orchard\/\{z\}\/\{x\}\/\{y\}\.png$/);
+});
+
+testar('alinha marcadores ao terreno Mercator e à numeração TMS em vários níveis de zoom', () => {
+  const ponte = [-67.136, -72.202];
+  assert.deepEqual(tileTmsDoPonto(...ponte, 3), { x: 2, y: 1 });
+  assert.deepEqual(tileTmsDoPonto(...ponte, 4), { x: 4, y: 3 });
+  assert.deepEqual(tileTmsDoPonto(...ponte, 5), { x: 9, y: 7 });
+  for (const ponto of regiao.marcadores) {
+    const posicao = posicaoDoPontoNoTerreno(...ponto.coordenada_original, 4);
+    assert.ok(Math.abs(posicao.x - ponto.x) < 0.001);
+    assert.ok(Math.abs(posicao.y - 2048 - ponto.y) < 0.001);
+    for (const zoom of [2, 3, 5, 6]) {
+      const ampliada = posicaoDoPontoNoTerreno(...ponto.coordenada_original, zoom);
+      assert.ok(Math.abs(ampliada.x - posicao.x * 2 ** (zoom - 4)) < 1e-8);
+      assert.ok(Math.abs(ampliada.y - posicao.y * 2 ** (zoom - 4)) < 1e-8);
+    }
+  }
 });

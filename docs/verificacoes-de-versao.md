@@ -1,5 +1,24 @@
 # Verificações de versão
 
+## Correção do terreno de Pomar Branco e da tela vazia · 6–7 de dezembro de 2026
+
+A cartografia esquemática foi removida. O motor compartilhado passou a consultar tiles TMS e PNGs de ícones das revisões fixadas de Witcher 3 Map, usando Mercator e as coordenadas originais dos 58 pontos. Não houve alteração no arquivo de dados nem nos IDs/chaves do progresso. Terreno e ícones não são incorporados ao instalador e exigem internet. [Materiais e limites de uso](mapa-de-pomar-branco.md).
+
+A primeira compilação dessa correção falhava ao adicionar ícones: o evento `add` do Leaflet é síncrono e acessava a variável do marcador antes de sua inicialização. A exceção desmontava a interface React, deixando só o fundo escuro. A criação e a adição do marcador foram separadas. A área visual recebeu uma barreira de erro com tentativa de reabertura, preservando a ficha e a lista se ocorrer outra falha de renderização.
+
+- TypeScript e build Vite com `--configLoader runner`: passaram.
+- Suíte Node: 88 testes passaram. Os testes adicionais verificam as coordenadas originais, os ícones por tipo e a projeção/numeração TMS em diferentes níveis, incluindo tiles conhecidos na ponte.
+- Reexecução em 7 de dezembro: 88 testes passaram. A primeira tentativa restrita recebeu EACCES nos servidores simulados em 127.0.0.1; a execução autorizada fora do sandbox passou. A compilação restrita também não resolveu `@vitejs/plugin-react`; foi repetida com acesso aos módulos instalados.
+- Executável de depuração compilado com Cargo offline e perfil separado `com.casadaplatina.ensaio-pomar`.
+- Na janela nativa corrigida, a abertura pelo menu Mapas Interativos mostrou o terreno com estradas, rios, assentamentos e os ícones originais. O perfil recuperou a marcação de 1/58 da entrega anterior. A tela vazia não se repetiu.
+- Os filtros passaram de 58 para 52 pontos ao desativar Locais de Poder e voltaram a 58 ao reativar. A busca por Quen mostrou dois pontos; selecionar o ícone abriu a descrição, a marcação individual e o vínculo com o roteiro.
+- Marcar Quen (sudoeste) elevou o progresso de 1/58 para 2/58. Recarregar a interface recuperou 2/58; Ocultar concluídos reduziu os pontos visíveis a 56. A marcação criada no ensaio foi desfeita, preservando a marcação anterior e o total de 1/58.
+- O vínculo dos detalhes abriu o passo 5 de Pomar Branco expandido; o retorno desse passo abriu o mapa com o mesmo Local de Poder selecionado. Aproximação e deslocamento foram conferidos sobre o terreno real, além dos testes de projeção.
+
+![Mapa corrigido com terreno, ícones originais e atribuição visível](capturas/mapa-pomar-branco-terreno.png)
+
+Os testes matemáticos não substituem o ensaio de montagem do componente. O problema síncrono dos ícones foi encontrado pela investigação da falha relatada e corrigido antes da nova validação nativa. A autorização para redistribuir a cartografia offline continua pendente; a consulta remota não é uma licença para espelhar os recursos.
+
 Registro dos testes e ambientes usados em cada entrega. A revisão anterior da experiência está em [UX da v0.7.0](ux-v0.7.0.md).
 
 ## Verificação da v0.11.0
