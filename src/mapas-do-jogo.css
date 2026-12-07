@@ -26,7 +26,6 @@
 .aviso-do-mapa { padding: 1rem; border-left: 3px solid var(--azul-claro); background: #122633; }
 .mapa-do-witcher .mapas-do-jogo { margin-block: 0; }
 .mapa-do-witcher .vinculos-guia-publicado { display: grid; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.85rem; }
-.cartao-do-mapa-incluido img { width: 100%; height: 9rem; object-fit: cover; border-radius: 0.5rem; }
 .creditos-do-mapa { padding-top: 0.75rem; }
 
 .camadas-mapa {
@@ -210,4 +209,80 @@
 
 @media (max-width: 480px) {
   .opcoes-mapa { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A ficha oferece uma área contínua de exploração, com os detalhes sobre o terreno. */
+.ficha-piloto-com-mapa { gap: 0.65rem; }
+.mapas-do-jogo .rotulo-acessivel { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ficha-piloto-com-mapa .abas-ficha { border-radius: 0; border-inline: 0; background: #0b141b; }
+.ficha-piloto-com-mapa .abas-ficha a[aria-current] { background: transparent; border-bottom: 3px solid var(--ciano-inicio); }
+.mapa-do-witcher { gap: 0.6rem; }
+.perfil-do-mapa { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.perfil-do-mapa .plataformas-guia-publicado { flex: 0 1 23rem; margin: 0; }
+.perfil-do-mapa .plataformas-guia-publicado label { min-height: 2rem; padding: 0.3rem 0.65rem; font-size: 0.8rem; }
+.perfil-do-mapa .plataformas-guia-publicado svg { width: 1rem; height: 1rem; }
+.perfil-do-mapa .plataformas-guia-publicado span { min-height: 2rem; padding: 0.25rem 0.5rem; font-size: 0.8rem; }
+.perfil-do-mapa .progresso-do-mapa { margin: 0 0 0 auto; color: var(--texto-secundario); font-size: 0.8rem; }
+.perfil-do-mapa .edicao-do-guia-publicado { margin: 0; }
+.mapa-integrado.painel { padding: 0; border-radius: 0.5rem; overflow: hidden; background: #0b141b; }
+.mapa-integrado .mapa-aberto { margin: 0; gap: 0; }
+.barra-do-mapa { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--borda); }
+.barra-do-mapa h2 { display: flex; align-items: center; gap: 0.65rem; margin: 0; font-size: 1.2rem; }
+.barra-do-mapa h2 svg { width: 1.6rem; height: 1.6rem; }
+.barra-do-mapa .seletor-regiao-mapa { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--texto-secundario); white-space: nowrap; }
+.barra-do-mapa .seletor-regiao-mapa select { flex-shrink: 0; }
+.barra-do-mapa select { width: 12rem; min-height: 2.2rem; padding-block: 0.35rem; }
+.barra-do-mapa .busca-do-mapa { position: relative; margin-left: auto; width: min(100%, 22rem); }
+.barra-do-mapa .busca-do-mapa > span { position: absolute; left: 0.7rem; top: 0.65rem; pointer-events: none; }
+.barra-do-mapa .busca-do-mapa svg { width: 1rem; height: 1rem; color: #aabac5; }
+.barra-do-mapa .busca-do-mapa input { min-height: 2.2rem; padding: 0.4rem 0.7rem 0.4rem 2.2rem; font-size: 0.85rem; }
+.mapa-integrado .filtros-do-mapa { display: grid; gap: 0.65rem; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--borda); }
+.mapa-integrado .camadas-mapa { flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px 0.4rem; scrollbar-width: thin; scrollbar-color: #3e5868 #101b24; }
+.mapa-integrado .camadas-mapa legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mapa-integrado .camada-mapa { position: relative; flex-shrink: 0; gap: 0.5rem; min-height: 2.2rem; padding: 0.35rem 0.7rem; background: #101b24; color: #e6eef3; font-size: 0.8rem; }
+.mapa-integrado .camada-mapa input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mapa-integrado .camada-mapa:has(input:focus-visible) { outline: 2px solid var(--ciano-inicio); outline-offset: -2px; }
+.mapa-integrado .camada-mapa:has(input:checked) { border-color: #547080; }
+.mapa-integrado .camada-mapa:has(input:not(:checked)) { opacity: 0.55; }
+.mapa-integrado .todas-as-camadas[aria-pressed='true'] { color: #9df4f5; background: #0b3038; border-color: var(--ciano-inicio); }
+.icone-da-categoria { width: 1.25rem; height: 1.4rem; object-fit: contain; }
+.todas-as-camadas svg { width: 1.2rem; height: 1.2rem; }
+.mapa-integrado .opcoes-mapa { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 1.1rem; }
+.mapa-integrado .opcoes-mapa .campo { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; }
+.mapa-integrado .opcoes-mapa select { width: 11rem; min-height: 2rem; padding-block: 0.3rem; }
+.mapa-integrado .opcoes-mapa .filtro-de-concluidos { order: -1; margin: 0; font-size: 0.8rem; }
+.mapa-integrado .explicacao-modo-spoilers { margin: 0; font-size: 0.75rem; }
+.mapa-integrado .navegacao-regiao { position: relative; display: block; }
+.mapa-integrado .moldura-mapa { border: 0; border-radius: 0; }
+.mapa-integrado .area-mapa { height: max(28rem, calc(100dvh - 31rem)); }
+.mapa-integrado .enquadrar-mapa { top: auto; right: auto; bottom: 0.7rem; left: 0.7rem; }
+.mapa-integrado .marcadores-mapa { position: absolute; z-index: 1001; right: 1rem; top: 1rem; width: 18rem; max-width: calc(100% - 5rem); max-height: calc(100% - 3rem); overflow-y: auto; padding: 0; gap: 0.5rem; border: 0; border-radius: 0.5rem; background: transparent; pointer-events: none; }
+.mapa-integrado .marcadores-mapa > * { pointer-events: auto; }
+.mapa-integrado .detalhe-marcador { padding: 1rem; background: #0d171ff5; border-color: #526977; box-shadow: 0 8px 24px #0005; }
+.mapa-integrado .detalhe-marcador > div { display: flex; flex-direction: column; min-width: 0; }
+.mapa-integrado .detalhe-marcador h3 { font-size: 1.05rem; line-height: 1.35; }
+.regiao-do-detalhe { color: #9cafbc; font-size: 0.8rem; margin: 0.3rem 0; }
+.mapa-integrado .detalhe-marcador p { font-size: 0.82rem; line-height: 1.55; }
+.orientacao-do-local { margin-top: 0.65rem; }
+.orientacao-do-local summary { color: #abc6d5; font-size: 0.8rem; cursor: pointer; }
+.mapa-integrado .detalhe-marcador .marcacao-guia { order: 2; margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--borda); font-size: 0.8rem; }
+.mapa-integrado .vinculos-guia-publicado a:first-child { display: block; padding: 0.5rem; border: 1px solid var(--ciano-inicio); border-radius: 0.4rem; text-align: center; text-decoration: none; color: #a6f5f4; background: #0b3038; }
+.mapa-integrado .lista-de-locais-do-mapa { padding: 0.6rem 0.75rem; border: 1px solid #3d5363; border-radius: 0.45rem; background: #0d171ff5; }
+.lista-de-locais-do-mapa summary { cursor: pointer; font-size: 0.85rem; }
+.lista-de-locais-do-mapa summary span { float: right; color: #9cafbc; }
+.mapas-do-jogo:not(.mapa-integrado) .lista-de-locais-do-mapa > summary { display: none; }
+.mapa-integrado .regiao-mapa > .contagem, .mapa-integrado .falha-mapa { padding: 0.65rem 1rem; }
+.mapa-do-witcher .creditos-do-mapa { padding-top: 0; font-size: 0.8rem; }
+
+@media (min-width: 1500px) {
+  .mapa-integrado .filtros-do-mapa { display: flex; align-items: start; }
+  .mapa-integrado .camadas-mapa { flex: 1; }
+  .mapa-integrado .opcoes-mapa { flex-shrink: 0; }
+}
+@media (max-width: 850px) {
+  .barra-do-mapa .busca-do-mapa { flex: 1 1 100%; width: 100%; }
+  .mapa-integrado .marcadores-mapa { position: static; width: auto; max-width: none; max-height: none; padding: 0.75rem; background: #0b141b; }
+  .mapa-integrado .area-mapa { height: 28rem; }
+  .mapa-integrado .opcoes-mapa { justify-content: flex-start; }
+  .perfil-do-mapa .progresso-do-mapa { margin-left: 0; }
 }

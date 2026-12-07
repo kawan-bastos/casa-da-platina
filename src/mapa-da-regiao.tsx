@@ -56,7 +56,8 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       maxBoundsViscosity: 1,
       trackResize: false,
     }).fitBounds(limites, margem);
-    control.zoom({ zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(mapaLocal);
+    if (cartografia) mapaLocal.setZoom(mapaLocal.getBoundsZoom(limites, true));
+    control.zoom({ zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar', position: cartografia ? 'bottomright' : 'topleft' }).addTo(mapaLocal);
     if (cartografia) control.attribution({ prefix: false })
       .addAttribution('© CD PROJEKT RED · <a href="https://github.com/witcher3map/witcher3map" target="_blank" rel="noopener noreferrer">Witcher 3 Map</a>')
       .addTo(mapaLocal);
@@ -174,7 +175,8 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       const { ponto } = entrada;
       ponto.setZIndexOffset(1000);
       ponto.getElement()?.classList.add('icone-local-selecionado');
-      motor.mapa.panInside(ponto.getLatLng(), margem);
+      motor.mapa.panInside(ponto.getLatLng(), cartografia && window.innerWidth > 850
+        ? { paddingTopLeft: [32, 32], paddingBottomRight: [330, 48], animate: false } : margem);
       return () => {
         ponto.setZIndexOffset(0);
         ponto.getElement()?.classList.remove('icone-local-selecionado');

@@ -51,7 +51,7 @@ function ConteudoDoMapa({ plataforma, edicao, aoEscolher, identificador, perfil,
     return <nav className="vinculos-guia-publicado" aria-label="Guia e fontes deste ponto">
       {passo && <a href={caminhoDaFicha(guiaPublicado.jogo, {
         secao: 'guia', parte: 'roteiro', alvo: alvoDoPassoDoMapa(passo),
-      }, origem)}>Abrir passo do roteiro</a>}
+      }, origem)}>Ver no guia</a>}
       {itens.map((item) => <a key={item.identificador} href={caminhoDaFicha(guiaPublicado.jogo, {
         secao: 'guia', parte: 'checklist', alvo: `guia-lista-item-${item.identificador}`,
       }, origem)}>{item.texto.split(' · ')[0]} · checklist</a>)}
@@ -61,6 +61,7 @@ function ConteudoDoMapa({ plataforma, edicao, aoEscolher, identificador, perfil,
     </nav>;
   }
   return <div ref={topo} tabIndex={-1} aria-label="Mapa interativo de Pomar Branco" className="mapa-do-witcher">
+    <div className="perfil-do-mapa">
     <SeletorDePlataformaDoGuia nome="plataforma-mapa-witcher" opcoes={opcoes} selecionada={plataforma}
       aoEscolher={(valor) => aoEscolher(valor, edicao)} />
     {plataforma === 'playstation' && <label className="campo edicao-do-guia-publicado">Edição PlayStation
@@ -69,17 +70,17 @@ function ConteudoDoMapa({ plataforma, edicao, aoEscolher, identificador, perfil,
       </select>
     </label>}
     {avisoDaEscolha && <p role="alert">{avisoDaEscolha}</p>}
-    <p className="aviso-do-mapa"><strong>Pomar Branco · mapa da comunidade.</strong> Terreno e ícones são carregados dos repositórios
-      Witcher 3 Map durante a consulta e exigem conexão com a internet. Os marcadores e seu progresso ficam no aplicativo.</p>
-    <p>{perfil}. {marcados ? `${pontos.filter(({ identificador }) => marcados.has(identificador)).length} de ${pontos.length} pontos concluídos.` : 'Carregando progresso do mapa…'}</p>
-    <p>Marque cada ponto depois de conferir o resultado no jogo. O aplicativo não detecta visitas ou coletas.
-      As marcações do mapa, os checklists do guia e os desbloqueios Steam são independentes.
-      Sem conta Steam identificada, as marcações ficam no perfil local; ao identificar uma conta, seu mapa próprio será aberto.</p>
+    <p className="progresso-do-mapa" title={perfil}>{marcados ? `${pontos.filter(({ identificador }) => marcados.has(identificador)).length} de ${pontos.length} pontos concluídos` : 'Carregando progresso…'}</p>
+    </div>
     <MapasDoJogo pacote="mapa-incluido-pomar-branco" mapas={mapasDoWitcher} guia={guiasDoWitcher[plataforma]}
-      controle={controle} conquistasSteam={semConquistas} abrirAoEntrar focarAoAbrir={false} cartografia={cartografiaDePomarBranco}
+      controle={controle} conquistasSteam={semConquistas} abrirAoEntrar focarAoAbrir={false} cartografia={cartografiaDePomarBranco} integrado
       conclusaoIndividual renderizarVinculos={vinculos} marcadorInicial={marcador} etapaAtual={etapaAtual} />
     <details className="fontes-ficha creditos-do-mapa">
-      <summary>Fontes, licença e alcance desta etapa</summary>
+      <summary>Progresso, fontes e licença · mapa da comunidade</summary>
+      <p>{perfil}. Marque cada ponto depois de conferir o resultado no jogo. O aplicativo não detecta visitas ou coletas.
+        As marcações do mapa, os checklists do guia e os desbloqueios Steam são independentes.
+        Sem conta Steam identificada, as marcações ficam no perfil local; ao identificar uma conta, seu mapa próprio será aberto.</p>
+      <p>Terreno e ícones são carregados dos repositórios Witcher 3 Map e exigem internet. Os marcadores e seu progresso ficam no aplicativo.</p>
       <p>Dados de {fonteDoMapaDoWitcher.autoria}, adaptados do Witcher 3 Map: seleção, conversão de coordenadas,
         descrições em português e vínculos editoriais. Dados adaptados sob CC BY-NC-SA 4.0, com uso não comercial e compartilhamento pela mesma licença.</p>
       <a href={fonteDoMapaDoWitcher.endereco} target="_blank" rel="noopener noreferrer">Conjunto original e revisão</a>

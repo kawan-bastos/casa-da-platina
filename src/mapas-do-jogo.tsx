@@ -8,15 +8,18 @@ import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import './mapas-do-jogo.css';
 import type { CartografiaDoMapa } from './cartografia-do-witcher';
 import { ProtecaoDoMapa } from './protecao-do-mapa';
+import { Icone } from './inicio';
 
 const MapaDaRegiao = lazy(() => import('./mapa-da-regiao'));
 const coresDeCamadas = ['#7dd3fc', '#fbd180', '#b7e480', '#fcafab', '#86e2d5', '#f6efd2'];
 const tamanhoDaPagina = 40;
+const ordemDasCategorias = ['locais-de-poder', 'gwent', 'contratos', 'tesouros', 'viagem', 'servicos'];
 
 type ContextoDoMapa = {
   pacote: string; guia?: Guia; controle: ControleDoProgresso; conquistasSteam: ReadonlySet<string>;
   imagemIncluida?: string;
   cartografia?: CartografiaDoMapa;
+  integrado?: boolean;
   conclusaoIndividual?: boolean;
   marcadorInicial?: string;
   etapaAtual?: string | null;
@@ -42,8 +45,8 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
   }, [aberto, focarAoAbrir]);
 
   return (
-    <section ref={secao} className="painel mapas-do-jogo" aria-labelledby="titulo-mapas">
-      <div className="cabecalho-mapas">
+    <section ref={secao} className={`painel mapas-do-jogo${contexto.integrado ? ' mapa-integrado' : ''}`} aria-label="Mapa interativo">
+      {!contexto.integrado && <div className="cabecalho-mapas">
         <div>
           <h2 id="titulo-mapas" ref={titulo} tabIndex={-1}>Mapas interativos</h2>
           {!mapa && <p>Este pacote não inclui um mapa. Os demais conteúdos continuam disponíveis na página do jogo.</p>}
@@ -57,8 +60,8 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
             {aberto ? 'Fechar mapa' : 'Abrir mapa'}
           </button>
         )}
-      </div>
-      {aberto && mapa && (
+      </div>}
+      {(aberto || contexto.integrado) && mapa && (
         <div className="mapa-aberto" id="mapa-aberto">
           {mapas && mapas.length > 1 && (
             <label className="campo seletor-mapa">
@@ -76,7 +79,7 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
 }
 
 function MapaAberto({ mapa, ...contexto }: ContextoDoMapa & { mapa: Mapa }) {
-  const { guia, controle } = contexto;
+  const { guia, controle, integrado } = contexto;
   const [identificadorRegiao, definirRegiao] = useState(mapa.regioes[0].identificador);
   const [camadasOcultas, definirCamadasOcultas] = useState<ReadonlySet<string>>(() => new Set());
   const [ocultarConcluidos, definirOcultarConcluidos] = useState(false);
@@ -95,20 +98,27 @@ function MapaAberto({ mapa, ...contexto }: ContextoDoMapa & { mapa: Mapa }) {
     });
   }
 
-  return (
-    <>
-      <div className="opcoes-mapa">
-        <label className="campo">
-          Região
-          <select value={regiao.identificador} onChange={(evento) => definirRegiao(evento.currentTarget.value)}>
-            {mapa.regioes.map((entrada) => <option key={entrada.identificador} value={entrada.identificador}>{entrada.titulo}</option>)}
-          </select>
-        </label>
+  const seletorDeRegiao = <label className="campo seletor-regiao-mapa">
+    Região
+    <select value={regiao.identificador} onChange={(evento) => definirRegiao(evento.currentTarget.value)}>
+      {mapa.regioes.map((entrada) => <option key={entrada.identificador} value={entrada.identificador}>{entrada.titulo}</option>)}
+    </select>
+  </label>;
+  const opcoes = <div className="opcoes-mapa">
+        {!integrado && seletorDeRegiao}
         {progresso && (
           <SeletorDeSpoilers modo={progresso.modo_spoilers} gravando={gravando}
             aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'mapa')} />
         )}
-      </div>
+      {guia && <label className="marcacao-guia filtro-de-concluidos">
+        <input type="checkbox" checked={ocultarConcluidos} disabled={!progresso}
+          onChange={(evento) => definirOcultarConcluidos(evento.currentTarget.checked)} />
+        Ocultar concluídos
+      </label>}
+    </div>;
+  return (
+    <>
+      {!integrado && opcoes}
       {guia && estado.estado === 'erro' && (
         <div className="falha-mapa">
           <p role="alert">{estado.mensagem}</p>
@@ -116,14 +126,9 @@ function MapaAberto({ mapa, ...contexto }: ContextoDoMapa & { mapa: Mapa }) {
         </div>
       )}
       {aviso?.origem === 'mapa' && <p className="aviso aviso-erro" role="alert">{aviso.mensagem}</p>}
-      {guia && (
-        <label className="marcacao-guia filtro-de-concluidos">
-          <input type="checkbox" checked={ocultarConcluidos} disabled={!progresso}
-            onChange={(evento) => definirOcultarConcluidos(evento.currentTarget.checked)} />
-          Ocultar concluídos
-        </label>
-      )}
       <NavegacaoDaRegiao key={regiao.identificador} {...contexto} mapa={mapa} regiao={regiao}
+        seletorDeRegiao={seletorDeRegiao} opcoes={integrado ? opcoes : undefined}
+        mostrarTodasAsCamadas={() => definirCamadasOcultas(new Set())}
         cores={cores} camadasOcultas={camadasOcultas}
         alternarCamada={alternarCamada} ocultarConcluidos={ocultarConcluidos} />
     </>
@@ -137,11 +142,15 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
   camadasOcultas: ReadonlySet<string>;
   alternarCamada: (identificador: string) => void;
   ocultarConcluidos: boolean;
+  opcoes?: ReactNode;
+  seletorDeRegiao: ReactNode;
+  mostrarTodasAsCamadas: () => void;
 };
 
 function NavegacaoDaRegiao({
   pacote, mapa, regiao, guia, controle, conquistasSteam, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
-  imagemIncluida, cartografia, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
+  imagemIncluida, cartografia, integrado, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
+  opcoes, seletorDeRegiao, mostrarTodasAsCamadas,
 }: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
   const [selecionado, definirSelecionado] = useState<string | null>(marcadorInicial ?? null);
@@ -181,40 +190,60 @@ function NavegacaoDaRegiao({
     return encontrados;
   }, [catalogo, camadasOcultas, consulta, marcacoes, ocultarConcluidos, conclusaoIndividual]);
   const detalhe = resultados.find(({ identificador }) => identificador === selecionado);
+  const fimDoResumo = integrado && detalhe && detalhe.texto.length > 240 ? detalhe.texto.indexOf('. ') + 1 : 0;
+  const camadasDisponiveis = mapa.camadas.filter(({ identificador }) => camadasDaRegiao.has(identificador));
+  if (integrado) camadasDisponiveis.sort((a, b) => {
+    const prioridade = (id: string) => ordemDasCategorias.indexOf(id) < 0 ? ordemDasCategorias.length : ordemDasCategorias.indexOf(id);
+    return prioridade(a.identificador) - prioridade(b.identificador);
+  });
+  const campoDeBusca = <label className="campo busca-do-mapa">
+    <span>{integrado ? <><Icone nome="busca" /><span className="rotulo-acessivel">Buscar local no mapa</span></> : 'Buscar nesta região'}</span>
+    <input type="search" value={busca} placeholder={integrado ? 'Buscar local no mapa…' : 'Nome ou descrição'} onChange={(evento) => {
+      definirBusca(evento.currentTarget.value);
+      definirLimite(tamanhoDaPagina);
+      definirSelecionado(null);
+    }} />
+  </label>;
 
   return (
     <>
+      {integrado && <div className="barra-do-mapa">
+        <h2><Icone nome="mapa" /> Mapa interativo</h2>
+        {seletorDeRegiao}
+        {campoDeBusca}
+      </div>}
+      <div className="filtros-do-mapa">
       {camadasDaRegiao.size > 0 && (
         <fieldset className="camadas-mapa">
-          <legend>Camadas</legend>
-          {mapa.camadas.filter(({ identificador }) => camadasDaRegiao.has(identificador)).map((camada) => (
+          <legend>{integrado ? 'Categorias' : 'Camadas'}</legend>
+          {integrado && <button className="camada-mapa todas-as-camadas" type="button" aria-pressed={camadasOcultas.size === 0}
+            onClick={() => { mostrarTodasAsCamadas(); definirSelecionado(null); }}><Icone nome="resumo" /> Todos</button>}
+          {camadasDisponiveis.map((camada) => (
             <label className="camada-mapa" key={camada.identificador}>
               <input type="checkbox" checked={!camadasOcultas.has(camada.identificador)} onChange={() => {
                 definirLimite(tamanhoDaPagina);
                 definirSelecionado(null);
                 alternarCamada(camada.identificador);
               }} />
-              <span className="cor-de-camada" aria-hidden="true" style={{ backgroundColor: cores.get(camada.identificador) }} />
+              {integrado && cartografia ? <img className="icone-da-categoria" alt="" aria-hidden="true"
+                src={cartografia.icones.get(regiao.marcadores.find((ponto) => ponto.camada === camada.identificador)!.identificador)?.endereco}
+                onError={(evento) => { evento.currentTarget.hidden = true; }} />
+                : <span className="cor-de-camada" aria-hidden="true" style={{ backgroundColor: cores.get(camada.identificador) }} />}
               {camada.titulo}
             </label>
           ))}
         </fieldset>
       )}
+      {opcoes}
+      </div>
       <div className="navegacao-regiao">
         <ProtecaoDoMapa><Suspense fallback={<p className="estado-abertura" role="status">Carregando mapa…</p>}>
           <MapaDaRegiao pacote={pacote} mapa={mapa.identificador} regiao={regiao} marcadores={resultados}
             imagemIncluida={imagemIncluida} cartografia={cartografia} cores={cores} selecionado={detalhe?.identificador ?? null} aoSelecionar={definirSelecionado} />
         </Suspense></ProtecaoDoMapa>
         <aside className="marcadores-mapa" aria-label="Marcadores da região">
-          <label className="campo">
-            Buscar nesta região
-            <input type="search" value={busca} placeholder="Nome ou descrição" onChange={(evento) => {
-              definirBusca(evento.currentTarget.value);
-              definirLimite(tamanhoDaPagina);
-              definirSelecionado(null);
-            }} />
-          </label>
-          <p className="contagem" role="status">{resultados.length === 1 ? '1 marcador' : `${resultados.length} marcadores`}</p>
+          {!integrado && campoDeBusca}
+          <p className={`contagem${integrado ? ' rotulo-acessivel' : ''}`} role="status">{resultados.length === 1 ? '1 marcador' : `${resultados.length} marcadores`}</p>
           {marcadorInicial && !catalogo.some(({ marcador }) => marcador.identificador === marcadorInicial) &&
             <p role="status">O ponto solicitado está oculto pelo modo de spoilers ou não está disponível nesta região. Para revelar descobertas, altere o modo de spoilers.</p>}
           <div className="anuncio-do-marcador" aria-live="polite">
@@ -222,8 +251,13 @@ function NavegacaoDaRegiao({
               <div className="detalhe-marcador">
                 <div>
                   <h3>{detalhe.titulo}</h3>
+                  {integrado && <span className="regiao-do-detalhe">{regiao.titulo}</span>}
                   {detalhe.concluido && <span className="marcador-concluido">Concluído</span>}
-                  <p>{detalhe.texto}</p>
+                  <p>{fimDoResumo > 0 ? detalhe.texto.slice(0, fimDoResumo) : detalhe.texto}</p>
+                  {fimDoResumo > 0 && <details className="orientacao-do-local" key={detalhe.identificador}>
+                    <summary>Orientação e cuidados</summary>
+                    <p>{detalhe.texto.slice(fimDoResumo).trim()}</p>
+                  </details>}
                   {detalhe.textoDoSpoiler && (
                     <p className="spoiler-do-marcador"><strong>Spoiler</strong>{detalhe.textoDoSpoiler}</p>
                   )}
@@ -242,6 +276,8 @@ function NavegacaoDaRegiao({
               </div>
             )}
           </div>
+          <details className="lista-de-locais-do-mapa" open={!integrado || Boolean(busca) || undefined}>
+            <summary>Locais nesta região <span>{resultados.length}</span></summary>
           {resultados.length === 0 ? <p className="estado-abertura">Nenhum marcador disponível com esses filtros.</p> : (
             <ul className="resultados-mapa">
               {resultados.slice(0, limite).map((marcador) => (
@@ -260,6 +296,7 @@ function NavegacaoDaRegiao({
               Mostrar mais marcadores
             </button>
           )}
+          </details>
         </aside>
       </div>
     </>

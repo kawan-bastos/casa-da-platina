@@ -1,5 +1,19 @@
 # Verificações de versão
 
+## Aba de mapa na página do jogo · 7 de dezembro de 2026
+
+A entrada Mapas Interativos foi retirada da lateral e a página avulsa removida. The Witcher 3 oferece Mapa interativo como quarta aba da ficha. O endereço antigo abre essa aba; a origem antiga de retorno aponta para o catálogo. O componente compartilhado recebeu uma apresentação integrada opcional, mantendo a apresentação dos mapas de pacotes.
+
+- TypeScript, build Vite e executável Windows de depuração passaram. Os 88 testes Node passaram, incluindo os casos de mapas, spoilers, vínculos e isolamento do progresso.
+- No aplicativo em 1.270 px, a aba abriu pela ficha, com terreno ocupando a largura disponível, busca no topo, filtros com ícones, Ocultar concluídos e seletor de spoilers. O filtro de Locais de Poder reduziu 58 para 52; Todos restaurou 58.
+- Em 430 px, a busca por Quen retornou dois locais, a lista abriu durante a busca e a seleção mostrou os detalhes abaixo do terreno, sem rolagem horizontal na página. A barra de categorias tem rolagem própria. O cartão mantém descrição, orientação expansível, vínculo Ver no guia e marcação individual.
+- O perfil isolado recuperou 1/58 nas duas compilações. Nenhum ID, coordenada, vínculo de checklist ou chave de persistência foi alterado. A arte continua remota e exige internet; não houve inclusão de novos recursos de terceiros.
+- Em 1.270 px, o cartão compacto mostrou a ação e a marcação sobre o terreno. Orientação e cuidados expandiu o texto completo; Enter recolheu o conteúdo pelo teclado.
+
+![Aba Mapa interativo dentro da página do jogo, sem entrada na lateral e com cartão sobre o terreno](capturas/aba-mapa-pomar-branco.png)
+
+O ensaio estreito usou uma configuração temporária de janela. O executável final voltou à largura de 1.270 px, no mesmo perfil de teste isolado. Não foi gerado instalador nem publicada uma versão.
+
 ## Correção do terreno de Pomar Branco e da tela vazia · 6–7 de dezembro de 2026
 
 A cartografia esquemática foi removida. O motor compartilhado passou a consultar tiles TMS e PNGs de ícones das revisões fixadas de Witcher 3 Map, usando Mercator e as coordenadas originais dos 58 pontos. Não houve alteração no arquivo de dados nem nos IDs/chaves do progresso. Terreno e ícones não são incorporados ao instalador e exigem internet. [Materiais e limites de uso](mapa-de-pomar-branco.md).

@@ -1,6 +1,8 @@
 # Mapa de Pomar Branco
 
-Primeira etapa, corrigida em 6–7 de dezembro de 2026. Abra **Mapas Interativos → The Witcher 3 → Abrir Pomar Branco**, ou o link **Mapa interativo · Pomar Branco** na ficha do jogo. Não é necessário importar um pacote. Só Pomar Branco está incluído.
+Primeira etapa, corrigida em 6–7 de dezembro de 2026. Abra **The Witcher 3 → Mapa interativo** na página do jogo. O mapa ocupa uma quarta aba, depois de Guia de Platina; a entrada Mapas Interativos foi retirada da lateral. Não é necessário importar um pacote. Só Pomar Branco está incluído.
+
+A aba usa uma barra com região e busca, categorias com ícones, Ocultar concluídos e o seletor de spoilers. O terreno ocupa a largura da ficha; selecionar um ponto abre o cartão de detalhes sobre o mapa. A lista de locais pode ser expandida e abre automaticamente durante a busca. Em janelas estreitas, os detalhes ficam abaixo do terreno. Os links antigos da seção geral de mapas passam a abrir a aba do jogo; sua origem de retorno leva ao catálogo, evitando um ciclo de navegação.
 
 O mapa agora mostra o terreno real publicado pelo Witcher 3 Map: estradas, rios, assentamentos e relevo, com seus ícones originais. A carta esquemática foi retirada do aplicativo e do gerador. Terreno e ícones são referências remotas consultadas sob demanda no GitHub, sem cópias no instalador. A cartografia exige internet; os dados dos pontos, os detalhes, os vínculos e o progresso continuam locais. Essa consulta remota não equivale a uma autorização para redistribuir ou explorar comercialmente os recursos.
 
