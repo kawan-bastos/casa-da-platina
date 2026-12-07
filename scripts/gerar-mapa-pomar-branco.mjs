@@ -103,21 +103,4 @@ const resultado = { fonte: { nome: 'Witcher 3 Map', autoria: 'untamed0, mcarver 
   regioes: [{ identificador: 'pomar-branco', titulo: 'Pomar Branco', imagem: '', largura: 2560, altura: 2048, marcadores }] };
 await mkdir('conteudo', { recursive: true });
 await writeFile('conteudo/mapa-pomar-branco.json', JSON.stringify(resultado, null, 2) + '\n');
-// Carta original de orientação: não reproduz a textura ou a cartografia extraída do jogo.
-const nomes = new Map([[3, 'Ponte da Canção'], [4, 'Serraria'], [5, 'Moinho'], [6, 'Guarnição'], [8, 'Encruzilhada'], [10, 'Vila Saqueada'], [1, 'Vila Abandonada']]);
-const referencias = marcadores.filter(({ referencia_original }) => referencia_original.startsWith('signpost')).flatMap((ponto) => {
-  const numero = Number(ponto.identificador.split('-').pop());
-  if (!nomes.has(numero)) return [];
-  return [`<g transform="translate(${ponto.x},${ponto.y})"><circle r="24" fill="#25414b" stroke="#79adbb" stroke-width="4"/><text x="36" y="15">${nomes.get(numero)}</text></g>`];
-});
-const carta = `<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="2048" viewBox="0 0 2560 2048">
-<title>Pomar Branco · carta esquemática</title><desc>Grade de orientação com placas de viagem rápida. Posições comunitárias; sem representação de estradas, rios ou relevo.</desc>
-<defs><pattern id="grade" width="256" height="256" patternUnits="userSpaceOnUse"><path d="M256 0H0V256" fill="none" stroke="#29434b" stroke-width="3"/></pattern></defs>
-<path fill="#142c34" d="M0 0h2560v2048H0z"/><path fill="url(#grade)" d="M0 0h2560v2048H0z"/>
-<g fill="#88a3ac" font-family="sans-serif" font-size="40"><text x="70" y="105">POMAR BRANCO</text><text x="70" y="160" font-size="30">Carta esquemática · posições relativas</text><path d="M2390 220v-110m-25 40 25-40 25 40" stroke="#88a3ac" stroke-width="8" fill="none"/><text x="2375" y="85">N</text></g>
-<g fill="#afc5cb" font-family="sans-serif" font-size="38" style="paint-order:stroke" stroke="#142c34" stroke-width="10" stroke-linejoin="round">${referencias.join('')}</g>
-<text x="70" y="1990" fill="#88a3ac" font-family="sans-serif" font-size="30">Witcher 3 Map · untamed0, mcarver e colaboradores · adaptação Casa da Platina · CC BY-NC-SA 4.0</text>
-</svg>`;
-await mkdir('public/mapas', { recursive: true });
-await writeFile('public/mapas/pomar-branco.svg', carta);
 console.log(`${marcadores.length} marcadores adaptados.`);

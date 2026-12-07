@@ -6,6 +6,8 @@ import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import './mapas-do-jogo.css';
+import type { CartografiaDoMapa } from './cartografia-do-witcher';
+import { ProtecaoDoMapa } from './protecao-do-mapa';
 
 const MapaDaRegiao = lazy(() => import('./mapa-da-regiao'));
 const coresDeCamadas = ['#7dd3fc', '#fbd180', '#b7e480', '#fcafab', '#86e2d5', '#f6efd2'];
@@ -14,6 +16,7 @@ const tamanhoDaPagina = 40;
 type ContextoDoMapa = {
   pacote: string; guia?: Guia; controle: ControleDoProgresso; conquistasSteam: ReadonlySet<string>;
   imagemIncluida?: string;
+  cartografia?: CartografiaDoMapa;
   conclusaoIndividual?: boolean;
   marcadorInicial?: string;
   etapaAtual?: string | null;
@@ -138,7 +141,7 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
 
 function NavegacaoDaRegiao({
   pacote, mapa, regiao, guia, controle, conquistasSteam, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
-  imagemIncluida, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
+  imagemIncluida, cartografia, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
 }: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
   const [selecionado, definirSelecionado] = useState<string | null>(marcadorInicial ?? null);
@@ -198,10 +201,10 @@ function NavegacaoDaRegiao({
         </fieldset>
       )}
       <div className="navegacao-regiao">
-        <Suspense fallback={<p className="estado-abertura" role="status">Carregando mapa…</p>}>
+        <ProtecaoDoMapa><Suspense fallback={<p className="estado-abertura" role="status">Carregando mapa…</p>}>
           <MapaDaRegiao pacote={pacote} mapa={mapa.identificador} regiao={regiao} marcadores={resultados}
-            imagemIncluida={imagemIncluida} cores={cores} selecionado={detalhe?.identificador ?? null} aoSelecionar={definirSelecionado} />
-        </Suspense>
+            imagemIncluida={imagemIncluida} cartografia={cartografia} cores={cores} selecionado={detalhe?.identificador ?? null} aoSelecionar={definirSelecionado} />
+        </Suspense></ProtecaoDoMapa>
         <aside className="marcadores-mapa" aria-label="Marcadores da região">
           <label className="campo">
             Buscar nesta região

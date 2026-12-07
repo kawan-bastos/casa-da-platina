@@ -13,9 +13,9 @@ export function PaginaDosMapas({ titulo, pacotes }: { titulo: Ref<HTMLHeadingEle
       <li><a className="cartao-jogo cartao-do-mapa-incluido" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa' }, 'mapas')}>
         <img src={imagensIncluidasDoWitcher.destaque} alt="" />
         <h2>The Witcher 3: Wild Hunt</h2>
-        <p className="descricao-cartao">Pomar Branco · carta esquemática com busca, categorias e progresso individual.</p>
+        <p className="descricao-cartao">Pomar Branco · terreno detalhado, ícones de locais, busca e progresso individual.</p>
         <p className="plataformas">Steam · Xbox · PlayStation</p>
-        <p className="tipos-conteudo">Incluído no aplicativo · disponível offline</p>
+        <p className="tipos-conteudo">Progresso local · terreno e ícones precisam de internet</p>
         <span className="ligacao-inicio">Abrir Pomar Branco</span>
       </a></li>
       {pacotes.filter(({ mapas }) => mapas?.length).map((pacote) => <li key={pacote.manifesto.identificador}>

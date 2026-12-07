@@ -6,13 +6,16 @@ Créditos: https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114
 Alterações: seleção de Pomar Branco, projeção de coordenadas, descrições em português, remoção de uma duplicata e vínculos editoriais.
 Consulta: 6 de dezembro de 2026.
 
-Dados adaptados e carta esquemática: CC BY-NC-SA 4.0.
+Dados adaptados: CC BY-NC-SA 4.0.
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 Uso não comercial; adaptações compartilhadas sob a mesma licença.
 Estes materiais ficam separados da licença GPL do código do aplicativo.
 Nenhum código do projeto comunitário foi incorporado.
 
-As imagens e os ícones extraídos do jogo não estão incluídos. O projeto de origem atribui esses recursos à CD PROJEKT RED e credita DesignGears e hhrhhr pela extração, sem declarar permissão específica do titular.
+Terreno e ícones: propriedade da CD PROJEKT RED, com extração creditada a DesignGears e hhrhhr. Consultados remotamente nos repositórios originais, sem cópias desses recursos no instalador. A licença comunitária dos dados não se estende à arte do jogo. O projeto de origem declara uso sem permissão específica do titular; a autorização para redistribuição offline continua sem comprovação. A referência remota não concede direitos de redistribuição ou exploração comercial.
+Terreno: https://github.com/witcher3map/witcher3map-maps/tree/df7fa74609df7587afc324e569d2574cf5b4f1ec/white_orchard
+Ícones: https://github.com/witcher3map/witcher3map/tree/437241a978a13a1ca9114301d9ef887fadf4f260/assets/images/icons
+Diretrizes oficiais: https://www.cdprojektred.com/pt-br/fan-content
 Este é um trabalho de fã não oficial e não tem aprovação/endosso da CD PROJEKT RED.
 The Witcher e suas marcas pertencem aos respectivos titulares.
 

@@ -8,6 +8,7 @@ import { MapasDoJogo } from './mapas-do-jogo';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import { useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo, type ControleDoProgresso } from './usar-progresso-do-jogo';
+import { cartografiaDePomarBranco } from './cartografia-do-witcher';
 
 const semConquistas = new Set<string>();
 const opcoes = (Object.keys(nomesDasPlataformasDoGuia) as PlataformaDoGuia[]).map((valor) => ({
@@ -68,22 +69,26 @@ function ConteudoDoMapa({ plataforma, edicao, aoEscolher, identificador, perfil,
       </select>
     </label>}
     {avisoDaEscolha && <p role="alert">{avisoDaEscolha}</p>}
-    <p className="aviso-do-mapa"><strong>Carta esquemática de Pomar Branco.</strong> As posições relativas vêm do mapa comunitário.
-      A carta não representa estradas, relevo ou caminhos transitáveis. Use as placas e o mapa do jogo para traçar o trajeto.</p>
+    <p className="aviso-do-mapa"><strong>Pomar Branco · mapa da comunidade.</strong> Terreno e ícones são carregados dos repositórios
+      Witcher 3 Map durante a consulta e exigem conexão com a internet. Os marcadores e seu progresso ficam no aplicativo.</p>
     <p>{perfil}. {marcados ? `${pontos.filter(({ identificador }) => marcados.has(identificador)).length} de ${pontos.length} pontos concluídos.` : 'Carregando progresso do mapa…'}</p>
     <p>Marque cada ponto depois de conferir o resultado no jogo. O aplicativo não detecta visitas ou coletas.
       As marcações do mapa, os checklists do guia e os desbloqueios Steam são independentes.
       Sem conta Steam identificada, as marcações ficam no perfil local; ao identificar uma conta, seu mapa próprio será aberto.</p>
     <MapasDoJogo pacote="mapa-incluido-pomar-branco" mapas={mapasDoWitcher} guia={guiasDoWitcher[plataforma]}
-      controle={controle} conquistasSteam={semConquistas} abrirAoEntrar focarAoAbrir={false} imagemIncluida="/mapas/pomar-branco.svg"
+      controle={controle} conquistasSteam={semConquistas} abrirAoEntrar focarAoAbrir={false} cartografia={cartografiaDePomarBranco}
       conclusaoIndividual renderizarVinculos={vinculos} marcadorInicial={marcador} etapaAtual={etapaAtual} />
     <details className="fontes-ficha creditos-do-mapa">
       <summary>Fontes, licença e alcance desta etapa</summary>
       <p>Dados de {fonteDoMapaDoWitcher.autoria}, adaptados do Witcher 3 Map: seleção, conversão de coordenadas,
-        descrições em português e vínculos editoriais. Dados e carta esquemática sob CC BY-NC-SA 4.0, com uso não comercial e compartilhamento pela mesma licença.</p>
+        descrições em português e vínculos editoriais. Dados adaptados sob CC BY-NC-SA 4.0, com uso não comercial e compartilhamento pela mesma licença.</p>
       <a href={fonteDoMapaDoWitcher.endereco} target="_blank" rel="noopener noreferrer">Conjunto original e revisão</a>
       <a href="/licencas/mapa-pomar-branco.txt" target="_blank" rel="noopener noreferrer">Créditos e licença incluídos</a>
-      <p>As imagens extraídas e os ícones oficiais do mapa não estão incluídos: sua redistribuição no instalador não foi autorizada pelas fontes consultadas.
+      <a href="https://github.com/witcher3map/witcher3map-maps/blob/df7fa74609df7587afc324e569d2574cf5b4f1ec/README.md"
+        target="_blank" rel="noopener noreferrer">Origem do terreno e créditos de extração</a>
+      <p>Terreno e ícones pertencem à CD PROJEKT RED; extração creditada a DesignGears e hhrhhr. São referências remotas para consulta pessoal,
+        sem cópias no instalador. A licença comunitária dos dados não licencia a arte do jogo. A fonte declara uso sem permissão específica;
+        a redistribuição offline desses recursos permanece sem autorização comprovada.
         Pontos e serviços foram conferidos em fontes; esta entrega não afirma uma verificação presencial de todos os locais no jogo.
         Outras regiões e DLCs ficam para etapas futuras.</p>
     </details>

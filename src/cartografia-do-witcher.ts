@@ -1,0 +1,55 @@
+import dados from '../conteudo/mapa-pomar-branco.json' with { type: 'json' };
+
+export type IconeDoMapa = { endereco: string; largura: number; altura: number };
+export type CartografiaDoMapa = {
+  tiles: string;
+  limiteSul: number;
+  limiteOeste: number;
+  limiteNorte: number;
+  limiteLeste: number;
+  zoomMinimo: number;
+  zoomMaximo: number;
+  coordenadas: ReadonlyMap<string, readonly [number, number]>;
+  icones: ReadonlyMap<string, IconeDoMapa>;
+};
+
+export const revisaoDasImagensDoMapa = 'df7fa74609df7587afc324e569d2574cf5b4f1ec';
+const raizDosIcones = `https://raw.githubusercontent.com/witcher3map/witcher3map/${dados.fonte.revisao}/assets/images/icons/`;
+const tamanhos: Readonly<Record<string, readonly [string, number, number]>> = {
+  abandoned: ['abandoned', 30, 30], armourer: ['armourer', 24, 34], armourerstable: ['armourerstable', 30, 27],
+  banditcamp: ['banditcamp', 29, 30], blacksmith: ['blacksmith', 27, 30], entrance: ['entrance', 28, 27],
+  grindstone: ['grindstone', 30, 26], guarded: ['guarded', 23, 34], gwent: ['gwent', 24, 30],
+  herbalist: ['herbalist', 25, 28], hidden: ['hidden', 23, 34], innkeep: ['tavern', 26, 30],
+  monsternest: ['monsternest', 23, 30], notice: ['notice', 23, 28], pop: ['pop', 27, 30],
+  poi: ['poi', 28, 28], shopkeeper: ['merchant', 21, 30], signpost: ['fasttravel', 27, 34],
+  smugglers: ['smugglers', 28, 30], spoils: ['spoils', 25, 28],
+};
+
+// As coordenadas originais evitam arredondamentos e preservam os IDs de progresso já publicados.
+const pontos = dados.regioes[0].marcadores;
+export const cartografiaDePomarBranco: CartografiaDoMapa = {
+  tiles: `https://raw.githubusercontent.com/witcher3map/witcher3map-maps/${revisaoDasImagensDoMapa}/white_orchard/{z}/{x}/{y}.png`,
+  limiteSul: -85, limiteOeste: -180, limiteNorte: 0, limiteLeste: 45,
+  zoomMinimo: 2, zoomMaximo: 5,
+  coordenadas: new Map(pontos.map((ponto) => [ponto.identificador, ponto.coordenada_original as [number, number]])),
+  icones: new Map(pontos.map((ponto) => {
+    const tipo = ponto.referencia_original.split('[')[0];
+    const [arquivo, largura, altura] = ponto.camada === 'missoes' ? ['sidequests', 10, 30] : tamanhos[tipo];
+    return [ponto.identificador, { endereco: `${raizDosIcones}${arquivo}.png`, largura, altura }];
+  })),
+};
+
+// Coordenada de imagem no nível 4: o equador é o topo da região, não o topo do mundo Mercator.
+export function posicaoDoPontoNoTerreno(latitude: number, longitude: number, zoom: number) {
+  const escala = 256 * 2 ** zoom;
+  const seno = Math.sin(latitude * Math.PI / 180);
+  return {
+    x: (longitude + 180) / 360 * escala,
+    y: (0.5 - Math.log((1 + seno) / (1 - seno)) / (4 * Math.PI)) * escala,
+  };
+}
+
+export function tileTmsDoPonto(latitude: number, longitude: number, zoom: number) {
+  const posicao = posicaoDoPontoNoTerreno(latitude, longitude, zoom);
+  return { x: Math.floor(posicao.x / 256), y: 2 ** zoom - 1 - Math.floor(posicao.y / 256) };
+}
