@@ -14,7 +14,7 @@ export const caminhoDoSobreMais = '#/sobre-mais';
 export const caminhoDoProgressoInicial = '#/inicio?secao=progresso';
 export const caminhoDoMeuProgresso = '#/progresso';
 
-const origensDaFicha = { guias: caminhoDosGuias, progresso: caminhoDoMeuProgresso, mapas: caminhoDosMapas } as const;
+const origensDaFicha = { guias: caminhoDosGuias, progresso: caminhoDoMeuProgresso, mapas: caminhoDoCatalogo } as const;
 const colecoesDoCatalogo = ['todos', 'novos', 'atualizados', 'remakes', 'descobrir'] as const;
 export type ColecaoDoCatalogo = (typeof colecoesDoCatalogo)[number];
 export type OrigemDaFicha = keyof typeof origensDaFicha | `colecao-${ColecaoDoCatalogo}`;

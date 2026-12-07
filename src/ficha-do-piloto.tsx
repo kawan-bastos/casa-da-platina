@@ -96,6 +96,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     { alvo: 'geral', href: geral, rotulo: 'Visão geral' },
     { alvo: 'conquistas', href: conquistas, rotulo: 'Conquistas' },
     { alvo: 'guia', href: guia, rotulo: 'Guia de Platina' },
+    { alvo: 'mapa', href: caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa' }, origem), rotulo: 'Mapa interativo' },
   ] as const;
 
   function escolherPlataforma(plataforma: PlataformaDoGuia, edicao: EdicaoPlayStation) {
@@ -110,7 +111,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
 
   return (
     <>
-      <div className={`ficha-piloto${mostraGuiaPublicado ? ' ficha-piloto-com-guia' : secao === 'geral' ? ' ficha-piloto-com-historico' : ''}`}>
+      <div className={`ficha-piloto${mostraGuiaPublicado ? ' ficha-piloto-com-guia' : secao === 'geral' ? ' ficha-piloto-com-historico' : ''}${mostraMapa ? ' ficha-piloto-com-mapa' : ''}`}>
         {mostraGuiaPublicado ? <TopoDaFichaDoGuia titulo={guiaPublicado.jogo.titulo} tituloRef={titulo}
           plataformas={plataformasDaFicha} arte={imagensIncluidasDoWitcher.destaque}>
           {<AcaoDaPlatina plataforma={chaveDoGuia} />}
@@ -121,9 +122,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
         </DestaqueDoJogo>}
         <AbasDaFicha abas={abas} selecionada={mostraMapa ? 'mapa' : secao} />
         <div className="conteudo-ficha">
-          <p><a className="ligacao-inicio" aria-current={mostraMapa ? 'page' : undefined} href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa' }, origem)}>
-            <Icone nome="mapa" /> Mapa interativo · Pomar Branco
-          </a></p>
           {mostraMapa && <MapaDoWitcher plataforma={escolha.plataforma} edicao={escolha.edicao}
             aoEscolher={escolherPlataforma} guia={progressoGuia} origem={origem} marcador={destino.marcador} avisoDaEscolha={avisoDaEscolha} />}
           {!mostraGuiaPublicado && mostraSteam && <SituacaoDaPlatinaSteam />}

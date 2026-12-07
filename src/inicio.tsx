@@ -5,7 +5,7 @@ import { jogosLocaisReais, percentualDoProgresso, resumirJornadas, type EstadoCa
 import { buscarNoCatalogoIncluido } from './catalogo-incluido';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaComunidade, caminhoDaFicha, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoInicio,
-  caminhoDoMeuProgresso, caminhoDosGuias, caminhoDosMapas, caminhoDoSobreMais,
+  caminhoDoMeuProgresso, caminhoDosGuias, caminhoDoSobreMais,
   destinoParaAbrirGuia, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
 import { guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
@@ -80,7 +80,6 @@ const abasPrincipais = [
   { caminho: caminhoDoInicio, icone: 'inicio', titulo: 'Início' },
   { caminho: caminhoDoCatalogo, icone: 'catalogo', titulo: 'Catálogo de Jogos' },
   { caminho: caminhoDosGuias, icone: 'trofeu', titulo: 'Guias de Platina' },
-  { caminho: caminhoDosMapas, icone: 'mapa', titulo: 'Mapas Interativos' },
   { caminho: caminhoDaComunidade, icone: 'comunidade', titulo: 'Comunidade' },
 ] as const;
 

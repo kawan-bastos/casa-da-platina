@@ -34,7 +34,6 @@ import { lerEfeitosVisuais, lerQualidadeDasCapas, lerRolagemAutomatica, salvarEf
 import { lerMinimizarAoFechar, lerPaginaDeAbertura, lerPreferenciaDoTamanho, salvarMinimizarAoFechar,
   salvarPreferenciaDoTamanho } from './preferencias-gerais';
 import { SaibaMais } from './saiba-mais';
-import { PaginaDosMapas } from './pagina-dos-mapas';
 import './estilos.css';
 
 type Aviso = { tipo: 'sucesso' | 'erro'; mensagem: string; identificadorJogo: string };
@@ -66,6 +65,10 @@ function Aplicativo() {
   const paginaGuias = caminho === caminhoDosGuias;
   const paginaProgresso = caminho === caminhoDoMeuProgresso;
   const paginaMapas = caminho === caminhoDosMapas;
+  useEffect(() => {
+    // Links antigos continuam chegando ao mapa, agora dentro da ficha do jogo.
+    if (paginaMapas) window.location.replace(`${caminhoDoPiloto}?abrir=mapa`);
+  }, [paginaMapas]);
   const rotaOnline = lerRotaDoJogoOnline(caminho);
   const identificadorOnline = rotaOnline?.identificador;
   const [pagina, parametros] = caminho.split('?');
@@ -346,8 +349,8 @@ function Aplicativo() {
       selecao={selecao}
       titulo={tituloPagina} />;
   } else if (paginaMapas) {
-    titulo = 'Mapas Interativos';
-    conteudoPrincipal = <PaginaDosMapas titulo={tituloPagina} pacotes={pacotes} />;
+    titulo = 'Mapa interativo';
+    conteudoPrincipal = <p role="status">Abrindo o mapa na página do jogo…</p>;
   } else if (paginaProgresso) {
     conteudoPrincipal = <MeuProgresso key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
       aoRecarregarCatalogo={recarregarCatalogo} jogoDoPiloto={jogosConhecidos.find(temConquistasSteam)} jogos={selecao.primeiraPagina} />;
