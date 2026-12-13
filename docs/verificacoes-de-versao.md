@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Alinhamento, capa no guia e entregas debug · 13 de dezembro de 2026
+
+O commit `fcad1d5` deu mais especificidade à regra do título da barra do mapa, impedindo que `.painel h2` restabelecesse margem inferior e o deslocasse em relação ao seletor. O commit `e3575cd` passou a capa existente também ao cabeçalho de Guia de Platina, com dimensões e espaço flexível no estilo compartilhado. Nenhum dos ajustes mudou IDs, coordenadas ou marcações do mapa.
+
+Após cada pedido explícito de compilação, o Vite preparou a interface e o Tauri gerou `src-tauri/target/debug/casa-da-platina.exe`, com `--debug --no-bundle --locked --offline` e a configuração temporária de perfil `com.casadaplatina.ensaio-pomar`. A última saída foi `Finished dev profile [unoptimized + debuginfo]`, com sucesso. Não foram executados testes, aberto o aplicativo ou conferido visualmente o resultado dessas duas alterações. Compilar não confirma alinhamento visual, responsividade ou carregamento da capa na janela.
+
+Na entrega do alinhamento, o Windows bloqueou a substituição do debug aberto. O arquivo anterior foi preservado com outro nome na mesma pasta, sem fechar o processo, e a compilação debug seguinte terminou com sucesso. A entrega posterior com a capa compilou diretamente. Um release tinha sido gerado em uma etapa anterior desta conversa; o usuário corrigiu expressamente a orientação: futuros pedidos de compilação significam **debug**, sem testes e sem geração de release por iniciativa própria.
+
+O usuário assumiu os testes a partir desta continuidade. As suítes e os ensaios registrados nas seções antigas não foram repetidos e não comprovam as mudanças posteriores. A documentação do [sistema de mapas](sistema-de-mapas.md) consolida a apresentação esperada, o funcionamento e as pendências para outro chat. Esta atualização documental não executou build ou testes. Nenhum push, instalador ou publicação foi realizado nesta etapa.
+
 ## Mapa único, tela cheia e apresentação compacta · 7–13 de dezembro de 2026
 
 A aba de Pomar Branco passou a mostrar os mesmos 58 pontos para qualquer plataforma, sem seletor de Steam/Xbox/PlayStation e sem modo de spoilers. Os 41 pontos observados anteriormente eram o resultado do filtro de spoilers salvo. O progresso do mapa agora usa uma chave única por perfil, com recuperação das marcações anteriores. Guias, checklists e conquistas mantêm suas regras e chaves.

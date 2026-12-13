@@ -4,6 +4,11 @@
 - [Executar os testes](#executar-os-testes) e consultar [verificações das versões anteriores](verificacoes-de-versao.md)
 - [Progresso e recuperação](#progresso-e-recuperação), [integração Steam](#integração-steam-experimental) e [pacotes de conteúdo](#pacotes-de-conteúdo-para-contribuições-e-testes)
 - [Índice dos guias](indice-dos-guias.md) e [padrão editorial](padrao-dos-guias.md)
+- [Sistema de mapas e decisões para continuidade](sistema-de-mapas.md), [Pomar Branco](mapa-de-pomar-branco.md) e [compilação debug](#compilação-debug-solicitada-pelo-usuário)
+
+## Orientação atual para os próximos chats
+
+Em 13 de dezembro de 2026, o usuário definiu que os testes ficam com ele: não executar suítes, ensaios manuais ou abrir o aplicativo para validar alterações. Compilar somente quando ele solicitar e usar **debug**, sem testes e sem instalador. Não substituir por release. As seções de testes e produção abaixo continuam como documentação técnica, não como autorização para executá-las nesta continuidade. Registrar com precisão se uma mudança foi apenas editada ou compilada, sem atribuir a ela os resultados de testes antigos.
 
 ## Pré-requisitos
 
@@ -32,7 +37,46 @@ pnpm.cmd tauri dev
 
 O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. O guia incluído na compilação e os pacotes instalados ficam disponíveis localmente. Use um perfil Windows de teste para conferir o rastreamento local de The Witcher 3. A configuração do serviço do catálogo online segue o roteiro da v0.7.0. Para encerrar a execução, use **Sair do aplicativo** ou pressione `Ctrl+C` no terminal. [Rastreamento local](verificacoes-de-versao.md#testar-com-uma-sessão-steam) · [Catálogo online](ux-v0.7.0.md#validação-com-dados-reais)
 
+## Compilação debug solicitada pelo usuário
+
+Executar a partir da raiz do repositório somente após o pedido de compilação. Estes são os comandos utilizados nas últimas entregas locais, com as dependências já instaladas e no cache:
+
+```powershell
+pnpm exec vite build --configLoader runner
+node node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle --config .tmp/pomar-branco/tauri-ensaio.json -- --locked --offline
+```
+
+O primeiro comando prepara os arquivos estáticos da interface que serão incorporados ao aplicativo; a mensagem de produção do Vite não significa um executável Rust release. O segundo usa explicitamente `--debug` e deve terminar no perfil `dev [unoptimized + debuginfo]`. Não omitir `--debug`, não executar comandos de teste e não iniciar a janela depois da compilação. A chamada direta ao CLI evita o problema observado no Windows ao encaminhar `-- --locked` pelo comando pnpm tauri.
+
+O arquivo `.tmp/pomar-branco/tauri-ensaio.json` é temporário, ignorado pelo Git e pode não existir em outro checkout. Seu conteúdo usado nesta sessão é:
+
+```json
+{
+  "identifier": "com.casadaplatina.ensaio-pomar",
+  "build": { "beforeBuildCommand": "", "beforeDevCommand": "" },
+  "app": {
+    "windows": [{
+      "label": "principal",
+      "title": "Casa da Platina · ensaio Pomar Branco",
+      "width": 1270,
+      "height": 940,
+      "decorations": false
+    }]
+  }
+}
+```
+
+Se necessário, recriar esse arquivo no diretório temporário do projeto para reproduzir a mesma entrega. A interface é compilada explicitamente antes porque a configuração desativa `beforeBuildCommand`. A opção `--offline` supõe dependências Rust já presentes; não instalar pacotes ou mudar o lockfile como etapa rotineira de cada compilação.
+
+Esse executável usa o perfil isolado `com.casadaplatina.ensaio-pomar`, não a identidade padrão `com.casadaplatina.app`. Isso pode mudar o conjunto de dados recuperado em relação à instalação normal. Não trocar silenciosamente a identidade ou afirmar que a ausência de marcações em outro perfil representa perda de progresso. O nome ensaio é apenas a identificação desse perfil; usá-lo para compilar não autoriza executar testes.
+
+Saída: `src-tauri/target/debug/casa-da-platina.exe`. No workspace desta sessão: `C:\Users\kawan\Documents\Projetos\Casa-da-Platina\src-tauri\target\debug\casa-da-platina.exe`. Ao concluir, informar o link do executável e seu diretório. Não gerar instalador, release, hashes ou verificações extras sem solicitação.
+
+Se o Windows bloquear a substituição porque o debug está aberto, não compilar release como alternativa nem encerrar o aplicativo sem necessidade. Nesta sessão foi possível renomear o executável anterior dentro de `target/debug`, preservando o processo aberto, e repetir somente o comando debug. Usar um nome de backup ainda inexistente, sem sobrescrever outros arquivos. Se o bloqueio continuar, informar que o usuário precisa fechar o debug para permitir a substituição.
+
 ## Executar os testes
+
+Os comandos desta seção ficam para o usuário, conforme a orientação atual registrada acima. Não executá-los automaticamente ao concluir mudanças ou compilar debug.
 
 Na raiz do repositório, confira a formatação Rust e execute os testes do catálogo, dos mapas, do progresso, da recuperação e da integração Steam. Os testes usam perfis temporários e, na integração Steam, servidores HTTP simulados.
 

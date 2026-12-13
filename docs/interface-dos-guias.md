@@ -4,6 +4,8 @@ The Witcher 3 é a referência do aplicativo. Abra o jogo pelo catálogo **Guias
 
 ### Referência visual
 
+Para a quarta aba do Witcher, consultar [Sistema de mapas: referência para continuidade](sistema-de-mapas.md), que consolida a composição atual, o histórico de correções e as orientações do usuário. O cabeçalho compacto de **Guia de Platina** e **Mapa interativo** agora reutiliza a capa vertical pelo `TopoDaFichaDoGuia`, além da arte panorâmica de fundo. As capturas abaixo precedem essa inclusão de capa e a retirada do acesso lateral aos mapas; não restaurar esses elementos antigos ao compará-las. As orientações atuais deixam os testes a cargo do usuário.
+
 ![Aba Visão geral completa de The Witcher 3, do cabeçalho ao histórico de atualizações, com a galeria de três capturas, as informações do jogo, Sobre o jogo, Sobre a platina e a prévia de conquistas Steam.](capturas/referencia-witcher-visao-geral.png)
 
 ![The Witcher 3 com seletor de plataforma ao lado do título, índice Neste guia e aviso amarelo de spoilers em Antes de começar.](capturas/referencia-witcher-antes-de-comecar.png)

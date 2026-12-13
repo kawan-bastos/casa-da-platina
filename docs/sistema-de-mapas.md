@@ -1,0 +1,178 @@
+# Sistema de mapas: referência para continuidade
+
+Estado documentado em 13 de dezembro de 2026. Leia este arquivo antes de modificar os mapas ou retomar o trabalho em outro chat. Ele consolida as decisões do usuário e o funcionamento do código atual. O histórico detalhado de fontes está em [Mapa de Pomar Branco](mapa-de-pomar-branco.md); os ensaios anteriores estão em [Verificações de versão](verificacoes-de-versao.md).
+
+## Orientações atuais do usuário
+
+- Não executar testes automatizados, abrir o aplicativo para testar ou realizar ensaios de interface por iniciativa própria. O usuário assumiu essa parte. Os roteiros de conferência nos documentos são para ele; não autorizam sua execução pelo próximo chat.
+- Compilar somente quando solicitado. Quando o usuário pedir para compilar, gerar **debug**, sem testes e sem instalador. Não trocar por release, inclusive se o executável debug estiver bloqueado.
+- Escrever código, comentários, interface, documentação e commits em português. Criar commits locais por alteração lógica; não fazer push nem publicar.
+- Preservar a identidade do aplicativo. A referência visual fornecida orienta a aba do mapa e seus cabeçalhos; não autoriza redesenhar as outras telas.
+
+O [procedimento de compilação debug](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário) registra os comandos utilizados, o perfil isolado e o caminho do executável. Esta revisão da documentação não executou build nem testes.
+
+## Resultado esperado e acesso
+
+Abra a página de **The Witcher 3 → Mapa interativo**, quarta aba depois de **Guia de Platina**. Não existe mais uma entrada de Mapas Interativos na barra lateral nem uma página separada para o mapa incluído. Endereços antigos são encaminhados para a aba do jogo; a origem antiga de retorno aponta para o catálogo, evitando um ciclo de redirecionamento.
+
+Pomar Branco deve mostrar o terreno real: estradas, rios, vegetação e assentamentos, com os ícones reconhecíveis da fonte comunitária. Não reconstruir a região como uma grade, um SVG aproximado ou círculos coloridos. Não inventar coordenadas nem deslocar pontos para evitar sobreposição. A captura de referência enviada pelo usuário orienta a composição; ela não serve para extrair novas posições de marcadores.
+
+A entrega atual inclui somente Pomar Branco e 58 pontos selecionados de fontes verificadas. O conteúdo chega com o aplicativo, sem importação manual de JSON ou instalação de pacote pelo jogador. O terreno e os ícones exigem conexão; os dados, os textos e o progresso são locais. Não afirmar que todos os baús, NPCs ou missões do jogo estão cobertos.
+
+## Composição visual que deve ser preservada
+
+| Área | Comportamento esperado |
+| --- | --- |
+| Cabeçalho do jogo | Capa à esquerda do título e das plataformas, arte panorâmica ao fundo e ação compartilhada de iniciar/desistir da platina. A capa aparece nas abas Mapa interativo e Guia de Platina. |
+| Primeira barra do mapa | Texto **Mapa interativo**, divisor vertical, seletor **Pomar Branco**, contador de pontos concluídos, busca e botão de tela cheia. Sem símbolo/emoji junto ao título e sem o rótulo visível Região; o nome acessível do seletor continua existindo. |
+| Alinhamento | Título, divisor e seletor centralizados verticalmente na mesma barra. Não compensar com deslocamentos arbitrários ou margens negativas. |
+| Segunda barra | Categorias compactas com ícones, Todos e Ocultar concluídos. Sem seleção Steam/Xbox/PlayStation, sem controle de spoilers e sem barra de rolagem visível. |
+| Navegação pelas categorias | Arrastar com o botão esquerdo, deslizar no toque ou navegar pelo teclado. Arrastar não pode ligar/desligar categorias involuntariamente. |
+| Terreno | Ocupar a largura e a altura disponíveis abaixo das barras, inclusive por trás do cartão de detalhes. Evitar um pequeno quadrado central cercado por grandes margens vazias. |
+| Detalhes | Cartão sobre o mapa à direita, com ícone do tipo de local, título, região, texto direto, links verificados e marcação individual. Fechamento acessível. |
+| Resultados | Lista contextual da busca e estado vazio claro. Não restaurar a lista geral recolhível Locais nesta região. |
+| Controles | **Centralizar**, tela cheia e zoom. A decisão final permite manter mais/menos no canto inferior direito, como na referência. |
+| Créditos | Canto inferior direito, em branco sobre fundo preto translúcido. Preservar CD PROJEKT RED e Witcher 3 Map. |
+| Informações legais | Manter em Progresso, fontes e licença, recolhido. O aviso de projeto de fã foi retirado do rodapé permanente, não apagado dos créditos/documentos. |
+
+O contador mostra a conclusão sobre o conjunto de 58 pontos; filtrar categorias ou ocultar concluídos não transforma o total em outra coleção. Os filtros começam com todas as categorias disponíveis. Busca, filtros e Ocultar concluídos são estados de interface; as marcações individuais são persistidas.
+
+Locais de Poder não devem apresentar **Orientação e cuidados**. Os textos devem dizer o que fazer e a recompensa/condição relevante, sem repetir referências aproximadas a placas em cada cartão. Não reduzir a ponto de apagar avisos necessários de Gwent, contratos ou colecionáveis. O componente permite orientação expansível para textos longos de outros tipos; atualmente o limite é 300 caracteres e Locais de Poder ficam excluídos desse controle.
+
+## Arquitetura e arquivos responsáveis
+
+```text
+FichaDoPiloto
+  ├─ TopoDaFichaDoGuia: capa, título, plataformas e ação da platina
+  └─ MapaDoWitcher: perfil, dados, progresso e vínculos editoriais
+       └─ MapasDoJogo (integrado + conclusaoIndividual)
+            ├─ barras, filtros, busca, tela cheia e cartão
+            └─ ProtecaoDoMapa → MapaDaRegiao: Leaflet, tiles e ícones
+```
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| [ficha-do-piloto.tsx](../src/ficha-do-piloto.tsx) | Quarta aba, cabeçalho, capa, indicador de platina e integração com a navegação da ficha. |
+| [destinos-do-inicio.ts](../src/destinos-do-inicio.ts) | Endereços da ficha, seção mapa, marcador selecionado e origens de retorno. |
+| [interface-do-mapa-witcher.tsx](../src/interface-do-mapa-witcher.tsx) | Perfil atual, contador, controle de progresso, links do cartão e fontes/licença. |
+| [mapas-do-jogo.tsx](../src/mapas-do-jogo.tsx) | Componente compartilhado, apresentação integrada opcional, busca, categorias, detalhes, marcação e tela cheia. |
+| [mapa-da-regiao.tsx](../src/mapa-da-regiao.tsx) | Ciclo de vida do Leaflet, projeção, limites, redimensionamento, terreno, ícones e seleção. |
+| [cartografia-do-witcher.ts](../src/cartografia-do-witcher.ts) | Revisões fixadas, URLs dos tiles/ícones, limites, posições originais, dimensões dos ícones e cálculo do zoom mínimo. |
+| [mapa-do-witcher.ts](../src/mapa-do-witcher.ts) | Adapta o JSON, aplica descrições atuais, retira spoilers deste mapa e associa pontos aos passos. Também mantém a função das chaves antigas para migração. |
+| [textos-do-mapa-witcher.ts](../src/textos-do-mapa-witcher.ts) | Descrições concisas em português por tipo e por ponto específico. |
+| [mapa-pomar-branco.json](../conteudo/mapa-pomar-branco.json) | Camadas, 58 IDs estáveis, dados de origem, coordenadas originais e campos antigos de compatibilidade. |
+| [progresso-do-mapa-witcher.ts](../src/progresso-do-mapa-witcher.ts) | Chave única por perfil e migração das marcações anteriores. |
+| [usar-progresso-do-jogo.ts](../src/usar-progresso-do-jogo.ts), [progresso.ts](../src/progresso.ts) | Carregamento, preparação opcional, gravação e mensagens de falha usando a persistência existente via Tauri. |
+| [marcadores-do-mapa.ts](../src/marcadores-do-mapa.ts) | Regras compartilhadas de revelação/conclusão de mapas genéricos. Pomar Branco usa a alternativa de conclusão individual. |
+| [protecao-do-mapa.tsx](../src/protecao-do-mapa.tsx) | Barreira de erro só da área visual, com reabertura sem desmontar a ficha inteira. |
+| [mapa-integrado.css](../src/mapa-integrado.css) | Layout da aba, barras compactas, cartão sobre o terreno, filtros arrastáveis, tela cheia, créditos e alinhamento do título. |
+| [mapas-do-jogo.css](../src/mapas-do-jogo.css) | Apresentação compartilhada dos mapas; não substituir tudo por regras específicas do Witcher. |
+| [gerar-mapa-pomar-branco.mjs](../scripts/gerar-mapa-pomar-branco.mjs) | Regeneração editorial dos dados da revisão fixada; não é uma etapa exigida ao jogador nem deve rodar automaticamente em cada build. |
+
+Existem dois caminhos no motor compartilhado. Com `cartografia`, Pomar Branco usa tiles e Mercator. Sem `cartografia`, mapas de pacotes continuam usando imagem, `CRS.Simple` e suas regras existentes. Não remover esse segundo caminho nem aplicar a ele, automaticamente, a retirada de spoilers ou a unificação de progresso específica do Witcher.
+
+## Montagem do terreno e alinhamento
+
+As fontes são [witcher3map](https://github.com/witcher3map/witcher3map) e [witcher3map-maps](https://github.com/witcher3map/witcher3map-maps). A investigação anterior identificou marcadores em `assets/scripts/custom/mapdata-white_orchard.js`, textos em `assets/locales/`, tamanhos dos ícones em `shared.js` e PNGs de terreno em `white_orchard/z/x/y.png`.
+
+| Parâmetro | Valor atual |
+| --- | --- |
+| Revisão dos dados/ícones | `437241a978a13a1ca9114301d9ef887fadf4f260` |
+| Revisão do terreno | `df7fa74609df7587afc324e569d2574cf5b4f1ec` |
+| Projeção | `CRS.EPSG3857`, não `CRS.Simple` |
+| Numeração dos tiles | `tms: true`, eixo vertical invertido em relação a XYZ |
+| Limites | Sul −85, oeste −180, norte 0, leste 45 |
+| Tiles nativos solicitados | Níveis 2 a 5; visualização ampliável até 6 |
+| Repetição do mundo | `noWrap: true`; deslocamento limitado à região |
+| Posição dos marcadores | `coordenada_original` em `[latitude, longitude]`, associada ao mesmo ID do JSON |
+| Âncora dos ícones | Centro: `[largura / 2, altura / 2]`, com dimensões da fonte |
+
+Os campos `x/y` antigos continuam no JSON, mas não são a posição usada sobre os tiles. Não misturar pixels de uma imagem com latitude/longitude. No nível 4, o equador está em y=2048 no mundo Mercator: o topo da região não é o topo do mundo. Para um pixel Mercator, o índice TMS vertical é `2 ** zoom - 1 - floor(y / 256)`. As funções auxiliares de projeção estão em `cartografia-do-witcher.ts`.
+
+O enquadramento começa com `fitBounds`, seguido do zoom que preenche a área. **Centralizar** repete essa composição. Não usar a média aritmética das latitudes como substituta do centro projetado: isso já deslocou o enquadramento para o norte. O `ResizeObserver` invalida o tamanho, recalcula o limite de afastamento e preserva a aproximação relativa ao tamanho da área, inclusive em tela cheia.
+
+O afastamento mínimo depende do espaço disponível: `min(maximo, ceil(max(paraCaber, paraPreencher - 0.75) * 4) / 4)`. Isso conserva uma visão ampla sem reduzir a região a uma miniatura. O zoom máximo continua 6; não diminuir a ampliação que o usuário aprovou. `zoomSnap` é 0,25 e `zoomDelta`, 0,5.
+
+## Dados, progresso e vínculos
+
+O conjunto atual tem seis Locais de Poder, Gwent, contrato, missões selecionadas, tesouros, diagramas, colecionáveis, placas e serviços. A fonte tem cinco sinais com Quen repetido; não remover o segundo Quen como se fosse duplicata. As duas missões editoriais reaproveitam posições verificadas de Willis e Tomira, sem criar novas coordenadas. Uma pedra de amolar quase duplicada foi consolidada na seleção original; detalhes e fontes estão em [Mapa de Pomar Branco](mapa-de-pomar-branco.md#conteúdo-e-fontes).
+
+**Mapa único não significa progresso compartilhado entre jogadores.** Steam, Xbox e PlayStation não têm três conjuntos de pontos nesta entrega. Sem conta identificada, a chave é `mapa-the-witcher-3-unico-local`; com conta, `mapa-the-witcher-3-unico-conta-ID`. O componente remonta quando a conta muda. A preferência de plataforma continua sendo usada internamente para abrir o guia/checklist correspondente; ela não filtra terreno, pontos ou conclusão do mapa.
+
+Na primeira leitura, o perfil local reúne as marcações válidas das antigas chaves Steam local, Xbox, PS4 e PS5. Uma conta identificada recupera somente a origem Steam daquela conta. As origens não são apagadas. Cada ID é importado uma vez e o marco `migracao-mapa-unico-v1` só é salvo ao concluir todas as gravações. Falhas podem ser retomadas; depois da migração, desmarcar um ponto não pode fazer ele reaparecer marcado na abertura seguinte. O marco não entra no contador dos 58 pontos.
+
+`conclusaoIndividual` salva a conclusão com `tipo: 'item_de_lista'` e o ID do marcador em `itens_concluidos`. Não derivar essa conclusão de conquistas Steam, dos itens do checklist ou da abertura do cartão. A persistência não é um novo JSON avulso nem um armazenamento exclusivo no navegador: usa `useProgressoDoJogo`, `ler_progresso` e `atualizar_progresso`, acompanhando a recuperação existente do aplicativo. Falhas de gravação precisam continuar visíveis; não confirmar visualmente uma gravação rejeitada.
+
+Os links são navegação, não sincronização de conclusão. As associações atuais levam Elsa/Bram ao passo 2, Aldert ao 3, Locais de Poder ao 5 e contrato/Tomira ao 6 de Pomar Branco. Alvos usam `guia-etapa-pomar-branco-passo-N`. Checklist inclui a carta de Zoltan, compras de Elsa e Demônio do Poço quando há correspondência. O guia e os itens relacionados oferecem retorno ao mapa com o ID selecionado. Pontos sem relação confirmada não devem receber um link genérico apresentado como objetivo específico.
+
+Pomar Branco adapta os marcadores com `spoiler: null`. Os antigos 41 pontos eram efeito do filtro de spoilers, não diferença de PlayStation. Não restaurar esse filtro neste mapa nem apagar os controles de spoilers do roteiro, das conquistas e dos outros mapas. O aplicativo não detecta visitas ou coletas no jogo; qualquer comunicação ao jogador deve deixar a marcação como ação manual.
+
+## Capas e indicador de platina
+
+A capa vem de `src/recursos/the-witcher-3/capa.jpg`, exportada como `imagensIncluidasDoWitcher.capa` por [imagens-do-witcher.ts](../src/imagens-do-witcher.ts). `destaque.jpg` é a arte panorâmica de fundo; são recursos distintos. Reutilizar os arquivos existentes, sem baixar outra capa ou confundir a arte horizontal com a capa vertical.
+
+O componente compartilhado [TopoDaFichaDoGuia](../src/estrutura-da-ficha.tsx) recebe `capa` opcional, texto alternativo e ocultação da imagem em caso de erro. `FichaDoPiloto` agora passa a capa nas duas abas que usam esse topo publicado: **Guia de Platina** e **Mapa interativo**. A alteração não adicionou a capa aos cabeçalhos de todos os jogos nem redesenhou Visão geral e Conquistas.
+
+As dimensões comuns ficam em [guia-do-piloto.css](../src/guia-do-piloto.css): 5,2 × 7 rem; até 700 px, 3,8 × 5,1 rem. A identidade ocupa o espaço flexível ao lado da capa e pode se reorganizar em telas estreitas. A aba de mapa conserva seus ajustes em `mapa-integrado.css`. Manter borda discreta, cantos arredondados e alinhamento vertical com o título.
+
+O indicador **Platina em andamento** com arco circular permanece condicionado à jornada Steam ativa lida em `FichaDoPiloto` e, atualmente, é exibido somente na aba do mapa. A solicitação seguinte estendeu a **capa**, sem estender esse indicador ao guia. Quando há contagem real, o arco usa `marcados / total`; sem leitura, mostra um arco indeterminado, sem inventar percentual. Não substituir os botões existentes nem confundir esse indicador de conquistas com a conclusão dos 58 pontos.
+
+As capas já estavam incluídas antes dessas alterações. O acréscimo ao cabeçalho não comprova novos direitos de redistribuição. Consulte [Conteúdo de terceiros](conteudo-de-terceiros.md#imagens-incluídas-na-beta-v0110) para origem e condição registrada dessas imagens; não estender a licença dos dados comunitários à capa.
+
+## Correções solicitadas e precedência das decisões
+
+| Relato/pedido | Resolução a manter |
+| --- | --- |
+| Grade esquemática e pontos coloridos não representam a região | Terreno e ícones reais da comunidade; nenhuma aproximação apresentada como mapa completo. |
+| Tela toda escura ao abrir | Separar criação do marcador da inscrição no evento/addTo: o evento `add` do Leaflet é síncrono e não pode acessar a variável antes de inicializada. Manter a barreira de erro da área visual. |
+| Mapas na lateral e tela separada | Acesso pela quarta aba da página do jogo; compatibilidade com endereços anteriores. |
+| PlayStation com 41 pontos e seletores redundantes | Retirar filtro de spoilers de Pomar Branco, exibir 58 pontos e unificar mapa/progresso por perfil, migrando as chaves antigas. |
+| Pedido inicial de preservar spoilers na tarefa geral | A orientação posterior remove spoilers somente deste mapa; outros conteúdos preservam seus controles. |
+| Pedido inicial de zoom em cima à esquerda | A orientação final permitiu manter o zoom embaixo à direita para seguir a referência. Esta é a posição atual. |
+| Créditos fora do canto desejado | Inferior direito, texto branco e fundo preto com transparência. |
+| Locais nesta região redundante | Retirar lista geral; manter resultados de busca e mensagens vazias. |
+| Afastamento cria um quadradinho e pontos fora da área | Limites do terreno, zoom mínimo proporcional à área e redimensionamento coerente. |
+| Mapa pequeno e moldura ocupando espaço | Barras compactas e terreno preenchendo a área disponível, atrás do cartão. |
+| Aviso permanente de trabalho de fã | Retirar do rodapé permanente; preservar informações legais recolhidas e créditos. |
+| Símbolo ao lado de Mapa interativo | Retirar o símbolo/emoji, mantendo o título textual. |
+| Título e divisor fora do eixo | Zerar a margem do título com `.mapa-integrado .barra-do-mapa > h2`; a regra genérica `.painel h2` podia reinserir margem inferior. Usar a mesma especificidade na regra móvel. |
+| Orientação e cuidados nos Locais de Poder | Não mostrar esse controle; fornecer descrição direta no cartão. |
+| Região como rótulo redundante | Mostrar apenas Pomar Branco após o divisor, com rótulo acessível oculto. |
+| Falta de tela cheia | Botão para entrar/sair, Fullscreen API e alternativa CSS para a área da janela, com tratamento de Esc/foco. |
+| Detalhes longos e sem ícone | Ícone real da categoria, descrição compacta informativa e links antes da marcação. |
+| Barra horizontal aparente nos filtros | Ocultar a barra, permitir arrasto com botão esquerdo e preservar teclado/toque. |
+| Enquadrar região como nome | Usar **Centralizar** na cartografia incluída; mapas antigos mantêm seu comportamento próprio. |
+| Falta de estado visual da jornada | Indicador circular no mapa, condicionado aos dados existentes; iniciar/desistir continuam disponíveis. |
+| Falta de capa no topo | Capa primeiro no mapa e depois também no Guia de Platina, pelo componente compartilhado. |
+| Compilação release após pedido de executável | Orientação corrigida: compilar debug quando pedido, sem testes, sem abrir o app e sem gerar release por iniciativa própria. |
+
+## Direitos, falhas e acessibilidade
+
+As condições abaixo resumem a investigação já registrada; esta documentação não realizou uma nova auditoria jurídica. Dados e contribuições da comunidade foram adaptados sob **CC BY-NC-SA 4.0** e mantêm autoria, revisão, atribuição e compartilhamento pela mesma licença em [public/licencas/mapa-pomar-branco.txt](../public/licencas/mapa-pomar-branco.txt). O código comunitário não foi copiado como motor; o aplicativo reutiliza seu Leaflet, com licença própria preservada.
+
+Terreno e ícones são arte da CD PROJEKT RED. O README da fonte declara uso sem permissão específica; a licença dos contribuidores não licencia a arte extraída. A implementação consulta URLs remotas de revisões fixadas, sem copiar tiles/ícones para o instalador, criar espelho ou prometer funcionamento offline. Isso não constitui autorização de redistribuição ou uso comercial. Preservar o registro das limitações e obter esclarecimento do titular antes de ampliar a distribuição desses recursos. Não suprimir a atribuição para aproximar o visual da referência.
+
+A CSP de [tauri.conf.json](../src-tauri/tauri.conf.json) permite as origens/caminhos fixados. Se uma revisão/origem mudar, atualizar configuração, atribuição e documentação de forma coerente; não liberar qualquer origem como solução genérica. Falha de tile deve mostrar aviso e recarga. Falha de ícone recebe `?`; busca, detalhes e progresso devem continuar utilizáveis. Falha da área visual não deve derrubar a ficha inteira. Não mascarar indisponibilidade com outro desenho esquemático.
+
+Marcadores Leaflet são acessíveis por teclado, têm nome/alt e foco com deslocamento. Busca, categorias, seletor, checkbox e links usam controles nativos. O arrasto não elimina a navegação pelo teclado. A entrada/saída de tela cheia conserva os controles e restaura o foco. Textos de tooltips são inseridos como texto, sem interpretar descrições externas como HTML.
+
+## Continuidade e limites da validação
+
+Antes de editar, localize o problema na camada correta da tabela de arquivos. Preserve IDs, coordenadas, atribuição, migração e separação entre mapa/checklist/conquistas. Para outra região, investigar seus próprios dados, projeção e direitos; não presumir que toda região do projeto usa Mercator. Para outro jogo, reutilizar os componentes e fornecer dados próprios, sem espalhar condições do Witcher no motor genérico.
+
+Os 92 testes e os ensaios nativos registrados anteriormente pertencem às revisões indicadas em [Verificações de versão](verificacoes-de-versao.md), antes de o usuário assumir os testes. O ajuste final de alinhamento e a capa no guia receberam depois compilação debug, sem novos testes nem abertura do aplicativo. Não apresentar builds como aprovação visual ou como validação completa dos 58 locais no jogo. Permanecem pendentes a conferência presencial dos pontos, todos os nomes de placas, o indicador ativo com conta real e o layout final estreito.
+
+As capturas `mapa-pomar-branco.png` e `mapa-pomar-branco-430.png` são históricas da fase esquemática; `mapa-pomar-branco-terreno.png` e `aba-mapa-pomar-branco.png` mostram fases anteriores do terreno real. Nenhuma substitui a especificação atual das barras compactas, sem spoilers/plataformas e com as capas.
+
+| Commit local | Entrega |
+| --- | --- |
+| `e10ca0a` | Terreno e ícones originais em substituição ao esquema. |
+| `914fa78` | Correção da tela vazia e registro da etapa. |
+| `c36c1f3` | Acesso ao mapa dentro da página do jogo. |
+| `e5ba511` | Filtros e detalhes sobre o terreno na aba integrada. |
+| `db639c9` | Mapa único e recuperação das marcações anteriores. |
+| `5f807db` | Terreno ampliado, tela cheia e controles compactos. |
+| `fcad1d5` | Correção da precedência CSS para alinhar o título ao seletor. |
+| `e3575cd` | Capa também no cabeçalho do Guia de Platina. |
+
+As entregas esquemáticas anteriores permanecem no histórico Git e não definem o resultado desejado. Nenhuma etapa desta continuidade autoriza push, publicação, execução de testes ou recompilação sem solicitação.
