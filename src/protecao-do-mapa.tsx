@@ -9,7 +9,7 @@ export class ProtecaoDoMapa extends Component<{ children: ReactNode }, { falhou:
 
   render() {
     if (this.state.falhou) return <div className="falha-mapa" role="alert">
-      <p>Não foi possível abrir a área visual do mapa. A lista de locais e seu progresso continuam disponíveis.</p>
+      <p>Não foi possível abrir a área visual do mapa. A busca, os controles e seu progresso continuam disponíveis.</p>
       <button className="botao botao-secundario" type="button"
         onClick={() => this.setState(({ tentativa }) => ({ falhou: false, tentativa: tentativa + 1 }))}>
         Tentar abrir o mapa novamente

@@ -4,6 +4,7 @@ import type { CircleMarker, ImageOverlay, LatLngBounds, LayerGroup, Map as MapaL
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import { lerImagemDeMapa, type RegiaoDeMapa } from './pacotes';
 import type { CartografiaDoMapa } from './cartografia-do-witcher';
+import { zoomMinimoDoTerreno } from './cartografia-do-witcher';
 import 'leaflet/dist/leaflet.css';
 
 type Propriedades = {
@@ -52,10 +53,15 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       zoomSnap: 0.25,
       zoomDelta: 0.5,
       zoomAnimation: false,
-      maxBounds: limites.pad(0.15),
+      maxBounds: cartografia ? limites : limites.pad(0.15),
       maxBoundsViscosity: 1,
       trackResize: false,
     }).fitBounds(limites, margem);
+    function ajustarAfastamento() {
+      if (!cartografia) return;
+      mapaLocal.setMinZoom(zoomMinimoDoTerreno(mapaLocal.getBoundsZoom(limites), mapaLocal.getBoundsZoom(limites, true), cartografia.zoomMaximo + 1));
+    }
+    ajustarAfastamento();
     if (cartografia) mapaLocal.setZoom(mapaLocal.getBoundsZoom(limites, true));
     control.zoom({ zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar', position: cartografia ? 'bottomright' : 'topleft' }).addTo(mapaLocal);
     if (cartografia) control.attribution({ prefix: false })
@@ -66,8 +72,11 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
 
     const observarTamanho = new ResizeObserver(() => {
       const enquadrado = mapaLocal.getZoom() <= mapaLocal.getBoundsZoom(limites, false, point(24, 24));
+      const aproximacaoRelativa = mapaLocal.getZoom() - mapaLocal.getBoundsZoom(limites, true);
       mapaLocal.invalidateSize({ animate: false });
-      if (enquadrado) mapaLocal.fitBounds(limites, margem);
+      ajustarAfastamento();
+      if (cartografia) mapaLocal.setZoom(Math.max(mapaLocal.getMinZoom(), mapaLocal.getBoundsZoom(limites, true) + aproximacaoRelativa));
+      if (enquadrado && !cartografia) mapaLocal.fitBounds(limites, margem);
     });
     observarTamanho.observe(elemento);
     return () => {
@@ -196,13 +205,14 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
         <button className="botao botao-secundario enquadrar-mapa" type="button" onClick={() => {
           const motor = instancia.current;
           motor?.mapa.fitBounds(motor.limites, margem);
-        }}>Enquadrar região</button>
+          if (motor && cartografia) motor.mapa.setZoom(motor.mapa.getBoundsZoom(motor.limites, true));
+        }}>{cartografia ? 'Centralizar' : 'Enquadrar região'}</button>
       </div>
       {imagem === 'carregando' && <p className="contagem" role="status">{cartografia ? 'Carregando terreno de Pomar Branco…' : 'Carregando imagem da região…'}</p>}
       {(imagem === 'erro' || falhasDosIcones > 0) && (
         <div className="falha-mapa">
           <p role="alert">{cartografia
-            ? 'Não foi possível carregar parte do terreno ou dos ícones. Confira a conexão. A lista, os detalhes e seu progresso continuam disponíveis; sem o terreno não é possível conferir a posição visual.'
+            ? 'Não foi possível carregar parte do terreno ou dos ícones. Confira a conexão. A busca, os detalhes e seu progresso continuam disponíveis.'
             : 'A imagem desta região está indisponível. Os marcadores continuam acessíveis.'}</p>
           <button className="botao botao-secundario" type="button" onClick={() => {
             definirImagem('carregando');

@@ -15,7 +15,7 @@ import { HistoricoDoPiloto } from './historico-do-piloto';
 import { fonteDasImagensDoWitcher, imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone, TrofeuDaCasa } from './inicio';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
-import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam, usePlatinasSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
 import { MapaDoWitcher } from './interface-do-mapa-witcher';
@@ -67,6 +67,9 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const secao = conquistaSelecionada !== null ? 'conquistas' : pacoteInstalado || destinoPublicado ? 'guia' : 'geral';
   const mostraGuiaPublicado = (secao === 'guia' || mostraMapa) && !pacoteInstalado;
   const rastreamento = useRastreamentoSteam();
+  const platina = usePlatinasSteam().get(292030);
+  const percentualDaPlatina = platina?.progresso && platina.progresso.total > 0
+    ? Math.min(1, Math.max(0, platina.progresso.marcados / platina.progresso.total)) : undefined;
   const dados = rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes
     : definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
   const [escolha, definirEscolha] = useState<{ plataforma: PlataformaDoGuia; edicao: EdicaoPlayStation }>(() => {
@@ -113,7 +116,15 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     <>
       <div className={`ficha-piloto${mostraGuiaPublicado ? ' ficha-piloto-com-guia' : secao === 'geral' ? ' ficha-piloto-com-historico' : ''}${mostraMapa ? ' ficha-piloto-com-mapa' : ''}`}>
         {mostraGuiaPublicado ? <TopoDaFichaDoGuia titulo={guiaPublicado.jogo.titulo} tituloRef={titulo}
-          plataformas={plataformasDaFicha} arte={imagensIncluidasDoWitcher.destaque}>
+          plataformas={plataformasDaFicha} arte={imagensIncluidasDoWitcher.destaque}
+          capa={mostraMapa ? imagensIncluidasDoWitcher.capa : undefined}
+          resumo={mostraMapa && platina?.ativa && <span className="indicador-platina-em-andamento" role="status"
+            title={percentualDaPlatina === undefined ? 'Progresso de conquistas indisponível' : `${platina.progresso!.marcados} de ${platina.progresso!.total} conquistas`}>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" className="trilho-da-platina" />
+              <circle cx="16" cy="16" r="12" className="arco-da-platina" pathLength="100"
+                strokeDasharray={percentualDaPlatina === undefined ? '20 80' : `${percentualDaPlatina * 100} 100`} /></svg>
+            Platina em andamento
+          </span>}>
           {<AcaoDaPlatina plataforma={chaveDoGuia} />}
         </TopoDaFichaDoGuia> : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha"
           contexto={plataformasDaFicha}>
@@ -122,8 +133,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
         </DestaqueDoJogo>}
         <AbasDaFicha abas={abas} selecionada={mostraMapa ? 'mapa' : secao} />
         <div className="conteudo-ficha">
-          {mostraMapa && <MapaDoWitcher plataforma={escolha.plataforma} edicao={escolha.edicao}
-            aoEscolher={escolherPlataforma} guia={progressoGuia} origem={origem} marcador={destino.marcador} avisoDaEscolha={avisoDaEscolha} />}
+          {mostraMapa && <MapaDoWitcher plataforma={escolha.plataforma} origem={origem} marcador={destino.marcador} />}
           {!mostraGuiaPublicado && mostraSteam && <SituacaoDaPlatinaSteam />}
           {secao === 'geral' && !mostraMapa && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length || undefined} />}
           {secao === 'guia' && (pacoteInstalado || (

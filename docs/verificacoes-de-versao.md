@@ -1,5 +1,20 @@
 # Verificações de versão
 
+## Mapa único, tela cheia e apresentação compacta · 7–13 de dezembro de 2026
+
+A aba de Pomar Branco passou a mostrar os mesmos 58 pontos para qualquer plataforma, sem seletor de Steam/Xbox/PlayStation e sem modo de spoilers. Os 41 pontos observados anteriormente eram o resultado do filtro de spoilers salvo. O progresso do mapa agora usa uma chave única por perfil, com recuperação das marcações anteriores. Guias, checklists e conquistas mantêm suas regras e chaves.
+
+- TypeScript e build Vite passaram. A suíte completa passou com 92 testes, repetida em 13 de dezembro. Os novos casos cobrem a recuperação sem duplicatas, a preservação das origens, a retomada após falha de gravação, a separação entre contas, a não reimportação de um ponto desmarcado, os 58 pontos sem spoilers e o cálculo do afastamento mínimo.
+- O executável Windows de depuração foi recompilado com Cargo offline, no perfil isolado de ensaio. Na retomada de 13 de dezembro, a abertura pela ficha mostrou a capa, as barras compactas, o terreno real, os ícones e 1/58 recuperado. Centralizar voltou à visão inicial sem deslocar o centro para o norte.
+- No ensaio nativo de 7 de dezembro, a faixa de categorias foi percorrida arrastando com o botão esquerdo, sem barra visível nem alteração involuntária do filtro. A busca por Quen apresentou os dois resultados; o cartão exibiu o ícone, a descrição direta, Ver no guia e a marcação individual, sem Orientação e cuidados.
+- Marcar um desses locais mudou 1/58 para 2/58; recarregar recuperou 2/58. O ponto criado no ensaio foi desmarcado, preservando o total anterior de 1/58, novamente recuperado na retomada.
+- O afastamento atingiu seu limite após ampliar a visão da região; novas tentativas não reduziram o terreno a uma miniatura. A ampliação máxima permanece em 6. A correção final usa os limites do terreno e conserva o enquadramento proporcional ao trocar o tamanho da área.
+- A tela cheia nativa abriu durante o ensaio, mantendo filtros, busca e progresso; o botão de saída restaurou a ficha. A altura final foi ajustada para manter Centralizar, zoom e créditos visíveis. A saída por Esc está implementada pelo modo nativo e pelo tratamento de teclado, mas não foi repetida no ensaio final.
+
+A capa reaproveita a arte incluída. O indicador Platina em andamento acompanha as jornadas existentes e usa a proporção real de conquistas quando disponível; não inventa porcentagem para consoles ou leitura indisponível. Os botões Iniciar platina e Desistir da platina foram preservados. O perfil ensaiado estava sem jornada ativa; o arco com progresso real e a troca real de conta Steam continuam sem ensaio visual nesta revisão. A interface completa desta revisão não foi novamente ensaiada em 430 px; as verificações estreitas da etapa anterior estão registradas abaixo.
+
+O aviso de independência saiu do rodapé permanente e permanece em Fontes e licença. Os créditos da cartografia e do Witcher 3 Map continuam no canto inferior direito, em branco sobre preto translúcido. Terreno e ícones continuam remotos; não foram incorporados novos arquivos de arte ao instalador. Nenhum instalador, push ou publicação foi realizado.
+
 ## Aba de mapa na página do jogo · 7 de dezembro de 2026
 
 A entrada Mapas Interativos foi retirada da lateral e a página avulsa removida. The Witcher 3 oferece Mapa interativo como quarta aba da ficha. O endereço antigo abre essa aba; a origem antiga de retorno aponta para o catálogo. O componente compartilhado recebeu uma apresentação integrada opcional, mantendo a apresentação dos mapas de pacotes.

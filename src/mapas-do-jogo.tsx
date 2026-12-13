@@ -6,6 +6,7 @@ import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import './mapas-do-jogo.css';
+import './mapa-integrado.css';
 import type { CartografiaDoMapa } from './cartografia-do-witcher';
 import { ProtecaoDoMapa } from './protecao-do-mapa';
 import { Icone } from './inicio';
@@ -20,6 +21,7 @@ type ContextoDoMapa = {
   imagemIncluida?: string;
   cartografia?: CartografiaDoMapa;
   integrado?: boolean;
+  informacaoDoMapa?: ReactNode;
   conclusaoIndividual?: boolean;
   marcadorInicial?: string;
   etapaAtual?: string | null;
@@ -33,8 +35,33 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
   const focarAoEntrar = useRef(abrirAoEntrar);
   const [identificadorMapa, definirMapa] = useState('');
   const secao = useRef<HTMLElement>(null);
+  const [telaCheia, definirTelaCheia] = useState(false);
   const titulo = useRef<HTMLHeadingElement>(null);
   const mapa = mapas?.find((entrada) => entrada.identificador === identificadorMapa) ?? mapas?.[0];
+
+  useEffect(() => {
+    const mudou = () => {
+      definirTelaCheia(document.fullscreenElement === secao.current);
+      if (!document.fullscreenElement) secao.current?.querySelector<HTMLButtonElement>('.alternar-tela-cheia')?.focus();
+    };
+    const sair = (evento: KeyboardEvent) => {
+      if (evento.key === 'Escape' && !document.fullscreenElement) { definirTelaCheia(false); mudou(); }
+    };
+    document.addEventListener('fullscreenchange', mudou);
+    document.addEventListener('keydown', sair);
+    return () => { document.removeEventListener('fullscreenchange', mudou); document.removeEventListener('keydown', sair); };
+  }, []);
+
+  async function alternarTelaCheia() {
+    if (telaCheia) {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      definirTelaCheia(false);
+    } else {
+      try { await secao.current?.requestFullscreen(); }
+      catch { /* WebViews sem tela cheia nativa usam toda a área da janela. */ }
+      definirTelaCheia(true);
+    }
+  }
 
   useEffect(() => {
     if (aberto && focarAoAbrir) secao.current?.scrollIntoView({ block: 'start' });
@@ -45,7 +72,7 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
   }, [aberto, focarAoAbrir]);
 
   return (
-    <section ref={secao} className={`painel mapas-do-jogo${contexto.integrado ? ' mapa-integrado' : ''}`} aria-label="Mapa interativo">
+    <section ref={secao} className={`painel mapas-do-jogo${contexto.integrado ? ' mapa-integrado' : ''}${telaCheia ? ' mapa-em-tela-cheia' : ''}`} aria-label="Mapa interativo">
       {!contexto.integrado && <div className="cabecalho-mapas">
         <div>
           <h2 id="titulo-mapas" ref={titulo} tabIndex={-1}>Mapas interativos</h2>
@@ -71,14 +98,14 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
               </select>
             </label>
           )}
-          <MapaAberto key={mapa.identificador} {...contexto} mapa={mapa} />
+          <MapaAberto key={mapa.identificador} {...contexto} mapa={mapa} telaCheia={telaCheia} alternarTelaCheia={alternarTelaCheia} />
         </div>
       )}
     </section>
   );
 }
 
-function MapaAberto({ mapa, ...contexto }: ContextoDoMapa & { mapa: Mapa }) {
+function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: ContextoDoMapa & { mapa: Mapa; telaCheia: boolean; alternarTelaCheia: () => void }) {
   const { guia, controle, integrado } = contexto;
   const [identificadorRegiao, definirRegiao] = useState(mapa.regioes[0].identificador);
   const [camadasOcultas, definirCamadasOcultas] = useState<ReadonlySet<string>>(() => new Set());
@@ -99,14 +126,14 @@ function MapaAberto({ mapa, ...contexto }: ContextoDoMapa & { mapa: Mapa }) {
   }
 
   const seletorDeRegiao = <label className="campo seletor-regiao-mapa">
-    Região
+    <span className={integrado ? 'rotulo-acessivel' : undefined}>Região</span>
     <select value={regiao.identificador} onChange={(evento) => definirRegiao(evento.currentTarget.value)}>
       {mapa.regioes.map((entrada) => <option key={entrada.identificador} value={entrada.identificador}>{entrada.titulo}</option>)}
     </select>
   </label>;
   const opcoes = <div className="opcoes-mapa">
         {!integrado && seletorDeRegiao}
-        {progresso && (
+        {progresso && !integrado && (
           <SeletorDeSpoilers modo={progresso.modo_spoilers} gravando={gravando}
             aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'mapa')} />
         )}
@@ -127,6 +154,7 @@ function MapaAberto({ mapa, ...contexto }: ContextoDoMapa & { mapa: Mapa }) {
       )}
       {aviso?.origem === 'mapa' && <p className="aviso aviso-erro" role="alert">{aviso.mensagem}</p>}
       <NavegacaoDaRegiao key={regiao.identificador} {...contexto} mapa={mapa} regiao={regiao}
+        telaCheia={telaCheia} alternarTelaCheia={alternarTelaCheia}
         seletorDeRegiao={seletorDeRegiao} opcoes={integrado ? opcoes : undefined}
         mostrarTodasAsCamadas={() => definirCamadasOcultas(new Set())}
         cores={cores} camadasOcultas={camadasOcultas}
@@ -145,16 +173,20 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
   opcoes?: ReactNode;
   seletorDeRegiao: ReactNode;
   mostrarTodasAsCamadas: () => void;
+  telaCheia: boolean;
+  alternarTelaCheia: () => void;
 };
 
 function NavegacaoDaRegiao({
   pacote, mapa, regiao, guia, controle, conquistasSteam, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
   imagemIncluida, cartografia, integrado, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
-  opcoes, seletorDeRegiao, mostrarTodasAsCamadas,
+  opcoes, seletorDeRegiao, mostrarTodasAsCamadas, informacaoDoMapa, telaCheia, alternarTelaCheia,
 }: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
   const [selecionado, definirSelecionado] = useState<string | null>(marcadorInicial ?? null);
   const [limite, definirLimite] = useState(tamanhoDaPagina);
+  const arrasto = useRef<{ inicio: number; rolagem: number; arrastando: boolean } | null>(null);
+  const ignorarClique = useRef(false);
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : null;
   const modoSpoilers = progresso?.modo_spoilers ?? 'sem_spoilers';
   const etapaSalva = etapaAtual === undefined ? progresso?.etapa_atual ?? null : etapaAtual;
@@ -190,7 +222,7 @@ function NavegacaoDaRegiao({
     return encontrados;
   }, [catalogo, camadasOcultas, consulta, marcacoes, ocultarConcluidos, conclusaoIndividual]);
   const detalhe = resultados.find(({ identificador }) => identificador === selecionado);
-  const fimDoResumo = integrado && detalhe && detalhe.texto.length > 240 ? detalhe.texto.indexOf('. ') + 1 : 0;
+  const fimDoResumo = integrado && detalhe && detalhe.camada !== 'locais-de-poder' && detalhe.texto.length > 300 ? detalhe.texto.indexOf('. ') + 1 : 0;
   const camadasDisponiveis = mapa.camadas.filter(({ identificador }) => camadasDaRegiao.has(identificador));
   if (integrado) camadasDisponiveis.sort((a, b) => {
     const prioridade = (id: string) => ordemDasCategorias.indexOf(id) < 0 ? ordemDasCategorias.length : ordemDasCategorias.indexOf(id);
@@ -208,13 +240,39 @@ function NavegacaoDaRegiao({
   return (
     <>
       {integrado && <div className="barra-do-mapa">
-        <h2><Icone nome="mapa" /> Mapa interativo</h2>
+        <h2>Mapa interativo</h2>
         {seletorDeRegiao}
+        {informacaoDoMapa}
         {campoDeBusca}
+        <button className="alternar-tela-cheia" type="button" onClick={alternarTelaCheia}
+          aria-label={telaCheia ? 'Sair da tela cheia' : 'Tela cheia'} title={telaCheia ? 'Sair da tela cheia (Esc)' : 'Tela cheia'} aria-pressed={telaCheia}>
+          <Icone nome={telaCheia ? 'restaurarJanela' : 'ampliar'} />
+        </button>
       </div>}
       <div className="filtros-do-mapa">
       {camadasDaRegiao.size > 0 && (
-        <fieldset className="camadas-mapa">
+        <fieldset className="camadas-mapa"
+          onPointerDown={integrado ? (evento) => {
+            if (evento.button === 0 && evento.pointerType === 'mouse') {
+              ignorarClique.current = false;
+              arrasto.current = { inicio: evento.clientX, rolagem: evento.currentTarget.scrollLeft, arrastando: false };
+            }
+          } : undefined}
+          onPointerMove={integrado ? (evento) => {
+            const gesto = arrasto.current;
+            if (!gesto) return;
+            if (Math.abs(evento.clientX - gesto.inicio) > 6) gesto.arrastando = true;
+            if (gesto.arrastando) {
+              evento.currentTarget.setPointerCapture(evento.pointerId);
+              evento.currentTarget.scrollLeft = gesto.rolagem + gesto.inicio - evento.clientX;
+              evento.preventDefault();
+            }
+          } : undefined}
+          onPointerUp={() => { ignorarClique.current = arrasto.current?.arrastando ?? false; arrasto.current = null; }}
+          onPointerCancel={() => { arrasto.current = null; ignorarClique.current = false; }}
+          onClickCapture={(evento) => {
+            if (ignorarClique.current) { evento.preventDefault(); evento.stopPropagation(); ignorarClique.current = false; }
+          }}>
           <legend>{integrado ? 'Categorias' : 'Camadas'}</legend>
           {integrado && <button className="camada-mapa todas-as-camadas" type="button" aria-pressed={camadasOcultas.size === 0}
             onClick={() => { mostrarTodasAsCamadas(); definirSelecionado(null); }}><Icone nome="resumo" /> Todos</button>}
@@ -245,13 +303,17 @@ function NavegacaoDaRegiao({
           {!integrado && campoDeBusca}
           <p className={`contagem${integrado ? ' rotulo-acessivel' : ''}`} role="status">{resultados.length === 1 ? '1 marcador' : `${resultados.length} marcadores`}</p>
           {marcadorInicial && !catalogo.some(({ marcador }) => marcador.identificador === marcadorInicial) &&
-            <p role="status">O ponto solicitado está oculto pelo modo de spoilers ou não está disponível nesta região. Para revelar descobertas, altere o modo de spoilers.</p>}
+            <p role="status">{integrado ? 'O ponto solicitado não está disponível nesta região.' : 'O ponto solicitado está oculto pelo modo de spoilers ou não está disponível nesta região. Para revelar descobertas, altere o modo de spoilers.'}</p>}
           <div className="anuncio-do-marcador" aria-live="polite">
             {detalhe && (
               <div className="detalhe-marcador">
                 <div>
-                  <h3>{detalhe.titulo}</h3>
-                  {integrado && <span className="regiao-do-detalhe">{regiao.titulo}</span>}
+                  <div className="identidade-do-local">
+                    {integrado && cartografia?.icones.get(detalhe.identificador) && <img className="icone-do-detalhe" alt=""
+                      src={cartografia.icones.get(detalhe.identificador)!.endereco} onError={(evento) => { evento.currentTarget.hidden = true; }} />}
+                    <div><h3>{detalhe.titulo}</h3>
+                    {integrado && <span className="regiao-do-detalhe">{regiao.titulo}</span>}</div>
+                  </div>
                   {detalhe.concluido && <span className="marcador-concluido">Concluído</span>}
                   <p>{fimDoResumo > 0 ? detalhe.texto.slice(0, fimDoResumo) : detalhe.texto}</p>
                   {fimDoResumo > 0 && <details className="orientacao-do-local" key={detalhe.identificador}>
@@ -261,13 +323,13 @@ function NavegacaoDaRegiao({
                   {detalhe.textoDoSpoiler && (
                     <p className="spoiler-do-marcador"><strong>Spoiler</strong>{detalhe.textoDoSpoiler}</p>
                   )}
+                  {renderizarVinculos?.(detalhe)}
                   {conclusaoIndividual && <label className="marcacao-guia">
                     <input type="checkbox" checked={detalhe.concluido} disabled={!progresso || controle.gravando}
                       onChange={(evento) => void controle.salvar({ tipo: 'item_de_lista', identificador: detalhe.identificador,
                         concluido: evento.currentTarget.checked }, 'mapa')} />
                     Concluí este ponto
                   </label>}
-                  {renderizarVinculos?.(detalhe)}
                   {!conclusaoIndividual && guia && <VinculosDoMarcador guia={guia} marcador={detalhe} marcacoes={marcacoesManuais}
                     conquistasSteam={conquistasSteam} controle={controle} />}
                 </div>
@@ -276,8 +338,8 @@ function NavegacaoDaRegiao({
               </div>
             )}
           </div>
-          <details className="lista-de-locais-do-mapa" open={!integrado || Boolean(busca) || undefined}>
-            <summary>Locais nesta região <span>{resultados.length}</span></summary>
+          {(!integrado || (Boolean(busca) && !detalhe) || resultados.length === 0) && <div className="lista-de-locais-do-mapa">
+            {integrado && busca && <h3 className="titulo-resultados-busca">Resultados da busca</h3>}
           {resultados.length === 0 ? <p className="estado-abertura">Nenhum marcador disponível com esses filtros.</p> : (
             <ul className="resultados-mapa">
               {resultados.slice(0, limite).map((marcador) => (
@@ -296,7 +358,7 @@ function NavegacaoDaRegiao({
               Mostrar mais marcadores
             </button>
           )}
-          </details>
+          </div>}
         </aside>
       </div>
     </>
