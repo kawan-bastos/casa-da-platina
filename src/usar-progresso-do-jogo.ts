@@ -9,7 +9,7 @@ type EstadoProgresso =
 
 type OrigemDaAlteracao = 'mapa' | 'roteiro' | 'steam';
 
-export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean) {
+export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean, preparar?: () => Promise<ProgressoDoJogo>) {
   const [estado, definirEstado] = useState<EstadoProgresso>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [gravando, definirGravando] = useState(false);
@@ -19,7 +19,7 @@ export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean)
   useEffect(() => {
     if (!carregar) return;
     let vigente = true;
-    lerProgresso(identificadorJogo).then(
+    (preparar ? preparar() : lerProgresso(identificadorJogo)).then(
       (progresso) => {
         if (vigente) definirEstado({ estado: 'pronto', progresso });
       },
@@ -28,7 +28,7 @@ export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean)
       },
     );
     return () => { vigente = false; };
-  }, [identificadorJogo, carregar, tentativa]);
+  }, [identificadorJogo, carregar, tentativa, preparar]);
 
   function recarregar() {
     definirEstado({ estado: 'carregando' });

@@ -53,3 +53,8 @@ export function tileTmsDoPonto(latitude: number, longitude: number, zoom: number
   const posicao = posicaoDoPontoNoTerreno(latitude, longitude, zoom);
   return { x: Math.floor(posicao.x / 256), y: 2 ** zoom - 1 - Math.floor(posicao.y / 256) };
 }
+
+export function zoomMinimoDoTerreno(paraCaber: number, paraPreencher: number, maximo: number) {
+  // Permite uma visão mais ampla sem reduzir a região a uma miniatura em telas largas.
+  return Math.min(maximo, Math.ceil(Math.max(paraCaber, paraPreencher - 0.75) * 4) / 4);
+}

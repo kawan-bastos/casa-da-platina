@@ -1,14 +1,14 @@
 import dados from '../conteudo/mapa-pomar-branco.json' with { type: 'json' };
 import type { Mapa } from './pacotes';
 import type { EdicaoPlayStation, PlataformaDoGuia } from './guia-do-witcher';
+import { descricaoDoLocalDoWitcher } from './textos-do-mapa-witcher.ts';
 
 export const fonteDoMapaDoWitcher = dados.fonte;
 export const mapasDoWitcher: Mapa[] = [{ ...dados, regioes: dados.regioes.map((regiao) => ({
   ...regiao, marcadores: regiao.marcadores.map((marcador) => ({
     ...marcador,
-    // Esconde o ponto inteiro antes de buscas, filtros e contagem, como nos pacotes.
-    spoiler: ['colecionaveis', 'tesouros', 'missoes', 'contratos'].includes(marcador.camada)
-      ? { revelar_na_etapa: 'pomar-branco', texto: 'Este ponto revela uma descoberta ou atividade de Pomar Branco.' } : null,
+    texto: descricaoDoLocalDoWitcher(marcador),
+    spoiler: null,
   })),
 })) }];
 
