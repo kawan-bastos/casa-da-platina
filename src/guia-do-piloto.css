@@ -199,6 +199,12 @@
   background: linear-gradient(90deg, #0b1117 5%, rgb(11 17 23 / 88%) 34%, rgb(11 17 23 / 35%) 76%, rgb(11 17 23 / 70%));
 }
 .identidade-do-topo-do-guia { min-width: 0; }
+.topo-ficha-do-guia > .capa-no-topo-da-ficha { flex: none; width: 5.2rem; height: 7rem; object-fit: cover; border: 1px solid #657580; border-radius: 0.3rem; }
+.topo-ficha-do-guia:has(> .capa-no-topo-da-ficha) > .identidade-do-topo-do-guia { flex: 1 1 16rem; }
+@media (max-width: 700px) {
+  .topo-ficha-do-guia > .capa-no-topo-da-ficha { width: 3.8rem; height: 5.1rem; }
+  .topo-ficha-do-guia:has(> .capa-no-topo-da-ficha) > .identidade-do-topo-do-guia { flex-basis: 10rem; }
+}
 
 .guia-publicado {
   container-type: inline-size;

@@ -117,7 +117,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
       <div className={`ficha-piloto${mostraGuiaPublicado ? ' ficha-piloto-com-guia' : secao === 'geral' ? ' ficha-piloto-com-historico' : ''}${mostraMapa ? ' ficha-piloto-com-mapa' : ''}`}>
         {mostraGuiaPublicado ? <TopoDaFichaDoGuia titulo={guiaPublicado.jogo.titulo} tituloRef={titulo}
           plataformas={plataformasDaFicha} arte={imagensIncluidasDoWitcher.destaque}
-          capa={mostraMapa ? imagensIncluidasDoWitcher.capa : undefined}
+          capa={imagensIncluidasDoWitcher.capa}
           resumo={mostraMapa && platina?.ativa && <span className="indicador-platina-em-andamento" role="status"
             title={percentualDaPlatina === undefined ? 'Progresso de conquistas indisponível' : `${platina.progresso!.marcados} de ${platina.progresso!.total} conquistas`}>
             <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" className="trilho-da-platina" />
