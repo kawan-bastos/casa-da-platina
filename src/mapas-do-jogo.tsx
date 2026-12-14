@@ -20,8 +20,10 @@ type ContextoDoMapa = {
   pacote: string; guia?: Guia; controle: ControleDoProgresso; conquistasSteam: ReadonlySet<string>;
   imagemIncluida?: string;
   cartografia?: CartografiaDoMapa;
+  cartografias?: ReadonlyMap<string, CartografiaDoMapa>;
   integrado?: boolean;
   informacaoDoMapa?: ReactNode;
+  informacaoDaRegiao?: (regiao: RegiaoDeMapa) => ReactNode;
   conclusaoIndividual?: boolean;
   marcadorInicial?: string;
   etapaAtual?: string | null;
@@ -107,7 +109,11 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
 
 function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: ContextoDoMapa & { mapa: Mapa; telaCheia: boolean; alternarTelaCheia: () => void }) {
   const { guia, controle, integrado } = contexto;
-  const [identificadorRegiao, definirRegiao] = useState(mapa.regioes[0].identificador);
+  const regiaoDoMarcador = mapa.regioes.find((regiao) => regiao.marcadores.some(({ identificador }) => identificador === contexto.marcadorInicial))?.identificador;
+  const [identificadorRegiao, definirRegiao] = useState(regiaoDoMarcador ?? mapa.regioes[0].identificador);
+  useEffect(() => {
+    if (regiaoDoMarcador) definirRegiao(regiaoDoMarcador);
+  }, [regiaoDoMarcador, contexto.marcadorInicial]);
   const [camadasOcultas, definirCamadasOcultas] = useState<ReadonlySet<string>>(() => new Set());
   const [ocultarConcluidos, definirOcultarConcluidos] = useState(false);
   const regiao = mapa.regioes.find((entrada) => entrada.identificador === identificadorRegiao) ?? mapa.regioes[0];
@@ -154,6 +160,9 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
       )}
       {aviso?.origem === 'mapa' && <p className="aviso aviso-erro" role="alert">{aviso.mensagem}</p>}
       <NavegacaoDaRegiao key={regiao.identificador} {...contexto} mapa={mapa} regiao={regiao}
+        marcadorInicial={regiaoDoMarcador && regiaoDoMarcador !== regiao.identificador ? undefined : contexto.marcadorInicial}
+        cartografia={contexto.cartografias?.get(regiao.identificador) ?? contexto.cartografia}
+        informacaoDoMapa={contexto.informacaoDaRegiao?.(regiao) ?? contexto.informacaoDoMapa}
         telaCheia={telaCheia} alternarTelaCheia={alternarTelaCheia}
         seletorDeRegiao={seletorDeRegiao} opcoes={integrado ? opcoes : undefined}
         mostrarTodasAsCamadas={() => definirCamadasOcultas(new Set())}
@@ -206,7 +215,7 @@ function NavegacaoDaRegiao({
     const consultar = criarConsultaDeSpoilers(guia?.etapas ?? [], { modo_spoilers: modoSpoilers, etapa_atual: etapaSalva });
     return revelarMarcadores(regiao.marcadores, consultar).map((marcador) => ({
       marcador,
-      indice: normalizarTextoDeBusca(`${marcador.titulo} ${marcador.texto} ${marcador.textoDoSpoiler ?? ''}`),
+      indice: normalizarTextoDeBusca(`${marcador.titulo} ${marcador.texto} ${marcador.termos_busca ?? ''} ${marcador.textoDoSpoiler ?? ''}`),
     }));
   }, [regiao, guia, modoSpoilers, etapaSalva]);
   const camadasDaRegiao = useMemo(() => new Set(catalogo.map(({ marcador }) => marcador.camada)), [catalogo]);

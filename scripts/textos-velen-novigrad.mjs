@@ -11,7 +11,7 @@ export const categoriasDeVelen = {
   entrance: ['entradas', 'Entradas e cavernas', 'entrada', 'Entrada', 'Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.'],
   grindstone: ['servicos', 'Comércio e serviços', 'pedra-de-amolar', 'Pedra de amolar', 'Interaja com a pedra para receber um bônus temporário no dano das armas.'],
   guarded: ['tesouros', 'Tesouros', 'guardado', 'Tesouro guardado', 'Confira os inimigos, proteja-se e examine o recipiente de saque com os sentidos de bruxo.'],
-  gwent: ['gwent', 'Gwent', 'gwent', 'Jogador de Gwent', 'Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.'],
+  gwent: ['gwent', 'Gwent', 'gwent', 'Jogador de Gwent', 'Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.'],
   harbor: ['portos', 'Portos', 'porto', 'Porto', 'Ponto de acesso a embarcações. Confira se há um barco disponível antes de planejar a travessia.'],
   herbalist: ['servicos', 'Comércio e serviços', 'herbalista', 'Herbalista', 'Converse com o herbalista para consultar ingredientes, fórmulas e outros produtos disponíveis.'],
   hidden: ['tesouros', 'Tesouros', 'escondido', 'Tesouro escondido', 'Examine os corpos, documentos e recipientes próximos. Leia as pistas recolhidas e acompanhe a caça ao tesouro no Diário.'],
@@ -78,6 +78,41 @@ const nomesEspecificos = {
   'v:innkeep.inns.innAtTheCrossroads': 'Taverna da Encruzilhada',
 };
 
+const estoquesDaFonte = {
+  aeramasTrinketMerchant: 'Vende materiais de alquimia, objetos relacionados à mansão de Aeramas e Poção de Restituição.',
+  alchemyAndFood: 'Vende materiais de alquimia e comida.', alchemyAndRunes: 'Vende pedras rúnicas e materiais de alquimia.',
+  alchemyFoodAndDrink: 'Vende materiais de alquimia, comida e bebida.', alchemyRecipesAndClearance: 'Vende materiais, fórmulas de alquimia e Poção de Restituição.',
+  armourAndCraftingSupplies: 'Vende armaduras e materiais de fabricação.', banker: 'Permite trocar moedas estrangeiras e solicitar um empréstimo.',
+  blindersMerchant: 'Vende antolhos para corridas.', bookMerchant: 'Compra e vende livros.', clothingMerchant: 'Vende roupas e máscaras.',
+  craftingSupplies: 'Vende materiais de fabricação.', craftingSuppliesFoodAndWeapons: 'Vende materiais de fabricação, comida e armas.',
+  disappearingDrinksMerchant: 'Vende bebidas e pode deixar o local depois do avanço da história do Barão.', drinksAndSaddlebags: 'Vende bebidas e alforjes.',
+  emptyBottlesMerchant: 'Vende garrafas vazias.', fishmonger: 'Vende peixes.', foodAndDrink: 'Vende comida e bebida.',
+  gemDustWeaponsFoodAndDrink: 'Vende pó de gemas para fabricação, armas, comida e bebida.', gwentAndCrafting: 'Vende cartas de Gwent e materiais de fabricação.',
+  gwentAndDrinks: 'Vende cartas de Gwent e bebidas.', gwentFoodAndDrink: 'Vende cartas de Gwent, comida e bebida.',
+  gwentAndJewellery: 'Vende cartas de Gwent e joias usadas como materiais de fabricação.', kingfOfBeggarsMerchant: 'Vende materiais de fabricação, armas e alforjes zerrikanianos.',
+  paintMerchant: 'Vende tinta para missão, peles e bebidas.', runesAlchemyAndFood: 'Vende pedras rúnicas, materiais de alquimia e comida.',
+  runesAndAlchemy: 'Vende pedras rúnicas e materiais de alquimia.', uselessMerchant: 'Consulte o estoque disponível; a fonte não destaca produtos específicos.',
+  weaponsAndCraftingSupplies: 'Vende armas e materiais de fabricação.', windmillMerchant: 'Mercador itinerante entre o Moinho de Lucian e o Portão do Porto. Vende runas, materiais de alquimia e comida.',
+};
+
+const instrucoesDosDiagramas = {
+  'silversword.feline.standard': 'Nas ruínas de Est Tayiar, procure atrás da parede que pode ser quebrada.',
+  'silversword.feline.enhanced': 'Suba ao andar superior do prédio pela escada do lado do Portão de Oxenfurt.',
+  'silversword.feline.superior': 'Na caverna, procure na prateleira de pedra à direita, atrás das estalagmites quebráveis.',
+  'steelsword.feline.standard': 'Entre no Castelo Drahim e desça a escada.',
+  'steelsword.feline.enhanced': 'Na caverna, procure atrás do pequeno muro de pedra à esquerda.',
+  'steelsword.feline.superior': 'Vá ao fundo da caverna e examine o baú sobre a plataforma de madeira.',
+  'steelsword.griffin.standard': 'Procure perto do ninho de monstros.',
+  'steelsword.ursine.mastercrafted': 'No fundo da caverna sem marcador próprio, procure atrás do pilar de pedra.',
+  'steelsword.wolven.mastercrafted': 'Procure no porão do navio afundado e cuide do fôlego ao mergulhar.',
+  'silversword.wolven.enhanced': 'Desça para o interior da caverna.', 'boots.wolven.enhanced': 'Desça para o interior da caverna.',
+  'silversword.wolven.mastercrafted': 'Procure perto do tesouro escondido.',
+  'armor.feline.enhanced': 'Procure no topo da Mansão Abandonada de Aeramas.',
+  'armor.griffin.standard': 'Entre na Gruta do Matador de Dragões.', 'armor.griffin.enhanced': 'Procure perto do troll no Forte da Águia Branca.',
+  'armor.wolven.enhanced': 'Procure debaixo d’água e cuide do fôlego.', 'armor.wolven.mastercrafted': 'Examine o baú dentro do poço.',
+  'gauntlets.feline.enhanced': 'Procure no interior do poço da Pedreira dos Velhos.',
+};
+
 export function tituloDeVelen(tipo, entrada) {
   const chave = entrada.popupTitle ?? entrada.label;
   if (nomesEspecificos[chave]) return nomesEspecificos[chave];
@@ -91,7 +126,8 @@ export function tituloDeVelen(tipo, entrada) {
     const [, , , equipamento, escola, nivel] = chave.split('.');
     const equipamentos = { silversword: 'Espada de prata', steelsword: 'Espada de aço', crossbow: 'Besta', armor: 'Armadura', boots: 'Botas', gauntlets: 'Manoplas', trousers: 'Calças' };
     const escolas = { feline: 'Gato', griffin: 'Grifo', ursine: 'Urso', wolven: 'Lobo' };
-    const niveis = { standard: '', enhanced: ' aprimorada', superior: ' superior', mastercrafted: ' de mestre' };
+    const plural = ['boots', 'gauntlets', 'trousers'].includes(equipamento);
+    const niveis = { standard: '', enhanced: plural ? ' aprimoradas' : ' aprimorada', superior: plural ? ' superiores' : ' superior', mastercrafted: ' de mestre' };
     return `${equipamentos[equipamento]}${niveis[nivel] ?? ''} · Escola do ${escolas[escola]}`;
   }
   const grau = chave.includes('labelMaster') ? ' mestre' : chave.includes('labelJourneyman') ? ' profissional' : chave.includes('labelAmateur') ? ' amador' : '';
@@ -101,17 +137,23 @@ export function tituloDeVelen(tipo, entrada) {
 export function descricaoDeVelen(tipo, entrada) {
   const original = entrada.popup ?? '';
   let texto = categoriasDeVelen[tipo][4];
-  if (tipo === 'poi' && entrada.popupTitle?.startsWith('poi.popup.witcherGear.')) texto = 'Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.';
+  const estoque = Object.entries(estoquesDaFonte).sort(([primeiro], [segundo]) => segundo.length - primeiro.length)
+    .find(([chave]) => original.includes(`v:shopkeeper.desc.${chave}`));
+  if (estoque) texto = `${estoque[1]} Confira a disponibilidade na sua partida.`;
+  if (tipo === 'poi' && entrada.popupTitle?.startsWith('poi.popup.witcherGear.')) {
+    const caminho = entrada.popupTitle.replace('poi.popup.witcherGear.', '');
+    texto = `${instrucoesDosDiagramas[caminho] ?? 'Procure o diagrama ou equipamento indicado neste ponto.'} Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.`;
+  }
   if (original.includes('v:blacksmith.hattoriQuest')) texto += ' Conclua a missão de Hattori para liberar os serviços de mestre.';
   if (original.includes('v:armourer.yoanaQuest') || original.includes('Master Armorers')) texto += ' A fonte condiciona o acesso à conclusão da missão dos mestres armeiros.';
-  if (/v:gwent.desc.(warn|quest)|v:misc.disappearingTrader|disappearingDrinksMerchant/.test(original)) texto += ' Este personagem pode deixar o local com o avanço da história; resolva suas compras e partidas antes de prosseguir.';
+  if (estoque?.[0] !== 'disappearingDrinksMerchant' && /v:gwent.desc.(warn|quest)|v:misc.disappearingTrader/.test(original)) texto += ' Este personagem pode deixar o local com o avanço da história; resolva suas compras e partidas antes de prosseguir.';
   if (original.includes('v:misc.rescue') || original.includes('v:misc.rescuedMerchant')) texto += ' Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.';
   if (original.includes('v:misc.liberated')) texto += ' O comerciante aparece depois de libertar o local abandonado.';
   if (original.includes('v:misc.wanderingInTheDark')) texto += ' O acesso está ligado à missão que leva Geralt às ruínas com Keira Metz.';
   if (original.includes('v:misc.baldMountain')) texto += ' Este ponto depende do acesso à Montanha Careca durante a história.';
   if (entrada.popupTitle === 'v:gwent.popup.tournament') texto = 'Salve antes de se inscrever em Jogo grande, no Passiflora. Reforce o baralho e vença as quatro partidas para obter os líderes; uma derrota impede completar a sequência.';
   if (entrada.popupTitle === 'v:gwent.popup.bloodyBaron') texto += ' Desafie o Barão enquanto estiver disponível. Se já partiu, consulte a alternativa nos aposentos dele e no Diário.';
-  if (/gwent/i.test(original) && tipo !== 'gwent' && tipo !== 'innkeep') texto += ' A fonte também registra cartas de Gwent à venda; confira o estoque e o checklist.';
+  if (/gwent/i.test(original) && tipo !== 'gwent' && tipo !== 'innkeep' && !estoque) texto += ' A fonte também registra cartas de Gwent à venda; confira o estoque e o checklist.';
   const niveis = [...original.matchAll(/lvl\s+(\d+(?:-\d+)?)/g)].map((resultado) => resultado[1]);
   if (niveis.length) texto += ` A fonte registra inimigos de nível ${[...new Set(niveis)].join(' e ')}; confirme a dificuldade na sua partida.`;
   return texto;

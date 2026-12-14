@@ -1,16 +1,21 @@
 import dados from '../conteudo/mapa-pomar-branco.json' with { type: 'json' };
+import dadosDeVelen from '../conteudo/mapa-velen-novigrad.json' with { type: 'json' };
 import type { Mapa } from './pacotes';
 import type { EdicaoPlayStation, PlataformaDoGuia } from './guia-do-witcher';
 import { descricaoDoLocalDoWitcher } from './textos-do-mapa-witcher.ts';
 
 export const fonteDoMapaDoWitcher = dados.fonte;
-export const mapasDoWitcher: Mapa[] = [{ ...dados, regioes: dados.regioes.map((regiao) => ({
-  ...regiao, marcadores: regiao.marcadores.map((marcador) => ({
-    ...marcador,
-    texto: descricaoDoLocalDoWitcher(marcador),
-    spoiler: null,
+export const fonteDoMapaDeVelen = dadosDeVelen.fonte;
+export const mapasDoWitcher: Mapa[] = [{ ...dados, titulo: 'The Witcher 3',
+  camadas: [...new Map([...dados.camadas, ...dadosDeVelen.camadas].map((camada) => [camada.identificador, camada])).values()],
+  regioes: [...dados.regioes.map((regiao) => ({
+    ...regiao, marcadores: regiao.marcadores.map((marcador) => ({
+      ...marcador,
+      texto: descricaoDoLocalDoWitcher(marcador),
+      spoiler: null,
+    })),
   })),
-})) }];
+  ...dadosDeVelen.regioes] }];
 
 export function identificadorDoProgressoDoMapa(plataforma: PlataformaDoGuia, edicao: EdicaoPlayStation, conta?: number) {
   const perfil = plataforma === 'steam' ? `steam-${conta === undefined ? 'local' : `conta-${conta}`}`
@@ -26,13 +31,27 @@ export function passoDoMarcadorDoWitcher(camada: string, titulo: string) {
   return undefined;
 }
 
-export function alvoDoPassoDoMapa(passo: number) {
-  return `guia-etapa-pomar-branco-passo-${passo}`;
+export function alvoDoPassoDoMapa(passo: number, capitulo = 'pomar-branco') {
+  return `guia-etapa-${capitulo}-passo-${passo}`;
 }
 
-export function marcadorDoPassoDoWitcher(passo: number) {
+export function marcadorDoPassoDoWitcher(passo: number, capitulo = 'pomar-branco') {
+  if (capitulo !== 'pomar-branco') return dadosDeVelen.regioes[0].marcadores
+    .find((ponto) => ponto.guia?.capitulo === capitulo && ponto.guia.passo === passo)?.identificador;
   const marcadores = mapasDoWitcher[0].regioes[0].marcadores;
   if (passo === 6) return marcadores.find(({ camada }) => camada === 'contratos')?.identificador;
   if (passo === 1 || passo === 4) return marcadorDoPassoDoWitcher(passo === 1 ? 2 : 3);
   return marcadores.find((marcador) => passoDoMarcadorDoWitcher(marcador.camada, marcador.titulo) === passo)?.identificador;
+}
+
+export function vinculoDoMarcadorDoWitcher(ponto: { identificador: string; camada: string; titulo: string }) {
+  if (ponto.identificador.startsWith('pomar-')) {
+    const passo = passoDoMarcadorDoWitcher(ponto.camada, ponto.titulo);
+    return passo ? { capitulo: 'pomar-branco', passo, listas: [] as string[] } : undefined;
+  }
+  return dadosDeVelen.regioes[0].marcadores.find(({ identificador }) => identificador === ponto.identificador)?.guia;
+}
+
+export function marcadoresDaListaDoWitcher(lista: string) {
+  return dadosDeVelen.regioes[0].marcadores.filter((ponto) => ponto.guia?.listas.includes(lista));
 }

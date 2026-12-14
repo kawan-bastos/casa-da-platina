@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { circleMarker, control, CRS, divIcon, icon, imageOverlay, latLngBounds, layerGroup, map as criarMapa, marker, point, tileLayer } from 'leaflet';
-import type { CircleMarker, ImageOverlay, LatLngBounds, LayerGroup, Map as MapaLeaflet, Marker } from 'leaflet';
+import { circleMarker, control, CRS, divIcon, icon, imageOverlay, latLngBounds, layerGroup, map as criarMapa, marker, point, tileLayer, TileLayer } from 'leaflet';
+import type { CircleMarker, Coords, ImageOverlay, LatLngBounds, LayerGroup, Map as MapaLeaflet, Marker } from 'leaflet';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import { lerImagemDeMapa, type RegiaoDeMapa } from './pacotes';
 import type { CartografiaDoMapa } from './cartografia-do-witcher';
@@ -28,6 +28,15 @@ type InstanciaDeMapa = {
 
 const margem = { padding: [12, 12] as [number, number], animate: false };
 
+class CamadaTmsPlana extends TileLayer {
+  getTileUrl(coordenadas: Coords) {
+    // Em CRS.Simple o Leaflet não inverte TMS: y do mapa é negativo, e y do arquivo começa em zero.
+    const invertidas = point(coordenadas.x, -coordenadas.y - 1) as Coords;
+    invertidas.z = coordenadas.z;
+    return super.getTileUrl(invertidas);
+  }
+}
+
 export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar, imagemIncluida, cartografia }: Propriedades) {
   const area = useRef<HTMLDivElement>(null);
   const instancia = useRef<InstanciaDeMapa | null>(null);
@@ -44,12 +53,12 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
     const limites = cartografia ? latLngBounds([cartografia.limiteSul, cartografia.limiteOeste],
       [cartografia.limiteNorte, cartografia.limiteLeste]) : latLngBounds([-altura, 0], [0, largura]);
     const mapaLocal = criarMapa(elemento, {
-      crs: cartografia ? CRS.EPSG3857 : CRS.Simple,
+      crs: cartografia && cartografia.projecao !== 'plana' ? CRS.EPSG3857 : CRS.Simple,
       preferCanvas: true,
       attributionControl: false,
       zoomControl: false,
       minZoom: cartografia ? cartografia.zoomMinimo - 2 : -8,
-      maxZoom: cartografia ? cartografia.zoomMaximo + 1 : 4,
+      maxZoom: cartografia ? cartografia.zoomMaximoDeVisualizacao ?? cartografia.zoomMaximo + 1 : 4,
       zoomSnap: 0.25,
       zoomDelta: 0.5,
       zoomAnimation: false,
@@ -59,7 +68,7 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
     }).fitBounds(limites, margem);
     function ajustarAfastamento() {
       if (!cartografia) return;
-      mapaLocal.setMinZoom(zoomMinimoDoTerreno(mapaLocal.getBoundsZoom(limites), mapaLocal.getBoundsZoom(limites, true), cartografia.zoomMaximo + 1));
+      mapaLocal.setMinZoom(zoomMinimoDoTerreno(mapaLocal.getBoundsZoom(limites), mapaLocal.getBoundsZoom(limites, true), mapaLocal.getMaxZoom()));
     }
     ajustarAfastamento();
     if (cartografia) mapaLocal.setZoom(mapaLocal.getBoundsZoom(limites, true));
@@ -94,10 +103,13 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       let falhas = 0;
       definirImagem('carregando');
       // O repositório numera y de baixo para cima (TMS). Não confundir com tiles XYZ.
-      const terreno = tileLayer(cartografia.tiles, {
-        tms: true, noWrap: true, bounds: motor.limites,
+      const criarCamada = cartografia.projecao === 'plana'
+        ? (endereco: string, opcoes: Parameters<typeof tileLayer>[1]) => new CamadaTmsPlana(endereco, opcoes)
+        : tileLayer;
+      const terreno = criarCamada(cartografia.tiles, {
+        tms: cartografia.projecao !== 'plana', noWrap: true, bounds: motor.limites,
         minNativeZoom: cartografia.zoomMinimo, maxNativeZoom: cartografia.zoomMaximo,
-        minZoom: cartografia.zoomMinimo - 2, maxZoom: cartografia.zoomMaximo + 1,
+        minZoom: cartografia.zoomMinimo - 2, maxZoom: motor.mapa.getMaxZoom(),
         keepBuffer: 1, updateWhenIdle: true,
       }).on('loading', () => { falhas = 0; definirImagem('carregando'); })
         .on('tileerror', () => { falhas++; definirImagem('erro'); })

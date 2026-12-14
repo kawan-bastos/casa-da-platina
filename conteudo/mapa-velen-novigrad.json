@@ -2438,7 +2438,7 @@
         {
           "identificador": "velen-gwent-1-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6372.992,
           "y": 3235.9680000000008,
@@ -2456,7 +2456,7 @@
         {
           "identificador": "velen-gwent-2-1",
           "titulo": "Gwent · Livreiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6588.992,
           "y": 2963.008,
@@ -2474,7 +2474,7 @@
         {
           "identificador": "velen-gwent-3-1",
           "titulo": "Gwent · Kate Aleijada",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6276.992,
           "y": 3529.0239999999994,
@@ -2517,7 +2517,7 @@
         {
           "identificador": "velen-gwent-5-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6984,
           "y": 3292.992,
@@ -2535,7 +2535,7 @@
         {
           "identificador": "velen-gwent-6-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6500.992,
           "y": 3638.9760000000006,
@@ -2553,7 +2553,7 @@
         {
           "identificador": "velen-gwent-7-1",
           "titulo": "Gwent · Herbalista",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6569.984,
           "y": 3459.008,
@@ -2571,7 +2571,7 @@
         {
           "identificador": "velen-gwent-8-1",
           "titulo": "Gwent · Taverneiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 8116.032,
           "y": 3635.9680000000008,
@@ -2589,7 +2589,7 @@
         {
           "identificador": "velen-gwent-9-1",
           "titulo": "Gwent · Mercador",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 7260.032,
           "y": 3659.9680000000008,
@@ -2607,7 +2607,7 @@
         {
           "identificador": "velen-gwent-10-1",
           "titulo": "Gwent · Taverneiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6854.016,
           "y": 3641.0239999999994,
@@ -2625,7 +2625,7 @@
         {
           "identificador": "velen-gwent-11-1",
           "titulo": "Gwent · Taverneiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6190.976,
           "y": 3174.0159999999996,
@@ -2643,7 +2643,7 @@
         {
           "identificador": "velen-gwent-12-1",
           "titulo": "Gwent · Taverneiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 7094.016,
           "y": 2667.008,
@@ -2661,7 +2661,7 @@
         {
           "identificador": "velen-gwent-13-1",
           "titulo": "Gwent · Ferreiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6476.992,
           "y": 3195.9680000000008,
@@ -2679,7 +2679,7 @@
         {
           "identificador": "velen-gwent-14-1",
           "titulo": "Gwent · Banqueiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6467.008,
           "y": 3096,
@@ -2697,7 +2697,7 @@
         {
           "identificador": "velen-gwent-15-1",
           "titulo": "Gwent · Peixeiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6064,
           "y": 2979.008,
@@ -2715,7 +2715,7 @@
         {
           "identificador": "velen-gwent-16-1",
           "titulo": "Gwent · Ferreiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6219.008,
           "y": 2825.0239999999994,
@@ -2733,7 +2733,7 @@
         {
           "identificador": "velen-gwent-17-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6155.008,
           "y": 2806.0159999999996,
@@ -2751,7 +2751,7 @@
         {
           "identificador": "velen-gwent-18-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6684.032,
           "y": 2542.0159999999996,
@@ -2769,7 +2769,7 @@
         {
           "identificador": "velen-gwent-19-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 7233.984,
           "y": 2889.0239999999994,
@@ -2787,7 +2787,7 @@
         {
           "identificador": "velen-gwent-20-1",
           "titulo": "Gwent · Agiota",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 7323.008,
           "y": 2817.9840000000004,
@@ -2805,7 +2805,7 @@
         {
           "identificador": "velen-gwent-21-1",
           "titulo": "Gwent · Alquimista",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 5921.984,
           "y": 1886.9760000000006,
@@ -2823,7 +2823,7 @@
         {
           "identificador": "velen-gwent-22-1",
           "titulo": "Gwent · Alquimista",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 7478.016,
           "y": 2360,
@@ -2841,7 +2841,7 @@
         {
           "identificador": "velen-gwent-23-1",
           "titulo": "Gwent · Taverneiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto. Este personagem pode deixar o local com o avanço da história; resolva suas compras e partidas antes de prosseguir.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto. Este personagem pode deixar o local com o avanço da história; resolva suas compras e partidas antes de prosseguir.",
           "camada": "gwent",
           "x": 6716.032,
           "y": 2974.9760000000006,
@@ -2859,7 +2859,7 @@
         {
           "identificador": "velen-gwent-24-1",
           "titulo": "Gwent · Taverneiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 7534.976,
           "y": 4520,
@@ -2877,7 +2877,7 @@
         {
           "identificador": "velen-gwent-25-1",
           "titulo": "Gwent · Herbalista",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 11472,
           "y": 5500.992,
@@ -2895,7 +2895,7 @@
         {
           "identificador": "velen-gwent-26-1",
           "titulo": "Gwent · Taverneiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 10579.008,
           "y": 6393.984,
@@ -2913,7 +2913,7 @@
         {
           "identificador": "velen-gwent-27-1",
           "titulo": "Gwent · Armeiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 10652.992,
           "y": 6254.016,
@@ -2931,7 +2931,7 @@
         {
           "identificador": "velen-gwent-28-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 10540.992,
           "y": 6185.984,
@@ -2949,7 +2949,7 @@
         {
           "identificador": "velen-gwent-29-1",
           "titulo": "Gwent · Ferreiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 10907.008,
           "y": 6633.984,
@@ -2967,7 +2967,7 @@
         {
           "identificador": "velen-gwent-30-1",
           "titulo": "Gwent · Armeiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
           "camada": "gwent",
           "x": 7596.032,
           "y": 8068.992,
@@ -2985,7 +2985,7 @@
         {
           "identificador": "velen-gwent-31-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 3518.016,
           "y": 9494.975999999999,
@@ -3003,7 +3003,7 @@
         {
           "identificador": "velen-gwent-32-1",
           "titulo": "Gwent · Ferreiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 3339.008,
           "y": 9555.968,
@@ -3021,7 +3021,7 @@
         {
           "identificador": "velen-gwent-33-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 4883.008,
           "y": 9872,
@@ -3039,7 +3039,7 @@
         {
           "identificador": "velen-gwent-34-1",
           "titulo": "Gwent · Intendente",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 4926.016,
           "y": 9708.992,
@@ -3057,7 +3057,7 @@
         {
           "identificador": "velen-gwent-35-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 4966.976,
           "y": 9675.968,
@@ -3075,7 +3075,7 @@
         {
           "identificador": "velen-gwent-36-1",
           "titulo": "Gwent · Barão Sanguinário",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto. Desafie o Barão enquanto estiver disponível. Se já partiu, consulte a alternativa nos aposentos dele e no Diário.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto. Desafie o Barão enquanto estiver disponível. Se já partiu, consulte a alternativa nos aposentos dele e no Diário.",
           "camada": "gwent",
           "x": 4750.976,
           "y": 9531.008,
@@ -3100,7 +3100,7 @@
         {
           "identificador": "velen-gwent-37-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
           "camada": "gwent",
           "x": 4488,
           "y": 11008,
@@ -3118,7 +3118,7 @@
         {
           "identificador": "velen-gwent-38-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 4700.992,
           "y": 11859.968,
@@ -3136,7 +3136,7 @@
         {
           "identificador": "velen-gwent-39-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 2652.992,
           "y": 11137.984,
@@ -3154,7 +3154,7 @@
         {
           "identificador": "velen-gwent-40-1",
           "titulo": "Gwent · Armeiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 2587.008,
           "y": 11107.008,
@@ -3172,7 +3172,7 @@
         {
           "identificador": "velen-gwent-41-1",
           "titulo": "Gwent · Yoana",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 4928,
           "y": 9656,
@@ -3190,7 +3190,7 @@
         {
           "identificador": "velen-gwent-42-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 7084.992,
           "y": 9985.024000000001,
@@ -3208,7 +3208,7 @@
         {
           "identificador": "velen-gwent-43-1",
           "titulo": "Gwent · Ferreiro",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 6972.992,
           "y": 9761.984,
@@ -3226,7 +3226,7 @@
         {
           "identificador": "velen-gwent-44-1",
           "titulo": "Gwent · Intendente",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto.",
           "camada": "gwent",
           "x": 13116.992,
           "y": 14228.992,
@@ -3244,7 +3244,7 @@
         {
           "identificador": "velen-gwent-45-1",
           "titulo": "Gwent · Jogador",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Confira a carta recebida na coleção antes de marcar este ponto. Este personagem pode deixar o local com o avanço da história; resolva suas compras e partidas antes de prosseguir.",
+          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto. Este personagem pode deixar o local com o avanço da história; resolva suas compras e partidas antes de prosseguir.",
           "camada": "gwent",
           "x": 9422.016,
           "y": 11377.984,
@@ -5292,7 +5292,7 @@
         {
           "identificador": "velen-descoberta-5-1",
           "titulo": "Besta · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 3998.976,
           "y": 4577.984,
@@ -5310,7 +5310,7 @@
         {
           "identificador": "velen-descoberta-6-1",
           "titulo": "Espada de prata superior · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Na caverna, procure na prateleira de pedra à direita, atrás das estalagmites quebráveis. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 6369.024,
           "y": 5737.023999999999,
@@ -5328,7 +5328,7 @@
         {
           "identificador": "velen-descoberta-7-1",
           "titulo": "Espada de aço · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Entre no Castelo Drahim e desça a escada. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 6804.992,
           "y": 4956.992,
@@ -5346,7 +5346,7 @@
         {
           "identificador": "velen-descoberta-8-1",
           "titulo": "Espada de prata aprimorada · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Suba ao andar superior do prédio pela escada do lado do Portão de Oxenfurt. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 7294.016,
           "y": 2771.9680000000008,
@@ -5364,7 +5364,7 @@
         {
           "identificador": "velen-descoberta-9-1",
           "titulo": "Espada de prata · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Nas ruínas de Est Tayiar, procure atrás da parede que pode ser quebrada. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 12262.976,
           "y": 4699.968000000001,
@@ -5382,7 +5382,7 @@
         {
           "identificador": "velen-descoberta-10-1",
           "titulo": "Armadura aprimorada · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure no topo da Mansão Abandonada de Aeramas. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 13366.016,
           "y": 6398.016,
@@ -5400,7 +5400,7 @@
         {
           "identificador": "velen-descoberta-11-1",
           "titulo": "Espada de aço aprimorada · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Na caverna, procure atrás do pequeno muro de pedra à esquerda. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 9980.992,
           "y": 10441.024000000001,
@@ -5418,7 +5418,7 @@
         {
           "identificador": "velen-descoberta-12-1",
           "titulo": "Espada de aço superior · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Vá ao fundo da caverna e examine o baú sobre a plataforma de madeira. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 6747.008,
           "y": 1153.0239999999994,
@@ -5436,7 +5436,7 @@
         {
           "identificador": "velen-descoberta-13-1",
           "titulo": "Espada de prata · Escola do Grifo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 2961.984,
           "y": 6585.984,
@@ -5453,8 +5453,8 @@
         },
         {
           "identificador": "velen-descoberta-14-1",
-          "titulo": "Botas aprimorada · Escola do Grifo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "titulo": "Botas aprimoradas · Escola do Grifo",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 4852.032,
           "y": 6787.968000000001,
@@ -5472,7 +5472,7 @@
         {
           "identificador": "velen-descoberta-15-1",
           "titulo": "Espada de aço · Escola do Grifo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure perto do ninho de monstros. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 8134.016,
           "y": 6139.968000000001,
@@ -5490,7 +5490,7 @@
         {
           "identificador": "velen-descoberta-16-1",
           "titulo": "Armadura aprimorada · Escola do Grifo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure perto do troll no Forte da Águia Branca. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 9780.992,
           "y": 6396.992,
@@ -5507,8 +5507,8 @@
         },
         {
           "identificador": "velen-descoberta-17-1",
-          "titulo": "Manoplas aprimorada · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "titulo": "Manoplas aprimoradas · Escola do Gato",
+          "texto": "Procure no interior do poço da Pedreira dos Velhos. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 8614.976,
           "y": 7153.023999999999,
@@ -5525,8 +5525,8 @@
         },
         {
           "identificador": "velen-descoberta-18-1",
-          "titulo": "Calças aprimorada · Escola do Grifo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "titulo": "Calças aprimoradas · Escola do Grifo",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 5404.032,
           "y": 9512,
@@ -5544,7 +5544,7 @@
         {
           "identificador": "velen-descoberta-19-1",
           "titulo": "Espada de aço aprimorada · Escola do Grifo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 1080,
           "y": 11358.975999999999,
@@ -5562,7 +5562,7 @@
         {
           "identificador": "velen-descoberta-20-1",
           "titulo": "Armadura superior · Escola do Gato",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 7796.032,
           "y": 11708.992,
@@ -5580,7 +5580,7 @@
         {
           "identificador": "velen-descoberta-21-1",
           "titulo": "Armadura · Escola do Grifo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Entre na Gruta do Matador de Dragões. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 8726.016,
           "y": 11161.984,
@@ -5598,7 +5598,7 @@
         {
           "identificador": "velen-descoberta-22-1",
           "titulo": "Espada de aço superior · Escola do Urso",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação. A fonte registra inimigos de nível 25; confirme a dificuldade na sua partida.",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas. A fonte registra inimigos de nível 25; confirme a dificuldade na sua partida.",
           "camada": "colecionaveis",
           "x": 9910.976,
           "y": 12012.992,
@@ -5616,7 +5616,7 @@
         {
           "identificador": "velen-descoberta-23-1",
           "titulo": "Armadura de mestre · Escola do Urso",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 9585.024,
           "y": 14851.008,
@@ -5634,7 +5634,7 @@
         {
           "identificador": "velen-descoberta-24-1",
           "titulo": "Espada de prata de mestre · Escola do Urso",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 6908.992,
           "y": 13579.008,
@@ -5652,7 +5652,7 @@
         {
           "identificador": "velen-descoberta-25-1",
           "titulo": "Espada de aço de mestre · Escola do Urso",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "No fundo da caverna sem marcador próprio, procure atrás do pilar de pedra. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 2916.032,
           "y": 8937.984,
@@ -5669,8 +5669,8 @@
         },
         {
           "identificador": "velen-descoberta-26-1",
-          "titulo": "Manoplas aprimorada · Escola do Grifo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "titulo": "Manoplas aprimoradas · Escola do Grifo",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 4998.016,
           "y": 14870.016,
@@ -5688,7 +5688,7 @@
         {
           "identificador": "velen-descoberta-27-1",
           "titulo": "Espada de prata superior · Escola do Urso",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 8355.008,
           "y": 12992,
@@ -5705,8 +5705,8 @@
         },
         {
           "identificador": "velen-descoberta-28-1",
-          "titulo": "Manoplas superior · Escola do Urso",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "titulo": "Manoplas superiores · Escola do Urso",
+          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 7529.984,
           "y": 7236.992,
@@ -5724,7 +5724,7 @@
         {
           "identificador": "velen-descoberta-29-1",
           "titulo": "Espada de prata aprimorada · Escola do Lobo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Desça para o interior da caverna. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 4656,
           "y": 9555.008,
@@ -5741,8 +5741,8 @@
         },
         {
           "identificador": "velen-descoberta-30-1",
-          "titulo": "Botas aprimorada · Escola do Lobo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "titulo": "Botas aprimoradas · Escola do Lobo",
+          "texto": "Desça para o interior da caverna. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 11464,
           "y": 9291.968,
@@ -5760,7 +5760,7 @@
         {
           "identificador": "velen-descoberta-31-1",
           "titulo": "Armadura aprimorada · Escola do Lobo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure debaixo d’água e cuide do fôlego. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 4590.016,
           "y": 13873.984,
@@ -5778,7 +5778,7 @@
         {
           "identificador": "velen-descoberta-32-1",
           "titulo": "Espada de prata de mestre · Escola do Lobo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure perto do tesouro escondido. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 11676.992,
           "y": 13123.008,
@@ -5796,7 +5796,7 @@
         {
           "identificador": "velen-descoberta-33-1",
           "titulo": "Armadura de mestre · Escola do Lobo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Examine o baú dentro do poço. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 3404.992,
           "y": 14035.968,
@@ -5814,7 +5814,7 @@
         {
           "identificador": "velen-descoberta-34-1",
           "titulo": "Espada de aço de mestre · Escola do Lobo",
-          "texto": "Procure o diagrama ou equipamento indicado neste ponto. Examine os recipientes com os sentidos de bruxo e confira o inventário ou as receitas de fabricação.",
+          "texto": "Procure no porão do navio afundado e cuide do fôlego ao mergulhar. Examine os recipientes com os sentidos de bruxo e confira a coleta no inventário ou nas receitas.",
           "camada": "colecionaveis",
           "x": 1571.008,
           "y": 13388.992,
@@ -5832,7 +5832,7 @@
         {
           "identificador": "velen-comerciante-1-1",
           "titulo": "Livreiro · 1",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Compra e vende livros. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6582.976,
           "y": 3025.0239999999994,
@@ -5850,7 +5850,7 @@
         {
           "identificador": "velen-comerciante-2-1",
           "titulo": "Livreiro · 2",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Compra e vende livros. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6580.992,
           "y": 2969.9840000000004,
@@ -5868,7 +5868,7 @@
         {
           "identificador": "velen-comerciante-3-1",
           "titulo": "Comerciante · 3",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende materiais de alquimia, comida e bebida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6372.032,
           "y": 3257.0239999999994,
@@ -5886,7 +5886,7 @@
         {
           "identificador": "velen-comerciante-4-1",
           "titulo": "Banqueiro · 4",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Permite trocar moedas estrangeiras e solicitar um empréstimo. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6462.016,
           "y": 3112,
@@ -5904,7 +5904,7 @@
         {
           "identificador": "velen-comerciante-5-1",
           "titulo": "Vendedor de roupas · 5",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende roupas e máscaras. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 7252.992,
           "y": 3678.9760000000006,
@@ -5922,7 +5922,7 @@
         {
           "identificador": "velen-comerciante-6-1",
           "titulo": "Comerciante · 6",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende materiais de fabricação, armas e alforjes zerrikanianos. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6494.976,
           "y": 3654.9760000000006,
@@ -5940,7 +5940,7 @@
         {
           "identificador": "velen-comerciante-7-1",
           "titulo": "Comerciante · 7",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende materiais de alquimia, objetos relacionados à mansão de Aeramas e Poção de Restituição. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6670.016,
           "y": 2558.9760000000006,
@@ -5958,7 +5958,7 @@
         {
           "identificador": "velen-comerciante-8-1",
           "titulo": "Comerciante · 8",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende materiais de alquimia, comida e bebida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6150.976,
           "y": 2828.992,
@@ -5976,7 +5976,7 @@
         {
           "identificador": "velen-comerciante-9-1",
           "titulo": "Peixeiro · 9",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende peixes. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6052.032,
           "y": 2993.0239999999994,
@@ -5994,7 +5994,7 @@
         {
           "identificador": "velen-comerciante-10-1",
           "titulo": "Comerciante · 10",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende garrafas vazias. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 5910.016,
           "y": 2611.008,
@@ -6012,7 +6012,7 @@
         {
           "identificador": "velen-comerciante-11-1",
           "titulo": "Comerciante · 11",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende pedras rúnicas e materiais de alquimia. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 5956.032,
           "y": 2699.9680000000008,
@@ -6030,7 +6030,7 @@
         {
           "identificador": "velen-comerciante-12-1",
           "titulo": "Comerciante · 12",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Consulte o estoque disponível; a fonte não destaca produtos específicos. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 7254.016,
           "y": 2907.008,
@@ -6048,7 +6048,7 @@
         {
           "identificador": "velen-comerciante-13-1",
           "titulo": "Comerciante · 13",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende pó de gemas para fabricação, armas, comida e bebida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6979.008,
           "y": 3296,
@@ -6066,7 +6066,7 @@
         {
           "identificador": "velen-comerciante-14-1",
           "titulo": "Agiota · 14",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Consulte o estoque disponível; a fonte não destaca produtos específicos. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 7316.032,
           "y": 2846.9760000000006,
@@ -6084,7 +6084,7 @@
         {
           "identificador": "velen-comerciante-15-1",
           "titulo": "Comerciante · 15",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende materiais de fabricação. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 7102.016,
           "y": 2780.992,
@@ -6102,7 +6102,7 @@
         {
           "identificador": "velen-comerciante-16-1",
           "titulo": "Comerciante · 16",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende comida e bebida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6291.008,
           "y": 3531.008,
@@ -6120,7 +6120,7 @@
         {
           "identificador": "velen-comerciante-17-1",
           "titulo": "Comerciante · 17",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende pedras rúnicas, materiais de alquimia e comida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 10484.992,
           "y": 1580.9920000000002,
@@ -6156,7 +6156,7 @@
         {
           "identificador": "velen-comerciante-19-1",
           "titulo": "Comerciante itinerante · 19",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Mercador itinerante entre o Moinho de Lucian e o Portão do Porto. Vende runas, materiais de alquimia e comida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 5681.984,
           "y": 4865.984,
@@ -6174,7 +6174,7 @@
         {
           "identificador": "velen-comerciante-20-1",
           "titulo": "Comerciante · 20",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende materiais de fabricação, comida e armas. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 5308.032,
           "y": 4438.016,
@@ -6192,7 +6192,7 @@
         {
           "identificador": "velen-comerciante-21-1",
           "titulo": "Comerciante · 21",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende armaduras e materiais de fabricação. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 5822.016,
           "y": 5641.984,
@@ -6210,7 +6210,7 @@
         {
           "identificador": "velen-comerciante-22-1",
           "titulo": "Comerciante",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende pedras rúnicas, materiais de alquimia e comida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 7649.024,
           "y": 4915.968000000001,
@@ -6228,7 +6228,7 @@
         {
           "identificador": "velen-comerciante-23-1",
           "titulo": "Comerciante · 23",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende tinta para missão, peles e bebidas. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 10529.024,
           "y": 6198.976000000001,
@@ -6246,7 +6246,7 @@
         {
           "identificador": "velen-comerciante-24-1",
           "titulo": "Comerciante",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende pedras rúnicas, materiais de alquimia e comida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 9563.008,
           "y": 6955.968000000001,
@@ -6264,7 +6264,7 @@
         {
           "identificador": "velen-comerciante-25-1",
           "titulo": "Comerciante · 25",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
+          "texto": "Vende materiais de alquimia e comida. Confira a disponibilidade na sua partida. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
           "camada": "servicos",
           "x": 7372.032,
           "y": 6670.016,
@@ -6282,7 +6282,7 @@
         {
           "identificador": "velen-comerciante-26-1",
           "titulo": "Comerciante · 26",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. O comerciante aparece depois de libertar o local abandonado.",
+          "texto": "Vende armas e materiais de fabricação. Confira a disponibilidade na sua partida. O comerciante aparece depois de libertar o local abandonado.",
           "camada": "servicos",
           "x": 11473.024,
           "y": 8502.016,
@@ -6300,7 +6300,7 @@
         {
           "identificador": "velen-comerciante-27-1",
           "titulo": "Comerciante · 27",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. O comerciante aparece depois de libertar o local abandonado.",
+          "texto": "Vende pedras rúnicas, materiais de alquimia e comida. Confira a disponibilidade na sua partida. O comerciante aparece depois de libertar o local abandonado.",
           "camada": "servicos",
           "x": 10289.984,
           "y": 7590.016,
@@ -6318,7 +6318,7 @@
         {
           "identificador": "velen-comerciante-28-1",
           "titulo": "Comerciante · 28",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Consulte o estoque disponível; a fonte não destaca produtos específicos. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 3513.984,
           "y": 9505.984,
@@ -6336,7 +6336,7 @@
         {
           "identificador": "velen-comerciante-29-1",
           "titulo": "Comerciante · 29",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. A fonte também registra cartas de Gwent à venda; confira o estoque e o checklist.",
+          "texto": "Vende cartas de Gwent e bebidas. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 4870.016,
           "y": 9884.992,
@@ -6354,7 +6354,7 @@
         {
           "identificador": "velen-comerciante-30-1",
           "titulo": "Comerciante · 30",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. A fonte também registra cartas de Gwent à venda; confira o estoque e o checklist.",
+          "texto": "Vende cartas de Gwent e joias usadas como materiais de fabricação. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 2649.984,
           "y": 11148.992,
@@ -6372,7 +6372,7 @@
         {
           "identificador": "velen-comerciante-31-1",
           "titulo": "Keira Metz · loja · 31",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende materiais, fórmulas de alquimia e Poção de Restituição. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 3065.984,
           "y": 10617.024000000001,
@@ -6390,7 +6390,7 @@
         {
           "identificador": "velen-comerciante-32-1",
           "titulo": "Intendente · 32",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. A fonte também registra cartas de Gwent à venda; confira o estoque e o checklist.",
+          "texto": "Vende cartas de Gwent, comida e bebida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 4920,
           "y": 9726.016,
@@ -6408,7 +6408,7 @@
         {
           "identificador": "velen-comerciante-33-1",
           "titulo": "Anselm · comerciante · 33",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
+          "texto": "Vende antolhos para corridas. Confira a disponibilidade na sua partida. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
           "camada": "servicos",
           "x": 4886.016,
           "y": 9950.016,
@@ -6426,7 +6426,7 @@
         {
           "identificador": "velen-comerciante-34-1",
           "titulo": "Comerciante · 34",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende bebidas e alforjes. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 4684.032,
           "y": 11867.968,
@@ -6444,7 +6444,7 @@
         {
           "identificador": "velen-comerciante-35-1",
           "titulo": "Comerciante · 35",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo. A fonte também registra cartas de Gwent à venda; confira o estoque e o checklist.",
+          "texto": "Vende cartas de Gwent e bebidas. Confira a disponibilidade na sua partida. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
           "camada": "servicos",
           "x": 4475.008,
           "y": 11022.975999999999,
@@ -6462,7 +6462,7 @@
         {
           "identificador": "velen-comerciante-36-1",
           "titulo": "Comerciante · 36",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende pedras rúnicas e materiais de alquimia. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 5609.024,
           "y": 11038.016,
@@ -6480,7 +6480,7 @@
         {
           "identificador": "velen-comerciante-37-1",
           "titulo": "Comerciante · 37",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende armaduras e materiais de fabricação. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 1862.976,
           "y": 10486.016,
@@ -6498,7 +6498,7 @@
         {
           "identificador": "velen-comerciante-38-1",
           "titulo": "Comerciante · 38",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende armaduras e materiais de fabricação. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 1684.032,
           "y": 11468.992,
@@ -6516,7 +6516,7 @@
         {
           "identificador": "velen-comerciante-39-1",
           "titulo": "Comerciante · 39",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. O comerciante aparece depois de libertar o local abandonado.",
+          "texto": "Vende pedras rúnicas, materiais de alquimia e comida. Confira a disponibilidade na sua partida. O comerciante aparece depois de libertar o local abandonado.",
           "camada": "servicos",
           "x": 2990.976,
           "y": 14441.024,
@@ -6534,7 +6534,7 @@
         {
           "identificador": "velen-comerciante-40-1",
           "titulo": "Comerciante · 40",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
+          "texto": "Vende materiais de alquimia e comida. Confira a disponibilidade na sua partida. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
           "camada": "servicos",
           "x": 8356.992,
           "y": 9947.008,
@@ -6552,7 +6552,7 @@
         {
           "identificador": "velen-comerciante-41-1",
           "titulo": "Comerciante · 41",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. A fonte também registra cartas de Gwent à venda; confira o estoque e o checklist.",
+          "texto": "Vende cartas de Gwent e materiais de fabricação. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 7078.016,
           "y": 9993.984,
@@ -6570,7 +6570,7 @@
         {
           "identificador": "velen-comerciante-42-1",
           "titulo": "Comerciante · 42",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende pedras rúnicas, materiais de alquimia e comida. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 6993.984,
           "y": 10048,
@@ -6588,7 +6588,7 @@
         {
           "identificador": "velen-comerciante-43-1",
           "titulo": "Intendente · 43",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Consulte o estoque disponível; a fonte não destaca produtos específicos. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 13110.976,
           "y": 14243.008,
@@ -6606,7 +6606,7 @@
         {
           "identificador": "velen-comerciante-44-1",
           "titulo": "Comerciante · 44",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar. Este personagem pode deixar o local com o avanço da história; resolva suas compras e partidas antes de prosseguir.",
+          "texto": "Vende bebidas e pode deixar o local depois do avanço da história do Barão. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 9417.024,
           "y": 11387.008,
@@ -6624,7 +6624,7 @@
         {
           "identificador": "velen-comerciante-45-1",
           "titulo": "Comerciante · 45",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende pedras rúnicas e materiais de alquimia. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 13088,
           "y": 13686.016,
@@ -6642,7 +6642,7 @@
         {
           "identificador": "velen-comerciante-46-1",
           "titulo": "Comerciante · 46",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende armaduras e materiais de fabricação. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 13206.016,
           "y": 13641.984,
@@ -6660,7 +6660,7 @@
         {
           "identificador": "velen-comerciante-47-1",
           "titulo": "Comerciante · 47",
-          "texto": "Converse com o comerciante e confira seu estoque antes de continuar.",
+          "texto": "Vende armas e materiais de fabricação. Confira a disponibilidade na sua partida.",
           "camada": "servicos",
           "x": 13230.976,
           "y": 13563.968,

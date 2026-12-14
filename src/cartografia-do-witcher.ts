@@ -1,7 +1,9 @@
 import dados from '../conteudo/mapa-pomar-branco.json' with { type: 'json' };
+import dadosDeVelen from '../conteudo/mapa-velen-novigrad.json' with { type: 'json' };
 
 export type IconeDoMapa = { endereco: string; largura: number; altura: number };
 export type CartografiaDoMapa = {
+  projecao?: 'mercator' | 'plana';
   tiles: string;
   limiteSul: number;
   limiteOeste: number;
@@ -9,6 +11,7 @@ export type CartografiaDoMapa = {
   limiteLeste: number;
   zoomMinimo: number;
   zoomMaximo: number;
+  zoomMaximoDeVisualizacao?: number;
   coordenadas: ReadonlyMap<string, readonly [number, number]>;
   icones: ReadonlyMap<string, IconeDoMapa>;
 };
@@ -17,12 +20,14 @@ export const revisaoDasImagensDoMapa = 'df7fa74609df7587afc324e569d2574cf5b4f1ec
 const raizDosIcones = `https://raw.githubusercontent.com/witcher3map/witcher3map/${dados.fonte.revisao}/assets/images/icons/`;
 const tamanhos: Readonly<Record<string, readonly [string, number, number]>> = {
   abandoned: ['abandoned', 30, 30], armourer: ['armourer', 24, 34], armourerstable: ['armourerstable', 30, 27],
+  alchemy: ['alchemy', 20, 28], barber: ['barber', 30, 30], brothel: ['brothel', 28, 26],
   banditcamp: ['banditcamp', 29, 30], blacksmith: ['blacksmith', 27, 30], entrance: ['entrance', 28, 27],
   grindstone: ['grindstone', 30, 26], guarded: ['guarded', 23, 34], gwent: ['gwent', 24, 30],
   herbalist: ['herbalist', 25, 28], hidden: ['hidden', 23, 34], innkeep: ['tavern', 26, 30],
   monsternest: ['monsternest', 23, 30], notice: ['notice', 23, 28], pop: ['pop', 27, 30],
   poi: ['poi', 28, 28], shopkeeper: ['merchant', 21, 30], signpost: ['fasttravel', 27, 34],
   smugglers: ['smugglers', 28, 30], spoils: ['spoils', 25, 28],
+  harbor: ['harbor', 27, 30], monsterden: ['monsterden', 30, 27], pid: ['pid', 24, 34],
 };
 
 // As coordenadas originais evitam arredondamentos e preservam os IDs de progresso já publicados.
@@ -38,6 +43,25 @@ export const cartografiaDePomarBranco: CartografiaDoMapa = {
     return [ponto.identificador, { endereco: `${raizDosIcones}${arquivo}.png`, largura, altura }];
   })),
 };
+
+const pontosDeVelen = dadosDeVelen.regioes[0].marcadores;
+export const cartografiaDeVelenNovigrad: CartografiaDoMapa = {
+  projecao: 'plana',
+  tiles: `https://raw.githubusercontent.com/witcher3map/witcher3map-maps/${revisaoDasImagensDoMapa}/velen/{z}/{x}/{y}.png`,
+  limiteSul: 0, limiteOeste: 0, limiteNorte: 256, limiteLeste: 224,
+  zoomMinimo: 2, zoomMaximo: 6, zoomMaximoDeVisualizacao: 6,
+  coordenadas: new Map(pontosDeVelen.map((ponto) => [ponto.identificador, ponto.coordenada_original as [number, number]])),
+  icones: new Map(pontosDeVelen.map((ponto) => {
+    const tipo = ponto.referencia_original.split('[')[0];
+    const [arquivo, largura, altura] = tamanhos[tipo];
+    return [ponto.identificador, { endereco: `${raizDosIcones}${arquivo}.png`, largura, altura }];
+  })),
+};
+
+export const cartografiasDoWitcher: ReadonlyMap<string, CartografiaDoMapa> = new Map([
+  ['pomar-branco', cartografiaDePomarBranco],
+  ['velen-novigrad', cartografiaDeVelenNovigrad],
+]);
 
 // Coordenada de imagem no nível 4: o equador é o topo da região, não o topo do mundo Mercator.
 export function posicaoDoPontoNoTerreno(latitude: number, longitude: number, zoom: number) {

@@ -56,6 +56,7 @@ export type MarcadorDeMapa = {
   identificador: string;
   titulo: string;
   texto: string;
+  termos_busca?: string;
   camada: string;
   x: number;
   y: number;

@@ -24,7 +24,7 @@ import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a-steam';
-import { alvoDoPassoDoMapa, marcadorDoPassoDoWitcher } from './mapa-do-witcher';
+import { alvoDoPassoDoMapa, marcadorDoPassoDoWitcher, marcadoresDaListaDoWitcher } from './mapa-do-witcher';
 
 const tituloDoGuia = 'titulo-guia-publicado';
 const idDaColecaoDeGwent = 'guia-lista-colecao-de-cartas';
@@ -265,6 +265,10 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                       lista.identificador === 'contratos-base' ? 6 : lista.identificador.includes('neutras') ? 3 : 2) }, origem)}>
                     Ver locais em Pomar Branco no mapa
                   </a>}
+                {marcadoresDaListaDoWitcher(lista.identificador).map((ponto) => <a className="ligacao-inicio" key={ponto.identificador}
+                  href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa', marcador: ponto.identificador }, origem)}>
+                  Ver {ponto.titulo} no mapa de Velen e Novigrad
+                </a>)}
                 {vinculos(guia.conquistas.filter((conquista) => conquista.listas.includes(lista.identificador))
                   .map(({ identificador }) => identificador), 'conquista')}
               </div>
@@ -395,7 +399,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               <ol className="passos-do-capitulo">
                 {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, video }, indice) => (
                   <PassoDoGuia key={titulo} titulo={titulo} onde={onde} antes={antes} como={como} conferir={conferir}
-                    id={etapaAberta.identificador === 'pomar-branco' ? alvoDoPassoDoMapa(indice + 1) : undefined}
+                    id={['pomar-branco', 'velen', 'novigrad'].includes(etapaAberta.identificador)
+                      ? alvoDoPassoDoMapa(indice + 1, etapaAberta.identificador) : undefined}
                     video={video && <VideoDoPasso {...video} />}
                     midia={captura ? <CapturaDoPasso captura={capturasDosPassos[captura]} esquema={imagem} />
                       : imagem && <EsquemaDoPasso esquema={imagem} />}>
@@ -410,10 +415,10 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                           </p>
                         )}
                         {cartaoDaConquista(conquista)}
-                        {etapaAberta.identificador === 'pomar-branco' && marcadorDoPassoDoWitcher(indice + 1) &&
+                        {marcadorDoPassoDoWitcher(indice + 1, etapaAberta.identificador) &&
                           <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, {
-                            secao: 'mapa', marcador: marcadorDoPassoDoWitcher(indice + 1),
-                          }, origem)}>Ver este local no mapa de Pomar Branco</a>}
+                            secao: 'mapa', marcador: marcadorDoPassoDoWitcher(indice + 1, etapaAberta.identificador),
+                          }, origem)}>Ver este local no mapa de {etapaAberta.identificador === 'pomar-branco' ? 'Pomar Branco' : 'Velen e Novigrad'}</a>}
                         {(checklist || conquista === 'card-collector' || conquista === 'i-have-a-gwent-problem') && <div className="acoes-do-passo">
                           {checklist && vinculos([checklist], 'lista')}
                           {(conquista === 'card-collector' || conquista === 'i-have-a-gwent-problem') &&
