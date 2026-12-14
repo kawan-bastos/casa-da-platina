@@ -72,10 +72,10 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
     <MapasDoJogo pacote="mapa-incluido-pomar-branco" mapas={mapasDoWitcher} guia={guiasDoWitcher[plataforma]}
       controle={controle} conquistasSteam={semConquistas} abrirAoEntrar focarAoAbrir={false} cartografias={cartografiasDoWitcher} integrado
       informacaoDaRegiao={informacaoDaRegiao} filtrarMarcador={filtrarMarcador}
-      opcoesDaRegiao={(regiao) => regiao.marcadores.some(ePontoDeHeartsOfStone) && <label className="marcacao-guia filtro-de-expansao">
-        <input type="checkbox" checked={mostrarHeartsOfStone} onChange={(evento) => definirMostrarHeartsOfStone(evento.currentTarget.checked)} />
+      opcoesDaRegiao={(regiao) => regiao.marcadores.some(ePontoDeHeartsOfStone) && <button type="button" className="botao-filtro-mapa filtro-de-expansao"
+        aria-pressed={mostrarHeartsOfStone} onClick={() => definirMostrarHeartsOfStone((atual) => !atual)}>
         Mostrar Hearts of Stone
-      </label>}
+      </button>}
       conclusaoIndividual renderizarVinculos={vinculos} marcadorInicial={marcador} />
     <details className="fontes-ficha creditos-do-mapa">
       <summary>Progresso, fontes e licença · mapa da comunidade</summary>

@@ -40,9 +40,15 @@
 .mapa-integrado .camada-mapa:has(input:checked) { border-color: #526876; }
 .mapa-integrado .camada-mapa:has(input:not(:checked)) { opacity: 0.5; }
 .mapa-integrado .todas-as-camadas[aria-pressed='true'] { color: #a1f6f3; background: #0b3038; border-color: #57e9ee; }
+.mapa-integrado .todas-as-camadas { cursor: pointer; }
 .icone-da-categoria { width: 1.2rem; height: 1.35rem; object-fit: contain; pointer-events: none; }
 .mapa-integrado .opcoes-mapa { display: flex; flex: none; align-items: center; gap: 0.75rem; padding-left: 0.8rem; border-left: 1px solid #536976; }
 .mapa-integrado .opcoes-mapa :is(.filtro-de-concluidos, .filtro-de-expansao) { margin: 0; font-size: 0.8rem; white-space: nowrap; }
+.mapa-integrado .opcoes-mapa .botao-filtro-mapa { display: inline-flex; align-items: center; justify-content: center; min-height: 2rem; padding: 0.25rem 0.65rem; border: 1px solid #3d5363; border-radius: 0.4rem; background: #101b24; color: #e6eef3; font-family: inherit; line-height: 1.3; cursor: pointer; }
+.mapa-integrado .opcoes-mapa .botao-filtro-mapa[aria-pressed='true'] { color: #a1f6f3; background: #0b3038; border-color: #57e9ee; }
+.mapa-integrado .opcoes-mapa .botao-filtro-mapa:hover:not(:disabled) { border-color: #8ee6ed; }
+.mapa-integrado :is(.botao-filtro-mapa, .todas-as-camadas):focus-visible { outline: 2px solid var(--ciano-inicio); outline-offset: 2px; }
+.mapa-integrado .opcoes-mapa .botao-filtro-mapa:disabled { opacity: 0.5; cursor: default; }
 .mapa-integrado .navegacao-regiao { position: relative; flex: 1; display: block; min-height: 20rem; }
 .mapa-integrado .navegacao-regiao > div:first-child { height: 100%; }
 .mapa-integrado .regiao-mapa, .mapa-integrado .moldura-mapa { height: 100%; }

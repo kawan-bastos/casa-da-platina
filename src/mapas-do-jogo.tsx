@@ -133,6 +133,18 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
     });
   }
 
+  function alternarTodasAsCamadas(identificadores: readonly string[]) {
+    definirCamadasOcultas((atuais) => {
+      const novas = new Set(atuais);
+      const todasAtivas = identificadores.every((identificador) => !atuais.has(identificador));
+      for (const identificador of identificadores) {
+        if (todasAtivas) novas.add(identificador);
+        else novas.delete(identificador);
+      }
+      return novas;
+    });
+  }
+
   const seletorDeRegiao = <label className="campo seletor-regiao-mapa">
     <span className={integrado ? 'rotulo-acessivel' : undefined}>Região</span>
     <select value={regiao.identificador} onChange={(evento) => definirRegiao(evento.currentTarget.value)}>
@@ -145,11 +157,14 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
           <SeletorDeSpoilers modo={progresso.modo_spoilers} gravando={gravando}
             aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'mapa')} />
         )}
-      {guia && <label className="marcacao-guia filtro-de-concluidos">
+      {guia && (integrado ? <button type="button" className="botao-filtro-mapa filtro-de-concluidos"
+        aria-pressed={ocultarConcluidos} disabled={!progresso} onClick={() => definirOcultarConcluidos((atual) => !atual)}>
+        Ocultar concluídos
+      </button> : <label className="marcacao-guia filtro-de-concluidos">
         <input type="checkbox" checked={ocultarConcluidos} disabled={!progresso}
           onChange={(evento) => definirOcultarConcluidos(evento.currentTarget.checked)} />
         Ocultar concluídos
-      </label>}
+      </label>)}
       {contexto.opcoesDaRegiao?.(regiao)}
     </div>;
   return (
@@ -168,7 +183,7 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
         informacaoDoMapa={contexto.informacaoDaRegiao?.(regiao) ?? contexto.informacaoDoMapa}
         telaCheia={telaCheia} alternarTelaCheia={alternarTelaCheia}
         seletorDeRegiao={seletorDeRegiao} opcoes={integrado ? opcoes : undefined}
-        mostrarTodasAsCamadas={() => definirCamadasOcultas(new Set())}
+        alternarTodasAsCamadas={alternarTodasAsCamadas}
         cores={cores} camadasOcultas={camadasOcultas}
         alternarCamada={alternarCamada} ocultarConcluidos={ocultarConcluidos} />
     </>
@@ -184,7 +199,7 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
   ocultarConcluidos: boolean;
   opcoes?: ReactNode;
   seletorDeRegiao: ReactNode;
-  mostrarTodasAsCamadas: () => void;
+  alternarTodasAsCamadas: (identificadores: readonly string[]) => void;
   telaCheia: boolean;
   alternarTelaCheia: () => void;
 };
@@ -192,7 +207,7 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
 function NavegacaoDaRegiao({
   pacote, mapa, regiao, guia, controle, conquistasSteam, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
   imagemIncluida, cartografia, integrado, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
-  opcoes, seletorDeRegiao, mostrarTodasAsCamadas, informacaoDoMapa, telaCheia, alternarTelaCheia, filtrarMarcador,
+  opcoes, seletorDeRegiao, alternarTodasAsCamadas, informacaoDoMapa, telaCheia, alternarTelaCheia, filtrarMarcador,
 }: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
   const [selecionado, definirSelecionado] = useState<string | null>(marcadorInicial ?? null);
@@ -237,6 +252,7 @@ function NavegacaoDaRegiao({
   const detalhe = resultados.find(({ identificador }) => identificador === selecionado);
   const fimDoResumo = integrado && detalhe && detalhe.camada !== 'locais-de-poder' && detalhe.texto.length > 300 ? detalhe.texto.indexOf('. ') + 1 : 0;
   const camadasDisponiveis = mapa.camadas.filter(({ identificador }) => camadasDaRegiao.has(identificador));
+  const todasAsCamadasAtivas = camadasDisponiveis.every(({ identificador }) => !camadasOcultas.has(identificador));
   if (integrado) camadasDisponiveis.sort((a, b) => {
     const prioridade = (id: string) => ordemDasCategorias.indexOf(id) < 0 ? ordemDasCategorias.length : ordemDasCategorias.indexOf(id);
     return prioridade(a.identificador) - prioridade(b.identificador);
@@ -287,8 +303,13 @@ function NavegacaoDaRegiao({
             if (ignorarClique.current) { evento.preventDefault(); evento.stopPropagation(); ignorarClique.current = false; }
           }}>
           <legend>{integrado ? 'Categorias' : 'Camadas'}</legend>
-          {integrado && <button className="camada-mapa todas-as-camadas" type="button" aria-pressed={camadasOcultas.size === 0}
-            onClick={() => { mostrarTodasAsCamadas(); definirSelecionado(null); }}><Icone nome="resumo" /> Todos</button>}
+          {integrado && <button className="camada-mapa todas-as-camadas" type="button" aria-pressed={todasAsCamadasAtivas}
+            title={todasAsCamadasAtivas ? 'Ocultar todas as categorias' : 'Mostrar todas as categorias'}
+            onClick={() => {
+              alternarTodasAsCamadas(camadasDisponiveis.map(({ identificador }) => identificador));
+              definirLimite(tamanhoDaPagina);
+              definirSelecionado(null);
+            }}><Icone nome="resumo" /> Todos</button>}
           {camadasDisponiveis.map((camada) => (
             <label className="camada-mapa" key={camada.identificador}>
               <input type="checkbox" checked={!camadasOcultas.has(camada.identificador)} onChange={() => {
