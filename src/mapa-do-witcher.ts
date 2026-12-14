@@ -6,6 +6,7 @@ import { descricaoDoLocalDoWitcher } from './textos-do-mapa-witcher.ts';
 
 export const fonteDoMapaDoWitcher = dados.fonte;
 export const fonteDoMapaDeVelen = dadosDeVelen.fonte;
+export type VinculoDoMapaDoWitcher = { capitulo: string; passo: number; listas: string[]; itens?: string[]; rotulo?: string };
 export const mapasDoWitcher: Mapa[] = [{ ...dados, titulo: 'The Witcher 3',
   camadas: [...new Map([...dados.camadas, ...dadosDeVelen.camadas].map((camada) => [camada.identificador, camada])).values()],
   regioes: [...dados.regioes.map((regiao) => ({
@@ -44,7 +45,7 @@ export function marcadorDoPassoDoWitcher(passo: number, capitulo = 'pomar-branco
   return marcadores.find((marcador) => passoDoMarcadorDoWitcher(marcador.camada, marcador.titulo) === passo)?.identificador;
 }
 
-export function vinculoDoMarcadorDoWitcher(ponto: { identificador: string; camada: string; titulo: string }) {
+export function vinculoDoMarcadorDoWitcher(ponto: { identificador: string; camada: string; titulo: string }): VinculoDoMapaDoWitcher | undefined {
   if (ponto.identificador.startsWith('pomar-')) {
     const passo = passoDoMarcadorDoWitcher(ponto.camada, ponto.titulo);
     return passo ? { capitulo: 'pomar-branco', passo, listas: [] as string[] } : undefined;
@@ -54,4 +55,12 @@ export function vinculoDoMarcadorDoWitcher(ponto: { identificador: string; camad
 
 export function marcadoresDaListaDoWitcher(lista: string) {
   return dadosDeVelen.regioes[0].marcadores.filter((ponto) => ponto.guia?.listas.includes(lista));
+}
+
+export function marcadoresDoItemDoWitcher(item: string) {
+  return dadosDeVelen.regioes[0].marcadores.filter((ponto) => ponto.guia?.itens?.includes(item));
+}
+
+export function marcadoresDoPassoDoWitcher(passo: number, capitulo: string) {
+  return dadosDeVelen.regioes[0].marcadores.filter((ponto) => ponto.guia?.capitulo === capitulo && ponto.guia.passo === passo);
 }

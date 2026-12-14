@@ -46,10 +46,11 @@ function DetalheComSpoiler({ texto }: { texto: string | null }) {
   return <p className="detalhe-com-spoiler"><strong>Spoiler</strong>{texto}</p>;
 }
 
-export function ListasDeVerificacao({ listas, controles, idDoItem }: {
+export function ListasDeVerificacao({ listas, controles, idDoItem, renderizarComplementoDoItem }: {
   listas: ListaDeVerificacao[];
   controles: Pick<ControlesDoRoteiro, 'itens' | 'gravando' | 'aoSalvar' | 'textoDoSpoiler'>;
   idDoItem?: (identificador: string) => string;
+  renderizarComplementoDoItem?: (item: ListaDeVerificacao['itens'][number]) => ReactNode;
 }) {
   return (
     <div className="listas-do-guia">
@@ -70,6 +71,7 @@ export function ListasDeVerificacao({ listas, controles, idDoItem }: {
                 {item.texto}
               </label>
               <DetalheComSpoiler texto={controles.textoDoSpoiler(item.spoiler)} />
+              {renderizarComplementoDoItem?.(item)}
             </div>
           ))}
         </fieldset>

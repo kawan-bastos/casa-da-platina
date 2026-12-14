@@ -36,15 +36,17 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
   const marcados = controle.estado.estado === 'pronto' ? new Set(controle.estado.progresso.itens_concluidos) : null;
   function vinculos(ponto: MarcadorVisivel) {
     const vinculo = vinculoDoMarcadorDoWitcher(ponto);
-    const itens = ponto.identificador.startsWith('pomar-') ? guiasDoWitcher[plataforma].listas.flatMap(({ itens }) => itens).filter(({ texto }) =>
+    const itens = guiasDoWitcher[plataforma].listas.flatMap(({ itens }) => itens).filter(({ identificador, texto }) =>
+      vinculo?.itens?.includes(identificador) || (ponto.identificador.startsWith('pomar-') && (
       ponto.titulo.startsWith('Aldert') ? texto.startsWith('Zoltan Chivay ·')
         : ponto.titulo.startsWith('Elsa') || ponto.titulo.startsWith('Bram') ? texto.includes('Comprar de Elsa,')
-          : ponto.camada === 'contratos' ? texto.startsWith('Demônio do Poço ·') : false) : [];
-    const listas = guiasDoWitcher[plataforma].listas.filter(({ identificador }) => vinculo?.listas.includes(identificador));
+          : ponto.camada === 'contratos' ? texto.startsWith('Demônio do Poço ·') : false)));
+    const listas = guiasDoWitcher[plataforma].listas.filter(({ identificador, itens: entradas }) => vinculo?.listas.includes(identificador)
+      && !entradas.some(({ identificador: item }) => itens.some((entrada) => entrada.identificador === item)));
     return <nav className="vinculos-guia-publicado" aria-label="Guia e fontes deste ponto">
       {vinculo && <a href={caminhoDaFicha(guiaPublicado.jogo, {
         secao: 'guia', parte: 'roteiro', alvo: alvoDoPassoDoMapa(vinculo.passo, vinculo.capitulo),
-      }, origem)}>Ver no guia</a>}
+      }, origem)}>{vinculo.rotulo ?? 'Ver no guia'}</a>}
       {itens.map((item) => <a key={item.identificador} href={caminhoDaFicha(guiaPublicado.jogo, {
         secao: 'guia', parte: 'checklist', alvo: `guia-lista-item-${item.identificador}`,
       }, origem)}>{item.texto.split(' · ')[0]} · checklist</a>)}
@@ -66,8 +68,12 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
       <p>Terreno e ícones são carregados dos repositórios Witcher 3 Map e exigem internet. Os marcadores e seu progresso ficam no aplicativo.</p>
       <p>Dados de {fonteDoMapaDoWitcher.autoria}, adaptados do Witcher 3 Map: seleção, adaptação de coordenadas,
         descrições em português e vínculos editoriais. Dados adaptados sob CC BY-NC-SA 4.0, com uso não comercial e compartilhamento pela mesma licença.</p>
+      <p>Missões e contratos complementados pela continuação de BaHTsIzBEdEvi (root-BB), msinger, Gerignak e colaboradores,
+        preservando a autoria original e a mesma licença dos dados. Nomes conferidos nos arquivos de idioma da CD PROJEKT RED, build Steam 26940956.</p>
       <a href={fonteDoMapaDoWitcher.endereco} target="_blank" rel="noopener noreferrer">Pomar Branco · conjunto original e revisão</a>
       <a href={fonteDoMapaDeVelen.endereco} target="_blank" rel="noopener noreferrer">Velen e Novigrad · conjunto original e revisão</a>
+      <a href="https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-velen.js"
+        target="_blank" rel="noopener noreferrer">Missões e contratos · continuação comunitária e revisão</a>
       <a href="/licencas/mapa-pomar-branco.txt" target="_blank" rel="noopener noreferrer">Pomar Branco · créditos e licença</a>
       <a href="/licencas/mapa-velen-novigrad.txt" target="_blank" rel="noopener noreferrer">Velen e Novigrad · créditos e licença</a>
       <a href="https://github.com/witcher3map/witcher3map-maps/blob/df7fa74609df7587afc324e569d2574cf5b4f1ec/README.md"
@@ -77,7 +83,8 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
         a redistribuição offline desses recursos permanece sem autorização comprovada.
         Pontos e serviços foram conferidos em fontes; esta entrega não afirma uma verificação presencial de todos os locais no jogo.
         Velen e Novigrad incluem Oxenfurt no mesmo terreno; esta etapa usa o conjunto base da fonte.
-        Os nomes em português são adaptações editoriais e também podem ser pesquisados pelo nome original.
+        Os nomes das placas, dos equipamentos e das missões foram conferidos nos arquivos de idioma do jogo em português do Brasil.
+        Os textos de orientação são editoriais; os nomes originais e as grafias anteriores continuam pesquisáveis.
         Outras regiões e os pontos exclusivos de Hearts of Stone ficam para etapas futuras.</p>
       <p>Projeto de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED. The Witcher e suas marcas pertencem aos respectivos titulares.</p>
     </details>
