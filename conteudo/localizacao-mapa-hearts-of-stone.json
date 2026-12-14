@@ -1,0 +1,249 @@
+{
+  "fonte": {
+    "titular": "CD PROJEKT RED",
+    "arquivos": [
+      "content/content0/en.w3strings",
+      "content/content0/br.w3strings"
+    ],
+    "build_steam": "26940956",
+    "consulta": "2026-12-14",
+    "criterio": "Nomes selecionados por correspondência do mesmo ID en/br. Três rótulos editoriais são explicitamente diferenciados dos nomes conferidos; sem diálogos ou arquivos do jogo."
+  },
+  "textos": {
+    "mainquest.sesame.label": {
+      "texto": "Abre-te sésamo!",
+      "original": "Open Sesame!",
+      "identificador_texto": 1104514
+    },
+    "v:banditcamp.fallen.label": {
+      "texto": "Acampamento dos cavaleiros caídos",
+      "original": "Fallen Knights",
+      "adaptacao_editorial": true
+    },
+    "v:blacksmith.rune.label": {
+      "texto": "Encantador de Runas",
+      "original": "Runewright",
+      "identificador_texto": 1135584
+    },
+    "v:blacksmith.dulla.label": {
+      "texto": "Dulla kh'Amanni",
+      "original": "Dulla kh'Amanni",
+      "adaptacao_editorial": true
+    },
+    "sidequest.en_s.label": {
+      "texto": "Encantamentos: Custos de início",
+      "original": "Enchanting: Start-up Costs",
+      "identificador_texto": 1131840
+    },
+    "treasurehunt.shores.label": {
+      "texto": "Das margens distantes de Ofier",
+      "original": "From Ofier's Distant Shores",
+      "identificador_texto": 1135736
+    },
+    "mainquest.evil.label": {
+      "texto": "Primeiros toques delicados do Mal",
+      "original": "Evil's Soft First Touches",
+      "identificador_texto": 1133983
+    },
+    "mainquest.deadman.label": {
+      "texto": "Festa bem morta",
+      "original": "Dead Man's Party",
+      "identificador_texto": 1097419
+    },
+    "sidequest.rose.label": {
+      "texto": "Uma rosa em campo vermelho",
+      "original": "Rose on a Red Field",
+      "identificador_texto": 1127650
+    },
+    "sidequest.trace.label": {
+      "texto": "Sem rastros",
+      "original": "Without a Trace",
+      "identificador_texto": 1127948
+    },
+    "v:gwent.shani.label": {
+      "texto": "Shani",
+      "original": "Shani",
+      "identificador_texto": 1104501
+    },
+    "v:gwent.olgierd.label": {
+      "texto": "Olgierd von Everec",
+      "original": "Olgierd von Everec",
+      "identificador_texto": 1121152
+    },
+    "mainquest.marriage.label": {
+      "texto": "Cenas de um casamento",
+      "original": "Scenes From a Marriage",
+      "identificador_texto": 1106717
+    },
+    "v:poi.hat.label": {
+      "texto": "Chapéu do engolidor de fogo",
+      "original": "Fire Swallower's Hat",
+      "adaptacao_editorial": true
+    },
+    "v:poi.sketchbook.label": {
+      "texto": "Bloco de desenho de Iris",
+      "original": "Iris' Sketchbook",
+      "identificador_texto": 1134811
+    },
+    "v:poi.portrait.label": {
+      "texto": "Retrato de Iris e Olgierd",
+      "original": "Portrait of Iris and Olgierd",
+      "identificador_texto": 1134819
+    },
+    "v:poi.brush.label": {
+      "texto": "Escova ornamentada",
+      "original": "Ornamented Brush",
+      "identificador_texto": 1134817
+    },
+    "card.label": {
+      "texto": "Carta de gwent",
+      "original": "Gwent Card",
+      "identificador_texto": 1046773
+    },
+    "card.neutral.cow.label": {
+      "texto": "Vaca",
+      "original": "Cow",
+      "identificador_texto": 1134845
+    },
+    "sidequest.avid.label": {
+      "texto": "Colecionador ávido",
+      "original": "Avid Collector",
+      "identificador_texto": 1125335
+    },
+    "sidequest.midnight.label": {
+      "texto": "Uma clara meia-noite",
+      "original": "A Midnight Clear",
+      "identificador_texto": 1107524
+    },
+    "sidequest.taxman.label": {
+      "texto": "A vinda do cobrador de impostos",
+      "original": "The Taxman Cometh",
+      "identificador_texto": 1123181
+    },
+    "sidequest.rc_western.label": {
+      "texto": "Corridas: Veloz como os ventos do Oeste",
+      "original": "Races: Swift as the Western Winds",
+      "identificador_texto": 1134832
+    },
+    "sidequest.en_q.label": {
+      "texto": "Encantamentos: Qualidade tem seu preço",
+      "original": "Enchanting: Quality Has Its Price",
+      "identificador_texto": 1130863
+    },
+    "v:signpost.arns.label": {
+      "texto": "Ruínas do Castelo Arnskrone",
+      "original": "Arnskrone Castle Ruins",
+      "identificador_texto": 1136493
+    },
+    "v:signpost.bowdon.label": {
+      "texto": "Arqueada",
+      "original": "Bowdon",
+      "identificador_texto": 1136499
+    },
+    "v:signpost.brun.label": {
+      "texto": "Brunwich",
+      "original": "Brunwich",
+      "identificador_texto": 1136299
+    },
+    "v:signpost.crane.label": {
+      "texto": "Cabo Cegonha",
+      "original": "Crane Cape",
+      "identificador_texto": 1136495
+    },
+    "v:signpost.draken.label": {
+      "texto": "Posto do Bosque do Dragão",
+      "original": "Draken Hollow Outpost",
+      "identificador_texto": 1136633
+    },
+    "v:signpost.erde.label": {
+      "texto": "Erde",
+      "original": "Erde",
+      "identificador_texto": 1136461
+    },
+    "v:signpost.garin.label": {
+      "texto": "Propriedade Garin",
+      "original": "Garin Estate",
+      "identificador_texto": 1136498
+    },
+    "v:signpost.heddel.label": {
+      "texto": "Heddel",
+      "original": "Heddel",
+      "identificador_texto": 1136462
+    },
+    "v:signpost.hunter.label": {
+      "texto": "Cabine de caçador",
+      "original": "Hunter's Cottage",
+      "identificador_texto": 1136465
+    },
+    "v:signpost.kilker.label": {
+      "texto": "Ruínas de Kilkerinn",
+      "original": "Kilkerinn Ruins",
+      "identificador_texto": 1136479
+    },
+    "v:signpost.mill.label": {
+      "texto": "Moinho Superior",
+      "original": "Upper Mill",
+      "identificador_texto": 1136327
+    },
+    "v:signpost.vikk.label": {
+      "texto": "Torre de guarda Vikk",
+      "original": "Vikk Watchtower",
+      "identificador_texto": 1136238
+    },
+    "v:signpost.voneverec.label": {
+      "texto": "Propriedade dos Von Everec",
+      "original": "Von Everec Estate",
+      "identificador_texto": 1136454
+    },
+    "v:signpost.zuetzer.label": {
+      "texto": "Castelo Zuetzer",
+      "original": "Zuetzer Castle",
+      "identificador_texto": 1135654
+    },
+    "mainquest.whatsoever.label": {
+      "texto": "O que quer que um homem plante...",
+      "original": "Whatsoever a Man Soweth",
+      "identificador_texto": 1108644
+    },
+    "treasurehunt.airforce.label": {
+      "texto": "A Força Aérea Real",
+      "original": "The Royal Air Force",
+      "identificador_texto": 1133947
+    },
+    "treasurehunt.surprise.label": {
+      "texto": "Uma herança surpresa",
+      "original": "A Surprise Inheritance",
+      "identificador_texto": 1134729
+    },
+    "treasurehunt.romilly.label": {
+      "texto": "A vida secreta do Conde Romily",
+      "original": "The Secret Life of Count Romilly",
+      "identificador_texto": 1130758
+    },
+    "treasurehunt.cursed.label": {
+      "texto": "A capela amaldiçoada",
+      "original": "The Cursed Chapel",
+      "identificador_texto": 1136507
+    },
+    "treasurehunt.redemption.label": {
+      "texto": "A redenção de Drakenborg",
+      "original": "The Drakenborg Redemption",
+      "identificador_texto": 1113505
+    },
+    "treasurehunt.tinker.label": {
+      "texto": "Jogo de espionagem",
+      "original": "Tinker, Hunter, Soldier, Spy",
+      "identificador_texto": 1134728
+    },
+    "treasurehunt.perfidy.label": {
+      "texto": "Espada, fome e perfídia",
+      "original": "The Sword, Famine and Perfidy",
+      "identificador_texto": 1113928
+    },
+    "treasurehunt.legacy.label": {
+      "texto": "Um legado negro",
+      "original": "A Dark Legacy",
+      "identificador_texto": 1137126
+    }
+  }
+}

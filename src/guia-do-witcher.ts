@@ -61,6 +61,7 @@ const cartasPorCapitulo: Readonly<Partial<Record<string, readonly string[]>>> = 
   ],
   skellige: ['Draug', 'Mysterious Elf', 'Yaevinn', 'Vampire: Katakan', 'Emhyr var Emreis: The White Flame', 'Iorveth'],
   'hos-inicio': ['Cow'],
+  'hos-final': ['Olgierd von Everec', 'Toad'],
 };
 const normalizarChave = (texto: string) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/u, '');

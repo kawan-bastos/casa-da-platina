@@ -4,6 +4,7 @@ import { runInNewContext } from 'node:vm';
 import { categoriasDeVelen, tituloDeVelen, descricaoDeVelen, vinculoDeVelen } from './textos-velen-novigrad.mjs';
 import complemento from '../conteudo/complemento-mapa-velen-novigrad.json' with { type: 'json' };
 import localizacao from '../conteudo/localizacao-do-mapa-witcher.json' with { type: 'json' };
+import dadosDeHeartsOfStone from '../conteudo/mapa-hearts-of-stone.json' with { type: 'json' };
 
 const revisao = '437241a978a13a1ca9114301d9ef887fadf4f260';
 const caminho = 'assets/scripts/custom/mapdata-velen.js';
@@ -54,12 +55,14 @@ for (const [tipo, entradas] of Object.entries(contexto.window.mapdata_velen)) {
 }
 const camadas = [...new Map(Object.values(categoriasDeVelen).map(([identificador, titulo]) => [identificador, { identificador, titulo }])).values()];
 camadas.push({ identificador: 'contratos', titulo: 'Contratos' }, { identificador: 'missoes', titulo: 'Missões' });
+camadas.push(...dadosDeHeartsOfStone.camadas);
 marcadores.push(...complemento.marcadores);
+marcadores.push(...dadosDeHeartsOfStone.marcadores);
 const resultado = {
   fonte: { nome: 'Witcher 3 Map', autoria: 'untamed0, mcarver e colaboradores', revisao, endereco: origem,
     licenca: 'CC BY-NC-SA 4.0', endereco_licenca: 'https://creativecommons.org/licenses/by-nc-sa/4.0/', consulta: '2026-12-14',
-    alteracoes: 'Seleção original preservada e ampliada com missões, contratos e Gwent da continuação comunitária; coordenadas planas originais preservadas, nomes conferidos nos arquivos pt-BR do jogo, descrições e vínculos editoriais. IDs anteriores mantidos; sem pontos exclusivos de Hearts of Stone.' },
-  fontes_complementares: [complemento.fonte, localizacao.fonte],
+    alteracoes: '599 posições anteriores preservadas e ampliadas com os pontos explícitos de Hearts of Stone; coordenadas planas originais, nomes selecionados conferidos nos arquivos pt-BR do jogo, descrições e vínculos editoriais. IDs anteriores mantidos; mods e Blood and Wine fora desta seleção.' },
+  fontes_complementares: [complemento.fonte, localizacao.fonte, dadosDeHeartsOfStone.fonte, dadosDeHeartsOfStone.localizacao],
   identificador: 'velen-novigrad', titulo: 'Velen e Novigrad', camadas,
   regioes: [{ identificador: 'velen-novigrad', titulo: 'Velen e Novigrad', imagem: '', largura: 14336, altura: 16384, marcadores }],
 };

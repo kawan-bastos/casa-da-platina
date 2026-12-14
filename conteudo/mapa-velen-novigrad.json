@@ -7,7 +7,7 @@
     "licenca": "CC BY-NC-SA 4.0",
     "endereco_licenca": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "consulta": "2026-12-14",
-    "alteracoes": "Seleção original preservada e ampliada com missões, contratos e Gwent da continuação comunitária; coordenadas planas originais preservadas, nomes conferidos nos arquivos pt-BR do jogo, descrições e vínculos editoriais. IDs anteriores mantidos; sem pontos exclusivos de Hearts of Stone."
+    "alteracoes": "599 posições anteriores preservadas e ampliadas com os pontos explícitos de Hearts of Stone; coordenadas planas originais, nomes selecionados conferidos nos arquivos pt-BR do jogo, descrições e vínculos editoriais. IDs anteriores mantidos; mods e Blood and Wine fora desta seleção."
   },
   "fontes_complementares": [
     {
@@ -29,6 +29,26 @@
       "build_steam": "26940956",
       "consulta": "2026-12-14",
       "criterio": "Correspondência pelo mesmo ID entre inglês e português do Brasil; seleção de nomes, sem textos narrativos ou arquivos do jogo."
+    },
+    {
+      "nome": "Witcher 3 Map · Hearts of Stone",
+      "autoria": "untamed0, BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores",
+      "revisao": "76f436674a51e2b5a620d09ec82416b6f3ee7ee9",
+      "endereco": "https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-velen.js",
+      "licenca": "CC BY-NC-SA 4.0",
+      "endereco_licenca": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "consulta": "2026-12-14",
+      "alteracoes": "Seleção de posições explícitas de Hearts of Stone por marcador ou ficha de missão; mods e Blood and Wine excluídos. Coordenadas preservadas, textos próprios em português, nomes selecionados conferidos por ID, relações editoriais sem sincronização de conclusão."
+    },
+    {
+      "titular": "CD PROJEKT RED",
+      "arquivos": [
+        "content/content0/en.w3strings",
+        "content/content0/br.w3strings"
+      ],
+      "build_steam": "26940956",
+      "consulta": "2026-12-14",
+      "criterio": "Nomes selecionados por correspondência do mesmo ID en/br. Três rótulos editoriais são explicitamente diferenciados dos nomes conferidos; sem diálogos ou arquivos do jogo."
     }
   ],
   "identificador": "velen-novigrad",
@@ -97,6 +117,10 @@
     {
       "identificador": "missoes",
       "titulo": "Missões"
+    },
+    {
+      "identificador": "barcos",
+      "titulo": "Barcos"
     }
   ],
   "regioes": [
@@ -11988,6 +12012,2331 @@
             "itens": [
               "gwent-velhos-amigos",
               "gwent-lambert"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-abandonado-2-1",
+          "titulo": "Local abandonado · 1",
+          "texto": "Hearts of Stone. Elimine a ameaça e confira o retorno dos moradores antes de concluir este local.",
+          "camada": "locais-abandonados",
+          "x": 12907.968,
+          "y": 1142.0159999999996,
+          "coordenada_original": [
+            238.156,
+            201.687
+          ],
+          "referencia_original": "abandoned[1].coords[0]",
+          "tipo_icone": "abandoned",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-abandonado-12-1",
+          "titulo": "Local abandonado · 2",
+          "texto": "Hearts of Stone. Elimine a ameaça e confira o retorno dos moradores antes de concluir este local.",
+          "camada": "locais-abandonados",
+          "x": 9976,
+          "y": 952,
+          "coordenada_original": [
+            241.125,
+            155.875
+          ],
+          "referencia_original": "abandoned[11].coords[0]",
+          "tipo_icone": "abandoned",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-abandonado-13-1",
+          "titulo": "Local abandonado · 3",
+          "texto": "Hearts of Stone. Elimine a ameaça e confira o retorno dos moradores antes de concluir este local.",
+          "camada": "locais-abandonados",
+          "x": 4475.968,
+          "y": 1040,
+          "coordenada_original": [
+            239.75,
+            69.937
+          ],
+          "referencia_original": "abandoned[12].coords[0]",
+          "tipo_icone": "abandoned",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS bilgehag",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-abandonado-14-1",
+          "titulo": "Local abandonado · 4",
+          "texto": "Hearts of Stone. Elimine a ameaça e confira o retorno dos moradores antes de concluir este local.",
+          "camada": "locais-abandonados",
+          "x": 9184,
+          "y": 368,
+          "coordenada_original": [
+            250.25,
+            143.5
+          ],
+          "referencia_original": "abandoned[13].coords[0]",
+          "tipo_icone": "abandoned",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS wraith",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-abandonado-15-1",
+          "titulo": "Local abandonado · 5",
+          "texto": "Hearts of Stone. Elimine a ameaça e confira o retorno dos moradores antes de concluir este local.",
+          "camada": "locais-abandonados",
+          "x": 13409.984,
+          "y": 4496,
+          "coordenada_original": [
+            185.75,
+            209.531
+          ],
+          "referencia_original": "abandoned[14].coords[0]",
+          "tipo_icone": "abandoned",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS ghoul",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-abandonado-16-1",
+          "titulo": "Local abandonado · 6",
+          "texto": "Hearts of Stone. Elimine a ameaça e confira o retorno dos moradores antes de concluir este local.",
+          "camada": "locais-abandonados",
+          "x": 13545.984,
+          "y": 4993.984,
+          "coordenada_original": [
+            177.969,
+            211.656
+          ],
+          "referencia_original": "abandoned[15].coords[0]",
+          "tipo_icone": "abandoned",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS arachnomorph",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-cavaleiros-28-1",
+          "titulo": "Acampamento dos cavaleiros caídos · 1",
+          "texto": "Hearts of Stone. Derrote os cavaleiros caídos e saqueie o baú do acampamento. Confira as duas ações antes de concluir este ponto; a conquista exige os oito acampamentos e é acompanhada separadamente.",
+          "camada": "acampamentos",
+          "x": 14001.984,
+          "y": 1932.0319999999992,
+          "coordenada_original": [
+            225.812,
+            218.781
+          ],
+          "referencia_original": "banditcamp[27].coords[0]",
+          "tipo_icone": "banditcamp",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Fallen Knights",
+          "termos_busca": "Hearts of Stone HoS Fallen Knights",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 4,
+            "listas": [
+              "hos-cavaleiros-lista"
+            ],
+            "itens": [
+              "hos-cavaleiros-1"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-cavaleiros-28-2",
+          "titulo": "Acampamento dos cavaleiros caídos · 2",
+          "texto": "Hearts of Stone. Derrote os cavaleiros caídos e saqueie o baú do acampamento. Confira as duas ações antes de concluir este ponto; a conquista exige os oito acampamentos e é acompanhada separadamente.",
+          "camada": "acampamentos",
+          "x": 7275.968,
+          "y": 200,
+          "coordenada_original": [
+            252.875,
+            113.687
+          ],
+          "referencia_original": "banditcamp[27].coords[1]",
+          "tipo_icone": "banditcamp",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Fallen Knights",
+          "termos_busca": "Hearts of Stone HoS Fallen Knights",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 4,
+            "listas": [
+              "hos-cavaleiros-lista"
+            ],
+            "itens": [
+              "hos-cavaleiros-2"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-cavaleiros-28-3",
+          "titulo": "Acampamento dos cavaleiros caídos · 3",
+          "texto": "Hearts of Stone. Derrote os cavaleiros caídos e saqueie o baú do acampamento. Confira as duas ações antes de concluir este ponto; a conquista exige os oito acampamentos e é acompanhada separadamente.",
+          "camada": "acampamentos",
+          "x": 10587.968,
+          "y": -315.96800000000076,
+          "coordenada_original": [
+            260.937,
+            165.437
+          ],
+          "referencia_original": "banditcamp[27].coords[2]",
+          "tipo_icone": "banditcamp",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Fallen Knights",
+          "termos_busca": "Hearts of Stone HoS Fallen Knights",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 4,
+            "listas": [
+              "hos-cavaleiros-lista"
+            ],
+            "itens": [
+              "hos-cavaleiros-3"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-cavaleiros-28-4",
+          "titulo": "Acampamento dos cavaleiros caídos · 4",
+          "texto": "Hearts of Stone. Derrote os cavaleiros caídos e saqueie o baú do acampamento. Confira as duas ações antes de concluir este ponto; a conquista exige os oito acampamentos e é acompanhada separadamente.",
+          "camada": "acampamentos",
+          "x": 11421.952,
+          "y": -296,
+          "coordenada_original": [
+            260.625,
+            178.468
+          ],
+          "referencia_original": "banditcamp[27].coords[3]",
+          "tipo_icone": "banditcamp",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Fallen Knights",
+          "termos_busca": "Hearts of Stone HoS Fallen Knights",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 4,
+            "listas": [
+              "hos-cavaleiros-lista"
+            ],
+            "itens": [
+              "hos-cavaleiros-4"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-cavaleiros-28-5",
+          "titulo": "Acampamento dos cavaleiros caídos · 5",
+          "texto": "Hearts of Stone. Derrote os cavaleiros caídos e saqueie o baú do acampamento. Confira as duas ações antes de concluir este ponto; a conquista exige os oito acampamentos e é acompanhada separadamente.",
+          "camada": "acampamentos",
+          "x": 13344,
+          "y": -93.95200000000114,
+          "coordenada_original": [
+            257.468,
+            208.5
+          ],
+          "referencia_original": "banditcamp[27].coords[4]",
+          "tipo_icone": "banditcamp",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Fallen Knights",
+          "termos_busca": "Hearts of Stone HoS Fallen Knights",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 4,
+            "listas": [
+              "hos-cavaleiros-lista"
+            ],
+            "itens": [
+              "hos-cavaleiros-5"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-cavaleiros-28-6",
+          "titulo": "Acampamento dos cavaleiros caídos · 6",
+          "texto": "Hearts of Stone. Derrote os cavaleiros caídos e saqueie o baú do acampamento. Confira as duas ações antes de concluir este ponto; a conquista exige os oito acampamentos e é acompanhada separadamente.",
+          "camada": "acampamentos",
+          "x": 12669.952,
+          "y": 3296,
+          "coordenada_original": [
+            204.5,
+            197.968
+          ],
+          "referencia_original": "banditcamp[27].coords[5]",
+          "tipo_icone": "banditcamp",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Fallen Knights",
+          "termos_busca": "Hearts of Stone HoS Fallen Knights",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 4,
+            "listas": [
+              "hos-cavaleiros-lista"
+            ],
+            "itens": [
+              "hos-cavaleiros-6"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-cavaleiros-28-7",
+          "titulo": "Acampamento dos cavaleiros caídos · 7",
+          "texto": "Hearts of Stone. Derrote os cavaleiros caídos e saqueie o baú do acampamento. Confira as duas ações antes de concluir este ponto; a conquista exige os oito acampamentos e é acompanhada separadamente.",
+          "camada": "acampamentos",
+          "x": 12528,
+          "y": 5008,
+          "coordenada_original": [
+            177.75,
+            195.75
+          ],
+          "referencia_original": "banditcamp[27].coords[6]",
+          "tipo_icone": "banditcamp",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Fallen Knights",
+          "termos_busca": "Hearts of Stone HoS Fallen Knights",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 4,
+            "listas": [
+              "hos-cavaleiros-lista"
+            ],
+            "itens": [
+              "hos-cavaleiros-7"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-cavaleiros-28-8",
+          "titulo": "Acampamento dos cavaleiros caídos · 8",
+          "texto": "Hearts of Stone. Derrote os cavaleiros caídos e saqueie o baú do acampamento. Confira as duas ações antes de concluir este ponto; a conquista exige os oito acampamentos e é acompanhada separadamente.",
+          "camada": "acampamentos",
+          "x": 14289.984,
+          "y": 2646.0159999999996,
+          "coordenada_original": [
+            214.656,
+            223.281
+          ],
+          "referencia_original": "banditcamp[27].coords[7]",
+          "tipo_icone": "banditcamp",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Fallen Knights",
+          "termos_busca": "Hearts of Stone HoS Fallen Knights",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 4,
+            "listas": [
+              "hos-cavaleiros-lista"
+            ],
+            "itens": [
+              "hos-cavaleiros-8"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-encantador-5-1",
+          "titulo": "Encantador de Runas",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Encantamentos: Custos de início. Dulla kh’Amanni, no Moinho Superior. Conclua as missões do encantador e a busca por jade para liberar os serviços. Confira o custo de cada melhoria antes de pagar; as doações não fabricam o equipamento ofieri.",
+          "camada": "servicos",
+          "x": 13739.968,
+          "y": 1056,
+          "coordenada_original": [
+            239.5,
+            214.687
+          ],
+          "referencia_original": "blacksmith[4].coords[0]",
+          "tipo_icone": "blacksmith",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Dulla kh'Amanni",
+          "termos_busca": "Hearts of Stone HoS Dulla kh'Amanni runewright",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-barco-2-1",
+          "titulo": "Barco · 1",
+          "texto": "Hearts of Stone. Local de embarcação indicado pela fonte. Confira se o barco ainda está disponível na sua partida antes de planejar a travessia.",
+          "camada": "barcos",
+          "x": 12963.968,
+          "y": 1044.0319999999992,
+          "coordenada_original": [
+            239.687,
+            202.562
+          ],
+          "referencia_original": "boat[1].coords[0]",
+          "tipo_icone": "boat",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-barco-2-2",
+          "titulo": "Barco · 2",
+          "texto": "Hearts of Stone. Local de embarcação indicado pela fonte. Confira se o barco ainda está disponível na sua partida antes de planejar a travessia.",
+          "camada": "barcos",
+          "x": 13481.984,
+          "y": 1006.0159999999996,
+          "coordenada_original": [
+            240.281,
+            210.656
+          ],
+          "referencia_original": "boat[1].coords[1]",
+          "tipo_icone": "boat",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-entrada-6-1",
+          "titulo": "Entrada do esconderijo · diagramas ofieris",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Das margens distantes de Ofier. Acesso a uma passagem ou caverna. A entrada pode depender da missão ativa; siga o Diário para alcançar os objetivos no interior.",
+          "camada": "entradas",
+          "x": 12894.016,
+          "y": 3713.9840000000004,
+          "coordenada_original": [
+            197.969,
+            201.469
+          ],
+          "referencia_original": "entrance[5].coords[0]",
+          "tipo_icone": "entrance",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 3,
+            "listas": [
+              "hos-ofier-lista"
+            ],
+            "itens": [
+              "ofier-diagramas"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-entrada-8-1",
+          "titulo": "Entrada dos esgotos de Oxenfurt",
+          "texto": "Hearts of Stone. Disponível durante Primeiros toques delicados do Mal. Acesso a uma passagem ou caverna. A entrada pode depender da missão ativa; siga o Diário para alcançar os objetivos no interior.",
+          "camada": "entradas",
+          "x": 10601.024,
+          "y": 6192,
+          "coordenada_original": [
+            159.25,
+            165.641
+          ],
+          "referencia_original": "entrance[7].coords[0]",
+          "tipo_icone": "entrance",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "guia": {
+            "capitulo": "hos-inicio",
+            "passo": 1,
+            "listas": [],
+            "itens": [],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-entrada-9-1",
+          "titulo": "Entrada da cripta dos Von Everec",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Festa bem morta. Acesso a uma passagem ou caverna. A entrada pode depender da missão ativa; siga o Diário para alcançar os objetivos no interior.",
+          "camada": "entradas",
+          "x": 12342.976,
+          "y": 2646.0159999999996,
+          "coordenada_original": [
+            214.656,
+            192.859
+          ],
+          "referencia_original": "entrance[8].coords[0]",
+          "tipo_icone": "entrance",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "guia": {
+            "capitulo": "hos-inicio",
+            "passo": 2,
+            "listas": [
+              "hos-casamento-lista"
+            ],
+            "itens": [],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-entrada-38-1",
+          "titulo": "Entrada da caverna das aranhas",
+          "texto": "Hearts of Stone. Acesso a uma passagem ou caverna. A entrada pode depender da missão ativa; siga o Diário para alcançar os objetivos no interior.",
+          "camada": "entradas",
+          "x": 8632,
+          "y": 268.03199999999924,
+          "coordenada_original": [
+            251.812,
+            134.875
+          ],
+          "referencia_original": "entrance[37].coords[0]",
+          "tipo_icone": "entrance",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-entrada-58-1",
+          "titulo": "Entrada · 5",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Uma rosa em campo vermelho. Acesso a uma passagem ou caverna. A entrada pode depender da missão ativa; siga o Diário para alcançar os objetivos no interior.",
+          "camada": "entradas",
+          "x": 12152.064,
+          "y": -96,
+          "coordenada_original": [
+            257.5,
+            189.876
+          ],
+          "referencia_original": "entrance[57].coords[0]",
+          "tipo_icone": "entrance",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-encontro-39-1",
+          "titulo": "Sem rastros · continuação",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Sem rastros. Continuação de Sem rastros. Investigue o local e confronte as pistas antes de voltar ao herbalista; salve antes da decisão final.",
+          "camada": "missoes",
+          "x": 13441.984,
+          "y": 3289.9840000000004,
+          "coordenada_original": [
+            204.594,
+            210.031
+          ],
+          "referencia_original": "event[38].coords[0]",
+          "tipo_icone": "sidequest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS trace2",
+          "chave_missao": "event.trace2",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-guardado-27-1",
+          "titulo": "Tesouro guardado · 1",
+          "texto": "Hearts of Stone. Confira o nível dos inimigos, prepare-se para o combate e examine o recipiente guardado antes de concluir.",
+          "camada": "tesouros",
+          "x": 10411.968,
+          "y": 484.03199999999924,
+          "coordenada_original": [
+            248.437,
+            162.687
+          ],
+          "referencia_original": "guarded[26].coords[0]",
+          "tipo_icone": "guarded",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS golem",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-guardado-28-1",
+          "titulo": "Tesouro guardado · 2",
+          "texto": "Hearts of Stone. Confira o nível dos inimigos, prepare-se para o combate e examine o recipiente guardado antes de concluir.",
+          "camada": "tesouros",
+          "x": 8267.968,
+          "y": -181.95200000000114,
+          "coordenada_original": [
+            258.843,
+            129.187
+          ],
+          "referencia_original": "guarded[27].coords[0]",
+          "tipo_icone": "guarded",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS bear",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-guardado-29-1",
+          "titulo": "Tesouro guardado · 3",
+          "texto": "Hearts of Stone. Confira o nível dos inimigos, prepare-se para o combate e examine o recipiente guardado antes de concluir.",
+          "camada": "tesouros",
+          "x": 14123.968,
+          "y": 4790.016,
+          "coordenada_original": [
+            181.156,
+            220.687
+          ],
+          "referencia_original": "guarded[28].coords[0]",
+          "tipo_icone": "guarded",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS alghoul",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-guardado-30-1",
+          "titulo": "Tesouro guardado · 4",
+          "texto": "Hearts of Stone. Confira o nível dos inimigos, prepare-se para o combate e examine o recipiente guardado antes de concluir.",
+          "camada": "tesouros",
+          "x": 11699.968,
+          "y": 624,
+          "coordenada_original": [
+            246.25,
+            182.812
+          ],
+          "referencia_original": "guarded[29].coords[0]",
+          "tipo_icone": "guarded",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS boar",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-gwent-14-1",
+          "titulo": "Gwent · Shani",
+          "texto": "Hearts of Stone. Desafie Shani em sua clínica de Oxenfurt e confira a carta Olgierd von Everec após vencer. A presença dela depende da história; priorize a partida enquanto estiver disponível.",
+          "camada": "gwent",
+          "x": 10462.016,
+          "y": 6555.968000000001,
+          "coordenada_original": [
+            153.563,
+            163.469
+          ],
+          "referencia_original": "gwent[13].coords[0]",
+          "tipo_icone": "gwent",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Shani",
+          "termos_busca": "Hearts of Stone HoS Shani shaniGwent",
+          "identificador_texto": 1104501,
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 5,
+            "listas": [
+              "gwent-cartas-neutras-e-especiais-hearts-of-stone"
+            ],
+            "itens": [
+              "gwent-cartas-neutras-e-especiais-hearts-of-stone-olgierd-von-everec"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-gwent-15-1",
+          "titulo": "Gwent · Olgierd von Everec",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Primeiros toques delicados do Mal. Priorize antes de Cenas de um casamento. Desafie Olgierd na taverna Alquimia em Oxenfurt, depois da missão inicial e antes de Cenas de um casamento. Vença e confira a carta Sapo no baralho.",
+          "camada": "gwent",
+          "x": 10545.984,
+          "y": 6408,
+          "coordenada_original": [
+            155.875,
+            164.781
+          ],
+          "referencia_original": "gwent[14].coords[0]",
+          "tipo_icone": "gwent",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Olgierd von Everec",
+          "termos_busca": "Hearts of Stone HoS Olgierd von Everec olgierdGwent",
+          "identificador_texto": 1121152,
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 5,
+            "listas": [
+              "gwent-cartas-monstros-hearts-of-stone"
+            ],
+            "itens": [
+              "gwent-cartas-monstros-hearts-of-stone-toad"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-herbalista-4-1",
+          "titulo": "Herbalista · 1",
+          "texto": "Hearts of Stone. Consulte ingredientes e fórmulas com o herbalista. O estoque e a presença podem depender do avanço da partida. O serviço depende de libertar o local e do retorno dos moradores.",
+          "camada": "servicos",
+          "x": 9084.032,
+          "y": 318.97600000000057,
+          "coordenada_original": [
+            251.016,
+            141.938
+          ],
+          "referencia_original": "herbalist[3].coords[0]",
+          "tipo_icone": "herbalist",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-herbalista-4-2",
+          "titulo": "Herbalista · 2",
+          "texto": "Hearts of Stone. Consulte ingredientes e fórmulas com o herbalista. O estoque e a presença podem depender do avanço da partida. O serviço depende de libertar o local e do retorno dos moradores.",
+          "camada": "servicos",
+          "x": 13837.952,
+          "y": 4954.048000000001,
+          "coordenada_original": [
+            178.593,
+            216.218
+          ],
+          "referencia_original": "herbalist[3].coords[1]",
+          "tipo_icone": "herbalist",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-herbalista-5-1",
+          "titulo": "Herbalista · 3",
+          "texto": "Hearts of Stone. Consulte ingredientes e fórmulas com o herbalista. O estoque e a presença podem depender do avanço da partida. O serviço depende de libertar o local e do retorno dos moradores.",
+          "camada": "servicos",
+          "x": 11996.032,
+          "y": 3611.9680000000008,
+          "coordenada_original": [
+            199.563,
+            187.438
+          ],
+          "referencia_original": "herbalist[4].coords[0]",
+          "tipo_icone": "herbalist",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-ninho-18-1",
+          "titulo": "Ninho de monstros · 1",
+          "texto": "Hearts of Stone. Derrote os monstros e leve uma bomba compatível. Interaja com o ninho e confirme sua destruição antes de marcar este ponto.",
+          "camada": "ninhos",
+          "x": 11768,
+          "y": 2388.0319999999992,
+          "coordenada_original": [
+            218.687,
+            183.875
+          ],
+          "referencia_original": "monsternest[17].coords[0]",
+          "tipo_icone": "monsternest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS wyvern",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-ninho-19-1",
+          "titulo": "Ninho de monstros · 2",
+          "texto": "Hearts of Stone. Derrote os monstros e leve uma bomba compatível. Interaja com o ninho e confirme sua destruição antes de marcar este ponto.",
+          "camada": "ninhos",
+          "x": 7664,
+          "y": 56,
+          "coordenada_original": [
+            255.125,
+            119.75
+          ],
+          "referencia_original": "monsternest[18].coords[0]",
+          "tipo_icone": "monsternest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS nekker",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-ninho-19-2",
+          "titulo": "Ninho de monstros · 3",
+          "texto": "Hearts of Stone. Derrote os monstros e leve uma bomba compatível. Interaja com o ninho e confirme sua destruição antes de marcar este ponto.",
+          "camada": "ninhos",
+          "x": 12793.984,
+          "y": 1100.0319999999992,
+          "coordenada_original": [
+            238.812,
+            199.906
+          ],
+          "referencia_original": "monsternest[18].coords[1]",
+          "tipo_icone": "monsternest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS nekker",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-ninho-19-3",
+          "titulo": "Ninho de monstros · 4",
+          "texto": "Hearts of Stone. Derrote os monstros e leve uma bomba compatível. Interaja com o ninho e confirme sua destruição antes de marcar este ponto.",
+          "camada": "ninhos",
+          "x": 12897.984,
+          "y": 1302.0159999999996,
+          "coordenada_original": [
+            235.656,
+            201.531
+          ],
+          "referencia_original": "monsternest[18].coords[2]",
+          "tipo_icone": "monsternest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS nekker",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-ninho-20-1",
+          "titulo": "Ninho de monstros · 5",
+          "texto": "Hearts of Stone. Derrote os monstros e leve uma bomba compatível. Interaja com o ninho e confirme sua destruição antes de marcar este ponto.",
+          "camada": "ninhos",
+          "x": 10976,
+          "y": 988.0319999999992,
+          "coordenada_original": [
+            240.562,
+            171.5
+          ],
+          "referencia_original": "monsternest[19].coords[0]",
+          "tipo_icone": "monsternest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS arachnomorph",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-ninho-21-1",
+          "titulo": "Ninho de monstros · 6",
+          "texto": "Hearts of Stone. Derrote os monstros e leve uma bomba compatível. Interaja com o ninho e confirme sua destruição antes de marcar este ponto.",
+          "camada": "ninhos",
+          "x": 11931.968,
+          "y": 3274.0480000000007,
+          "coordenada_original": [
+            204.843,
+            186.437
+          ],
+          "referencia_original": "monsternest[20].coords[0]",
+          "tipo_icone": "monsternest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS forktail",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-pessoa-em-perigo-3-1",
+          "titulo": "Pessoa em perigo",
+          "texto": "Hearts of Stone. Derrote os guardas, procure a chave nos corpos e liberte o prisioneiro. Converse com ele para confirmar o resgate.",
+          "camada": "pessoas-em-perigo",
+          "x": 11961.984,
+          "y": 3668.0319999999992,
+          "coordenada_original": [
+            198.687,
+            186.906
+          ],
+          "referencia_original": "pid[2].coords[0]",
+          "tipo_icone": "pid",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS herbalist_pid",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-colecionavel-12-1",
+          "titulo": "Chapéu do engolidor de fogo",
+          "texto": "Hearts of Stone. Disponível durante Festa bem morta. Disponibilidade ligada a Primeiros toques delicados do Mal. Objeto ligado ao engolidor de fogo durante Festa bem morta. Investigue com os sentidos de bruxo e siga o objetivo do Diário antes de encerrar a festa.",
+          "camada": "colecionaveis",
+          "x": 12494.976,
+          "y": 649.9840000000004,
+          "coordenada_original": [
+            245.844,
+            195.234
+          ],
+          "referencia_original": "poi[11].coords[0]",
+          "tipo_icone": "poi",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Fire Swallower's Hat",
+          "termos_busca": "Hearts of Stone HoS Fire Swallower's Hat",
+          "chave_missao": "mainquest.deadman",
+          "guia": {
+            "capitulo": "hos-inicio",
+            "passo": 2,
+            "listas": [
+              "hos-casamento-lista"
+            ],
+            "itens": [],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-colecionavel-13-1",
+          "titulo": "Bloco de desenho de Iris",
+          "texto": "Hearts of Stone. Disponível durante Cenas de um casamento. Disponibilidade ligada a Festa bem morta. Objeto encontrado na propriedade durante Cenas de um casamento. Recolha-o quando o Diário permitir e confira o inventário. Este objeto não equivale a restaurar uma memória do Mundo Pintado.",
+          "camada": "colecionaveis",
+          "x": 12368,
+          "y": 2233.9840000000004,
+          "coordenada_original": [
+            221.094,
+            193.25
+          ],
+          "referencia_original": "poi[12].coords[0]",
+          "tipo_icone": "poi",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Iris' Sketchbook",
+          "termos_busca": "Hearts of Stone HoS Iris' Sketchbook",
+          "identificador_texto": 1134811,
+          "chave_missao": "mainquest.marriage",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-colecionavel-16-1",
+          "titulo": "Retrato de Iris e Olgierd",
+          "texto": "Hearts of Stone. Disponível durante Cenas de um casamento. Disponibilidade ligada a Festa bem morta. Objeto encontrado na propriedade durante Cenas de um casamento. Recolha-o quando o Diário permitir e confira o inventário. Este objeto não equivale a restaurar uma memória do Mundo Pintado.",
+          "camada": "colecionaveis",
+          "x": 12456,
+          "y": 2281.9840000000004,
+          "coordenada_original": [
+            220.344,
+            194.625
+          ],
+          "referencia_original": "poi[15].coords[0]",
+          "tipo_icone": "poi",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Portrait of Iris and Olgierd",
+          "termos_busca": "Hearts of Stone HoS Portrait of Iris and Olgierd",
+          "identificador_texto": 1134819,
+          "chave_missao": "mainquest.marriage",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-colecionavel-17-1",
+          "titulo": "Escova ornamentada",
+          "texto": "Hearts of Stone. Disponível durante Cenas de um casamento. Disponibilidade ligada a Festa bem morta. Objeto encontrado na propriedade durante Cenas de um casamento. Recolha-o quando o Diário permitir e confira o inventário. Este objeto não equivale a restaurar uma memória do Mundo Pintado.",
+          "camada": "colecionaveis",
+          "x": 12438.016,
+          "y": 2563.9680000000008,
+          "coordenada_original": [
+            215.938,
+            194.344
+          ],
+          "referencia_original": "poi[16].coords[0]",
+          "tipo_icone": "poi",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Ornamented Brush",
+          "termos_busca": "Hearts of Stone HoS Ornamented Brush",
+          "identificador_texto": 1134817,
+          "chave_missao": "mainquest.marriage",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-colecionavel-28-1",
+          "titulo": "Carta de Gwent · Vaca",
+          "texto": "Hearts of Stone. No celeiro do casamento de Brunwich, suba a escada até o sótão e pilhe a carta. Confira Vaca no baralho; a marcação do mapa e a coleção do guia são independentes.",
+          "camada": "gwent",
+          "x": 12616,
+          "y": 619.9680000000008,
+          "coordenada_original": [
+            246.313,
+            197.125
+          ],
+          "referencia_original": "poi[27].coords[0]",
+          "tipo_icone": "gwent",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Cow",
+          "termos_busca": "Hearts of Stone HoS Cow card.neutral.cow",
+          "identificador_texto": 1134845,
+          "guia": {
+            "capitulo": "hos-inicio",
+            "passo": 3,
+            "listas": [
+              "gwent-cartas-neutras-e-especiais-hearts-of-stone"
+            ],
+            "itens": [
+              "gwent-cartas-neutras-e-especiais-hearts-of-stone-cow"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-comerciante-11-1",
+          "titulo": "Comerciante · 1",
+          "texto": "Hearts of Stone. Consulte o estoque do comerciante. A visita ao vendedor não confirma uma compra ou coleta. O serviço depende de libertar o local e do retorno dos moradores.",
+          "camada": "servicos",
+          "x": 4516.032,
+          "y": 1038.9760000000006,
+          "coordenada_original": [
+            239.766,
+            70.563
+          ],
+          "referencia_original": "shopkeeper[10].coords[0]",
+          "tipo_icone": "shopkeeper",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-comerciante-25-1",
+          "titulo": "Comerciante · 2",
+          "texto": "Hearts of Stone. Consulte o estoque do comerciante. A visita ao vendedor não confirma uma compra ou coleta. O serviço depende de libertar o local e do retorno dos moradores.",
+          "camada": "servicos",
+          "x": 13246.016,
+          "y": 4512,
+          "coordenada_original": [
+            185.5,
+            206.969
+          ],
+          "referencia_original": "shopkeeper[24].coords[0]",
+          "tipo_icone": "shopkeeper",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-comerciante-36-1",
+          "titulo": "Comerciante · 3",
+          "texto": "Hearts of Stone. Consulte o estoque do comerciante. A visita ao vendedor não confirma uma compra ou coleta. O serviço depende de libertar o local e do retorno dos moradores.",
+          "camada": "servicos",
+          "x": 10001.984,
+          "y": 1083.9680000000008,
+          "coordenada_original": [
+            239.063,
+            156.281
+          ],
+          "referencia_original": "shopkeeper[35].coords[0]",
+          "tipo_icone": "shopkeeper",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-comerciante-58-1",
+          "titulo": "Comerciante · 4",
+          "texto": "Hearts of Stone. Consulte o estoque do comerciante. A visita ao vendedor não confirma uma compra ou coleta. Este vendedor percorre uma rota; o ponto representa uma posição de referência, não acompanhamento em tempo real.",
+          "camada": "servicos",
+          "x": 11472,
+          "y": 1422.9760000000006,
+          "coordenada_original": [
+            233.766,
+            179.25
+          ],
+          "referencia_original": "shopkeeper[57].coords[0]",
+          "tipo_icone": "shopkeeper",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-missao-15-1",
+          "titulo": "Colecionador ávido",
+          "texto": "Hearts of Stone. Disponível durante Abre-te sésamo!. No leilão dos Borsodi, converse com o conhecedor de arte antes dos lances. Compre a pintura indicada e acompanhe a venda em Novigrad pelo Diário.",
+          "camada": "missoes",
+          "x": 10651.968,
+          "y": 6117.0560000000005,
+          "coordenada_original": [
+            160.421,
+            166.437
+          ],
+          "referencia_original": "sidequest[14].coords[0]",
+          "tipo_icone": "sidequest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Avid Collector",
+          "termos_busca": "Hearts of Stone HoS Avid Collector avid",
+          "identificador_texto": 1125335,
+          "chave_missao": "sidequest.avid",
+          "guia": {
+            "capitulo": "hos-inicio",
+            "passo": 4,
+            "listas": [
+              "hos-leilao-lista"
+            ],
+            "itens": [
+              "leilao-pintura"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-missao-51-1",
+          "titulo": "Uma clara meia-noite",
+          "texto": "Hearts of Stone. Disponível durante Festa bem morta. Continue o encontro com Shani depois da festa. Procure algo para animá-la com os sentidos de bruxo e salve antes das escolhas do diálogo.",
+          "camada": "missoes",
+          "x": 12732.032,
+          "y": 604.9920000000002,
+          "coordenada_original": [
+            246.547,
+            198.938
+          ],
+          "referencia_original": "sidequest[50].coords[0]",
+          "tipo_icone": "sidequest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "A Midnight Clear",
+          "termos_busca": "Hearts of Stone HoS A Midnight Clear midnight",
+          "identificador_texto": 1107524,
+          "chave_missao": "sidequest.midnight",
+          "guia": {
+            "capitulo": "hos-inicio",
+            "passo": 2,
+            "listas": [
+              "hos-casamento-lista"
+            ],
+            "itens": [],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-missao-53-1",
+          "titulo": "Uma rosa em campo vermelho",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Primeiros toques delicados do Mal. Fale com a mulher na Propriedade Garin e investigue o desaparecimento. Siga as pistas do Diário até os cavaleiros caídos; salve antes do esconderijo.",
+          "camada": "missoes",
+          "x": 11157.952,
+          "y": 544,
+          "coordenada_original": [
+            247.5,
+            174.343
+          ],
+          "referencia_original": "sidequest[52].coords[0]",
+          "tipo_icone": "sidequest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Rose on a Red Field",
+          "termos_busca": "Hearts of Stone HoS Rose on a Red Field rose",
+          "identificador_texto": 1127650,
+          "chave_missao": "sidequest.rose",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 4,
+            "listas": [
+              "hos-cavaleiros-lista"
+            ],
+            "itens": [],
+            "rotulo": "Ver a preparação para os cavaleiros caídos"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-missao-59-1",
+          "titulo": "A vinda do cobrador de impostos",
+          "texto": "Hearts of Stone. Encontro com o cobrador em Oxenfurt, condicionado ao dinheiro de Geralt. Responda às perguntas e confira o resultado no Diário; visitar o local não garante o encontro.",
+          "camada": "missoes",
+          "x": 10561.472,
+          "y": 6225.472,
+          "coordenada_original": [
+            158.727,
+            165.023
+          ],
+          "referencia_original": "sidequest[58].coords[0]",
+          "tipo_icone": "sidequest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "The Taxman Cometh",
+          "termos_busca": "Hearts of Stone HoS The Taxman Cometh taxman",
+          "identificador_texto": 1123181,
+          "chave_missao": "sidequest.taxman",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-missao-67-1",
+          "titulo": "Sem rastros",
+          "texto": "Hearts of Stone. Converse com o herbalista sobre o aprendiz desaparecido. Examine as pistas antes de aceitar uma conclusão e entregar a investigação.",
+          "camada": "missoes",
+          "x": 12707.968,
+          "y": 838.0159999999996,
+          "coordenada_original": [
+            242.906,
+            198.562
+          ],
+          "referencia_original": "sidequest[66].coords[0]",
+          "tipo_icone": "sidequest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Without a Trace",
+          "termos_busca": "Hearts of Stone HoS Without a Trace trace",
+          "identificador_texto": 1127948,
+          "chave_missao": "sidequest.trace",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-missao-70-1",
+          "titulo": "Corridas: Veloz como os ventos do Oeste",
+          "texto": "Hearts of Stone. Fale sobre cavalos com o mercador ofieri no Moinho Superior. Salve antes da corrida, vença e confira a sela recebida antes de marcar o ponto.",
+          "camada": "missoes",
+          "x": 13649.984,
+          "y": 1058.0480000000007,
+          "coordenada_original": [
+            239.468,
+            213.281
+          ],
+          "referencia_original": "sidequest[69].coords[0]",
+          "tipo_icone": "sidequest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Races: Swift as the Western Winds",
+          "termos_busca": "Hearts of Stone HoS Races: Swift as the Western Winds rc_western",
+          "identificador_texto": 1134832,
+          "chave_missao": "sidequest.rc_western",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 3,
+            "listas": [
+              "hos-ofier-lista"
+            ],
+            "itens": [
+              "ofier-sela"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-missao-73-1",
+          "titulo": "Encantamentos: Custos de início",
+          "texto": "Hearts of Stone. Procure o Encantador de Runas no Moinho Superior. Confira a doação solicitada antes de pagar; ela inicia a instalação da oficina, sem liberar todas as melhorias.",
+          "camada": "missoes",
+          "x": 13758.016,
+          "y": 1059.0079999999998,
+          "coordenada_original": [
+            239.453,
+            214.969
+          ],
+          "referencia_original": "sidequest[72].coords[0]",
+          "tipo_icone": "sidequest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Enchanting: Start-up Costs",
+          "termos_busca": "Hearts of Stone HoS Enchanting: Start-up Costs en_s",
+          "identificador_texto": 1131840,
+          "chave_missao": "sidequest.en_s",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-missao-74-1",
+          "titulo": "Encantamentos: Qualidade tem seu preço",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Encantamentos: Custos de início. Depois da primeira doação, procure a picareta e investigue os depósitos de jade indicados no Diário. Volte ao encantador com o material e confira os serviços liberados.",
+          "camada": "missoes",
+          "x": 13770.816,
+          "y": 1059.0079999999998,
+          "coordenada_original": [
+            239.453,
+            215.169
+          ],
+          "referencia_original": "sidequest[73].coords[0]",
+          "tipo_icone": "sidequest",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Enchanting: Quality Has Its Price",
+          "termos_busca": "Hearts of Stone HoS Enchanting: Quality Has Its Price en_q",
+          "identificador_texto": 1130863,
+          "chave_missao": "sidequest.en_q",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-98-1",
+          "titulo": "Ruínas do Castelo Arnskrone",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 14440.96,
+          "y": 3763.008,
+          "coordenada_original": [
+            197.203,
+            225.64
+          ],
+          "referencia_original": "signpost[97].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Arnskrone Castle Ruins",
+          "termos_busca": "Hearts of Stone HoS Arnskrone Castle Ruins v:arns",
+          "identificador_texto": 1136493,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-99-1",
+          "titulo": "Arqueada",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 9811.968,
+          "y": 128,
+          "coordenada_original": [
+            254,
+            153.312
+          ],
+          "referencia_original": "signpost[98].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Bowdon",
+          "termos_busca": "Hearts of Stone HoS Bowdon v:bowdon",
+          "identificador_texto": 1136499,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-100-1",
+          "titulo": "Brunwich",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos. Brunwich dá acesso à área do casamento; salve antes de iniciar a festa.",
+          "camada": "viagem",
+          "x": 12637.952,
+          "y": 810.0480000000007,
+          "coordenada_original": [
+            243.343,
+            197.468
+          ],
+          "referencia_original": "signpost[99].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Brunwich",
+          "termos_busca": "Hearts of Stone HoS Brunwich v:brun",
+          "identificador_texto": 1136299,
+          "guia": {
+            "capitulo": "hos-inicio",
+            "passo": 2,
+            "listas": [
+              "hos-casamento-lista"
+            ],
+            "itens": [],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-101-1",
+          "titulo": "Cabo Cegonha",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 4480,
+          "y": 1025.9840000000004,
+          "coordenada_original": [
+            239.969,
+            70
+          ],
+          "referencia_original": "signpost[100].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Crane Cape",
+          "termos_busca": "Hearts of Stone HoS Crane Cape v:crane",
+          "identificador_texto": 1136495,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-102-1",
+          "titulo": "Posto do Bosque do Dragão",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 11816,
+          "y": 2460.0319999999992,
+          "coordenada_original": [
+            217.562,
+            184.625
+          ],
+          "referencia_original": "signpost[101].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Draken Hollow Outpost",
+          "termos_busca": "Hearts of Stone HoS Draken Hollow Outpost v:draken",
+          "identificador_texto": 1136633,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-103-1",
+          "titulo": "Erde",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 13275.968,
+          "y": 3374.0159999999996,
+          "coordenada_original": [
+            203.281,
+            207.437
+          ],
+          "referencia_original": "signpost[102].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Erde",
+          "termos_busca": "Hearts of Stone HoS Erde v:erde",
+          "identificador_texto": 1136461,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-104-1",
+          "titulo": "Propriedade Garin",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 11240,
+          "y": 964.0319999999992,
+          "coordenada_original": [
+            240.937,
+            175.625
+          ],
+          "referencia_original": "signpost[103].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Garin Estate",
+          "termos_busca": "Hearts of Stone HoS Garin Estate v:garin",
+          "identificador_texto": 1136498,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-105-1",
+          "titulo": "Heddel",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 13432,
+          "y": 5098.048000000001,
+          "coordenada_original": [
+            176.343,
+            209.875
+          ],
+          "referencia_original": "signpost[104].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Heddel",
+          "termos_busca": "Hearts of Stone HoS Heddel v:heddel",
+          "identificador_texto": 1136462,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-106-1",
+          "titulo": "Cabine de caçador",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 8235.968,
+          "y": -129.98400000000038,
+          "coordenada_original": [
+            258.031,
+            128.687
+          ],
+          "referencia_original": "signpost[105].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Hunter's Cottage",
+          "termos_busca": "Hearts of Stone HoS Hunter's Cottage v:hunter",
+          "identificador_texto": 1136465,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-107-1",
+          "titulo": "Ruínas de Kilkerinn",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 14195.968,
+          "y": 2712,
+          "coordenada_original": [
+            213.625,
+            221.812
+          ],
+          "referencia_original": "signpost[106].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Kilkerinn Ruins",
+          "termos_busca": "Hearts of Stone HoS Kilkerinn Ruins v:kilker",
+          "identificador_texto": 1136479,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-108-1",
+          "titulo": "Moinho Superior",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos. Procure os viajantes ofieris e o Encantador de Runas nas proximidades.",
+          "camada": "viagem",
+          "x": 13539.968,
+          "y": 1068.0319999999992,
+          "coordenada_original": [
+            239.312,
+            211.562
+          ],
+          "referencia_original": "signpost[107].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Upper Mill",
+          "termos_busca": "Hearts of Stone HoS Upper Mill v:mill",
+          "identificador_texto": 1136327,
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 3,
+            "listas": [
+              "hos-ofier-lista"
+            ],
+            "itens": [],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-109-1",
+          "titulo": "Torre de guarda Vikk",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 12296,
+          "y": 3848,
+          "coordenada_original": [
+            195.875,
+            192.125
+          ],
+          "referencia_original": "signpost[108].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Vikk Watchtower",
+          "termos_busca": "Hearts of Stone HoS Vikk Watchtower v:vikk",
+          "identificador_texto": 1136238,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-110-1",
+          "titulo": "Propriedade dos Von Everec",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos. Referência de chegada à propriedade; acompanhe Cenas de um casamento pelo Diário. A placa não é uma das oito memórias.",
+          "camada": "viagem",
+          "x": 12640,
+          "y": 1778.0480000000007,
+          "coordenada_original": [
+            228.218,
+            197.5
+          ],
+          "referencia_original": "signpost[109].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Von Everec Estate",
+          "termos_busca": "Hearts of Stone HoS Von Everec Estate v:voneverec",
+          "identificador_texto": 1136454,
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 1,
+            "listas": [
+              "hos-memorias-lista"
+            ],
+            "itens": [],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-placa-111-1",
+          "titulo": "Castelo Zuetzer",
+          "texto": "Hearts of Stone. Aproxime-se para descobrir a placa e use-a para viajar entre locais conhecidos.",
+          "camada": "viagem",
+          "x": 13949.952,
+          "y": 2240,
+          "coordenada_original": [
+            221,
+            217.968
+          ],
+          "referencia_original": "signpost[110].coords[0]",
+          "tipo_icone": "signpost",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Zuetzer Castle",
+          "termos_busca": "Hearts of Stone HoS Zuetzer Castle v:zuetzer",
+          "identificador_texto": 1135654,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-2-1",
+          "titulo": "Recipiente de saque · 1",
+          "texto": "Hearts of Stone. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 12920,
+          "y": 1049.0239999999994,
+          "coordenada_original": [
+            239.609,
+            201.875
+          ],
+          "referencia_original": "treasure[1].coords[0]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-2-2",
+          "titulo": "Recipiente de saque · 2",
+          "texto": "Hearts of Stone. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 13254.016,
+          "y": 1027.9680000000008,
+          "coordenada_original": [
+            239.938,
+            207.094
+          ],
+          "referencia_original": "treasure[1].coords[1]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-2-3",
+          "titulo": "Recipiente de saque · 3",
+          "texto": "Hearts of Stone. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 13166.016,
+          "y": 1368,
+          "coordenada_original": [
+            234.625,
+            205.719
+          ],
+          "referencia_original": "treasure[1].coords[2]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-2-4",
+          "titulo": "Recipiente de saque · 4",
+          "texto": "Hearts of Stone. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 13878.016,
+          "y": 1838.0159999999996,
+          "coordenada_original": [
+            227.281,
+            216.844
+          ],
+          "referencia_original": "treasure[1].coords[3]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-2-5",
+          "titulo": "Recipiente de saque · 5",
+          "texto": "Hearts of Stone. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 14446.976,
+          "y": 2641.0239999999994,
+          "coordenada_original": [
+            214.734,
+            225.734
+          ],
+          "referencia_original": "treasure[1].coords[4]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-2-6",
+          "titulo": "Recipiente de saque · 6",
+          "texto": "Hearts of Stone. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 4456,
+          "y": 1035.0079999999998,
+          "coordenada_original": [
+            239.828,
+            69.625
+          ],
+          "referencia_original": "treasure[1].coords[5]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-2-7",
+          "titulo": "Recipiente de saque · 7",
+          "texto": "Hearts of Stone. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 9214.976,
+          "y": 406.0159999999996,
+          "coordenada_original": [
+            249.656,
+            143.984
+          ],
+          "referencia_original": "treasure[1].coords[6]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-8-1",
+          "titulo": "Recipiente de saque · 8",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Festa bem morta. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. Ponto em interior ou subsolo; procure o acesso indicado no Diário, pois o terreno mostra a superfície.",
+          "camada": "tesouros",
+          "x": 12374.016,
+          "y": 2654.0159999999996,
+          "coordenada_original": [
+            214.531,
+            193.344
+          ],
+          "referencia_original": "treasure[7].coords[0]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-8-2",
+          "titulo": "Recipiente de saque · 9",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Festa bem morta. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. Ponto em interior ou subsolo; procure o acesso indicado no Diário, pois o terreno mostra a superfície.",
+          "camada": "tesouros",
+          "x": 12408,
+          "y": 2510.9760000000006,
+          "coordenada_original": [
+            216.766,
+            193.875
+          ],
+          "referencia_original": "treasure[7].coords[1]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-8-3",
+          "titulo": "Recipiente de saque · 10",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Festa bem morta. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. Ponto em interior ou subsolo; procure o acesso indicado no Diário, pois o terreno mostra a superfície.",
+          "camada": "tesouros",
+          "x": 12345.984,
+          "y": 2513.0239999999994,
+          "coordenada_original": [
+            216.734,
+            192.906
+          ],
+          "referencia_original": "treasure[7].coords[2]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-9-1",
+          "titulo": "Recipiente de saque · 11",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Cenas de um casamento. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 12380.032,
+          "y": 2473.9840000000004,
+          "coordenada_original": [
+            217.344,
+            193.438
+          ],
+          "referencia_original": "treasure[8].coords[0]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-9-2",
+          "titulo": "Recipiente de saque · 12",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Cenas de um casamento. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 12352,
+          "y": 2260.992,
+          "coordenada_original": [
+            220.672,
+            193
+          ],
+          "referencia_original": "treasure[8].coords[1]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-18-1",
+          "titulo": "Recipiente de saque · 13",
+          "texto": "Hearts of Stone. Disponível durante O que quer que um homem plante.... Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 10694.976,
+          "y": 7369.984,
+          "coordenada_original": [
+            140.844,
+            167.109
+          ],
+          "referencia_original": "treasure[17].coords[0]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-31-1",
+          "titulo": "Recipiente de saque · 14",
+          "texto": "Hearts of Stone. Disponível durante Primeiros toques delicados do Mal. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. Ponto em interior ou subsolo; procure o acesso indicado no Diário, pois o terreno mostra a superfície.",
+          "camada": "tesouros",
+          "x": 10633.024,
+          "y": 6212.992,
+          "coordenada_original": [
+            158.922,
+            166.141
+          ],
+          "referencia_original": "treasure[30].coords[0]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-31-2",
+          "titulo": "Recipiente de saque · 15",
+          "texto": "Hearts of Stone. Disponível durante Primeiros toques delicados do Mal. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. Ponto em interior ou subsolo; procure o acesso indicado no Diário, pois o terreno mostra a superfície.",
+          "camada": "tesouros",
+          "x": 10532.48,
+          "y": 6286.016,
+          "coordenada_original": [
+            157.781,
+            164.57
+          ],
+          "referencia_original": "treasure[30].coords[1]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-31-3",
+          "titulo": "Recipiente de saque · 16",
+          "texto": "Hearts of Stone. Disponível durante Primeiros toques delicados do Mal. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. Ponto em interior ou subsolo; procure o acesso indicado no Diário, pois o terreno mostra a superfície.",
+          "camada": "tesouros",
+          "x": 10577.984,
+          "y": 6402.495999999999,
+          "coordenada_original": [
+            155.961,
+            165.281
+          ],
+          "referencia_original": "treasure[30].coords[2]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-31-4",
+          "titulo": "Recipiente de saque · 17",
+          "texto": "Hearts of Stone. Disponível durante Primeiros toques delicados do Mal. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. Ponto em interior ou subsolo; procure o acesso indicado no Diário, pois o terreno mostra a superfície.",
+          "camada": "tesouros",
+          "x": 10508.48,
+          "y": 6449.984,
+          "coordenada_original": [
+            155.219,
+            164.195
+          ],
+          "referencia_original": "treasure[30].coords[3]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-31-5",
+          "titulo": "Recipiente de saque · 18",
+          "texto": "Hearts of Stone. Disponível durante Primeiros toques delicados do Mal. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. Ponto em interior ou subsolo; procure o acesso indicado no Diário, pois o terreno mostra a superfície.",
+          "camada": "tesouros",
+          "x": 10516.032,
+          "y": 6521.984,
+          "coordenada_original": [
+            154.094,
+            164.313
+          ],
+          "referencia_original": "treasure[30].coords[4]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-32-1",
+          "titulo": "Recipiente de saque · 19",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Primeiros toques delicados do Mal. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área.",
+          "camada": "tesouros",
+          "x": 4908.032,
+          "y": 1051.9680000000008,
+          "coordenada_original": [
+            239.563,
+            76.688
+          ],
+          "referencia_original": "treasure[31].coords[0]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-36-1",
+          "titulo": "Recipiente de saque · 20",
+          "texto": "Hearts of Stone. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. O recipiente fica debaixo d’água; observe o fôlego e os inimigos ao mergulhar.",
+          "camada": "tesouros",
+          "x": 13312,
+          "y": 838.0159999999996,
+          "coordenada_original": [
+            242.906,
+            208
+          ],
+          "referencia_original": "treasure[35].coords[0]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-36-2",
+          "titulo": "Recipiente de saque · 21",
+          "texto": "Hearts of Stone. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. O recipiente fica debaixo d’água; observe o fôlego e os inimigos ao mergulhar.",
+          "camada": "tesouros",
+          "x": 13129.984,
+          "y": 1094.0159999999996,
+          "coordenada_original": [
+            238.906,
+            205.156
+          ],
+          "referencia_original": "treasure[35].coords[1]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-saque-45-1",
+          "titulo": "Recipiente de saque · 22",
+          "texto": "Hearts of Stone. Disponibilidade ligada a Primeiros toques delicados do Mal. Examine os recipientes com os sentidos de bruxo e confira o saque. Este ponto registra o recipiente, sem concluir automaticamente a missão da área. O recipiente fica debaixo d’água; observe o fôlego e os inimigos ao mergulhar.",
+          "camada": "tesouros",
+          "x": 4905.984,
+          "y": 1097.9840000000004,
+          "coordenada_original": [
+            238.844,
+            76.656
+          ],
+          "referencia_original": "treasure[44].coords[0]",
+          "tipo_icone": "treasure",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "",
+          "termos_busca": "Hearts of Stone HoS",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-caca-ao-tesouro-5-1",
+          "titulo": "A Força Aérea Real",
+          "texto": "Hearts of Stone. Recolha e leia as pistas deste ponto. Ative a caça ao tesouro no Diário, siga seus objetivos e confira o saque antes de concluir.",
+          "camada": "tesouros",
+          "x": 12488,
+          "y": 4164.031999999999,
+          "coordenada_original": [
+            190.937,
+            195.125
+          ],
+          "referencia_original": "treasurehunt[4].coords[0]",
+          "tipo_icone": "treasurehunt",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "The Royal Air Force",
+          "termos_busca": "Hearts of Stone HoS The Royal Air Force airforce",
+          "identificador_texto": 1133947,
+          "chave_missao": "treasurehunt.airforce",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-caca-ao-tesouro-6-1",
+          "titulo": "Uma herança surpresa",
+          "texto": "Hearts of Stone. Recolha e leia as pistas deste ponto. Ative a caça ao tesouro no Diário, siga seus objetivos e confira o saque antes de concluir.",
+          "camada": "tesouros",
+          "x": 13520,
+          "y": 4460.031999999999,
+          "coordenada_original": [
+            186.312,
+            211.25
+          ],
+          "referencia_original": "treasurehunt[5].coords[0]",
+          "tipo_icone": "treasurehunt",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "A Surprise Inheritance",
+          "termos_busca": "Hearts of Stone HoS A Surprise Inheritance surprise",
+          "identificador_texto": 1134729,
+          "chave_missao": "treasurehunt.surprise",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-caca-ao-tesouro-7-1",
+          "titulo": "A vida secreta do Conde Romily",
+          "texto": "Hearts of Stone. Recolha e leia as pistas deste ponto. Ative a caça ao tesouro no Diário, siga seus objetivos e confira o saque antes de concluir.",
+          "camada": "tesouros",
+          "x": 14472,
+          "y": 3738.0480000000007,
+          "coordenada_original": [
+            197.593,
+            226.125
+          ],
+          "referencia_original": "treasurehunt[6].coords[0]",
+          "tipo_icone": "treasurehunt",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "The Secret Life of Count Romilly",
+          "termos_busca": "Hearts of Stone HoS The Secret Life of Count Romilly romilly",
+          "identificador_texto": 1130758,
+          "chave_missao": "treasurehunt.romilly",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-caca-ao-tesouro-8-1",
+          "titulo": "A capela amaldiçoada",
+          "texto": "Hearts of Stone. Recolha e leia as pistas deste ponto. Ative a caça ao tesouro no Diário, siga seus objetivos e confira o saque antes de concluir.",
+          "camada": "tesouros",
+          "x": 13603.968,
+          "y": 668.0319999999992,
+          "coordenada_original": [
+            245.562,
+            212.562
+          ],
+          "referencia_original": "treasurehunt[7].coords[0]",
+          "tipo_icone": "treasurehunt",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "The Cursed Chapel",
+          "termos_busca": "Hearts of Stone HoS The Cursed Chapel cursed",
+          "identificador_texto": 1136507,
+          "chave_missao": "treasurehunt.cursed",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-caca-ao-tesouro-9-1",
+          "titulo": "A redenção de Drakenborg",
+          "texto": "Hearts of Stone. Investigue a caverna com os sentidos de bruxo, recolha e leia o documento encontrado. Siga a caça ao tesouro pelo Diário e confira o recipiente antes de concluir. Ponto em interior ou subsolo; procure o acesso indicado no Diário, pois o terreno mostra a superfície.",
+          "camada": "tesouros",
+          "x": 8552,
+          "y": 216,
+          "coordenada_original": [
+            252.625,
+            133.625
+          ],
+          "referencia_original": "treasurehunt[8].coords[0]",
+          "tipo_icone": "treasurehunt",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "The Drakenborg Redemption",
+          "termos_busca": "Hearts of Stone HoS The Drakenborg Redemption redemption",
+          "identificador_texto": 1113505,
+          "chave_missao": "treasurehunt.redemption",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-caca-ao-tesouro-10-1",
+          "titulo": "Jogo de espionagem",
+          "texto": "Hearts of Stone. Recolha e leia as pistas deste ponto. Ative a caça ao tesouro no Diário, siga seus objetivos e confira o saque antes de concluir.",
+          "camada": "tesouros",
+          "x": 9977.024,
+          "y": 1142.0159999999996,
+          "coordenada_original": [
+            238.156,
+            155.891
+          ],
+          "referencia_original": "treasurehunt[9].coords[0]",
+          "tipo_icone": "treasurehunt",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "Tinker, Hunter, Soldier, Spy",
+          "termos_busca": "Hearts of Stone HoS Tinker, Hunter, Soldier, Spy tinker",
+          "identificador_texto": 1134728,
+          "chave_missao": "treasurehunt.tinker",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-caca-ao-tesouro-11-1",
+          "titulo": "Espada, fome e perfídia",
+          "texto": "Hearts of Stone. Recolha e leia as pistas deste ponto. Ative a caça ao tesouro no Diário, siga seus objetivos e confira o saque antes de concluir.",
+          "camada": "tesouros",
+          "x": 6019.968,
+          "y": 912,
+          "coordenada_original": [
+            241.75,
+            94.062
+          ],
+          "referencia_original": "treasurehunt[10].coords[0]",
+          "tipo_icone": "treasurehunt",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "The Sword, Famine and Perfidy",
+          "termos_busca": "Hearts of Stone HoS The Sword, Famine and Perfidy perfidy",
+          "identificador_texto": 1113928,
+          "chave_missao": "treasurehunt.perfidy",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-caca-ao-tesouro-25-1",
+          "titulo": "Um legado negro",
+          "texto": "Hearts of Stone. Disponível durante Abre-te sésamo!. Referência do leilão dos Borsodi. Arremate a estatueta, mande desmontá-la e leia o testamento para seguir até as Ruínas do Castelo Arnskrone. Este ponto não indica o baú final.",
+          "camada": "tesouros",
+          "x": 10635.968,
+          "y": 6116.031999999999,
+          "coordenada_original": [
+            160.437,
+            166.187
+          ],
+          "referencia_original": "treasurehunt[24].coords[0]",
+          "tipo_icone": "treasurehunt",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "A Dark Legacy",
+          "termos_busca": "Hearts of Stone HoS A Dark Legacy legacy",
+          "identificador_texto": 1137126,
+          "chave_missao": "treasurehunt.legacy",
+          "guia": {
+            "capitulo": "hos-inicio",
+            "passo": 4,
+            "listas": [
+              "hos-leilao-lista"
+            ],
+            "itens": [
+              "leilao-estatueta"
+            ],
+            "rotulo": "Ver no guia"
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "hos-caca-ao-tesouro-26-1",
+          "titulo": "Das margens distantes de Ofier",
+          "texto": "Hearts of Stone. Converse com o mercador ofieri no Moinho Superior e procure os quatro diagramas seguindo o Diário. Leve-os para tradução; fabricar a armadura e obter a sela são tarefas separadas.",
+          "camada": "tesouros",
+          "x": 13664.96,
+          "y": 1058.0480000000007,
+          "coordenada_original": [
+            239.468,
+            213.515
+          ],
+          "referencia_original": "treasurehunt[25].coords[0]",
+          "tipo_icone": "treasurehunt",
+          "expansao": "Hearts of Stone",
+          "titulo_original": "From Ofier's Distant Shores",
+          "termos_busca": "Hearts of Stone HoS From Ofier's Distant Shores shores",
+          "identificador_texto": 1135736,
+          "chave_missao": "treasurehunt.shores",
+          "guia": {
+            "capitulo": "hos-final",
+            "passo": 3,
+            "listas": [
+              "hos-ofier-lista"
+            ],
+            "itens": [
+              "ofier-diagramas"
             ],
             "rotulo": "Ver no guia"
           },

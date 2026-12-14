@@ -130,7 +130,7 @@
       "texto": "Guardar save antes de Cenas de um casamento.\nReconstruir as oito memórias, incluindo a primeira opcional no jardim.\nNo confronto dos seis pesadelos, provocar todos antes de derrotar qualquer um.\nTerminar a história da expansão.\nCompletar as demais conquistas de equipamento, acampamentos, combate, alquimia e Gwent.",
       "dlc": "Hearts of Stone",
       "conquistas": ["curator-of-nightmares", "when-its-many-against-one", "pacta-sunt-servanda", "wild-rose-dethorned", "i-wore-ofieri-before-it-was-cool", "killed-it", "can-quit-anytime-i-want", "return-to-sender", "rad-steez-bro", "moo-rderer"],
-      "listas": ["hos-memorias-lista", "hos-ofier-lista"],
+      "listas": ["hos-memorias-lista", "hos-ofier-lista", "hos-cavaleiros-lista"],
       "pre_requisitos": [],
       "alertas": [
         {"identificador": "mundo-pintado","tipo": "ponto_de_nao_retorno","texto": "confirmar Curador de pesadelos e Quando são muitos contra um… antes de sair do segmento. Usar save separado se necessário.","spoiler": null}
@@ -706,7 +706,7 @@
       "titulo": "Rosa selvagem sem espinhos",
       "texto": "Elimine os cavaleiros caídos e saqueie os oito acampamentos da área expandida a nordeste do continente.",
       "dlc": "Hearts of Stone",
-      "listas": [],
+      "listas": ["hos-cavaleiros-lista"],
       "spoiler": null,
       "identificador_conquista_steam": "EP1_9"
     },
@@ -1058,6 +1058,21 @@
         {"identificador": "memoria-7","texto": "Restaurar a sétima cena.","spoiler": null},
         {"identificador": "memoria-8","texto": "Restaurar a oitava cena.","spoiler": null},
         {"identificador": "memoria-pesadelos","texto": "Ativar os seis adversários antes de eliminar qualquer um e confirmar as duas conquistas.","spoiler": null}
+      ]
+    },
+    {
+      "identificador": "hos-cavaleiros-lista",
+      "titulo": "Cavaleiros caídos: oito acampamentos",
+      "dlc": "Hearts of Stone",
+      "itens": [
+        {"identificador": "hos-cavaleiros-1","texto": "Acampamento 1 · Derrotar os cavaleiros caídos e saquear o baú; o link abre a posição correspondente no mapa.","spoiler": null},
+        {"identificador": "hos-cavaleiros-2","texto": "Acampamento 2 · Derrotar os cavaleiros caídos e saquear o baú; o link abre a posição correspondente no mapa.","spoiler": null},
+        {"identificador": "hos-cavaleiros-3","texto": "Acampamento 3 · Derrotar os cavaleiros caídos e saquear o baú; o link abre a posição correspondente no mapa.","spoiler": null},
+        {"identificador": "hos-cavaleiros-4","texto": "Acampamento 4 · Derrotar os cavaleiros caídos e saquear o baú; o link abre a posição correspondente no mapa.","spoiler": null},
+        {"identificador": "hos-cavaleiros-5","texto": "Acampamento 5 · Derrotar os cavaleiros caídos e saquear o baú; o link abre a posição correspondente no mapa.","spoiler": null},
+        {"identificador": "hos-cavaleiros-6","texto": "Acampamento 6 · Derrotar os cavaleiros caídos e saquear o baú; o link abre a posição correspondente no mapa.","spoiler": null},
+        {"identificador": "hos-cavaleiros-7","texto": "Acampamento 7 · Derrotar os cavaleiros caídos e saquear o baú; o link abre a posição correspondente no mapa.","spoiler": null},
+        {"identificador": "hos-cavaleiros-8","texto": "Acampamento 8 · Derrotar os cavaleiros caídos e saquear o baú; o link abre a posição correspondente no mapa.","spoiler": null}
       ]
     },
     {

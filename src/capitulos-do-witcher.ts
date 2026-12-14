@@ -666,9 +666,22 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
         onde: 'Área expandida a nordeste do continente e ficha da expansão no guia',
         como: [
           'Procure os oito acampamentos dos cavaleiros caídos no nordeste. Depois de cada combate, saqueie o baú antes de sair.',
+          'Use o checklist dos cavaleiros caídos para abrir cada posição no mapa. Marque cada acampamento depois de derrotar o grupo e saquear o baú; mapa, checklist e conquista têm registros independentes.',
           'Confira na lista da expansão os desafios de deslizar, usar poções e devolver flechas. Faça um por vez e valide na plataforma.',
-          'Para Mandou ver, use espiões para ter mais cartas e combine unidades e multiplicadores na mesma fila. Vença uma rodada com pelo menos 187 de força.',
         ].join('\n'),
+        conquista: 'wild-rose-dethorned',
+        checklist: 'hos-cavaleiros-lista',
+      },
+      {
+        titulo: 'Confira as cartas de Shani e Olgierd e prepare a rodada de Gwent',
+        onde: 'Clínica de Shani e taverna Alquimia, em Oxenfurt',
+        antes: 'Priorize Olgierd depois da missão inicial e antes de Cenas de um casamento. A presença dos jogadores depende da história.',
+        como: [
+          'Procure Shani na clínica de Oxenfurt e escolha jogar Gwent. Depois da vitória, confira Olgierd von Everec no baralho e registre a carta na coleção de Hearts of Stone.',
+          'Encontre Olgierd na taverna Alquimia enquanto ele estiver disponível. Vença a partida e confira Sapo entre as cartas de Monstros. Os pontos do mapa são referências dos jogadores, sem detectar suas vitórias.',
+          'Para Mandou ver, salve antes de uma partida e use espiões para reunir cartas. Combine unidades e multiplicadores na mesma fila até vencer uma rodada com pelo menos 187 de força.',
+        ].join('\n'),
+        conferir: 'Confira as cartas no baralho e a conquista na plataforma. Marcar o mapa ou o checklist não desbloqueia Mandou ver.',
         conquista: 'killed-it',
       },
     ],

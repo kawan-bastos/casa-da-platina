@@ -65,7 +65,7 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
       <p>{perfil}. Marque cada ponto depois de conferir o resultado no jogo. O aplicativo não detecta visitas ou coletas.
         As marcações do mapa, os checklists do guia e os desbloqueios Steam são independentes.
         O mapa é único, sem divisão por plataforma. Contas identificadas mantêm perfis próprios.</p>
-      <p>Terreno e ícones são carregados dos repositórios Witcher 3 Map e exigem internet. Os marcadores e seu progresso ficam no aplicativo.</p>
+      <p>Terreno e ícones são carregados dos repositórios Witcher 3 Map e exigem internet. Velen e Novigrad usam o terreno ampliado da continuação comunitária, incluindo Hearts of Stone. Os marcadores e seu progresso ficam no aplicativo.</p>
       <p>Dados de {fonteDoMapaDoWitcher.autoria}, adaptados do Witcher 3 Map: seleção, adaptação de coordenadas,
         descrições em português e vínculos editoriais. Dados adaptados sob CC BY-NC-SA 4.0, com uso não comercial e compartilhamento pela mesma licença.</p>
       <p>Missões e contratos complementados pela continuação de BaHTsIzBEdEvi (root-BB), msinger, Gerignak e colaboradores,
@@ -73,19 +73,23 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
       <a href={fonteDoMapaDoWitcher.endereco} target="_blank" rel="noopener noreferrer">Pomar Branco · conjunto original e revisão</a>
       <a href={fonteDoMapaDeVelen.endereco} target="_blank" rel="noopener noreferrer">Velen e Novigrad · conjunto original e revisão</a>
       <a href="https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-velen.js"
-        target="_blank" rel="noopener noreferrer">Missões e contratos · continuação comunitária e revisão</a>
+        target="_blank" rel="noopener noreferrer">Missões, contratos e Hearts of Stone · continuação comunitária e revisão</a>
+      <a href="https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/velen"
+        target="_blank" rel="noopener noreferrer">Terreno ampliado de Velen e Novigrad · continuação de msinger, extraído do REDkit</a>
       <a href="/licencas/mapa-pomar-branco.txt" target="_blank" rel="noopener noreferrer">Pomar Branco · créditos e licença</a>
       <a href="/licencas/mapa-velen-novigrad.txt" target="_blank" rel="noopener noreferrer">Velen e Novigrad · créditos e licença</a>
+      <a href="/licencas/mapa-hearts-of-stone.txt" target="_blank" rel="noopener noreferrer">Hearts of Stone · créditos e licença</a>
+      <a href="https://store.steampowered.com/eula/2684660_eula_1" target="_blank" rel="noopener noreferrer">REDkit · termos da ferramenta, separados da licença dos dados</a>
       <a href="https://github.com/witcher3map/witcher3map-maps/blob/df7fa74609df7587afc324e569d2574cf5b4f1ec/README.md"
         target="_blank" rel="noopener noreferrer">Origem do terreno e créditos de extração</a>
       <p>Terreno e ícones pertencem à CD PROJEKT RED; extração creditada a DesignGears e hhrhhr. São referências remotas para consulta pessoal,
         sem cópias no instalador. A licença comunitária dos dados não licencia a arte do jogo. A fonte declara uso sem permissão específica;
         a redistribuição offline desses recursos permanece sem autorização comprovada.
         Pontos e serviços foram conferidos em fontes; esta entrega não afirma uma verificação presencial de todos os locais no jogo.
-        Velen e Novigrad incluem Oxenfurt no mesmo terreno; esta etapa usa o conjunto base da fonte.
-        Em Velen e Novigrad, os nomes das placas, dos equipamentos e das missões incluídas foram conferidos nos arquivos de idioma do jogo em português do Brasil.
+        Velen e Novigrad incluem Oxenfurt e Hearts of Stone no mesmo terreno. Os pontos da expansão são identificados no texto e podem ser encontrados pela busca por Hearts of Stone ou HoS.
+        Em Velen e Novigrad, os nomes selecionados de placas, equipamentos e missões foram conferidos nos arquivos de idioma do jogo em português do Brasil; os rótulos adicionais são editoriais.
         Os textos de orientação são editoriais; os nomes originais e as grafias anteriores continuam pesquisáveis.
-        Outras regiões e os pontos exclusivos de Hearts of Stone ficam para etapas futuras.</p>
+        Outras regiões, Blood and Wine e os mapas de interiores ficam para etapas futuras. Pontos de subsolo são indicados sobre a superfície, com aviso de acesso no cartão.</p>
       <p>Projeto de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED. The Witcher e suas marcas pertencem aos respectivos titulares.</p>
     </details>
   </div>;
