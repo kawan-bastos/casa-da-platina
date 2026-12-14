@@ -44,6 +44,8 @@ No roteiro, monte uma lista de `PassoDoGuia` dentro de `.passos-do-capitulo`. O 
 
 Use o espaçamento de The Witcher 3 entre o aviso, as ações numeradas, a conferência e as mídias. Ao fim do capítulo, use os cartões de conquista com arte oficial e agrupe os itens em **Colecionáveis deste capítulo**. Mostre itens com marcadores e links de cor neutra, sem sublinhado, com destaque ao passar o mouse e ao receber foco. O nome leva ao item e abre seu checklist.
 
+Quando existir relação conferida com o mapa, o item de checklist pode receber um complemento pela opção compartilhada `renderizarComplementoDoItem` de `ListasDeVerificacao`. O link fica **fora do rótulo do checkbox** e navega sem marcar o item; vários pontos podem ser reunidos em um grupo recolhido. Passos também oferecem retorno aos pontos relacionados. Não sincronizar conclusões entre mapa, checklist e conquistas. A adoção em Velen e Novigrad e os novos passos de contratos/Gwent estão documentados em [Velen e Novigrad](mapa-de-velen-e-novigrad.md); não foram ensaiados na janela, conforme a orientação atual do usuário.
+
 ## Referência de profundidade editorial
 
 Leia [o capítulo de Pomar Branco](../src/capitulos-do-witcher.ts) procurando por `pomar-branco`. Ele divide a tarefa em chegar e salvar, comprar de Elsa, vencer Aldert e confirmar a carta de Zoltan. Cada passo explica onde começa, quem é o personagem, o que a pessoa deve fazer e o que ela verá ao concluir. Use a mesma granularidade para cada jogo. Veja [os critérios de escrita, pesquisa, imagens e vídeos](padrao-dos-guias.md).

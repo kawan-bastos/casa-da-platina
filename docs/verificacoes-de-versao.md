@@ -1,5 +1,17 @@
 # Verificações de versão
 
+## Ampliação do jogo base e ícones da busca · 14 de dezembro de 2026
+
+Velen e Novigrad passam de 469 para 599 posições no código: 24 posições associadas a 20 contratos, 92 de missões secundárias e 14 jogadores de Gwent adicionais. A continuação comunitária de msinger foi consultada na revisão `76f436674a51e2b5a620d09ec82416b6f3ee7ee9`. O filtro considera atributos de marcador e catálogo de missões, exclui Hearts of Stone e mods e reaproveita Barão e Jogo grande sem duplicar atividades. O terreno, a projeção e as coordenadas anteriores não mudaram.
+
+Foram preparados os dados e revisados os vínculos por leitura das fontes e do código. Os nomes selecionados de 97 placas, 30 equipamentos e missões/pré-requisitos foram conferidos por ID entre `en.w3strings` e `br.w3strings` do build instalado 26940956, em leitura, sem abrir ou alterar o jogo. A tabela guarda somente nomes selecionados, originais e IDs. Os geradores de conteúdo foram executados; isso não constitui teste do aplicativo. Arginas foi associado ao registro de resgate do comerciante por coordenada exata e identidade da fonte, sem deslocar ou substituir o ponto antigo.
+
+O código adiciona ícones reais nos resultados da busca, opção de vínculo por item no checklist e novos passos de contratos e Gwent em Novigrad. Todos os IDs anteriores e as chaves de progresso foram preservados. Mapa e checklist continuam com conclusão manual independente. Capas e cabeçalhos não foram modificados nesta etapa. A atribuição e os limites de redistribuição da arte estão em [Velen e Novigrad](mapa-de-velen-e-novigrad.md).
+
+**Não foram executados testes, checagem TypeScript, Vite, Cargo, compilação, instalador ou abertura do aplicativo nesta ampliação**, por instrução do usuário. Não há confirmação visual dos novos ícones, filtros, posições, vínculos, navegação por teclado ou persistência nesta revisão. O usuário fará essa conferência. Nenhum push ou publicação foi feito.
+
+Após a primeira etapa descrita abaixo e antes desta ampliação, o pedido explícito do usuário gerou um debug com sucesso (`Finished dev profile [unoptimized + debuginfo]`), sem testes nem abertura da janela. Assim, o executável existente ainda contém **469 pontos**, e não as alterações atuais. Não compilar novamente sem solicitação; quando solicitado, usar debug, sem release ou instalador por iniciativa própria.
+
 ## Velen e Novigrad, preparação do código · 14 de dezembro de 2026
 
 Foram investigadas a tabela `mapdata-velen.js`, as traduções da fonte, os tamanhos de ícones, o carregamento original e a pasta de tiles `velen`, nas revisões já fixadas. O gerador adaptou 469 posições do conjunto base, com nomes originais pesquisáveis, instruções em português e quatro vínculos ao roteiro/checklists. As coordenadas planas originais são mantidas. O conjunto `hos_velen` foi identificado e ficou fora desta etapa.

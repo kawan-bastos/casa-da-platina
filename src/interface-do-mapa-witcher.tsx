@@ -83,7 +83,7 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
         a redistribuição offline desses recursos permanece sem autorização comprovada.
         Pontos e serviços foram conferidos em fontes; esta entrega não afirma uma verificação presencial de todos os locais no jogo.
         Velen e Novigrad incluem Oxenfurt no mesmo terreno; esta etapa usa o conjunto base da fonte.
-        Os nomes das placas, dos equipamentos e das missões foram conferidos nos arquivos de idioma do jogo em português do Brasil.
+        Em Velen e Novigrad, os nomes das placas, dos equipamentos e das missões incluídas foram conferidos nos arquivos de idioma do jogo em português do Brasil.
         Os textos de orientação são editoriais; os nomes originais e as grafias anteriores continuam pesquisáveis.
         Outras regiões e os pontos exclusivos de Hearts of Stone ficam para etapas futuras.</p>
       <p>Projeto de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED. The Witcher e suas marcas pertencem aos respectivos titulares.</p>
