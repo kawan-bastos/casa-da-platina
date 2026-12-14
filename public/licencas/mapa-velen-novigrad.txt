@@ -1,0 +1,25 @@
+Velen e Novigrad · Casa da Platina
+
+Dados comunitários: Witcher 3 Map, de untamed0, mcarver e colaboradores.
+Fonte: https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/assets/scripts/custom/mapdata-velen.js
+Textos da fonte: assets/locales/en/v.json e assets/locales/en/general.json, na mesma revisão.
+Créditos: https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/README.md
+Consulta: 14 de dezembro de 2026.
+
+Alterações: adaptação de 469 posições do mapa base de Velen e Novigrad, incluindo Oxenfurt; coordenadas originais preservadas; categorias, títulos e descrições em português; nomes originais para pesquisa; quatro relações com passos e listas já existentes. As traduções dos nomes de lugares são editoriais e não afirmam conferência integral com a localização brasileira do jogo. Não foram adicionadas posições nem os pontos exclusivos de Hearts of Stone.
+
+Dados adaptados: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Texto integral: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.pt
+O texto integral em inglês também acompanha a aplicação no arquivo mapa-pomar-branco.txt, nesta mesma pasta de licenças.
+Uso não comercial; preservar a atribuição e compartilhar adaptações sob a mesma licença.
+Os dados ficam separados da licença GPL do código do aplicativo. Nenhum motor ou script do projeto comunitário é incorporado ao aplicativo; o gerador extrai somente sua tabela de dados.
+
+Terreno e ícones: propriedade da CD PROJEKT RED; extração creditada a DesignGears e hhrhhr. São referências remotas para consulta pessoal, sem cópias de tiles ou ícones no instalador. A licença dos dados comunitários não licencia a arte do jogo. A fonte declara uso sem permissão específica; não foi estabelecida autorização para redistribuição offline ou uso comercial desses recursos. A disponibilidade no GitHub e o carregamento remoto não concedem autorização de uso ou redistribuição.
+Terreno: https://github.com/witcher3map/witcher3map-maps/tree/df7fa74609df7587afc324e569d2574cf5b4f1ec/velen
+Ícones: https://github.com/witcher3map/witcher3map/tree/437241a978a13a1ca9114301d9ef887fadf4f260/assets/images/icons
+Diretrizes oficiais: https://www.cdprojektred.com/pt-br/fan-content
+Contrato de Usuário: https://regulations.cdprojektred.com/pt-br/user_agreement
+
+Este é um trabalho de fã não oficial e não tem aprovação/endosso da CD PROJEKT RED.
+The Witcher e suas marcas pertencem aos respectivos titulares.
