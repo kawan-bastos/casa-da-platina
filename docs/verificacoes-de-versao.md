@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Velen e Novigrad, preparação do código · 14 de dezembro de 2026
+
+Foram investigadas a tabela `mapdata-velen.js`, as traduções da fonte, os tamanhos de ícones, o carregamento original e a pasta de tiles `velen`, nas revisões já fixadas. O gerador adaptou 469 posições do conjunto base, com nomes originais pesquisáveis, instruções em português e quatro vínculos ao roteiro/checklists. As coordenadas planas originais são mantidas. O conjunto `hos_velen` foi identificado e ficou fora desta etapa.
+
+A integração acrescenta seleção de cartografia por região, tratamento TMS para `CRS.Simple`, contador próprio de 58/469 conforme a região, retorno ao mapa pelos passos/listas e seleção da região pelo marcador do endereço. A CSP permite a pasta remota de Velen na revisão específica; a atribuição nova foi cadastrada nos recursos. Chaves e migração de Pomar Branco, conclusão manual, capas, filtros e apresentação compacta foram preservados no código.
+
+**Alcance:** leitura das fontes e revisão do código/documentação, com geração dos dados de conteúdo. Não foram executados testes automatizados, TypeScript, Vite, Cargo, instalador ou ensaio na janela; o usuário reservou os testes e não pediu compilação nesta etapa. Não há confirmação visual de alinhamento, zoom, região selecionada, links ou persistência desta adição. Os resultados de Pomar Branco nas seções anteriores não cobrem Velen e Novigrad. O debug anterior ainda precisa ser recompilado quando solicitado. [Detalhes e limitações](mapa-de-velen-e-novigrad.md).
+
+Os READMEs e as condições oficiais foram consultados novamente. Os dados adaptados preservam CC BY-NC-SA 4.0 e a arte segue distinta. Não foi estabelecida autorização para redistribuição offline dos tiles/ícones; permanecem referências remotas. Nenhum push ou publicação realizado.
+
 ## Alinhamento, capa no guia e entregas debug · 13 de dezembro de 2026
 
 O commit `fcad1d5` deu mais especificidade à regra do título da barra do mapa, impedindo que `.painel h2` restabelecesse margem inferior e o deslocasse em relação ao seletor. O commit `e3575cd` passou a capa existente também ao cabeçalho de Guia de Platina, com dimensões e espaço flexível no estilo compartilhado. Nenhum dos ajustes mudou IDs, coordenadas ou marcações do mapa.

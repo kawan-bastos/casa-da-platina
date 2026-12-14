@@ -1,6 +1,6 @@
 # Sistema de mapas: referência para continuidade
 
-Estado documentado em 13 de dezembro de 2026. Leia este arquivo antes de modificar os mapas ou retomar o trabalho em outro chat. Ele consolida as decisões do usuário e o funcionamento do código atual. O histórico detalhado de fontes está em [Mapa de Pomar Branco](mapa-de-pomar-branco.md); os ensaios anteriores estão em [Verificações de versão](verificacoes-de-versao.md).
+Estado atualizado em 14 de dezembro de 2026. Leia este arquivo antes de modificar os mapas ou retomar o trabalho em outro chat. Ele consolida as decisões do usuário e o funcionamento do código atual. As fontes e configurações específicas estão em [Mapa de Pomar Branco](mapa-de-pomar-branco.md) e [Velen e Novigrad](mapa-de-velen-e-novigrad.md); os ensaios anteriores estão em [Verificações de versão](verificacoes-de-versao.md).
 
 ## Orientações atuais do usuário
 
@@ -17,14 +17,14 @@ Abra a página de **The Witcher 3 → Mapa interativo**, quarta aba depois de **
 
 Pomar Branco deve mostrar o terreno real: estradas, rios, vegetação e assentamentos, com os ícones reconhecíveis da fonte comunitária. Não reconstruir a região como uma grade, um SVG aproximado ou círculos coloridos. Não inventar coordenadas nem deslocar pontos para evitar sobreposição. A captura de referência enviada pelo usuário orienta a composição; ela não serve para extrair novas posições de marcadores.
 
-A entrega atual inclui somente Pomar Branco e 58 pontos selecionados de fontes verificadas. O conteúdo chega com o aplicativo, sem importação manual de JSON ou instalação de pacote pelo jogador. O terreno e os ícones exigem conexão; os dados, os textos e o progresso são locais. Não afirmar que todos os baús, NPCs ou missões do jogo estão cobertos.
+A implementação atual inclui Pomar Branco, com 58 pontos, e a primeira etapa de Velen e Novigrad, com 469 posições do conjunto base, incluindo Oxenfurt. Velen e Novigrad compartilham um terreno; não criar uma divisão geográfica inventada. O conteúdo chega com o aplicativo, sem importação manual de JSON ou instalação de pacote pelo jogador. O terreno e os ícones exigem conexão; os dados, os textos e o progresso são locais. Não afirmar que todos os baús, NPCs ou missões da edição atual estão cobertos. A etapa de Velen está no código e ainda não foi compilada nem testada.
 
 ## Composição visual que deve ser preservada
 
 | Área | Comportamento esperado |
 | --- | --- |
 | Cabeçalho do jogo | Capa à esquerda do título e das plataformas, arte panorâmica ao fundo e ação compartilhada de iniciar/desistir da platina. A capa aparece nas abas Mapa interativo e Guia de Platina. |
-| Primeira barra do mapa | Texto **Mapa interativo**, divisor vertical, seletor **Pomar Branco**, contador de pontos concluídos, busca e botão de tela cheia. Sem símbolo/emoji junto ao título e sem o rótulo visível Região; o nome acessível do seletor continua existindo. |
+| Primeira barra do mapa | Texto **Mapa interativo**, divisor vertical, seletor com **Pomar Branco** e **Velen e Novigrad**, contador da região, busca e botão de tela cheia. Sem símbolo/emoji junto ao título e sem o rótulo visível Região; o nome acessível do seletor continua existindo. |
 | Alinhamento | Título, divisor e seletor centralizados verticalmente na mesma barra. Não compensar com deslocamentos arbitrários ou margens negativas. |
 | Segunda barra | Categorias compactas com ícones, Todos e Ocultar concluídos. Sem seleção Steam/Xbox/PlayStation, sem controle de spoilers e sem barra de rolagem visível. |
 | Navegação pelas categorias | Arrastar com o botão esquerdo, deslizar no toque ou navegar pelo teclado. Arrastar não pode ligar/desligar categorias involuntariamente. |
@@ -35,7 +35,7 @@ A entrega atual inclui somente Pomar Branco e 58 pontos selecionados de fontes v
 | Créditos | Canto inferior direito, em branco sobre fundo preto translúcido. Preservar CD PROJEKT RED e Witcher 3 Map. |
 | Informações legais | Manter em Progresso, fontes e licença, recolhido. O aviso de projeto de fã foi retirado do rodapé permanente, não apagado dos créditos/documentos. |
 
-O contador mostra a conclusão sobre o conjunto de 58 pontos; filtrar categorias ou ocultar concluídos não transforma o total em outra coleção. Os filtros começam com todas as categorias disponíveis. Busca, filtros e Ocultar concluídos são estados de interface; as marcações individuais são persistidas.
+O contador mostra a conclusão sobre o conjunto da região selecionada: 58 pontos em Pomar Branco ou 469 em Velen e Novigrad. Filtrar categorias ou ocultar concluídos não muda o denominador nem soma as regiões. Os filtros começam com todas as categorias disponíveis. Busca, filtros e Ocultar concluídos são estados de interface; as marcações individuais são persistidas.
 
 Locais de Poder não devem apresentar **Orientação e cuidados**. Os textos devem dizer o que fazer e a recompensa/condição relevante, sem repetir referências aproximadas a placas em cada cartão. Não reduzir a ponto de apagar avisos necessários de Gwent, contratos ou colecionáveis. O componente permite orientação expansível para textos longos de outros tipos; atualmente o limite é 300 caracteres e Locais de Poder ficam excluídos desse controle.
 
@@ -61,6 +61,7 @@ FichaDoPiloto
 | [mapa-do-witcher.ts](../src/mapa-do-witcher.ts) | Adapta o JSON, aplica descrições atuais, retira spoilers deste mapa e associa pontos aos passos. Também mantém a função das chaves antigas para migração. |
 | [textos-do-mapa-witcher.ts](../src/textos-do-mapa-witcher.ts) | Descrições concisas em português por tipo e por ponto específico. |
 | [mapa-pomar-branco.json](../conteudo/mapa-pomar-branco.json) | Camadas, 58 IDs estáveis, dados de origem, coordenadas originais e campos antigos de compatibilidade. |
+| [mapa-velen-novigrad.json](../conteudo/mapa-velen-novigrad.json) | 469 posições do conjunto base, coordenadas planas, nomes originais pesquisáveis e quatro vínculos editoriais. |
 | [progresso-do-mapa-witcher.ts](../src/progresso-do-mapa-witcher.ts) | Chave única por perfil e migração das marcações anteriores. |
 | [usar-progresso-do-jogo.ts](../src/usar-progresso-do-jogo.ts), [progresso.ts](../src/progresso.ts) | Carregamento, preparação opcional, gravação e mensagens de falha usando a persistência existente via Tauri. |
 | [marcadores-do-mapa.ts](../src/marcadores-do-mapa.ts) | Regras compartilhadas de revelação/conclusão de mapas genéricos. Pomar Branco usa a alternativa de conclusão individual. |
@@ -68,8 +69,9 @@ FichaDoPiloto
 | [mapa-integrado.css](../src/mapa-integrado.css) | Layout da aba, barras compactas, cartão sobre o terreno, filtros arrastáveis, tela cheia, créditos e alinhamento do título. |
 | [mapas-do-jogo.css](../src/mapas-do-jogo.css) | Apresentação compartilhada dos mapas; não substituir tudo por regras específicas do Witcher. |
 | [gerar-mapa-pomar-branco.mjs](../scripts/gerar-mapa-pomar-branco.mjs) | Regeneração editorial dos dados da revisão fixada; não é uma etapa exigida ao jogador nem deve rodar automaticamente em cada build. |
+| [gerar-mapa-velen-novigrad.mjs](../scripts/gerar-mapa-velen-novigrad.mjs) e [textos-velen-novigrad.mjs](../scripts/textos-velen-novigrad.mjs) | Regeneração e textos da segunda região, preservando os IDs e o conjunto base da fonte. |
 
-Existem dois caminhos no motor compartilhado. Com `cartografia`, Pomar Branco usa tiles e Mercator. Sem `cartografia`, mapas de pacotes continuam usando imagem, `CRS.Simple` e suas regras existentes. Não remover esse segundo caminho nem aplicar a ele, automaticamente, a retirada de spoilers ou a unificação de progresso específica do Witcher.
+Existem três caminhos no motor compartilhado: cartografia Mercator em Pomar Branco, cartografia plana em Velen e Novigrad, e imagem com `CRS.Simple` nos mapas de pacotes sem cartografia. `cartografiasDoWitcher` seleciona a configuração por ID de região; os componentes mantêm a alternativa de cartografia única para os demais consumidores. Não remover o caminho dos pacotes nem aplicar a ele, automaticamente, a retirada de spoilers ou a unificação de progresso específica do Witcher.
 
 ## Montagem do terreno e alinhamento
 
@@ -87,7 +89,9 @@ As fontes são [witcher3map](https://github.com/witcher3map/witcher3map) e [witc
 | Posição dos marcadores | `coordenada_original` em `[latitude, longitude]`, associada ao mesmo ID do JSON |
 | Âncora dos ícones | Centro: `[largura / 2, altura / 2]`, com dimensões da fonte |
 
-Os campos `x/y` antigos continuam no JSON, mas não são a posição usada sobre os tiles. Não misturar pixels de uma imagem com latitude/longitude. No nível 4, o equador está em y=2048 no mundo Mercator: o topo da região não é o topo do mundo. Para um pixel Mercator, o índice TMS vertical é `2 ** zoom - 1 - floor(y / 256)`. As funções auxiliares de projeção estão em `cartografia-do-witcher.ts`.
+Esta tabela descreve **Pomar Branco**. Velen e Novigrad usam `CRS.Simple`, limites `[0, 0]` a `[256, 224]`, tiles nativos 2–6 e máximo de visualização 6. A classe `CamadaTmsPlana` adapta a linha do arquivo com `-linhaLeaflet - 1`; o TMS automático do Leaflet não faz essa inversão no CRS infinito. Veja [a montagem de Velen](mapa-de-velen-e-novigrad.md#projeção-e-montagem-dos-tiles) antes de alterar essa parte.
+
+Os campos `x/y` continuam nos JSONs por compatibilidade, mas não são a posição usada sobre os tiles. Não misturar pixels de uma imagem, unidades do plano e latitude/longitude geográfica. Em Pomar Branco, no nível 4, o equador está em y=2048 no mundo Mercator: o topo da região não é o topo do mundo. Para um pixel Mercator, o índice TMS vertical é `2 ** zoom - 1 - floor(y / 256)`. As funções auxiliares Mercator em `cartografia-do-witcher.ts` continuam específicas desse caminho.
 
 O enquadramento começa com `fitBounds`, seguido do zoom que preenche a área. **Centralizar** repete essa composição. Não usar a média aritmética das latitudes como substituta do centro projetado: isso já deslocou o enquadramento para o norte. O `ResizeObserver` invalida o tamanho, recalcula o limite de afastamento e preserva a aproximação relativa ao tamanho da área, inclusive em tela cheia.
 
@@ -96,6 +100,8 @@ O afastamento mínimo depende do espaço disponível: `min(maximo, ceil(max(para
 ## Dados, progresso e vínculos
 
 O conjunto atual tem seis Locais de Poder, Gwent, contrato, missões selecionadas, tesouros, diagramas, colecionáveis, placas e serviços. A fonte tem cinco sinais com Quen repetido; não remover o segundo Quen como se fosse duplicata. As duas missões editoriais reaproveitam posições verificadas de Willis e Tomira, sem criar novas coordenadas. Uma pedra de amolar quase duplicada foi consolidada na seleção original; detalhes e fontes estão em [Mapa de Pomar Branco](mapa-de-pomar-branco.md#conteúdo-e-fontes).
+
+O parágrafo anterior descreve a seleção preservada de Pomar Branco. Velen e Novigrad acrescentam 469 pontos, entre eles oito Locais de Poder, 45 de Gwent e 97 placas. Seus quadros são pontos de leitura de avisos, não marcadores de alvos de contrato. IDs novos começam com `velen-`; IDs `pomar-`, chaves de perfil e a migração existente permanecem. Não alterar o marco de migração para importar pontos novos: eles são marcações normais na mesma chave, com contador próprio por região.
 
 **Mapa único não significa progresso compartilhado entre jogadores.** Steam, Xbox e PlayStation não têm três conjuntos de pontos nesta entrega. Sem conta identificada, a chave é `mapa-the-witcher-3-unico-local`; com conta, `mapa-the-witcher-3-unico-conta-ID`. O componente remonta quando a conta muda. A preferência de plataforma continua sendo usada internamente para abrir o guia/checklist correspondente; ela não filtra terreno, pontos ou conclusão do mapa.
 
@@ -106,6 +112,8 @@ Na primeira leitura, o perfil local reúne as marcações válidas das antigas c
 Os links são navegação, não sincronização de conclusão. As associações atuais levam Elsa/Bram ao passo 2, Aldert ao 3, Locais de Poder ao 5 e contrato/Tomira ao 6 de Pomar Branco. Alvos usam `guia-etapa-pomar-branco-passo-N`. Checklist inclui a carta de Zoltan, compras de Elsa e Demônio do Poço quando há correspondência. O guia e os itens relacionados oferecem retorno ao mapa com o ID selecionado. Pontos sem relação confirmada não devem receber um link genérico apresentado como objetivo específico.
 
 Pomar Branco adapta os marcadores com `spoiler: null`. Os antigos 41 pontos eram efeito do filtro de spoilers, não diferença de PlayStation. Não restaurar esse filtro neste mapa nem apagar os controles de spoilers do roteiro, das conquistas e dos outros mapas. O aplicativo não detecta visitas ou coletas no jogo; qualquer comunicação ao jogador deve deixar a marcação como ação manual.
+
+Velen e Novigrad seguem o mesmo comportamento integrado sem filtro de spoilers. Quatro relações explícitas com Barão, Keira, Zoltan e Passiflora abrem os passos correspondentes de Velen/Novigrad, com retorno pelos passos e listas. Um link com marcador seleciona automaticamente sua região. Não aplicar a associação de Demônio do Poço aos quadros de Velen apenas porque compartilham uma categoria.
 
 ## Capas e indicador de platina
 
@@ -160,6 +168,8 @@ Marcadores Leaflet são acessíveis por teclado, têm nome/alt e foco com desloc
 
 Antes de editar, localize o problema na camada correta da tabela de arquivos. Preserve IDs, coordenadas, atribuição, migração e separação entre mapa/checklist/conquistas. Para outra região, investigar seus próprios dados, projeção e direitos; não presumir que toda região do projeto usa Mercator. Para outro jogo, reutilizar os componentes e fornecer dados próprios, sem espalhar condições do Witcher no motor genérico.
 
+A adição de Velen e Novigrad em 14 de dezembro consultou a tabela, as traduções e as configurações da revisão fixada, os READMEs e as diretrizes oficiais. Somente os dados e a integração foram preparados: nenhum teste, abertura do aplicativo ou build foi feito nesta etapa. O executável debug anterior não contém a região nova. Conferência de alinhamento, navegação e persistência dessa adição permanece com o usuário; não reutilizar os resultados antigos como prova de seu funcionamento.
+
 Os 92 testes e os ensaios nativos registrados anteriormente pertencem às revisões indicadas em [Verificações de versão](verificacoes-de-versao.md), antes de o usuário assumir os testes. O ajuste final de alinhamento e a capa no guia receberam depois compilação debug, sem novos testes nem abertura do aplicativo. Não apresentar builds como aprovação visual ou como validação completa dos 58 locais no jogo. Permanecem pendentes a conferência presencial dos pontos, todos os nomes de placas, o indicador ativo com conta real e o layout final estreito.
 
 As capturas `mapa-pomar-branco.png` e `mapa-pomar-branco-430.png` são históricas da fase esquemática; `mapa-pomar-branco-terreno.png` e `aba-mapa-pomar-branco.png` mostram fases anteriores do terreno real. Nenhuma substitui a especificação atual das barras compactas, sem spoilers/plataformas e com as capas.
@@ -174,5 +184,7 @@ As capturas `mapa-pomar-branco.png` e `mapa-pomar-branco-430.png` são históric
 | `5f807db` | Terreno ampliado, tela cheia e controles compactos. |
 | `fcad1d5` | Correção da precedência CSS para alinhar o título ao seletor. |
 | `e3575cd` | Capa também no cabeçalho do Guia de Platina. |
+| `ca75677` | Dados base de Velen e Novigrad, gerador e atribuição. |
+| `ec371b9` | Segunda região, cartografia plana/TMS, contador, busca pelos nomes originais e vínculos editoriais. |
 
 As entregas esquemáticas anteriores permanecem no histórico Git e não definem o resultado desejado. Nenhuma etapa desta continuidade autoriza push, publicação, execução de testes ou recompilação sem solicitação.

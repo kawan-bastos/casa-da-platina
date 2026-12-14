@@ -2,7 +2,9 @@
 
 Para retomar em outro chat, leia primeiro [Sistema de mapas: referência para continuidade](sistema-de-mapas.md). Ele reúne a arquitetura, as decisões finais de interface, as correções solicitadas, as capas, o histórico de commits e a orientação atual de não executar testes e compilar somente debug quando solicitado. As seções abaixo preservam a investigação das fontes e os detalhes desta região.
 
-Primeira etapa, corrigida em 6–7 de dezembro de 2026. Abra **The Witcher 3 → Mapa interativo** na página do jogo. O mapa ocupa uma quarta aba, depois de Guia de Platina; a entrada Mapas Interativos foi retirada da lateral. Não é necessário importar um pacote. Só Pomar Branco está incluído.
+Primeira etapa, corrigida em 6–7 de dezembro de 2026. Abra **The Witcher 3 → Mapa interativo** na página do jogo. O mapa ocupa uma quarta aba, depois de Guia de Platina; a entrada Mapas Interativos foi retirada da lateral. Não é necessário importar um pacote. A investigação abaixo descreve a seleção de Pomar Branco.
+
+Atualização de escopo em 14 de dezembro: o código agora também oferece [Velen e Novigrad](mapa-de-velen-e-novigrad.md) no seletor. Os 58 pontos, suas coordenadas e as marcações de Pomar Branco foram preservados. As referências a uma única região nesta investigação descrevem a etapa original; o contador atual é calculado pela região selecionada. A adição ainda não recebeu build ou testes.
 
 A aba usa duas barras compactas: título, Pomar Branco, progresso, busca e tela cheia na primeira; categorias com ícones e Ocultar concluídos na segunda. Não há seleção de plataforma, modo de spoilers nem lista geral de locais. Os 58 pontos estão disponíveis desde a abertura. A busca oferece resultados selecionáveis; as categorias podem ser arrastadas com o botão esquerdo, percorridas por teclado ou deslizadas no toque, sem barra de rolagem visível. Os links antigos da seção geral de mapas abrem a aba do jogo.
 

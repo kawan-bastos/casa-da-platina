@@ -1,5 +1,11 @@
 # Conteúdo de terceiros
 
+## Mapas incluídos de The Witcher 3
+
+Pomar Branco e a primeira etapa de Velen e Novigrad usam dados adaptados do Witcher 3 Map, de untamed0, mcarver e colaboradores, sob CC BY-NC-SA 4.0. A arte de terreno e os ícones da CD PROJEKT RED são consultados remotamente, separados da licença comunitária e da GPL do código. Nenhum tile ou ícone novo foi incorporado ao instalador para Velen. As capas existentes mantêm suas fontes e condições próprias registradas abaixo.
+
+A investigação de 14 de dezembro de 2026 manteve a limitação anterior: os READMEs atribuem a arte à CD PROJEKT RED e declaram uso sem permissão específica; as diretrizes oficiais não foram tratadas como autorização geral para empacotar esses recursos. A disponibilidade pública e as URLs remotas não concedem direitos de redistribuição. [Pomar Branco](mapa-de-pomar-branco.md#direitos-por-material) · [Velen e Novigrad](mapa-de-velen-e-novigrad.md#direitos-e-limitações) · [Atribuição local de Velen](../public/licencas/mapa-velen-novigrad.txt).
+
 ## Cuphead
 
 Texto do guia e os três esquemas SVG são da Casa da Platina. Os esquemas mostram controles, critérios de notas e a referência central do cemitério; não são capturas de gameplay.
