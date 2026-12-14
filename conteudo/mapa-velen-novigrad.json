@@ -3133,7 +3133,7 @@
         {
           "identificador": "velen-gwent-37-1",
           "titulo": "Gwent · Comerciante",
-          "texto": "Converse com o adversário e escolha jogar Gwent. Na primeira vitória, confira se recebeu uma carta e registre o resultado antes de marcar este ponto. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
+          "texto": "Este comerciante de Arginas (Claywich) precisa ser libertado na ilha a leste da aldeia. Depois do resgate, espere seu retorno e confira as cartas à venda e a partida de Gwent. Consulte o passo de resgate no guia.",
           "camada": "gwent",
           "x": 4488,
           "y": 11008,
@@ -3144,6 +3144,16 @@
           "referencia_original": "gwent[36].coords[0]",
           "titulo_original": "Shopkeeper Gwent Player",
           "termos_busca": "Shopkeeper Gwent Player Gwent · Comerciante",
+          "guia": {
+            "capitulo": "velen",
+            "passo": 3,
+            "listas": [
+              "gwent-risco"
+            ],
+            "itens": [
+              "gwent-claywich"
+            ]
+          },
           "conquistas": [],
           "itens": [],
           "spoiler": null
@@ -5076,8 +5086,8 @@
         },
         {
           "identificador": "velen-pessoa-em-perigo-4-1",
-          "titulo": "Pessoa em perigo · 5",
-          "texto": "Derrote os guardas, procure a chave nos corpos e liberte o prisioneiro. Converse com ele e acompanhe seu destino. A fonte registra inimigos de nível 5; confirme a dificuldade na sua partida.",
+          "titulo": "Pessoa em perigo · comerciante de Arginas · 5",
+          "texto": "Liberte o comerciante de Arginas (Claywich): derrote os bandidos, recolha a chave e abra a jaula. Depois volte à aldeia, espere a chegada do vendedor e confira suas cartas de Gwent.",
           "camada": "pessoas-em-perigo",
           "x": 6643.008,
           "y": 11734.016,
@@ -5088,6 +5098,16 @@
           "referencia_original": "pid[3].coords[0]",
           "titulo_original": "Person(s) in Distress",
           "termos_busca": "Person(s) in Distress Pessoa em perigo · 5",
+          "guia": {
+            "capitulo": "velen",
+            "passo": 3,
+            "listas": [
+              "gwent-risco"
+            ],
+            "itens": [
+              "gwent-claywich"
+            ]
+          },
           "conquistas": [],
           "itens": [],
           "spoiler": null
@@ -6489,7 +6509,7 @@
         {
           "identificador": "velen-comerciante-35-1",
           "titulo": "Comerciante · 35",
-          "texto": "Vende cartas de Gwent e bebidas. Confira a disponibilidade na sua partida. Este serviço depende do resgate do personagem em um evento de Pessoa em Perigo.",
+          "texto": "Este comerciante de Arginas (Claywich) precisa ser libertado na ilha a leste da aldeia. Depois do resgate, espere seu retorno e confira as cartas à venda e a partida de Gwent. Consulte o passo de resgate no guia.",
           "camada": "servicos",
           "x": 4475.008,
           "y": 11022.975999999999,
@@ -6500,6 +6520,16 @@
           "referencia_original": "shopkeeper[34].coords[0]",
           "titulo_original": "Shopkeeper",
           "termos_busca": "Shopkeeper Comerciante · 35",
+          "guia": {
+            "capitulo": "velen",
+            "passo": 3,
+            "listas": [
+              "gwent-risco"
+            ],
+            "itens": [
+              "gwent-claywich"
+            ]
+          },
           "conquistas": [],
           "itens": [],
           "spoiler": null

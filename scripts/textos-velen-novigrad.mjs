@@ -158,8 +158,10 @@ export function tituloDeVelen(tipo, entrada, usarNomesConferidos = true) {
   return categoriasDeVelen[tipo][3] + grau;
 }
 
-export function descricaoDeVelen(tipo, entrada) {
+export function descricaoDeVelen(tipo, entrada, referencia = '') {
   const original = entrada.popup ?? '';
+  if (referencia === 'pid[3]') return 'Liberte o comerciante de Arginas (Claywich): derrote os bandidos, recolha a chave e abra a jaula. Depois volte à aldeia, espere a chegada do vendedor e confira suas cartas de Gwent.';
+  if (original.includes('v:misc.locations.banditsCamp')) return 'Este comerciante de Arginas (Claywich) precisa ser libertado na ilha a leste da aldeia. Depois do resgate, espere seu retorno e confira as cartas à venda e a partida de Gwent. Consulte o passo de resgate no guia.';
   let texto = categoriasDeVelen[tipo][4];
   if (descricoesDosLocais[entrada.label]) return descricoesDosLocais[entrada.label];
   const estoque = Object.entries(estoquesDaFonte).sort(([primeiro], [segundo]) => segundo.length - primeiro.length)
@@ -185,7 +187,8 @@ export function descricaoDeVelen(tipo, entrada) {
 }
 
 // Relações explícitas da fonte com personagens e objetivos já descritos no roteiro.
-export function vinculoDeVelen(entrada) {
+export function vinculoDeVelen(entrada, referencia = '') {
+  if (referencia === 'pid[3]' || entrada.popup?.includes('v:misc.locations.banditsCamp')) return { capitulo: 'velen', passo: 3, listas: ['gwent-risco'], itens: ['gwent-claywich'] };
   if (entrada.popupTitle === 'v:gwent.popup.bloodyBaron') return { capitulo: 'velen', passo: 1, listas: ['gwent-risco'], itens: ['gwent-barone'] };
   if (entrada.label === 'v:poi.label.keira') return { capitulo: 'velen', passo: 2, listas: ['aliados-kaer-morhen'] };
   if (entrada.label === 'v:poi.label.triss') return { capitulo: 'novigrad', passo: 2, listas: ['aliados-kaer-morhen'] };

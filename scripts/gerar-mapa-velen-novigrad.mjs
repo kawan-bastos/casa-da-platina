@@ -38,17 +38,18 @@ for (const [tipo, entradas] of Object.entries(contexto.window.mapdata_velen)) {
   for (const [indice, entrada] of entradas.entries()) for (const [indiceDaCoordenada, coordenada] of entrada.coords.entries()) {
     const numero = (contadores.get(tipo) ?? 0) + 1;
     contadores.set(tipo, numero);
-    const titulo = tituloDeVelen(tipo, entrada);
+    const referencia = `${tipo}[${indice}]`;
+    const titulo = referencia === 'pid[3]' ? 'Pessoa em perigo · comerciante de Arginas' : tituloDeVelen(tipo, entrada);
     const sufixo = entrada.coords.length > 1 || !entrada.popupTitle && tipo !== 'signpost' && tipo !== 'poi' ? ` · ${numero}` : '';
     if (titulo.includes('undefined')) throw new Error(`Nome sem tradução: ${entrada.popupTitle ?? entrada.label}`);
     const original = nomeOriginal(entrada.popupTitle ?? entrada.label);
     marcadores.push({ identificador: `velen-${categoria[2]}-${indice + 1}-${indiceDaCoordenada + 1}`,
       titulo: titulo + sufixo,
-      texto: descricaoDeVelen(tipo, entrada), camada: categoria[0],
+      texto: descricaoDeVelen(tipo, entrada, referencia), camada: categoria[0],
       x: coordenada[1] * 64, y: (256 - coordenada[0]) * 64,
       coordenada_original: coordenada, referencia_original: `${tipo}[${indice}].coords[${indiceDaCoordenada}]`,
       titulo_original: original, termos_busca: [original, tituloDeVelen(tipo, entrada, false) + sufixo].filter(Boolean).join(' '),
-      ...(vinculoDeVelen(entrada) ? { guia: vinculoDeVelen(entrada) } : {}), conquistas: [], itens: [], spoiler: null });
+      ...(vinculoDeVelen(entrada, referencia) ? { guia: vinculoDeVelen(entrada, referencia) } : {}), conquistas: [], itens: [], spoiler: null });
   }
 }
 const camadas = [...new Map(Object.values(categoriasDeVelen).map(([identificador, titulo]) => [identificador, { identificador, titulo }])).values()];
