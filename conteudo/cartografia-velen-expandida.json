@@ -1,0 +1,24 @@
+{
+  "fonte": {
+    "endereco": "https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/velen",
+    "revisao": "76f436674a51e2b5a620d09ec82416b6f3ee7ee9",
+    "titular": "CD PROJEKT RED",
+    "montagem": "Terreno estendido do REDkit publicado pela continuação comunitária; coordenadas planas da fonte, tiles XYZ com y negativo e extensão conforme o catálogo. Referências remotas, sem imagens incorporadas ou autorização de redistribuição estabelecida."
+  },
+  "limites": {
+    "sul": 0,
+    "oeste": 0,
+    "norte": 288,
+    "leste": 256
+  },
+  "zoom_nativo_minimo": 1,
+  "zoom_nativo_maximo": 5,
+  "arquivos_png": [
+    "1/0/-3",
+    "1/1/-3",
+    "2/0/-5",
+    "2/1/-5",
+    "2/2/-5",
+    "2/3/-5"
+  ]
+}

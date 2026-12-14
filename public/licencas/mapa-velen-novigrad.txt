@@ -1,5 +1,7 @@
 Velen e Novigrad · Casa da Platina
 
+Atualização de Hearts of Stone, 14 de dezembro de 2026: os 599 pontos abaixo permanecem e recebem mais 101 posições da expansão, totalizando 700 no continente. A cartografia atual usa o terreno ampliado publicado por msinger em files/maps/velen, revisão 76f436674a51e2b5a620d09ec82416b6f3ee7ee9, em referências remotas. Atribuição, nomes, alterações e limites de uso adicionais estão em mapa-hearts-of-stone.txt, nesta pasta. O registro do terreno original abaixo descreve a etapa anterior; não é mais o terreno solicitado para Velen. Pomar Branco continua com sua cartografia anterior.
+
 Dados comunitários: Witcher 3 Map, de untamed0, mcarver e colaboradores.
 Fonte: https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/assets/scripts/custom/mapdata-velen.js
 Textos da fonte: assets/locales/en/v.json e assets/locales/en/general.json, na mesma revisão.

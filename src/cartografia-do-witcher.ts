@@ -1,9 +1,12 @@
 import dados from '../conteudo/mapa-pomar-branco.json' with { type: 'json' };
 import dadosDeVelen from '../conteudo/mapa-velen-novigrad.json' with { type: 'json' };
+import terrenoExpandido from '../conteudo/cartografia-velen-expandida.json' with { type: 'json' };
 
 export type IconeDoMapa = { endereco: string; largura: number; altura: number };
 export type CartografiaDoMapa = {
   projecao?: 'mercator' | 'plana';
+  numeracao?: 'tms' | 'xyz';
+  arquivosPng?: ReadonlySet<string>;
   tiles: string;
   limiteSul: number;
   limiteOeste: number;
@@ -29,6 +32,7 @@ const tamanhos: Readonly<Record<string, readonly [string, number, number]>> = {
   smugglers: ['smugglers', 28, 30], spoils: ['spoils', 25, 28],
   harbor: ['harbor', 27, 30], monsterden: ['monsterden', 30, 27], pid: ['pid', 24, 34],
   contract: ['tempcontract', 18, 29], sidequest: ['sidequests', 10, 30], gwentquest: ['gwent', 24, 30],
+  boat: ['boat', 30, 28], treasure: ['hidden', 23, 34], treasurehunt: ['hidden', 23, 34],
 };
 
 // As coordenadas originais evitam arredondamentos e preservam os IDs de progresso já publicados.
@@ -47,13 +51,15 @@ export const cartografiaDePomarBranco: CartografiaDoMapa = {
 
 const pontosDeVelen = dadosDeVelen.regioes[0].marcadores;
 export const cartografiaDeVelenNovigrad: CartografiaDoMapa = {
-  projecao: 'plana',
-  tiles: `https://raw.githubusercontent.com/witcher3map/witcher3map-maps/${revisaoDasImagensDoMapa}/velen/{z}/{x}/{y}.png`,
-  limiteSul: 0, limiteOeste: 0, limiteNorte: 256, limiteLeste: 224,
-  zoomMinimo: 2, zoomMaximo: 6, zoomMaximoDeVisualizacao: 6,
+  projecao: 'plana', numeracao: 'xyz',
+  tiles: `https://raw.githubusercontent.com/msinger/witcher3map/${terrenoExpandido.fonte.revisao}/files/maps/velen/{z}/{x}/{y}.jpg`,
+  arquivosPng: new Set(terrenoExpandido.arquivos_png),
+  limiteSul: terrenoExpandido.limites.sul, limiteOeste: terrenoExpandido.limites.oeste,
+  limiteNorte: terrenoExpandido.limites.norte, limiteLeste: terrenoExpandido.limites.leste,
+  zoomMinimo: terrenoExpandido.zoom_nativo_minimo, zoomMaximo: terrenoExpandido.zoom_nativo_maximo, zoomMaximoDeVisualizacao: 6,
   coordenadas: new Map(pontosDeVelen.map((ponto) => [ponto.identificador, ponto.coordenada_original as [number, number]])),
   icones: new Map(pontosDeVelen.map((ponto) => {
-    const tipo = ponto.referencia_original.split('[')[0];
+    const tipo = 'tipo_icone' in ponto ? ponto.tipo_icone as string : ponto.referencia_original.split('[')[0];
     const [arquivo, largura, altura] = tamanhos[tipo];
     return [ponto.identificador, { endereco: `${raizDosIcones}${arquivo}.png`, largura, altura }];
   })),

@@ -37,6 +37,17 @@ class CamadaTmsPlana extends TileLayer {
   }
 }
 
+class CamadaComFormatosMistos extends TileLayer {
+  constructor(endereco: string, opcoes: Parameters<typeof tileLayer>[1], private arquivosPng: ReadonlySet<string>) {
+    super(endereco, opcoes);
+  }
+  getTileUrl(coordenadas: Coords) {
+    const endereco = super.getTileUrl(coordenadas);
+    // Os tiles parciais usam PNG conforme o catálogo da cartografia; não sondar URLs inexistentes.
+    return this.arquivosPng.has(`${coordenadas.z}/${coordenadas.x}/${coordenadas.y}`) ? endereco.replace(/\.jpg$/, '.png') : endereco;
+  }
+}
+
 export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar, imagemIncluida, cartografia }: Propriedades) {
   const area = useRef<HTMLDivElement>(null);
   const instancia = useRef<InstanciaDeMapa | null>(null);
@@ -102,12 +113,15 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
     if (cartografia) {
       let falhas = 0;
       definirImagem('carregando');
-      // O repositório numera y de baixo para cima (TMS). Não confundir com tiles XYZ.
-      const criarCamada = cartografia.projecao === 'plana'
+      const arquivosPng = cartografia.arquivosPng;
+      // Cada cartografia declara a numeração; XYZ plano conserva o y negativo da fonte.
+      const criarCamada = arquivosPng
+        ? (endereco: string, opcoes: Parameters<typeof tileLayer>[1]) => new CamadaComFormatosMistos(endereco, opcoes, arquivosPng)
+        : cartografia.projecao === 'plana' && cartografia.numeracao !== 'xyz'
         ? (endereco: string, opcoes: Parameters<typeof tileLayer>[1]) => new CamadaTmsPlana(endereco, opcoes)
         : tileLayer;
       const terreno = criarCamada(cartografia.tiles, {
-        tms: cartografia.projecao !== 'plana', noWrap: true, bounds: motor.limites,
+        tms: cartografia.projecao !== 'plana' && cartografia.numeracao !== 'xyz', noWrap: true, bounds: motor.limites,
         minNativeZoom: cartografia.zoomMinimo, maxNativeZoom: cartografia.zoomMaximo,
         minZoom: cartografia.zoomMinimo - 2, maxZoom: motor.mapa.getMaxZoom(),
         keepBuffer: 1, updateWhenIdle: true,

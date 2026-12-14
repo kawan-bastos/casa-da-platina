@@ -1,0 +1,39 @@
+Hearts of Stone · Casa da Platina
+
+Dados comunitários: Witcher 3 Map, autoria original de untamed0, com BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores.
+Fonte: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-velen.js
+Catálogo de missões: files/scripts/quests.js, na mesma revisão.
+Créditos e condições: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/README.md
+Consulta: 14 de dezembro de 2026.
+
+Adaptação: seleção de 101 posições de Hearts of Stone identificadas por atributos do marcador ou do catálogo de missões. Mods e Blood and Wine excluídos. Coordenadas e índices de origem preservados, descrições e relações editoriais em português, nomes selecionados conferidos por ID na localização oficial. Os 599 IDs anteriores de Velen e Novigrad e os 58 de Pomar Branco não foram substituídos. Pontos, checklist e conquistas continuam independentes, com conclusão individual manual no mapa.
+
+Dados adaptados: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Texto integral: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.pt
+O texto integral em inglês acompanha a aplicação em mapa-pomar-branco.txt, nesta pasta.
+Preservar atribuição e avisos, identificar alterações, não usar comercialmente e compartilhar adaptações sob a mesma licença.
+A licença dos dados é separada da GPL do aplicativo e da licença Leaflet. Não foram incorporados código do motor, scripts ou ferramentas do projeto comunitário ao aplicativo em execução.
+
+Nomes oficiais: CD PROJEKT RED. Correspondência por ID entre content/content0/en.w3strings e br.w3strings, build Steam 26940956. A tabela contém 44 nomes conferidos e três rótulos editoriais identificados. Não inclui arquivos de idioma completos, diálogos ou ferramentas de extração. Esses nomes não passam a receber a licença CC dos contribuidores.
+
+Terreno: propriedade da CD PROJEKT RED, montagem a partir do REDkit publicada por msinger. Referências remotas fixadas em https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/velen
+Montagem e numeração consultadas em scripts/gen_all.sh e scripts/gen_tiles.sh da mesma revisão. Coordenadas planas da fonte; tiles XYZ com y negativo. Não foram incorporados mapas de interiores ou outros mundos.
+Ícones: propriedade da CD PROJEKT RED, consultados remotamente na revisão 437241a978a13a1ca9114301d9ef887fadf4f260 do repositório witcher3map/witcher3map, em assets/images/icons. Extração original creditada a DesignGears e hhrhhr. Ícones reutilizados do conjunto anterior, com boat.png para os barcos; nenhuma arte foi copiada para o instalador.
+
+A licença comunitária não concede direitos sobre a arte do jogo. O README original declara uso sem permissão específica. A consulta remota e a disponibilidade dos arquivos no GitHub ou REDkit não comprovam autorização de redistribuição offline, incorporação em produtos ou exploração comercial. A implementação não cria um espelho e não afirma ter essa autorização.
+Diretrizes oficiais: https://www.cdprojektred.com/pt-br/fan-content
+Contrato de Usuário: https://regulations.cdprojektred.com/pt-br/user_agreement
+REDkit EULA: https://store.steampowered.com/eula/2684660_eula_1
+O EULA do REDkit concede uso pessoal e não comercial da ferramenta, e descreve mods para uso como parte de The Witcher 3, sem uso independente. Ele não foi tratado como autorização para incorporar os tiles extraídos a um aplicativo separado. Essa permissão específica permanece sem comprovação, inclusive com o carregamento remoto.
+
+Referências editoriais adicionais, consultadas sem copiar seus roteiros:
+https://guides4gamers.com/witcher-3-wild-hunt/quests/from-ofiers-distant-shores/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/races-swift-as-the-western-winds/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/a-dark-legacy/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/dead-mans-party/
+https://witcher.fandom.com/wiki/Olgierd_von_Everec_(gwent_card)
+https://gwentcards.github.io/
+
+Este é um trabalho de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED.
+The Witcher e suas marcas pertencem aos respectivos titulares.
