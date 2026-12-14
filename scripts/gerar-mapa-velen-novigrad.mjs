@@ -2,6 +2,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import { categoriasDeVelen, tituloDeVelen, descricaoDeVelen, vinculoDeVelen } from './textos-velen-novigrad.mjs';
+import complemento from '../conteudo/complemento-mapa-velen-novigrad.json' with { type: 'json' };
+import localizacao from '../conteudo/localizacao-do-mapa-witcher.json' with { type: 'json' };
 
 const revisao = '437241a978a13a1ca9114301d9ef887fadf4f260';
 const caminho = 'assets/scripts/custom/mapdata-velen.js';
@@ -37,22 +39,26 @@ for (const [tipo, entradas] of Object.entries(contexto.window.mapdata_velen)) {
     const numero = (contadores.get(tipo) ?? 0) + 1;
     contadores.set(tipo, numero);
     const titulo = tituloDeVelen(tipo, entrada);
+    const sufixo = entrada.coords.length > 1 || !entrada.popupTitle && tipo !== 'signpost' && tipo !== 'poi' ? ` · ${numero}` : '';
     if (titulo.includes('undefined')) throw new Error(`Nome sem tradução: ${entrada.popupTitle ?? entrada.label}`);
     const original = nomeOriginal(entrada.popupTitle ?? entrada.label);
     marcadores.push({ identificador: `velen-${categoria[2]}-${indice + 1}-${indiceDaCoordenada + 1}`,
-      titulo: `${titulo}${entrada.coords.length > 1 || !entrada.popupTitle && tipo !== 'signpost' && tipo !== 'poi' ? ` · ${numero}` : ''}`,
+      titulo: titulo + sufixo,
       texto: descricaoDeVelen(tipo, entrada), camada: categoria[0],
       x: coordenada[1] * 64, y: (256 - coordenada[0]) * 64,
       coordenada_original: coordenada, referencia_original: `${tipo}[${indice}].coords[${indiceDaCoordenada}]`,
-      titulo_original: original, termos_busca: original,
+      titulo_original: original, termos_busca: [original, tituloDeVelen(tipo, entrada, false) + sufixo].filter(Boolean).join(' '),
       ...(vinculoDeVelen(entrada) ? { guia: vinculoDeVelen(entrada) } : {}), conquistas: [], itens: [], spoiler: null });
   }
 }
 const camadas = [...new Map(Object.values(categoriasDeVelen).map(([identificador, titulo]) => [identificador, { identificador, titulo }])).values()];
+camadas.push({ identificador: 'contratos', titulo: 'Contratos' }, { identificador: 'missoes', titulo: 'Missões' });
+marcadores.push(...complemento.marcadores);
 const resultado = {
   fonte: { nome: 'Witcher 3 Map', autoria: 'untamed0, mcarver e colaboradores', revisao, endereco: origem,
     licenca: 'CC BY-NC-SA 4.0', endereco_licenca: 'https://creativecommons.org/licenses/by-nc-sa/4.0/', consulta: '2026-12-14',
-    alteracoes: 'Adaptação do conjunto base Velen e Novigrad, incluindo Oxenfurt; coordenadas planas originais preservadas, categorias e descrições em português, nomes originais pesquisáveis e quatro vínculos editoriais. Sem acréscimo de posições ou dados de Hearts of Stone.' },
+    alteracoes: 'Seleção original preservada e ampliada com missões, contratos e Gwent da continuação comunitária; coordenadas planas originais preservadas, nomes conferidos nos arquivos pt-BR do jogo, descrições e vínculos editoriais. IDs anteriores mantidos; sem pontos exclusivos de Hearts of Stone.' },
+  fontes_complementares: [complemento.fonte, localizacao.fonte],
   identificador: 'velen-novigrad', titulo: 'Velen e Novigrad', camadas,
   regioes: [{ identificador: 'velen-novigrad', titulo: 'Velen e Novigrad', imagem: '', largura: 14336, altura: 16384, marcadores }],
 };

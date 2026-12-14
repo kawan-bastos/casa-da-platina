@@ -28,6 +28,7 @@ const tamanhos: Readonly<Record<string, readonly [string, number, number]>> = {
   poi: ['poi', 28, 28], shopkeeper: ['merchant', 21, 30], signpost: ['fasttravel', 27, 34],
   smugglers: ['smugglers', 28, 30], spoils: ['spoils', 25, 28],
   harbor: ['harbor', 27, 30], monsterden: ['monsterden', 30, 27], pid: ['pid', 24, 34],
+  contract: ['tempcontract', 18, 29], sidequest: ['sidequests', 10, 30], gwentquest: ['gwent', 24, 30],
 };
 
 // As coordenadas originais evitam arredondamentos e preservam os IDs de progresso já publicados.

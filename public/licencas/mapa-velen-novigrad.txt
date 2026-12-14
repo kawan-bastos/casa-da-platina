@@ -6,7 +6,17 @@ Textos da fonte: assets/locales/en/v.json e assets/locales/en/general.json, na m
 Créditos: https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/README.md
 Consulta: 14 de dezembro de 2026.
 
-Alterações: adaptação de 469 posições do mapa base de Velen e Novigrad, incluindo Oxenfurt; coordenadas originais preservadas; categorias, títulos e descrições em português; nomes originais para pesquisa; quatro relações com passos e listas já existentes. As traduções dos nomes de lugares são editoriais e não afirmam conferência integral com a localização brasileira do jogo. Não foram adicionadas posições nem os pontos exclusivos de Hearts of Stone.
+Seleção inicial: 469 posições do mapa base de Velen e Novigrad, incluindo Oxenfurt, com os IDs e coordenadas originais preservados.
+
+Complementação: 130 posições de missões, contratos e jogadores de Gwent da continuação comunitária mantida por msinger, com contribuições de BaHTsIzBEdEvi (root-BB), Gerignak, mcarver e demais autores, preservando a autoria de untamed0.
+Fonte complementar: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-velen.js
+Catálogo para exclusão de expansões e mods: files/scripts/quests.js, na mesma revisão.
+Créditos complementares: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/README.md
+Foram excluídas as entradas de Hearts of Stone, Blood and Wine e mods, considerando as marcações da posição e da ficha da missão. Barão e Jogo grande mantêm seus pontos anteriores para evitar outra conclusão do mesmo objetivo.
+
+Alterações: reunião dos dados em 599 posições, coordenadas planas originais preservadas, categorias e descrições em português, distinção entre quadros e contratos individuais, nomes originais e grafias anteriores pesquisáveis, vínculos ao roteiro e a itens do checklist. Nenhuma coordenada nova foi inventada. Posições de uma mesma missão permanecem como pontos individuais, sem sincronização automática de conclusão.
+
+Nomes das 97 placas, dos 30 equipamentos e das missões incluídas: conferidos pelo mesmo ID em en.w3strings e br.w3strings de content/content0, build Steam 26940956, em 14 de dezembro de 2026. Foram incorporados somente os nomes necessários e os IDs de referência; não os arquivos do jogo, seus diálogos ou o catálogo integral de textos. Os nomes oficiais são da CD PROJEKT RED e não recebem a licença comunitária dos dados. Instruções, avisos e relações editoriais foram redigidos para esta adaptação.
 
 Dados adaptados: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
 https://creativecommons.org/licenses/by-nc-sa/4.0/

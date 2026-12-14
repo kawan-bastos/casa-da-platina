@@ -1,4 +1,5 @@
-// Traduções editoriais; nomes originais permanecem nos dados para pesquisa e rastreabilidade.
+// Nomes conferidos no jogo; os textos de orientação são editoriais e mantêm suas fontes.
+import localizacao from '../conteudo/localizacao-do-mapa-witcher.json' with { type: 'json' };
 export const categoriasDeVelen = {
   abandoned: ['locais-abandonados', 'Locais abandonados', 'abandonado', 'Local abandonado', 'Elimine os inimigos e confira o retorno dos moradores antes de concluir este ponto.'],
   alchemy: ['servicos', 'Comércio e serviços', 'alquimista', 'Alquimista', 'Converse com o vendedor para consultar ingredientes e materiais de alquimia.'],
@@ -18,7 +19,7 @@ export const categoriasDeVelen = {
   innkeep: ['servicos', 'Comércio e serviços', 'taverna', 'Taverna', 'Procure o responsável pela taverna e consulte o estoque. Quando houver cartas à venda, confira cada compra no checklist de Gwent.'],
   monsterden: ['tocas', 'Tocas de monstros', 'toca', 'Toca de monstros', 'Investigue a toca com os sentidos de bruxo, confira o nível dos inimigos e procure o saque.'],
   monsternest: ['ninhos', 'Ninhos de monstros', 'ninho', 'Ninho de monstros', 'Derrote os monstros e leve uma bomba compatível, como Samum. Interaja com o ninho e confirme sua destruição.'],
-  notice: ['contratos', 'Contratos e avisos', 'quadro', 'Quadro de avisos', 'Leia os avisos para descobrir atividades e contratos. Marcar este ponto registra sua visita ao quadro, sem concluir os contratos encontrados.'],
+  notice: ['quadros-de-avisos', 'Quadros de avisos', 'quadro', 'Quadro de avisos', 'Leia os avisos para descobrir atividades e contratos. Marcar este ponto registra sua visita ao quadro, sem concluir os contratos encontrados.'],
   pid: ['pessoas-em-perigo', 'Pessoas em perigo', 'pessoa-em-perigo', 'Pessoa em perigo', 'Derrote os guardas, procure a chave nos corpos e liberte o prisioneiro. Converse com ele e acompanhe seu destino.'],
   pop: ['locais-de-poder', 'Locais de Poder', 'poder', 'Local de Poder', 'Segure a interação até absorver o poder. A primeira absorção concede um ponto de habilidade; o bônus do sinal é temporário.'],
   poi: ['colecionaveis', 'Colecionáveis e descobertas', 'descoberta', 'Ponto de interesse', 'Local identificado pela fonte comunitária. Consulte os objetivos do Diário; a fonte não fornece instruções adicionais para este ponto.'],
@@ -78,6 +79,26 @@ const nomesEspecificos = {
   'v:innkeep.inns.innAtTheCrossroads': 'Taverna da Encruzilhada',
 };
 
+const nomesEspecificosAnteriores = { ...nomesEspecificos };
+Object.assign(nomesEspecificos, {
+  'v:alchemy.pellar': 'Adivinho · alquimista',
+  'v:innkeep.inns.theGoldenSturgen': localizacao.nomes['The Golden Sturgeon'].texto,
+  'v:innkeep.inns.theNowhere': localizacao.nomes['The Nowhere'].texto,
+  'v:innkeep.inns.rosemaryAndThyme': localizacao.nomes['Rosemary and Thyme'].texto,
+  'v:innkeep.inns.theKingfisher': localizacao.nomes['The Kingfisher'].texto,
+  'v:innkeep.inns.theAlchemy': localizacao.nomes['The Alchemy'].texto,
+  'v:innkeep.inns.sevenCatsInn': localizacao.locais.sevenCatsInn.texto,
+  'v:innkeep.inns.cunnyOfTheGoose': localizacao.locais.cunnyOfTheGoose.texto,
+  'v:innkeep.inns.innAtTheCrossroads': localizacao.locais.innAtTheCrossroads.texto,
+});
+
+const descricoesDosLocais = {
+  'v:poi.label.triss': 'Casa de Triss em Novigrad. Acompanhe as missões da feiticeira pelo Diário. No baile dos Vegelbud, salve antes de entrar e vença as três partidas de Gwent antes de seguir com Triss.',
+  'v:poi.label.dandelionAndZoltan': 'Procure Zoltan no Alecrim & Tomilho para Um jogo perigoso. Salve antes da entrega final e escolha as cartas como recompensa. A presença dos personagens depende do avanço da história.',
+  'v:poi.label.keira': 'Cabana de Keira, na região de Centrobosque. Siga a sequência da feiticeira no Diário. Em Pelo avanço da aprendizagem, salve antes da conversa na torre e proponha que ela vá para Kaer Morhen.',
+  'v:poi.label.vilmeriusHospital': 'Hospital Vilmerius, em Novigrad. Durante Pecados carnais, siga o Diário para investigar o necrotério; o acesso à investigação depende da missão. Este ponto é uma referência do edifício.',
+};
+
 const estoquesDaFonte = {
   aeramasTrinketMerchant: 'Vende materiais de alquimia, objetos relacionados à mansão de Aeramas e Poção de Restituição.',
   alchemyAndFood: 'Vende materiais de alquimia e comida.', alchemyAndRunes: 'Vende pedras rúnicas e materiais de alquimia.',
@@ -113,10 +134,11 @@ const instrucoesDosDiagramas = {
   'gauntlets.feline.enhanced': 'Procure no interior do poço da Pedreira dos Velhos.',
 };
 
-export function tituloDeVelen(tipo, entrada) {
+export function tituloDeVelen(tipo, entrada, usarNomesConferidos = true) {
   const chave = entrada.popupTitle ?? entrada.label;
-  if (nomesEspecificos[chave]) return nomesEspecificos[chave];
-  if (tipo === 'signpost') return `Viagem rápida · ${nomesDosLocais[chave.split('.').at(-1)]}`;
+  const nomes = usarNomesConferidos ? nomesEspecificos : nomesEspecificosAnteriores;
+  if (nomes[chave]) return nomes[chave];
+  if (tipo === 'signpost') return `Viagem rápida · ${usarNomesConferidos ? localizacao.locais[chave.split('.').at(-1)].texto : nomesDosLocais[chave.split('.').at(-1)]}`;
   if (tipo === 'pop') {
     const sinal = chave.match(/signs\.(\w+)/)?.[1];
     return `Local de Poder · ${sinal[0].toUpperCase()}${sinal.slice(1)}`;
@@ -124,19 +146,22 @@ export function tituloDeVelen(tipo, entrada) {
   if (tipo === 'gwent') return `Gwent · ${papeisDeGwent[chave.split('.').at(-1)] ?? 'Jogador'}`;
   if (chave.startsWith('poi.popup.witcherGear.')) {
     const [, , , equipamento, escola, nivel] = chave.split('.');
+    const nomeOficial = localizacao.equipamentos[chave.replace('poi.popup.witcherGear.', '')];
+    if (usarNomesConferidos && nomeOficial) return `Diagrama · ${nomeOficial.texto}`;
     const equipamentos = { silversword: 'Espada de prata', steelsword: 'Espada de aço', crossbow: 'Besta', armor: 'Armadura', boots: 'Botas', gauntlets: 'Manoplas', trousers: 'Calças' };
     const escolas = { feline: 'Gato', griffin: 'Grifo', ursine: 'Urso', wolven: 'Lobo' };
     const plural = ['boots', 'gauntlets', 'trousers'].includes(equipamento);
     const niveis = { standard: '', enhanced: plural ? ' aprimoradas' : ' aprimorada', superior: plural ? ' superiores' : ' superior', mastercrafted: ' de mestre' };
     return `${equipamentos[equipamento]}${niveis[nivel] ?? ''} · Escola do ${escolas[escola]}`;
   }
-  const grau = chave.includes('labelMaster') ? ' mestre' : chave.includes('labelJourneyman') ? ' profissional' : chave.includes('labelAmateur') ? ' amador' : '';
+  const grau = chave.includes('labelMaster') ? ' mestre' : chave.includes('labelJourneyman') ? usarNomesConferidos ? ' experiente' : ' profissional' : chave.includes('labelAmateur') ? ' amador' : '';
   return categoriasDeVelen[tipo][3] + grau;
 }
 
 export function descricaoDeVelen(tipo, entrada) {
   const original = entrada.popup ?? '';
   let texto = categoriasDeVelen[tipo][4];
+  if (descricoesDosLocais[entrada.label]) return descricoesDosLocais[entrada.label];
   const estoque = Object.entries(estoquesDaFonte).sort(([primeiro], [segundo]) => segundo.length - primeiro.length)
     .find(([chave]) => original.includes(`v:shopkeeper.desc.${chave}`));
   if (estoque) texto = `${estoque[1]} Confira a disponibilidade na sua partida.`;
@@ -161,9 +186,10 @@ export function descricaoDeVelen(tipo, entrada) {
 
 // Relações explícitas da fonte com personagens e objetivos já descritos no roteiro.
 export function vinculoDeVelen(entrada) {
-  if (entrada.popupTitle === 'v:gwent.popup.bloodyBaron') return { capitulo: 'velen', passo: 1, listas: ['gwent-risco'] };
+  if (entrada.popupTitle === 'v:gwent.popup.bloodyBaron') return { capitulo: 'velen', passo: 1, listas: ['gwent-risco'], itens: ['gwent-barone'] };
   if (entrada.label === 'v:poi.label.keira') return { capitulo: 'velen', passo: 2, listas: ['aliados-kaer-morhen'] };
-  if (entrada.label === 'v:poi.label.dandelionAndZoltan') return { capitulo: 'novigrad', passo: 3, listas: ['gwent-risco'] };
+  if (entrada.label === 'v:poi.label.triss') return { capitulo: 'novigrad', passo: 2, listas: ['aliados-kaer-morhen'] };
+  if (entrada.label === 'v:poi.label.dandelionAndZoltan') return { capitulo: 'novigrad', passo: 3, listas: ['gwent-risco'], itens: ['gwent-zoltan-isengrim', 'gwent-zoltan-natalis', 'gwent-zoltan-fringilla'] };
   if (entrada.popupTitle === 'v:gwent.popup.tournament') return { capitulo: 'novigrad', passo: 5, listas: ['gwent-torneio-passiflora'] };
   return undefined;
 }

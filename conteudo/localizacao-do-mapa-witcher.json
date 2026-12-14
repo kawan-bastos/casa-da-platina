@@ -1,0 +1,1280 @@
+{
+  "fonte": {
+    "titular": "CD PROJEKT RED",
+    "arquivos": [
+      "content/content0/en.w3strings",
+      "content/content0/br.w3strings"
+    ],
+    "build_steam": "26940956",
+    "consulta": "2026-12-14",
+    "criterio": "Correspondência pelo mesmo ID entre inglês e português do Brasil; seleção de nomes, sem textos narrativos ou arquivos do jogo."
+  },
+  "locais": {
+    "hierarchSquare": {
+      "texto": "Praça do Hierarca",
+      "identificador_texto": 1082627,
+      "original": "Hierarch Square"
+    },
+    "southernGate": {
+      "texto": "Portão Sul",
+      "identificador_texto": 1082683,
+      "original": "Southern Gate"
+    },
+    "oxenfurtGate": {
+      "texto": "Portão de Oxenfurt",
+      "identificador_texto": 1082685,
+      "original": "Oxenfurt Gate"
+    },
+    "stGregorysBridge": {
+      "texto": "Ponte de São Gregório",
+      "identificador_texto": 1082622,
+      "original": "St. Gregory's Bridge"
+    },
+    "electorsSquare": {
+      "texto": "Praça dos Eleitores",
+      "identificador_texto": 1082631,
+      "original": "Electors' Square"
+    },
+    "tretogorGate": {
+      "texto": "Portão de Tretogor",
+      "identificador_texto": 1084397,
+      "original": "Tretogor Gate"
+    },
+    "gateOfTheHierarch": {
+      "texto": "Portão do Hierarca",
+      "identificador_texto": 1082681,
+      "original": "Gate of the Hierarch"
+    },
+    "gloryGate": {
+      "texto": "Portão da Glória",
+      "identificador_texto": 1082668,
+      "original": "Glory Gate"
+    },
+    "portsideGate": {
+      "texto": "Portão do Porto",
+      "identificador_texto": 1084425,
+      "original": "Portside Gate"
+    },
+    "novigradDocks": {
+      "texto": "Docas de Novigrad",
+      "identificador_texto": 1082600,
+      "original": "Novigrad Docks"
+    },
+    "arette": {
+      "texto": "Arette",
+      "identificador_texto": 1089744,
+      "original": "Arette"
+    },
+    "sevenCatsInn": {
+      "texto": "Estalagem Sete Gatos",
+      "identificador_texto": 1082455,
+      "original": "Seven Cats Inn"
+    },
+    "sarrasinGrange": {
+      "texto": "Château Sarrasin",
+      "identificador_texto": 1089742,
+      "original": "Sarrasin Grange"
+    },
+    "yantra": {
+      "texto": "Yantra",
+      "identificador_texto": 1082188,
+      "original": "Yantra"
+    },
+    "isolatedHut": {
+      "texto": "Cabana isolada",
+      "identificador_texto": 1082186,
+      "original": "Isolated Hut"
+    },
+    "honeyfillMeadworks": {
+      "texto": "Destilaria Travessa do Mel",
+      "identificador_texto": 1082244,
+      "original": "Honeyfill Meadworks"
+    },
+    "martinFeuillesFarmstead": {
+      "texto": "Fazenda de Martin Feuille",
+      "identificador_texto": 1082141,
+      "original": "Martin Feuille's Farmstead"
+    },
+    "winespringGrange": {
+      "texto": "Château Fraîche",
+      "identificador_texto": 1082139,
+      "original": "Winespring Grange"
+    },
+    "moldavieResidence": {
+      "texto": "Residência Moldavie",
+      "identificador_texto": 1082152,
+      "original": "Moldavie Residence"
+    },
+    "cavern": {
+      "texto": "Caverna",
+      "identificador_texto": 1082253,
+      "original": "Cavern"
+    },
+    "alness": {
+      "texto": "Alness",
+      "identificador_texto": 1089723,
+      "original": "Alness"
+    },
+    "wheatFields": {
+      "texto": "Campos de trigo",
+      "identificador_texto": 1082255,
+      "original": "Wheat Fields"
+    },
+    "vegelbudResidence": {
+      "texto": "Residência Vegelbud",
+      "identificador_texto": 1082127,
+      "original": "Vegelbud Residence"
+    },
+    "carsten": {
+      "texto": "Carsten",
+      "identificador_texto": 1082347,
+      "original": "Carsten"
+    },
+    "temerianPartisanHideout": {
+      "texto": "Esconderijo de guerrilheiros temerianos",
+      "identificador_texto": 1082144,
+      "original": "Temerian Partisan Hideout"
+    },
+    "estTayiar": {
+      "texto": "Est Tayiar",
+      "identificador_texto": 1081919,
+      "original": "Est Tayiar"
+    },
+    "herbalistsHut": {
+      "texto": "Cabana de herbalista",
+      "identificador_texto": 1082390,
+      "original": "Herbalist's Hut"
+    },
+    "aeramasAbandonedManor": {
+      "texto": "Mansão abandonada de Aeramas",
+      "identificador_texto": 1082125,
+      "original": "Aeramas' Abandoned Manor"
+    },
+    "crossroads": {
+      "texto": "Encruzilhada",
+      "identificador_texto": 1082369,
+      "original": "Crossroads"
+    },
+    "gustfieldsFarm": {
+      "texto": "Fazenda de Vento-campo",
+      "identificador_texto": 1082249,
+      "original": "Gustfields Farm"
+    },
+    "dancingWindmill": {
+      "texto": "Moinho de vento dançante",
+      "identificador_texto": 1082108,
+      "original": "Dancing Windmill"
+    },
+    "loggersHut": {
+      "texto": "Cabana de lenhadores",
+      "identificador_texto": 1082405,
+      "original": "Loggers Hut"
+    },
+    "lighthouse": {
+      "texto": "Farol",
+      "identificador_texto": 1082398,
+      "original": "Lighthouse"
+    },
+    "cunnyOfTheGoose": {
+      "texto": "O Puteiro da Gansa",
+      "identificador_texto": 1082413,
+      "original": "Cunny of the Goose"
+    },
+    "drahimCastle": {
+      "texto": "Castelo Drahim",
+      "identificador_texto": 1081921,
+      "original": "Drahim Castle"
+    },
+    "widowsGrotto": {
+      "texto": "Gruta das Viúvas",
+      "identificador_texto": 1082431,
+      "original": "Widows' Grotto"
+    },
+    "ursten": {
+      "texto": "Ursten",
+      "identificador_texto": 1082416,
+      "original": "Ursten"
+    },
+    "luciansWindmill": {
+      "texto": "Moinho de vento de Lucian",
+      "identificador_texto": 1082392,
+      "original": "Lucian's Windmill"
+    },
+    "eternalFireChapel": {
+      "texto": "Capela do Fogo Eterno",
+      "identificador_texto": 1082411,
+      "original": "Eternal Fire Chapel"
+    },
+    "borderPost": {
+      "texto": "Posto da Fronteira",
+      "identificador_texto": 1081966,
+      "original": "Border Post"
+    },
+    "novigradGate": {
+      "texto": "Portão de Novigrad",
+      "identificador_texto": 1089832,
+      "original": "Novigrad Gate"
+    },
+    "westernGate": {
+      "texto": "Portão do Oeste",
+      "identificador_texto": 1089834,
+      "original": "Western Gate"
+    },
+    "oxenfurtHarbor": {
+      "texto": "Porto de Oxenfurt",
+      "identificador_texto": 1089833,
+      "original": "Oxenfurt Harbor"
+    },
+    "stonecuttersSettlement": {
+      "texto": "Assentamento dos pedreiros",
+      "identificador_texto": 1081853,
+      "original": "Stonecutters' Settlement"
+    },
+    "whiteEagleFort": {
+      "texto": "Forte de Águia Branca",
+      "identificador_texto": 1082123,
+      "original": "White Eagle Fort"
+    },
+    "codgersQuarry": {
+      "texto": "Mina dos anciões",
+      "identificador_texto": 1081882,
+      "original": "Codgers' Quarry"
+    },
+    "hindhold": {
+      "texto": "Hindhold",
+      "identificador_texto": 1081900,
+      "original": "Hindhold"
+    },
+    "ferryStation": {
+      "texto": "Estação de balsa",
+      "identificador_texto": 1081851,
+      "original": "Ferry Station"
+    },
+    "hangedMansTree": {
+      "texto": "Árvore do Enforcado",
+      "identificador_texto": 1082082,
+      "original": "Hanged Man's Tree"
+    },
+    "devilsPit": {
+      "texto": "Abismo do Diabo",
+      "identificador_texto": 1081842,
+      "original": "Devil's Pit"
+    },
+    "mulbrydale": {
+      "texto": "Mulbrydale",
+      "identificador_texto": 1081501,
+      "original": "Mulbrydale"
+    },
+    "innAtTheCrossroads": {
+      "texto": "Estalagem na Encruzilhada",
+      "identificador_texto": 1082588,
+      "original": "Inn at the Crossroads"
+    },
+    "harpyFeedingGround": {
+      "texto": "Campo de alimentação de harpias",
+      "identificador_texto": 1084399,
+      "original": "Harpy Feeding Ground"
+    },
+    "lornruk": {
+      "texto": "Lornruk",
+      "identificador_texto": 1084433,
+      "original": "Lornruk"
+    },
+    "heatherton": {
+      "texto": "Heatherton",
+      "identificador_texto": 1084372,
+      "original": "Heatherton"
+    },
+    "abandonedTower": {
+      "texto": "Torre abandonada",
+      "identificador_texto": 1084404,
+      "original": "Abandoned Tower"
+    },
+    "isolatedShack": {
+      "texto": "Cabana isolada",
+      "identificador_texto": 1084401,
+      "original": "Isolated Shack"
+    },
+    "blackbough": {
+      "texto": "Ramo Negro",
+      "identificador_texto": 1084379,
+      "original": "Blackbough"
+    },
+    "hangmansAlley": {
+      "texto": "Beco do Enforcado",
+      "identificador_texto": 1082703,
+      "original": "Hangman's Alley"
+    },
+    "crowsPerch": {
+      "texto": "Poleiro do Corvo",
+      "identificador_texto": 1084383,
+      "original": "Crow's Perch"
+    },
+    "boatmakersHut": {
+      "texto": "Cabana do barqueiro",
+      "identificador_texto": 1084414,
+      "original": "Boatmakers' Hut"
+    },
+    "refugeesCamp": {
+      "texto": "Acampamento de refugiados",
+      "identificador_texto": 1082697,
+      "original": "Refugees' Camp"
+    },
+    "coastOfWrecks": {
+      "texto": "Costa dos Naufrágios",
+      "identificador_texto": 1083524,
+      "original": "Coast of Wrecks"
+    },
+    "midcopse": {
+      "texto": "Centrobosque",
+      "identificador_texto": 1082507,
+      "original": "Midcopse"
+    },
+    "wastrelManor": {
+      "texto": "Mansão Wastrel",
+      "identificador_texto": 1082465,
+      "original": "Wastrel Manor"
+    },
+    "banditsCamp": {
+      "texto": "Acampamento dos bandidos",
+      "identificador_texto": 1082492,
+      "original": "Bandits' Camp"
+    },
+    "oreton": {
+      "texto": "Oreton",
+      "identificador_texto": 1082481,
+      "original": "Oreton"
+    },
+    "forestHut": {
+      "texto": "Choupana na floresta",
+      "identificador_texto": 1084416,
+      "original": "Forest Hut"
+    },
+    "wolvenGlade": {
+      "texto": "Clareira dos Lobos",
+      "identificador_texto": 1084410,
+      "original": "Wolven Glade"
+    },
+    "burnedRuins": {
+      "texto": "Ruínas queimadas",
+      "identificador_texto": 1084406,
+      "original": "Burned Ruins"
+    },
+    "trollBridge": {
+      "texto": "Ponte do Troll",
+      "identificador_texto": 1084435,
+      "original": "Troll Bridge"
+    },
+    "claywich": {
+      "texto": "Arginas",
+      "identificador_texto": 1084385,
+      "original": "Claywich"
+    },
+    "drudge": {
+      "texto": "Drudge",
+      "identificador_texto": 1082509,
+      "original": "Drudge"
+    },
+    "condyle": {
+      "texto": "Condyle",
+      "identificador_texto": 1082695,
+      "original": "Condyle"
+    },
+    "duenHen": {
+      "texto": "Duén Hen",
+      "identificador_texto": 1082723,
+      "original": "Duen Hen"
+    },
+    "fykeIsle": {
+      "texto": "Ilha Tarrafa",
+      "identificador_texto": 1082586,
+      "original": "Fyke Isle"
+    },
+    "byways": {
+      "texto": "Entrepontos",
+      "identificador_texto": 1082504,
+      "original": "Byways"
+    },
+    "frischlow": {
+      "texto": "Frischlow",
+      "identificador_texto": 1082475,
+      "original": "Frischlow"
+    },
+    "olenasGrove": {
+      "texto": "Gruta de Olena",
+      "identificador_texto": 1082485,
+      "original": "Olena's Grove"
+    },
+    "roadToBaldMountain": {
+      "texto": "Estrada para a Montanha Careca",
+      "identificador_texto": 1079690,
+      "original": "Road to Bald Mountain"
+    },
+    "destroyedBastion": {
+      "texto": "Bastião destruído",
+      "identificador_texto": 1079686,
+      "original": "Destroyed Bastion"
+    },
+    "crossroadsVillage": {
+      "texto": "Encruzilhada",
+      "identificador_texto": 1082369,
+      "original": "Crossroads"
+    },
+    "nilfgaardianArmyGroupCenterCamp": {
+      "texto": "Acampamento central do exército nilfgaardiano",
+      "identificador_texto": 1081374,
+      "original": "Nilfgaardian Army Group 'Center' Camp"
+    },
+    "houseOfRespite": {
+      "texto": "Casa do Repouso",
+      "identificador_texto": 1081370,
+      "original": "House of Respite"
+    },
+    "kimboltWay": {
+      "texto": "Caminho de Kimbolt",
+      "identificador_texto": 1081366,
+      "original": "Kimbolt Way"
+    },
+    "theOrphansOfCrookbackBog": {
+      "texto": "Vila de órfãos do Pântano Retorcido",
+      "identificador_texto": 1079755,
+      "original": "The Orphans of Crookback Bog"
+    },
+    "ruinedTower": {
+      "texto": "Torre em ruínas do nobre",
+      "identificador_texto": 1079708,
+      "original": "Ruined Tower"
+    },
+    "ancientOak": {
+      "texto": "Carvalho antigo",
+      "identificador_texto": 1079753,
+      "original": "Ancient Oak"
+    },
+    "downwarren": {
+      "texto": "Guarida de Baixo",
+      "identificador_texto": 1079710,
+      "original": "Downwarren"
+    },
+    "dragonslayersGrotto": {
+      "texto": "Gruta do Matador de Dragões",
+      "identificador_texto": 1084412,
+      "original": "Dragonslayer's Grotto"
+    },
+    "reardonManor": {
+      "texto": "Mansão Reardon",
+      "identificador_texto": 1080265,
+      "original": "Reardon Manor"
+    },
+    "benek": {
+      "texto": "Benkelham",
+      "identificador_texto": 1080245,
+      "original": "Benek"
+    },
+    "toderas": {
+      "texto": "Toderas",
+      "identificador_texto": 1080252,
+      "original": "Toderas"
+    },
+    "lurtch": {
+      "texto": "Lurtch",
+      "identificador_texto": 1080259,
+      "original": "Lurtch"
+    },
+    "lindenvale": {
+      "texto": "Lindenvale",
+      "identificador_texto": 1080267,
+      "original": "Lindenvale"
+    },
+    "maraudersBridge": {
+      "texto": "Ponte dos Saqueadores",
+      "identificador_texto": 1080261,
+      "original": "Marauders' Bridge"
+    },
+    "grotto": {
+      "texto": "Gruta",
+      "identificador_texto": 1084408,
+      "original": "Grotto"
+    }
+  },
+  "missoes": {
+    "contract.apiarian": {
+      "texto": "Contrato: O Fantasma Apiário",
+      "identificador_texto": 1011771,
+      "original": "Contract: The Apiarian Phantom"
+    },
+    "contract.brother": {
+      "texto": "Contrato: Irmão Desaparecido",
+      "identificador_texto": 440626,
+      "original": "Contract: Missing Brother"
+    },
+    "contract.creature": {
+      "texto": "Contrato: A Criatura da Floresta de Oxenfurt",
+      "identificador_texto": 445087,
+      "original": "Contract: The Creature from Oxenfurt Forest"
+    },
+    "contract.deadly": {
+      "texto": "Contrato: Prazeres Letais",
+      "identificador_texto": 568243,
+      "original": "Contract: Deadly Delights"
+    },
+    "contract.doors": {
+      "texto": "Contrato: Batendo Portas",
+      "identificador_texto": 573122,
+      "original": "Contract: Doors Slamming Shut"
+    },
+    "contract.drunk": {
+      "texto": "Contrato: O Bêbado de Oxenfurt",
+      "identificador_texto": 571590,
+      "original": "Contract: The Oxenfurt Drunk"
+    },
+    "contract.elusive": {
+      "texto": "Contrato: Um Ladrão Furtivo",
+      "identificador_texto": 576320,
+      "original": "Contract: An Elusive Thief"
+    },
+    "contract.griffin": {
+      "texto": "Contrato: O Grifo dos planaltos",
+      "identificador_texto": 1038351,
+      "original": "Contract: The Griffin from the Highlands"
+    },
+    "contract.honorton": {
+      "texto": "Contrato: a Fera de Honorton",
+      "identificador_texto": 1090229,
+      "original": "Contract: The Beast of Honorton"
+    },
+    "contract.jenny": {
+      "texto": "Contrato: Jenny do Bosque",
+      "identificador_texto": 411224,
+      "original": "Contract: Jenny o' the Woods"
+    },
+    "contract.lord": {
+      "texto": "Contrato: Senhor da floresta",
+      "identificador_texto": 566290,
+      "original": "Contract: Lord of the Wood"
+    },
+    "contract.merry": {
+      "texto": "Contrato: A Viúva Alegre",
+      "identificador_texto": 443077,
+      "original": "Contract: The Merry Widow"
+    },
+    "contract.mystery": {
+      "texto": "Contrato: O Mistério dos Assassinatos de Entrepontos",
+      "identificador_texto": 552318,
+      "original": "Contract: The Mystery of the Byways Murders"
+    },
+    "contract.patrol": {
+      "texto": "Contrato: Patrulha Desaparecida",
+      "identificador_texto": 540318,
+      "original": "Contract: Patrol Gone Missing"
+    },
+    "contract.phantom": {
+      "texto": "Contrato: Fantasma da Rota de Comércio",
+      "identificador_texto": 557974,
+      "original": "Contract: Phantom of the Trade Route"
+    },
+    "contract.shrieker": {
+      "texto": "Contrato: Berrante",
+      "identificador_texto": 409676,
+      "original": "Contract: Shrieker"
+    },
+    "contract.swamp": {
+      "texto": "Contrato: Monstro do Pântano",
+      "identificador_texto": 443742,
+      "original": "Contract: Swamp Thing"
+    },
+    "contract.tracks": {
+      "texto": "Contrato: Rastros Misteriosos",
+      "identificador_texto": 442222,
+      "original": "Contract: Mysterious Tracks"
+    },
+    "contract.white": {
+      "texto": "Contrato: A Dama Branca",
+      "identificador_texto": 577958,
+      "original": "Contract: The White Lady"
+    },
+    "contract.wood": {
+      "texto": "Contrato: Fera do Bosque",
+      "identificador_texto": 465266,
+      "original": "Contract: Woodland Beast"
+    },
+    "sidequest.arse": {
+      "texto": "Chutado para fora!",
+      "identificador_texto": 1049516,
+      "original": "Out On Your Arse!"
+    },
+    "sidequest.barnful": {
+      "texto": "Um celeiro de problemas",
+      "identificador_texto": 1052986,
+      "original": "A Barnful of Trouble"
+    },
+    "sidequest.bitter": {
+      "texto": "Colheita amarga",
+      "identificador_texto": 358211,
+      "original": "Bitter Harvest"
+    },
+    "sidequest.blood": {
+      "texto": "Laços de sangue",
+      "identificador_texto": 540320,
+      "original": "Blood Ties"
+    },
+    "sidequest.cabaret": {
+      "texto": "Cabaré",
+      "identificador_texto": 320689,
+      "original": "Cabaret"
+    },
+    "sidequest.cat": {
+      "texto": "Onde os Gatos e Lobos brincam...",
+      "identificador_texto": 1089166,
+      "original": "Where the Cat and Wolf Play..."
+    },
+    "sidequest.ciri": {
+      "texto": "O quarto de Ciri",
+      "identificador_texto": 1049156,
+      "original": "Ciri's Room"
+    },
+    "sidequest.city": {
+      "texto": "Novigrad, Cidade Fechada I",
+      "identificador_texto": 1056117,
+      "original": "Novigrad, Closed City"
+    },
+    "sidequest.city2": {
+      "texto": "Novigrad, Cidade Fechada II",
+      "identificador_texto": 1139998,
+      "original": "Novigrad, Closed City II"
+    },
+    "sidequest.crookback": {
+      "texto": "Retorno ao Pântano Retorcido.",
+      "identificador_texto": 318701,
+      "original": "Return to Crookback Bog"
+    },
+    "sidequest.dangerous": {
+      "texto": "Um jogo perigoso",
+      "identificador_texto": 503027,
+      "original": "A Dangerous Game"
+    },
+    "sidequest.darkness": {
+      "texto": "Laticínios e escuridão",
+      "identificador_texto": 353938,
+      "original": "Of Dairy and Darkness"
+    },
+    "sidequest.deadly": {
+      "texto": "Um plano letal",
+      "identificador_texto": 1070297,
+      "original": "A Deadly Plot"
+    },
+    "sidequest.deathfire": {
+      "texto": "Morte por fogo",
+      "identificador_texto": 1077096,
+      "original": "Death By Fire"
+    },
+    "sidequest.defender": {
+      "texto": "Defensor da fé",
+      "identificador_texto": 389505,
+      "original": "Defender of the Faith"
+    },
+    "sidequest.dog": {
+      "texto": "Uma vida de cão",
+      "identificador_texto": 352169,
+      "original": "A Dog's Life"
+    },
+    "sidequest.dumplings": {
+      "texto": "Sobre espadas e bolinhos",
+      "identificador_texto": 491891,
+      "original": "Of Swords and Dumplings"
+    },
+    "sidequest.dwarven": {
+      "texto": "O Argumento do Arquivo Anão",
+      "identificador_texto": 407710,
+      "original": "The Dwarven Document Dilemma"
+    },
+    "sidequest.empty": {
+      "texto": "Um galinheiro vazio",
+      "identificador_texto": 472938,
+      "original": "Empty Coop"
+    },
+    "sidequest.entombed": {
+      "texto": "Um tomo sepultado",
+      "identificador_texto": 1011723,
+      "original": "A Tome Entombed"
+    },
+    "sidequest.eternal": {
+      "texto": "Na sombra do Fogo Eterno",
+      "identificador_texto": 1222166,
+      "original": "In The Eternal Fire's Shadow"
+    },
+    "sidequest.eyeforeye": {
+      "texto": "Olho por olho",
+      "identificador_texto": 527713,
+      "original": "An Eye for an Eye"
+    },
+    "sidequest.fake": {
+      "texto": "Documentos falsos",
+      "identificador_texto": 1062169,
+      "original": "Fake Papers"
+    },
+    "sidequest.favor": {
+      "texto": "Um favor para uma amiga",
+      "identificador_texto": 527424,
+      "original": "A Favor for a Friend"
+    },
+    "sidequest.feast": {
+      "texto": "O festim dos corvos",
+      "identificador_texto": 548706,
+      "original": "A Feast for Crows"
+    },
+    "sidequest.fencing": {
+      "texto": "Aulas de esgrima",
+      "identificador_texto": 532936,
+      "original": "Fencing Lessons"
+    },
+    "sidequest.ff_novigrad": {
+      "texto": "Punhos da Fúria: Novigrad",
+      "identificador_texto": 1047103,
+      "original": "Fists of Fury: Novigrad"
+    },
+    "sidequest.ff_velen": {
+      "texto": "Punhos da Fúria: Velen",
+      "identificador_texto": 1047220,
+      "original": "Fists of Fury: Velen"
+    },
+    "sidequest.fools": {
+      "texto": "Ouro de tolo",
+      "identificador_texto": 521042,
+      "original": "Fools' Gold"
+    },
+    "sidequest.forefathers": {
+      "texto": "Cerimônia dos Antepassados",
+      "identificador_texto": 308555,
+      "original": "Forefathers' Eve"
+    },
+    "sidequest.funeral": {
+      "texto": "Piras funerárias",
+      "identificador_texto": 404537,
+      "original": "Funeral Pyres"
+    },
+    "sidequest.ghosts": {
+      "texto": "Fantasmas do passado",
+      "identificador_texto": 440766,
+      "original": "Ghosts of the Past"
+    },
+    "sidequest.greedy": {
+      "texto": "Um deus ganancioso",
+      "identificador_texto": 562681,
+      "original": "A Greedy God"
+    },
+    "sidequest.gw_city": {
+      "texto": "Gwent: Jogadores da Cidade Grande",
+      "identificador_texto": 1076791,
+      "original": "Gwent: Big City Players"
+    },
+    "sidequest.gw_collect": {
+      "texto": "Colete Todos",
+      "identificador_texto": 522071,
+      "original": "Collect ´Em All"
+    },
+    "sidequest.gw_inn": {
+      "texto": "Gwent: Jogando contra Taverneiros",
+      "identificador_texto": 1076777,
+      "original": "Gwent: Playing Innkeeps"
+    },
+    "sidequest.gw_pals": {
+      "texto": "Gwent: Velhos Amigos",
+      "identificador_texto": 1076783,
+      "original": "Gwent: Old Pals"
+    },
+    "sidequest.gw_velen": {
+      "texto": "Gwent: Jogadores de Velen",
+      "identificador_texto": 1076752,
+      "original": "Gwent: Velen Players"
+    },
+    "sidequest.haunted": {
+      "texto": "Casa mal assombrada",
+      "identificador_texto": 1084795,
+      "original": "Haunted House"
+    },
+    "sidequest.hazardous": {
+      "texto": "Produtos perigosos",
+      "identificador_texto": 355813,
+      "original": "Hazardous Goods"
+    },
+    "sidequest.heart": {
+      "texto": "Coração Selvagem",
+      "identificador_texto": 471968,
+      "original": "Wild at Heart"
+    },
+    "sidequest.hillock": {
+      "texto": "A Colina Sussurrante",
+      "identificador_texto": 402780,
+      "original": "The Whispering Hillock"
+    },
+    "sidequest.honor": {
+      "texto": "Honra de ladrão",
+      "identificador_texto": 514063,
+      "original": "Honor Among Thieves"
+    },
+    "sidequest.hospitality": {
+      "texto": "Hospitalidade de Novigrad",
+      "identificador_texto": 454017,
+      "original": "Novigrad Hospitality"
+    },
+    "sidequest.invitation": {
+      "texto": "Um convite de Keira Metz",
+      "identificador_texto": 503624,
+      "original": "An Invitation from Keira Metz"
+    },
+    "sidequest.magiclamp": {
+      "texto": "Lâmpada mágica",
+      "identificador_texto": 1043287,
+      "original": "Magic Lamp"
+    },
+    "sidequest.masterarmor": {
+      "texto": "Mestres armeiros",
+      "identificador_texto": 497149,
+      "original": "Master Armorers"
+    },
+    "sidequest.matter": {
+      "texto": "Uma questão de vida e morte",
+      "identificador_texto": 433339,
+      "original": "A Matter of Life and Death"
+    },
+    "sidequest.messages": {
+      "texto": "Mensagens ocultas de grau nilfgaardiano",
+      "identificador_texto": 535628,
+      "original": "Hidden Messages of the Nilfgaardian Kind"
+    },
+    "sidequest.mob": {
+      "texto": "Linchamento",
+      "identificador_texto": 455889,
+      "original": "Lynch Mob"
+    },
+    "sidequest.neighborhood": {
+      "texto": "Vizinhança violenta",
+      "identificador_texto": 466882,
+      "original": "Rough Neighborhood"
+    },
+    "sidequest.never": {
+      "texto": "Agora ou nunca",
+      "identificador_texto": 344386,
+      "original": "Now or Never"
+    },
+    "sidequest.nobleman": {
+      "texto": "A estatueta do nobre",
+      "identificador_texto": 1036777,
+      "original": "The Nobleman Statuette"
+    },
+    "sidequest.oldfriend": {
+      "texto": "Um velho amigo",
+      "identificador_texto": 1020614,
+      "original": "Message from an Old Friend"
+    },
+    "sidequest.pass": {
+      "texto": "Você não vai passar",
+      "identificador_texto": 1051279,
+      "original": "Thou Shalt Not Pass"
+    },
+    "sidequest.pearl": {
+      "texto": "Pérola negra",
+      "identificador_texto": 498099,
+      "original": "Black Pearl"
+    },
+    "sidequest.practicum": {
+      "texto": "Estágio em Alquimia Avançada",
+      "identificador_texto": 474119,
+      "original": "Practicum in Advanced Alchemy"
+    },
+    "sidequest.rc_derby": {
+      "texto": "Corrida: A Grande Corrida Tributo a Erasmus Vegelbud",
+      "identificador_texto": 1042279,
+      "original": "Race: The Great Erasmus Vegelbud Memorial Derby"
+    },
+    "sidequest.rc_perch": {
+      "texto": "Corridas: Poleiro do Corvo.",
+      "identificador_texto": 593165,
+      "original": "Races: Crow's Perch"
+    },
+    "sidequest.reardon": {
+      "texto": "A queda da casa de Reardon",
+      "identificador_texto": 1012885,
+      "original": "The Fall of the House of Reardon"
+    },
+    "sidequest.reason": {
+      "texto": "Motivo de Estado",
+      "identificador_texto": 1071758,
+      "original": "Reason of State"
+    },
+    "sidequest.red": {
+      "texto": "Chapeuzinho",
+      "identificador_texto": 591744,
+      "original": "Little Red"
+    },
+    "sidequest.rites": {
+      "texto": "Rituais finais",
+      "identificador_texto": 389089,
+      "original": "Last Rites"
+    },
+    "sidequest.sins": {
+      "texto": "Pecados carnais",
+      "identificador_texto": 430009,
+      "original": "Carnal Sins"
+    },
+    "sidequest.snares": {
+      "texto": "Amor é uma armadilha cruel",
+      "identificador_texto": 507108,
+      "original": "Love's Cruel Snares"
+    },
+    "sidequest.soldier": {
+      "texto": "A estatueta do soldado",
+      "identificador_texto": 1036778,
+      "original": "The Soldier Statuette"
+    },
+    "sidequest.spooked": {
+      "texto": "Égua assustada",
+      "identificador_texto": 478626,
+      "original": "Spooked Mare"
+    },
+    "sidequest.stakes": {
+      "texto": "Jogo grande",
+      "identificador_texto": 573611,
+      "original": "High Stakes"
+    },
+    "sidequest.stars": {
+      "texto": "A verdade está nas estrelas",
+      "identificador_texto": 454220,
+      "original": "The Truth is in the Stars"
+    },
+    "sidequest.stuff": {
+      "texto": "Ei, quer ver minhas coisas?",
+      "identificador_texto": 1077279,
+      "original": "Hey, You Wanna Look at my Stuff?"
+    },
+    "sidequest.takewant": {
+      "texto": "Pegue o que quiser",
+      "identificador_texto": 1105282,
+      "original": "Take What You Want"
+    },
+    "sidequest.thread": {
+      "texto": "O fio da meada",
+      "identificador_texto": 592254,
+      "original": "Following the Thread"
+    },
+    "sidequest.towerful": {
+      "texto": "Uma torre repleta de ratazanas",
+      "identificador_texto": 318700,
+      "original": "A Towerful of Mice"
+    },
+    "sidequest.volunteer": {
+      "texto": "Voluntário",
+      "identificador_texto": 408856,
+      "original": "The Volunteer"
+    },
+    "sidequest.wannabe": {
+      "texto": "Aspirante a bruxo",
+      "identificador_texto": 431183,
+      "original": "Witcher Wannabe"
+    },
+    "sidequest.wanted": {
+      "texto": "A mais procurada de Redânia",
+      "identificador_texto": 566187,
+      "original": "Redania´s Most Wanted"
+    },
+    "sidequest.waterfront": {
+      "texto": "Uma caminhada à beira-mar",
+      "identificador_texto": 531186,
+      "original": "A Walk on the Waterfront"
+    },
+    "sidequest.woe": {
+      "texto": "O depósito das aflições",
+      "identificador_texto": 547583,
+      "original": "Warehouse of Woe"
+    },
+    "mainquest.baby": {
+      "texto": "Bebê feio",
+      "identificador_texto": 1050687,
+      "original": "Ugly Baby"
+    },
+    "mainquest.baron": {
+      "texto": "Barão Sanguinário",
+      "identificador_texto": 337285,
+      "original": "Bloody Baron"
+    },
+    "mainquest.blindingly": {
+      "texto": "Cegamente óbvio",
+      "identificador_texto": 320718,
+      "original": "Blindingly Obvious"
+    },
+    "mainquest.brnovigrad": {
+      "texto": "Irmãos de guerra: Novigrad",
+      "identificador_texto": 1083643,
+      "original": "Brothers in Arms: Novigrad"
+    },
+    "mainquest.ciriwolves": {
+      "texto": "A história de Ciri: o rei dos lobos",
+      "identificador_texto": 1048662,
+      "original": "Ciri's Story: The King of the Wolves"
+    },
+    "mainquest.dreaming": {
+      "texto": "Novigrad sonhadora",
+      "identificador_texto": 1001953,
+      "original": "Novigrad Dreaming"
+    },
+    "mainquest.family": {
+      "texto": "Assuntos de família",
+      "identificador_texto": 337286,
+      "original": "Family Matters"
+    },
+    "mainquest.favor": {
+      "texto": "Um favor para Radovid",
+      "identificador_texto": 1051872,
+      "original": "A Favor for Radovid"
+    },
+    "mainquest.flowers": {
+      "texto": "Flores quebradas",
+      "identificador_texto": 337281,
+      "original": "Broken Flowers"
+    },
+    "mainquest.fpreparations": {
+      "texto": "Preparativos finais",
+      "identificador_texto": 1048539,
+      "original": "Final Preparations"
+    },
+    "mainquest.ice": {
+      "texto": "Sobre gelo fino",
+      "identificador_texto": 532443,
+      "original": "On Thin Ice"
+    },
+    "mainquest.junior": {
+      "texto": "Pegue o Júnior",
+      "identificador_texto": 337290,
+      "original": "Get Junior"
+    },
+    "mainquest.mists": {
+      "texto": "A Ilha da Neblina",
+      "identificador_texto": 439463,
+      "original": "The Isle of Mists"
+    },
+    "mainquest.poet": {
+      "texto": "Um poeta sob pressão",
+      "identificador_texto": 1049270,
+      "original": "A Poet Under Pressure"
+    },
+    "mainquest.pyres": {
+      "texto": "Piras de Novigrad",
+      "identificador_texto": 318699,
+      "original": "Pyres of Novigrad"
+    },
+    "mainquest.reuven": {
+      "texto": "O tesouro do Conde Reuven",
+      "identificador_texto": 337291,
+      "original": "Count Reuven´s Treasure"
+    },
+    "mainquest.wandering": {
+      "texto": "Vagando na escuridão",
+      "identificador_texto": 335171,
+      "original": "Wandering in the Dark"
+    }
+  },
+  "equipamentos": {
+    "crossbow.feline": {
+      "texto": "Besta felina",
+      "identificador_texto": 1063943,
+      "original": "Feline crossbow"
+    },
+    "silversword.feline.superior": {
+      "texto": "Espada de prata felina - superior",
+      "identificador_texto": 1063877,
+      "original": "Feline silver sword - superior"
+    },
+    "steelsword.feline.standard": {
+      "texto": "Espada de aço felina",
+      "identificador_texto": 1063833,
+      "original": "Feline steel sword"
+    },
+    "silversword.feline.enhanced": {
+      "texto": "Espada de prata felina - melhorada",
+      "identificador_texto": 1063876,
+      "original": "Feline silver sword - enhanced"
+    },
+    "silversword.feline.standard": {
+      "texto": "Espada de prata felina",
+      "identificador_texto": 1063875,
+      "original": "Feline silver sword"
+    },
+    "armor.feline.enhanced": {
+      "texto": "Armadura felina melhorada",
+      "identificador_texto": 1057120,
+      "original": "enhanced Feline armor"
+    },
+    "steelsword.feline.enhanced": {
+      "texto": "Espada de aço felina - melhorada",
+      "identificador_texto": 1063834,
+      "original": "Feline steel sword - enhanced"
+    },
+    "steelsword.feline.superior": {
+      "texto": "Espada de aço felina - superior",
+      "identificador_texto": 1063835,
+      "original": "Feline steel sword - superior"
+    },
+    "silversword.griffin.standard": {
+      "texto": "Espada de prata de grifo",
+      "identificador_texto": 1063879,
+      "original": "Griffin silver sword"
+    },
+    "boots.griffin.enhanced": {
+      "texto": "Botas de grifo melhoradas",
+      "identificador_texto": 1057162,
+      "original": "enhanced Griffin boots"
+    },
+    "steelsword.griffin.standard": {
+      "texto": "Espada de aço de grifo",
+      "identificador_texto": 1063840,
+      "original": "Griffin steel sword"
+    },
+    "armor.griffin.enhanced": {
+      "texto": "Armadura de grifo melhorada",
+      "identificador_texto": 1057124,
+      "original": "enhanced Griffin armor"
+    },
+    "gauntlets.feline.enhanced": {
+      "texto": "Manoplas felinas melhoradas",
+      "identificador_texto": 1057399,
+      "original": "enhanced Feline gauntlets"
+    },
+    "trousers.griffin.enhanced": {
+      "texto": "Calças de grifo melhoradas",
+      "identificador_texto": 1057691,
+      "original": "enhanced Griffin trousers"
+    },
+    "steelsword.griffin.enhanced": {
+      "texto": "Espada de aço de grifo - melhorada",
+      "identificador_texto": 1063841,
+      "original": "Griffin steel sword - enhanced"
+    },
+    "armor.feline.superior": {
+      "texto": "Armadura felina superior",
+      "identificador_texto": 1057121,
+      "original": "superior Feline armor"
+    },
+    "armor.griffin.standard": {
+      "texto": "Armadura de grifo",
+      "identificador_texto": 1057123,
+      "original": "Griffin armor"
+    },
+    "steelsword.ursine.superior": {
+      "texto": "Espada ursídea de aço - superior",
+      "identificador_texto": 1063857,
+      "original": "Ursine steel sword - superior"
+    },
+    "armor.ursine.mastercrafted": {
+      "texto": "Armadura ursídea obra-prima",
+      "identificador_texto": 1057130,
+      "original": "mastercrafted Ursine armor"
+    },
+    "silversword.ursine.mastercrafted": {
+      "texto": "Espada ursídea de prata - obra-prima",
+      "identificador_texto": 1063889,
+      "original": "Ursine silver sword - mastercrafted"
+    },
+    "steelsword.ursine.mastercrafted": {
+      "texto": "Espada ursídea de aço - obra-prima",
+      "identificador_texto": 1063858,
+      "original": "Ursine steel sword - mastercrafted"
+    },
+    "gauntlets.griffin.enhanced": {
+      "texto": "Manoplas de grifo melhoradas",
+      "identificador_texto": 1057401,
+      "original": "enhanced Griffin gauntlets"
+    },
+    "silversword.ursine.superior": {
+      "texto": "Espada ursídea de prata - superior",
+      "identificador_texto": 1063888,
+      "original": "Ursine silver sword - superior"
+    },
+    "gauntlets.ursine.superior": {
+      "texto": "Manoplas ursídeas superiores",
+      "identificador_texto": 1101640,
+      "original": "superior Ursine gauntlets"
+    },
+    "silversword.wolven.enhanced": {
+      "texto": "Espada de prata de lobo - melhorada",
+      "identificador_texto": 1063894,
+      "original": "Wolven silver sword - enhanced"
+    },
+    "boots.wolven.enhanced": {
+      "texto": "Botas de lobo melhoradas",
+      "identificador_texto": 1057158,
+      "original": "enhanced Wolven boots"
+    },
+    "armor.wolven.enhanced": {
+      "texto": "Armadura de lobo melhorada",
+      "identificador_texto": 1057116,
+      "original": "enhanced Wolven armor"
+    },
+    "silversword.wolven.mastercrafted": {
+      "texto": "Espada de prata de lobo - obra-prima",
+      "identificador_texto": 1063896,
+      "original": "Wolven silver sword - mastercrafted"
+    },
+    "armor.wolven.mastercrafted": {
+      "texto": "Armadura de lobo obra-prima",
+      "identificador_texto": 1057118,
+      "original": "mastercrafted Wolven armor"
+    },
+    "steelsword.wolven.mastercrafted": {
+      "texto": "Espada de aço de lobo - obra-prima",
+      "identificador_texto": 1063863,
+      "original": "Wolven steel sword - mastercrafted"
+    }
+  },
+  "nomes": {
+    "The Golden Sturgeon": {
+      "texto": "O Esturjão de Ouro",
+      "identificador_texto": 1078495,
+      "original": "The Golden Sturgeon"
+    },
+    "The Nowhere": {
+      "texto": "Lugar Nenhum",
+      "identificador_texto": 1078464,
+      "original": "The Nowhere"
+    },
+    "Rosemary and Thyme": {
+      "texto": "Alecrim & Tomilho",
+      "identificador_texto": 1076356,
+      "original": "Rosemary and Thyme"
+    },
+    "The Kingfisher": {
+      "texto": "O Rei-Pescador",
+      "identificador_texto": 1079403,
+      "original": "The Kingfisher"
+    },
+    "The Alchemy": {
+      "texto": "A Alquimia",
+      "identificador_texto": 1079409,
+      "original": "The Alchemy"
+    },
+    "Pellar": {
+      "texto": "Adivinho",
+      "identificador_texto": 171631,
+      "original": "Pellar"
+    },
+    "Crippled Kate's": {
+      "texto": "Kate Aleijada",
+      "identificador_texto": 1076352,
+      "original": "Crippled Kate's"
+    },
+    "Journeyman": {
+      "texto": "Experiente",
+      "identificador_texto": 1086234,
+      "original": "Journeyman"
+    },
+    "Amateur": {
+      "texto": "Amador",
+      "identificador_texto": 1086233,
+      "original": "Amateur"
+    },
+    "Master": {
+      "texto": "Mestre",
+      "identificador_texto": 1086235,
+      "original": "Master"
+    }
+  }
+}
