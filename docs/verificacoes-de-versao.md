@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Botões de opções e alternância de Todos · 14 de dezembro de 2026
+
+Ocultar concluídos e Mostrar Hearts of Stone passaram a botões nativos na aba integrada, com `aria-pressed`, destaque ciano quando ativos, foco visível e operação por Enter/Espaço. O controle de concluídos continua aguardando o progresso carregar. O caminho não integrado conserva o checkbox anterior. Os filtros mantêm sua lógica, estado da sessão e independência dos contadores/conclusões.
+
+Todos agora desmarca todas as categorias da região quando todas estão ativas; se nenhuma ou somente algumas estão ativas, seleciona todas. O estado visual considera somente as categorias disponíveis, preservando as exclusivas de outras regiões. A ação encerra os detalhes e reinicia o limite de resultados, sem mudar busca ou filtros de concluídos/HoS. O gesto de arrastar continua impedindo cliques involuntários.
+
+**Sem testes, TypeScript, Vite, Cargo, compilação ou abertura do aplicativo nesta revisão.** A conferência de visual, teclado, três estados de Todos e troca de região fica com o usuário. Nenhum instalador, push ou publicação foi realizado.
+
+Antes deste ajuste, o usuário pediu o debug dos contadores separados/filtro: Vite concluiu 160 módulos e Tauri terminou em `dev [unoptimized + debuginfo]`, em 8,91 s, sem testes ou abertura da janela. Esse executável ainda contém os checkboxes e o Todos anterior; não valida os botões atuais.
+
 ## Contadores de jogo base/HoS e filtro da expansão · 14 de dezembro de 2026
 
 Foram separados os contadores da região em Jogo base (599) e Hearts of Stone (101); Pomar Branco mantém somente jogo base (58). A classificação usa os IDs associados ao metadado explícito `expansao`, sem alterar os dados ou inferir por nomes. Mostrar Hearts of Stone é um checkbox nativo na faixa de opções da região, marcado inicialmente. Seu estado na sessão filtra os resultados usados por terreno, busca e detalhe, em combinação com categorias/Ocultar concluídos. Os contadores leem a região completa e não mudam ao filtrar. Um novo link do guia para HoS volta a exibir a expansão. IDs e persistência permanecem; checkbox e contadores não se confundem com conquistas.
