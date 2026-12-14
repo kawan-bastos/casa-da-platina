@@ -1,5 +1,17 @@
 # Verificações de versão
 
+## Hearts of Stone: conteúdo preparado, sem testes ou compilação · 14 de dezembro de 2026
+
+A etapa atual acrescenta 101 posições explícitas de Hearts of Stone aos 599 pontos anteriores de Velen e Novigrad, totalizando 700. Foram consultados os dados e o catálogo de missões da revisão comunitária `76f436674a51e2b5a620d09ec82416b6f3ee7ee9`, a tabela original que repete as posições base, a geração de tiles e o catálogo de imagens da continuação. A seleção preserva os IDs anteriores e exclui `sidequest.en_m`, marcado como mod. Nomes adicionais foram selecionados por ID na tabela en/br extraída anteriormente do build instalado; não foi iniciado ou modificado o jogo. Os geradores de conteúdo foram executados para preparar o JSON incluído.
+
+O código passa o continente ao terreno ampliado, com limites 288 × 256, XYZ com y negativo e formato misto JPG/PNG. Os seis caminhos PNG vêm da árvore da fonte, sem tentativa de duas imagens por tile. O cabeçalho do ícone de barco foi consultado para obter suas dimensões, sem salvar a imagem. A CSP permite somente o novo caminho fixado. Atribuição e limites da arte estão em [Hearts of Stone](mapa-de-hearts-of-stone.md). Isso registra inspeção de materiais e código; não confirma o alinhamento ou o carregamento na janela.
+
+Foram ligados os oito acampamentos a um novo checklist, preservando a conclusão manual independente. O novo passo 5 de `hos-final` explica Shani/Olgierd e a rodada de Gwent. Vaca, Ofier, leilão e referências do casamento usam passos/itens existentes, com retorno ao mapa. Não foram inventadas posições de memórias ou mapas de interiores. Capas, apresentação compacta e os dados de Pomar Branco não foram alterados.
+
+**Não foram executados testes, TypeScript, Vite, Cargo, compilação, instalador ou abertura do aplicativo**, conforme o pedido. Não há ensaio visual dos novos pontos, da cartografia, dos ícones, dos links, do teclado ou da persistência. A conferência fica com o usuário. Nenhum push ou publicação foi realizado.
+
+Antes deste pedido, a ampliação de 599 pontos recebeu compilação debug a pedido do usuário: Vite concluiu a interface e Tauri terminou em `Finished dev profile [unoptimized + debuginfo]`, em 22,71 s. As tentativas restritas não acessaram dependências/arquivos; a repetição autorizada com os mesmos comandos terminou com sucesso. Não houve testes ou abertura da janela. O executável existente continua com esses 599 pontos e não contém Hearts of Stone. Uma futura recompilação exige novo pedido e deve ser debug, sem testes ou instalador por iniciativa própria.
+
 ## Ampliação do jogo base e ícones da busca · 14 de dezembro de 2026
 
 Velen e Novigrad passam de 469 para 599 posições no código: 24 posições associadas a 20 contratos, 92 de missões secundárias e 14 jogadores de Gwent adicionais. A continuação comunitária de msinger foi consultada na revisão `76f436674a51e2b5a620d09ec82416b6f3ee7ee9`. O filtro considera atributos de marcador e catálogo de missões, exclui Hearts of Stone e mods e reaproveita Barão e Jogo grande sem duplicar atividades. O terreno, a projeção e as coordenadas anteriores não mudaram.

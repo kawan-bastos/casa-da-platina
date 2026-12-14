@@ -1,5 +1,7 @@
 # Velen e Novigrad: montagem, conteúdo e fontes
 
+**Registro da etapa de jogo base, anterior a Hearts of Stone.** A implementação atual foi ampliada para **700 pontos** e passou ao terreno estendido de msinger, em XYZ plano com y negativo. Para a configuração atual, limites, fontes e geração, leia [Hearts of Stone no continente](mapa-de-hearts-of-stone.md). As contagens 599, os tiles TMS e as exclusões de expansão abaixo documentam a entrega anterior; não restaurar esses parâmetros ao retomar o mapa. Essa entrega de 599 recebeu depois o debug solicitado, sem testes. A etapa de Hearts of Stone ainda não foi compilada.
+
 Implementação iniciada em 14 de dezembro de 2026, seguindo [Sistema de mapas](sistema-de-mapas.md). Velen e Novigrad, incluindo Oxenfurt, compartilham um único terreno na fonte comunitária. A interface oferece **Velen e Novigrad** no mesmo seletor de **Pomar Branco**, dentro de **The Witcher 3 → Mapa interativo**. Não são criados mapas por plataforma, acesso lateral, outra página ou importação manual.
 
 A primeira etapa, com 469 pontos, recebeu a compilação debug solicitada pelo usuário, sem testes. A ampliação descrita aqui, para **599 pontos**, está somente no código: não foi compilada, testada ou aberta na janela. O usuário assumiu os testes; não executar suítes, abrir o aplicativo ou compilar por iniciativa própria. A próxima compilação deve ser debug, somente quando solicitada. O executável anterior ainda contém a seleção inicial de 469 pontos, sem as mudanças desta ampliação.

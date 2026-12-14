@@ -46,6 +46,8 @@ Use o espaçamento de The Witcher 3 entre o aviso, as ações numeradas, a confe
 
 Quando existir relação conferida com o mapa, o item de checklist pode receber um complemento pela opção compartilhada `renderizarComplementoDoItem` de `ListasDeVerificacao`. O link fica **fora do rótulo do checkbox** e navega sem marcar o item; vários pontos podem ser reunidos em um grupo recolhido. Passos também oferecem retorno aos pontos relacionados. Não sincronizar conclusões entre mapa, checklist e conquistas. A adoção em Velen e Novigrad e os novos passos de contratos/Gwent estão documentados em [Velen e Novigrad](mapa-de-velen-e-novigrad.md); não foram ensaiados na janela, conforme a orientação atual do usuário.
 
+Em Hearts of Stone, o mesmo componente apresenta os oito acampamentos com um link por item e as cartas de Shani/Olgierd ao fim do capítulo. O passo de Gwent foi acrescentado após os quatro passos anteriores de `hos-final`, mantendo seus alvos. Nenhum novo controle de spoilers ou plataforma foi introduzido no mapa; os controles existentes do guia permanecem. [Relações, fontes e pendências](mapa-de-hearts-of-stone.md). Capas e apresentação compacta não mudaram nesta etapa, entregue sem testes ou compilação.
+
 ## Referência de profundidade editorial
 
 Leia [o capítulo de Pomar Branco](../src/capitulos-do-witcher.ts) procurando por `pomar-branco`. Ele divide a tarefa em chegar e salvar, comprar de Elsa, vencer Aldert e confirmar a carta de Zoltan. Cada passo explica onde começa, quem é o personagem, o que a pessoa deve fazer e o que ela verá ao concluir. Use a mesma granularidade para cada jogo. Veja [os critérios de escrita, pesquisa, imagens e vídeos](padrao-dos-guias.md).
