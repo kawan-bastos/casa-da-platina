@@ -202,6 +202,8 @@
 .resultados-mapa button:hover { background: #1b2b37; }
 .resultados-mapa button[aria-pressed='true'] { background: #213746; border-color: #456479; }
 .resultados-mapa button:focus-visible { outline-offset: -2px; }
+.icone-do-resultado-mapa { display: grid; place-items: center; flex: 0 0 1.6rem; width: 1.6rem; height: 1.8rem; color: #fff; }
+.icone-do-resultado-mapa img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
 
 @media (max-width: 700px) {
   .navegacao-regiao { grid-template-columns: minmax(0, 1fr); }
