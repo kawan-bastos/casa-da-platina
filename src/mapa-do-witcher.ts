@@ -6,6 +6,14 @@ import { descricaoDoLocalDoWitcher } from './textos-do-mapa-witcher.ts';
 
 export const fonteDoMapaDoWitcher = dados.fonte;
 export const fonteDoMapaDeVelen = dadosDeVelen.fonte;
+const pontosDeHeartsOfStone = new Set(dadosDeVelen.regioes[0].marcadores
+  .filter((ponto) => 'expansao' in ponto && ponto.expansao === 'Hearts of Stone')
+  .map(({ identificador }) => identificador));
+
+export function ePontoDeHeartsOfStone(ponto: { identificador: string }) {
+  return pontosDeHeartsOfStone.has(ponto.identificador);
+}
+
 export type VinculoDoMapaDoWitcher = { capitulo: string; passo: number; listas: string[]; itens?: string[]; rotulo?: string };
 export const mapasDoWitcher: Mapa[] = [{ ...dados, titulo: 'The Witcher 3',
   camadas: [...new Map([...dados.camadas, ...dadosDeVelen.camadas].map((camada) => [camada.identificador, camada])).values()],

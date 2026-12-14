@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { marcadorConcluido, revelarMarcadores, type MarcacoesDoMapa, type MarcadorVisivel } from './marcadores-do-mapa';
-import type { Guia, Mapa, RegiaoDeMapa } from './pacotes';
+import type { Guia, Mapa, MarcadorDeMapa, RegiaoDeMapa } from './pacotes';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
@@ -24,6 +24,8 @@ type ContextoDoMapa = {
   integrado?: boolean;
   informacaoDoMapa?: ReactNode;
   informacaoDaRegiao?: (regiao: RegiaoDeMapa) => ReactNode;
+  opcoesDaRegiao?: (regiao: RegiaoDeMapa) => ReactNode;
+  filtrarMarcador?: (marcador: MarcadorDeMapa) => boolean;
   conclusaoIndividual?: boolean;
   marcadorInicial?: string;
   etapaAtual?: string | null;
@@ -148,6 +150,7 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
           onChange={(evento) => definirOcultarConcluidos(evento.currentTarget.checked)} />
         Ocultar concluídos
       </label>}
+      {contexto.opcoesDaRegiao?.(regiao)}
     </div>;
   return (
     <>
@@ -189,7 +192,7 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
 function NavegacaoDaRegiao({
   pacote, mapa, regiao, guia, controle, conquistasSteam, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
   imagemIncluida, cartografia, integrado, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
-  opcoes, seletorDeRegiao, mostrarTodasAsCamadas, informacaoDoMapa, telaCheia, alternarTelaCheia,
+  opcoes, seletorDeRegiao, mostrarTodasAsCamadas, informacaoDoMapa, telaCheia, alternarTelaCheia, filtrarMarcador,
 }: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
   const [selecionado, definirSelecionado] = useState<string | null>(marcadorInicial ?? null);
@@ -223,13 +226,14 @@ function NavegacaoDaRegiao({
   const resultados = useMemo(() => {
     const encontrados: MarcadorVisivel[] = [];
     for (const { marcador, indice } of catalogo) {
+      if (filtrarMarcador && !filtrarMarcador(marcador)) continue;
       if (camadasOcultas.has(marcador.camada) || !indice.includes(consulta)) continue;
       const concluido = conclusaoIndividual
         ? marcacoes.itens.has(marcador.identificador) : marcadorConcluido(marcador, marcacoes);
       if (!ocultarConcluidos || !concluido) encontrados.push({ ...marcador, concluido });
     }
     return encontrados;
-  }, [catalogo, camadasOcultas, consulta, marcacoes, ocultarConcluidos, conclusaoIndividual]);
+  }, [catalogo, camadasOcultas, consulta, marcacoes, ocultarConcluidos, conclusaoIndividual, filtrarMarcador]);
   const detalhe = resultados.find(({ identificador }) => identificador === selecionado);
   const fimDoResumo = integrado && detalhe && detalhe.camada !== 'locais-de-poder' && detalhe.texto.length > 300 ? detalhe.texto.indexOf('. ') + 1 : 0;
   const camadasDisponiveis = mapa.camadas.filter(({ identificador }) => camadasDaRegiao.has(identificador));

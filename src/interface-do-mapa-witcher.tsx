@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { caminhoDaFicha, type OrigemDaFicha } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { guiasDoWitcher, type PlataformaDoGuia } from './guia-do-witcher';
-import { alvoDoPassoDoMapa, fonteDoMapaDoWitcher, fonteDoMapaDeVelen, mapasDoWitcher, vinculoDoMarcadorDoWitcher } from './mapa-do-witcher';
+import { alvoDoPassoDoMapa, ePontoDeHeartsOfStone, fonteDoMapaDoWitcher, fonteDoMapaDeVelen, mapasDoWitcher, vinculoDoMarcadorDoWitcher } from './mapa-do-witcher';
+import type { MarcadorDeMapa, RegiaoDeMapa } from './pacotes';
 import { MapasDoJogo } from './mapas-do-jogo';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import { useRastreamentoSteam } from './rastreamento-steam';
@@ -29,11 +30,23 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
 }) {
   const preparar = useCallback(() => prepararProgressoDoMapa(conta), [conta]);
   const controle = useProgressoDoJogo(identificador, true, preparar);
+  const [mostrarHeartsOfStone, definirMostrarHeartsOfStone] = useState(true);
+  const filtrarMarcador = useCallback((ponto: MarcadorDeMapa) => mostrarHeartsOfStone || !ePontoDeHeartsOfStone(ponto), [mostrarHeartsOfStone]);
   const topo = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    // Links do guia revelam a expansão para permitir a abertura do ponto solicitado.
+    if (marcador && ePontoDeHeartsOfStone({ identificador: marcador })) definirMostrarHeartsOfStone(true);
     topo.current?.focus({ preventScroll: true });
   }, [marcador]);
   const marcados = controle.estado.estado === 'pronto' ? new Set(controle.estado.progresso.itens_concluidos) : null;
+  function informacaoDaRegiao(regiao: RegiaoDeMapa) {
+    const base = regiao.marcadores.filter((ponto) => !ePontoDeHeartsOfStone(ponto));
+    const expansao = regiao.marcadores.filter(ePontoDeHeartsOfStone);
+    const grupos = [{ titulo: 'Jogo base', pontos: base }, ...(expansao.length ? [{ titulo: 'Hearts of Stone', pontos: expansao }] : [])];
+    return <div className="progresso-do-mapa" title={`${perfil} · ${regiao.titulo} · Pontos concluídos`} role="status">
+      {marcados ? grupos.map(({ titulo, pontos }) => <span key={titulo}>{titulo}: <strong>{pontos.filter(({ identificador }) => marcados.has(identificador)).length} de {pontos.length}</strong><span className="rotulo-acessivel"> pontos concluídos</span></span>) : 'Carregando progresso…'}
+    </div>;
+  }
   function vinculos(ponto: MarcadorVisivel) {
     const vinculo = vinculoDoMarcadorDoWitcher(ponto);
     const itens = guiasDoWitcher[plataforma].listas.flatMap(({ itens }) => itens).filter(({ identificador, texto }) =>
@@ -58,12 +71,17 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
   return <div ref={topo} tabIndex={-1} aria-label="Mapas interativos de The Witcher 3" className="mapa-do-witcher">
     <MapasDoJogo pacote="mapa-incluido-pomar-branco" mapas={mapasDoWitcher} guia={guiasDoWitcher[plataforma]}
       controle={controle} conquistasSteam={semConquistas} abrirAoEntrar focarAoAbrir={false} cartografias={cartografiasDoWitcher} integrado
-      informacaoDaRegiao={(regiao) => <p className="progresso-do-mapa" title={`${perfil} · ${regiao.titulo}`} role="status">{marcados ? `${regiao.marcadores.filter(({ identificador }) => marcados.has(identificador)).length} de ${regiao.marcadores.length} pontos concluídos` : 'Carregando progresso…'}</p>}
+      informacaoDaRegiao={informacaoDaRegiao} filtrarMarcador={filtrarMarcador}
+      opcoesDaRegiao={(regiao) => regiao.marcadores.some(ePontoDeHeartsOfStone) && <label className="marcacao-guia filtro-de-expansao">
+        <input type="checkbox" checked={mostrarHeartsOfStone} onChange={(evento) => definirMostrarHeartsOfStone(evento.currentTarget.checked)} />
+        Mostrar Hearts of Stone
+      </label>}
       conclusaoIndividual renderizarVinculos={vinculos} marcadorInicial={marcador} />
     <details className="fontes-ficha creditos-do-mapa">
       <summary>Progresso, fontes e licença · mapa da comunidade</summary>
       <p>{perfil}. Marque cada ponto depois de conferir o resultado no jogo. O aplicativo não detecta visitas ou coletas.
         As marcações do mapa, os checklists do guia e os desbloqueios Steam são independentes.
+        Os contadores separam jogo base e Hearts of Stone; ocultar a expansão não altera suas conclusões ou os totais de cada grupo.
         O mapa é único, sem divisão por plataforma. Contas identificadas mantêm perfis próprios.</p>
       <p>Terreno e ícones são carregados dos repositórios Witcher 3 Map e exigem internet. Velen e Novigrad usam o terreno ampliado da continuação comunitária, incluindo Hearts of Stone. Os marcadores e seu progresso ficam no aplicativo.</p>
       <p>Dados de {fonteDoMapaDoWitcher.autoria}, adaptados do Witcher 3 Map: seleção, adaptação de coordenadas,
