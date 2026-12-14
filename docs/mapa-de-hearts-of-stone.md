@@ -6,7 +6,7 @@ O acesso continua em **The Witcher 3 → Mapa interativo → Velen e Novigrad**.
 
 ## Conteúdo desta entrega
 
-Foram acrescentadas **101 posições explícitas de Hearts of Stone** às 599 anteriores, totalizando **700 pontos em Velen e Novigrad**. Pomar Branco continua com 58. O contador usa o total da região selecionada, independentemente de filtros ou busca, e não apresenta 758 como se fosse uma região.
+Foram acrescentadas **101 posições explícitas de Hearts of Stone** às 599 anteriores, totalizando **700 pontos em Velen e Novigrad**. Pomar Branco continua com 58. Após o pedido de separação, a interface apresenta **Jogo base: N de 599** e **Hearts of Stone: M de 101**, em linhas compactas, sem somar os dois como progresso da platina. Pomar Branco apresenta somente Jogo base: N de 58. Cada contador usa todos os pontos de seu grupo na região, independentemente de filtros, busca ou Ocultar concluídos.
 
 | Tipo da fonte | Posições novas | Categoria da interface |
 | --- | --- | --- |
@@ -29,7 +29,9 @@ Foram acrescentadas **101 posições explícitas de Hearts of Stone** às 599 an
 | Caças ao tesouro | 9 | Tesouros |
 | **Total novo** | **101** | |
 
-Os cartões identificam **Hearts of Stone** e as condições relevantes da missão, interior, subsolo ou mergulho. Buscar `Hearts of Stone` ou `HoS` encontra as adições, respeitando categorias e Ocultar concluídos. Não foi acrescentado outro filtro de expansão ou plataforma. O novo filtro Barcos segue o comportamento dos demais. Busca e mapa usam o mesmo `tipo_icone`/URL; a carta Vaca usa o ícone de Gwent. O Encantador de Runas reutiliza o ícone de ferreiro do conjunto existente. `boat.png` tem 30 × 28 pixels, conferidos no cabeçalho do PNG remoto; nenhuma imagem foi salva no projeto.
+Os cartões identificam **Hearts of Stone** e as condições relevantes da missão, interior, subsolo ou mergulho. Buscar `Hearts of Stone` ou `HoS` encontra as adições, respeitando categorias, Ocultar concluídos e **Mostrar Hearts of Stone**. Esse checkbox aparece somente em regiões com pontos da expansão e começa marcado. Desmarcar retira os 101 pontos do terreno, dos resultados e do cartão selecionado; não altera contadores, conclusões ou terreno. O estado dura a sessão do mapa, sem nova preferência persistida. O botão Todos continua controlando somente as categorias. Um novo endereço do guia para um ponto da expansão volta a marcar Mostrar Hearts of Stone para permitir o acesso. Pomar Branco não mostra esse controle. Não há filtro por plataforma.
+
+O filtro Barcos segue o comportamento dos demais. Busca e mapa usam o mesmo `tipo_icone`/URL; a carta Vaca usa o ícone de Gwent. O Encantador de Runas reutiliza o ícone de ferreiro do conjunto existente. `boat.png` tem 30 × 28 pixels, conferidos no cabeçalho do PNG remoto; nenhuma imagem foi salva no projeto.
 
 A seleção usa atributos explícitos do marcador ou da ficha da missão. Não classificar conteúdo como expansão só por estar no nordeste, pelo nível ou pelo nome. `sidequest.en_m` é marcado como mod e foi excluído, mesmo tendo `hos: true`. Blood and Wine também continua fora desta seleção. Nem todo monstro, árvore, evento ou saque não marcado pela fonte é incorporado; não anunciar o mapa como inventário integral de todas as edições.
 
@@ -90,6 +92,8 @@ Os passos anteriores de Hearts of Stone mantêm sua numeração. O passo 4 conse
 
 Os 599 IDs anteriores, as coordenadas originais e as chaves `mapa-the-witcher-3-unico-local` / `mapa-the-witcher-3-unico-conta-ID` foram preservados. Não há nova migração. Um ponto é marcado manualmente como `item_de_lista` com seu próprio ID, no mesmo perfil do mapa. Contas diferentes continuam isoladas. Guia, checklist e conquistas conservam suas regras por plataforma/edição. O aplicativo não detecta instalação do DLC, posse das cartas, visitas, saques ou conclusão de acampamentos no jogo. A leitura Steam não marca os 101 pontos.
 
+`ePontoDeHeartsOfStone`, em `src/mapa-do-witcher.ts`, identifica os IDs pelo metadado explícito `expansao: 'Hearts of Stone'` do conjunto incluído. Não classificar por título, categoria, região, coordenada ou posição na lista. `ConteudoDoMapa` separa os grupos para os contadores e controla Mostrar Hearts of Stone. O componente compartilhado `MapasDoJogo` recebe `filtrarMarcador` e `opcoesDaRegiao` opcionais: o primeiro atua no conjunto de resultados usado pelo terreno, busca e detalhe; o segundo encaixa o checkbox na faixa de opções existente. Sem essas propriedades, outros mapas mantêm o comportamento anterior. As categorias permanecem disponíveis e o filtro combina com a busca e Ocultar concluídos; contadores não são derivados dos resultados filtrados. A composição conserva o terreno ampliado mesmo ao ocultar HoS, sem reconstruir a instância Leaflet ou alterar zoom/coordenadas.
+
 ## Arquivos e regeneração editorial
 
 - `scripts/gerar-mapa-hearts-of-stone.mjs`: extrai somente os blocos de dados escolhidos e lê o catálogo de missões em contexto isolado. Não incorpora o motor externo.
@@ -109,10 +113,14 @@ Dados comunitários adaptados mantêm CC BY-NC-SA 4.0 e seus créditos. O aplica
 
 O [EULA específico do REDkit](https://store.steampowered.com/eula/2684660_eula_1) foi consultado separadamente: concede uso pessoal e não comercial da ferramenta e trata de mods usados como parte de The Witcher 3, sem uso independente. Não foi interpretado como uma licença para incorporar tiles extraídos em outro aplicativo. A permissão específica para essa distribuição continua sem comprovação; consultar imagens remotas não resolve essa condição jurídica. Não anunciar o carregamento como uma autorização de uso concedida pelo titular.
 
-**Não foram executados testes, TypeScript, build Vite, Cargo, compilação, instalador ou abertura do aplicativo.** Foram feitas pesquisa de fontes, seleção editorial, leitura de dados e geração de conteúdo. O debug anterior foi compilado, a pedido, com 599 pontos; não contém Hearts of Stone. Não usar esse build como validação das mudanças atuais. Nenhum push ou publicação foi feito.
+Na entrega inicial de Hearts of Stone não foram executados testes ou compilação. Depois, por pedido explícito, a interface e o executável debug foram compilados com sucesso, sem testes ou abertura do aplicativo; Tauri terminou em `dev [unoptimized + debuginfo]`, em 14,36 s. Esse debug contém os 700 pontos e o contador combinado anterior.
 
-Para a futura conferência do usuário, depois de uma compilação debug solicitada: abrir a região com 700 pontos; buscar HoS, Vaca, Shani, Moinho Superior e um acampamento; comparar os ícones da busca e do terreno; conferir alinhamento de um ponto antigo e de um novo em diferentes níveis, inclusive a borda norte e leste; entrar e sair da tela cheia; navegar pelos vínculos nos dois sentidos; marcar um ponto e recarregar, conferir Ocultar concluídos e desfazer a marcação usada no ensaio. O checklist e a conquista devem permanecer independentes. Repetir em outro perfil somente se desejar conferir o isolamento. Esses passos são para o usuário; não autorizam testes ou recompilação por iniciativa do próximo chat.
+**A separação dos contadores e o filtro de expansão não receberam testes, TypeScript, build Vite, Cargo, compilação, instalador ou abertura do aplicativo.** O executável existente não contém esses dois ajustes. Nenhum push ou publicação foi feito. Não usar builds anteriores como validação visual das alterações atuais.
+
+Para a futura conferência do usuário, depois de uma compilação debug solicitada: abrir a região e conferir os dois contadores, com denominadores 599/101; desmarcar Mostrar Hearts of Stone e conferir que Vaca, os jogadores e os acampamentos da expansão saem da busca e do terreno sem mudar os contadores; marcar novamente para exibi-los. Combinar com categorias e Ocultar concluídos, conferir o estado vazio e abrir um link de HoS do guia após ocultar a expansão. Pomar Branco deve conservar 58 pontos e não mostrar o checkbox de HoS. Comparar os ícones da busca e do terreno; conferir alinhamento em diferentes níveis e nas bordas norte/leste; usar tela cheia; marcar um ponto de cada grupo, conferir que somente seu contador muda, recarregar e desfazer as marcações usadas no ensaio. Checklist e conquistas devem permanecer independentes. Repetir em outro perfil somente se desejar conferir o isolamento. Esses passos são para o usuário; não autorizam testes ou recompilação por iniciativa do próximo chat.
 
 Ficam pendentes a conferência visual e por teclado, a campanha presencial, a disponibilidade por versão e os caminhos de interiores/Mundo Pintado/Gaunter. A seleção não posiciona todas as missões principais ou memórias em locais aproximados. As capas e as demais telas do aplicativo não foram redesenhadas.
 
 Commits locais da implementação: `4c2ef9d` amplia a cartografia e registra os materiais; `0694b76` inclui os 101 pontos, geradores, nomes e vínculos ao guia. Não representam uma compilação ou validação visual. A atualização dos documentos é registrada separadamente.
+
+O ajuste posterior `7d8928c` separa os contadores e acrescenta Mostrar Hearts of Stone, sem mudar dados, terreno ou persistência. Ainda não recebeu compilação ou testes.

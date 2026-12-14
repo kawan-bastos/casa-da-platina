@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Contadores de jogo base/HoS e filtro da expansão · 14 de dezembro de 2026
+
+Foram separados os contadores da região em Jogo base (599) e Hearts of Stone (101); Pomar Branco mantém somente jogo base (58). A classificação usa os IDs associados ao metadado explícito `expansao`, sem alterar os dados ou inferir por nomes. Mostrar Hearts of Stone é um checkbox nativo na faixa de opções da região, marcado inicialmente. Seu estado na sessão filtra os resultados usados por terreno, busca e detalhe, em combinação com categorias/Ocultar concluídos. Os contadores leem a região completa e não mudam ao filtrar. Um novo link do guia para HoS volta a exibir a expansão. IDs e persistência permanecem; checkbox e contadores não se confundem com conquistas.
+
+Foram lidos o código e a documentação; **não houve testes, TypeScript, Vite, Cargo, compilação ou abertura do aplicativo**. Os dois contadores, a combinação dos filtros, os links e o layout compacto permanecem para conferência do usuário. Não foram criados instalador, push ou publicação.
+
+Antes deste ajuste, a pedido do usuário, Hearts of Stone recebeu compilação debug com sucesso: Vite preparou 160 módulos e Tauri concluiu `dev [unoptimized + debuginfo]` em 14,36 s, sem testes ou abertura da janela. O executável existente contém os 700 pontos e o contador combinado anterior; não inclui o filtro ou a separação atual. Esse build não comprova o resultado visual dos ajustes.
+
 ## Hearts of Stone: conteúdo preparado, sem testes ou compilação · 14 de dezembro de 2026
 
 A etapa atual acrescenta 101 posições explícitas de Hearts of Stone aos 599 pontos anteriores de Velen e Novigrad, totalizando 700. Foram consultados os dados e o catálogo de missões da revisão comunitária `76f436674a51e2b5a620d09ec82416b6f3ee7ee9`, a tabela original que repete as posições base, a geração de tiles e o catálogo de imagens da continuação. A seleção preserva os IDs anteriores e exclui `sidequest.en_m`, marcado como mod. Nomes adicionais foram selecionados por ID na tabela en/br extraída anteriormente do build instalado; não foi iniciado ou modificado o jogo. Os geradores de conteúdo foram executados para preparar o JSON incluído.
