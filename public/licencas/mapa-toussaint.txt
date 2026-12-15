@@ -1,0 +1,54 @@
+Toussaint · Blood and Wine · Casa da Platina
+
+Dados comunitários: Witcher 3 Map, autoria original de untamed0, com BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores.
+Fonte utilizada: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-toussaint.js
+Catálogo de missões: files/scripts/quests.js da mesma revisão.
+Rótulos de referência: files/locales/en/t.js e files/locales/en/general.js da mesma revisão.
+Autoria e condições: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/README.md
+Projeto original investigado: https://github.com/witcher3map/witcher3map
+Terreno original investigado: https://github.com/witcher3map/witcher3map-maps
+Consulta: 15 de dezembro de 2026.
+
+Adaptação: 433 posições planas publicadas, descrições próprias em português, categorias, condições de campanha e vínculos ao guia e aos checklists. Oito entradas marcadas como inexistentes, que representavam dez posições de acesso, e a fotografia indicada fora da área jogável foram excluídas. Sem interiores, plantas, colmeias, tocos ou novas coordenadas. Cada ponto pertence a Blood and Wine; não é requisito automático da platina do jogo base. Visitas, coletas e vitórias não são detectadas. Mapa, checklist e conquistas são independentes.
+
+Dados comunitários adaptados: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Texto integral: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.pt
+O texto integral em inglês acompanha o aplicativo em mapa-pomar-branco.txt, nesta pasta.
+Preservar autoria, atribuição e avisos, identificar alterações, não usar comercialmente e compartilhar adaptações sob a mesma licença. A licença GPL do código e a licença do Leaflet permanecem separadas. O motor comunitário não foi incorporado.
+
+Nomes oficiais: propriedade da CD PROJEKT RED. Seleção de 156 rótulos por correspondência do mesmo ID en/br entre content/content0/en.w3strings e br.w3strings, build Steam 26940956, na tabela local anteriormente preparada. Doze rótulos editoriais diferenciados. Grafias incorretas ou qualificadores da fonte são conservados como original, com o inglês oficial em original_localizacao quando diferente. Não foram incorporados arquivos de idioma integrais, diálogos ou ferramentas de extração. Os nomes do jogo não recebem a licença dos contribuidores comunitários.
+
+Gwent: os 19 adversários foram relacionados às cópias do checklist anterior pela identidade do vendedor, origem já registrada e referência factual. A numeração das cópias do aplicativo foi preservada, mesmo quando difere de cards.js da comunidade. As cartas iniciais recebidas de Monnier continuam manuais. Os 14 pontos de diagramas levam às cinco escolas existentes; um ponto não confirma as seis receitas da escola, sua fabricação ou equipamento.
+
+Terreno: propriedade da CD PROJEKT RED, montagem de msinger a partir do REDkit.
+https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/toussaint
+Montagem consultada: scripts/gen_all.sh, colunas 3–11 e linhas 2–10 de dlc/bob/data/gameplay/gui_new/maps/bob/level4; numeração por scripts/gen_tiles.sh, na mesma revisão. Nenhum script de extração foi executado. CRS.Simple, limites 144 × 144, XYZ com y negativo, níveis nativos 2–6. A árvore consultada contém 1.721 JPGs e 14 PNGs de borda; somente metadados foram incorporados.
+Ícones: propriedade da CD PROJEKT RED, referências ao conjunto original assets/images/icons de witcher3map/witcher3map, revisão 437241a978a13a1ca9114301d9ef887fadf4f260. Extração original creditada a DesignGears e hhrhhr. Os novos tipos reutilizam ícones existentes; nenhum ícone aproximado foi criado.
+
+Terreno e ícones usam URLs remotas de revisão fixa. Nenhuma imagem foi baixada, copiada, espelhada ou incluída no instalador nesta etapa. O README declara uso da arte sem permissão específica. A disponibilidade no GitHub/REDkit, a atribuição e a licença comunitária não comprovam autorização para redistribuição offline ou uso comercial desses recursos em outro produto. O acesso remoto também não é apresentado como autorização. Essa permissão continua sem comprovação.
+Diretrizes oficiais: https://www.cdprojektred.com/pt-br/fan-content
+Contrato de Usuário: https://regulations.cdprojektred.com/pt-br/user_agreement
+REDkit EULA: https://store.steampowered.com/eula/2684660_eula_1
+As diretrizes de conteúdo de fãs e o EULA do REDkit foram consultados separadamente. Uso pessoal/não comercial e mods dentro de The Witcher 3 não foram interpretados como licença para empacotar a arte em um aplicativo independente.
+
+Referências factuais para redação própria, sem importar mapas, coordenadas, roteiros ou imagens desses sites:
+https://www.gamebanshee.com/thewitcher3/walkthrough/gwent-neverfearskelligeshere.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/gwent-toeverythingturnturntournament.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/therecanbeonlyone.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/turnandfacethestrange.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/winewars-belgaard-1.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/knightforhire.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/catschoolgear.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/griffinschoolgear.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/grandmastermanticoregear.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/bearschoolgear.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/wolfschoolgear.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/biggamehunter.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/feetascoldasice.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/contract-bovineblues.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/contract-thetufomonster.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/equinephantoms.php
+
+Trabalho de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED.
+The Witcher e suas marcas pertencem aos respectivos titulares.

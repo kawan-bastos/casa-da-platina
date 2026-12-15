@@ -1,0 +1,860 @@
+{
+  "fonte": {
+    "titular": "CD PROJEKT RED",
+    "arquivos": [
+      "content/content0/en.w3strings",
+      "content/content0/br.w3strings"
+    ],
+    "build_steam": "26940956",
+    "consulta": "2026-12-15",
+    "criterio": "Seleção por mesmo ID en/br na tabela local anteriormente preparada. Erros de grafia e qualificadores da fonte conservados em original; texto inglês oficial indicado quando diferente. Rótulos editoriais diferenciados, sem arquivos integrais ou diálogos."
+  },
+  "textos": {
+    "kid.label": {
+      "texto": "Cavaleiro errante em apuros",
+      "original": "Knight Errant in Distress",
+      "identificador_texto": 1210120
+    },
+    "hansebase.label": {
+      "texto": "Base hanseática",
+      "original": "Hanse Base",
+      "identificador_texto": 1197172
+    },
+    "signalfire.label": {
+      "texto": "Fogueira de sinalização",
+      "original": "Signal Fire",
+      "identificador_texto": 1214484
+    },
+    "vineyardinfestation.label": {
+      "texto": "Infestação no vinhedo",
+      "original": "Vineyard Infestation",
+      "identificador_texto": 1210116
+    },
+    "t:alchemy.perfumery.label": {
+      "texto": "Perfumaria",
+      "original": "Perfumery",
+      "identificador_texto": 1209913
+    },
+    "sidequest.vc_chuchote.label": {
+      "texto": "Contrato de vinicultor: Caverna Chuchote",
+      "original": "Vintner's Contract: Chuchote Cave",
+      "identificador_texto": 1205525
+    },
+    "craftlevel.journeyman": {
+      "texto": "Experiente",
+      "original": "Journeyman",
+      "identificador_texto": 1086234
+    },
+    "contract.bovineblues.label": {
+      "texto": "Contrato: Blues Bovino",
+      "original": "Contract: Bovine Blues",
+      "identificador_texto": 1092729
+    },
+    "craftlevel.master": {
+      "texto": "Mestre",
+      "original": "Master",
+      "identificador_texto": 1086235
+    },
+    "armorer.label": {
+      "texto": "Armeiro",
+      "original": "Armorer",
+      "identificador_texto": 1209910
+    },
+    "blacksmith.label": {
+      "texto": "Ferreiro",
+      "original": "Blacksmith",
+      "identificador_texto": 1209911
+    },
+    "craftlevel.grandmaster": {
+      "texto": "Grão-mestre",
+      "original": "Grandmaster",
+      "identificador_texto": 1188984
+    },
+    "t:blacksmith.lafargue.label": {
+      "texto": "Lafargue",
+      "original": "Lafargue",
+      "identificador_texto": 1189426
+    },
+    "t:brothel.belle.label": {
+      "texto": "As Sineiras de Beauclair",
+      "original": "The Belles of Beauclair",
+      "identificador_texto": 1205758
+    },
+    "contract.biggamehunter.label": {
+      "texto": "O grande caçador",
+      "original": "Big Game Hunter",
+      "identificador_texto": 1122270
+    },
+    "contract.coldasice.label": {
+      "texto": "Pés frios como gelo",
+      "original": "Feet as Cold as Ice",
+      "identificador_texto": 1102041
+    },
+    "mainquest.capture.label": {
+      "texto": "Capture o castelo",
+      "original": "Capture the Castle",
+      "identificador_texto": 1157072
+    },
+    "contract.tufo.label": {
+      "texto": "Contrato: O Monstro de Tufo",
+      "original": "Contract: The Tufo Monster",
+      "identificador_texto": 1150868
+    },
+    "contract.phantoms.label": {
+      "texto": "Fantasmas equinos",
+      "original": "Equine Phantoms",
+      "identificador_texto": 1164807
+    },
+    "mainquest.cage.label": {
+      "texto": "A gaiola do louco",
+      "original": "La Cage au Fou",
+      "identificador_texto": 1160909
+    },
+    "mainquest.bloodsimple.label": {
+      "texto": "Simplesmente sangue",
+      "original": "Blood Simple",
+      "identificador_texto": 1117672
+    },
+    "treasurehunt.spoon.label": {
+      "texto": "Lucros espontâneos!",
+      "original": "Spoontaneous Profits!",
+      "identificador_texto": 1201851
+    },
+    "mainquest.wine.label": {
+      "texto": "Divino vinho",
+      "original": "Wine is Sacred",
+      "identificador_texto": 1186423
+    },
+    "event.contract.label": {
+      "texto": "Contrato para um bruxo",
+      "original": "Contract on a Witcher",
+      "identificador_texto": 1181549
+    },
+    "mainquest.cintra.label": {
+      "texto": "O homem de Cintra",
+      "original": "The Man From Cintra",
+      "identificador_texto": 1186426
+    },
+    "event.grave.label": {
+      "texto": "Ladrões de túmulos",
+      "original": "Grave Robbers",
+      "editorial": true
+    },
+    "sidequest.tilldeath.label": {
+      "texto": "Descanse em pedaços",
+      "original": "Till Death Do You Part",
+      "identificador_texto": 1094393
+    },
+    "event.naughty.label": {
+      "texto": "Penas rebeldes",
+      "original": "Naughty Feathers",
+      "editorial": true
+    },
+    "mainquest.humble.label": {
+      "texto": "Por mais humilde que seja...",
+      "original": "Be It Ever So Humble",
+      "identificador_texto": 1178196
+    },
+    "event.ring.label": {
+      "texto": "Anel de noivado perdido",
+      "original": "Lost Engagement Ring",
+      "editorial": true
+    },
+    "mainquest.toussaint.label": {
+      "texto": "A Fera de Toussaint",
+      "original": "The Beast of Toussaint",
+      "identificador_texto": 1151724
+    },
+    "event.grain.label": {
+      "texto": "Xícara de grãos",
+      "original": "Grain Cup",
+      "identificador_texto": 1205375
+    },
+    "event.drunk.label": {
+      "texto": "Guillaume embriagado",
+      "original": "Drunk Guillaume",
+      "editorial": true
+    },
+    "event.delwyn.label": {
+      "texto": "Socorro a Delwyn de Creigiau",
+      "original": "Saving Delwyn of Creigiau",
+      "editorial": true
+    },
+    "mainquest.fangs.label": {
+      "texto": "A noite das longas presas",
+      "original": "The Night of Long Fangs",
+      "identificador_texto": 1180369
+    },
+    "event.child.label": {
+      "texto": "Resgate de uma criança",
+      "original": "Saving Child",
+      "editorial": true
+    },
+    "innkeep.label": {
+      "texto": "Taverneiro",
+      "original": "Innkeep",
+      "identificador_texto": 1086252
+    },
+    "herbalist.label": {
+      "texto": "Herbalista",
+      "original": "Herbalist",
+      "identificador_texto": 1164190
+    },
+    "t:gwent.isabelle.label": {
+      "texto": "Madame Isabelle",
+      "original": "Madame Isabelle",
+      "editorial": true
+    },
+    "t:shopkeeper.butcher.label": {
+      "texto": "Carniceiro",
+      "original": "Butcher",
+      "identificador_texto": 535651
+    },
+    "barber.label": {
+      "texto": "Barbeiro",
+      "original": "Barber",
+      "identificador_texto": 1208889
+    },
+    "shopkeeper.label": {
+      "texto": "Dono de loja",
+      "original": "Shopkeeper",
+      "identificador_texto": 1076252
+    },
+    "t:poi.ducal.label": {
+      "texto": "Camerlengo ducal",
+      "original": "The Ducal Camerlengo",
+      "identificador_texto": 1209581
+    },
+    "alchemy.label": {
+      "texto": "Suprimentos alquímicos",
+      "original": "Alchemy Supplies",
+      "identificador_texto": 1078787
+    },
+    "t:shopkeeper.pierre.label": {
+      "texto": "Pierre",
+      "original": "Pierre",
+      "identificador_texto": 1154987
+    },
+    "t:innkeep.cockatrice.label": {
+      "texto": "Pousada Cocatriz",
+      "original": "The Cockatrice Inn",
+      "identificador_texto": 1204125
+    },
+    "t:innkeep.pheasantry.label": {
+      "texto": "O Faisão",
+      "original": "The Pheasantry",
+      "identificador_texto": 1209909
+    },
+    "t:innkeep.auberge.label": {
+      "texto": "Pousada Pube Rúbea",
+      "original": "The Ruddy Brush Auberge",
+      "identificador_texto": 1209919
+    },
+    "t:innkeep.barrelandbung.label": {
+      "texto": "Estalagem O Barril e a Rolha",
+      "original": "The Barrel and Bung Inn",
+      "identificador_texto": 1209906
+    },
+    "t:innkeep.salamander.label": {
+      "texto": "Estalagem Salamandra Prateada",
+      "original": "The Silver Salamander Inn",
+      "identificador_texto": 1203229
+    },
+    "t:innkeep.winery.label": {
+      "texto": "Vinícola A Víbora e as Joias",
+      "original": "The Adder And Jewels Winery",
+      "identificador_texto": 1209914
+    },
+    "t:innkeep.clever.label": {
+      "texto": "Taverna O Sabichão Chato",
+      "original": "The Clever Clogs Tavern",
+      "identificador_texto": 1212855
+    },
+    "sidequest.father.label": {
+      "texto": "O pai nada sabe",
+      "original": "Father Knows Worst",
+      "identificador_texto": 1094366
+    },
+    "t:innkeep.scarlet.label": {
+      "texto": "Estalagem Cardeal Escarlate",
+      "original": "The Scarlet Cardinal Inn",
+      "identificador_texto": 1209908
+    },
+    "pop.quen.label": {
+      "texto": "Quen",
+      "original": "Quen",
+      "identificador_texto": 1066292
+    },
+    "pop.axii.label": {
+      "texto": "Axii",
+      "original": "Axii",
+      "identificador_texto": 1066290
+    },
+    "pop.aard.label": {
+      "texto": "Aard",
+      "original": "Aard",
+      "identificador_texto": 1061945
+    },
+    "pop.igni.label": {
+      "texto": "Igni",
+      "original": "Igni",
+      "identificador_texto": 1066291
+    },
+    "pop.yrden.label": {
+      "texto": "Yrden",
+      "original": "Yrden",
+      "identificador_texto": 1066293
+    },
+    "t:poi.reginald.label": {
+      "texto": "Estátua de Reginald d’Aubry",
+      "original": "Sir Reginald d'Aubry's Manhood",
+      "editorial": true
+    },
+    "t:poi.haremask.label": {
+      "texto": "Máscara de lebre",
+      "original": "Hare Mask",
+      "identificador_texto": 1207160
+    },
+    "t:poi.tesham.label": {
+      "texto": "Equipamento de Tesham Mutna",
+      "original": "Tesham Mutna Set",
+      "editorial": true
+    },
+    "t:poi.hengaidth.label": {
+      "texto": "Equipamento Hen Gaidth",
+      "original": "Hen Gaidth Set",
+      "editorial": true
+    },
+    "t:poi.cake.label": {
+      "texto": "Bolo",
+      "original": "Cake",
+      "identificador_texto": 1213411
+    },
+    "sidequest.facethestrange.label": {
+      "texto": "Vire-se e encare o estranho",
+      "original": "Turn and Face the Strange",
+      "identificador_texto": 1171831
+    },
+    "t:shopkeeper.vintner.label": {
+      "texto": "Vinicultor",
+      "original": "Vintner",
+      "identificador_texto": 1210124
+    },
+    "sidequest.vc_rivecalme.label": {
+      "texto": "Contrato de vinicultor: Armazém de Rivecalme",
+      "original": "Vintner's Contract: Rivecalme Storehouse",
+      "identificador_texto": 1207175
+    },
+    "sidequest.vc_duchaton.label": {
+      "texto": "Contrato de vinicultor: Cume Duchaton",
+      "original": "Vintner's Contract: Duchaton Crest",
+      "identificador_texto": 1205714
+    },
+    "sidequest.vc_cleaning.label": {
+      "texto": "Contrato de vinicultor: Limpando os lugares difíceis de alcançar",
+      "original": "Vintner's Contract: Cleaning Those Hard-To-Reach Places",
+      "identificador_texto": 1193633
+    },
+    "sidequest.vc_dun.label": {
+      "texto": "Contrato de vinicultor: As colinas de Dun Tynne",
+      "original": "Vintner's Contract: Dun Tynne Hillside",
+      "identificador_texto": 1205790
+    },
+    "t:shopkeeper.dupont.label": {
+      "texto": "Dupont e Filhos",
+      "original": "Dupont & Sons",
+      "editorial": true
+    },
+    "t:shopkeeper.dye.label": {
+      "texto": "Mercador de corantes",
+      "original": "Dye Merchant",
+      "identificador_texto": 1210126
+    },
+    "shopkeeper.bookMerchant.label": {
+      "texto": "Mercador de livros",
+      "original": "Book Merchant",
+      "editorial": true
+    },
+    "t:shopkeeper.tailor.label": {
+      "texto": "Oficina do alfaiate",
+      "original": "Tailor's Workshop",
+      "identificador_texto": 1209918
+    },
+    "shopkeeper.banker.label": {
+      "texto": "Banqueiro",
+      "original": "Banker",
+      "identificador_texto": 1166103
+    },
+    "sidequest.onlyone.label": {
+      "texto": "Só pode haver um",
+      "original": "There Can Be Only One",
+      "identificador_texto": 1209307
+    },
+    "sidequest.wildkingdom.label": {
+      "texto": "No reino selvagem de Beauclair",
+      "original": "Mutual of Beauclair's Wild Kingdom",
+      "identificador_texto": 1107459
+    },
+    "sidequest.knightforhire.label": {
+      "texto": "Cavaleiro de aluguel",
+      "original": "Knight for Hire",
+      "identificador_texto": 1214198
+    },
+    "mainquest.bloodrun.label": {
+      "texto": "Rastros de sangue",
+      "original": "Blood Run",
+      "identificador_texto": 1189583
+    },
+    "sidequest.knightstale.label": {
+      "texto": "Um coração de cavaleiro",
+      "original": "A Knight's Tale",
+      "identificador_texto": 1104594,
+      "original_localizacao": "A Knight's Tales"
+    },
+    "sidequest.master.label": {
+      "texto": "O mestre dos mestres",
+      "original": "Master Master Master Master!",
+      "identificador_texto": 1205338
+    },
+    "sidequest.granite.label": {
+      "texto": "Bondade, beleza e bagos de granito",
+      "original": "Goodness, Gracious, Great Balls of Granite!",
+      "identificador_texto": 1100360
+    },
+    "sidequest.smittenkight.label": {
+      "texto": "O gorjeio de um cavaleiro ferido",
+      "original": "The Warble of a Smitten Knight",
+      "identificador_texto": 1129249
+    },
+    "sidequest.placelikehome.label": {
+      "texto": "Não há lugar como o lar",
+      "original": "No Place Like Home",
+      "identificador_texto": 1189396
+    },
+    "sidequest.paperchase.label": {
+      "texto": "Protocolos perpétuos",
+      "original": "Paperchase",
+      "identificador_texto": 1098004
+    },
+    "sidequest.portrait.label": {
+      "texto": "Retrato do bruxo quando idoso",
+      "original": "A Portrait of the Witcher as an Old Man",
+      "identificador_texto": 1100863
+    },
+    "sidequest.cosplay.label": {
+      "texto": "Cosplay como nos velhos tempos",
+      "original": "Extreme Cosplay",
+      "identificador_texto": 1108621
+    },
+    "sidequest.grist.label": {
+      "texto": "Dentre grãos do moinho",
+      "original": "Amidst the Mill's Grist",
+      "identificador_texto": 1189584
+    },
+    "sidequest.sheers.label": {
+      "texto": "Sobre tesouras e um bruxos eu canto",
+      "original": "Of Sheers and a Witcher I Sing",
+      "identificador_texto": 1092927
+    },
+    "sidequest.hunger.label": {
+      "texto": "Um jogo voraz",
+      "original": "The Hunger Game",
+      "identificador_texto": 1188340
+    },
+    "sidequest.jailbird.label": {
+      "texto": "As vantagens da prisão",
+      "original": "The Perks of Being a Jailbird",
+      "identificador_texto": 1201180
+    },
+    "mainquest.burlap.label": {
+      "texto": "Couture do claustro",
+      "original": "Burlap is the New Stripe",
+      "identificador_texto": 1154465
+    },
+    "sidequest.prophet.label": {
+      "texto": "As palavras dos profetas estão escritas nos sarcófagos",
+      "original": "The Words of the Prophet Are Written on Sarcophagi",
+      "identificador_texto": 1201972,
+      "original_localizacao": "The Words of the Prophets Are Written on Sarcophagi"
+    },
+    "sidequest.ff_toussaint.label": {
+      "texto": "Lobo indomável",
+      "original": "Fists of Fury: Toussaint",
+      "identificador_texto": 1126924
+    },
+    "sidequest.ff_raging.label": {
+      "texto": "Punho da Fúria: Toussaint",
+      "original": "Raging Wolf",
+      "identificador_texto": 1207882
+    },
+    "sidequest.ww_coronata.label": {
+      "texto": "Guerra dos Vinhos: Coronata",
+      "original": "Wine Wars: Coronata",
+      "identificador_texto": 1204773
+    },
+    "sidequest.ww_belgaard.label": {
+      "texto": "Guerra dos Vinhos: Belgaard",
+      "original": "Wine Wars: Belgaard (Part 1)",
+      "identificador_texto": 1205976,
+      "original_localizacao": "Wine Wars: Belgaard"
+    },
+    "sidequest.ww_consorting.label": {
+      "texto": "Guerra dos Vinhos: Consorte",
+      "original": "Wine Wars: Consorting",
+      "identificador_texto": 1205241
+    },
+    "sidequest.ww_vermentino.label": {
+      "texto": "Guerra dos Vinhos: Vermentino",
+      "original": "Wine Wars: Vermentino",
+      "identificador_texto": 1204774
+    },
+    "sidequest.ww_deus.label": {
+      "texto": "Guerra dos Vinhos: O deus na máquina",
+      "original": "Wine Wars: Deus in Machina",
+      "identificador_texto": 1204960,
+      "original_localizacao": "Wine Wars: The Deus in the Machina"
+    },
+    "sidequest.bf.label": {
+      "texto": "Assumindo responsabilidades",
+      "original": "Big Feet to Fill",
+      "identificador_texto": 1197493
+    },
+    "sidequest.bf1.label": {
+      "texto": "Assumindo responsabilidades: o primeiro grupo",
+      "original": "Big Feet to Fill: The First Group",
+      "identificador_texto": 1212680
+    },
+    "sidequest.bf2.label": {
+      "texto": "Assumindo responsabilidades: o segundo grupo",
+      "original": "Big Feet to Fill: The Second Group",
+      "identificador_texto": 1212706
+    },
+    "sidequest.bf3.label": {
+      "texto": "Assumindo responsabilidades: o terceiro grupo",
+      "original": "Big Feet to Fill: The Third Group",
+      "identificador_texto": 1212726
+    },
+    "sidequest.bf4.label": {
+      "texto": "Assumindo responsabilidades: o quarto grupo",
+      "original": "Big Feet to Fill: The Fourth Group",
+      "identificador_texto": 1212817
+    },
+    "sidequest.bf5.label": {
+      "texto": "Assumindo responsabilidades: o quinto grupo",
+      "original": "Big Feet to Fill: The Fifth Group",
+      "identificador_texto": 1212698
+    },
+    "sidequest.gw_fear.label": {
+      "texto": "Gwent: Nada tema, Skellige vale a pena",
+      "original": "Gwent: Never Fear, Skellige’s Here",
+      "identificador_texto": 1169805
+    },
+    "sidequest.gw_tournament.label": {
+      "texto": "Gwent: O jogo mortal",
+      "original": "Gwent: To Everything - Turn, Turn, Tournament!",
+      "identificador_texto": 1169800
+    },
+    "t:signpost.dulcineawindmill.label": {
+      "texto": "Moinho de vento Dulcinea",
+      "original": "Dulcinea Windmill",
+      "identificador_texto": 1203523
+    },
+    "t:signpost.cockatrice.label": {
+      "texto": "Pousada Cocatriz",
+      "original": "The Cockatrice Inn",
+      "identificador_texto": 1204125
+    },
+    "t:signpost.corvobianco.label": {
+      "texto": "Vinhedo Corvo Bianco",
+      "original": "Corvo Bianco Vineyard",
+      "identificador_texto": 1205913
+    },
+    "t:signpost.palace.label": {
+      "texto": "Palácio de Beauclair",
+      "original": "Beauclair Palace",
+      "identificador_texto": 1205866
+    },
+    "t:signpost.palacegardens.label": {
+      "texto": "Jardins do Palácio",
+      "original": "Palace Gardens",
+      "identificador_texto": 1205875
+    },
+    "t:signpost.gate.label": {
+      "texto": "Portão de Metinna",
+      "original": "Metinna Gate",
+      "identificador_texto": 1208969
+    },
+    "t:signpost.francollarts.label": {
+      "texto": "Francollarts",
+      "original": "Francollarts",
+      "identificador_texto": 1205783
+    },
+    "t:signpost.fort.label": {
+      "texto": "Ruínas do Forte Astre",
+      "original": "Fort Astre Ruins",
+      "identificador_texto": 1208967
+    },
+    "t:signpost.fox.label": {
+      "texto": "Caverna da Raposa",
+      "original": "Fox Hollow",
+      "identificador_texto": 1205896
+    },
+    "t:signpost.castelravello.label": {
+      "texto": "Vinhedo Castel Ravello",
+      "original": "Castel Ravello Vineyard",
+      "identificador_texto": 1205915
+    },
+    "t:signpost.cemetry.label": {
+      "texto": "Cemitério de Mère-Lachaise",
+      "original": "Mère-Lachaiselongue Cemetery",
+      "identificador_texto": 1183006
+    },
+    "t:signpost.prison.label": {
+      "texto": "Cadeia de Toussaint",
+      "original": "Toussaint Prison",
+      "identificador_texto": 1204123
+    },
+    "t:signpost.farm.label": {
+      "texto": "Fazenda Gélenser",
+      "original": "Gelenser Farm",
+      "identificador_texto": 1208964
+    },
+    "t:signpost.ruins.label": {
+      "texto": "Ruínas do Palácio de Termes",
+      "original": "Termes Palace Runins",
+      "identificador_texto": 1205844,
+      "original_localizacao": "Termes Palace Ruins"
+    },
+    "t:signpost.cottage.label": {
+      "texto": "Cabine de caça de Trastamara",
+      "original": "Trastamara Hunting Cottage",
+      "identificador_texto": 1208965
+    },
+    "t:signpost.mutnaruins.label": {
+      "texto": "Ruínas de Tesham Mutna",
+      "original": "Tesham Mutna Ruins",
+      "identificador_texto": 1208966
+    },
+    "t:signpost.embassy.label": {
+      "texto": "Embaixada de Nilfgaard",
+      "original": "Nilfgaardian Embassy",
+      "identificador_texto": 1205859
+    },
+    "t:signpost.granplace.label": {
+      "texto": "Mercado Principal",
+      "original": "Gran'Place",
+      "identificador_texto": 1205878,
+      "original_localizacao": "The Gran'place"
+    },
+    "t:signpost.tunier.label": {
+      "texto": "Arena do torneio",
+      "original": "Tourney Grounds",
+      "identificador_texto": 1203577
+    },
+    "t:signpost.statue.label": {
+      "texto": "Estátua do profeta Lebioda",
+      "original": "Prophet Lebioda Statue",
+      "identificador_texto": 1205927
+    },
+    "t:signpost.hortense.label": {
+      "texto": "Vinhedo Hortência",
+      "original": "Hortense Vineyard",
+      "identificador_texto": 1205853
+    },
+    "t:signpost.flovive.label": {
+      "texto": "Flovive",
+      "original": "Flovive",
+      "identificador_texto": 1204126
+    },
+    "t:signpost.fortussar.label": {
+      "texto": "Ruínas do Forte Ussar",
+      "original": "Fort Ussar Ruins",
+      "identificador_texto": 1208963
+    },
+    "t:signpost.montcranecastle.label": {
+      "texto": "Castelo do Monte da Garça",
+      "original": "Mont Crane Castle",
+      "identificador_texto": 1205840
+    },
+    "t:signpost.duntynnecastle.label": {
+      "texto": "Castelo de Dun Tynne",
+      "original": "Dun Tynne Castle",
+      "identificador_texto": 1204133
+    },
+    "t:signpost.duntynnehillside.label": {
+      "texto": "Colinas de Dun Tynne",
+      "original": "Dun Tynne Hillside",
+      "identificador_texto": 1204162
+    },
+    "t:signpost.arthachpalaceruins.label": {
+      "texto": "Ruínas do Palácio de Arthach",
+      "original": "Arthach Palace Ruins",
+      "identificador_texto": 1209935
+    },
+    "t:signpost.thesilversalamanderinn.label": {
+      "texto": "Estalagem Salamandra Prateada",
+      "original": "The Silver Salamander Inn",
+      "identificador_texto": 1203229
+    },
+    "t:signpost.tradingpost.label": {
+      "texto": "Posto de comércio",
+      "original": "Trading Post",
+      "identificador_texto": 1203436
+    },
+    "t:signpost.coronatavineyard.label": {
+      "texto": "Vinhedo Coronata",
+      "original": "Coronata Vineyard",
+      "identificador_texto": 1203460
+    },
+    "t:signpost.basanefarm.label": {
+      "texto": "Fazenda Basane",
+      "original": "Basane Farm",
+      "identificador_texto": 1205842
+    },
+    "t:signpost.croixmill.label": {
+      "texto": "Moinho do Conde de la Croix",
+      "original": "Count de la Croix's Mill",
+      "identificador_texto": 1203561
+    },
+    "t:signpost.coopersgate.label": {
+      "texto": "Portão do Tanoeiro",
+      "original": "Coopers Gate",
+      "identificador_texto": 1205832
+    },
+    "t:signpost.haborgate.label": {
+      "texto": "Portão do Porto",
+      "original": "Harbor Gate",
+      "identificador_texto": 1205886
+    },
+    "t:signpost.sansebastian.label": {
+      "texto": "São Sebastião",
+      "original": "San Sebastian",
+      "identificador_texto": 1205864
+    },
+    "t:signpost.beauclairport.label": {
+      "texto": "Porto de Beauclair",
+      "original": "Beauclair Port",
+      "identificador_texto": 1209985
+    },
+    "t:signpost.duntynnecrossroads.label": {
+      "texto": "Encruzilhada de Dun Tynne",
+      "original": "Dun Tynne Crossroads",
+      "identificador_texto": 1208968
+    },
+    "t:signpost.plegmundsbridge.label": {
+      "texto": "Ponte Plegmundo",
+      "original": "Plegmund's Bridge",
+      "identificador_texto": 1203471
+    },
+    "t:signpost.chuchotecave.label": {
+      "texto": "Caverna Chuchote",
+      "original": "Chuchote Cave",
+      "identificador_texto": 1203536
+    },
+    "t:signpost.sansretourvalley.label": {
+      "texto": "Vale de Sansretour",
+      "original": "Sansretour Valley",
+      "identificador_texto": 1203223
+    },
+    "t:signpost.riouxcannesoutpost.label": {
+      "texto": "Posto de Rioux-Cannes",
+      "original": "Rioux-Cannes Outpost",
+      "identificador_texto": 1208558
+    },
+    "t:signpost.seidhellyghadamphitheater.label": {
+      "texto": "Anfiteatro de Seidhe Llygad",
+      "original": "Seidhe Llygad Amphitheater",
+      "identificador_texto": 1205892
+    },
+    "t:signpost.belgaardvineyard.label": {
+      "texto": "Vinhedo Belgaard",
+      "original": "Belgaard Vineyard",
+      "identificador_texto": 1205855
+    },
+    "t:signpost.lebiodasgate.label": {
+      "texto": "Portão de Lebioda",
+      "original": "Lebioda's Gate",
+      "identificador_texto": 1208970
+    },
+    "t:signpost.ardaisoquarry.label": {
+      "texto": "Pedreira de Ardaíso",
+      "original": "Ardaiso Quarry",
+      "identificador_texto": 1205838
+    },
+    "t:signpost.casteldacciaabandonedestate.label": {
+      "texto": "Propriedade abandonada de Casteldaccia",
+      "original": "Casteldaccia Abandoned Estate",
+      "identificador_texto": 1205836
+    },
+    "treasurehunt.experiment.label": {
+      "texto": "O experimento da prisão de Toussaint",
+      "original": "The Toussaint Prison Experiment",
+      "identificador_texto": 1208911
+    },
+    "treasurehunt.stranger.label": {
+      "texto": "Não aceite doce de estranhos",
+      "original": "Don't Take Candy from a Stranger",
+      "identificador_texto": 1205868
+    },
+    "treasurehunt.carnarvon.label": {
+      "texto": "A maldição de Carnarvon",
+      "original": "The Curse of Carnarvon",
+      "identificador_texto": 1212650
+    },
+    "treasurehunt.escapology.label": {
+      "texto": "Escapologia avançada",
+      "original": "Applied Escapology",
+      "identificador_texto": 1164725
+    },
+    "treasurehunt.suffering.label": {
+      "texto": "Os sofrimentos do jovem François",
+      "original": "The Suffering of Young Francois",
+      "identificador_texto": 1172865
+    },
+    "treasurehunt.again.label": {
+      "texto": "Sobre o que era isso mesmo?",
+      "original": "What Was This About Again?",
+      "identificador_texto": 1169837
+    },
+    "treasurehunt.enjoytheplay.label": {
+      "texto": "Mas fora isso, você gostou da peça?",
+      "original": "But Other Than That, How Did You Enjoy the Play?",
+      "identificador_texto": 1189798
+    },
+    "treasurehunt.gardener.label": {
+      "texto": "O jardineiro inconstante",
+      "original": "The Inconstant Gardener",
+      "identificador_texto": 1166761
+    },
+    "treasurehunt.eightdays.label": {
+      "texto": "Volta ao mundo em... oito dias",
+      "original": "Around the World in... Eight Days",
+      "identificador_texto": 1183965
+    },
+    "treasurehunt.selina.label": {
+      "texto": "Os últimos feitos de Selina Gang",
+      "original": "The Last Exploits of Selina's Gang",
+      "identificador_texto": 1188095
+    },
+    "treasurehunt.widow.label": {
+      "texto": "A Viúva Negra",
+      "original": "The Black Widow",
+      "identificador_texto": 1165135
+    },
+    "treasurehunt.filibert.label": {
+      "texto": "Filibert sempre paga as suas dívidas",
+      "original": "Filibert Always Pays His Debts",
+      "identificador_texto": 1206940
+    },
+    "treasurehunt.doh.label": {
+      "texto": "Esperando Goe e Doh",
+      "original": "Waiting for Goe and Doh",
+      "identificador_texto": 1194386
+    },
+    "treasurehunt.stink.label": {
+      "texto": "Dinheiro não fede",
+      "original": "Coin Doesn't Stink",
+      "identificador_texto": 1206166
+    }
+  }
+}
