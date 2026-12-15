@@ -5,13 +5,13 @@ import { ConsultaExterna } from './consulta-externa';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia,
+  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, GrupoRecolhivelDoCapitulo, ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia,
   SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
 import {
   colecionaveisDoCapituloDoWitcher, conquistaDaPlatina, edicoesPlayStation, etapaDaCartaDeZoltan, guiasDoWitcher, listaDaCartaDeZoltan,
-  nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
+  imagemDoColecionavelDoWitcher, nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
 import { Icone } from './inicio';
 import { capturasDosPassos } from './imagens-do-witcher';
@@ -236,19 +236,14 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
 
   function locaisNoMapa(pontos: readonly { identificador: string; titulo: string }[], rotulo: string) {
     if (!pontos.length) return null;
-    return <details className="locais-do-guia-no-mapa">
-      <summary>
-        <span className="rotulo-dos-locais-no-mapa">{rotulo}</span>
-        <span className="quantidade-de-locais-no-mapa">{pontos.length}<span className="rotulo-acessivel">{pontos.length === 1 ? ' local' : ' locais'}</span></span>
-        <Icone nome="chevron" />
-      </summary>
+    return <GrupoRecolhivelDoCapitulo titulo={rotulo} quantidade={pontos.length} classe="locais-do-guia-no-mapa">
       <ul>{pontos.map((ponto) => <li key={ponto.identificador}>
         <IconeDoLocalNoMapa icone={iconeDoPontoDoWitcher(ponto.identificador)} />
         <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, {
           secao: 'mapa', marcador: ponto.identificador,
         }, origem)}>{ponto.titulo}</a>
       </li>)}</ul>
-    </details>;
+    </GrupoRecolhivelDoCapitulo>;
   }
 
   function verChecklists(listas: ListaDeVerificacao[]) {
@@ -447,14 +442,16 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               </ol>
 
               <AjudaDoCapitulo consulta={capitulo.consulta} />
-              {etapaAberta.conquistas.length > 0 && (
+              <GrupoRecolhivelDoCapitulo key={etapaAberta.identificador} classe="conquistas-do-capitulo"
+                titulo={trofeus ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapaAberta.conquistas.length}>
                 <ul className="cartoes-das-metas" aria-label={`${objetivos} deste capítulo`}>
                   {etapaAberta.conquistas.map((identificador) => <li key={identificador}>{cartaoDaConquista(identificador)}</li>)}
                 </ul>
-              )}
-              <ColecionaveisDoCapitulo listas={colecionaveis} destino={(lista, item) => caminhoDaFicha(guiaPublicado.jogo, {
-                secao: 'guia', parte: 'checklist', alvo: item ? idDoItem(item.identificador) : `guia-lista-${lista.identificador}`,
-              }, origem)} />
+              </GrupoRecolhivelDoCapitulo>
+              <ColecionaveisDoCapitulo listas={colecionaveis} imagem={(item) => imagemDoColecionavelDoWitcher(item.identificador)}
+                destino={(lista, item) => caminhoDaFicha(guiaPublicado.jogo, {
+                  secao: 'guia', parte: 'checklist', alvo: item ? idDoItem(item.identificador) : `guia-lista-${lista.identificador}`,
+                }, origem)} />
               {vinculos(etapaAberta.listas.filter((id) => !colecionaveis.some(({ identificador }) => identificador === id)), 'lista')}
               <nav className="continuar-capitulo" aria-label="Continuar o roteiro">
                 {[etapasDoRoteiro[indiceDoCapitulo - 1], etapasDoRoteiro[indiceDoCapitulo + 1]].map((etapa, lado) => etapa && (

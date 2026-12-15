@@ -4,7 +4,7 @@ import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, focarAoReabrirGuia, focarNoGuia, IndiceDoGuia, ObjetivosDoGuia, PassoDoGuia,
+  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, focarAoReabrirGuia, focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, ObjetivosDoGuia, PassoDoGuia,
   SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import {
@@ -235,10 +235,13 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
           </ol>
           {referenciasVisuais[capitulo.id] && <ConsultaExterna endereco={referenciasVisuais[capitulo.id]!}>Ver imagens e referências de localização · PowerPyx</ConsultaExterna>}
           <p className="confirmacao-do-passo"><strong>Ao encerrar o capítulo</strong> {capitulo.conferencia}</p>
-          {etapa.conquistas.length > 0 && <ul className="cartoes-das-metas" aria-label="Objetivos deste capítulo">
-            {guia.conquistas.filter(({ identificador }) => etapa.conquistas.includes(identificador)).map((conquista) =>
-              <li key={conquista.identificador}>{cartao(conquista)}</li>)}
-          </ul>}
+          <GrupoRecolhivelDoCapitulo key={etapa.identificador} classe="conquistas-do-capitulo"
+            titulo={plataforma === 'playstation' ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapa.conquistas.length}>
+            <ul className="cartoes-das-metas" aria-label="Objetivos deste capítulo">
+              {guia.conquistas.filter(({ identificador }) => etapa.conquistas.includes(identificador)).map((conquista) =>
+                <li key={conquista.identificador}>{cartao(conquista)}</li>)}
+            </ul>
+          </GrupoRecolhivelDoCapitulo>
           <ColecionaveisDoCapitulo listas={listasDeColeta}
             destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
           {linkDeChecklist(etapa.listas.filter((id) => !idsDeColeta.has(id)))}

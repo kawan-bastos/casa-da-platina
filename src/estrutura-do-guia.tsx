@@ -151,18 +151,47 @@ export function ObjetivosDoGuia({ objetivos, concluidas, sincronizadas, rotulo, 
   </>;
 }
 
-export function ColecionaveisDoCapitulo({ listas, destino }: {
+export function GrupoRecolhivelDoCapitulo({ titulo, quantidade, classe, children }: {
+  titulo: string; quantidade: number; classe?: string; children: ReactNode;
+}) {
+  if (!quantidade) return null;
+  return <details className={`grupo-recolhivel-do-capitulo ${classe ?? ''}`}>
+    <summary>
+      <span className="rotulo-do-grupo-do-capitulo">{titulo}</span>
+      <span className="quantidade-do-grupo-do-capitulo">{quantidade}</span>
+      <Icone nome="chevron" />
+    </summary>
+    {children}
+  </details>;
+}
+
+export function ColecionaveisDoCapitulo({ listas, destino, imagem }: {
   listas: readonly ListaDeVerificacao[];
   destino: (lista: ListaDeVerificacao, item?: ListaDeVerificacao['itens'][number]) => string;
+  imagem?: (item: ListaDeVerificacao['itens'][number]) => string | undefined;
 }) {
+  const [imagensIndisponiveis, definirImagensIndisponiveis] = useState<ReadonlySet<string>>(() => new Set());
   if (!listas.length) return null;
+  function imagemDoItem(item: ListaDeVerificacao['itens'][number]) {
+    const endereco = imagem?.(item);
+    return endereco && !imagensIndisponiveis.has(endereco) ? endereco : undefined;
+  }
   return <section className="colecionaveis-do-capitulo" aria-label="Colecionáveis deste capítulo">
     <h5><Icone nome="lista" /> Colecionáveis deste capítulo</h5>
     {listas.map((lista) => <div key={lista.identificador}>
       <h6>{lista.titulo.split(' · ')[0]}</h6>
-      <ul>{lista.itens.map((item) => <li key={item.identificador}>
-        <a href={destino(lista, item)}>{item.texto.split(' \u00b7 ')[0]}</a>
-      </li>)}</ul>
+      <ul className={lista.itens.some((item) => imagemDoItem(item)) ? 'colecionaveis-ilustrados' : undefined}>
+        {lista.itens.map((item) => {
+          const endereco = imagemDoItem(item);
+          return <li key={item.identificador} className={endereco ? 'colecionavel-ilustrado' : undefined}>
+            <a href={destino(lista, item)}>
+              {endereco && <img src={endereco} alt="" width={64} height={100} loading="lazy" decoding="async"
+                onError={() => definirImagensIndisponiveis((anteriores) => new Set([...anteriores, endereco]))} />}
+              <span>{item.texto.split(' \u00b7 ')[0]}</span>
+            </a>
+          </li>;
+        })}
+      </ul>
     </div>)}
   </section>;
 }

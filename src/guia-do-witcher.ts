@@ -2,6 +2,7 @@ import anterior from '../conteudo/the-witcher-3-remastered.json' with { type: 'j
 import roteiro from '../conteudo/roteiro-the-witcher-3.json' with { type: 'json' };
 import variantes from '../conteudo/plataformas-the-witcher-3.json' with { type: 'json' };
 import cartas from '../conteudo/cartas-de-gwent.json' with { type: 'json' };
+import imagensDasCartas from '../conteudo/imagens-das-cartas-de-gwent.json' with { type: 'json' };
 import receitasDoLobo from '../conteudo/receitas-lobo-kaer-morhen.json' with { type: 'json' };
 import receitasDeGraoMestre from '../conteudo/receitas-grao-mestre-toussaint.json' with { type: 'json' };
 import type { Conquista, Etapa, Guia, ListaDeVerificacao } from './pacotes';
@@ -50,6 +51,8 @@ const etapas: Etapa[] = roteiro.etapas.map((etapa) => ({
   })),
 }));
 const listasDeCartas = new Map<string, ListaDeVerificacao>();
+const imagensDosColecionaveis = new Map<string, string>();
+const arquivosDasCartas: Readonly<Partial<Record<string, string>>> = imagensDasCartas.cartas;
 const cartasPorCapitulo: Readonly<Partial<Record<string, readonly string[]>>> = {
   'pomar-branco': [
     'Catapult (1 de 2)', 'Blue Stripes Commando (3 de 3)', 'Crinfrid Reavers Dragon Hunter (1 de 3)',
@@ -80,13 +83,20 @@ for (const [chaveAnterior, nome, faccao, grupo, origem] of cartas) {
   const lista = listasDeCartas.get(identificador) ?? {
     identificador, titulo: `${faccao} · ${grupo}`, dlc: grupo === 'Jogo base' || grupo === 'Bônus' ? null : grupo, itens: [],
   };
+  const idDoItem = `${identificador}-${normalizarChave(chaveAnterior)}`;
+  const arquivoDaImagem = arquivosDasCartas[chaveAnterior];
+  if (arquivoDaImagem) imagensDosColecionaveis.set(idDoItem, `${imagensDasCartas.raiz}${arquivoDaImagem}`);
   lista.itens.push({
-    identificador: `${identificador}-${normalizarChave(chaveAnterior)}`,
+    identificador: idDoItem,
     texto: `${nome} · ${origem}`,
     spoiler: null,
     ...(origem === 'Baralho inicial' && { automatico: true }),
   });
   listasDeCartas.set(identificador, lista);
+}
+
+export function imagemDoColecionavelDoWitcher(identificador: string) {
+  return imagensDosColecionaveis.get(identificador);
 }
 const listaDeReceitasDoLobo: ListaDeVerificacao = {
   ...receitasDoLobo.lista, dlc: null,

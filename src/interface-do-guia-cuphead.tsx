@@ -3,7 +3,7 @@ import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, focarAoReabrirGuia, focarNoGuia, IndiceDoGuia, ObjetivosDoGuia,
+  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, focarAoReabrirGuia, focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, ObjetivosDoGuia,
   PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { capitulosDoCuphead, dlcDoCuphead, edicoesDoCuphead, fontesDoCuphead, guiasDoCuphead,
@@ -140,12 +140,15 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
             video={(videosDoCuphead[p.titulo] ?? p.video) && <VideoDoPasso {...(videosDoCuphead[p.titulo] ?? p.video)!}
               resumo="O vídeo pode antecipar áreas posteriores se continuar depois do trecho." />} />)}</ol>
           <p><ConsultaExterna endereco={fontesDoCuphead.roteiro}>Consultar demonstrações e estratégias por fase · Neoseeker</ConsultaExterna></p>
-          {etapa.conquistas.length > 0 && <ul className="cartoes-das-metas" aria-label="Objetivos deste capítulo">
-            {guia.conquistas.filter(({ identificador }) => etapa.conquistas.includes(identificador)).map((meta) => <li key={meta.identificador}>
-              <CartaoDeConquistaDoPasso href={caminho(meta.dlc ? 'expansoes' : 'jogo-base', `guia-conquista-${meta.identificador}`)}
-                titulo={meta.titulo} descricao={meta.texto} concluida={marcadas.has(meta.identificador)} icone={iconeDaMeta(meta)} />
-            </li>)}
-          </ul>}
+          <GrupoRecolhivelDoCapitulo key={etapa.identificador} classe="conquistas-do-capitulo"
+            titulo={plataforma === 'playstation' ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapa.conquistas.length}>
+            <ul className="cartoes-das-metas" aria-label="Objetivos deste capítulo">
+              {guia.conquistas.filter(({ identificador }) => etapa.conquistas.includes(identificador)).map((meta) => <li key={meta.identificador}>
+                <CartaoDeConquistaDoPasso href={caminho(meta.dlc ? 'expansoes' : 'jogo-base', `guia-conquista-${meta.identificador}`)}
+                  titulo={meta.titulo} descricao={meta.texto} concluida={marcadas.has(meta.identificador)} icone={iconeDaMeta(meta)} />
+              </li>)}
+            </ul>
+          </GrupoRecolhivelDoCapitulo>
           <ColecionaveisDoCapitulo listas={listasDoCapitulo.filter(({ identificador }) => identificador.startsWith('moedas'))}
             destino={(l, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${l.identificador}`)} />
           {links(etapa.listas.filter((id) => !id.startsWith('moedas')))}
