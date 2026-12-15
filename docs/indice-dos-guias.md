@@ -22,6 +22,8 @@ A estrutura e o estilo do painel são compartilhados. A expansão usa `details`/
 
 Após pedido posterior, o Vite compilou 170 módulos em 2,49 s e o Tauri gerou o executável debug em 49,13 s. Não foram executados testes, checagem TypeScript ou abertura do aplicativo; não houve push. Pendente: conferir no aplicativo a altura do painel fechado, a expansão das três linhas, a troca de plataforma/edição, as porcentagens e o foco por teclado.
 
+**Refinamento pelos mockups.** A segunda imagem orientou o painel fechado, com contagem em duas linhas, porcentagem em ciano e barra de largura total. A primeira e a terceira orientaram a versão expandida, com destaque para a contagem principal, uma barra para a lista completa e linhas alinhadas para os três grupos. Em janelas estreitas, a barra de cada grupo fica abaixo do nome e da contagem. No PlayStation, o resumo continua usando os 52 requisitos, e o detalhamento mostra 53 troféus no jogo base, contando a platina, e 13 em cada expansão. A conferência dessa apresentação no aplicativo fica pendente. [Padrão de interface](interface-dos-guias.md#progresso-no-guia) · [Registro da revisão](verificacoes-de-versao.md#refinamento-visual-do-progresso-do-witcher).
+
 ## Readaptação de The Witcher 3 ao mapa atual — 15 de dezembro de 2026
 
 O guia recebeu orientações contextuais de mapa nos 12 capítulos após a preparação, usando as cinco regiões já incluídas e os vínculos editoriais existentes. **Antes de começar** explica Iniciar platina nas plataformas cobertas, mapa único por perfil, checklists por plataforma/edição/conta, conexão para terreno/ícones e o retorno dos cartões ao roteiro. Há um acesso direto à aba Mapa interativo.

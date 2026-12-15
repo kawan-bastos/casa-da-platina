@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Refinamento visual do progresso do Witcher
+
+A revisão dos três mockups resultou em um resumo compacto com indicador ciano, barra sobre fundo azul escuro e seta própria de expansão. No painel aberto, a contagem principal ganha peso, a lista completa tem sua própria porcentagem e as três faixas usam colunas alinhadas. Em janela estreita, as barras de cada grupo passam para a linha abaixo. O resumo abre pelo controle nativo `details`/`summary` e começa recolhido ao entrar no guia ou trocar de plataforma ou edição.
+
+No PlayStation, a meta principal mede os 52 troféus necessários para a platina. O detalhamento do jogo base conta a platina entre os 53 troféus, de modo que as três linhas correspondam ao total de 79. Os números seguem as listas e os desbloqueios já usados no guia.
+
+Revisão de código e referências estáticas. O executável debug registrado abaixo corresponde à primeira implementação. A revisão visual ainda não foi compilada nem conferida no aplicativo. Permanecem pendentes a leitura em janela estreita, o foco pelo teclado e a comparação do detalhamento em Steam, Xbox, PS4 e PS5.
+
 ## Debug da barra compacta de progresso do Witcher, sem testes · 15 de dezembro de 2026
 
 O topo da aba **Guia de Platina** agora mostra a porcentagem e a barra das conquistas/troféus do jogo base em um painel recolhido. A expansão revela o progresso da lista completa e linhas para o jogo base, Hearts of Stone e Blood and Wine. Os totais e as marcações vêm do guia da plataforma selecionada e do progresso que o aplicativo já acompanha. No PlayStation, a contagem principal usa os 52 troféus do jogo base que concedem a platina; o total completo também contabiliza a platina.

@@ -245,79 +245,181 @@
 }
 .guia-publicado .cabecalho-guia-publicado { align-items: center; gap: 0.75rem 1rem; padding-bottom: 1rem; }
 .guia-publicado .cabecalho-guia-publicado h2 { font-size: clamp(1.5rem, 3cqi, 2rem); font-weight: 700; }
-.guia-publicado .progresso-da-platina-no-guia {
-  margin-block: 0 1rem;
-  border: 1px solid #176b83;
-  border-radius: 0.65rem;
-  background: #071924;
-  overflow: hidden;
+.progresso-da-platina-no-guia {
+  --ciano-do-progresso: #27dcf5;
+  --trilho-do-progresso: #233b50;
+  --divisoria-do-progresso: #263c50;
+  --preenchimento-do-progresso: #26bcdc;
+  --recuo-do-progresso: clamp(0.75rem, 1.8cqi, 1.25rem);
+  margin-block-end: 1rem;
+  border: 1px solid #2c6176;
+  border-radius: 0.75rem;
+  background: linear-gradient(110deg, #10293a, #0b1927 70%);
+  font-variant-numeric: tabular-nums;
 }
-.guia-publicado .progresso-da-platina-no-guia > summary {
-  position: relative;
+.progresso-da-platina-no-guia > summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.15rem 0.75rem;
-  padding: 0.7rem 2.8rem 0.8rem 1rem;
+  gap: 0.45rem clamp(0.45rem, 1.4cqi, 0.85rem);
+  padding: 0.65rem var(--recuo-do-progresso) 0.75rem;
+  border-radius: inherit;
   cursor: pointer;
   list-style: none;
 }
-.guia-publicado .progresso-da-platina-no-guia > summary::-webkit-details-marker { display: none; }
-.guia-publicado .progresso-da-platina-no-guia > summary::after {
-  position: absolute;
-  inset-inline-end: 1rem;
-  inset-block-start: 50%;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-inline-end: 2px solid var(--texto-do-roteiro);
-  border-block-end: 2px solid var(--texto-do-roteiro);
-  transform: translateY(-70%) rotate(45deg);
-  content: '';
+.progresso-da-platina-no-guia > summary::-webkit-details-marker { display: none; }
+.progresso-da-platina-no-guia > summary:hover { background: rgb(137 220 255 / 5%); }
+.leitura-do-progresso-da-platina {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  min-inline-size: 0;
 }
-.guia-publicado .progresso-da-platina-no-guia[open] > summary::after { transform: translateY(-25%) rotate(225deg); }
-.guia-publicado .progresso-da-platina-no-guia > summary:hover,
-.guia-publicado .progresso-da-platina-no-guia[open] > summary { background: #0b2634; }
-.guia-publicado .progresso-da-platina-no-guia > summary > strong { font-size: 1rem; }
-.guia-publicado .percentual-do-progresso-da-platina {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  min-width: 3.2rem;
-  padding: 0.22rem 0.55rem;
+.texto-do-progresso-da-platina {
+  display: grid;
+  gap: 0.12rem;
+  min-inline-size: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.contagem-do-progresso-da-platina {
+  color: var(--secundario-do-roteiro);
+  font-size: 0.875rem;
+}
+.contagem-do-progresso-da-platina b { color: var(--texto-do-roteiro); }
+.percentual-do-progresso-da-platina {
+  flex: none;
+  min-inline-size: 3.15rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--ciano-inicio);
-  color: #071924;
+  background: var(--ciano-do-progresso);
+  color: #061925;
+  font-size: 0.9375rem;
   font-weight: 750;
+  line-height: 1.2;
   text-align: center;
-  font-variant-numeric: tabular-nums;
 }
-.guia-publicado .contagem-do-progresso-da-platina { color: var(--secundario-do-roteiro); font-size: 0.9rem; }
-.guia-publicado .progresso-da-platina-no-guia progress {
+.seta-do-progresso-da-platina {
+  display: grid;
+  place-items: center;
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  border: 1px solid #35596e;
+  border-radius: 0.45rem;
+  color: #cce9f6;
+}
+.seta-do-progresso-da-platina svg {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  transform: rotate(90deg);
+}
+.progresso-da-platina-no-guia > summary:hover .seta-do-progresso-da-platina,
+.progresso-da-platina-no-guia[open] .seta-do-progresso-da-platina { border-color: var(--ciano-do-progresso); }
+.progresso-da-platina-no-guia[open] .seta-do-progresso-da-platina svg { transform: rotate(-90deg); }
+.progresso-da-platina-no-guia[open] .leitura-do-progresso-da-platina {
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: start;
+}
+.progresso-da-platina-no-guia[open] .contagem-do-progresso-da-platina b {
+  font-size: clamp(1.2rem, 2.5cqi, 1.65rem);
+}
+.progresso-da-platina-no-guia progress {
   display: block;
-  grid-column: 1 / -1;
   inline-size: 100%;
-  block-size: 0.65rem;
-  overflow: hidden;
+  min-inline-size: 0;
+  block-size: 0.45rem;
+  appearance: none;
   border: 0;
   border-radius: 999px;
-  background: #102f40;
-  color: var(--ciano-inicio);
-  accent-color: var(--ciano-inicio);
+  background: var(--trilho-do-progresso);
 }
-.guia-publicado .progresso-da-platina-no-guia progress::-webkit-progress-bar { border-radius: 999px; background: #102f40; }
-.guia-publicado .progresso-da-platina-no-guia progress::-webkit-progress-value { border-radius: 999px; background: var(--ciano-inicio); }
-.guia-publicado .progresso-da-platina-no-guia progress::-moz-progress-bar { border-radius: 999px; background: var(--ciano-inicio); }
-.detalhes-do-progresso-da-platina { display: grid; gap: 0.8rem; padding: 0 1rem 0.9rem; }
-.progresso-completo-da-lista { display: grid; gap: 0.55rem; padding-block-end: 0.8rem; border-block-end: 1px solid var(--borda-do-roteiro); }
-.progresso-completo-da-lista > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem; color: var(--secundario-do-roteiro); font-variant-numeric: tabular-nums; }
-.progresso-completo-da-lista > div strong { font-weight: 600; }
-.faixas-do-progresso-da-platina { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
-.faixas-do-progresso-da-platina li { display: grid; grid-template-columns: minmax(7.5rem, 0.65fr) minmax(4rem, 2fr) minmax(6.7rem, auto); align-items: center; gap: 0.75rem; }
-.faixas-do-progresso-da-platina li > span { overflow-wrap: anywhere; }
-.faixas-do-progresso-da-platina li > small { color: var(--secundario-do-roteiro); text-align: end; font-variant-numeric: tabular-nums; }
-.nota-do-progresso-da-platina { margin: 0; color: var(--secundario-do-roteiro); font-size: 0.8rem; }
+.progresso-da-platina-no-guia progress::-webkit-progress-bar {
+  border-radius: inherit;
+  background: var(--trilho-do-progresso);
+}
+.progresso-da-platina-no-guia progress::-webkit-progress-value {
+  border-radius: inherit;
+  background: var(--preenchimento-do-progresso);
+}
+.progresso-da-platina-no-guia progress::-moz-progress-bar {
+  border-radius: inherit;
+  background: var(--preenchimento-do-progresso);
+}
+.progresso-da-platina-no-guia .barra-principal-da-platina {
+  --trilho-do-progresso: #19384b;
+  --preenchimento-do-progresso: linear-gradient(90deg, #16bfff, #27e5f2);
+  grid-column: 1 / -1;
+  block-size: 0.55rem;
+}
+.barra-principal-da-platina::-webkit-progress-value { box-shadow: 0 0 0.55rem rgb(39 220 245 / 35%); }
+.detalhes-do-progresso-da-platina {
+  margin: 0.15rem var(--recuo-do-progresso) 0.85rem;
+  border: 1px solid var(--divisoria-do-progresso);
+  border-radius: 0.6rem;
+  background: #101e2e;
+}
+.progresso-completo-da-lista {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem var(--recuo-do-progresso);
+  border-block-end: 1px solid var(--divisoria-do-progresso);
+}
+.progresso-completo-da-lista progress { --trilho-do-progresso: #324e65; }
+.leitura-da-lista-completa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+}
+.leitura-da-lista-completa > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+}
+.leitura-da-lista-completa span { color: var(--secundario-do-roteiro); font-size: 0.875rem; }
+.leitura-da-lista-completa > b { color: #b5ebfa; font-size: 1.05rem; }
+.faixas-do-progresso-da-platina {
+  display: grid;
+  margin: 0;
+  padding: 0.2rem var(--recuo-do-progresso);
+  list-style: none;
+}
+.faixas-do-progresso-da-platina li {
+  display: grid;
+  grid-template-columns: clamp(8.5rem, 19cqi, 11rem) minmax(0, 1fr) 9rem;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding-block: 0.6rem;
+}
+.faixas-do-progresso-da-platina li + li { border-block-start: 1px solid var(--divisoria-do-progresso); }
+.faixas-do-progresso-da-platina li > span { font-size: 0.9rem; overflow-wrap: anywhere; }
+.faixas-do-progresso-da-platina li > small {
+  grid-column: 3;
+  color: var(--secundario-do-roteiro);
+  text-align: end;
+}
+.faixas-do-progresso-da-platina li > progress { grid-column: 2; grid-row: 1; }
+.faixas-do-progresso-da-platina b { color: var(--texto-do-roteiro); }
+.nota-do-progresso-da-platina {
+  margin: 0;
+  padding: 0.55rem var(--recuo-do-progresso);
+  border-block-start: 1px solid var(--divisoria-do-progresso);
+  color: var(--secundario-do-roteiro);
+  font-size: 0.8rem;
+}
 @container (max-width: 34rem) {
-  .faixas-do-progresso-da-platina li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.75rem; }
+  .leitura-do-progresso-da-platina { gap: 0.4rem 0.55rem; }
+  .faixas-do-progresso-da-platina li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 0.65rem; }
+  .faixas-do-progresso-da-platina li > small { grid-column: 2; }
   .faixas-do-progresso-da-platina li > progress { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (forced-colors: active) {
+  .percentual-do-progresso-da-platina { border-color: ButtonText; }
+  .progresso-da-platina-no-guia progress { appearance: auto; }
 }
 .plataformas-guia-publicado {
   display: flex;

@@ -29,6 +29,12 @@ Abra também as referências capturadas no executável Windows. O [Jogo base com
 
 Use o componente compartilhado **AcaoDaPlatina** de [Iniciar platina](../src/rastreamento-steam.tsx) em todos os jogos e em todas as plataformas e edições cobertas. O botão acompanha a plataforma selecionada, inclusive na ficha. Iniciar registra a jornada local mesmo sem integração de conquistas; apenas Steam ativa a leitura automática. Xbox e PlayStation não exigem Steam instalada nem conta Steam. O estado de início fica no banco local, separado por jogo e plataforma/edição, e é recuperado ao reabrir. **Desistir da platina** encerra somente a jornada selecionada e preserva etapas e checklists. Ficha, cartões do roteiro e Jogo base leem os mesmos desbloqueios, separados por AppID e conta. O progresso de checklist continua separado por plataforma e edição. Evite instruções duplicadas de sincronização, botões avulsos de consulta e caixas de marcação de conquistas na ficha.
 
+### Progresso no guia
+
+Coloque o painel entre o seletor de plataforma e o índice. Na abertura, mostre título, contagem do jogo base, porcentagem em ciano e uma barra fina de largura total. Todo o resumo abre os detalhes por clique ou teclado. A seta indica o estado do painel e o foco segue o contorno dos outros controles do guia.
+
+Ao expandir, dê destaque à contagem principal e mostre **Lista completa** com porcentagem própria. Alinhe os nomes, as barras e as contagens do jogo base e de cada expansão. Em janelas estreitas, coloque cada barra abaixo do nome e da contagem. No PlayStation, o resumo usa os troféus necessários para ganhar a platina. O detalhamento da lista inclui a própria platina no jogo base.
+
 ### Painel do Início
 
 - Use como referência o [segundo print do painel](https://chatgpt.com/library?file_id=libfile_8ceacb999ee88191a709bc41788820f0&account_id=personal). O destaque mostra um jogo por vez, com setas circulares no canto superior direito e alternância automática quando os efeitos estão habilitados. As setas continuam disponíveis com movimento reduzido.

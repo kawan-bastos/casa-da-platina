@@ -185,23 +185,21 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   const colecionaveis = parteExibida === 'roteiro' ? colecionaveisDoCapituloDoWitcher(etapaAberta) : [];
   const trofeus = plataforma === 'playstation';
   const objetivos = trofeus ? 'troféus' : 'conquistas';
-  const conquistasDoJogoBase = guia.conquistas.filter(({ dlc, identificador }) => dlc === null && identificador !== conquistaDaPlatina);
-  const progressoDaPlatina = {
-    marcadas: conquistasDoJogoBase.filter(({ identificador }) => concluidas.has(identificador)).length,
-    total: conquistasDoJogoBase.length,
-  };
-  const progressoCompleto = {
-    marcadas: guia.conquistas.filter(({ identificador }) => concluidas.has(identificador)).length,
-    total: guia.conquistas.length,
-  };
+  function contarConquistas(conquistas: typeof guia.conquistas) {
+    return {
+      marcadas: conquistas.filter(({ identificador }) => concluidas.has(identificador)).length,
+      total: conquistas.length,
+    };
+  }
+  const progressoDaPlatina = contarConquistas(guia.conquistas.filter(
+    ({ dlc, identificador }) => dlc === null && identificador !== conquistaDaPlatina,
+  ));
+  const progressoCompleto = contarConquistas(guia.conquistas);
   const faixasDoProgresso = grupos.map(({ parte, dlc }) => {
-    const conquistas = guia.conquistas.filter(({ dlc: expansao, identificador }) => expansao === dlc
-      && !(dlc === null && identificador === conquistaDaPlatina));
     return {
       identificador: parte,
       rotulo: dlc ?? 'Jogo base',
-      marcadas: conquistas.filter(({ identificador }) => concluidas.has(identificador)).length,
-      total: conquistas.length,
+      ...contarConquistas(guia.conquistas.filter((conquista) => conquista.dlc === dlc)),
     };
   });
 
@@ -336,7 +334,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
       progresso={salvo && <ProgressoDaPlatinaNoGuia key={`${plataforma}-${edicao}`}
         titulo="Progresso rumo à platina" progressoDaPlatina={progressoDaPlatina}
         progressoCompleto={progressoCompleto} rotulo={objetivos} grupos={faixasDoProgresso}
-        nota={trofeus ? 'O total da lista completa inclui o troféu de platina, concedido ao concluir os 52 troféus do jogo base.' : undefined} />}
+        nota={trofeus ? 'O detalhamento do jogo base inclui o troféu de platina.' : undefined} />}
       indice={<IndiceDoGuiaDoWitcher parteAtiva={parteExibida} origem={origem} />}>
           {trofeus && <label className="campo edicao-do-guia-publicado">
             Edição PlayStation

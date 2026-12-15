@@ -42,51 +42,62 @@ export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, chil
   );
 }
 
-export type FaixaDeProgressoDoGuia = {
+type ContagemDoProgresso = { marcadas: number; total: number };
+
+type FaixaDeProgressoDoGuia = ContagemDoProgresso & {
   identificador: string;
   rotulo: string;
-  marcadas: number;
-  total: number;
 };
 
-function percentualDoProgresso(marcadas: number, total: number) {
-  return total > 0 ? Math.round(Math.min(total, Math.max(0, marcadas)) / total * 100) : 0;
+function percentualDoProgresso({ marcadas, total }: ContagemDoProgresso) {
+  return total > 0 ? Math.round(marcadas / total * 100) : 0;
 }
 
 export function ProgressoDaPlatinaNoGuia({ titulo, progressoDaPlatina, progressoCompleto, rotulo,
   grupos, nota }: {
   titulo: string;
-  progressoDaPlatina: { marcadas: number; total: number };
-  progressoCompleto: { marcadas: number; total: number };
+  progressoDaPlatina: ContagemDoProgresso;
+  progressoCompleto: ContagemDoProgresso;
   rotulo: 'conquistas' | 'troféus';
   grupos: readonly FaixaDeProgressoDoGuia[];
   nota?: string;
 }) {
-  const percentualDaPlatina = percentualDoProgresso(progressoDaPlatina.marcadas, progressoDaPlatina.total);
-  const percentualCompleto = percentualDoProgresso(progressoCompleto.marcadas, progressoCompleto.total);
   return (
     <details className="progresso-da-platina-no-guia">
       <summary>
-        <strong>{titulo}</strong>
-        <span className="percentual-do-progresso-da-platina">{percentualDaPlatina}%</span>
-        <span className="contagem-do-progresso-da-platina">
-          {progressoDaPlatina.marcadas} de {progressoDaPlatina.total} {rotulo} do jogo base
+        <span className="leitura-do-progresso-da-platina">
+          <span className="texto-do-progresso-da-platina">
+            <strong>{titulo}</strong>
+            <span className="contagem-do-progresso-da-platina">
+              <b>{progressoDaPlatina.marcadas} de {progressoDaPlatina.total}</b> {rotulo} do jogo base
+            </span>
+          </span>
+          <span className="percentual-do-progresso-da-platina">{percentualDoProgresso(progressoDaPlatina)}%</span>
         </span>
-        <progress max={progressoDaPlatina.total} value={progressoDaPlatina.marcadas}
-          aria-label={`${titulo}: ${progressoDaPlatina.marcadas} de ${progressoDaPlatina.total} ${rotulo} do jogo base`} />
+        <span className="seta-do-progresso-da-platina">
+          <Icone nome="chevron" />
+        </span>
+        <progress className="barra-principal-da-platina" max={progressoDaPlatina.total}
+          value={progressoDaPlatina.marcadas} aria-hidden="true" />
       </summary>
       <div className="detalhes-do-progresso-da-platina">
         <div className="progresso-completo-da-lista">
-          <div><strong>Lista completa</strong><span>{progressoCompleto.marcadas} de {progressoCompleto.total} {rotulo} · {percentualCompleto}%</span></div>
+          <div className="leitura-da-lista-completa">
+            <div>
+              <strong>Lista completa</strong>
+              <span>{progressoCompleto.marcadas} de {progressoCompleto.total} {rotulo}</span>
+            </div>
+            <b>{percentualDoProgresso(progressoCompleto)}%</b>
+          </div>
           <progress max={progressoCompleto.total} value={progressoCompleto.marcadas}
-            aria-label={`Lista completa: ${progressoCompleto.marcadas} de ${progressoCompleto.total} ${rotulo}`} />
+            aria-label="Lista completa" />
         </div>
         <ul className="faixas-do-progresso-da-platina">
           {grupos.map(({ identificador, rotulo: nome, marcadas, total }) => (
             <li key={identificador}>
               <span>{nome}</span>
-              <progress max={total} value={marcadas} aria-label={`${nome}: ${marcadas} de ${total} ${rotulo}`} />
-              <small>{marcadas} / {total} {rotulo}</small>
+              <small><b>{marcadas}</b> / {total} {rotulo}</small>
+              <progress max={total} value={marcadas} aria-label={nome} />
             </li>
           ))}
         </ul>
