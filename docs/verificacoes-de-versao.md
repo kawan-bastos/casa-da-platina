@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Kaer Morhen preparada, sem testes ou compilação · 15 de dezembro de 2026
+
+Quarta região incluída com 64 posições publicadas, terreno retangular 128 × 160, CRS.Simple/XYZ com y negativo, nativos 2–5, visual máximo 6 e duas bordas PNG catalogadas. O JSON foi preparado pelo gerador editorial, com 24 rótulos por ID en/br, quatro editoriais, uma entrada excluída e registro de duas divergências de prazo. Foram acrescentados vínculos ao roteiro, seis atividades opcionais no checklist e a carta de Lambert no capítulo. Motor otimizado, CSS, capas, IDs anteriores e persistência não mudaram. [Fontes, montagem e alcance](mapa-de-kaer-morhen.md).
+
+**Nenhum teste, TypeScript, Vite, Cargo, compilação, abertura do aplicativo, ensaio visual ou medição de desempenho foi executado nesta etapa.** A conferência fica com o usuário. A pesquisa e a geração editorial não equivalem a um teste do aplicativo. Sem instalador, push ou publicação.
+
+## Debug de Skellige ampliada, sem testes · 15 de dezembro de 2026
+
+Após pedido explícito do usuário, Vite preparou 161 módulos em 1,76 s e Tauri terminou em `dev [unoptimized + debuginfo]` em 10,89 s. A primeira tentativa do Vite sob restrição não resolveu o plugin React; a repetição com acesso às dependências instaladas concluiu sem instalação de pacotes. Não foram executados testes, TypeScript ou abertura do aplicativo. O executável `src-tauri/target/debug/casa-da-platina.exe` contém Skellige com 721 posições e os vínculos da ampliação; não contém Kaer Morhen, adicionada depois. Os registros abaixo descrevem as respectivas entregas históricas.
+
 ## Ampliação de Skellige, sem testes ou compilação · 15 de dezembro de 2026
 
 Conteúdo atual com 721 posições, quatro acréscimos de procedência comunitária, descrições específicas, estoques de Gwent e vínculos individuais de contratos/lutas. A geração editorial preparou o JSON incluído; não é teste do aplicativo. Motor, CSS, projeção, tiles, limites, IDs anteriores e persistência permanecem. [Detalhes, fontes e limitações](ampliacao-do-mapa-de-skellige.md).
