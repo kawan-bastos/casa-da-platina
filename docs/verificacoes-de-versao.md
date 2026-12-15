@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug com o controle expansível de locais, sem testes · 15 de dezembro de 2026
+
+Após pedido explícito do usuário, Vite compilou **167 módulos em 2,02 s** e Tauri concluiu em **`dev [unoptimized + debuginfo]`, 6,42 s**. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado `com.casadaplatina.ensaio-pomar`, com `--debug --no-bundle --locked --offline`. O executável inclui o controle de locais no mapa com fundo, borda, ícone, contador e seta de abertura. O Vite manteve o aviso de tamanho do chunk principal.
+
+Nenhum teste, checagem TypeScript, instalador, abertura do aplicativo ou push foi executado. A conferência visual e por teclado continua pendente. As entradas seguintes registram as entregas anteriores.
+
 ## Aparência do controle de locais no mapa, sem testes ou compilação · 15 de dezembro de 2026
 
 Após o relato de que **Ver locais deste passo no mapa** não parecia clicável, o cabeçalho do grupo recebeu fundo, borda, ícone de mapa, contador separado e seta de abertura. O mesmo controle atende os grupos de locais dos checklists do Witcher. Foram preservados `details`/`summary` nativos, os links azuis internos, os destinos e o progresso. [Padrão](interface-dos-guias.md#o-que-reutilizar) · [Pendências](indice-dos-guias.md#controle-para-expandir-locais-no-mapa--15-de-dezembro-de-2026).

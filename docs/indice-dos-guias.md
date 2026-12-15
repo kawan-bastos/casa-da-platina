@@ -12,7 +12,7 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 
 Em The Witcher 3, os grupos **Ver locais deste passo no mapa** e **Abrir locais relacionados no mapa**, usados nos passos e checklists, receberam aparência de botão expansível com fundo, borda, ícone, contador e seta de abertura. A lista conserva os links azuis e os destinos anteriores; um único ponto continua como link direto. A interação permanece em `details`/`summary` nativos, com foco visível e quebra de título. [Padrão](interface-dos-guias.md#o-que-reutilizar).
 
-Sem testes, compilação ou abertura do aplicativo nesta revisão. Pendem a conferência visual nos passos e checklists, teclado, janela estreita e navegação aos pontos. O debug existente ainda não contém esse ajuste.
+Sem testes, compilação ou abertura do aplicativo durante a revisão. Após pedido posterior, o debug foi recompilado com esse ajuste: Vite 167 módulos/2,02 s e Tauri dev/6,42 s, sem testes ou abertura do aplicativo. Pendem a conferência visual nos passos e checklists, teclado, janela estreita e navegação aos pontos.
 
 ## Links relacionados nos grupos recolhíveis — 15 de dezembro de 2026
 
