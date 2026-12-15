@@ -11,6 +11,7 @@ Consulta: 15 de dezembro de 2026.
 Adaptação: seleção de 64 posições, com coordenadas planas preservadas, nomes e descrições em português, identificação de atividades opcionais e vínculos ao guia e checklists. Uma entrada de caverna marcada como inexistente na fonte foi excluída. O prazo de Lambert antes de Bebê feio e a exigência de concluir Bebê feio para iniciar A espada de Berengar não foram aplicados literalmente por contradizerem as referências de campanha; as divergências e o tratamento acompanham o JSON. Não foram incluídos interiores, áreas de monstros, plantas, colmeias ou tocos. Conclusão de ponto, checklist e conquistas são independentes. O aplicativo não detecta visitas, coletas ou vitórias.
 
 Dados comunitários adaptados: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+Complemento editorial de receitas: conteudo/receitas-lobo-kaer-morhen.json mantém a correspondência dos nove IDs de diagramas da fonte com doze receitas individuais. Caminhos e rótulos descritivos foram redigidos em português; mapa, checklist e conquistas continuam independentes, sem novas coordenadas ou imagens.
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 Texto integral: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.pt
 O texto integral em inglês acompanha a aplicação em mapa-pomar-branco.txt, nesta pasta.
@@ -36,6 +37,13 @@ https://guides4gamers.com/witcher-3-wild-hunt/quests/greenhouse-effect/
 https://guides4gamers.com/witcher-3-wild-hunt/quests/monster-slayer/
 https://guides4gamers.com/witcher-3-wild-hunt/quests/the-witchers-forge/
 https://guides4gamers.com/witcher-3-wild-hunt/quests/scavenger-hunt-wolf-school-gear/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/scavenger-hunt-wolf-school-gear-upgrade-diagrams-part-2/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/scavenger-hunt-wolf-school-gear-upgrade-diagrams-part-4/
+https://www.gamepressure.com/thewitcher3/enhanced-wolf-school-gear/z38137
+https://www.gamerguides.com/the-witcher-3-wild-hunt/guide/witcher-school-gear/wolf/witcher-3-scavenger-hunt-wolf-school-gear-part-4
+https://www.gamerguides.com/the-witcher-3-wild-hunt/database/witcher-gear/witcher-gear-diagrams-3/diagram-superior-wolven-boots
+https://mmo4ever.com/witcher/quests/wolven-wolf-school-gear/
+https://vgkami.com/how-get-wolf-school-gear-the-witcher-3/
 https://witcher.fandom.com/wiki/Berengar%27s_Blade
 https://www.gamebanshee.com/thewitcher3/walkthrough/berengarsblade.php
 https://witcher.fandom.com/wiki/Trail_of_Echoes

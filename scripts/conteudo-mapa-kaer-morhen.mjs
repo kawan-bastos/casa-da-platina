@@ -1,6 +1,9 @@
 // Textos próprios e relações por identidade; posições vêm da revisão comunitária fixada.
 import { categoriasDeVelen } from './textos-velen-novigrad.mjs';
 import localizacao from '../conteudo/localizacao-mapa-kaer-morhen.json' with { type: 'json' };
+import receitasDoLobo from '../conteudo/receitas-lobo-kaer-morhen.json' with { type: 'json' };
+
+const diagramasPorIdDaFonte = new Map(receitasDoLobo.pontos.map((ponto) => [ponto.identificador_fonte, ponto]));
 
 export const categoriasDeKaerMorhen = {
   alchemy: categoriasDeVelen.alchemy,
@@ -96,10 +99,11 @@ export function conteudoDeKaerMorhen(tipo, entrada) {
     const grau = graus[entrada.upgrade], peca = itens.length === 4 ? 'conjunto de armadura' : pecas[itens[0]];
     if (!peca || !grau || entrada.school !== 'wolven') throw new Error(`Diagrama sem adaptação: ${entrada.id}`);
     titulo = `Diagrama: ${peca} do Lobo · ${grau}`;
-    if (itens.length === 4) texto = 'O ponto indica o corpo na caverna sob a antiga torre de sinalização. Na torre, encontre e encaixe o cristal que falta e energize os cristais com Aard para abrir o portal. Recolha no corpo as quatro receitas: armadura, botas, manoplas e calças do Lobo. Confira todas na fabricação.';
-    if (entrada.id === 'wolvenSteelSwordDiag') texto = 'Examine o corpo nas ruínas do Bastião e recolha a receita da espada de aço do Lobo. Prepare-se para aparições e confira o diagrama na fabricação.';
-    if (entrada.id === 'wolvenSilverSwordDiag') texto = 'Investigue a Torre de vigia em ruínas e examine o corpo com os sentidos de bruxo. Recolha a receita da espada de prata do Lobo e confira-a na fabricação.';
-    guia = { capitulo: 'limpeza-base', passo: 3, listas: [] };
+    const diagrama = diagramasPorIdDaFonte.get(entrada.id);
+    if (!diagrama) throw new Error(`Diagrama sem descrição ou receitas individuais: ${entrada.id}`);
+    texto = diagrama.texto;
+    guia = { capitulo: 'limpeza-base', passo: 3, listas: [receitasDoLobo.lista.identificador],
+      itens: diagrama.receitas.map((receita) => receita.identificador) };
   }
   if (tipo === 'signpost' && entrada.name === 'k:kaerMorhen') {
     texto = 'Descubra a placa da fortaleza ao chegar a Kaer Morhen durante Bebê feio. O mapa representa a região explorável da campanha; o tutorial inicial não libera a viagem por todo o vale.';

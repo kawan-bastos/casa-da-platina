@@ -1,0 +1,102 @@
+{
+  "fonte": {
+    "endereco": "https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-kaer_morhen.js",
+    "revisao": "76f436674a51e2b5a620d09ec82416b6f3ee7ee9",
+    "licenca_dos_dados_comunitarios": "CC BY-NC-SA 4.0",
+    "autoria_dos_dados": "untamed0, BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores",
+    "consulta": "2026-12-15",
+    "criterio": "Identidade das receitas pelos campos id, school, upgrade e items dos nove pontos publicados. Nomes descritivos e orientações próprios em português. Sem novas coordenadas, imagens ou marcação automática."
+  },
+  "fontes_editoriais": [
+    "https://guides4gamers.com/witcher-3-wild-hunt/quests/scavenger-hunt-wolf-school-gear/",
+    "https://guides4gamers.com/witcher-3-wild-hunt/quests/scavenger-hunt-wolf-school-gear-upgrade-diagrams-part-2/",
+    "https://guides4gamers.com/witcher-3-wild-hunt/quests/scavenger-hunt-wolf-school-gear-upgrade-diagrams-part-4/",
+    "https://www.gamepressure.com/thewitcher3/enhanced-wolf-school-gear/z38137",
+    "https://www.gamerguides.com/the-witcher-3-wild-hunt/guide/witcher-school-gear/wolf/witcher-3-scavenger-hunt-wolf-school-gear-part-4",
+    "https://www.gamerguides.com/the-witcher-3-wild-hunt/database/witcher-gear/witcher-gear-diagrams-3/diagram-superior-wolven-boots",
+    "https://mmo4ever.com/witcher/quests/wolven-wolf-school-gear/",
+    "https://vgkami.com/how-get-wolf-school-gear-the-witcher-3/",
+    "https://www.gamebanshee.com/thewitcher3/walkthrough/berengarsblade.php"
+  ],
+  "lista": {
+    "identificador": "kaer-morhen-receitas-lobo",
+    "titulo": "Receitas do Lobo em Kaer Morhen · coleta opcional"
+  },
+  "pontos": [
+    {
+      "identificador_fonte": "wolvenArmorDiags",
+      "local": "Corpo na caverna sob a antiga torre de sinalização, acessível pelo portal",
+      "texto": "Suba à antiga torre de sinalização, ao sul da fortaleza, e leia as notas no baú. Procure o cristal nos andaimes externos, encaixe-o no mecanismo e energize os dois cristais com Aard. Atravesse o portal, derrote a aparição e saqueie o corpo perto da saída da caverna. Confira as quatro receitas na fabricação: armadura, botas, manoplas e calças básicas do Lobo.",
+      "receitas": [
+        { "identificador": "kaer-morhen-receita-lobo-armadura-basica", "titulo": "Armadura do Lobo (básica)" },
+        { "identificador": "kaer-morhen-receita-lobo-botas-basicas", "titulo": "Botas do Lobo (básicas)" },
+        { "identificador": "kaer-morhen-receita-lobo-manoplas-basicas", "titulo": "Manoplas do Lobo (básicas)" },
+        { "identificador": "kaer-morhen-receita-lobo-calcas-basicas", "titulo": "Calças do Lobo (básicas)" }
+      ]
+    },
+    {
+      "identificador_fonte": "wolvenSteelSwordDiag",
+      "local": "Corpo entre os escombros de madeira nas ruínas do Bastião",
+      "texto": "Vá à placa Bastião, a oeste da fortaleza. Entre nas ruínas e elimine as aparições. Examine com os sentidos de bruxo o corpo entre os escombros de madeira no setor noroeste do pátio. Recolha o diagrama da espada de aço básica e confira a receita na fabricação.",
+      "receitas": [
+        { "identificador": "kaer-morhen-receita-lobo-espada-aco-basica", "titulo": "Espada de aço do Lobo (básica)" }
+      ]
+    },
+    {
+      "identificador_fonte": "wolvenSilverSwordDiag",
+      "local": "Corpo junto à escada de pedra na Torre de vigia em ruínas",
+      "texto": "Viaje à Torre de vigia em ruínas, na margem oeste do lago. Enfrente as aparições e examine o corpo junto à pequena escada de pedra, à direita de quem entra. Recolha o diagrama da espada de prata básica e confira a fabricação. A espada de aço aprimorada fica em outro recipiente, nos andaimes da mesma torre.",
+      "receitas": [
+        { "identificador": "kaer-morhen-receita-lobo-espada-prata-basica", "titulo": "Espada de prata do Lobo (básica)" }
+      ]
+    },
+    {
+      "identificador_fonte": "enhancedWolvenGauntletsDiag",
+      "local": "Baú na caverna do draconídeo perseguido com Eskel, nas montanhas a sudeste da fortaleza",
+      "texto": "Siga a trilha das montanhas a sudeste de Kaer Morhen até a caverna do draconídeo perseguido com Eskel. Na entrada, avance pela direita e desça; depois siga pela esquerda e suba à câmara maior. Procure o baú à esquerda da passagem de acesso à câmara. Recolha as manoplas aprimoradas e confira a receita na fabricação.",
+      "receitas": [
+        { "identificador": "kaer-morhen-receita-lobo-manoplas-aprimoradas", "titulo": "Manoplas do Lobo (aprimoradas)" }
+      ]
+    },
+    {
+      "identificador_fonte": "enhancedWolvenSteelSwordDiag",
+      "local": "Baú nos andaimes de madeira acima da entrada da Torre de vigia em ruínas",
+      "texto": "Na Torre de vigia em ruínas, procure uma subida aos andaimes de madeira junto à parede interna. Alcance a plataforma acima da entrada e abra o baú para recolher a espada de aço aprimorada. Confira a receita na fabricação. O corpo no piso inferior guarda a espada de prata básica, que tem seu próprio marcador.",
+      "receitas": [
+        { "identificador": "kaer-morhen-receita-lobo-espada-aco-aprimorada", "titulo": "Espada de aço do Lobo (aprimorada)" }
+      ]
+    },
+    {
+      "identificador_fonte": "enhancedWolvenTrousersDiag",
+      "local": "Baú submerso junto às pedras da ilhota triangular a nordeste da Cabana do lago",
+      "texto": "Da Cabana do lago, siga a nordeste até a pequena ilha triangular. Examine as pedras junto à margem da ilhota: o baú fica logo abaixo da superfície da água. Recolha o diagrama das calças aprimoradas e confira a receita na fabricação. Se precisar mergulhar, observe o fôlego; não procure o recipiente dentro da caverna próxima.",
+      "receitas": [
+        { "identificador": "kaer-morhen-receita-lobo-calcas-aprimoradas", "titulo": "Calças do Lobo (aprimoradas)" }
+      ]
+    },
+    {
+      "identificador_fonte": "superiorWolvenGauntletsDiag",
+      "local": "Baú junto ao altar na câmara do elemental da Mina de ferro",
+      "texto": "A partir da placa Mina de ferro, procure a entrada da mina a sudoeste. Avance pelos túneis até a câmara do elemental da terra; prepare-se para o inimigo de nível 30. Depois do combate, examine o baú junto ao altar no lado noroeste da câmara. Recolha as manoplas superiores e confira a receita na fabricação.",
+      "receitas": [
+        { "identificador": "kaer-morhen-receita-lobo-manoplas-superiores", "titulo": "Manoplas do Lobo (superiores)" }
+      ]
+    },
+    {
+      "identificador_fonte": "superiorWolvenBootsDiag",
+      "local": "Baú atrás das estalagmites na caverna do chort a leste da fortaleza",
+      "texto": "Siga o rio a leste de Kaer Morhen até a caverna do chort ligada a A espada de Berengar. Na câmara maior, procure as estalagmites que escondem um nicho e quebre-as com Aard. Abra o baú das botas superiores e confira a receita na fabricação. O saco com Tor’haerne é outro recipiente; saquear apenas esse saco não concede as botas.",
+      "receitas": [
+        { "identificador": "kaer-morhen-receita-lobo-botas-superiores", "titulo": "Botas do Lobo (superiores)" }
+      ]
+    },
+    {
+      "identificador_fonte": "superiorWolvenTrousersDiag",
+      "local": "Baú atrás das estalagmites na caverna da Trilha dos ecos, ao norte do Bastião",
+      "texto": "Siga a estrada a noroeste de Kaer Morhen até a caverna ao norte do Bastião, usada na Trilha dos ecos. Passe pela plataforma de madeira e enfrente os monstros. Na área dos instrumentos de mutação, procure as estalagmites junto à pilha de ossos e use Aard para revelar o baú. Recolha as calças superiores e confira a receita na fabricação.",
+      "receitas": [
+        { "identificador": "kaer-morhen-receita-lobo-calcas-superiores", "titulo": "Calças do Lobo (superiores)" }
+      ]
+    }
+  ]
+}

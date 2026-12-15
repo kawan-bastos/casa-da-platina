@@ -77,7 +77,7 @@ await writeFile('conteudo/mapa-kaer-morhen.json', JSON.stringify({ fonte: {
   nome: 'Witcher 3 Map · Kaer Morhen', autoria: 'untamed0, BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores',
   revisao, endereco: `https://github.com/msinger/witcher3map/blob/${revisao}/files/scripts/mapdata-kaer_morhen.js`,
   licenca: 'CC BY-NC-SA 4.0', endereco_licenca: 'https://creativecommons.org/licenses/by-nc-sa/4.0/', consulta: '2026-12-15',
-  alteracoes: 'Seleção de posições publicadas, exclusão de entrada inexistente, nomes em português, descrições próprias e vínculos ao guia/checklists. Prazos contraditórios tratados com registro de divergência. Coordenadas planas preservadas, sem imagens, interiores ou alteração do motor otimizado.'
+  alteracoes: 'Seleção de posições publicadas, exclusão de entrada inexistente, nomes em português, descrições próprias e vínculos ao guia/checklists. Nove posições de diagramas com caminhos específicos e doze receitas individuais, sem multiplicar o marcador do corpo com quatro receitas. Prazos contraditórios tratados com registro de divergência. Coordenadas planas e IDs preservados, sem imagens, interiores ou alteração do motor otimizado.'
 }, localizacao: localizacao.fonte, excluidos, divergencias, quantidades,
   identificador: 'kaer-morhen', titulo: 'Kaer Morhen', camadas,
   regioes: [{ identificador: 'kaer-morhen', titulo: 'Kaer Morhen', imagem: '', largura: 8192, altura: 10240, marcadores }],
