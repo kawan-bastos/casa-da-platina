@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Receitas de Kaer Morhen, sem testes ou compilação · 15 de dezembro de 2026
+
+Nove descrições específicas e 12 receitas individuais em um catálogo JSON compartilhado pelo gerador e guia. O mapa continua com 64 pontos, IDs e coordenadas anteriores, mesmas exclusões, projeção e motor/CSS. A geração editorial preparou o JSON final; não é teste do aplicativo. Os vínculos levam aos itens exatos; as quatro receitas do corpo retornam ao mesmo marcador. Nenhuma marcação antiga foi convertida em receita concluída. [Montagem, fontes e limites](receitas-do-lobo-em-kaer-morhen.md).
+
+**Sem testes, TypeScript, Vite, Cargo, compilação, abertura do aplicativo ou visita aos locais no jogo nesta revisão.** As conferências de descrições, vínculos e persistência ficam com o usuário. Sem push, publicação ou instalador.
+
+## Debug de Kaer Morhen inicial, sem testes · 15 de dezembro de 2026
+
+Após pedido explícito do usuário, Vite preparou 163 módulos em 2,18 s e Tauri concluiu em `dev [unoptimized + debuginfo]` em 12,26 s. Nenhum teste, TypeScript, instalador ou abertura do aplicativo. O executável debug atual contém os 64 pontos iniciais, mas não as descrições/checklist de receitas acrescentados depois. Os registros abaixo descrevem as respectivas etapas históricas.
+
 ## Kaer Morhen preparada, sem testes ou compilação · 15 de dezembro de 2026
 
 Quarta região incluída com 64 posições publicadas, terreno retangular 128 × 160, CRS.Simple/XYZ com y negativo, nativos 2–5, visual máximo 6 e duas bordas PNG catalogadas. O JSON foi preparado pelo gerador editorial, com 24 rótulos por ID en/br, quatro editoriais, uma entrada excluída e registro de duas divergências de prazo. Foram acrescentados vínculos ao roteiro, seis atividades opcionais no checklist e a carta de Lambert no capítulo. Motor otimizado, CSS, capas, IDs anteriores e persistência não mudaram. [Fontes, montagem e alcance](mapa-de-kaer-morhen.md).

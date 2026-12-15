@@ -1,6 +1,6 @@
 # Mapa de Kaer Morhen
 
-Implementação de 15 de dezembro de 2026, **sem testes e sem compilação**, conforme pedido. Leia primeiro [Sistema de mapas](sistema-de-mapas.md), [Desempenho dos mapas](desempenho-dos-mapas.md) e a [ampliação de Skellige](ampliacao-do-mapa-de-skellige.md). O acesso é **The Witcher 3 → Mapa interativo → Kaer Morhen**, quarta região do seletor existente. O jogador não importa JSON, instala pacote ou escolhe plataforma para o mapa.
+Montagem inicial de 15 de dezembro de 2026, depois compilada em debug por pedido do usuário, sem testes. A revisão atual melhora as nove descrições dos diagramas e acrescenta o [checklist de 12 receitas individuais](receitas-do-lobo-em-kaer-morhen.md), **sem testes e sem compilação dessa revisão**. Leia primeiro [Sistema de mapas](sistema-de-mapas.md), [Desempenho dos mapas](desempenho-dos-mapas.md) e a [ampliação de Skellige](ampliacao-do-mapa-de-skellige.md). O acesso é **The Witcher 3 → Mapa interativo → Kaer Morhen**, quarta região do seletor existente. O jogador não importa JSON, instala pacote ou escolhe plataforma para o mapa.
 
 ## Conteúdo incluído e alcance
 
@@ -23,7 +23,7 @@ São **64 posições publicadas**, com descrição em português, busca, categor
 | `treasure`, recipientes de saque | 15 |
 | `poi`, descobertas opcionais | 4 |
 
-Os nove pontos de diagramas representam 12 receitas: seis peças básicas em três posições, três aprimoradas e três superiores. O corpo sob a antiga torre de sinalização reúne quatro peças de armadura em um único ponto. Não separar esse recipiente em quatro marcadores sobrepostos nem confundir coleta com fabricação. Os títulos identificam a peça e o grau; a orientação do conjunto básico explica o portal e os cristais. Diagramas só recebem relação com a etapa de equipamento, sem inventar item de checklist de grão-mestre de Blood and Wine.
+Os nove pontos de diagramas representam 12 receitas: seis peças básicas em três posições, três aprimoradas e três superiores. O corpo sob a antiga torre de sinalização reúne quatro peças de armadura em um único ponto. Não separar esse recipiente em quatro marcadores sobrepostos nem confundir coleta com fabricação. Os títulos identificam a peça e o grau; a orientação do conjunto básico explica o portal e os cristais. Os diagramas agora recebem relações com seus itens individuais da lista `kaer-morhen-receitas-lobo`, além da etapa de equipamento. Não vincular essas peças aos itens de grão-mestre de Blood and Wine.
 
 As cinco missões são A espada de Berengar, Efeito estufa, Exterminador de monstros, Bastião e A forja do bruxo. A Trilha dos ecos é um encontro sem entrada própria no Diário. Os pontos indicam o início publicado, não todas as etapas ou a posição final da recompensa. A região não possui contratos ou adversários comuns de Gwent nesse conjunto; não preencher categorias vazias com NPCs inventados.
 
@@ -74,7 +74,7 @@ Outras condições publicadas, como nível, lâmpada mágica, Olho de Nehaleni, 
 | Placa de Kaer Morhen | `antes-ilha`, passo 5, referência de chegada à exploração |
 | Cinco missões e Trilha dos ecos | `antes-ilha`, passo 5; lista `kaer-morhen-atividades` e item individual por identidade |
 | Lambert | `antes-ilha`, passo 4; `gwent-lambert`, `gwent-velhos-amigos` e `gwent-cartas-neutras-e-especiais-jogo-base-triss-merigold` |
-| Nove posições de diagramas | `limpeza-base`, passo 3; orientação de receitas/fabricação, sem item de grão-mestre |
+| Nove posições de diagramas | `limpeza-base`, passo 3; lista `kaer-morhen-receitas-lobo` e os 12 itens exatos, com quatro receitas no marcador do corpo; sem item de grão-mestre |
 | Keira em alquimia | `final-campanha`, passo 1; aliado `aliados-passo-2` |
 | Zoltan como armeiro | `final-campanha`, passo 1; aliado `aliados-passo-5` |
 
@@ -88,6 +88,7 @@ A lista regional tem seis itens manuais novos, com prefixo `kaer-morhen-`: espad
 - `scripts/gerar-mapa-kaer-morhen.mjs`: seleção dos literais da fonte, condições, exclusão e registro de divergências; não executa o motor externo.
 - `conteudo/mapa-kaer-morhen.json`: 64 posições incluídas, origem, revisão, quantidades e exclusão.
 - `conteudo/localizacao-mapa-kaer-morhen.json`: rótulos selecionados, IDs oficiais e distinção editorial.
+- `conteudo/receitas-lobo-kaer-morhen.json`: fonte única das nove orientações de acesso, dos locais e das 12 receitas individuais; consumida pelo gerador e pelo guia, conforme a revisão documentada.
 - `conteudo/cartografia-kaer-morhen.json` e `src/cartografia-do-witcher.ts`: terreno e cadastro no registro existente.
 - `src/mapa-do-witcher.ts` e `src/interface-do-mapa-witcher.tsx`: quarta região, auxiliares de vínculo e fontes/licença.
 - `conteudo/roteiro-the-witcher-3.json`, `conteudo/cartas-de-gwent.json`, `src/capitulos-do-witcher.ts` e `src/guia-do-witcher.ts`: lista opcional, orientação e carta no capítulo.
@@ -119,9 +120,9 @@ Além das fontes comunitárias, foram consultadas para redação própria: [Bast
 
 ## Estado da entrega
 
-Não foram executados **testes, TypeScript, Vite, Cargo, compilação, abertura do aplicativo, ensaio visual ou visita aos locais no jogo**. As referências e a preparação do conteúdo não equivalem a confirmação visual de alinhamento, desempenho ou persistência. Essas conferências ficam com o usuário. Uma futura mídia adicional para o novo passo deve mostrar os documentos de início ou o uso da lâmpada; nenhuma mídia nova foi incluída sem condições de uso estabelecidas.
+Na montagem inicial não foram executados **testes, TypeScript, Vite, Cargo, compilação, abertura do aplicativo, ensaio visual ou visita aos locais no jogo**. Depois, o usuário pediu debug sem testes, concluído no perfil dev em 12,26 s. A revisão de descrições/checklist ainda não foi compilada ou testada. As referências e a preparação do conteúdo não equivalem a confirmação visual de alinhamento, desempenho ou persistência. Essas conferências ficam com o usuário. Uma futura mídia adicional para o novo passo deve mostrar os documentos de início ou o uso da lâmpada; nenhuma mídia nova foi incluída sem condições de uso estabelecidas.
 
-O último debug pedido antes desta etapa contém a ampliação de Skellige para **721 pontos**. Vite preparou 161 módulos em 1,76 s; Tauri terminou em `dev [unoptimized + debuginfo]` em 10,89 s, sem testes ou instalador. A primeira tentativa restrita do Vite não resolveu o plugin React; a repetição com acesso às dependências existentes concluiu, sem instalar pacotes. **Esse executável não contém Kaer Morhen.** Não compilar novamente sem pedido; quando solicitado, usar o procedimento debug documentado, sem testes ou release.
+Registro histórico anterior à montagem inicial: o debug então existente continha a ampliação de Skellige para **721 pontos**. Vite preparou 161 módulos em 1,76 s; Tauri terminou em `dev [unoptimized + debuginfo]` em 10,89 s, sem testes ou instalador. A primeira tentativa restrita do Vite não resolveu o plugin React; a repetição com acesso às dependências existentes concluiu, sem instalar pacotes. Depois, Kaer Morhen inicial também recebeu debug solicitado, com 163 módulos preparados em 2,18 s e Tauri em 12,26 s, sem testes. O executável atual contém os 64 pontos iniciais, mas não as descrições/checklist da revisão de receitas. A situação atual está em [Receitas do Lobo](receitas-do-lobo-em-kaer-morhen.md#manutenção-e-estado-da-entrega). Não compilar novamente sem pedido; quando solicitado, usar o procedimento debug documentado, sem testes ou release.
 
 Para a conferência futura do usuário: selecionar Kaer Morhen, observar o contador 64, buscar Lambert/Igni/Berengar, conferir os mesmos ícones no resultado e terreno, navegar até as bordas PNG com zoom afastado e usar Centralizar/tela cheia. Conferir os vínculos do checklist opcional, carta e aliados nos dois sentidos; marcar/reabrir/desmarcar um ponto e comparar os perfis. O roteiro não autoriza o próximo chat a executar testes. Nenhum push ou publicação foi realizado.
 
