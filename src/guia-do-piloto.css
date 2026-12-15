@@ -245,6 +245,80 @@
 }
 .guia-publicado .cabecalho-guia-publicado { align-items: center; gap: 0.75rem 1rem; padding-bottom: 1rem; }
 .guia-publicado .cabecalho-guia-publicado h2 { font-size: clamp(1.5rem, 3cqi, 2rem); font-weight: 700; }
+.guia-publicado .progresso-da-platina-no-guia {
+  margin-block: 0 1rem;
+  border: 1px solid #176b83;
+  border-radius: 0.65rem;
+  background: #071924;
+  overflow: hidden;
+}
+.guia-publicado .progresso-da-platina-no-guia > summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.15rem 0.75rem;
+  padding: 0.7rem 2.8rem 0.8rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.guia-publicado .progresso-da-platina-no-guia > summary::-webkit-details-marker { display: none; }
+.guia-publicado .progresso-da-platina-no-guia > summary::after {
+  position: absolute;
+  inset-inline-end: 1rem;
+  inset-block-start: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-inline-end: 2px solid var(--texto-do-roteiro);
+  border-block-end: 2px solid var(--texto-do-roteiro);
+  transform: translateY(-70%) rotate(45deg);
+  content: '';
+}
+.guia-publicado .progresso-da-platina-no-guia[open] > summary::after { transform: translateY(-25%) rotate(225deg); }
+.guia-publicado .progresso-da-platina-no-guia > summary:hover,
+.guia-publicado .progresso-da-platina-no-guia[open] > summary { background: #0b2634; }
+.guia-publicado .progresso-da-platina-no-guia > summary > strong { font-size: 1rem; }
+.guia-publicado .percentual-do-progresso-da-platina {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 3.2rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: var(--ciano-inicio);
+  color: #071924;
+  font-weight: 750;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.guia-publicado .contagem-do-progresso-da-platina { color: var(--secundario-do-roteiro); font-size: 0.9rem; }
+.guia-publicado .progresso-da-platina-no-guia progress {
+  display: block;
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  block-size: 0.65rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: #102f40;
+  color: var(--ciano-inicio);
+  accent-color: var(--ciano-inicio);
+}
+.guia-publicado .progresso-da-platina-no-guia progress::-webkit-progress-bar { border-radius: 999px; background: #102f40; }
+.guia-publicado .progresso-da-platina-no-guia progress::-webkit-progress-value { border-radius: 999px; background: var(--ciano-inicio); }
+.guia-publicado .progresso-da-platina-no-guia progress::-moz-progress-bar { border-radius: 999px; background: var(--ciano-inicio); }
+.detalhes-do-progresso-da-platina { display: grid; gap: 0.8rem; padding: 0 1rem 0.9rem; }
+.progresso-completo-da-lista { display: grid; gap: 0.55rem; padding-block-end: 0.8rem; border-block-end: 1px solid var(--borda-do-roteiro); }
+.progresso-completo-da-lista > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem; color: var(--secundario-do-roteiro); font-variant-numeric: tabular-nums; }
+.progresso-completo-da-lista > div strong { font-weight: 600; }
+.faixas-do-progresso-da-platina { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.faixas-do-progresso-da-platina li { display: grid; grid-template-columns: minmax(7.5rem, 0.65fr) minmax(4rem, 2fr) minmax(6.7rem, auto); align-items: center; gap: 0.75rem; }
+.faixas-do-progresso-da-platina li > span { overflow-wrap: anywhere; }
+.faixas-do-progresso-da-platina li > small { color: var(--secundario-do-roteiro); text-align: end; font-variant-numeric: tabular-nums; }
+.nota-do-progresso-da-platina { margin: 0; color: var(--secundario-do-roteiro); font-size: 0.8rem; }
+@container (max-width: 34rem) {
+  .faixas-do-progresso-da-platina li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.75rem; }
+  .faixas-do-progresso-da-platina li > progress { grid-column: 1 / -1; grid-row: 2; }
+}
 .plataformas-guia-publicado {
   display: flex;
   flex-wrap: wrap;

@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Barra compacta de progresso do Witcher, sem testes ou compilação · 15 de dezembro de 2026
+
+O topo da aba **Guia de Platina** agora mostra a porcentagem e a barra das conquistas/troféus do jogo base em um painel recolhido. A expansão revela o progresso da lista completa e linhas para o jogo base, Hearts of Stone e Blood and Wine. Os totais e as marcações vêm do guia da plataforma selecionada e do progresso que o aplicativo já acompanha. No PlayStation, a contagem principal usa os 52 troféus do jogo base que concedem a platina; o total completo também contabiliza a platina.
+
+Foi alterada a estrutura compartilhada do guia, sua apresentação em `src/guia-do-piloto.tsx`/`src/guia-do-piloto.css` e os padrões editoriais/de interface. A troca de plataforma ou edição reinicia o painel fechado. Não foram alterados IDs, dados ou migrações de progresso.
+
+Por solicitação do usuário, não foram executados testes ou checagem TypeScript, não houve compilação nem abertura do aplicativo. Não houve push. Ainda precisa de conferência visual no aplicativo, navegação por teclado e comparação dos totais para Steam, Xbox, PS4 e PS5.
+
 ## Candidata v0.12.0 beta para Windows
 
 Em 15 de dezembro de 2026, o usuário solicitou preparar uma nova nota de release, gerar o setup e fazer commit local. A versão foi atualizada para `0.12.0` em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`.

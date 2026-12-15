@@ -24,8 +24,8 @@ export function focarAoReabrirGuia(evento: MouseEvent<HTMLAnchorElement>, identi
   focarNoGuia(identificador);
 }
 
-export function EstruturaDoGuia({ idTitulo, plataformas, indice, children }: {
-  idTitulo: string; plataformas?: ReactNode; indice: ReactNode; children: ReactNode;
+export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, children }: {
+  idTitulo: string; plataformas?: ReactNode; progresso?: ReactNode; indice: ReactNode; children: ReactNode;
 }) {
   return (
     <article className="guia-publicado" aria-labelledby={idTitulo}>
@@ -33,11 +33,66 @@ export function EstruturaDoGuia({ idTitulo, plataformas, indice, children }: {
         <h2 id={idTitulo} tabIndex={-1}>Guia de Platina</h2>
         {plataformas}
       </header>
+      {progresso}
       <div className="grade-guia-publicado">
         {indice}
         <div className="painel leitura-guia-publicado">{children}</div>
       </div>
     </article>
+  );
+}
+
+export type FaixaDeProgressoDoGuia = {
+  identificador: string;
+  rotulo: string;
+  marcadas: number;
+  total: number;
+};
+
+function percentualDoProgresso(marcadas: number, total: number) {
+  return total > 0 ? Math.round(Math.min(total, Math.max(0, marcadas)) / total * 100) : 0;
+}
+
+export function ProgressoDaPlatinaNoGuia({ titulo, progressoDaPlatina, progressoCompleto, rotulo,
+  grupos, nota }: {
+  titulo: string;
+  progressoDaPlatina: { marcadas: number; total: number };
+  progressoCompleto: { marcadas: number; total: number };
+  rotulo: 'conquistas' | 'troféus';
+  grupos: readonly FaixaDeProgressoDoGuia[];
+  nota?: string;
+}) {
+  const percentualDaPlatina = percentualDoProgresso(progressoDaPlatina.marcadas, progressoDaPlatina.total);
+  const percentualCompleto = percentualDoProgresso(progressoCompleto.marcadas, progressoCompleto.total);
+  return (
+    <details className="progresso-da-platina-no-guia">
+      <summary>
+        <strong>{titulo}</strong>
+        <span className="percentual-do-progresso-da-platina">{percentualDaPlatina}%</span>
+        <span className="contagem-do-progresso-da-platina">
+          {progressoDaPlatina.marcadas} de {progressoDaPlatina.total} {rotulo} do jogo base
+        </span>
+        <progress max={progressoDaPlatina.total} value={progressoDaPlatina.marcadas}
+          aria-label={`${titulo}: ${progressoDaPlatina.marcadas} de ${progressoDaPlatina.total} ${rotulo} do jogo base`} />
+      </summary>
+      <div className="detalhes-do-progresso-da-platina">
+        <div className="progresso-completo-da-lista">
+          <div><strong>Lista completa</strong><span>{progressoCompleto.marcadas} de {progressoCompleto.total} {rotulo} · {percentualCompleto}%</span></div>
+          <progress max={progressoCompleto.total} value={progressoCompleto.marcadas}
+            aria-label={`Lista completa: ${progressoCompleto.marcadas} de ${progressoCompleto.total} ${rotulo}`} />
+        </div>
+        <ul className="faixas-do-progresso-da-platina">
+          {grupos.map(({ identificador, rotulo: nome, marcadas, total }) => (
+            <li key={identificador}>
+              <span>{nome}</span>
+              <progress max={total} value={marcadas} aria-label={`${nome}: ${marcadas} de ${total} ${rotulo}`} />
+              <small>{marcadas} / {total} {rotulo}</small>
+            </li>
+          ))}
+        </ul>
+        {nota && <p className="nota-do-progresso-da-platina">{nota}</p>}
+      </div>
+    </details>
   );
 }
 

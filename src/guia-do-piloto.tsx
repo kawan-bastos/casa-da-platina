@@ -5,7 +5,8 @@ import { ConsultaExterna } from './consulta-externa';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, GrupoRecolhivelDoCapitulo, ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia,
+  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, GrupoRecolhivelDoCapitulo, ObjetivosDoGuia, PassoDoGuia,
+  ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia,
   SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
@@ -184,6 +185,25 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   const colecionaveis = parteExibida === 'roteiro' ? colecionaveisDoCapituloDoWitcher(etapaAberta) : [];
   const trofeus = plataforma === 'playstation';
   const objetivos = trofeus ? 'troféus' : 'conquistas';
+  const conquistasDoJogoBase = guia.conquistas.filter(({ dlc, identificador }) => dlc === null && identificador !== conquistaDaPlatina);
+  const progressoDaPlatina = {
+    marcadas: conquistasDoJogoBase.filter(({ identificador }) => concluidas.has(identificador)).length,
+    total: conquistasDoJogoBase.length,
+  };
+  const progressoCompleto = {
+    marcadas: guia.conquistas.filter(({ identificador }) => concluidas.has(identificador)).length,
+    total: guia.conquistas.length,
+  };
+  const faixasDoProgresso = grupos.map(({ parte, dlc }) => {
+    const conquistas = guia.conquistas.filter(({ dlc: expansao, identificador }) => expansao === dlc
+      && !(dlc === null && identificador === conquistaDaPlatina));
+    return {
+      identificador: parte,
+      rotulo: dlc ?? 'Jogo base',
+      marcadas: conquistas.filter(({ identificador }) => concluidas.has(identificador)).length,
+      total: conquistas.length,
+    };
+  });
 
   useEffect(() => {
     if (carregandoRetomada || document.activeElement?.closest('.plataformas-guia-publicado')) return;
@@ -313,6 +333,10 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     <EstruturaDoGuia idTitulo={tituloDoGuia}
       plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-witcher" opcoes={opcoesDePlataforma}
         selecionada={plataforma} aoEscolher={(valor) => aoEscolher(valor, edicao)} />}
+      progresso={salvo && <ProgressoDaPlatinaNoGuia key={`${plataforma}-${edicao}`}
+        titulo="Progresso rumo à platina" progressoDaPlatina={progressoDaPlatina}
+        progressoCompleto={progressoCompleto} rotulo={objetivos} grupos={faixasDoProgresso}
+        nota={trofeus ? 'O total da lista completa inclui o troféu de platina, concedido ao concluir os 52 troféus do jogo base.' : undefined} />}
       indice={<IndiceDoGuiaDoWitcher parteAtiva={parteExibida} origem={origem} />}>
           {trofeus && <label className="campo edicao-do-guia-publicado">
             Edição PlayStation

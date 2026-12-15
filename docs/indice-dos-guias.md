@@ -14,6 +14,14 @@ A candidata local `v0.12.0` foi compilada em 15 de dezembro de 2026 e inclui o e
 
 **The Witcher 3 e Cuphead estão sendo testados e validados em gameplay pelo autor. Ambos estão por volta de 50% do percurso de validação e ainda não foram completados.** Esta estimativa foi informada pelo usuário nesta data. Não representa porcentagem de conquistas desbloqueadas, cobertura de todos os marcadores ou confirmação de todas as plataformas e DLCs. O usuário não detalhou nesta atualização a plataforma, a edição ou os capítulos já percorridos. As pendências específicas de cada jogo continuam registradas abaixo.
 
+## Progresso compacto de conquistas e troféus — 15 de dezembro de 2026
+
+A aba **Guia de Platina** do Witcher agora começa com um painel recolhido para não empurrar o roteiro para baixo. Ele mostra contagem, porcentagem e barra do jogo base. Ao expandir, apresenta a barra do total da lista e linhas separadas para **Jogo base**, **Hearts of Stone** e **Blood and Wine**. Os números acompanham a plataforma selecionada, combinando os desbloqueios Steam disponíveis com o progresso já salvo para aquela plataforma e edição. Na lista PlayStation, a porcentagem do jogo base considera os 52 troféus que concedem a platina; a contagem completa também inclui o troféu de platina.
+
+A estrutura e o estilo do painel são compartilhados. A expansão usa `details`/`summary`, pode ser aberta pelo teclado e volta ao estado recolhido ao trocar de plataforma ou edição. Nenhum identificador, dado de progresso ou chave de armazenamento foi alterado. [Padrão](padrao-dos-guias.md#estrutura) · [Interface](interface-dos-guias.md#o-que-reutilizar) · [Verificações](verificacoes-de-versao.md#barra-compacta-de-progresso-do-witcher-sem-testes-ou-compilação--15-de-dezembro-de-2026).
+
+Conforme pedido, não foram executados testes ou checagem TypeScript, não houve compilação, abertura do aplicativo ou push. Pendente: conferir no aplicativo a altura do painel fechado, a expansão das três linhas, a troca de plataforma/edição, as porcentagens e o foco por teclado.
+
 ## Readaptação de The Witcher 3 ao mapa atual — 15 de dezembro de 2026
 
 O guia recebeu orientações contextuais de mapa nos 12 capítulos após a preparação, usando as cinco regiões já incluídas e os vínculos editoriais existentes. **Antes de começar** explica Iniciar platina nas plataformas cobertas, mapa único por perfil, checklists por plataforma/edição/conta, conexão para terreno/ícones e o retorno dos cartões ao roteiro. Há um acesso direto à aba Mapa interativo.
