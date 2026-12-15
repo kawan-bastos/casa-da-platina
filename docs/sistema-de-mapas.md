@@ -15,6 +15,18 @@ O [procedimento de compilação debug](desenvolvimento.md#compilação-debug-sol
 
 ## Resultado esperado e acesso
 
+### Guia readaptado ao mapa atual · 15 de dezembro de 2026
+
+O commit local `1041f94` aproxima o roteiro das cinco regiões existentes. `CapituloDoWitcher.mapa` contém orientação contextual opcional, exibida junto ao percurso. Os 12 capítulos após a preparação explicam como usar as relações regionais e os prazos, incluindo compras de Gwent, contratos e receitas. O capítulo de preparação continua focado em dificuldade, tutorial e saves, sem atribuir ao tutorial pontos do mapa da campanha.
+
+`marcadoresDoCapituloDoWitcher` reúne os mesmos pontos editoriais já usados pelos passos. Em Pomar Branco usa a classificação existente por camada/título; nas outras regiões usa `guia.capitulo`. O guia apresenta o resultado em **Locais deste capítulo no mapa**, reutilizando `GrupoRecolhivelDoCapitulo`, os ícones da cartografia e os links com ID para a quarta aba. Nenhuma coordenada foi acrescentada ou inferida.
+
+Nos objetivos de Jogo base e expansões, os locais vêm dos passos que citam a conquista e das listas relacionadas, deduplicados por ID. Isso é apoio de localização, não uma lista adicional de requisitos para a conquista. Um ponto pode representar o início de uma atividade ou um acesso na superfície. No checklist, cada vínculo passa a exibir **Ver no mapa · nome do local**, fora do rótulo da caixa.
+
+**Antes de começar** explica busca, categorias, tela cheia, retorno pelo cartão, independência entre mapa/checklists/desbloqueios, terreno e ícones remotos, condições de campanha e limites de cobertura. Também esclarece o início da jornada em todas as plataformas. Foram mantidos os componentes compartilhados de mídia e progresso, os IDs dos passos e o motor otimizado. O mapa permanece único por perfil, e os checklists seguem separados por plataforma/edição/conta.
+
+Sem testes, TypeScript, compilação, aplicativo ou push nesta entrega. Os executáveis anteriores não incluem a revisão. Conferência reservada ao usuário, conforme [Verificações de versão](verificacoes-de-versao.md#readaptação-do-guia-ao-mapa-atual-sem-testes-ou-compilação--15-de-dezembro-de-2026). O autor informou validação em gameplay de The Witcher 3 e Cuphead por volta de 50%, ainda incompleta, sem discriminar edições ou expansões. Essa estimativa não confirma todos os pontos ou estes novos acessos.
+
 Abra a página de **The Witcher 3 → Mapa interativo**, quarta aba depois de **Guia de Platina**. Não existe mais uma entrada de Mapas Interativos na barra lateral nem uma página separada para o mapa incluído. Endereços antigos são encaminhados para a aba do jogo; a origem antiga de retorno aponta para o catálogo, evitando um ciclo de redirecionamento.
 
 Pomar Branco deve mostrar o terreno real: estradas, rios, vegetação e assentamentos, com os ícones reconhecíveis da fonte comunitária. Não reconstruir a região como uma grade, um SVG aproximado ou círculos coloridos. Não inventar coordenadas nem deslocar pontos para evitar sobreposição. A captura de referência enviada pelo usuário orienta a composição; ela não serve para extrair novas posições de marcadores.

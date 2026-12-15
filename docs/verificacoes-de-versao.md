@@ -1,5 +1,19 @@
 # Verificações de versão
 
+## Readaptação do guia ao mapa atual, sem testes ou compilação · 15 de dezembro de 2026
+
+Revisão documental e leitura do código atual, das imagens de referência e dos diffs. O guia de The Witcher 3 foi alinhado às jornadas locais em todas as plataformas, às cinco regiões do mapa, às receitas e cartas com vínculos, aos grupos recolhidos e aos componentes de mídia já compartilhados. A implementação está no commit local `1041f94`.
+
+- **Preparação e roteiro.** Instruções de acesso e retorno ao mapa, explicação do progresso único por perfil e orientações contextuais nos 12 capítulos depois da preparação. Locais de Poder ganhou ações numeradas para planejar o percurso. Gwent de Skellige e limpeza explicam compras, busca regional, contratos e receitas.
+- **Navegação.** Grupo recolhido de locais por capítulo, usando os ícones atuais. Objetivos do Jogo base e das expansões reúnem os pontos dos passos e listas, sem repetir IDs. Links dos itens do checklist mostram os nomes dos locais.
+- **Persistência.** A alteração não modifica os identificadores de capítulos, passos, itens, marcadores ou contas e não grava nem migra progresso. A preparação explica as regras atuais de mapa e checklist. O motor e as coordenadas continuam nos arquivos anteriores.
+
+Por orientação expressa do usuário, **nenhum teste automatizado, ensaio de interface, TypeScript, compilação, abertura do aplicativo ou push foi executado**. Não foi gerado instalador. O debug anteriormente documentado não inclui esta readaptação. A leitura dos diffs é revisão estática, sem confirmação de funcionamento no aplicativo.
+
+O usuário fará a conferência dos acessos por capítulo, dos pontos nos objetivos e dos nomes no checklist, incluindo Pomar Branco, HoS no continente, Skellige, receitas de Kaer Morhen e Toussaint. Também continuam pendentes teclado, retorno ao passo/item, filtros, rede, troca de plataforma/conta e persistência após reinício nesta revisão. Esta lista registra pendências e não autoriza sua execução pelo próximo chat.
+
+**Validação jogada informada pelo autor nesta data.** The Witcher 3 e Cuphead estão em testes e validação por gameplay, ambos por volta de **50%**, ainda sem completar o percurso. Plataforma, edição e cobertura por expansão não foram especificadas. O índice registra essa estimativa separadamente das verificações técnicas antigas e da readaptação atual.
+
 ## Debug com colecionáveis ilustrados e conquistas recolhidas, sem testes · 15 de dezembro de 2026
 
 Após pedido explícito do usuário, Vite compilou **170 módulos em 2,48 s** e Tauri concluiu em **`dev [unoptimized + debuginfo]`, 11,21 s**. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado `com.casadaplatina.ensaio-pomar`, com `--debug --no-bundle --locked --offline`. O executável inclui imagens opcionais das cartas nos colecionáveis, retorno ao texto em caso de falha e conquistas de fim de capítulo recolhidas nos três guias. O Vite manteve o aviso de tamanho do chunk principal.

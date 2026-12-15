@@ -4,9 +4,23 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 
 | Jogo | Plataformas | Situação |
 | --- | --- | --- |
-| [The Witcher 3: Wild Hunt](#the-witcher-3-wild-hunt) | Steam, Xbox e PlayStation | Disponível na v0.11.0. Validação em uma campanha completa pendente. |
+| [The Witcher 3: Wild Hunt](#the-witcher-3-wild-hunt) | Steam, Xbox e PlayStation | Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Campanha de validação ainda incompleta. |
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
-| [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Guia incluído: jogo base e The Delicious Last Course. Campanha completa de validação pendente. |
+| [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Jogo base e DLC incluídos. Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Ainda incompleta. |
+
+## Validação em gameplay informada pelo autor — 15 de dezembro de 2026
+
+**The Witcher 3 e Cuphead estão sendo testados e validados em gameplay pelo autor. Ambos estão por volta de 50% do percurso de validação e ainda não foram completados.** Esta estimativa foi informada pelo usuário nesta data. Não representa porcentagem de conquistas desbloqueadas, cobertura de todos os marcadores ou confirmação de todas as plataformas e DLCs. O usuário não detalhou nesta atualização a plataforma, a edição ou os capítulos já percorridos. As pendências específicas de cada jogo continuam registradas abaixo.
+
+## Readaptação de The Witcher 3 ao mapa atual — 15 de dezembro de 2026
+
+O guia recebeu orientações contextuais de mapa nos 12 capítulos após a preparação, usando as cinco regiões já incluídas e os vínculos editoriais existentes. **Antes de começar** explica Iniciar platina nas plataformas cobertas, mapa único por perfil, checklists por plataforma/edição/conta, conexão para terreno/ícones e o retorno dos cartões ao roteiro. Há um acesso direto à aba Mapa interativo.
+
+Os locais de cada capítulo aparecem em um grupo recolhido com ícones e contagem. Os objetivos do Jogo base e das expansões oferecem os pontos dos passos e listas relacionados, deduplicados por ID. Os links individuais do checklist identificam o local pelo nome. O passo de Locais de Poder foi detalhado para planejar os cinco sinais, e os passos de Gwent de Skellige e limpeza receberam instruções de uso do mapa, estoque, contratos e receitas. Os avisos e os alvos dos passos continuam na ordem anterior.
+
+Commit de implementação `1041f94`. A revisão reutiliza os componentes e dados atuais, incluindo os colecionáveis ilustrados, os grupos fechados, o player nativo e os pontos das receitas. Sem novos marcadores, coordenadas, chaves de progresso ou migrações. A referência de comportamento está em [Sistema de mapas](sistema-de-mapas.md#guia-readaptado-ao-mapa-atual--15-de-dezembro-de-2026), e o alcance da revisão em [Verificações](verificacoes-de-versao.md#readaptação-do-guia-ao-mapa-atual-sem-testes-ou-compilação--15-de-dezembro-de-2026).
+
+Esta readaptação ainda precisa de conferência pelo usuário no aplicativo e no jogo. **Não foram executados testes, checagem TypeScript, compilação, aplicativo ou push nesta entrega.** O debug anterior não contém estas alterações. Continuam pendentes os interiores, outros mundos, a localização do nobre de Vizíma, Einar e Olaf e as demais ressalvas regionais já documentadas. O progresso de gameplay de aproximadamente 50% não valida automaticamente esta revisão.
 
 ## Imagens de colecionáveis e conquistas de capítulo recolhidas — 15 de dezembro de 2026
 
@@ -42,6 +56,8 @@ Sem testes, compilação ou abertura do aplicativo, conforme solicitado. Pendem 
 
 ## Cuphead
 
+**Gameplay em andamento.** Em 15 de dezembro de 2026, o autor informou cerca de **50%** de progresso na validação jogada. O percurso de validação ainda não foi completado; plataforma, edição, DLC e trechos já percorridos não foram especificados nesta atualização.
+
 Escopo: Steam (Windows/macOS, AppID `268910`), Xbox One / Series por retrocompatibilidade e PS4 / PS5 por retrocompatibilidade. Jogo base: 28 conquistas; PlayStation acrescenta a platina (29 troféus). The Delicious Last Course acrescenta 14 objetivos: 42 na Steam/Xbox e 43 no PlayStation. A expansão é necessária para 100% das listas atuais, mas não para a platina. Nintendo Switch fica fora do acompanhamento de conquistas deste guia.
 
 Rota editorial: tutorial e compras iniciais → Ilhas I, II e III no Regular → cassino e dois desfechos → notas A e desafios especiais → todos os chefes base no Expert e uma nota S → Ilha IV, torneio, segredo e desafios do DLC. As fases podem ser repetidas; não há perdível definitivo. Salvamento automático, sem recomendar saves manuais inexistentes.
@@ -60,6 +76,8 @@ Conferido: totais 42/42/43, vínculos e IDs separados por plataforma; ícones St
 Pendências: percorrer a campanha no jogo; ensaiar desbloqueios reais em cada plataforma e a persistência de todas as opções na interface; conferir reprodução dos vídeos com rede disponível e a resolução efetiva das três capturas externas. A rede do ensaio nativo não carregou as artes externas. O guia, os checklists e três esquemas ficam incluídos offline; as artes oficiais são referências remotas, sem redistribuição de arquivos de terceiros. Os títulos oficiais consultados estão em inglês e as condições são explicadas em português.
 
 ## The Witcher 3: Wild Hunt
+
+**Gameplay em andamento.** Em 15 de dezembro de 2026, o autor informou cerca de **50%** de progresso na validação jogada. O percurso de validação ainda não foi completado; plataforma, edição, expansões e trechos já percorridos não foram especificados nesta atualização. A readaptação ao mapa atual está descrita no registro acima e aguarda conferência pelo usuário.
 
 **Receitas e descrições de Toussaint (15 de dezembro de 2026).** Checklist `toussaint-receitas-grao-mestre` com **30 receitas individuais** nos mesmos 14 pontos, fonte JSON compartilhada, vínculos exatos nos dois sentidos e coleção no capítulo `baw-limpeza`. Mantidos os itens agregados por escola e todas as marcações anteriores; novas receitas não são preenchidas por progresso antigo de mapa/conjunto. Há 49 orientações específicas adicionais: 26 missões, 15 caças ao tesouro e oito encontros. Condições de campanha, nomes, posições, exclusões, total 433, Gwent, capas, motor otimizado e CSS preservados. [Relações, fontes, manutenção e ressalvas](receitas-e-descricoes-de-toussaint.md). **Sem testes, TypeScript, compilação, aplicativo ou jogo nesta revisão.** O debug anterior já inclui Toussaint inicial (Vite 166 módulos/2,07 s; Tauri dev/12,82 s, sem testes), mas não esta revisão. Interiores, outros mundos, plantas, colmeias e tocos continuam adiados; mídia do passo 7, eventual checklist das 15 tarefas do camerlengo e conferência pelo usuário permanecem pendentes. As entradas abaixo são históricas.
 
