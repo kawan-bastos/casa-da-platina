@@ -3,6 +3,7 @@ import roteiro from '../conteudo/roteiro-silent-hill-2.json' with { type: 'json'
 import type { Conquista, Etapa, Guia, ListaDeVerificacao, Pacote } from './pacotes';
 
 export const idSteamDoSilentHill = 2124490;
+export const idDaPlatinaDoSilentHill = 'you-made-me-happy';
 export const caminhoDoSilentHill = '#/jogos/steam/2124490';
 export const slugDoSilentHill = 'silent-hill-2--1';
 export const plataformasDoSilentHill = ['Steam', 'Xbox', 'PlayStation'];
@@ -115,7 +116,7 @@ const categoriasPorConquista: Readonly<Record<string, string>> = {
 };
 
 function montarGuia(plataforma: PlataformaDoSilentHill): Guia {
-  const objetivos = catalogo.filter(({ id }) => plataforma === 'playstation' || id !== 'you-made-me-happy');
+  const objetivos = catalogo.filter(({ id }) => plataforma === 'playstation' || id !== idDaPlatinaDoSilentHill);
   const conquistas: Conquista[] = objetivos.map(({ id, titulo, ingles, texto }) => {
     const categoria = categoriasPorConquista[id];
     return {

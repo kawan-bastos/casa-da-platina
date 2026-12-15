@@ -1,5 +1,35 @@
 # Verificações de versão
 
+## Painel de progresso em Cuphead e Silent Hill 2
+
+Os dois guias adotam o painel recolhido do Witcher acima do índice. A abertura padrão foca o título do guia, acima do painel. Os links para seções e objetivos continuam levando aos seus títulos. O resumo usa os desbloqueios Steam e as marcações da plataforma já lidos pelo próprio guia.
+
+Cuphead expande a lista completa em jogo base e The Delicious Last Course. Silent Hill 2 Remake expande apenas a lista completa. No PlayStation, o resumo conta 28 requisitos em Cuphead e 43 em Silent Hill 2. O total da lista inclui a platina e sobe para 43 e 44, respectivamente.
+
+Após solicitação do usuário, o Vite compilou 170 módulos em 2,01 s e o Tauri concluiu no perfil `dev [unoptimized + debuginfo]` em 7,17 s. O executável `src-tauri/target/debug/casa-da-platina.exe` inclui os painéis do commit `6b8a876` e usa o perfil isolado `com.casadaplatina.ensaio-pomar`. O Vite emitiu o aviso de bloco JavaScript acima de 500 kB.
+
+A compilação foi feita sem testes, checagem TypeScript separada ou abertura do aplicativo. A conferência visual, o teclado, a troca de plataforma e os totais em cada guia permanecem pendentes.
+
+## Refinamento visual do progresso do Witcher
+
+A revisão dos três mockups resultou em um resumo compacto com indicador ciano, barra sobre fundo azul escuro e seta própria de expansão. No painel aberto, a contagem principal ganha peso, a lista completa tem sua própria porcentagem e as três faixas usam colunas alinhadas. Em janela estreita, as barras de cada grupo passam para a linha abaixo. O resumo abre pelo controle nativo `details`/`summary` e começa recolhido ao entrar no guia ou trocar de plataforma ou edição.
+
+No PlayStation, a meta principal mede os 52 troféus necessários para a platina. O detalhamento do jogo base conta a platina entre os 53 troféus, de modo que as três linhas correspondam ao total de 79. Os números seguem as listas e os desbloqueios já usados no guia.
+
+Após solicitação do usuário, o Vite compilou 170 módulos em 2,05 s e o Tauri concluiu no perfil `dev [unoptimized + debuginfo]` em 7,59 s. O executável `src-tauri/target/debug/casa-da-platina.exe` inclui o refinamento do commit `14e29ae` e usa o perfil isolado `com.casadaplatina.ensaio-pomar`. O Vite emitiu o aviso de bloco JavaScript acima de 500 kB.
+
+A compilação foi feita sem testes, checagem TypeScript separada ou abertura do aplicativo. Permanecem pendentes a leitura em janela estreita, o foco pelo teclado e a comparação do detalhamento em Steam, Xbox, PS4 e PS5.
+
+## Debug da barra compacta de progresso do Witcher, sem testes · 15 de dezembro de 2026
+
+O topo da aba **Guia de Platina** agora mostra a porcentagem e a barra das conquistas/troféus do jogo base em um painel recolhido. A expansão revela o progresso da lista completa e linhas para o jogo base, Hearts of Stone e Blood and Wine. Os totais e as marcações vêm do guia da plataforma selecionada e do progresso que o aplicativo já acompanha. No PlayStation, a contagem principal usa os 52 troféus do jogo base que concedem a platina; o total completo também contabiliza a platina.
+
+Foi alterada a estrutura compartilhada do guia, sua apresentação em `src/guia-do-piloto.tsx`/`src/guia-do-piloto.css` e os padrões editoriais/de interface. A troca de plataforma ou edição reinicia o painel fechado. Não foram alterados IDs, dados ou migrações de progresso.
+
+Após pedido do usuário, o Vite compilou **170 módulos em 2,49 s** e o Tauri terminou no perfil **`dev [unoptimized + debuginfo]` em 49,13 s**, com `--debug --no-bundle --locked --offline` e `.tmp/pomar-branco/tauri-ensaio.json`. Saída: `src-tauri/target/debug/casa-da-platina.exe`, identidade isolada `com.casadaplatina.ensaio-pomar`. A primeira tentativa Tauri foi bloqueada ao canonicalizar `../dist`; a repetição com acesso ao workspace concluiu. O Vite manteve o aviso de bloco JavaScript acima de 500 kB.
+
+Não foram executados testes ou checagem TypeScript. O aplicativo não foi aberto, não foi gerado instalador e não houve push. Ainda precisa de conferência visual no aplicativo, navegação por teclado e comparação dos totais para Steam, Xbox, PS4 e PS5.
+
 ## Candidata v0.12.0 beta para Windows
 
 Em 15 de dezembro de 2026, o usuário solicitou preparar uma nova nota de release, gerar o setup e fazer commit local. A versão foi atualizada para `0.12.0` em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`.
