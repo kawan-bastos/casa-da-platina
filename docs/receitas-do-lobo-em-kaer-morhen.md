@@ -1,6 +1,8 @@
 # Receitas do Lobo em Kaer Morhen
 
-Continuidade em 15 de dezembro de 2026: após esta revisão, o usuário pediu debug sem testes. Vite preparou 164 módulos em 1,83 s e Tauri concluiu em `dev [unoptimized + debuginfo]` em 7,95 s, sem abertura do aplicativo. O executável existente contém os textos e o checklist descritos aqui; não contém [Toussaint](mapa-de-toussaint.md), acrescentada depois sem testes ou compilação. As declarações de ausência de build abaixo registram a entrega editorial original, anterior a esse pedido.
+O build release da candidata v0.12.0 inclui estas descrições e receitas, além do mapa atual de Toussaint. Nenhum teste ou ensaio visual foi executado; a compilação não confirma a experiência no aplicativo. O registro está em [Verificações de versão](verificacoes-de-versao.md#candidata-v0120-beta-para-windows). As notas abaixo preservam o histórico de cada revisão.
+
+Continuidade em 15 de dezembro de 2026: após esta revisão, o usuário pediu debug sem testes. Vite preparou 164 módulos em 1,83 s e Tauri concluiu em `dev [unoptimized + debuginfo]` em 7,95 s, sem abertura do aplicativo. Naquela continuidade, o executável debug continha os textos e o checklist descritos aqui, mas ainda não [Toussaint](mapa-de-toussaint.md), acrescentada depois. As declarações de ausência de build abaixo registram as entregas editoriais originais, anteriores à candidata atual.
 
 Revisão de 15 de dezembro de 2026, **sem testes e sem compilação**, por pedido do usuário. Complementa [Mapa de Kaer Morhen](mapa-de-kaer-morhen.md), o [sistema de mapas](sistema-de-mapas.md) e o [padrão editorial](padrao-dos-guias.md). A região mantém **64 marcadores**, dos quais nove representam os diagramas desta entrega. Não foram acrescentados interiores, plantas, colmeias, tocos ou coordenadas.
 

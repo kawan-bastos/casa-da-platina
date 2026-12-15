@@ -26,7 +26,7 @@ type ContextoDoMapa = {
   informacaoDoMapa?: ReactNode;
   informacaoDaRegiao?: (regiao: RegiaoDeMapa) => ReactNode;
   opcoesDaRegiao?: (regiao: RegiaoDeMapa) => ReactNode;
-  filtrarMarcador?: (marcador: MarcadorDeMapa) => boolean;
+  filtrarMarcador?: (marcador: Pick<MarcadorDeMapa, 'identificador'>) => boolean;
   conclusaoIndividual?: boolean;
   marcadorInicial?: string;
   etapaAtual?: string | null;

@@ -17,28 +17,28 @@ A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Ex
 
 </details>
 
-## O que dá para fazer na beta v0.11.0
+## O que chega na beta v0.12.0
 
-A **v0.11.0** é a primeira beta oficial da Casa da Platina para Windows. **The Witcher 3** é o único jogo com guia completo nesta beta. Em **Guias de Platina**, abra **Ver jogo**, entre em **Guia de Platina** e escolha Steam, Xbox ou PlayStation. Cada capítulo mostra onde ir, o que fazer, quando salvar e como conferir o resultado. O roteiro cobre o jogo base, **Hearts of Stone** e **Blood and Wine**.
+A candidata local **v0.12.0** amplia a Casa da Platina para três jogos com guia: **The Witcher 3: Wild Hunt**, **Cuphead** (jogo base e DLC) e **Silent Hill 2 Remake**. Os guias seguem Steam, Xbox e PlayStation conforme a cobertura indicada na ficha. O roteiro mostra avisos, passos, checklists e referências para confirmar cada objetivo. O Witcher inclui o jogo base, **Hearts of Stone** e **Blood and Wine**.
 
-- **Encontrar o guia.** Abra The Witcher 3 pelo destaque no **Início** ou por **Guias de Platina**. Com o catálogo online disponível, você pode procurar outros jogos por título ou plataforma e conferir se há um guia na ficha.
-- **Planejar a platina.** Veja a dificuldade, o tempo estimado e os avisos de objetivos perdíveis. No PlayStation, os troféus do jogo base dão a platina. As duas expansões completam os 100%.
-- **Acompanhar conquistas da Steam.** **The Witcher 3** é o primeiro jogo com rastreamento local. Escolha **Iniciar platina** na página do jogo para acompanhar em **Conquistas** e **Meu progresso** o que a Steam já registrou no computador.
-- **Retomar seu roteiro.** Marque checklists e salve a etapa atual. No Xbox e no PlayStation, marque também as conquistas ou os troféus no próprio guia. O progresso fica no computador e cada lista tem suas próprias marcações. Em **Configurações → Backup e recuperação**, você pode exportar e restaurar uma cópia.
-- **Ajustar o aplicativo.** Em **Geral**, escolha a página de abertura e decida se quer guardar o tamanho da janela e os filtros. Em **Desempenho**, ajuste os efeitos visuais, a rolagem automática do Catálogo e a qualidade das capas.
-- **Escolher quando atualizar.** Quando o serviço de atualizações estiver disponível, o sino avisa se há uma nova versão. Em **Configurações → Atualizações**, você pode verificar novamente e escolher quando baixar, instalar e reabrir o aplicativo.
+- **Explorar o mapa do Witcher.** Abra a aba **Mapa interativo** na ficha para buscar e filtrar pontos de Pomar Branco, Velen e Novigrad, Skellige, Kaer Morhen e Toussaint. Os capítulos, objetivos e checklists do guia levam aos locais relacionados. A arte de terreno e os ícones são carregados pela internet; o progresso dos pontos fica no computador.
+- **Seguir os guias.** Os três jogos compartilham cartões de conquista, colecionáveis e links para os objetivos relacionados. Passos podem incluir capturas ampliáveis, esquemas e vídeos incorporados a partir do trecho relevante. No Witcher, os itens de Gwent também podem exibir as imagens das cartas.
+- **Acompanhar a platina.** **Iniciar platina** e **Desistir da platina** estão disponíveis nas fichas cobertas. O progresso de etapas, checklists e jornadas fica no computador, separado por jogo e plataforma. Para os jogos Steam cobertos, o aplicativo também lê os desbloqueios que o cliente Steam gravou localmente.
+- **Retomar e ajustar.** Marque conquistas e checklists, salve a etapa atual e use **Configurações → Backup e recuperação** para exportar ou restaurar uma cópia. As preferências gerais e de desempenho continuam disponíveis.
+
+Os roteiros de The Witcher 3 e Cuphead ainda estão em validação de gameplay, informada em cerca de 50%. A readaptação visual recente de The Witcher e Silent Hill também aguarda conferência no aplicativo. Veja as pendências no [índice dos guias](docs/indice-dos-guias.md).
 
 ## Disponibilidade
 
-O instalador da **v0.11.0** foi gerado para teste local e a beta aguarda publicação. Quando sair, abra **Releases**, escolha **v0.11.0** e baixe `Casa da Platina_0.11.0_x64-setup.exe` em **Assets**. Em uma instalação nova, escolha **Instalar**. Se você já usa uma versão anterior, escolha **Atualizar para a versão 0.11.0** para manter seu progresso e suas preferências. [Releases no GitHub](https://github.com/kawan-bastos/casa-da-platina/releases)
+A versão publicada mais recente ainda é a **v0.11.0**. O instalador da candidata **v0.12.0** foi gerado localmente em `src-tauri/target/release/bundle/nsis` e esta nova beta ainda não foi publicada no GitHub. Quando for publicada, baixe o instalador Windows x64 nos arquivos da [release](https://github.com/kawan-bastos/casa-da-platina/releases), escolha **Instalar** ou atualize a versão anterior para preservar seu progresso e suas preferências.
 
-A publicação depende da validação do catálogo online, dos recursos online da Steam e do serviço de atualizações. As opções de Aparência e Acessibilidade e as abas de Mapas Interativos e Comunidade seguem em preparação. [Verificação da beta para Windows](docs/verificacoes-de-versao.md#beta-oficial-para-windows)
+O catálogo IGDB, os recursos online da Steam e o canal público de atualização ainda dependem de configuração de produção. Mapas e mídias de terceiros podem exigir conexão. [Notas da v0.12.0](docs/notas-beta-v0.12.0.md) · [Verificações para Windows](docs/verificacoes-de-versao.md#candidata-v0120-beta-para-windows)
 
 ## Como contribuir
 
 Encontrou um erro, quer revisar um guia ou tem uma sugestão? Abra uma issue. Se quiser trabalhar no código, use o [guia de desenvolvimento](docs/desenvolvimento.md#como-contribuir). Para sugerir guias ou mapas, inclua a edição, a plataforma e as fontes do conteúdo.
 
-[Verificação da v0.11.0](docs/verificacoes-de-versao.md#verificação-da-v0110) · [Conteúdo de terceiros](docs/conteudo-de-terceiros.md)
+[Notas da v0.12.0](docs/notas-beta-v0.12.0.md) · [Conteúdo de terceiros](docs/conteudo-de-terceiros.md)
 
 ## Sobre o projeto
 

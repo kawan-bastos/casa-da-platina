@@ -2,13 +2,13 @@
 
 - [Preparar o ambiente](#pré-requisitos), [executar o aplicativo](#executar-em-desenvolvimento) e [gerar o instalador](#compilar-para-produção)
 - [Executar os testes](#executar-os-testes) e consultar [verificações das versões anteriores](verificacoes-de-versao.md)
-- [Progresso e recuperação](#progresso-e-recuperação), [integração Steam](#integração-steam-experimental) e [pacotes de conteúdo](#pacotes-de-conteúdo-para-contribuições-e-testes)
+- [Progresso e recuperação](#progresso-e-recuperação), [rastreamento local da Steam](#rastreamento-local-da-steam) e [pacotes de conteúdo](#pacotes-de-conteúdo-para-contribuições-e-testes)
 - [Índice dos guias](indice-dos-guias.md) e [padrão editorial](padrao-dos-guias.md)
 - [Sistema de mapas e decisões para continuidade](sistema-de-mapas.md), [Pomar Branco](mapa-de-pomar-branco.md) e [compilação debug](#compilação-debug-solicitada-pelo-usuário)
 
 ## Orientação atual para os próximos chats
 
-Em 13 de dezembro de 2026, o usuário definiu que os testes ficam com ele: não executar suítes, ensaios manuais ou abrir o aplicativo para validar alterações. Compilar somente quando ele solicitar e usar **debug**, sem testes e sem instalador. Não substituir por release. As seções de testes e produção abaixo continuam como documentação técnica, não como autorização para executá-las nesta continuidade. Registrar com precisão se uma mudança foi apenas editada ou compilada, sem atribuir a ela os resultados de testes antigos.
+Em 13 de dezembro de 2026, o usuário definiu que os testes ficam com ele: não executar suítes, ensaios manuais ou abrir o aplicativo para validar alterações. Em 15 de dezembro, solicitou preparar as notas da v0.12.0, gerar o setup e fazer commit local. Esse pedido autorizou o build release/NSIS desta candidata; não executamos testes nem abrimos o aplicativo. Ele não autoriza publicar no GitHub nem torna builds release futuros automáticos. Depois desta entrega, compilar somente quando solicitado e registrar com precisão se a mudança foi apenas editada ou compilada.
 
 ## Pré-requisitos
 
@@ -112,7 +112,7 @@ cargo test --manifest-path src-tauri/Cargo.toml --locked
 node --test .\testes\*.test.mjs
 ```
 
-Com as dependências Rust já no cache, você pode acrescentar `--offline` ao comando de testes. [Teste manual de mapas](#testar-um-mapa-na-janela-do-windows) · [Teste manual do Modo Platina](#testar-um-guia-na-janela-do-windows) · [Teste manual da Steam](#testar-a-integração-na-janela-do-windows)
+Com as dependências Rust já no cache, você pode acrescentar `--offline` ao comando de testes. [Teste manual de mapas](#testar-um-mapa-na-janela-do-windows) · [Teste manual do Modo Platina](#testar-um-guia-na-janela-do-windows) · [Teste manual da Steam](verificacoes-de-versao.md#testar-com-uma-sessão-steam)
 
 ## Compilar para produção
 
@@ -142,7 +142,7 @@ Configure as origens públicas HTTPS a seguir no processo de compilação. Use a
 
 **Iniciar platina** usa o esquema e os desbloqueios que o cliente Steam gravou no computador para o AppID 292030. A tela de **Integração Steam** usa o serviço online para vincular um perfil, importar a biblioteca e sincronizar conquistas do perfil. As definições da aba **Conquistas** tentam primeiro o esquema local, depois o serviço online e por fim a lista incluída para The Witcher 3. O histórico de versões consulta pelo serviço o feed público da Steam e tem notas incluídas para quando ele estiver indisponível. [Rotas do proxy Steam](../proxy-steam/README.md#contrato-http)
 
-Use o [procedimento de assinatura](verificacoes-de-versao.md#preparar-a-distribuição-windows) para configurar a chave pública e uma URL HTTPS estável para o manifesto da beta. A rota `releases/latest` do GitHub aponta para uma release estável. Se a beta for publicada como *pre-release*, aponte o atualizador para um manifesto próprio da beta. Injete a chave privada e a senha somente na etapa de assinatura. Mantenha a versão do pacote em `0.11.0` e use essa mesma versão no manifesto. [Releases do GitHub](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
+Use o [procedimento de assinatura](verificacoes-de-versao.md#preparar-a-distribuição-windows) para configurar a chave pública e uma URL HTTPS estável para o manifesto da beta. A rota `releases/latest` do GitHub aponta para uma release estável. Se a beta for publicada como *pre-release*, aponte o atualizador para um manifesto próprio da beta. Injete a chave privada e a senha somente na etapa de assinatura. Mantenha a mesma versão em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, `src-tauri/tauri.conf.json` e no manifesto. A candidata preparada em 15 de dezembro de 2026 usa a versão `0.12.0`. [Releases do GitHub](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
 
 Com as duas origens no ambiente e a configuração do atualizador pronta, execute `pnpm.cmd tauri build --config CAMINHO_DA_CONFIGURACAO -- --locked`. Antes de publicar, abra o instalador assinado em um Windows de teste e confirme as imagens reais da IGDB, os recursos Steam online com um perfil autorizado, o rastreamento com um cache Steam real e a instalação após download pelo canal de atualização. [Resultados da beta](verificacoes-de-versao.md#beta-oficial-para-windows)
 

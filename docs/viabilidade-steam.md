@@ -2,7 +2,7 @@
 
 Consulta à documentação oficial da Valve e sondagem do host público em 30 de novembro de 2026. A integração é tecnicamente plausível com uma chave mantida pelo operador do proxy. O acesso autenticado à biblioteca e às conquistas ainda precisa de validação. Até lá, a integração deve ser tratada como experimental.
 
-O estudo registra o estado anterior à implementação. Os resultados dos testes simulados e do build de lançamento estão na [verificação da v0.4.0](../README.md#verificação-da-v040).
+O estudo registra o estado anterior à implementação. Os resultados dos testes simulados e do build de lançamento estão na [verificação da v0.4.0](verificacoes-de-versao.md#verificação-da-v040).
 
 ## Ponto de partida
 

@@ -232,7 +232,7 @@ Em uma amostra adicional com o processo de The Witcher 3 aberto (DirectX 12), a 
 
 ### Pendências para distribuição
 
-O Catálogo e as conquistas passaram na validação autenticada local. A entrega local usa a versão `0.7.0` nos arquivos de compilação. Para distribuir o instalador, ainda faltam as duas origens HTTPS que o executável do jogador usará e a verificação em um perfil limpo ligado a esses serviços. O [roadmap](roadmap.md#distribuição-da-v070) acompanha essa etapa.
+O Catálogo e as conquistas passaram na validação autenticada local. A entrega local usa a versão `0.7.0` nos arquivos de compilação. Para distribuir o instalador, ainda faltam as duas origens HTTPS que o executável do jogador usará e a verificação em um perfil limpo ligado a esses serviços. O [roadmap](roadmap.md#distribuição-no-windows) acompanha essa etapa.
 
 ### Validação com dados reais
 

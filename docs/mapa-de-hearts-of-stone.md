@@ -4,7 +4,7 @@ Implementação de 14 de dezembro de 2026. Leia também [Sistema de mapas](siste
 
 O acesso continua em **The Witcher 3 → Mapa interativo → Velen e Novigrad**. Hearts of Stone amplia esse continente, sem criar outra região, outra aba ou mapa por plataforma. Os dados chegam com o aplicativo e não exigem importação. Terreno e ícones continuam exigindo internet. A composição compacta, capas, Centralizar, tela cheia, categorias arrastáveis, busca com ícones e ausência de seletor de spoilers/plataformas permanecem.
 
-Correção posterior de navegação: [Desempenho dos mapas](desempenho-dos-mapas.md) registra os gargalos encontrados e a atualização incremental com recorte visual. Os 700 pontos, o terreno, os contadores e o progresso não foram alterados. A correção de desempenho ainda não recebeu compilação ou testes.
+Correção posterior de navegação: [Desempenho dos mapas](desempenho-dos-mapas.md) registra os gargalos encontrados e a atualização incremental com recorte visual. Os 700 pontos, o terreno, os contadores e o progresso não foram alterados. O build da candidata v0.12.0 inclui essa correção, sem testes ou medição de desempenho. A conferência visual ainda está pendente. [Registro do build](verificacoes-de-versao.md#candidata-v0120-beta-para-windows).
 
 ## Conteúdo desta entrega
 
@@ -121,7 +121,7 @@ Na entrega inicial de Hearts of Stone não foram executados testes ou compilaç�
 
 Depois, a separação dos contadores e o filtro de expansão também receberam debug solicitado: Vite concluiu e Tauri terminou em `dev [unoptimized + debuginfo]`, em 8,91 s, sem testes ou abertura da janela. O executável existente contém esses ajustes ainda na apresentação com checkboxes.
 
-**Os botões de alternância e o novo comportamento de Todos não receberam testes, TypeScript, build Vite, Cargo, compilação, instalador ou abertura do aplicativo.** O executável existente não contém esta apresentação. Nenhum push ou publicação foi feito. Não usar builds anteriores como validação visual das alterações atuais.
+**Na revisão dos botões de alternância e do novo comportamento de Todos não foram executados testes, TypeScript, build Vite, Cargo, compilação, instalador ou abertura do aplicativo.** A candidata v0.12.0 compilou posteriormente essa apresentação, sem executar testes ou conferir a janela. Nenhum push ou publicação foi feito. O registro atual está em [Verificações de versão](verificacoes-de-versao.md#candidata-v0120-beta-para-windows).
 
 Para a futura conferência do usuário, depois de uma compilação debug solicitada: abrir a região e conferir os dois contadores, com denominadores 599/101; desativar Mostrar Hearts of Stone e conferir que Vaca, os jogadores e os acampamentos da expansão saem da busca e do terreno sem mudar os contadores; ativar novamente para exibi-los. Combinar com categorias e Ocultar concluídos, conferir o estado vazio e abrir um link de HoS do guia após ocultar a expansão. Pomar Branco deve conservar 58 pontos e não mostrar o botão de HoS. Comparar os ícones da busca e do terreno; conferir alinhamento em diferentes níveis e nas bordas norte/leste; usar tela cheia; marcar um ponto de cada grupo, conferir que somente seu contador muda, recarregar e desfazer as marcações usadas no ensaio. Checklist e conquistas devem permanecer independentes. Repetir em outro perfil somente se desejar conferir o isolamento. Esses passos são para o usuário; não autorizam testes ou recompilação por iniciativa do próximo chat.
 
@@ -131,4 +131,4 @@ Commits locais da implementação: `4c2ef9d` amplia a cartografia e registra os 
 
 O ajuste posterior `7d8928c` separa os contadores e acrescenta Mostrar Hearts of Stone, sem mudar dados, terreno ou persistência. Recebeu depois a compilação debug solicitada, sem testes. Para a próxima conferência do usuário, incluir os botões por teclado e três estados de Todos (todas ativas → nenhuma; nenhuma → todas; seleção parcial → todas), nas duas regiões, com o filtro de expansão ativo e inativo. Não executar esse roteiro por iniciativa própria.
 
-O commit `2cd0e98` transforma as duas opções em botões e implementa a alternância de Todos. Essa alteração ainda não foi compilada nem testada.
+O commit `2cd0e98` transforma as duas opções em botões e implementa a alternância de Todos. Na revisão original essa alteração não foi compilada nem testada; a compilação da candidata v0.12.0 veio depois e não substitui a conferência do usuário.

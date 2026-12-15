@@ -5,7 +5,8 @@ import { ConsultaExterna } from './consulta-externa';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, GrupoRecolhivelDoCapitulo, ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia,
+  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, GrupoRecolhivelDoCapitulo, ObjetivosDoGuia, PassoDoGuia,
+  ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia,
   SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
@@ -313,6 +314,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     <EstruturaDoGuia idTitulo={tituloDoGuia}
       plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-witcher" opcoes={opcoesDePlataforma}
         selecionada={plataforma} aoEscolher={(valor) => aoEscolher(valor, edicao)} />}
+      progresso={salvo && <ProgressoDaPlatinaNoGuia key={`${plataforma}-${edicao}`}
+        conquistas={guia.conquistas} concluidas={concluidas} idDaPlatina={conquistaDaPlatina} />}
       indice={<IndiceDoGuiaDoWitcher parteAtiva={parteExibida} origem={origem} />}>
           {trofeus && <label className="campo edicao-do-guia-publicado">
             Edição PlayStation
@@ -524,17 +527,20 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                     const etapa = etapasDoRoteiro.find((entrada) => entrada.conquistas.includes(conquista.identificador));
                     const pontosDosPassos = Object.entries(capitulos).flatMap(([capitulo, conteudo]) =>
                       conteudo.passos.flatMap((passo, indice) => passo.conquista === conquista.identificador
-                        ? marcadoresDoPassoDoWitcher(indice + 1, capitulo) : []));
-                    const pontosDasListas = conquista.listas.flatMap(marcadoresDaListaDoWitcher);
-                    const pontos = [...new Map([...pontosDosPassos, ...pontosDasListas]
-                      .map((ponto) => [ponto.identificador, ponto])).values()];
+                        ? marcadoresDoPassoDoWitcher(indice + 1, capitulo).map(({ identificador, titulo }) => ({ identificador, titulo })) : []));
+                    const pontosDasListas = conquista.listas.flatMap((lista) => marcadoresDaListaDoWitcher(lista)
+                      .map(({ identificador, titulo }) => ({ identificador, titulo })));
+                    const pontos = new Map<string, { identificador: string; titulo: string }>();
+                    for (const ponto of [...pontosDosPassos, ...pontosDasListas]) {
+                      pontos.set(ponto.identificador, { identificador: ponto.identificador, titulo: ponto.titulo });
+                    }
                     return <>
                       {detalhe && <p className="detalhe-com-spoiler">{detalhe}</p>}
                       {etapa && <LinkDoGuia parte="roteiro" alvo={`guia-etapa-${etapa.identificador}`} origem={origem}>
                         Ver no roteiro: {etapa.titulo}
                       </LinkDoGuia>}
                       {vinculos(conquista.listas, 'lista')}
-                      {locaisNoMapa(pontos, 'Locais relacionados a este objetivo no mapa')}
+                      {locaisNoMapa([...pontos.values()], 'Locais relacionados a este objetivo no mapa')}
                     </>;
                   }} />
               </SecaoDoGuia>

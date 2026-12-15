@@ -4,10 +4,10 @@ import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
   AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, focarAoReabrirGuia, focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, ObjetivosDoGuia,
-  PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
+  PassoDoGuia, ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { capitulosDoCuphead, dlcDoCuphead, edicoesDoCuphead, fontesDoCuphead, guiasDoCuphead,
-  idSteamDoCuphead, jogoDoCuphead, podeOcultarConquistaDoCuphead, type PlataformaDoCuphead } from './guia-do-cuphead';
+  idDaPlatinaDoCuphead, idSteamDoCuphead, jogoDoCuphead, podeOcultarConquistaDoCuphead, type PlataformaDoCuphead } from './guia-do-cuphead';
 import type { ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { Conquista } from './pacotes';
@@ -31,6 +31,7 @@ const opcoes = [
   { valor: 'playstation', rotulo: 'PlayStation', simbolo: 'playstation' },
 ] as const;
 const idDaSecao = (parte: ParteDoGuia) => `cuphead-${parte}`;
+const tituloDoGuia = 'titulo-guia-cuphead';
 const descricoesDasImagens: Record<string, string> = {
   'fundamentos.svg': 'Esquema: pular, pressionar pular de novo no objeto rosa para parry, encher cartas e escolher EX ou super.',
   'notas.svg': 'Esquema: Regular permite A; Expert permite S; P vale para Run & Gun sem matar. Notas e vitórias Expert têm registros separados.',
@@ -71,7 +72,7 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
   const capitulo = capitulosDoCuphead.find(({ id }) => id === (etapaPedida ?? progresso?.etapa_atual)) ?? capitulosDoCuphead[0];
   const etapa = guia.etapas.find(({ identificador }) => identificador === capitulo.id)!;
   const idDoCapitulo = `guia-etapa-${capitulo.id}`;
-  const foco = alvo ?? (secao.parte === 'roteiro' ? idDoCapitulo : idDaSecao(secao.parte));
+  const foco = alvo ?? (secao.parte === 'roteiro' ? idDoCapitulo : parte ? idDaSecao(secao.parte) : tituloDoGuia);
   const marcadas = new Set([...progresso?.conquistas_concluidas ?? [], ...desbloqueios]);
   useEffect(() => {
     if (document.activeElement?.closest('.plataformas-guia-publicado')) return;
@@ -87,8 +88,10 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
   const iconeDaMeta = (meta: Conquista) => <IconeDaConquista arquivo={icones.get(meta.identificador) ?? null} idAplicativo={idSteamDoCuphead} />;
   const indice = capitulosDoCuphead.indexOf(capitulo);
   const listasDoCapitulo = guia.listas.filter(({ identificador }) => etapa.listas.includes(identificador));
-  return <EstruturaDoGuia idTitulo="titulo-guia-cuphead"
+  return <EstruturaDoGuia idTitulo={tituloDoGuia}
     plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-cuphead" opcoes={opcoes} selecionada={plataforma} aoEscolher={aoEscolher} />}
+    progresso={progresso && <ProgressoDaPlatinaNoGuia key={plataforma}
+      conquistas={guia.conquistas} concluidas={marcadas} idDaPlatina={idDaPlatinaDoCuphead} />}
     indice={<IndiceDoGuia idTitulo="indice-guia-cuphead" entradas={secoes.map((s) => ({ titulo: s.titulo,
       destino: caminho(s.parte), alvo: idDaSecao(s.parte), ativa: s === secao }))} />}>
     {avisoDaEscolha && <p role="alert">Não foi possível guardar a plataforma escolhida.</p>}
@@ -192,7 +195,7 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
         <p>A campanha completa e os desbloqueios reais em cada console ainda precisam de conferência em jogo. Os pontos individuais das moedas devem ser cruzados com a demonstração visual se houver dúvida de posição. Confira o índice dos guias no repositório para o alcance da validação desta edição.</p>
       </>}
     </SecaoDaEstruturaDoGuia>
-    <footer className="rodape-guia-publicado"><p role="status">Meu progresso · {marcadas.size} de {guia.conquistas.length} {plataforma === 'playstation' ? 'troféus' : 'conquistas'}</p>
+    <footer className="rodape-guia-publicado">
       {plataforma === 'steam' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />}
       <a className="ligacao-inicio" href={caminho('checklist')} onClick={(e) => focarAoReabrirGuia(e, idDaSecao('checklist'))}>Abrir checklist</a>
     </footer>

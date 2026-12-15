@@ -5,11 +5,11 @@ import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
   AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, focarAoReabrirGuia, focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, ObjetivosDoGuia, PassoDoGuia,
-  SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
+  ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import {
   capitulosDoSilentHill, capturasDoSilentHill, edicoesDoSilentHill, fontesDoSilentHill, guiasDoSilentHill,
-  idSteamDoSilentHill, jogoDoSilentHill, podeOcultarConquistaDoSilentHill, type PlataformaDoSilentHill,
+  idDaPlatinaDoSilentHill, idSteamDoSilentHill, jogoDoSilentHill, podeOcultarConquistaDoSilentHill, type PlataformaDoSilentHill,
 } from './guia-do-silent-hill';
 import type { ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
@@ -33,6 +33,7 @@ const opcoes = [
   { valor: 'playstation', rotulo: 'PlayStation', simbolo: 'playstation' },
 ] as const;
 const idDaSecao = (parte: ParteDoGuia) => `silent-hill-${parte}`;
+const tituloDoGuia = 'titulo-guia-silent-hill';
 const eObjetivoParalelo = (id: string) => id === 'combate' || id === 'armas';
 const roteiroPrincipal = capitulosDoSilentHill.filter(({ id }) => !eObjetivoParalelo(id));
 const objetivosParalelos = capitulosDoSilentHill.filter(({ id }) => eObjetivoParalelo(id));
@@ -104,7 +105,10 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
   const indiceDoCapitulo = roteiroPrincipal.indexOf(capitulo);
   const retomando = destino?.secao === 'roteiro' && !etapaSolicitada && estado.estado === 'carregando';
   const idDoCapitulo = `guia-etapa-${capitulo.id}`;
-  const foco = alvo ?? (secao.parte === 'roteiro' && (etapaSolicitada || destino?.secao === 'roteiro') ? idDoCapitulo : idDaSecao(secao.parte));
+  const entradaDoGuia = !parte && secao.parte === 'preparacao';
+  const focoDaSecao = secao.parte === 'roteiro' && (etapaSolicitada || destino?.secao === 'roteiro')
+    ? idDoCapitulo : idDaSecao(secao.parte);
+  const foco = alvo ?? (entradaDoGuia ? tituloDoGuia : focoDaSecao);
   const marcadas = new Set([...progresso?.conquistas_concluidas ?? [], ...desbloqueios]);
 
   useEffect(() => {
@@ -141,9 +145,11 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
   const idsDeColeta = new Set(listasDeColeta.map(({ identificador }) => identificador));
   const segundosDoVideo = capitulo.segundos;
 
-  return <EstruturaDoGuia idTitulo="titulo-guia-silent-hill"
+  return <EstruturaDoGuia idTitulo={tituloDoGuia}
     plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-silent-hill" opcoes={opcoes}
       selecionada={plataforma} aoEscolher={aoEscolher} />}
+    progresso={progresso && <ProgressoDaPlatinaNoGuia key={plataforma}
+      conquistas={guia.conquistas} concluidas={marcadas} idDaPlatina={idDaPlatinaDoSilentHill} />}
     indice={<IndiceDoGuia idTitulo="indice-guia-silent-hill" entradas={secoes.map((item) => ({
       titulo: item.titulo, destino: caminho(item.parte), alvo: idDaSecao(item.parte), ativa: item === secao,
     }))} />}>
@@ -299,7 +305,6 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
       </>}
     </SecaoDaEstruturaDoGuia>
     <footer className="rodape-guia-publicado">
-      <p role="status">Meu progresso · {marcadas.size} de {guia.conquistas.length} {plataforma === 'playstation' ? 'troféus' : 'conquistas'}</p>
       {plataforma === 'steam' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />}
       <a className="ligacao-inicio" href={caminho('checklist')} onClick={(evento) => focarAoReabrirGuia(evento, idDaSecao('checklist'))}>Abrir checklist</a>
     </footer>
