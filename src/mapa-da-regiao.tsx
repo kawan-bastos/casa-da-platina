@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { circleMarker, control, CRS, divIcon, icon, imageOverlay, latLngBounds, layerGroup, map as criarMapa, marker, point, tileLayer, TileLayer } from 'leaflet';
-import type { CircleMarker, Coords, ImageOverlay, LatLngBounds, LayerGroup, Map as MapaLeaflet, Marker } from 'leaflet';
+import type { CircleMarker, Coords, Icon, ImageOverlay, LatLngBounds, LayerGroup, Map as MapaLeaflet, Marker } from 'leaflet';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import { lerImagemDeMapa, type RegiaoDeMapa } from './pacotes';
 import type { CartografiaDoMapa } from './cartografia-do-witcher';
@@ -23,7 +23,17 @@ type InstanciaDeMapa = {
   mapa: MapaLeaflet;
   limites: LatLngBounds;
   camada: LayerGroup;
-  pontos: Map<string, { tipo: 'circulo'; ponto: CircleMarker } | { tipo: 'icone'; ponto: Marker }>;
+  pontos: Map<string, PontoDoMapa>;
+  icones: Map<string, Icon>;
+  iconesIndisponiveis: Set<string>;
+  tentativa: number;
+};
+
+type PontoDoMapa = ({ tipo: 'circulo'; ponto: CircleMarker } | { tipo: 'icone'; ponto: Marker }) & {
+  titulo: string;
+  concluido: boolean;
+  cor?: string;
+  selecionado: boolean;
 };
 
 const margem = { padding: [12, 12] as [number, number], animate: false };
@@ -48,13 +58,16 @@ class CamadaComFormatosMistos extends TileLayer {
   }
 }
 
-export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar, imagemIncluida, cartografia }: Propriedades) {
+export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar, imagemIncluida, cartografia }: Propriedades) {
   const area = useRef<HTMLDivElement>(null);
   const instancia = useRef<InstanciaDeMapa | null>(null);
   const [tentativa, definirTentativa] = useState(0);
   const [imagem, definirImagem] = useState<'carregando' | 'pronta' | 'erro'>('carregando');
   const [falhasDosIcones, definirFalhasDosIcones] = useState(0);
+  const selecionar = useRef(aoSelecionar);
   const { altura, largura, identificador, titulo } = regiao;
+
+  useEffect(() => { selecionar.current = aoSelecionar; }, [aoSelecionar]);
 
   useEffect(() => {
     const elemento = area.current;
@@ -73,6 +86,7 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       zoomSnap: 0.25,
       zoomDelta: 0.5,
       zoomAnimation: false,
+      fadeAnimation: !cartografia,
       maxBounds: cartografia ? limites : limites.pad(0.15),
       maxBoundsViscosity: 1,
       trackResize: false,
@@ -88,7 +102,7 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       .addAttribution('© CD PROJEKT RED · <a href="https://github.com/witcher3map/witcher3map" target="_blank" rel="noopener noreferrer">Witcher 3 Map</a>')
       .addTo(mapaLocal);
     const camada = layerGroup().addTo(mapaLocal);
-    instancia.current = { mapa: mapaLocal, limites, camada, pontos: new Map() };
+    instancia.current = { mapa: mapaLocal, limites, camada, pontos: new Map(), icones: new Map(), iconesIndisponiveis: new Set(), tentativa: 0 };
 
     const observarTamanho = new ResizeObserver(() => {
       const enquadrado = mapaLocal.getZoom() <= mapaLocal.getBoundsZoom(limites, false, point(24, 24));
@@ -124,7 +138,7 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
         tms: cartografia.projecao !== 'plana' && cartografia.numeracao !== 'xyz', noWrap: true, bounds: motor.limites,
         minNativeZoom: cartografia.zoomMinimo, maxNativeZoom: cartografia.zoomMaximo,
         minZoom: cartografia.zoomMinimo - 2, maxZoom: motor.mapa.getMaxZoom(),
-        keepBuffer: 1, updateWhenIdle: true,
+        keepBuffer: 1, updateWhenIdle: true, updateWhenZooming: false,
       }).on('loading', () => { falhas = 0; definirImagem('carregando'); })
         .on('tileerror', () => { falhas++; definirImagem('erro'); })
         .on('load', () => definirImagem(falhas ? 'erro' : 'pronta'))
@@ -160,69 +174,134 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
   useEffect(() => {
     const motor = instancia.current;
     if (!motor) return;
-    motor.camada.clearLayers();
-    motor.pontos.clear();
-    definirFalhasDosIcones(0);
-    let vigente = true;
-    for (const marcador of marcadores) {
-      const rotulo = document.createElement('span');
-      rotulo.textContent = marcador.titulo;
-      const coordenada = cartografia?.coordenadas.get(marcador.identificador);
-      const arte = cartografia?.icones.get(marcador.identificador);
-      if (coordenada && arte) {
-        const ponto = marker([coordenada[0], coordenada[1]], {
-          icon: icon({ iconUrl: arte.endereco, iconSize: [arte.largura, arte.altura],
-            iconAnchor: [arte.largura / 2, arte.altura / 2], className: 'icone-local-do-mapa' }),
-          title: marcador.titulo, alt: marcador.titulo, keyboard: true, autoPanOnFocus: true,
-          riseOnHover: true, opacity: marcador.concluido ? 0.45 : 1,
-        }).bindTooltip(rotulo).on('click', () => aoSelecionar(marcador.identificador));
-        // O Leaflet dispara add de forma síncrona; a variável precisa existir antes de adicionar o ícone.
-        ponto.on('add', () => {
-          ponto.getElement()?.addEventListener('error', () => {
-            if (!vigente) return;
-            definirFalhasDosIcones((total) => total + 1);
-            ponto.setIcon(divIcon({ className: 'icone-indisponivel-do-mapa', html: '?', iconSize: [26, 30] }));
-          }, { once: true });
-        }).addTo(motor.camada);
-        motor.pontos.set(marcador.identificador, { tipo: 'icone', ponto });
-        continue;
-      }
-      const ponto = circleMarker([-marcador.y, marcador.x], {
-        radius: 6,
-        weight: 2,
-        color: marcador.concluido ? '#dcfce7' : '#12202a',
-        fillColor: cores.get(marcador.camada) ?? '#7dd3fc',
-        fillOpacity: marcador.concluido ? 0.35 : 1,
-        dashArray: marcador.concluido ? '2 2' : undefined,
-        bubblingMouseEvents: false,
-      }).bindTooltip(rotulo).on('click', () => aoSelecionar(marcador.identificador)).addTo(motor.camada);
-      motor.pontos.set(marcador.identificador, { tipo: 'circulo', ponto });
+    // Apenas a repetição explícita tenta novamente imagens que já falharam.
+    if (motor.tentativa !== tentativa) {
+      motor.camada.clearLayers();
+      motor.pontos.clear();
+      motor.iconesIndisponiveis.clear();
+      motor.tentativa = tentativa;
     }
-    return () => { vigente = false; };
-  }, [marcadores, cores, aoSelecionar, altura, largura, cartografia, tentativa]);
+    definirFalhasDosIcones(motor.iconesIndisponiveis.size);
+
+    const sincronizarPontos = () => {
+      // A margem evita trocar ícones a cada pequeno deslocamento. O catálogo e a busca permanecem completos.
+      const janela = motor.mapa.getBounds().pad(0.25);
+      const presentes = new Set<string>();
+      for (const marcador of marcadores) {
+        const id = marcador.identificador;
+        const coordenada = cartografia?.coordenadas.get(id);
+        const posicao: [number, number] = coordenada ? [coordenada[0], coordenada[1]] : [-marcador.y, marcador.x];
+        const entradaAtual = motor.pontos.get(id);
+        const temFoco = entradaAtual?.ponto.getElement() === document.activeElement;
+        if (cartografia && id !== selecionado && !temFoco && !janela.contains(posicao)) continue;
+        presentes.add(id);
+        let entrada = entradaAtual;
+        const cor = cores.get(marcador.camada) ?? '#7dd3fc';
+        if (!entrada) {
+          const rotulo = document.createElement('span');
+          rotulo.textContent = marcador.titulo;
+          const arte = cartografia?.icones.get(id);
+          if (coordenada && arte) {
+            const chaveDoIcone = `${arte.endereco}|${arte.largura}|${arte.altura}`;
+            let desenho = motor.icones.get(chaveDoIcone);
+            if (!desenho) {
+              desenho = icon({ iconUrl: arte.endereco, iconSize: [arte.largura, arte.altura],
+                iconAnchor: [arte.largura / 2, arte.altura / 2], className: 'icone-local-do-mapa' });
+              motor.icones.set(chaveDoIcone, desenho);
+            }
+            const indisponivel = () => divIcon({ className: 'icone-indisponivel-do-mapa', html: '?', iconSize: [26, 30] });
+            const ponto = marker(posicao, {
+              icon: motor.iconesIndisponiveis.has(id) ? indisponivel() : desenho,
+              title: marcador.titulo, alt: marcador.titulo, keyboard: true, autoPanOnFocus: true,
+              riseOnHover: true, opacity: marcador.concluido ? 0.45 : 1,
+            });
+            ponto.on('add', () => {
+              if (motor.iconesIndisponiveis.has(id)) return;
+              ponto.getElement()?.addEventListener('error', () => {
+                if (instancia.current !== motor || motor.pontos.get(id)?.ponto !== ponto) return;
+                motor.iconesIndisponiveis.add(id);
+                definirFalhasDosIcones(motor.iconesIndisponiveis.size);
+                ponto.setIcon(indisponivel());
+                ponto.getElement()?.setAttribute('aria-label', marcador.titulo);
+                ponto.getElement()?.classList.toggle('icone-local-selecionado', motor.pontos.get(id)?.selecionado ?? false);
+              }, { once: true });
+            });
+            entrada = { tipo: 'icone', ponto, titulo: marcador.titulo, concluido: marcador.concluido, cor, selecionado: false };
+          } else {
+            const ponto = circleMarker(posicao, { radius: 6, weight: 2,
+              color: marcador.concluido ? '#dcfce7' : '#12202a', fillColor: cor,
+              fillOpacity: marcador.concluido ? 0.35 : 1, dashArray: marcador.concluido ? '2 2' : undefined,
+              bubblingMouseEvents: false });
+            entrada = { tipo: 'circulo', ponto, titulo: marcador.titulo, concluido: marcador.concluido, cor, selecionado: false };
+          }
+          motor.pontos.set(id, entrada);
+          entrada.ponto.bindTooltip(rotulo).on('click', () => selecionar.current(id)).addTo(motor.camada);
+          if (entrada.tipo === 'icone') entrada.ponto.getElement()?.setAttribute('aria-label', marcador.titulo);
+        }
+        if (!entrada.ponto.getLatLng().equals(posicao)) entrada.ponto.setLatLng(posicao);
+        if (entrada.titulo !== marcador.titulo) {
+          const rotulo = document.createElement('span');
+          rotulo.textContent = marcador.titulo;
+          entrada.ponto.setTooltipContent(rotulo);
+          if (entrada.tipo === 'icone') {
+            entrada.ponto.options.title = marcador.titulo;
+            entrada.ponto.options.alt = marcador.titulo;
+            const elemento = entrada.ponto.getElement();
+            elemento?.setAttribute('title', marcador.titulo);
+            elemento?.setAttribute('alt', marcador.titulo);
+            elemento?.setAttribute('aria-label', marcador.titulo);
+          }
+          entrada.titulo = marcador.titulo;
+        }
+        const estaSelecionado = id === selecionado;
+        if (entrada.tipo === 'icone') {
+          if (entrada.concluido !== marcador.concluido) entrada.ponto.setOpacity(marcador.concluido ? 0.45 : 1);
+          if (entrada.selecionado !== estaSelecionado) {
+            entrada.ponto.setZIndexOffset(estaSelecionado ? 1000 : 0);
+            entrada.ponto.getElement()?.classList.toggle('icone-local-selecionado', estaSelecionado);
+          }
+        } else if (entrada.concluido !== marcador.concluido || entrada.cor !== cor || entrada.selecionado !== estaSelecionado) {
+          entrada.ponto.setRadius(estaSelecionado ? 9 : 6).setStyle({
+            color: estaSelecionado ? '#f1f5f9' : marcador.concluido ? '#dcfce7' : '#12202a',
+            weight: estaSelecionado ? 3 : 2, fillColor: cor,
+            fillOpacity: marcador.concluido ? 0.35 : 1, dashArray: marcador.concluido ? '2 2' : undefined,
+          });
+          if (estaSelecionado) entrada.ponto.bringToFront();
+        }
+        entrada.concluido = marcador.concluido;
+        entrada.cor = cor;
+        entrada.selecionado = estaSelecionado;
+      }
+      for (const [id, entrada] of motor.pontos) {
+        if (presentes.has(id)) continue;
+        motor.camada.removeLayer(entrada.ponto);
+        entrada.ponto.off();
+        motor.pontos.delete(id);
+      }
+    };
+
+    sincronizarPontos();
+    // Sem laço contínuo ou atualização por pixel: agrupar os eventos ao terminar a navegação.
+    let quadro: number | undefined;
+    function agendarSincronizacao() {
+      if (quadro !== undefined) return;
+      quadro = requestAnimationFrame(() => { quadro = undefined; sincronizarPontos(); });
+    }
+    motor.mapa.on('moveend zoomend resize', agendarSincronizacao);
+    return () => {
+      motor.mapa.off('moveend zoomend resize', agendarSincronizacao);
+      if (quadro !== undefined) cancelAnimationFrame(quadro);
+    };
+  }, [marcadores, cores, selecionado, altura, largura, cartografia, tentativa]);
 
   useEffect(() => {
     const motor = instancia.current;
     if (!motor || selecionado === null) return;
     const entrada = motor.pontos.get(selecionado);
     if (!entrada) return;
-    if (entrada.tipo === 'icone') {
-      const { ponto } = entrada;
-      ponto.setZIndexOffset(1000);
-      ponto.getElement()?.classList.add('icone-local-selecionado');
-      motor.mapa.panInside(ponto.getLatLng(), cartografia && window.innerWidth > 850
-        ? { paddingTopLeft: [32, 32], paddingBottomRight: [330, 48], animate: false } : margem);
-      return () => {
-        ponto.setZIndexOffset(0);
-        ponto.getElement()?.classList.remove('icone-local-selecionado');
-      };
-    }
-    const { ponto } = entrada;
-    const { color: cor, weight: espessura } = ponto.options;
-    ponto.setRadius(9).setStyle({ color: '#f1f5f9', weight: 3 }).bringToFront();
-    motor.mapa.panInside(ponto.getLatLng(), margem);
-    return () => { ponto.setRadius(6).setStyle({ color: cor, weight: espessura }); };
-  }, [selecionado, marcadores, cores, altura, largura, cartografia, tentativa]);
+    motor.mapa.panInside(entrada.ponto.getLatLng(), cartografia && window.innerWidth > 850
+      ? { paddingTopLeft: [32, 32], paddingBottomRight: [330, 48], animate: false } : margem);
+  }, [selecionado, altura, largura, cartografia, tentativa]);
 
   return (
     <div className="regiao-mapa">
@@ -234,7 +313,7 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
           if (motor && cartografia) motor.mapa.setZoom(motor.mapa.getBoundsZoom(motor.limites, true));
         }}>{cartografia ? 'Centralizar' : 'Enquadrar região'}</button>
       </div>
-      {imagem === 'carregando' && <p className="contagem" role="status">{cartografia ? 'Carregando terreno de Pomar Branco…' : 'Carregando imagem da região…'}</p>}
+      {imagem === 'carregando' && <p className="contagem" role="status">{cartografia ? `Carregando terreno de ${titulo}…` : 'Carregando imagem da região…'}</p>}
       {(imagem === 'erro' || falhasDosIcones > 0) && (
         <div className="falha-mapa">
           <p role="alert">{cartografia
@@ -248,4 +327,4 @@ export default function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, 
       )}
     </div>
   );
-}
+});
