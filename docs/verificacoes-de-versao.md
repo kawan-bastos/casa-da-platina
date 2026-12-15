@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Player nativo do YouTube nos passos, sem testes ou compilação · 15 de dezembro de 2026
+
+O componente compartilhado `VideoDoPasso` apresenta o iframe do YouTube ao expandir o passo em The Witcher 3, Silent Hill 2 Remake e Cuphead. O cartão recebeu cabeçalho com título, canal e instante inicial, player com controles nativos e rodapé com link externo sempre disponível. Foram removidos os botões intermediários de abrir/fechar player e desativada a reprodução automática. Os parâmetros de início/fim, o domínio de incorporação e a desmontagem ao recolher o passo foram preservados. [Padrão](interface-dos-guias.md#player-dos-passos) · [Alcance e pendências](indice-dos-guias.md#players-compartilhados--15-de-dezembro-de-2026).
+
+**Nenhum teste, checagem TypeScript, compilação Vite/Cargo, abertura do aplicativo ou ensaio de reprodução foi executado nesta alteração, conforme solicitado.** A revisão se limitou ao código, ao diff e às capturas de referência já existentes. A conferência visual e funcional fica pendente para o usuário. Entrega em commits locais, sem push ou instalador.
+
 ## Receitas e descrições de Toussaint, sem testes ou compilação · 15 de dezembro de 2026
 
 Coleção manual de 30 receitas em catálogo compartilhado, nos mesmos 14 recipientes, com links individuais mapa/checklist e acesso pela coleção de `baw-limpeza`. Há 49 orientações adicionais por identidade de atividade: 26 missões, 15 caças e oito encontros. Os 433 IDs, coordenadas, exclusões, condições de campanha e contador permanecem. Escola agregada, receita, ponto e conquistas não se marcam automaticamente. Motor/CSS otimizado, cartografia, ícones, capas e persistência intactos. A geração editorial preparou o JSON final; não é teste do aplicativo. [Relações e alcance](receitas-e-descricoes-de-toussaint.md).

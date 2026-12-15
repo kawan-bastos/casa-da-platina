@@ -8,6 +8,12 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Guia incluído: jogo base e The Delicious Last Course. Campanha completa de validação pendente. |
 
+## Players compartilhados — 15 de dezembro de 2026
+
+The Witcher 3, Silent Hill 2 Remake e Cuphead usam o mesmo `VideoDoPasso`. O player nativo do YouTube passa a aparecer ao expandir o passo, dentro do cartão com as cores do aplicativo, título, canal, tempo inicial e link externo. O botão intermediário de reprodução foi removido. O vídeo aguarda a ação no próprio YouTube, respeita os limites do trecho e é desmontado ao recolher o passo. [Padrão de apresentação](interface-dos-guias.md#player-dos-passos).
+
+Sem testes, compilação ou abertura do aplicativo, conforme solicitado. Pendem para os três guias: apresentação do YouTube no WebView2 com rede disponível, início/fim dos trechos, interrupção ao recolher o passo, navegação por teclado, tela cheia, link externo e leitura em janela estreita. Os registros de ensaios anteriores abaixo descrevem as versões anteriores do player.
+
 ## Cuphead
 
 Escopo: Steam (Windows/macOS, AppID `268910`), Xbox One / Series por retrocompatibilidade e PS4 / PS5 por retrocompatibilidade. Jogo base: 28 conquistas; PlayStation acrescenta a platina (29 troféus). The Delicious Last Course acrescenta 14 objetivos: 42 na Steam/Xbox e 43 no PlayStation. A expansão é necessária para 100% das listas atuais, mas não para a platina. Nintendo Switch fica fora do acompanhamento de conquistas deste guia.

@@ -48,6 +48,16 @@ Quando existir relação conferida com o mapa, o item de checklist pode receber 
 
 Em Hearts of Stone, o mesmo componente apresenta os oito acampamentos com um link por item e as cartas de Shani/Olgierd ao fim do capítulo. O passo de Gwent foi acrescentado após os quatro passos anteriores de `hos-final`, mantendo seus alvos. Nenhum novo controle de spoilers ou plataforma foi introduzido no mapa; os controles existentes do guia permanecem. [Relações, fontes e pendências](mapa-de-hearts-of-stone.md). Capas e apresentação compacta não mudaram nesta etapa, entregue sem testes ou compilação.
 
+## Player dos passos
+
+Use `VideoDoPasso`, de [estrutura-do-guia.tsx](../src/estrutura-do-guia.tsx), em todos os guias. Ao expandir o passo, o player nativo do YouTube já aparece com sua apresentação e seus controles, sem o botão intermediário **Reproduzir a partir de** ou **Fechar player**. A reprodução começa somente quando o jogador aciona o próprio YouTube; preserve o início e o fim do trecho quando fornecidos.
+
+O cartão mantém a identidade do aplicativo: fundo e borda do roteiro, cantos arredondados, identificação YouTube em ciano, título, canal e indicação **A partir de m:ss** no cabeçalho. Resumos e avisos de spoilers aparecem antes do player. O vídeo ocupa a largura do cartão, com proporção preferencial 16:9 e altura mínima de 200 px. O cabeçalho permite quebra de linha em janelas estreitas. O rodapé mantém **Abrir trecho no YouTube** sempre disponível, apontando para o mesmo instante inicial.
+
+`PassoDoGuia` monta o vídeo ao abrir e o desmonta ao recolher o passo, encerrando a reprodução. Preserve o domínio `youtube-nocookie.com`, o título acessível do iframe, a política de referência e os recursos de tela cheia e picture-in-picture. A identificação do aplicativo no WebView2 continua em [player_do_guia.rs](../src-tauri/src/player_do_guia.rs).
+
+Esta apresentação foi adotada em 15 de dezembro de 2026 para The Witcher 3, Silent Hill 2 Remake e Cuphead. Não foram executados testes, compilação ou ensaio no aplicativo nesta alteração; a conferência visual e de reprodução permanece pendente.
+
 ## Referência de profundidade editorial
 
 Leia [o capítulo de Pomar Branco](../src/capitulos-do-witcher.ts) procurando por `pomar-branco`. Ele divide a tarefa em chegar e salvar, comprar de Elsa, vencer Aldert e confirmar a carta de Zoltan. Cada passo explica onde começa, quem é o personagem, o que a pessoa deve fazer e o que ela verá ao concluir. Use a mesma granularidade para cada jogo. Veja [os critérios de escrita, pesquisa, imagens e vídeos](padrao-dos-guias.md).
