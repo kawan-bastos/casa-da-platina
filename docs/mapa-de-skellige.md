@@ -1,10 +1,10 @@
 # Mapa de Skellige
 
-Implementação de 15 de dezembro de 2026, preparada **sem testes e sem compilação**, conforme o pedido. Antes de continuar, leia [Sistema de mapas](sistema-de-mapas.md) e [Desempenho dos mapas](desempenho-dos-mapas.md). O acesso previsto é **The Witcher 3 → Mapa interativo → Skellige**, terceira região do seletor existente. Não criar outro jogo, página lateral, mapa por plataforma ou importação manual.
+Montagem inicial de 15 de dezembro de 2026. **Estado atual: 721 posições**, com [ampliação, descrições, estoques e vínculos documentados separadamente](ampliacao-do-mapa-de-skellige.md). A montagem inicial de 717 recebeu depois debug solicitado, sem testes; a ampliação atual não foi compilada nem testada. As contagens e relações iniciais abaixo são históricas onde a ampliação indicar substituição. Antes de continuar, leia [Sistema de mapas](sistema-de-mapas.md) e [Desempenho dos mapas](desempenho-dos-mapas.md). O acesso previsto é **The Witcher 3 → Mapa interativo → Skellige**, terceira região do seletor existente. Não criar outro jogo, página lateral, mapa por plataforma ou importação manual.
 
 ## Conteúdo incluído
 
-O conjunto contém **717 posições**, com nomes e descrições em português, coordenadas publicadas e conclusão manual individual. O contador da região é **Jogo base: N de 717**. Ele conta locais, não conquistas ou requisitos da platina; não é necessário concluir todos esses recipientes para platinar. Há pontos de DLCs gratuitos do jogo base, como contratos e equipamentos, sem conteúdo de Hearts of Stone ou Blood and Wine. O botão Mostrar Hearts of Stone não aparece em Skellige.
+O conjunto inicial contém **717 posições**, com nomes e descrições em português, coordenadas publicadas e conclusão manual individual. O contador atual é **Jogo base: N de 721**, após o acréscimo do baú pessoal e de três posições complementares. A tabela abaixo discrimina as 717 posições iniciais. Ele conta locais, não conquistas ou requisitos da platina; não é necessário concluir todos esses recipientes para platinar. Há pontos de DLCs gratuitos do jogo base, como contratos e equipamentos, sem conteúdo de Hearts of Stone ou Blood and Wine. O botão Mostrar Hearts of Stone não aparece em Skellige.
 
 | Conteúdo | Posições |
 | --- | ---: |
@@ -29,7 +29,7 @@ Uma atividade pode ter mais de uma posição de início publicada pela fonte. Os
 
 O gerador exclui **32 entradas** marcadas pela fonte como inexistentes, desativadas ou inadequadas à seleção. Inclui a exclusão dos barbantes de Octo desativados, de uma caça inexistente, de entradas/acampamentos não presentes no jogo, de um tesouro que a descrição diz exigir mods e de um comerciante cujo menu não funciona. Os campos `mod`, `hos` e `baw` também são excluídos, tanto no marcador quanto na ficha de missão. Os índices originais continuam nos IDs, inclusive quando há lacunas por exclusão.
 
-Não foram importados os blocos de plantas, colmeias, tocos, áreas de surgimento de monstros, arcas de armazenamento ou imagens de interiores. Não há promessa de cobertura integral de todos os objetos e missões da edição atual. A fonte não fornece um bloco de posições de missões principais nesta seleção; a placa do Porto de Kaer Trolde é uma referência de chegada ao primeiro passo do guia, não um marcador inventado de Yennefer ou de conclusão de Sem Nome.
+Não foram importados os blocos de plantas, colmeias, tocos, áreas de surgimento de monstros ou imagens de interiores. O baú pessoal, antes fora da seleção, foi acrescentado como ponto no mapa externo na ampliação. Não há promessa de cobertura integral de todos os objetos e missões da edição atual. Um passageiro misterioso foi recuperado de outra revisão comunitária com conversão documentada. A fonte plana não fornece um bloco de posições de missões principais nesta seleção; a placa do Porto de Kaer Trolde é uma referência de chegada ao primeiro passo do guia, não um marcador inventado de Yennefer ou de conclusão de Sem Nome.
 
 ## Fontes e escolha da cartografia
 
@@ -63,7 +63,7 @@ Os campos históricos `x/y` do JSON são pixels de compatibilidade em 16.384 × 
 
 ## Textos, ícones e comportamento
 
-`conteudo/localizacao-mapa-skellige.json` contém **160 rótulos selecionados por ID en/br** e **20 editoriais sinalizados**. Reutiliza a tabela de nomes preparada anteriormente a partir de `content/content0/en.w3strings` e `br.w3strings`, build Steam `26940956`. Não foi reaberto ou modificado o jogo. A seleção conserva original inglês e ID; rótulos sem correspondência, como nomes comunitários de encontros/tavernas, são editoriais. Os títulos de diagramas combinam peça, escola e grau editorialmente, sem inventar um ID oficial para a frase inteira.
+`conteudo/localizacao-mapa-skellige.json` contém **161 rótulos selecionados por ID en/br**, após a inclusão de Um passageiro misterioso na ampliação, e **20 editoriais sinalizados**. Reutiliza a tabela de nomes preparada anteriormente a partir de `content/content0/en.w3strings` e `br.w3strings`, build Steam `26940956`. Não foi reaberto ou modificado o jogo. A seleção conserva original inglês e ID; rótulos sem correspondência, como nomes comunitários de encontros/tavernas, são editoriais. Os títulos de diagramas combinam peça, escola e grau editorialmente, sem inventar um ID oficial para a frase inteira.
 
 Exemplos de nomes selecionados: Guelrúbida, Jardim de Freya, Porto de Kaer Trolde, Presa de Yngvar e as missões localizadas. A antiga referência `Hov` continua na busca; o título usa `Hovel`, ID `1083088`, correspondente ao nome de local. Os nomes de NPCs e sinais usam IDs selecionados para evitar falas, pontuação final de diálogo ou títulos inteiros em maiúsculas.
 
@@ -92,7 +92,7 @@ A interface, capas, Centralizar, tela cheia, zoom, categorias arrastáveis, Todo
 
 As cartas são: Leshen de Arminho, Elfo misterioso de Gremist, Draug de Crach, Yaevinn de Sjusta e Vampiro: Katakan de Lugos. Emhyr — a Chama Branca é recompensa da conclusão da sequência, não de um NPC isolado. [Conferência das recompensas e pré-requisitos](https://guides4gamers.com/witcher-3-wild-hunt/quests/gwent-skellige-style/). [Terapia de choque](https://guides4gamers.com/witcher-3-wild-hunt/quests/shock-therapy/) e [passagem de Cerys](https://www.gamebanshee.com/thewitcher3/walkthrough/kingsgambit.php) foram consultadas separadamente, com redação própria.
 
-Não foram atribuídas as posições de início de Punhos da Fúria a uma luta numerada sem identidade confirmada, nem criado um marcador aproximado de Olaf. Não há marcação automática de carta, aliado, missão ou conquista. Os checklists e suas plataformas/edições/contas preservam suas regras existentes. Os textos dos capítulos e as capas não foram redesenhados nesta etapa.
+Na montagem inicial, não foram atribuídas as posições de início de Punhos da Fúria a uma luta numerada sem identidade confirmada. A ampliação identificou Valgard e Grim em duas posições existentes, preservando o quadro como início geral; Einar e Olaf continuam sem posição individual confiável. Os vínculos de contratos e cartas da tabela acima foram ampliados conforme o documento complementar. Não há marcação automática de carta, aliado, missão ou conquista. Os checklists e suas plataformas/edições/contas preservam suas regras existentes. Os textos dos capítulos e as capas não foram redesenhados nesta etapa.
 
 ## Otimização preservada
 
@@ -105,7 +105,7 @@ Não restaurar `clearLayers()` em atualizações normais, desenhar todos os íco
 - `scripts/gerar-mapa-skellige.mjs`: leitura das fontes fixadas ou de arquivos locais, extração dos blocos literais selecionados em contexto isolado, condições, exclusões e montagem do JSON.
 - `scripts/conteudo-mapa-skellige.mjs`: reaproveitamento das categorias anteriores, descrições próprias e relações por identidade de missão/carta.
 - `conteudo/localizacao-mapa-skellige.json`: seleção pequena de rótulos, com originais/IDs e marcação editorial.
-- `conteudo/mapa-skellige.json`: dados incluídos com 717 posições, categorias, origem, quantidades e exclusões; não contém arte nem depende de importação pelo jogador.
+- `conteudo/mapa-skellige.json`: dados incluídos com 721 posições (717 iniciais e quatro acréscimos documentados), categorias, origem, quantidades e exclusões; não contém arte nem depende de importação pelo jogador.
 - `src/cartografia-do-witcher.ts`, `src/mapa-do-witcher.ts`, `src/interface-do-mapa-witcher.tsx`: configuração da terceira região, auxiliares de vínculo e fontes/licença.
 - `public/licencas/mapa-skellige.txt` e `src-tauri/tauri.conf.json`: atribuição, cadastro do texto legal e permissão exata do terreno remoto.
 
@@ -125,8 +125,8 @@ Terreno, ícones e nomes pertencem à CD PROJEKT RED; essa arte não recebe a li
 
 Continuam referências remotas fixadas, sem download, cópia, espelho ou arte no instalador. O acesso remoto também não comprova autorização. Atribuição e aviso de independência permanecem em Progresso, fontes e licença, no texto legal e nos documentos, com o crédito permanente no terreno. Não tratar esta entrega local como autorização de publicação ou distribuição de recursos do jogo.
 
-Não foram executados testes, TypeScript, build Vite, Cargo, compilação, abertura do aplicativo ou visita aos pontos dentro do jogo. O executável existente contém a otimização anterior de Velen, mas **não contém Skellige**. Pendem conferência visual de alinhamento/tiles/ícones, navegação por teclado, persistência e disponibilidade por edição, a cargo do usuário. Quando ele pedir compilação, usar somente debug, sem testes ou instalador.
+Na entrega inicial não foram executados testes, TypeScript, build Vite, Cargo, compilação, abertura do aplicativo ou visita aos pontos dentro do jogo. Depois, o usuário pediu debug: o executável passou a conter os 717 pontos iniciais, sem testes ou abertura do aplicativo. A ampliação atual para 721 ainda não foi compilada. O registro atualizado está em [Ampliação de Skellige](ampliacao-do-mapa-de-skellige.md#arquivos-e-reprodução-editorial). Pendem conferência visual de alinhamento/tiles/ícones, navegação por teclado, persistência e disponibilidade por edição, a cargo do usuário. Quando ele pedir compilação, usar somente debug, sem testes ou instalador.
 
-Para a futura conferência do usuário: selecionar Skellige, observar Jogo base 0 de 717 (ou suas marcações), buscar Gremist/Quen e um diagrama, conferir os ícones, combinar categorias/Todos/Ocultar concluídos, abrir um resultado distante, aproximar/afastar e usar tela cheia. Abrir links de corrida, carta e sucessão nos dois sentidos; marcar um ponto, reabrir e desfazer a marcação. Os contadores e pontos das outras duas regiões devem conservar suas identidades. Esse roteiro é uma orientação ao usuário, não autorização para o próximo chat executar testes.
+Para a futura conferência do usuário: selecionar Skellige, observar Jogo base 0 de 721 (ou suas marcações), buscar Gremist/Quen e um diagrama, conferir os ícones, combinar categorias/Todos/Ocultar concluídos, abrir um resultado distante, aproximar/afastar e usar tela cheia. Abrir links de corrida, carta e sucessão nos dois sentidos; marcar um ponto, reabrir e desfazer a marcação. Os contadores e pontos das outras duas regiões devem conservar suas identidades. Esse roteiro é uma orientação ao usuário, não autorização para o próximo chat executar testes.
 
 Commits locais de implementação: `793ea4b` prepara dados, nomes, geradores e atribuição; `63911e2` integra a terceira região, cartografia, fontes e vínculos. A documentação é registrada separadamente. Nenhum commit foi enviado ou publicado.

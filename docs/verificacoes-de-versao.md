@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Ampliação de Skellige, sem testes ou compilação · 15 de dezembro de 2026
+
+Conteúdo atual com 721 posições, quatro acréscimos de procedência comunitária, descrições específicas, estoques de Gwent e vínculos individuais de contratos/lutas. A geração editorial preparou o JSON incluído; não é teste do aplicativo. Motor, CSS, projeção, tiles, limites, IDs anteriores e persistência permanecem. [Detalhes, fontes e limitações](ampliacao-do-mapa-de-skellige.md).
+
+**Nenhum teste, TypeScript, Vite, Cargo, compilação ou abertura do aplicativo foi executado nesta ampliação.** A conferência visual, de desempenho, teclado, navegação e persistência fica com o usuário. Não houve push, publicação ou instalador.
+
+Antes desta ampliação, o debug de Skellige inicial foi concluído por pedido explícito, sem testes: Vite preparou 161 módulos em 2,51 s; Tauri terminou em `dev [unoptimized + debuginfo]` em 5,91 s. A primeira tentativa encontrou o executável em uso; a cópia foi preservada no diretório debug e apenas Tauri foi repetido. O executável existente contém os **717 pontos iniciais**, sem os quatro novos pontos e novos vínculos. Não foi aberto para conferência. Os registros abaixo descrevem as respectivas etapas históricas.
+
 ## Skellige preparada, sem testes ou compilação · 15 de dezembro de 2026
 
 Foram investigados os dados/tiles originais e a continuação comunitária de msinger na revisão fixa `76f436674a51e2b5a620d09ec82416b6f3ee7ee9`. A terceira região usa 717 posições planas publicadas, JPG/XYZ com y negativo, limites 256 × 256, níveis nativos 2–6 e máximo visual 6. A árvore da fonte contém 5.456 JPGs e nenhum PNG para Skellige; nenhuma imagem foi baixada para o projeto. O gerador editorial foi executado para preparar o JSON incluído, com 32 entradas excluídas e nomes selecionados na tabela en/br já disponível. Isso é preparação de conteúdo, não teste do aplicativo.
