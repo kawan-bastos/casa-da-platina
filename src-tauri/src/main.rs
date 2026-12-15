@@ -6,6 +6,7 @@ mod atualizacoes_do_aplicativo;
 mod catalogo_online;
 mod comandos_de_backup;
 mod comandos_de_rastreamento_steam;
+mod guias_online;
 mod inicializacao_windows;
 #[cfg(windows)]
 mod player_do_guia;
@@ -346,6 +347,8 @@ fn main() {
             catalogo_online::listar_jogos_online,
             catalogo_online::ler_jogo_online,
             catalogo_online::ler_capa_online,
+            guias_online::baixar_catalogo_dos_guias,
+            guias_online::baixar_guia_oficial,
             ler_armazenamento_de_pacotes,
             instalar_pacote,
             atualizar_pacote,

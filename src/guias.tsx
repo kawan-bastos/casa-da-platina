@@ -3,6 +3,7 @@ import { invoke, isTauri } from '@tauri-apps/api/core';
 import { useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
+import { usarEntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { dificuldadesDosGuias, situacoesDosGuias, temposDosGuias,
   type OpcoesDosGuias } from './filtros-de-navegacao';
 import { valorDaDificuldade, valorDoTempo, type Estimativa } from './comparacoes-de-platina';
@@ -10,21 +11,34 @@ import { resumirJornadas, resumirProgressoDoGuia } from './dados-do-inicio';
 import { caminhoDaFicha } from './destinos-do-inicio';
 import { estimativasDoGuiaPublicado, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { arteDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill, guiaPublicadoDoSilentHill,
-  idSteamDoSilentHill, plataformasDoSilentHill } from './guia-do-silent-hill';
+  idSteamDoSilentHill, plataformasDoSilentHill, resumoDoSilentHill } from './guia-do-silent-hill';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { temConquistasSteam, useImagemDoJogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
+import type { Pacote } from './pacotes';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './guias.css';
 
 type Situacao = ReturnType<typeof resumirProgressoDoGuia>['situacao'];
 type Jornada = ReturnType<typeof resumirJornadas>['emAndamento'][number];
 type Faixa = (typeof dificuldadesDosGuias)[number];
+type Cartao = {
+  pacote: Pacote;
+  titulo?: string;
+  plataformas: string[];
+  estimativas: { dificuldade: Estimativa; tempo: Estimativa };
+  filtros: string[];
+  busca: string;
+  imagem: string;
+  semPerdiveis?: boolean;
+  fonte: { nome: string; url: string };
+  descricao: string;
+};
 
 const classificador = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const plataformasParaBusca = [...plataformasDoGuiaPublicado, 'PC (Windows)', 'Xbox One', 'Xbox Series X|S', 'PlayStation 4', 'PlayStation 5'];
-const cartoes = [
+const cartoes: Cartao[] = [
   { pacote: guiaPublicadoDoCuphead, plataformas: guiaPublicadoDoCuphead.jogo.plataformas,
     estimativas: estimativasDoCuphead, filtros: plataformasParaBusca, busca: 'PS4 PS5 DLC The Delicious Last Course',
     imagem: arteDoCuphead, semPerdiveis: true,
@@ -39,6 +53,7 @@ const cartoes = [
     pacote: guiaPublicadoDoSilentHill, plataformas: plataformasDoSilentHill, estimativas: estimativasDoSilentHill,
     filtros: [...plataformasDoSilentHill, 'PC (Windows)', 'Xbox Series X|S', 'PlayStation 5'],
     busca: 'PS5 Xbox Play Anywhere', imagem: arteDoSilentHill,
+    semPerdiveis: resumoDoSilentHill.semPerdiveis,
     fonte: { nome: 'PowerPyx', url: fontesDoSilentHill.dificuldade },
     descricao: 'Tempo para a platina no PS5 ou 100% do jogo base na Steam e no Xbox.',
   },
@@ -63,9 +78,10 @@ function ArteDoGuia({ arte, imagem }: { arte?: string | null; imagem?: string })
   );
 }
 
-function CartaoDoGuia({ cartao, arte, situacao }: { cartao: (typeof cartoes)[number]; arte?: string | null; situacao?: Situacao }) {
+function CartaoDoGuia({ cartao, arte, situacao }: { cartao: Cartao; arte?: string | null; situacao?: Situacao }) {
   const { pacote, imagem, plataformas, estimativas: { dificuldade, tempo }, fonte, descricao } = cartao;
-  const { titulo, identificador } = pacote.jogo;
+  const { identificador } = pacote.jogo;
+  const titulo = cartao.titulo ?? pacote.jogo.titulo;
   const [erroAoAbrirFonte, definirErroAoAbrirFonte] = useState(false);
 
   function abrirFonte(evento: MouseEvent<HTMLAnchorElement>) {
@@ -91,7 +107,7 @@ function CartaoDoGuia({ cartao, arte, situacao }: { cartao: (typeof cartoes)[num
           <dl className="dados-do-guia">
             <div><dt>Dificuldade</dt><dd>{valorDaDificuldade(dificuldade)}</dd></div>
             <div><dt>Tempo estimado</dt><dd>{valorDoTempo(tempo)}</dd></div>
-            <div><dt>Perdíveis</dt><dd className={'semPerdiveis' in cartao && cartao.semPerdiveis ? undefined : 'guia-com-perdiveis'}>{'semPerdiveis' in cartao && cartao.semPerdiveis ? 'Não' : 'Sim'}</dd></div>
+            <div><dt>Perdíveis</dt><dd className={cartao.semPerdiveis ? undefined : 'guia-com-perdiveis'}>{cartao.semPerdiveis ? 'Não' : 'Sim'}</dd></div>
           </dl>
           <p className="descricao-do-guia">{descricao}</p>
           {erroAoAbrirFonte && <p className="erro-fonte-do-guia" role="alert">Não foi possível abrir o navegador.</p>}
@@ -138,6 +154,7 @@ type Propriedades = {
 };
 
 export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedades) {
+  const entrada = usarEntradaDeGuiaOnline(resumoDoSilentHill);
   const arte = selecao.jogos.find(temConquistasSteam)?.id_arte;
   const arteSilentHill = selecao.jogos.find((jogo) => jogo.id_aplicativo_steam === idSteamDoSilentHill)?.id_arte;
   const { estado: progresso, recarregar: recarregarProgresso } = useProgressoDosGuias(guiasPublicados);
@@ -151,12 +168,16 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
   const termos = normalizarTextoDeBusca(opcoes.busca).split(/\s+/).filter(Boolean);
   const dificuldade = dificuldadesDosGuias.find(({ valor }) => valor === opcoes.dificuldade);
   const tempo = temposDosGuias.find(({ valor }) => valor === opcoes.tempo);
-  const visiveis = cartoes.flatMap((cartao, indice) => {
+  const visiveis = cartoes.flatMap((incluido, indice) => {
+    const cartao: Cartao = entrada && incluido.pacote === guiaPublicadoDoSilentHill
+      ? { ...incluido, titulo: entrada.titulo, plataformas: entrada.plataformas, estimativas: entrada.estimativas,
+        filtros: [...entrada.plataformas, ...incluido.filtros], semPerdiveis: entrada.semPerdiveis }
+      : incluido;
     const { pacote, filtros, busca, estimativas } = cartao;
     const salvo = salvos?.[indice];
     const situacao = salvo && resumirProgressoDoGuia(pacote.guia, salvo).situacao;
-    const indiceDeBusca = normalizarTextoDeBusca([pacote.jogo.titulo, ...filtros, busca].join(' '));
-    const exibir = (!opcoes.semPerdiveis || ('semPerdiveis' in cartao && cartao.semPerdiveis)) && (!situacaoSelecionada || situacao === situacaoSelecionada)
+    const indiceDeBusca = normalizarTextoDeBusca([cartao.titulo ?? pacote.jogo.titulo, ...filtros, busca].join(' '));
+    const exibir = (!opcoes.semPerdiveis || cartao.semPerdiveis) && (!situacaoSelecionada || situacao === situacaoSelecionada)
       && (!plataformaSelecionada || filtros.some((nome) => normalizarTextoDeBusca(nome) === plataformaSelecionada))
       && naFaixa(estimativas.dificuldade, dificuldade) && naFaixa(estimativas.tempo, tempo)
       && termos.every((termo) => indiceDeBusca.includes(termo));

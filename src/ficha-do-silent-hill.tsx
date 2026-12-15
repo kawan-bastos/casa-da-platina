@@ -1,6 +1,4 @@
 import { useMemo, useState, type Ref } from 'react';
-import catalogo from '../conteudo/conquistas-silent-hill-2.json' with { type: 'json' };
-import iconesPublicos from '../conteudo/icones-das-conquistas-do-silent-hill.json' with { type: 'json' };
 import { normalizarTextoDeBusca } from './busca';
 import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
@@ -10,13 +8,16 @@ import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha }
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import {
   arteDoSilentHill, atualizacoesDoSilentHill, capaDoSilentHill, capturasDoSilentHill,
-  chaveDaPlataformaDoSilentHill, edicoesDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill,
-  guiasDoSilentHill, idSteamDoSilentHill, idsDeProgressoDoSilentHill, jogoDoSilentHill,
-  plataformaDoSilentHillSalva, podeOcultarConquistaDoSilentHill, slugDoSilentHill, type PlataformaDoSilentHill,
+  chaveDaPlataformaDoSilentHill, dadosIncluidosDoSilentHill, edicoesDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill,
+  idSteamDoSilentHill, idsDeProgressoDoSilentHill, jogoDoSilentHill, montarGuiasDoSilentHill,
+  plataformaDoSilentHillSalva, podeOcultarConquistaDoSilentHill, slugDoSilentHill,
+  type DadosDoSilentHill, type PlataformaDoSilentHill,
 } from './guia-do-silent-hill';
 import { Icone } from './inicio';
 import { GuiaDoSilentHill } from './interface-do-guia-silent-hill';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { usarDadosDoSilentHill } from './silent-hill-online';
+import type { Guia } from './pacotes';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { GaleriaDoJogo } from './visao-geral-do-piloto';
@@ -33,15 +34,15 @@ const dadosDaFicha = {
 const galeria = capturasDoSilentHill.map(({ url, descricao }) => ({ incluida: url, descricao }));
 const dataDaNota = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
 const chaveDoTitulo = (texto: string) => normalizarTextoDeBusca(texto).replace(/[^a-z0-9]+/g, '');
-const idsPorTitulo = new Map(catalogo.filter(({ id }) => id !== 'you-made-me-happy')
-  .flatMap(({ id, titulo, ingles }) => [[chaveDoTitulo(titulo), id], [chaveDoTitulo(ingles), id]] as const));
-const arquivosDosIcones = new Map(Object.entries(iconesPublicos));
-arquivosDosIcones.set('you-made-me-happy', 'https://m.exophase.com/psn/awards/s/00367egd.png?777c04528e78af53071a6d0e88cfc96a=');
-const idsPorIcone = new Map(Object.entries(iconesPublicos).map(([id, icone]) => [icone, id]));
-function usarConquistasDoSilentHill() {
+function usarConquistasDoSilentHill({ objetivos, icones: iconesPublicos }: DadosDoSilentHill) {
   const { estado } = useRastreamentoSteam(idSteamDoSilentHill);
   return useMemo(() => {
-    const icones = new Map(arquivosDosIcones);
+    const icones = new Map(Object.entries(iconesPublicos));
+    const idsPorIcone = new Map([...Object.entries(dadosIncluidosDoSilentHill.icones), ...Object.entries(iconesPublicos)]
+      .map(([id, icone]) => [icone, id]));
+    icones.set('you-made-me-happy', 'https://m.exophase.com/psn/awards/s/00367egd.png?777c04528e78af53071a6d0e88cfc96a=');
+    const idsPorTitulo = new Map([...dadosIncluidosDoSilentHill.objetivos, ...objetivos].filter(({ id }) => id !== 'you-made-me-happy')
+      .flatMap(({ id, titulo, ingles }) => [[chaveDoTitulo(titulo), id], [chaveDoTitulo(ingles), id]] as const));
     const porObjetivo = new Map<string, DefinicaoConquistaSteam>();
     const desbloqueios = new Set<string>();
     for (const definicao of estado?.definicoes ?? []) {
@@ -53,11 +54,11 @@ function usarConquistasDoSilentHill() {
       if (estado?.desbloqueios && Object.hasOwn(estado.desbloqueios, definicao.identificador)) desbloqueios.add(id);
     }
     return { icones, porObjetivo, desbloqueios };
-  }, [estado]);
+  }, [estado, iconesPublicos, objetivos]);
 }
 
-function dadosDasConquistas(plataforma: PlataformaDoSilentHill, sincronizacao: ReturnType<typeof usarConquistasDoSilentHill>) {
-  return guiasDoSilentHill[plataforma].conquistas.map(({ identificador, titulo, texto }) => {
+function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoSilentHill, sincronizacao: ReturnType<typeof usarConquistasDoSilentHill>) {
+  return guia.conquistas.map(({ identificador, titulo, texto }) => {
     const local = sincronizacao.porObjetivo.get(identificador);
     return {
       identificador: plataforma === 'steam' && local ? local.identificador : identificador,
@@ -99,7 +100,7 @@ function InformacoesDoSilentHill({ origem, atalho }: { origem?: OrigemDaFicha; a
   </aside>;
 }
 
-function SobreOSilentHill() {
+function SobreOSilentHill({ totalSteam }: { totalSteam: number }) {
   return <>
     <section className="painel galeria-visao-jogo">
       <h2><Icone nome="imagem" /> Capturas do jogo</h2>
@@ -114,7 +115,7 @@ function SobreOSilentHill() {
       <h2><Icone nome="trofeu" /> Sobre a platina</h2>
       <dl className="estatisticas-visao-jogo">
         <div><dt>Objetivo na Steam</dt><dd>100% das conquistas</dd></div>
-        <div><dt>Conquistas na lista da Steam</dt><dd>{guiasDoSilentHill.steam.conquistas.length}</dd></div>
+        <div><dt>Conquistas na lista da Steam</dt><dd>{totalSteam}</dd></div>
         <div><dt>Dificuldade estimada</dt><dd>{valorDaDificuldade(estimativasDoSilentHill.dificuldade)}</dd></div>
         <div><dt>Tempo estimado para o jogo base</dt><dd>{valorDoTempo(estimativasDoSilentHill.tempo)}</dd></div>
         <div><dt>Perdíveis</dt><dd>Sim</dd></div>
@@ -152,7 +153,9 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
     try { return plataformaDoSilentHillSalva(localStorage); } catch { return 'steam'; }
   });
   const [aviso, definirAviso] = useState(false);
-  const sincronizacao = usarConquistasDoSilentHill();
+  const dados = usarDadosDoSilentHill();
+  const guias = useMemo(() => montarGuiasDoSilentHill(dados), [dados]);
+  const sincronizacao = usarConquistasDoSilentHill(dados);
   const secao = destino?.secao === 'conquistas' ? 'conquistas' : mostrarGuia || destino ? 'guia' : 'geral';
   const steam = useProgressoDoJogo(idsDeProgressoDoSilentHill.steam, true);
   const xbox = useProgressoDoJogo(idsDeProgressoDoSilentHill.xbox, true);
@@ -177,9 +180,9 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
   const mostrarSteam = plataforma === 'steam';
   const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoSilentHill} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
-  const dadosSteam = useMemo(() => dadosDasConquistas('steam', sincronizacao), [sincronizacao]);
+  const dadosSteam = useMemo(() => dadosDasConquistas(guias.steam, 'steam', sincronizacao), [guias, sincronizacao]);
   const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam
-    : dadosDasConquistas(plataforma, sincronizacao), [dadosSteam, plataforma, sincronizacao]);
+    : dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [dadosSteam, guias, plataforma, sincronizacao]);
   const caminhoDasConquistas = (conquista?: DefinicaoConquistaSteam) => caminhoDaFicha(jogoDoSilentHill,
     { secao: 'conquistas', conquista: conquista && chaveDaConquista(conquista.identificador) }, origem);
   const alvo = destino?.secao === 'conquistas' ? destino.conquista : undefined;
@@ -188,7 +191,7 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
 
   return <div className={`ficha-piloto ${secao === 'geral' ? 'ficha-piloto-com-historico' : secao === 'guia' ? 'ficha-piloto-com-guia' : ''}`}>
     {secao === 'guia' ? <TopoDaFichaDoGuia titulo={jogoDoSilentHill.titulo} tituloRef={titulo}
-      plataformas={plataformas} arte={arteDoSilentHill}>{acoesSteam}</TopoDaFichaDoGuia>
+      plataformas={plataformas} arte={arteDoSilentHill} capa={capaDoSilentHill}>{acoesSteam}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
         {acoesSteam}
       </DestaqueDoJogo>}
@@ -196,7 +199,7 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
     <div className="conteudo-ficha">
       {mostrarSteam && secao !== 'guia' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />}
       {secao === 'geral' && <div className="blocos-visao-jogo">
-        <SobreOSilentHill />
+        <SobreOSilentHill totalSteam={guias.steam.conquistas.length} />
         <ConquistasSteam jogo={dadosDaFicha} dadosIncluidos={dadosSteam} resumida conquistaSelecionada={null}
           caminhoParaConquistas={caminhoDasConquistas} aoAbrirLista={() => escolher('steam')} />
       </div>}
@@ -214,6 +217,7 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
           caminhoParaConquistas={caminhoDasConquistas} />
       </>}
       {secao === 'guia' && <GuiaDoSilentHill destino={destino} origem={origem} plataforma={plataforma} controle={controle}
+        roteiro={dados.roteiro} guia={guias[plataforma]}
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}
         icones={sincronizacao.icones} />}
     </div>

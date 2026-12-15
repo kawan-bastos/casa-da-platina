@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef } from 'react';
-import type { ComponentProps } from 'react';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
@@ -8,13 +7,12 @@ import {
   ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import {
-  capitulosDoSilentHill, capturasDoSilentHill, edicoesDoSilentHill, fontesDoSilentHill, guiasDoSilentHill,
-  idDaPlatinaDoSilentHill, idSteamDoSilentHill, jogoDoSilentHill, podeOcultarConquistaDoSilentHill, type PlataformaDoSilentHill,
+  edicoesDoSilentHill, fontesDoSilentHill, idDaPlatinaDoSilentHill, idSteamDoSilentHill, jogoDoSilentHill, podeOcultarConquistaDoSilentHill,
+  type DadosDoSilentHill, type MidiaDoPasso, type PlataformaDoSilentHill,
 } from './guia-do-silent-hill';
 import type { ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
-import type { Conquista } from './pacotes';
-import { passosDoSilentHill } from './passos-do-silent-hill';
+import type { Conquista, Guia } from './pacotes';
 import { SituacaoDaPlatinaSteam } from './rastreamento-steam';
 import { ListasDeVerificacao } from './roteiro-de-platina';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
@@ -35,33 +33,7 @@ const opcoes = [
 const idDaSecao = (parte: ParteDoGuia) => `silent-hill-${parte}`;
 const tituloDoGuia = 'titulo-guia-silent-hill';
 const eObjetivoParalelo = (id: string) => id === 'combate' || id === 'armas';
-const roteiroPrincipal = capitulosDoSilentHill.filter(({ id }) => !eObjetivoParalelo(id));
-const objetivosParalelos = capitulosDoSilentHill.filter(({ id }) => eObjetivoParalelo(id));
 const idDoVideo = '2SJtURpWQ68';
-
-const referenciasVisuais: Readonly<Partial<Record<string, string>>> = {
-  'wood-side': 'https://www.powerpyx.com/silent-hill-2-remake-wood-side-apartments-collectible-locations/',
-  brookhaven: 'https://www.powerpyx.com/silent-hill-2-remake-brookhaven-hospital-collectible-locations/',
-  'brookhaven-escuro': 'https://www.powerpyx.com/silent-hill-2-remake-brookhaven-hospital-otherworld-collectible-locations/',
-  labirinto: 'https://www.powerpyx.com/silent-hill-2-remake-labyrinth-collectible-locations/',
-  hotel: 'https://www.powerpyx.com/silent-hill-2-remake-lakeview-hotel-collectible-locations/',
-};
-type MidiaDoPasso = ({ arquivo: string } | { url: string }) & { descricao: string; legenda: string };
-const imagensDosPassos: Readonly<Partial<Record<string, MidiaDoPasso>>> = {
-  'mirante-2': { ...capturasDoSilentHill[1], legenda: 'Mirante inicial. Use o carro como referência para localizar a trilha. Captura oficial de KONAMI na Steam.' },
-  'wood-side-2': { arquivo: 'cofre-206.png', descricao: 'Gire o cofre à direita até 15, à esquerda até 11 e à direita até 13.', legenda: 'Esquema do cofre do 206 na dificuldade Leve.' },
-  'blue-creek-2': { arquivo: 'relogio-212.png', descricao: 'Ponteiro das horas no 9, dos minutos no 2 e dos segundos no 3.', legenda: 'Esquema dos ponteiros no relógio do 212.' },
-  'hotel-escuro-3': { arquivo: 'nove-marcas.png', descricao: 'Nove marcas vermelhas agrupadas em três fileiras de três.', legenda: 'Esquema do ponto de save antes dos dois Pyramid Heads.' },
-};
-
-const videosDosPassos: Readonly<Partial<Record<string, ComponentProps<typeof VideoDoPasso>>>> = {
-  'mirante-1': { video: 'BohWHK6hx-0', inicio: 0, titulo: 'A saída pelo lado oposto do mirante', canal: 'PowerPyx' },
-  'wood-side-1': { video: 'Dokpr3kmZyI', inicio: 0, titulo: 'Os 11 balões do apartamento 207', canal: 'PowerPyx' },
-  'vale-oeste-0': { video: 'NGrO3wJLabs', inicio: 0, titulo: 'A caixa de pizza em Pete’s Bowl-O-Rama', canal: 'PowerPyx' },
-  'brookhaven-escuro-1': { video: 'qFmeWDLAUBQ', inicio: 643, fim: 678, titulo: 'O cadeado de combinação da caixa', canal: 'ZaFrostPet' },
-  'brookhaven-escuro-2': { video: 'qFmeWDLAUBQ', inicio: 921, titulo: 'O código do gerador e o cadeado direito', canal: 'ZaFrostPet' },
-  'vale-retorno-1': { video: 'ncPQrnf8ez8', inicio: 0, titulo: 'A parede atrás da cama do quarto 106', canal: 'PowerPyx' },
-};
 
 function ImagemDoPasso({ imagem }: { imagem: MidiaDoPasso }) {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -84,14 +56,18 @@ function ImagemDoPasso({ imagem }: { imagem: MidiaDoPasso }) {
   </figure>;
 }
 
-export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEscolher, avisoDaEscolha, desbloqueios, icones }: {
+export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEscolher, avisoDaEscolha, desbloqueios, icones,
+  roteiro, guia }: {
   destino?: DestinoDoJogo; origem?: OrigemDaFicha; plataforma: PlataformaDoSilentHill;
   controle: ControleDoProgresso; aoEscolher: (valor: PlataformaDoSilentHill) => void; avisoDaEscolha: boolean;
   desbloqueios: ReadonlySet<string>; icones: ReadonlyMap<string, string>;
+  roteiro: DadosDoSilentHill['roteiro']; guia: Guia;
 }) {
   const { estado, aviso, gravando, salvar, recarregar } = controle;
   const progresso = estado.estado === 'pronto' ? estado.progresso : undefined;
-  const guia = guiasDoSilentHill[plataforma];
+  const { etapas: capitulos, preparacao } = roteiro;
+  const roteiroPrincipal = capitulos.filter(({ id }) => !eObjetivoParalelo(id));
+  const objetivosParalelos = capitulos.filter(({ id }) => eObjetivoParalelo(id));
   const consultarSpoiler = progresso && criarConsultaDeSpoilers(guia.etapas, progresso);
   const { parte, alvo } = destino?.secao === 'guia' ? destino : {};
   const secao = secoes.find((item) => item.parte === parte)
@@ -100,7 +76,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
     ? (alvo?.startsWith('guia-etapa-') ? alvo.slice('guia-etapa-'.length) : destino?.secao === 'roteiro' ? destino.etapa : undefined)
     : undefined;
   const idDaEtapaSalva = progresso?.etapa_atual;
-  const capitulo = capitulosDoSilentHill.find(({ id }) => id === (etapaSolicitada ?? idDaEtapaSalva)) ?? capitulosDoSilentHill[0];
+  const capitulo = capitulos.find(({ id }) => id === (etapaSolicitada ?? idDaEtapaSalva)) ?? capitulos[0];
   const etapa = guia.etapas.find(({ identificador }) => identificador === capitulo.id)!;
   const indiceDoCapitulo = roteiroPrincipal.indexOf(capitulo);
   const retomando = destino?.secao === 'roteiro' && !etapaSolicitada && estado.estado === 'carregando';
@@ -162,34 +138,22 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
 
     <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}>
       {secao.parte === 'preparacao' && <>
-        <AvisoDoGuia titulo="O roteiro contém spoilers">
-          Os passos revelam encontros, soluções de enigmas e condições dos finais. Você pode consultar a aba Conquistas com spoilers ocultos.
-        </AvisoDoGuia>
+        <AvisoDoGuia titulo="O roteiro contém spoilers">{preparacao.aviso}</AvisoDoGuia>
         <ul className="avisos-de-preparacao">
           <li><h4>{plataforma === 'playstation' ? 'Platina do jogo base' : 'Meta de 100%'}</h4>
-            <p>{edicoesDoSilentHill[plataforma]} · Standard e Deluxe. {plataforma === 'playstation'
-              ? 'Os 43 troféus do jogo base desbloqueiam a platina, o 44º troféu.'
-              : plataforma === 'xbox' ? 'São 43 conquistas e 1.000 G em uma lista compartilhada entre console e PC via Play Anywhere.'
-                : 'São 43 conquistas na versão Windows da Steam.'} As duas edições da plataforma usam a mesma lista.</p>
-            <p>Seis finais da campanha contam para os objetivos. Bliss e Stillness são opcionais.</p>
+            <p>{edicoesDoSilentHill[plataforma]} · {preparacao.edicoes} {preparacao.metas[plataforma]} {preparacao.listaDasEdicoes}</p>
+            <p>{preparacao.finais}</p>
           </li>
           <li><h4>Progresso no aplicativo</h4>
             <p>No cabeçalho, escolha a plataforma e clique em <strong>Iniciar platina</strong> para registrar essa jornada. Na Steam, o aplicativo também acompanha os desbloqueios da conta selecionada; Xbox e PlayStation guardam o início localmente, sem conexão com a Steam.</p>
             <p>O progresso do roteiro e do checklist fica separado por plataforma. <strong>Desistir da platina</strong> encerra o acompanhamento selecionado e mantém a etapa salva e as marcações do checklist. Você pode retomar pelo link da etapa salva.</p>
-            <p>Silent Hill 2 não tem mapa interativo nesta ficha. Use os mapas encontrados no jogo e as referências de localização dos capítulos quando disponíveis.</p>
+            <p>{preparacao.mapa}</p>
           </li>
           <li><h4>Primeira campanha · exploração e coleta</h4>
-            <p>No menu Novo Jogo, ajuste combate e enigmas para Leve. São opções separadas. Os códigos deste roteiro usam a dificuldade Leve de enigmas.</p>
-            <p>Recolha os 68 memorandos, 26 fotos e 26 vislumbres na mesma campanha. Memorandos e fotos ficam no inventário.
-              Vislumbres são objetos e marcas do cenário que você examina. Para conferir os vislumbres depois, marque cada um no checklist assim que interagir.</p>
-            <p>Use as marcas vermelhas para salvar. Alterne entre os espaços manuais e mantenha arquivos separados antes do espelho do quarto 202, antes do quarto 312 e nas nove marcas vermelhas.
-              Algumas saídas trancam a área anterior. Confira a lista do capítulo antes de passar pelos pontos de retorno sinalizados.</p>
-            <p>Faça as mortes com armas de fogo nesta campanha e prepare Maria desde o encontro no píer. Os finais normais dependem de escolhas ao longo da história, além das ações perto do último chefe.</p>
+            {preparacao.primeiraCampanha.map((texto) => <p key={texto}>{texto}</p>)}
           </li>
           <li><h4>Segunda campanha · Novo Jogo+</h4>
-            <p>Após ver um final, selecione Novo Jogo+ no menu principal. Pegue a motosserra no rancho e desligue o rádio no inventário assim que o receber.
-              Use a motosserra para matar os inimigos e confira o tempo na tela de save para terminar em menos de dez horas. Os checklists dos finais mostram onde desviar da rota principal.</p>
-            <p>As coleções recomeçam em Novo Jogo+. Se decidir refazer os memorandos nessa modalidade, a Carta Críptica do boliche substitui o memorando de Achados e Perdidos.</p>
+            {preparacao.novoJogo.map((texto) => <p key={texto}>{texto}</p>)}
           </li>
         </ul>
         <a className="botao botao-secundario abrir-roteiro-da-preparacao" href={caminho('roteiro')}>Abrir roteiro <Icone nome="avancar" /></a>
@@ -197,7 +161,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
       </>}
 
       {secao.parte === 'roteiro' && <>
-        <AvisoDoGuia titulo="Perdíveis na campanha">Faça um save manual em outro espaço antes dos pontos de retorno e confira os checklists antes de trocar de área.</AvisoDoGuia>
+        <AvisoDoGuia titulo="Perdíveis na campanha">{preparacao.avisoDoRoteiro}</AvisoDoGuia>
         <form className="navegacao-capitulos" aria-label="Capítulos do roteiro" onSubmit={(evento) => {
           evento.preventDefault();
           const id = new FormData(evento.currentTarget).get('capitulo');
@@ -227,10 +191,8 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
           <p>{capitulo.local}</p>
           <AvisoDoGuia titulo="Antes de avançar">{capitulo.alerta}</AvisoDoGuia>
           <ol className="passos-do-capitulo">
-            {passosDoSilentHill.get(capitulo.id)?.map(({ titulo, onde, como, conferir }, indice, passos) => {
-              const chave = `${capitulo.id}-${indice}`;
-              const imagem = imagensDosPassos[chave];
-              const videoDoPasso = videosDosPassos[chave];
+            {capitulo.passos.map(({ titulo, onde, conferir, imagem, video: videoDoPasso }, indice, passos) => {
+              const como = capitulo.acoes[indice].replace(/(?<=[.!?]) (?=\p{Lu})/gu, '\n');
               const video = videoDoPasso
                 ? <VideoDoPasso {...videoDoPasso} />
                 : indice === 0 && segundosDoVideo !== null
@@ -244,7 +206,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
               </PassoDoGuia>;
             })}
           </ol>
-          {referenciasVisuais[capitulo.id] && <ConsultaExterna endereco={referenciasVisuais[capitulo.id]!}>Ver imagens e referências de localização · PowerPyx</ConsultaExterna>}
+          {capitulo.referencia && <ConsultaExterna endereco={capitulo.referencia}>Ver imagens e referências de localização · PowerPyx</ConsultaExterna>}
           <p className="confirmacao-do-passo"><strong>Ao encerrar o capítulo</strong> {capitulo.conferencia}</p>
           <GrupoRecolhivelDoCapitulo key={etapa.identificador} classe="conquistas-do-capitulo"
             titulo={plataforma === 'playstation' ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapa.conquistas.length}>

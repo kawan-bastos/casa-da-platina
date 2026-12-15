@@ -1,15 +1,18 @@
 import catalogo from '../conteudo/conquistas-silent-hill-2.json' with { type: 'json' };
-import roteiro from '../conteudo/roteiro-silent-hill-2.json' with { type: 'json' };
+import iconesPublicos from '../conteudo/icones-das-conquistas-do-silent-hill.json' with { type: 'json' };
+import roteiroIncluido from '../conteudo/roteiro-silent-hill-2.json' with { type: 'json' };
+import catalogoDosGuias from '../conteudo/catalogo-dos-guias.json' with { type: 'json' };
 import type { Conquista, Etapa, Guia, ListaDeVerificacao, Pacote } from './pacotes';
 
+export const resumoDoSilentHill = catalogoDosGuias.guias.find(({ id }) => id === 'silent-hill-2-remake')!;
 export const idSteamDoSilentHill = 2124490;
 export const idDaPlatinaDoSilentHill = 'you-made-me-happy';
 export const caminhoDoSilentHill = '#/jogos/steam/2124490';
 export const slugDoSilentHill = 'silent-hill-2--1';
-export const plataformasDoSilentHill = ['Steam', 'Xbox', 'PlayStation'];
+export const plataformasDoSilentHill = resumoDoSilentHill.plataformas;
 export const jogoDoSilentHill = {
   identificador: 'guia-casa-silent-hill-2-steam-2124490',
-  titulo: 'Silent Hill 2 Remake',
+  titulo: resumoDoSilentHill.titulo,
   descricao: 'Uma carta de Mary leva James Sunderland de volta a Silent Hill, onde a neblina esconde ruas vazias, monstros e pistas sobre o passado dos dois.',
   plataformas: plataformasDoSilentHill,
   id_aplicativo_steam: idSteamDoSilentHill,
@@ -30,7 +33,7 @@ export const fontesDoSilentHill = {
   video: 'https://www.youtube.com/watch?v=2SJtURpWQ68',
 };
 
-export const estimativasDoSilentHill = { dificuldade: { minimo: 3 }, tempo: { minimo: 20, maximo: 30 } };
+export const estimativasDoSilentHill = resumoDoSilentHill.estimativas;
 export const arteDoSilentHill = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/library_hero.jpg?t=1744248682';
 export const capaDoSilentHill = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/library_600x900_2x.jpg?t=1744248682';
 
@@ -91,31 +94,57 @@ const nomesDasListas: Readonly<Record<string, string>> = {
   ritual: 'Itens de Rebirth', dog: 'Chave do cachorro', ufo: 'Gema azul e ativações', 'finais-plus': 'Finais do Novo Jogo+',
 };
 const prefixosDeColeta = new Set(['memorandos', 'fotos', 'vislumbres']);
-export const capitulosDoSilentHill = roteiro.etapas;
-const locais = new Map(capitulosDoSilentHill.map(({ id, titulo }) => [id, titulo]));
-const contagemPorTipo = new Map<string, number>();
-
-const tiposDeLista = Object.keys(nomesDasListas);
-const listas: ListaDeVerificacao[] = [...roteiro.listas]
-  .sort((a, b) => tiposDeLista.indexOf(a.tipo) - tiposDeLista.indexOf(b.tipo)).map(({ etapa, tipo, itens }) => {
-  const id = `${tipo}-${etapa}`;
-  const eColeta = prefixosDeColeta.has(tipo);
-  return {
-    identificador: id, titulo: eColeta ? `${nomesDasListas[tipo]} · ${locais.get(etapa)}` : nomesDasListas[tipo],
-    dlc: null,
-    itens: itens.map((texto, indice) => {
-      const numero = (contagemPorTipo.get(tipo) ?? 0) + 1;
-      contagemPorTipo.set(tipo, numero);
-      return { identificador: `${id}-${indice + 1}`, texto: eColeta ? `${numero}. ${texto}` : texto, spoiler: null };
-    }),
+export type MidiaDoPasso = ({ arquivo: string } | { url: string }) & { descricao: string; legenda: string };
+type VideoDoPasso = { video: string; inicio: number; fim?: number; titulo: string; canal: string };
+type CapituloDoSilentHill = {
+  id: string; titulo: string; local: string; alerta: string; conferencia: string;
+  segundos: number | null; referencia?: string; acoes: string[];
+  passos: { titulo: string; onde: string; conferir: string; imagem?: MidiaDoPasso; video?: VideoDoPasso }[];
+};
+export type DadosDoSilentHill = {
+  roteiro: {
+    preparacao: typeof roteiroIncluido.preparacao;
+    etapas: CapituloDoSilentHill[];
+    listas: { etapa: string; tipo: string; itens: { id: string; texto: string }[] }[];
   };
-});
+  objetivos: typeof catalogo;
+  icones: Record<string, string>;
+};
+
+export const dadosIncluidosDoSilentHill: DadosDoSilentHill = {
+  roteiro: roteiroIncluido, objetivos: catalogo, icones: iconesPublicos,
+};
+export const capitulosDoSilentHill = dadosIncluidosDoSilentHill.roteiro.etapas;
+
+function montarListas(roteiro: DadosDoSilentHill['roteiro']): ListaDeVerificacao[] {
+  const locais = new Map(roteiro.etapas.map(({ id, titulo }) => [id, titulo]));
+  const contagemPorTipo = new Map<string, number>();
+  const tipos = Object.keys(nomesDasListas);
+  return [...roteiro.listas].sort((a, b) => tipos.indexOf(a.tipo) - tipos.indexOf(b.tipo)).map(({ etapa, tipo, itens }) => {
+    const eColeta = prefixosDeColeta.has(tipo);
+    return {
+      identificador: `${tipo}-${etapa}`,
+      titulo: eColeta ? `${nomesDasListas[tipo]} · ${locais.get(etapa)}` : nomesDasListas[tipo],
+      dlc: null,
+      itens: itens.map(({ id, texto }) => {
+        const numero = (contagemPorTipo.get(tipo) ?? 0) + 1;
+        contagemPorTipo.set(tipo, numero);
+        return { identificador: id, texto: eColeta ? `${numero}. ${texto}` : texto, spoiler: null };
+      }),
+    };
+  });
+}
+
+export function tipoDeListaDoSilentHill(tipo: string) {
+  return Object.hasOwn(nomesDasListas, tipo);
+}
 
 const categoriasPorConquista: Readonly<Record<string, string>> = {
   archivist: 'memorandos', 'pieces-unarranged': 'fotos', echoes: 'vislumbres', 'james-of-all-trades': 'armas',
 };
 
-function montarGuia(plataforma: PlataformaDoSilentHill): Guia {
+function montarGuia({ roteiro, objetivos: catalogo }: DadosDoSilentHill, listas: ListaDeVerificacao[],
+  plataforma: PlataformaDoSilentHill): Guia {
   const objetivos = catalogo.filter(({ id }) => plataforma === 'playstation' || id !== idDaPlatinaDoSilentHill);
   const conquistas: Conquista[] = objetivos.map(({ id, titulo, ingles, texto }) => {
     const categoria = categoriasPorConquista[id];
@@ -127,7 +156,7 @@ function montarGuia(plataforma: PlataformaDoSilentHill): Guia {
         .map(({ identificador }) => identificador) : [],
     };
   });
-  const etapas: Etapa[] = capitulosDoSilentHill.map(({ id, titulo, local, alerta }) => ({
+  const etapas: Etapa[] = roteiro.etapas.map(({ id, titulo, local, alerta }) => ({
     identificador: id, titulo: `${titulo} · ${local}`, texto: local, dlc: null, spoiler: null, pre_requisitos: [],
     alertas: [{ identificador: `aviso-${id}`, texto: alerta, tipo: 'perdivel', spoiler: null }],
     conquistas: objetivos.filter(({ etapa }) => etapa === id).map(({ id: conquista }) => conquista),
@@ -136,15 +165,22 @@ function montarGuia(plataforma: PlataformaDoSilentHill): Guia {
   return { etapas, conquistas, listas };
 }
 
-export const guiasDoSilentHill = {
-  steam: montarGuia('steam'), xbox: montarGuia('xbox'), playstation: montarGuia('playstation'),
-};
+export function montarGuiasDoSilentHill(dados: DadosDoSilentHill) {
+  const listas = montarListas(dados.roteiro);
+  return {
+    steam: montarGuia(dados, listas, 'steam'),
+    xbox: montarGuia(dados, listas, 'xbox'),
+    playstation: montarGuia(dados, listas, 'playstation'),
+  };
+}
+
+export const guiasDoSilentHill = montarGuiasDoSilentHill(dadosIncluidosDoSilentHill);
 
 export const guiaPublicadoDoSilentHill = {
   versao_esquema: 2,
   manifesto: {
     identificador: 'casa-da-platina-silent-hill-2',
-    versao_pacote: '1.0.0',
+    versao_pacote: resumoDoSilentHill.versao,
     fonte: { nome: 'Guia Casa da Platina', autoria: 'Casa da Platina', endereco: fontesDoSilentHill.coletaveis },
     licenca: { identificador: 'GPL-3.0-only', endereco: 'https://www.gnu.org/licenses/gpl-3.0.html' },
   },
