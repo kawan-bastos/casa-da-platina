@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Painel de progresso em Cuphead e Silent Hill 2
+
+Os dois guias adotam o painel recolhido do Witcher acima do índice. A abertura padrão foca o título do guia, acima do painel. Os links para seções e objetivos continuam levando aos seus títulos. O resumo usa os desbloqueios Steam e as marcações da plataforma já lidos pelo próprio guia.
+
+Cuphead expande a lista completa em jogo base e The Delicious Last Course. Silent Hill 2 Remake expande apenas a lista completa. No PlayStation, o resumo conta 28 requisitos em Cuphead e 43 em Silent Hill 2. O total da lista inclui a platina e sobe para 43 e 44, respectivamente.
+
+A revisão foi feita no código e nas referências do repositório, sem testes, compilação ou abertura do aplicativo. A conferência visual, o teclado, a troca de plataforma e os totais em cada guia permanecem pendentes. O executável debug registrado abaixo antecede esta integração.
+
 ## Refinamento visual do progresso do Witcher
 
 A revisão dos três mockups resultou em um resumo compacto com indicador ciano, barra sobre fundo azul escuro e seta própria de expansão. No painel aberto, a contagem principal ganha peso, a lista completa tem sua própria porcentagem e as três faixas usam colunas alinhadas. Em janela estreita, as barras de cada grupo passam para a linha abaixo. O resumo abre pelo controle nativo `details`/`summary` e começa recolhido ao entrar no guia ou trocar de plataforma ou edição.

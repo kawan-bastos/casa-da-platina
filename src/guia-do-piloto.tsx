@@ -185,23 +185,6 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   const colecionaveis = parteExibida === 'roteiro' ? colecionaveisDoCapituloDoWitcher(etapaAberta) : [];
   const trofeus = plataforma === 'playstation';
   const objetivos = trofeus ? 'troféus' : 'conquistas';
-  function contarConquistas(conquistas: typeof guia.conquistas) {
-    return {
-      marcadas: conquistas.filter(({ identificador }) => concluidas.has(identificador)).length,
-      total: conquistas.length,
-    };
-  }
-  const progressoDaPlatina = contarConquistas(guia.conquistas.filter(
-    ({ dlc, identificador }) => dlc === null && identificador !== conquistaDaPlatina,
-  ));
-  const progressoCompleto = contarConquistas(guia.conquistas);
-  const faixasDoProgresso = grupos.map(({ parte, dlc }) => {
-    return {
-      identificador: parte,
-      rotulo: dlc ?? 'Jogo base',
-      ...contarConquistas(guia.conquistas.filter((conquista) => conquista.dlc === dlc)),
-    };
-  });
 
   useEffect(() => {
     if (carregandoRetomada || document.activeElement?.closest('.plataformas-guia-publicado')) return;
@@ -332,9 +315,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
       plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-witcher" opcoes={opcoesDePlataforma}
         selecionada={plataforma} aoEscolher={(valor) => aoEscolher(valor, edicao)} />}
       progresso={salvo && <ProgressoDaPlatinaNoGuia key={`${plataforma}-${edicao}`}
-        titulo="Progresso rumo à platina" progressoDaPlatina={progressoDaPlatina}
-        progressoCompleto={progressoCompleto} rotulo={objetivos} grupos={faixasDoProgresso}
-        nota={trofeus ? 'O detalhamento do jogo base inclui o troféu de platina.' : undefined} />}
+        conquistas={guia.conquistas} concluidas={concluidas} idDaPlatina={conquistaDaPlatina} />}
       indice={<IndiceDoGuiaDoWitcher parteAtiva={parteExibida} origem={origem} />}>
           {trofeus && <label className="campo edicao-do-guia-publicado">
             Edição PlayStation

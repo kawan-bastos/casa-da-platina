@@ -44,30 +44,39 @@ export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, chil
 
 type ContagemDoProgresso = { marcadas: number; total: number };
 
-type FaixaDeProgressoDoGuia = ContagemDoProgresso & {
-  identificador: string;
-  rotulo: string;
-};
-
 function percentualDoProgresso({ marcadas, total }: ContagemDoProgresso) {
   return total > 0 ? Math.round(marcadas / total * 100) : 0;
 }
 
-export function ProgressoDaPlatinaNoGuia({ titulo, progressoDaPlatina, progressoCompleto, rotulo,
-  grupos, nota }: {
-  titulo: string;
-  progressoDaPlatina: ContagemDoProgresso;
-  progressoCompleto: ContagemDoProgresso;
-  rotulo: 'conquistas' | 'troféus';
-  grupos: readonly FaixaDeProgressoDoGuia[];
-  nota?: string;
+export function ProgressoDaPlatinaNoGuia({ conquistas, concluidas, idDaPlatina }: {
+  conquistas: readonly Conquista[];
+  concluidas: ReadonlySet<string>;
+  idDaPlatina: string;
 }) {
+  function contar(objetivos: readonly Conquista[]): ContagemDoProgresso {
+    return {
+      marcadas: objetivos.filter(({ identificador }) => concluidas.has(identificador)).length,
+      total: objetivos.length,
+    };
+  }
+
+  const jogoBase = conquistas.filter(({ dlc }) => dlc === null);
+  const expansoes = [...new Set(conquistas.flatMap(({ dlc }) => dlc === null ? [] : [dlc]))];
+  const temPlatina = jogoBase.some(({ identificador }) => identificador === idDaPlatina);
+  const rotulo = temPlatina ? 'troféus' : 'conquistas';
+  const progressoDaPlatina = contar(jogoBase.filter(({ identificador }) => identificador !== idDaPlatina));
+  const progressoCompleto = contar(conquistas);
+  const grupos = [
+    { nome: 'Jogo base', ...contar(jogoBase) },
+    ...expansoes.map((nome) => ({ nome, ...contar(conquistas.filter(({ dlc }) => dlc === nome)) })),
+  ];
+
   return (
     <details className="progresso-da-platina-no-guia">
       <summary>
         <span className="leitura-do-progresso-da-platina">
           <span className="texto-do-progresso-da-platina">
-            <strong>{titulo}</strong>
+            <strong>Progresso rumo à platina</strong>
             <span className="contagem-do-progresso-da-platina">
               <b>{progressoDaPlatina.marcadas} de {progressoDaPlatina.total}</b> {rotulo} do jogo base
             </span>
@@ -92,16 +101,16 @@ export function ProgressoDaPlatinaNoGuia({ titulo, progressoDaPlatina, progresso
           <progress max={progressoCompleto.total} value={progressoCompleto.marcadas}
             aria-label="Lista completa" />
         </div>
-        <ul className="faixas-do-progresso-da-platina">
-          {grupos.map(({ identificador, rotulo: nome, marcadas, total }) => (
-            <li key={identificador}>
+        {expansoes.length > 0 && <ul className="faixas-do-progresso-da-platina">
+          {grupos.map(({ nome, marcadas, total }) => (
+            <li key={nome}>
               <span>{nome}</span>
               <small><b>{marcadas}</b> / {total} {rotulo}</small>
               <progress max={total} value={marcadas} aria-label={nome} />
             </li>
           ))}
-        </ul>
-        {nota && <p className="nota-do-progresso-da-platina">{nota}</p>}
+        </ul>}
+        {temPlatina && <p className="nota-do-progresso-da-platina">A lista completa inclui o troféu de platina.</p>}
       </div>
     </details>
   );

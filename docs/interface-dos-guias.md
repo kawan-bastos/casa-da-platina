@@ -35,6 +35,8 @@ Coloque o painel entre o seletor de plataforma e o índice. Na abertura, mostre 
 
 Ao expandir, dê destaque à contagem principal e mostre **Lista completa** com porcentagem própria. Alinhe os nomes, as barras e as contagens do jogo base e de cada expansão. Em janelas estreitas, coloque cada barra abaixo do nome e da contagem. No PlayStation, o resumo usa os troféus necessários para ganhar a platina. O detalhamento da lista inclui a própria platina no jogo base.
 
+The Witcher 3, Cuphead e Silent Hill 2 Remake usam o mesmo painel. Os grupos vêm da lista selecionada. Quando o guia cobre só o jogo base, como em Silent Hill 2, a versão expandida apresenta a lista completa em uma única barra.
+
 ### Painel do Início
 
 - Use como referência o [segundo print do painel](https://chatgpt.com/library?file_id=libfile_8ceacb999ee88191a709bc41788820f0&account_id=personal). O destaque mostra um jogo por vez, com setas circulares no canto superior direito e alternância automática quando os efeitos estão habilitados. As setas continuam disponíveis com movimento reduzido.

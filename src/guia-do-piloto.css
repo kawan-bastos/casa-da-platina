@@ -365,7 +365,6 @@
   display: grid;
   gap: 0.55rem;
   padding: 0.75rem var(--recuo-do-progresso);
-  border-block-end: 1px solid var(--divisoria-do-progresso);
 }
 .progresso-completo-da-lista progress { --trilho-do-progresso: #324e65; }
 .leitura-da-lista-completa {
@@ -386,6 +385,7 @@
   display: grid;
   margin: 0;
   padding: 0.2rem var(--recuo-do-progresso);
+  border-block-start: 1px solid var(--divisoria-do-progresso);
   list-style: none;
 }
 .faixas-do-progresso-da-platina li {

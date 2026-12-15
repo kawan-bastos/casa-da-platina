@@ -68,6 +68,8 @@ Sem testes, compilação ou abertura do aplicativo, conforme solicitado. Pendem 
 
 ## Cuphead
 
+**Painel de progresso.** O guia abre com a porcentagem dos 28 objetivos do jogo base. Ao expandir, mostra a lista completa e as barras de **Jogo base** e **The Delicious Last Course**. No PlayStation, o detalhamento do jogo base inclui a platina e a lista chega a 43 troféus. Steam e Xbox têm 42 conquistas. [Registro da revisão](verificacoes-de-versao.md#painel-de-progresso-em-cuphead-e-silent-hill-2).
+
 **Gameplay em andamento.** Em 15 de dezembro de 2026, o autor informou cerca de **50%** de progresso na validação jogada. O percurso de validação ainda não foi completado; plataforma, edição, DLC e trechos já percorridos não foram especificados nesta atualização.
 
 **Integração à interface compartilhada (15 de dezembro de 2026).** O cabeçalho compacto de Guia de Platina agora usa a capa vertical de Cuphead junto da arte panorâmica, mantendo **Iniciar platina**/**Desistir da platina** e as três abas. O roteiro já usa `EstruturaDoGuia`, `ObjetivosDoGuia`, `PassoDoGuia`, cartões oficiais de conquistas, grupos recolhíveis, colecionáveis com links diretos ao checklist e `VideoDoPasso`; não há mapa de Cuphead a integrar. O Vite e o executável Tauri debug foram compilados em 15 de dezembro; não foram feitos testes nem checagem TypeScript separada, e o app/jogo não foram abertos. A comparação visual da nova capa no aplicativo permanece pendente. [Registro do build](verificacoes-de-versao.md#debug-da-interface-do-cuphead-sem-testes--15-de-dezembro-de-2026).
@@ -164,6 +166,8 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 - **Imagens e vídeos.** O roteiro oferece esquemas, capturas ampliáveis, quatro vídeos incorporados e links para consulta. Em Pomar Branco, as imagens de Elsa, Aldert e Zoltan carregam junto aos passos quando há conexão, com esquemas locais em caso de falha. Pendem imagens da rota de Dijkstra, da bifurcação de Blood and Wine e dos pontos de coleta em Toussaint. [Fontes das capturas](conteudo-de-terceiros.md#capturas-nos-passos-do-roteiro-de-the-witcher-3) · [Fontes dos vídeos](conteudo-de-terceiros.md#ícones-e-vídeos-no-guia-de-the-witcher-3)
 
 ## Silent Hill 2 Remake
+
+**Painel de progresso.** O resumo recolhido mostra a porcentagem dos 43 objetivos do jogo base. Ao expandir, a lista inteira aparece em uma única barra, com 43 conquistas na Steam e no Xbox e 44 troféus no PlayStation, incluindo a platina. [Registro da revisão](verificacoes-de-versao.md#painel-de-progresso-em-cuphead-e-silent-hill-2).
 
 **Readaptação à interface compartilhada (15 de dezembro de 2026).** A preparação explica **Iniciar platina** e **Desistir da platina**, o acompanhamento Steam por conta e a separação do progresso por plataforma. Desistir mantém a etapa e o checklist. Os links relacionados usam o estilo azul compartilhado; os grupos de conquistas continuam recolhidos ao trocar de capítulo, e os vídeos usam o player nativo que aparece ao abrir o passo. Os colecionáveis permanecem em texto, pois não há imagens confiáveis do próprio item cadastradas. Não há mapa interativo do Silent Hill nesta ficha; os mapas do jogo e as referências visuais por capítulo continuam sendo os meios de localização. A alteração aguarda conferência pelo usuário, sem testes ou compilação nesta revisão. [Registro e pendências](verificacoes-de-versao.md#readaptação-do-guia-de-silent-hill-2-à-interface-compartilhada-sem-testes-ou-compilação--15-de-dezembro-de-2026).
 
