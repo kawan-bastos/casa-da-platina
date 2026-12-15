@@ -182,7 +182,7 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
 
   return <div className={`ficha-piloto ${secao === 'geral' ? 'ficha-piloto-com-historico' : secao === 'guia' ? 'ficha-piloto-com-guia' : ''}`}>
     {secao === 'guia' ? <TopoDaFichaDoGuia titulo={jogoDoCuphead.titulo} tituloRef={titulo}
-      plataformas={plataformas} arte={arteDoCuphead}>{acoesSteam}</TopoDaFichaDoGuia>
+      plataformas={plataformas} arte={arteDoCuphead} capa={capaDoCuphead}>{acoesSteam}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
         {acoesSteam}
       </DestaqueDoJogo>}
