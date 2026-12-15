@@ -155,6 +155,8 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 
 ## Silent Hill 2 Remake
 
+**Piloto de distribuição pelo GitHub Pages.** A ficha lê o roteiro, os checklists, as conquistas e os vínculos de mídia de um pacote versionado. Preserva as chaves de progresso e usa a cópia incluída ou o último pacote guardado quando o Pages está indisponível. Os passos e os IDs de itens ficam no JSON editorial. A ativação do Pages, a publicação e o ensaio no aplicativo ficam pendentes. [Publicação e atualização do piloto](publicar-guias-no-github-pages.md)
+
 **Readaptação à interface compartilhada (15 de dezembro de 2026).** A preparação explica **Iniciar platina** e **Desistir da platina**, o acompanhamento Steam por conta e a separação do progresso por plataforma. Desistir mantém a etapa e o checklist. Os links relacionados usam o estilo azul compartilhado; os grupos de conquistas continuam recolhidos ao trocar de capítulo, e os vídeos usam o player nativo que aparece ao abrir o passo. Os colecionáveis permanecem em texto, pois não há imagens confiáveis do próprio item cadastradas. Não há mapa interativo do Silent Hill nesta ficha; os mapas do jogo e as referências visuais por capítulo continuam sendo os meios de localização. A alteração aguarda conferência pelo usuário, sem testes ou compilação nesta revisão. [Registro e pendências](verificacoes-de-versao.md#readaptação-do-guia-de-silent-hill-2-à-interface-compartilhada-sem-testes-ou-compilação--15-de-dezembro-de-2026).
 
 Abra **Guias de Platina → Silent Hill 2 Remake → Guia de Platina**, **Catálogo de Jogos → Remakes** ou os destaques do **Início**. O cartão mostra **3/10**, **20-30 h** e **perdíveis**. O tempo estimado é para a platina ou 100% do jogo base. No Xbox, o catálogo de referência indica **20-25 h**. [Estimativa PS5, PowerPyx](https://www.powerpyx.com/silent-hill-2-remake-trophy-guide-roadmap/) · [Lista e estimativa Xbox, TrueAchievements](https://www.trueachievements.com/game/Silent-Hill-2/achievements)
@@ -171,7 +173,7 @@ O roteiro usa combate e enigmas no Leve. A primeira campanha concentra os 68 mem
 
 | Área | Onde encontrar |
 | --- | --- |
-| Roteiro e checklists | [Capítulos, avisos, instruções e itens](../conteudo/roteiro-silent-hill-2.json) · [Locais e confirmações dos passos](../src/passos-do-silent-hill.ts) |
+| Roteiro e checklists | [Capítulos, avisos, ações, locais, conferências e IDs dos itens](../conteudo/roteiro-silent-hill-2.json) |
 | Catálogos e edições | [Objetivos do jogo base](../conteudo/conquistas-silent-hill-2.json), [ícones oficiais](../conteudo/icones-das-conquistas-do-silent-hill.json) e [montagem das listas por plataforma](../src/guia-do-silent-hill.ts) |
 | Ficha, galeria e mídias do roteiro | [Ficha](../src/ficha-do-silent-hill.tsx) · [Guia e fontes por etapa](../src/interface-do-guia-silent-hill.tsx) · [Créditos das mídias](conteudo-de-terceiros.md#silent-hill-2-remake) |
 | Testes | [Totais, vínculos e isolamento das chaves de progresso](../testes/guia-do-silent-hill.test.mjs) |
