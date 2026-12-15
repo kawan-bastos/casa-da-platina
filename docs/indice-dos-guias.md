@@ -167,7 +167,7 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 
 ## Silent Hill 2 Remake
 
-**Piloto de distribuição pelo GitHub Pages.** A ficha lê o roteiro, os checklists, as conquistas e os vínculos de mídia de um pacote versionado. Preserva as chaves de progresso e usa a cópia incluída ou o último pacote guardado quando o Pages está indisponível. Os passos e os IDs de itens ficam no JSON editorial. O usuário confirmou o download da versão `1.0.0` no debug. A versão `1.0.1` ajusta uma frase no aviso de spoilers e aguarda publicação e conferência no mesmo executável. [Publicação e atualização do piloto](publicar-guias-no-github-pages.md)
+**Piloto de distribuição pelo GitHub Pages.** A ficha lê o roteiro, os checklists, as conquistas e os vínculos de mídia de um pacote versionado. Preserva as chaves de progresso e usa a cópia incluída ou o último pacote guardado quando o Pages está indisponível. Os passos e os IDs de itens ficam no JSON editorial. O usuário confirmou o download da versão `1.0.0` e a atualização do aviso de spoilers na `1.0.1` no mesmo debug. A versão `1.0.2` revisa a frase sobre dificuldade na primeira campanha e aguarda publicação e conferência da etapa salva e de um item marcado no checklist. [Publicação e atualização do piloto](publicar-guias-no-github-pages.md)
 
 **Painel de progresso.** O resumo recolhido mostra a porcentagem dos 43 objetivos do jogo base. Ao expandir, a lista inteira aparece em uma única barra, com 43 conquistas na Steam e no Xbox e 44 troféus no PlayStation, incluindo a platina. [Registro da revisão](verificacoes-de-versao.md#painel-de-progresso-em-cuphead-e-silent-hill-2).
 
