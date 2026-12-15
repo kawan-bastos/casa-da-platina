@@ -29,7 +29,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .perfil-inicio { animation: brilho-do-perfil 3s linear infinite; }
+  .perfil-inicio:is(:hover, :focus-visible) { animation: brilho-do-perfil 750ms ease-out; }
 }
 [data-efeitos-visuais='reduzido'] .perfil-inicio { animation: none; }
 
