@@ -5,7 +5,7 @@ O piloto distribui os guias de Silent Hill 2 Remake e Cuphead pelo mesmo reposit
 ## Primeira publicação
 
 1. Na configuração **Settings → Pages** do repositório, selecione **GitHub Actions** como origem. A configuração precisa de acesso administrativo ou de manutenção. [Configurar a origem do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-2. Quando a alteração chegar à `main`, o fluxo **Publicar catálogo dos guias** prepara e envia o índice e o pacote na mesma publicação. Também pode ser disparado manualmente na `main`, pela aba **Actions**.
+2. Quando a alteração chegar à `main`, o fluxo **Publicar catálogo dos guias** reúne o índice e os pacotes no artefato de publicação. O job **publicar** começa após o job **preparar** concluir o upload e usa o nome do artefato gerado naquela tentativa. O fluxo também pode ser iniciado manualmente na `main`, pela aba **Actions**.
 3. O aplicativo com o leitor consulta `https://kawan-bastos.github.io/casa-da-platina/catalogo.json`. Os pacotes ficam em `guias/<id>/<versao>.json`, como `guias/cuphead/1.0.0.json`.
 
 ## Atualizar o Silent Hill 2
