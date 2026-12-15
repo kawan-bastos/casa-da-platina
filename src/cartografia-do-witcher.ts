@@ -121,6 +121,13 @@ export const cartografiasDoWitcher: ReadonlyMap<string, CartografiaDoMapa> = new
   ['toussaint', cartografiaDeToussaint],
 ]);
 
+export function iconeDoPontoDoWitcher(identificador: string) {
+  for (const cartografia of cartografiasDoWitcher.values()) {
+    const icone = cartografia.icones.get(identificador);
+    if (icone) return icone;
+  }
+}
+
 // Coordenada de imagem no nível 4: o equador é o topo da região, não o topo do mundo Mercator.
 export function posicaoDoPontoNoTerreno(latitude: number, longitude: number, zoom: number) {
   const escala = 256 * 2 ** zoom;

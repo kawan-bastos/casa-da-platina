@@ -7,7 +7,8 @@ import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import './mapas-do-jogo.css';
 import './mapa-integrado.css';
-import type { CartografiaDoMapa, IconeDoMapa } from './cartografia-do-witcher';
+import type { CartografiaDoMapa } from './cartografia-do-witcher';
+import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
 import { ProtecaoDoMapa } from './protecao-do-mapa';
 import { Icone } from './inicio';
 
@@ -380,7 +381,7 @@ function NavegacaoDaRegiao({
                 <li key={marcador.identificador}>
                   <button type="button" aria-pressed={marcador.identificador === selecionado}
                     onClick={() => definirSelecionado(marcador.identificador)}>
-                    {cartografia ? <IconeDoResultado icone={cartografia.icones.get(marcador.identificador)} />
+                    {cartografia ? <IconeDoLocalNoMapa icone={cartografia.icones.get(marcador.identificador)} />
                       : <span className="cor-de-camada" aria-hidden="true" style={{ backgroundColor: cores.get(marcador.camada) }} />}
                     <span>{marcador.titulo}{marcador.concluido && <span className="marcador-concluido">Concluído</span>}</span>
                   </button>
@@ -398,14 +399,6 @@ function NavegacaoDaRegiao({
       </div>
     </>
   );
-}
-
-function IconeDoResultado({ icone }: { icone?: IconeDoMapa }) {
-  const [falhou, definirFalha] = useState(false);
-  useEffect(() => definirFalha(false), [icone?.endereco]);
-  return <span className="icone-do-resultado-mapa" aria-hidden="true">
-    {icone && !falhou ? <img src={icone.endereco} alt="" onError={() => definirFalha(true)} /> : '?'}
-  </span>;
 }
 
 function VinculosDoMarcador({ guia, marcador, marcacoes, conquistasSteam, controle }: {

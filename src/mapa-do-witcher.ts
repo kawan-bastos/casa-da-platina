@@ -88,5 +88,10 @@ export function marcadoresDoItemDoWitcher(item: string) {
 }
 
 export function marcadoresDoPassoDoWitcher(passo: number, capitulo: string) {
+  if (capitulo === 'pomar-branco') {
+    const passoRelacionado = passo === 1 ? 2 : passo === 4 ? 3 : passo;
+    return mapasDoWitcher[0].regioes[0].marcadores.filter((ponto) =>
+      passoDoMarcadorDoWitcher(ponto.camada, ponto.titulo) === passoRelacionado);
+  }
   return pontosComVinculos.filter((ponto) => ponto.guia?.capitulo === capitulo && ponto.guia.passo === passo);
 }

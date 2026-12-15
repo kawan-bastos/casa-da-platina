@@ -24,7 +24,9 @@ import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a-steam';
-import { alvoDoPassoDoMapa, marcadorDoPassoDoWitcher, marcadoresDaListaDoWitcher, marcadoresDoItemDoWitcher, marcadoresDoPassoDoWitcher } from './mapa-do-witcher';
+import { alvoDoPassoDoMapa, marcadoresDaListaDoWitcher, marcadoresDoItemDoWitcher, marcadoresDoPassoDoWitcher } from './mapa-do-witcher';
+import { iconeDoPontoDoWitcher } from './cartografia-do-witcher';
+import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
 
 const tituloDoGuia = 'titulo-guia-publicado';
 const idDaColecaoDeGwent = 'guia-lista-colecao-de-cartas';
@@ -234,19 +236,18 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
 
   function locaisNoMapa(pontos: readonly { identificador: string; titulo: string }[], rotulo: string) {
     if (!pontos.length) return null;
-    if (pontos.length === 1) return <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, {
-      secao: 'mapa', marcador: pontos[0].identificador,
-    }, origem)}>{rotulo}</a>;
     return <details className="locais-do-guia-no-mapa">
       <summary>
-        <Icone nome="mapa" />
         <span className="rotulo-dos-locais-no-mapa">{rotulo}</span>
-        <span className="quantidade-de-locais-no-mapa">{pontos.length}<span className="rotulo-acessivel"> locais</span></span>
+        <span className="quantidade-de-locais-no-mapa">{pontos.length}<span className="rotulo-acessivel">{pontos.length === 1 ? ' local' : ' locais'}</span></span>
         <Icone nome="chevron" />
       </summary>
-      <ul>{pontos.map((ponto) => <li key={ponto.identificador}><a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, {
-        secao: 'mapa', marcador: ponto.identificador,
-      }, origem)}>{ponto.titulo}</a></li>)}</ul>
+      <ul>{pontos.map((ponto) => <li key={ponto.identificador}>
+        <IconeDoLocalNoMapa icone={iconeDoPontoDoWitcher(ponto.identificador)} />
+        <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, {
+          secao: 'mapa', marcador: ponto.identificador,
+        }, origem)}>{ponto.titulo}</a>
+      </li>)}</ul>
     </details>;
   }
 
@@ -285,11 +286,9 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: (spoiler) => spoiler?.texto ?? null,
                 }} />
                 {lista.itens.some(({ texto }) => texto.includes('Comprar de Elsa,') || texto.startsWith('Zoltan Chivay ·')
-                  || texto.startsWith('Demônio do Poço ·')) && <a className="ligacao-inicio"
-                    href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa', marcador: marcadorDoPassoDoWitcher(
-                      lista.identificador === 'contratos-base' ? 6 : lista.identificador.includes('neutras') ? 3 : 2) }, origem)}>
-                    Ver locais em Pomar Branco no mapa
-                  </a>}
+                  || texto.startsWith('Demônio do Poço ·')) && locaisNoMapa(marcadoresDoPassoDoWitcher(
+                    lista.identificador === 'contratos-base' ? 6 : lista.identificador.includes('neutras') ? 3 : 2,
+                    'pomar-branco'), 'Ver locais em Pomar Branco no mapa')}
                 {locaisNoMapa(marcadoresDaListaDoWitcher(lista.identificador), 'Abrir locais relacionados no mapa')}
                 {vinculos(guia.conquistas.filter((conquista) => conquista.listas.includes(lista.identificador))
                   .map(({ identificador }) => identificador), 'conquista')}
@@ -436,11 +435,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                           </p>
                         )}
                         {cartaoDaConquista(conquista)}
-                        {etapaAberta.identificador === 'pomar-branco' && marcadorDoPassoDoWitcher(indice + 1) &&
-                          <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, {
-                            secao: 'mapa', marcador: marcadorDoPassoDoWitcher(indice + 1),
-                          }, origem)}>Ver este local no mapa de Pomar Branco</a>}
-                        {etapaAberta.identificador !== 'pomar-branco' && locaisNoMapa(
+                        {locaisNoMapa(
                           marcadoresDoPassoDoWitcher(indice + 1, etapaAberta.identificador), 'Ver locais deste passo no mapa')}
                         {(checklist || conquista === 'card-collector' || conquista === 'i-have-a-gwent-problem') && <div className="acoes-do-passo">
                           {checklist && vinculos([checklist], 'lista')}
