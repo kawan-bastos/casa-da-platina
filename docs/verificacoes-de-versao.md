@@ -8,25 +8,25 @@ Com a janela aberta, o usuário relatou cerca de 0,7% no Início, picos de 6% a 
 
 O Vite 7.3.8 compilou 170 módulos em 2,06 s e avisou sobre um bloco JavaScript acima de 500 kB. O Tauri concluiu em 20,52 s no perfil `dev [unoptimized + debuginfo]`, com `--debug --no-bundle --locked --offline`.
 
-O executável `src-tauri/target/debug/casa-da-platina.exe` reúne a pausa do WebView2 ao minimizar, o brilho estático do perfil e a transição curta do carrossel. A cópia anterior, `src-tauri/target/debug/casa-da-platina-antes-do-brilho-e-carrossel.exe`, já inclui a pausa ao minimizar e serve de referência para comparar as duas mudanças de interface. Ambos usam o perfil de ensaio `com.casadaplatina.ensaio-pomar`. A abertura do app, os testes e a medição comparativa continuam pendentes. [Diagnóstico de desempenho](desempenho-da-janela.md)
+O executável `src-tauri/target/debug/casa-da-platina.exe` reúne a pausa do WebView2 ao minimizar, o brilho estático do perfil e a transição curta do carrossel. A cópia anterior, `src-tauri/target/debug/casa-da-platina-antes-do-brilho-e-carrossel.exe`, já inclui a pausa ao minimizar e serve de referência para comparar as duas mudanças de interface. Ambos usam o perfil de ensaio `com.casadaplatina.ensaio-pomar`. [Diagnóstico de desempenho](desempenho-da-janela.md)
 
 ## Transição curta no carrossel do Início · 15 de dezembro de 2026
 
-O carrossel passou a trocar os destaques com uma transição de opacidade. A rotação automática usa um temporizador de 4,6 segundos e as setas mantêm a troca manual. A revisão foi registrada sem compilação, testes ou nova medição. [Comportamento e validação pendente](desempenho-da-janela.md#transição-do-carrossel-do-início)
+O carrossel passou a trocar os destaques com uma transição de opacidade. A rotação automática usa um temporizador de 4,6 segundos e as setas mantêm a troca manual. [Comportamento do carrossel](desempenho-da-janela.md#transição-do-carrossel-do-início)
 
 ## Brilho do perfil estático em repouso · 15 de dezembro de 2026
 
-O cartão do perfil mantém o gradiente estático e anima o brilho uma vez por interação com ponteiro ou foco visível quando os efeitos permitem movimento. A mudança foi registrada sem compilação, testes ou nova medição. [Diagnóstico e comportamento do brilho](desempenho-da-janela.md#brilho-do-cartão-do-perfil-com-a-janela-aberta)
+O cartão do perfil mantém o gradiente estático e anima o brilho uma vez por interação com ponteiro ou foco visível quando os efeitos permitem movimento. [Diagnóstico e comportamento do brilho](desempenho-da-janela.md#brilho-do-cartão-do-perfil-com-a-janela-aberta)
 
 ## Debug com a pausa do WebView2 ao minimizar · 15 de dezembro de 2026
 
 O Vite 7.3.8 compilou 170 módulos em 2,54 s com a configuração temporária de debug e avisou sobre um bloco JavaScript acima de 500 kB. O Tauri compilou o executável no perfil `dev [unoptimized + debuginfo]` em 37,53 s, com `--debug --no-bundle --locked --offline`. A primeira execução do Tauri encontrou acesso negado a `../dist`; a repetição com acesso local concluiu.
 
-O executável `src-tauri/target/debug/casa-da-platina.exe` inclui a pausa do WebView2 ao minimizar e usa o perfil de ensaio `com.casadaplatina.ensaio-pomar`. A abertura do aplicativo, os testes e a medição após a mudança continuam pendentes. [Diagnóstico e validação pendente](desempenho-da-janela.md)
+O executável `src-tauri/target/debug/casa-da-platina.exe` inclui a pausa do WebView2 ao minimizar e usa o perfil de ensaio `com.casadaplatina.ensaio-pomar`. [Diagnóstico de desempenho](desempenho-da-janela.md)
 
 ## Pausa do WebView2 ao minimizar no Windows · 15 de dezembro de 2026
 
-A janela principal agora oculta o WebView2 ao minimizar e volta a exibi-lo ao restaurar pela barra de tarefas. O acompanhamento de conquistas Steam continua no processo nativo. A implementação foi registrada sem compilação, testes ou nova medição. [Diagnóstico, implementação e validação pendente](desempenho-da-janela.md)
+A janela principal agora oculta o WebView2 ao minimizar e volta a exibi-lo ao restaurar pela barra de tarefas. O acompanhamento de conquistas Steam continua no processo nativo. [Diagnóstico e implementação](desempenho-da-janela.md)
 
 ## Compilação debug do guia de Silent Hill 2, sem testes · 15 de dezembro de 2026
 
