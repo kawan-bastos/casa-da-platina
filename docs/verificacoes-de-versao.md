@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug com os links azuis, sem testes · 15 de dezembro de 2026
+
+Após pedido explícito do usuário, Vite compilou **167 módulos em 1,97 s** e Tauri concluiu em **`dev [unoptimized + debuginfo]`, 7,46 s**. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado `com.casadaplatina.ensaio-pomar`, com `--debug --no-bundle --locked --offline`. O executável inclui os links azuis de conquistas, mapa e checklist. O Vite manteve o aviso de tamanho do chunk principal.
+
+Nenhum teste, checagem TypeScript, instalador, abertura do aplicativo ou push foi executado. A conferência visual dos links continua pendente. As entradas seguintes registram as entregas anteriores.
+
 ## Links azuis nos grupos recolhíveis, sem testes ou compilação · 15 de dezembro de 2026
 
 Os vínculos relacionados de conquistas, checklists, colecionáveis e posições no mapa receberam estilo compartilhado de texto azul, com sublinhado no hover/foco, contorno de foco por teclado e quebra de textos longos. Foi removida a regra do mapa integrado que apresentava links relacionados como botões preenchidos. A alteração se limita a CSS; os destinos, o comportamento dos grupos recolhíveis, os cartões de conquista com ícones oficiais e a persistência permanecem. [Padrão](interface-dos-guias.md#o-que-reutilizar) · [Alcance e pendências](indice-dos-guias.md#links-relacionados-nos-grupos-recolhíveis--15-de-dezembro-de-2026).

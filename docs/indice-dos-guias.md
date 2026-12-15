@@ -12,7 +12,7 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 
 The Witcher 3, Silent Hill 2 Remake e Cuphead passam a compartilhar links de texto azul para conquistas e checklists relacionados. No Witcher, o estilo inclui as posições no mapa e o retorno do cartão do mapa ao roteiro ou à coleta. Os colecionáveis de fim de capítulo também usam azul. Foram retirados preenchimento, borda e espaçamento de botão desses vínculos, com sublinhado ao passar o mouse/receber foco e contorno para foco por teclado. Destinos, abertura dos grupos, cartões de conquista e gravação do progresso foram preservados. [Padrão de apresentação](interface-dos-guias.md#o-que-reutilizar).
 
-Sem testes, checagem TypeScript, compilação ou abertura do aplicativo nesta alteração, conforme solicitado. Pendente nos três guias: conferir apresentação, foco por teclado e quebra de textos em janela estreita; no Witcher, conferir também os links entre mapa, passos e checklists. O debug gerado antes desta revisão ainda não contém o novo estilo.
+Sem testes, checagem TypeScript, compilação ou abertura do aplicativo durante a alteração, conforme solicitado. Após pedido posterior, o debug foi recompilado com o novo estilo: Vite 167 módulos/1,97 s e Tauri dev/7,46 s, sem testes ou abertura do aplicativo. Pendente nos três guias: conferir apresentação, foco por teclado e quebra de textos em janela estreita; no Witcher, conferir também os links entre mapa, passos e checklists.
 
 ## Players compartilhados — 15 de dezembro de 2026
 
