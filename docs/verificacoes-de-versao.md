@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Ícones dos locais e grupos de Pomar Branco, sem testes ou compilação · 15 de dezembro de 2026
+
+As listas de locais do guia reutilizam os ícones da cartografia por ID e o componente extraído da busca do mapa, preservando sua alternativa `?` em caso de falha. O cabeçalho expansível perdeu o ícone genérico de mapa. Pomar Branco passou a usar o mesmo grupo dos demais capítulos, inclusive quando existe um único local, reunindo os pontos pelas relações de camada/título já usadas na região. As referências de Pomar Branco nos checklists também usam o grupo. Nenhum novo ponto, coordenada ou chave de progresso foi criado. [Padrão](interface-dos-guias.md#o-que-reutilizar) · [Pendências](indice-dos-guias.md#ícones-dos-locais-e-grupos-em-pomar-branco--15-de-dezembro-de-2026).
+
+Nenhum teste, checagem TypeScript, compilação, abertura do aplicativo ou push foi executado. Revisão somente do código, do diff e das imagens fornecidas pelo usuário. Entrega em commits locais; apresentação dos ícones, teclado e destinos ficam pendentes para conferência pelo usuário. O debug anterior não inclui esta alteração.
+
 ## Debug com o controle expansível de locais, sem testes · 15 de dezembro de 2026
 
 Após pedido explícito do usuário, Vite compilou **167 módulos em 2,02 s** e Tauri concluiu em **`dev [unoptimized + debuginfo]`, 6,42 s**. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado `com.casadaplatina.ensaio-pomar`, com `--debug --no-bundle --locked --offline`. O executável inclui o controle de locais no mapa com fundo, borda, ícone, contador e seta de abertura. O Vite manteve o aviso de tamanho do chunk principal.

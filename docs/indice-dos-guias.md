@@ -8,6 +8,12 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Guia incluído: jogo base e The Delicious Last Course. Campanha completa de validação pendente. |
 
+## Ícones dos locais e grupos em Pomar Branco — 15 de dezembro de 2026
+
+The Witcher 3 passa a mostrar os ícones usados no mapa junto aos nomes dos locais dentro dos grupos expansíveis, com o mesmo componente da busca e as mesmas referências remotas por ID. O ícone de mapa foi retirado do cabeçalho. Os grupos agora também aparecem com um único local, incluindo os passos e as referências de checklist de Pomar Branco que antes usavam links diretos separados. Pomar Branco reúne os pontos relacionados por camada/título; as outras regiões mantêm seus vínculos editoriais. IDs, coordenadas, destinos e conclusões permanecem. [Padrão e componentes](interface-dos-guias.md#o-que-reutilizar).
+
+Sem testes, TypeScript, compilação ou abertura do aplicativo nesta revisão. Pendem a apresentação dos ícones com rede, a alternativa sem imagens, os grupos de Pomar Branco, foco por teclado e navegação aos pontos. O debug anterior ainda não contém esta revisão. Os registros abaixo descrevem as entregas anteriores.
+
 ## Controle para expandir locais no mapa — 15 de dezembro de 2026
 
 Em The Witcher 3, os grupos **Ver locais deste passo no mapa** e **Abrir locais relacionados no mapa**, usados nos passos e checklists, receberam aparência de botão expansível com fundo, borda, ícone, contador e seta de abertura. A lista conserva os links azuis e os destinos anteriores; um único ponto continua como link direto. A interação permanece em `details`/`summary` nativos, com foco visível e quebra de título. [Padrão](interface-dos-guias.md#o-que-reutilizar).
