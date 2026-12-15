@@ -394,7 +394,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         onde: 'Cadeias As Perseguições dos Heróis e Punhos da Fúria, mais os pontos de interesse das ilhas',
         como: [
           'Em As Perseguições dos Heróis, vença as três primeiras corridas para abrir a final. Marque as quatro provas ao concluir.',
-          'Em Punhos da Fúria, vença os três lutadores iniciais de Skellige antes de desafiar Olaf. Confira se há uma final liberada no Diário.',
+          'Em Punhos da Fúria, vença Valgard no Porto de Kaer Trolde, Einar em Harviken e Grim a oeste de Arinbjorn, em qualquer ordem. Depois, siga o Diário até a arena a nordeste do Porto Urialla para enfrentar Olaf.',
           'Fabrique bombas capazes de destruir ninhos, como Metralha. Derrote os monstros ao redor dos cinco ninhos de Skellige e use a ação de destruir ao se aproximar.',
         ].join('\n'),
         checklist: 'corridas-base',

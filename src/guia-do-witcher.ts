@@ -59,7 +59,13 @@ const cartasPorCapitulo: Readonly<Partial<Record<string, readonly string[]>>> = 
     'Geralt of Rivia', 'Foltest: The Steel-Forged', 'Emhyr var Emreis: The Relentless',
     'Francesca Findabair: Queen of Dol Blathanna', 'Eredin: Bringer of Death',
   ],
-  skellige: ['Draug', 'Mysterious Elf', 'Yaevinn', 'Vampire: Katakan', 'Emhyr var Emreis: The White Flame', 'Iorveth'],
+  skellige: [
+    'Leshen', 'Draug', 'Mysterious Elf', 'Yaevinn', 'Vampire: Katakan', 'Emhyr var Emreis: The White Flame', 'Iorveth',
+    'Arachas (1 de 3)', 'Arachas (2 de 3)', 'Arachas (3 de 3)', 'Fiend', 'Crone: Whispess', 'Thaler',
+    'Werewolf', 'Elven Skirmisher (3 de 3)', 'Scorch (3 de 3)', 'Vampire: Ekimmara', 'Foglet', 'Ice Giant',
+    'Vampire: Fleder', 'Ghoul (3 de 3)', 'Harpy', 'Nekker (2 de 3)', 'Botchling', 'Earth Elemental',
+    'Eredin: Commander of the Red Riders', 'Scorch (2 de 3)',
+  ],
   'hos-inicio': ['Cow'],
   'hos-final': ['Olgierd von Everec', 'Toad'],
 };

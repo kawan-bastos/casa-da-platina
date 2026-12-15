@@ -91,6 +91,10 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
       <a href={fonteDoMapaDoWitcher.endereco} target="_blank" rel="noopener noreferrer">Pomar Branco · conjunto original e revisão</a>
       <a href={fonteDoMapaDeVelen.endereco} target="_blank" rel="noopener noreferrer">Velen e Novigrad · conjunto original e revisão</a>
       <a href={fonteDoMapaDeSkellige.endereco} target="_blank" rel="noopener noreferrer">Skellige · dados da continuação comunitária e revisão</a>
+      <a href="https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js"
+        target="_blank" rel="noopener noreferrer">Skellige · origem das três posições complementares</a>
+      <a href="https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/cards.js"
+        target="_blank" rel="noopener noreferrer">Skellige · estoques de cartas por taverneiro</a>
       <a href="https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/skellige"
         target="_blank" rel="noopener noreferrer">Terreno de Skellige · montagem de msinger a partir do REDkit</a>
       <a href="https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-velen.js"
