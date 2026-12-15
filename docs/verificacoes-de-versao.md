@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Links azuis nos grupos recolhíveis, sem testes ou compilação · 15 de dezembro de 2026
+
+Os vínculos relacionados de conquistas, checklists, colecionáveis e posições no mapa receberam estilo compartilhado de texto azul, com sublinhado no hover/foco, contorno de foco por teclado e quebra de textos longos. Foi removida a regra do mapa integrado que apresentava links relacionados como botões preenchidos. A alteração se limita a CSS; os destinos, o comportamento dos grupos recolhíveis, os cartões de conquista com ícones oficiais e a persistência permanecem. [Padrão](interface-dos-guias.md#o-que-reutilizar) · [Alcance e pendências](indice-dos-guias.md#links-relacionados-nos-grupos-recolhíveis--15-de-dezembro-de-2026).
+
+**Nenhum teste, checagem TypeScript, compilação, abertura do aplicativo ou ensaio visual foi executado, conforme solicitado.** Revisão somente do código e do diff. Entrega em commits locais, sem push. O executável debug anterior não inclui esta alteração; apresentação e navegação ficam pendentes para conferência pelo usuário.
+
 ## Debug com o player do YouTube e receitas de Toussaint, sem testes · 15 de dezembro de 2026
 
 Após pedido explícito do usuário, Vite compilou **167 módulos em 2,34 s** e Tauri concluiu em **`dev [unoptimized + debuginfo]`, 12,70 s**. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado `com.casadaplatina.ensaio-pomar`, com `--debug --no-bundle --locked --offline`. O executável inclui o player do YouTube apresentado diretamente nos passos, além das receitas e descrições de Toussaint acrescentadas após o debug anterior. O Vite manteve o aviso de tamanho do chunk principal. A primeira tentativa Tauri teve a resolução de `../dist` bloqueada pelo ambiente restrito; a repetição com acesso aos caminhos locais concluiu.

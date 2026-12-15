@@ -8,6 +8,12 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Guia incluído: jogo base e The Delicious Last Course. Campanha completa de validação pendente. |
 
+## Links relacionados nos grupos recolhíveis — 15 de dezembro de 2026
+
+The Witcher 3, Silent Hill 2 Remake e Cuphead passam a compartilhar links de texto azul para conquistas e checklists relacionados. No Witcher, o estilo inclui as posições no mapa e o retorno do cartão do mapa ao roteiro ou à coleta. Os colecionáveis de fim de capítulo também usam azul. Foram retirados preenchimento, borda e espaçamento de botão desses vínculos, com sublinhado ao passar o mouse/receber foco e contorno para foco por teclado. Destinos, abertura dos grupos, cartões de conquista e gravação do progresso foram preservados. [Padrão de apresentação](interface-dos-guias.md#o-que-reutilizar).
+
+Sem testes, checagem TypeScript, compilação ou abertura do aplicativo nesta alteração, conforme solicitado. Pendente nos três guias: conferir apresentação, foco por teclado e quebra de textos em janela estreita; no Witcher, conferir também os links entre mapa, passos e checklists. O debug gerado antes desta revisão ainda não contém o novo estilo.
+
 ## Players compartilhados — 15 de dezembro de 2026
 
 The Witcher 3, Silent Hill 2 Remake e Cuphead usam o mesmo `VideoDoPasso`. O player nativo do YouTube passa a aparecer ao expandir o passo, dentro do cartão com as cores do aplicativo, título, canal, tempo inicial e link externo. O botão intermediário de reprodução foi removido. O vídeo aguarda a ação no próprio YouTube, respeita os limites do trecho e é desmontado ao recolher o passo. [Padrão de apresentação](interface-dos-guias.md#player-dos-passos).
