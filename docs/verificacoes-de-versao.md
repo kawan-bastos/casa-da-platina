@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug com o player do YouTube e receitas de Toussaint, sem testes · 15 de dezembro de 2026
+
+Após pedido explícito do usuário, Vite compilou **167 módulos em 2,34 s** e Tauri concluiu em **`dev [unoptimized + debuginfo]`, 12,70 s**. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado `com.casadaplatina.ensaio-pomar`, com `--debug --no-bundle --locked --offline`. O executável inclui o player do YouTube apresentado diretamente nos passos, além das receitas e descrições de Toussaint acrescentadas após o debug anterior. O Vite manteve o aviso de tamanho do chunk principal. A primeira tentativa Tauri teve a resolução de `../dist` bloqueada pelo ambiente restrito; a repetição com acesso aos caminhos locais concluiu.
+
+Nenhum teste, checagem TypeScript, instalador, abertura do aplicativo ou push foi executado. A compilação não confirma a apresentação ou reprodução do vídeo na janela; essas conferências permanecem pendentes. As entradas seguintes registram as entregas anteriores.
+
 ## Player nativo do YouTube nos passos, sem testes ou compilação · 15 de dezembro de 2026
 
 O componente compartilhado `VideoDoPasso` apresenta o iframe do YouTube ao expandir o passo em The Witcher 3, Silent Hill 2 Remake e Cuphead. O cartão recebeu cabeçalho com título, canal e instante inicial, player com controles nativos e rodapé com link externo sempre disponível. Foram removidos os botões intermediários de abrir/fechar player e desativada a reprodução automática. Os parâmetros de início/fim, o domínio de incorporação e a desmontagem ao recolher o passo foram preservados. [Padrão](interface-dos-guias.md#player-dos-passos) · [Alcance e pendências](indice-dos-guias.md#players-compartilhados--15-de-dezembro-de-2026).
