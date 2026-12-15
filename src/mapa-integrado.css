@@ -67,7 +67,6 @@
 .orientacao-do-local { margin-top: 0.6rem; }
 .orientacao-do-local summary { color: #abc6d5; font-size: 0.8rem; cursor: pointer; }
 .mapa-integrado .detalhe-marcador .marcacao-guia { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--borda); font-size: 0.8rem; }
-.mapa-integrado .vinculos-guia-publicado a:first-child { display: block; padding: 0.45rem; border: 1px solid #57e9ee; border-radius: 0.4rem; text-align: center; text-decoration: none; color: #a6f5f4; background: #0b3038; }
 .mapa-integrado .lista-de-locais-do-mapa { padding: 0.7rem; border: 1px solid #3d5363; border-radius: 0.4rem; background: #0b151ef2; }
 .titulo-resultados-busca { margin: 0 0 0.4rem; font-size: 0.9rem; }
 .mapa-integrado .regiao-mapa > .contagem { position: absolute; bottom: 3rem; left: 0.8rem; z-index: 1000; padding: 0.3rem 0.5rem; background: #080d12d9; }
