@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug da interface do Cuphead, sem testes · 15 de dezembro de 2026
+
+Após solicitação do usuário, Vite compilou **170 módulos em 2,04 s** com a configuração temporária `.tmp/vite-debug.config.ts`, usando `preserveSymlinks` e a resolução explícita do `scheduler@0.28.0`. O Tauri concluiu em **`dev [unoptimized + debuginfo]`, 13,27 s**, com `--debug --no-bundle --locked --offline` e `.tmp/pomar-branco/tauri-ensaio.json`. Saída: `src-tauri/target/debug/casa-da-platina.exe`, identidade `com.casadaplatina.ensaio-pomar`. O Vite manteve o aviso de tamanho do bloco JavaScript principal.
+
+O carregador `runner` e o Vite sem configuração temporária falharam ao resolver dependências/caminhos no sandbox; a execução Tauri precisou de permissão fora do sandbox para canonicalizar `../dist`. A configuração normal do projeto não foi alterada. Nenhum teste ou checagem TypeScript separada foi executado; o aplicativo não foi aberto. Não houve instalador ou push. A apresentação da capa de Cuphead no cabeçalho permanece sem conferência visual.
+
 ## Debug do guia readaptado ao mapa, sem testes · 15 de dezembro de 2026
 
 Após solicitação do usuário, o Vite compilou 170 módulos em **2,08 s** e o Tauri concluiu em **`dev [unoptimized + debuginfo]`, 12,32 s**, com `--debug --no-bundle --locked --offline` e a configuração isolada `.tmp/pomar-branco/tauri-ensaio.json`. Executável gerado em `src-tauri/target/debug/casa-da-platina.exe`, identidade `com.casadaplatina.ensaio-pomar`. Inclui a readaptação do guia e dos vínculos com o mapa documentada no commit `1041f94`.

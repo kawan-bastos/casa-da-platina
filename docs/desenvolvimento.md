@@ -42,11 +42,37 @@ O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa d
 Executar a partir da raiz do repositório somente após o pedido de compilação. Estes são os comandos utilizados nas últimas entregas locais, com as dependências já instaladas e no cache:
 
 ```powershell
-pnpm exec vite build --configLoader runner
+pnpm exec vite build --config .tmp/vite-debug.config.ts
 node node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle --config .tmp/pomar-branco/tauri-ensaio.json -- --locked --offline
 ```
 
 O primeiro comando prepara os arquivos estáticos da interface que serão incorporados ao aplicativo; a mensagem de produção do Vite não significa um executável Rust release. O segundo usa explicitamente `--debug` e deve terminar no perfil `dev [unoptimized + debuginfo]`. Não omitir `--debug`, não executar comandos de teste e não iniciar a janela depois da compilação. A chamada direta ao CLI evita o problema observado no Windows ao encaminhar `-- --locked` pelo comando pnpm tauri.
+
+Nesta sessão, o carregador `runner` não encontrou `@vitejs/plugin-react`, e o Vite sem configuração alternativa recebeu `EPERM` ao resolver `src/principal.tsx`. O build da interface passou com uma configuração temporária, ignorada pelo Git, que preserva os links simbólicos e aponta `scheduler` diretamente para o pacote local:
+
+```ts
+import react from '@vitejs/plugin-react';
+import { resolve } from 'node:path';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    preserveSymlinks: true,
+    alias: [{
+      find: /^scheduler$/,
+      replacement: resolve(process.cwd(), 'node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/index.js'),
+    }],
+  },
+  clearScreen: false,
+  server: {
+    host: '127.0.0.1', port: 1420, strictPort: true,
+    watch: { ignored: ['**/src-tauri/**'] },
+  },
+});
+```
+
+Se `.tmp/vite-debug.config.ts` não existir, recrie-a na raiz com esse conteúdo antes de executar o comando do Vite.
 
 O arquivo `.tmp/pomar-branco/tauri-ensaio.json` é temporário, ignorado pelo Git e pode não existir em outro checkout. Seu conteúdo usado nesta sessão é:
 
