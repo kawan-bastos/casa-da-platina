@@ -1,9 +1,9 @@
-import { arteDoCuphead, estimativasDoCuphead, fontesDoCuphead, guiaPublicadoDoCuphead } from './guia-do-cuphead';
+import { arteDoCuphead, estimativasDoCuphead, fontesDoCuphead, guiaPublicadoDoCuphead, resumoDoCuphead } from './guia-do-cuphead';
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
-import { usarEntradaDeGuiaOnline } from './catalogo-dos-guias-online';
+import { encontrarEntradaDeGuiaOnline, usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { dificuldadesDosGuias, situacoesDosGuias, temposDosGuias,
   type OpcoesDosGuias } from './filtros-de-navegacao';
 import { valorDaDificuldade, valorDoTempo, type Estimativa } from './comparacoes-de-platina';
@@ -25,6 +25,7 @@ type Jornada = ReturnType<typeof resumirJornadas>['emAndamento'][number];
 type Faixa = (typeof dificuldadesDosGuias)[number];
 type Cartao = {
   pacote: Pacote;
+  resumo?: EntradaDeGuiaOnline;
   titulo?: string;
   plataformas: string[];
   estimativas: { dificuldade: Estimativa; tempo: Estimativa };
@@ -40,8 +41,9 @@ const classificador = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const plataformasParaBusca = [...plataformasDoGuiaPublicado, 'PC (Windows)', 'Xbox One', 'Xbox Series X|S', 'PlayStation 4', 'PlayStation 5'];
 const cartoes: Cartao[] = [
   { pacote: guiaPublicadoDoCuphead, plataformas: guiaPublicadoDoCuphead.jogo.plataformas,
+    resumo: resumoDoCuphead,
     estimativas: estimativasDoCuphead, filtros: plataformasParaBusca, busca: 'PS4 PS5 DLC The Delicious Last Course',
-    imagem: arteDoCuphead, semPerdiveis: true,
+    imagem: arteDoCuphead, semPerdiveis: resumoDoCuphead.semPerdiveis,
     fonte: { nome: 'PlayStationTrophies', url: fontesDoCuphead.dificuldade },
     descricao: '25–50 h para o jogo base; DLC: mais 8–15 h. Estimativa editorial para iniciantes.' },
   {
@@ -51,6 +53,7 @@ const cartoes: Cartao[] = [
   },
   {
     pacote: guiaPublicadoDoSilentHill, plataformas: plataformasDoSilentHill, estimativas: estimativasDoSilentHill,
+    resumo: resumoDoSilentHill,
     filtros: [...plataformasDoSilentHill, 'PC (Windows)', 'Xbox Series X|S', 'PlayStation 5'],
     busca: 'PS5 Xbox Play Anywhere', imagem: arteDoSilentHill,
     semPerdiveis: resumoDoSilentHill.semPerdiveis,
@@ -154,7 +157,7 @@ type Propriedades = {
 };
 
 export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedades) {
-  const entrada = usarEntradaDeGuiaOnline(resumoDoSilentHill);
+  const catalogoOnline = usarCatalogoDeGuiasOnline();
   const arte = selecao.jogos.find(temConquistasSteam)?.id_arte;
   const arteSilentHill = selecao.jogos.find((jogo) => jogo.id_aplicativo_steam === idSteamDoSilentHill)?.id_arte;
   const { estado: progresso, recarregar: recarregarProgresso } = useProgressoDosGuias(guiasPublicados);
@@ -169,7 +172,8 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
   const dificuldade = dificuldadesDosGuias.find(({ valor }) => valor === opcoes.dificuldade);
   const tempo = temposDosGuias.find(({ valor }) => valor === opcoes.tempo);
   const visiveis = cartoes.flatMap((incluido, indice) => {
-    const cartao: Cartao = entrada && incluido.pacote === guiaPublicadoDoSilentHill
+    const entrada = incluido.resumo && encontrarEntradaDeGuiaOnline(catalogoOnline, incluido.resumo);
+    const cartao: Cartao = entrada
       ? { ...incluido, titulo: entrada.titulo, plataformas: entrada.plataformas, estimativas: entrada.estimativas,
         filtros: [...entrada.plataformas, ...incluido.filtros], semPerdiveis: entrada.semPerdiveis }
       : incluido;

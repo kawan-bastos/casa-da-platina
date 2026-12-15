@@ -1,20 +1,21 @@
 import { useMemo, useState, type Ref } from 'react';
-import { catalogoDoCuphead as catalogo, iconesDoCuphead as iconesPublicos } from './guia-do-cuphead';
 import { normalizarTextoDeBusca } from './busca';
 import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
+import { usarDadosDoCuphead } from './cuphead-online';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import {
   arteDoCuphead, capaDoCuphead, capturasDoCuphead,
-  chaveDaPlataformaDoCuphead, edicoesDoCuphead, estimativasDoCuphead, fontesDoCuphead,
-  guiasDoCuphead, idSteamDoCuphead, idsDeProgressoDoCuphead, jogoDoCuphead,
-  plataformaDoCupheadSalva, podeOcultarConquistaDoCuphead, slugDoCuphead, type PlataformaDoCuphead,
+  chaveDaPlataformaDoCuphead, dadosIncluidosDoCuphead, edicoesDoCuphead, estimativasDoCuphead, fontesDoCuphead,
+  iconesDoCuphead, iconesDoGuiaDoCuphead, idSteamDoCuphead, idsDeProgressoDoCuphead, jogoDoCuphead, montarGuiasDoCuphead,
+  plataformaDoCupheadSalva, slugDoCuphead, type DadosDoCuphead, type PlataformaDoCuphead,
 } from './guia-do-cuphead';
 import { Icone } from './inicio';
 import { GuiaDoCuphead } from './interface-do-guia-cuphead';
+import type { Guia } from './pacotes';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
@@ -31,14 +32,14 @@ const dadosDaFicha = {
 };
 const galeria = capturasDoCuphead.map(({ url, descricao }) => ({ incluida: url, descricao }));
 const chaveDoTitulo = (texto: string) => normalizarTextoDeBusca(texto).replace(/[^a-z0-9]+/g, '');
-const idsPorTitulo = new Map(catalogo
-  .flatMap(({ id, titulo, ingles }) => [[chaveDoTitulo(titulo), id], [chaveDoTitulo(ingles), id]] as const));
-const arquivosDosIcones = new Map(Object.entries(iconesPublicos));
-const idsPorIcone = new Map(Object.entries(iconesPublicos).map(([id, icone]) => [icone, id]));
-function usarConquistasDoCuphead() {
+function usarConquistasDoCuphead(dados: DadosDoCuphead) {
   const { estado } = useRastreamentoSteam(idSteamDoCuphead);
   return useMemo(() => {
-    const icones = new Map(arquivosDosIcones);
+    const icones = new Map(Object.entries(iconesDoGuiaDoCuphead(dados)));
+    const idsPorIcone = new Map([...Object.entries(iconesDoCuphead), ...icones].map(([id, icone]) => [icone, id]));
+    const idsPorTitulo = new Map([...dadosIncluidosDoCuphead.objetivos, ...dados.objetivos]
+      .flatMap(({ id, titulo, ingles }) => [[chaveDoTitulo(titulo), id], [chaveDoTitulo(ingles), id]] as const));
+    const ocultas = new Set(dados.objetivos.filter(({ oculta }) => oculta).map(({ id }) => id));
     const porObjetivo = new Map<string, DefinicaoConquistaSteam>();
     const desbloqueios = new Set<string>();
     for (const definicao of estado?.definicoes ?? []) {
@@ -49,17 +50,17 @@ function usarConquistasDoCuphead() {
       if (definicao.icone) icones.set(id, definicao.icone);
       if (estado?.desbloqueios && Object.hasOwn(estado.desbloqueios, definicao.identificador)) desbloqueios.add(id);
     }
-    return { icones, porObjetivo, desbloqueios };
-  }, [estado]);
+    return { icones, porObjetivo, desbloqueios, ocultas };
+  }, [dados, estado]);
 }
 
-function dadosDasConquistas(plataforma: PlataformaDoCuphead, sincronizacao: ReturnType<typeof usarConquistasDoCuphead>) {
-  return guiasDoCuphead[plataforma].conquistas.map(({ identificador, titulo, texto }) => {
+function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoCuphead, sincronizacao: ReturnType<typeof usarConquistasDoCuphead>) {
+  return guia.conquistas.map(({ identificador, titulo, texto }) => {
     const local = sincronizacao.porObjetivo.get(identificador);
     return {
       identificador: plataforma === 'steam' && local ? local.identificador : identificador,
       titulo, descricao: texto, icone: sincronizacao.icones.get(identificador) ?? null,
-      oculta: local?.oculta ?? podeOcultarConquistaDoCuphead(identificador),
+      oculta: local?.oculta ?? sincronizacao.ocultas.has(identificador),
     };
   });
 }
@@ -96,7 +97,7 @@ function InformacoesDoCuphead({ origem, atalho }: { origem?: OrigemDaFicha; atal
   </aside>;
 }
 
-function SobreOCuphead() {
+function SobreOCuphead({ totalSteam }: { totalSteam: number }) {
   return <>
     <section className="painel galeria-visao-jogo">
       <h2><Icone nome="imagem" /> Capturas do jogo</h2>
@@ -111,7 +112,7 @@ function SobreOCuphead() {
       <h2><Icone nome="trofeu" /> Sobre a platina</h2>
       <dl className="estatisticas-visao-jogo">
         <div><dt>Objetivo na Steam</dt><dd>100% das conquistas</dd></div>
-        <div><dt>Conquistas na lista da Steam</dt><dd>{guiasDoCuphead.steam.conquistas.length}</dd></div>
+        <div><dt>Conquistas na lista da Steam</dt><dd>{totalSteam}</dd></div>
         <div><dt>Dificuldade estimada</dt><dd>{valorDaDificuldade(estimativasDoCuphead.dificuldade)}</dd></div>
         <div><dt>Tempo estimado para o jogo base</dt><dd>{valorDoTempo(estimativasDoCuphead.tempo)}</dd></div>
         <div><dt>Perdíveis definitivos</dt><dd>Não</dd></div>
@@ -146,7 +147,9 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
     try { return plataformaDoCupheadSalva(localStorage); } catch { return 'steam'; }
   });
   const [aviso, definirAviso] = useState(false);
-  const sincronizacao = usarConquistasDoCuphead();
+  const dados = usarDadosDoCuphead();
+  const guias = useMemo(() => montarGuiasDoCuphead(dados), [dados]);
+  const sincronizacao = usarConquistasDoCuphead(dados);
   const secao = destino?.secao === 'conquistas' ? 'conquistas' : mostrarGuia || destino ? 'guia' : 'geral';
   const steam = useProgressoDoJogo(idsDeProgressoDoCuphead.steam, true);
   const xbox = useProgressoDoJogo(idsDeProgressoDoCuphead.xbox, true);
@@ -171,9 +174,9 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
   const mostrarSteam = plataforma === 'steam';
   const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoCuphead} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
-  const dadosSteam = useMemo(() => dadosDasConquistas('steam', sincronizacao), [sincronizacao]);
+  const dadosSteam = useMemo(() => dadosDasConquistas(guias.steam, 'steam', sincronizacao), [guias, sincronizacao]);
   const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam
-    : dadosDasConquistas(plataforma, sincronizacao), [dadosSteam, plataforma, sincronizacao]);
+    : dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [dadosSteam, guias, plataforma, sincronizacao]);
   const caminhoDasConquistas = (conquista?: DefinicaoConquistaSteam) => caminhoDaFicha(jogoDoCuphead,
     { secao: 'conquistas', conquista: conquista && chaveDaConquista(conquista.identificador) }, origem);
   const alvo = destino?.secao === 'conquistas' ? destino.conquista : undefined;
@@ -190,7 +193,7 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
     <div className="conteudo-ficha">
       {mostrarSteam && secao !== 'guia' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />}
       {secao === 'geral' && <div className="blocos-visao-jogo">
-        <SobreOCuphead />
+        <SobreOCuphead totalSteam={guias.steam.conquistas.length} />
         <ConquistasSteam jogo={dadosDaFicha} dadosIncluidos={dadosSteam} resumida conquistaSelecionada={null}
           caminhoParaConquistas={caminhoDasConquistas} aoAbrirLista={() => escolher('steam')} />
       </div>}
@@ -208,6 +211,7 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
           caminhoParaConquistas={caminhoDasConquistas} />
       </>}
       {secao === 'guia' && <GuiaDoCuphead destino={destino} origem={origem} plataforma={plataforma} controle={controle}
+        dados={dados} guia={guias[plataforma]} ocultas={sincronizacao.ocultas}
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}
         icones={sincronizacao.icones} />}
     </div>

@@ -9,26 +9,24 @@ async function gravar(destino, dados) {
 }
 
 const catalogo = await ler('catalogo-dos-guias.json');
-const fontes = new Map([
-  ['silent-hill-2-remake', {
-    roteiro: 'roteiro-silent-hill-2.json',
-    objetivos: 'conquistas-silent-hill-2.json',
-    icones: 'icones-das-conquistas-do-silent-hill.json',
-  }],
-]);
+async function lerGuia(id) {
+  if (id !== 'silent-hill-2-remake') return ler(`guia-${id}.json`);
+  const [roteiro, objetivos, icones] = await Promise.all([
+    ler('roteiro-silent-hill-2.json'), ler('conquistas-silent-hill-2.json'), ler('icones-das-conquistas-do-silent-hill.json'),
+  ]);
+  return { roteiro, objetivos, icones };
+}
 
 await mkdir(destino, { recursive: true });
 for (const { id, versao } of catalogo.guias) {
-  const arquivos = fontes.get(id);
-  if (!arquivos || !/^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/.test(versao)) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id.length > 100
+    || !/^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/.test(versao)) {
     throw new Error(`Entrada de publicação inválida para ${id} na versão ${versao}.`);
   }
-  const dados = Object.fromEntries(await Promise.all(
-    Object.entries(arquivos).map(async ([campo, arquivo]) => [campo, await ler(arquivo)]),
-  ));
+  const dados = await lerGuia(id);
   const pasta = new URL(`guias/${id}/`, destino);
   await mkdir(pasta, { recursive: true });
-  await gravar(new URL(`${versao}.json`, pasta), { versao_esquema: 1, id, versao, ...dados });
+  await gravar(new URL(`${versao}.json`, pasta), { ...dados, versao_esquema: 1, id, versao });
 }
 
 await gravar(new URL('catalogo.json', destino), catalogo);
