@@ -1,0 +1,1991 @@
+{
+  "preparacao": {
+    "aviso": "Os passos revelam chefes, os dois desfechos e o segredo do DLC. Abra os capítulos conforme chegar às áreas. Você pode ocultar as condições secretas nas listas de conquistas.",
+    "metas": {
+      "steam": "São 28 conquistas do jogo base e 14 de The Delicious Last Course: 42 no total. A expansão é necessária para o 100% da lista atual.",
+      "xbox": "São 28 conquistas do jogo base e 14 de The Delicious Last Course: 42 no total. A expansão é necessária para o 100% da lista atual.",
+      "playstation": "A platina Grand Uproar exige os outros 28 troféus base. São 29 no base e 43 contando os 14 do DLC. A edição PS4 funciona no PS5; não é uma lista nativa nova de PS5."
+    },
+    "localizacao": "O roteiro explica as ações em português e mantém nomes ingleses de fases, equipamentos e conquistas para ajudar a reconhecê-los nas listas. A tradução dos nomes pode variar por plataforma.",
+    "orientacoes": [
+      {
+        "titulo": "Uma campanha Regular, repetições e Expert",
+        "paragrafos": [
+          "Comece no Regular. Simple serve para treinar, mas não entrega os contratos necessários para avançar até o final. Ao vencer o Diabo, Expert fica disponível em cada chefe do mesmo arquivo.",
+          "Depois faça os 19 chefes base no Expert, uma nota S, A- ou melhor em todos e P nas seis Run & Gun. Uma nota S não é exigida em todos os chefes. O DLC pede A- nos seis chefes e S em um deles."
+        ]
+      },
+      {
+        "titulo": "Não há perdível definitivo nem save manual",
+        "paragrafos": [
+          "As fases, notas, moedas e escolhas finais podem ser refeitas no mesmo save. O jogo salva automaticamente. Espere o ícone de salvamento sumir e use Sair para o título; não crie um arquivo novo para fazer o outro final.",
+          "As moedas coletadas numa tentativa só ficam guardadas ao concluir a fase. Morrer ou abandonar exige pegá-las de novo nessa tentativa. Moedas já guardadas permanecem, mesmo depois das compras."
+        ]
+      },
+      {
+        "titulo": "Equipamento e expectativa para iniciantes",
+        "paragrafos": [
+          "Use Smoke Bomb para o dash invulnerável e aprenda tiro, salto, parry e troca de arma no tutorial. EX gasta uma carta; Super Art equipada usa cinco. Recomeçar uma luta é parte do aprendizado e não consome moedas.",
+          "Dificuldade editorial: 9/10. Reserve 25–50 h para os objetivos base; o DLC pode acrescentar 8–15 h. O tempo varia muito com experiência em jogos de ação. O pacote básico não exige comprar o DLC; sua Cálice e armas podem facilitar as repetições."
+        ]
+      },
+      {
+        "titulo": "Checklist e acompanhamento",
+        "paragrafos": [
+          "Marque somente o que confirmou no resultado. Notas A, vitórias Expert, P e moedas têm listas próprias. Na Steam, os desbloqueios vêm do cliente Steam após Iniciar platina. Checklist não desbloqueia conquistas. As marcações de cada plataforma ficam separadas."
+        ]
+      }
+    ]
+  },
+  "introducaoDoRoteiro": "Regular → coleta e notas → pacifista → Expert → DLC. Você pode antecipar o capítulo 12 após o primeiro mausoléu se já tiver a expansão.",
+  "notasDasFontes": [
+    "Texto original da Casa da Platina, revisado por referências em 6 de dezembro de 2026. As listas foram comparadas com Steam, Xbox e PlayStation. O tempo é uma faixa editorial para iniciantes.",
+    "Ícones oficiais do jogo consultados no catálogo Exophase, carregados por referência; capturas oficiais StudioMDHR na Steam. Esquemas próprios identificados como ilustrações. Vídeos continuam nos canais de origem.",
+    "A campanha completa e os desbloqueios reais em cada console ainda precisam de conferência em jogo. Os pontos individuais das moedas devem ser cruzados com a demonstração visual se houver dúvida de posição. Confira o índice dos guias no repositório para o alcance da validação desta edição."
+  ],
+  "capitulos": [
+    {
+      "id": "fundamentos",
+      "titulo": "1. Aprenda os controles e faça as primeiras compras",
+      "local": "Casa do Velha Chaleira → ponte da Ilha Tinteiro I",
+      "alerta": "Selecione Regular ao entrar nos chefes. Simple serve para treinar, mas não entrega o contrato necessário para terminar a campanha.",
+      "passos": [
+        {
+          "titulo": "Crie um arquivo e conclua o tutorial",
+          "onde": "Menu principal → espaço de save → casa inicial",
+          "como": "Escolha um espaço vazio e entre na casa do Velha Chaleira (Elder Kettle). Entre no tutorial pelo ponto de interação dentro da casa. Abra Opções → Controles e identifique pular, atirar, dash, travar mira, trocar arma e EX/Super; o botão depende do seu controle e pode ser remapeado.\nMantenha o tiro pressionado, pule sem soltar o disparo e teste o dash no chão e no ar. Para descer de uma plataforma atravessável, segure para baixo e aperte pular. Travar mira permite mirar sem andar; use apenas quando houver espaço seguro.\nPegue a moeda do tutorial antes da saída. Se já saiu sem ela, volte à casa: ela continua disponível. Termine a sala e espere o retorno ao mapa. O jogo salva automaticamente; use Sair para o título pelo menu e evite encerrar enquanto o ícone de salvamento aparece.",
+          "conferir": "Você consegue saltar, dar dash e trocar a mira; a primeira moeda está no saldo. Não existe comando de save manual.",
+          "imagem": "fundamentos.svg"
+        },
+        {
+          "titulo": "Aprenda o parry e a diferença entre EX e Super Art",
+          "onde": "Tutorial, objetos cor-de-rosa e medidor de cartas no canto inferior",
+          "como": "Com Cuphead ou Mugman, pule até um objeto rosa e pressione pular outra vez no contato. Um parry bem feito impulsiona o personagem e enche uma carta. Encostar apenas uma vez não basta. Objetos de outras cores normalmente machucam; não tente aparar tudo.\nCada carta cheia paga um golpe EX da arma equipada. Acertar inimigos também enche o medidor. Ao equipar uma Super Art e juntar cinco cartas, o mesmo comando dispara o super. Para o desafio de matar com EX, gaste cartas antes de chegar a cinco ou retire a Super Art no equipamento.\nPara matar com Super Art, equipe a primeira arte após o mausoléu, guarde as cinco cartas e use-a na parte final de um chefe. O golpe precisa dar o dano final. Se a luta acabar antes ou depois com outro disparo, repita; não há limite de tentativas nem perda definitiva.",
+          "conferir": "O medidor perde uma carta no EX ou as cinco no super. Os desafios Ceramic Strike e Porcelain Power são diferentes."
+        },
+        {
+          "titulo": "Receba três moedas e compre defesa",
+          "onde": "Ilha I → Mac, a maçã sentada na ponte → Empório do Porkrind",
+          "como": "Ao sair da casa, fale com Mac, o personagem em forma de maçã sentado junto à ponte. Termine a conversa para receber três moedas. Some com a do tutorial: você pode começar com quatro.\nEntre na loja do porco Porkrind pelo prédio com placa. Compre Smoke Bomb, o amuleto que torna o dash invulnerável durante o movimento. Abra o menu de equipamento no mapa e coloque-o no espaço Charm/Amuleto; comprar não equipa automaticamente.\nA primeira arma já é Peashooter. Depois das primeiras fases Run & Gun, priorize Spread para curta distância e Roundabout para lutas terrestres. Não precisa reiniciar o save por outra compra: as 40 moedas base pagam todos os itens base. Equipe duas armas e teste o botão de troca.",
+          "conferir": "Smoke Bomb aparece no espaço de amuleto; os tiros continuam ferindo normalmente. O dash não protege depois que termina."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "moedas-iniciais"
+      ]
+    },
+    {
+      "id": "ilha-1",
+      "titulo": "2. Ilha I: os cinco primeiros contratos",
+      "local": "Entradas próximas à casa e caminhos que se abrem no mapa",
+      "alerta": "Ganhe primeiro no Regular. Notas perfeitas podem esperar. Depois de morrer, a linha da tela de derrota mostra até onde você chegou na luta.",
+      "passos": [
+        {
+          "titulo": "The Root Pack: aprenda uma fase de cada vez",
+          "onde": "Canteiro de Botanic Panic!, na parte inicial da Ilha I",
+          "como": "Entre no canteiro e escolha Regular. Contra Sal Spudder, a batata, fique longe e atire na horizontal. Salte as bolas de terra e faça parry apenas na minhoca rosa. Volte ao chão entre os saltos para não se prender numa sequência alta.\nNa cebola, continue atirando e olhe o alto da tela para sair da linha das lágrimas. Não deixe de atacá-la: ignorar a cebola ativa uma variante secreta que não é necessária para esta rota.\nNa cenoura, mire para cima segurando travar mira enquanto estiver seguro. Destrua as cenourinhas que perseguem você e mude de posição quando o olho central preparar o raio. Continue até A KNOCKOUT!; para EX, deixe o chefe ferido e finalize com uma carta, em outra tentativa se necessário.",
+          "conferir": "O resultado mostra a nota e o mapa registra o contrato. Taking Names desbloqueia na primeira vitória contra um chefe."
+        },
+        {
+          "titulo": "Goopy Le Grande: use o chão como referência",
+          "onde": "Clareira Ruse of an Ooze",
+          "como": "Fique numa lateral e atire na geleia azul, observando onde cada salto vai pousar. Ande ou dê dash sob um salto alto quando houver espaço; não pule em direção ao corpo.\nQuando Goopy parar para dar o soco, abaixe para escapar do golpe alto. Depois que ele crescer, espere saltos mais largos e evite ficar encurralado na borda. Os pontos de interrogação rosas da transformação permitem parry, mas só tente quando estiver bem posicionado.\nNa lápide, siga andando quando ela passar pelo alto. Espere o início da pancada e dê dash para fora do ponto onde você estava; vire, atire para cima e repita. Guarde uma tentativa sem dano para Perfect Run depois que dominar esses três padrões.",
+          "conferir": "O contrato de Goopy aparece no mapa. Uma vitória sem perder vida em toda a fase também rende Perfect Run."
+        },
+        {
+          "titulo": "Hilda Berg: aprenda a pilotar antes de atacar",
+          "onde": "Threatenin’ Zeppelin, entrada de avião → tutorial de voo",
+          "como": "Leia o tutorial do avião. O botão de dash reduz o avião: você fica mais rápido e menor, mas o tiro fica fraco e curto. Use o avião normal para causar dano e encolha apenas para atravessar espaços apertados. O parry continua no botão correspondente ao salto.\nContra Hilda, fique à esquerda, atire e desvie dos pequenos aviões e projéteis. Na forma de touro, saia da linha da investida; nos gêmeos, contorne o disparo giratório. Os tornados pedem deslocamento vertical, sem tentar atravessar o centro.\nNa lua, desvie das estrelas e observe os discos voadores: eles disparam feixes para baixo conforme sua posição. Passe com espaço e volte a atirar. Com cinco cartas o avião pode virar uma bomba; aproxime com cuidado para acertar, aproveitando sua proteção durante o ataque.",
+          "conferir": "O resultado identifica Threatenin’ Zeppelin vencido no Regular. Bravo Zulu P-26 será feito separado, sem EX, bomba ou tiro normal."
+        },
+        {
+          "titulo": "Cagney Carnation: leia a flor e o chão",
+          "onde": "Floral Fury, jardim na extremidade da ilha",
+          "como": "Use Peashooter ou Roundabout e fique numa plataforma lateral. Quando Cagney esticar o rosto horizontalmente, desça para o chão; volte à plataforma quando a cabeça recuar.\nDurante as sementes, atire nos inimigos pequenos antes que ocupem a arena. Faça parry nas sementes rosas apenas se a aproximação for segura. Desvie das sementes teleguiadas e do bumerangue voltando pelo lado oposto.\nNa transformação final, o chão fica perigoso: mantenha-se nas três plataformas. Olhe as raízes que abraçam uma delas antes do espinho subir e pule para outra. Use a Super Art I quando a flor ficar vulnerável, mirando na direção do corpo.",
+          "conferir": "A flor cai e o contrato é registrado. Se estiver treinando nota, guarde parries e confira as três aparadas no resultado."
+        },
+        {
+          "titulo": "Ribby and Croaks: espere o símbolo da máquina",
+          "onde": "Clip Joint Calamity, barco/restaurante junto ao rio",
+          "como": "Contra os sapos, atire da esquerda. Salte os punhos baixos, fique no chão para os altos e destrua os insetos que vêm por cima. Na segunda parte, corrija a posição contra o vento sem encostar no sapo da esquerda.\nQuando a dupla virar uma máquina caça-níquel, desvie das moedas e faça parry na alavanca rosa. Só então a máquina expõe a parte que recebe dano. Observe o símbolo sorteado antes de escolher onde saltar.\nNos discos com bolas, atravesse os vãos depois do quique; nas plataformas em fila, salte mantendo um ritmo; nos pilares de fogo, veja se a chama aponta para cima ou para baixo antes de passar. Não pressione o dash às cegas. Repita até terminar e procure a saída da ilha pela Dice House.",
+          "conferir": "Os cinco chefes da Ilha I têm contrato. A Walk in the Park aparece; a casa de King Dice libera o caminho seguinte."
+        },
+        {
+          "titulo": "Faça o primeiro mausoléu",
+          "onde": "Prédio branco Mausoleum I, junto ao rio",
+          "como": "Entre no mausoléu e proteja a urna central. Aqui não se vence atirando: salte e faça parry em cada fantasma rosa antes de ele alcançar a urna.\nPriorize o fantasma mais perto do centro. Entre as ondas, volte à região central para cobrir os dois lados. Se um alcançar a urna, reinicie e repita; a tentativa não consome suas moedas.\nAo libertar a Cálice Lendária, abra o equipamento e selecione Super Art I. Ela é uma rajada horizontal; na luta, alinhe a altura com o chefe antes de usar as cinco cartas.",
+          "conferir": "A primeira Super Art está disponível no equipamento. Com o DLC instalado, o barqueiro pode levar você à Ilha IV."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "super-artes"
+      ]
+    },
+    {
+      "id": "coleta-1",
+      "titulo": "3. Ilha I: Run & Gun e moedas iniciais",
+      "local": "Forest Follies, Treetop Trouble e árvore junto ao personagem machado",
+      "alerta": "Uma moeda de fase só fica guardada depois de você concluir a fase. Ao morrer ou sair, recolha de novo as moedas daquela tentativa.",
+      "passos": [
+        {
+          "titulo": "Forest Follies: recolha as cinco moedas e termine",
+          "onde": "Marcador de fase com alvo vermelho no chão, na floresta",
+          "como": "Parta do alvo no chão perto da loja, entre o canteiro da batata e a clareira de Goopy. Siga à direita: a moeda 1 fica acima da plataforma após o primeiro toco; a 2 fica sobre o segundo tronco caído, inclinado para a direita.\nQuando começarem as bolotas, encontre o tronco com bola de espinhos rosa. Faça parry nela para a moeda 3 acima. Cruze o grande vão com salto e dash; suba à plataforma superior do outro lado para a moeda 4.\nDestrua a máquina de bolotas para abrir a passagem. A moeda 5 fica na sequência de pequenas plataformas com plantas carnívoras nos vãos. Cruze a placa de saída e confira cinco moedas no resultado. Se faltar uma, repita apenas a coleta pendente.",
+          "conferir": "Cinco moedas ficam registradas para Forest Follies. Marque uma entrada por moeda no checklist, depois da tela de conclusão.",
+          "video": {
+            "video": "yA8z7XIq1ew",
+            "inicio": 0,
+            "canal": "Maka91Productions",
+            "titulo": "40 moedas: apresentação e sequência de coleta"
+          }
+        },
+        {
+          "titulo": "Treetop Trouble: suba sem perder os colecionáveis",
+          "onde": "Segundo marcador Run & Gun da Ilha I",
+          "como": "Na parte baixa inicial, use o besouro rosa como impulso para a moeda 1, ou salte com dash a partir da subida à direita. Antes de começar a subir a árvore, procure a moeda 2 no extremo direito dessa área, escondida atrás dos cogumelos.\nNa subida vertical, recolha a moeda 3, parcialmente encoberta pela folha à direita. Ao sair pelo topo para a direita, salte da folha sustentada pelo mosquito para pegar a moeda 4. Essas folhas somem logo após receberem a bola de fogo: não pare sobre elas.\nNo meio da travessia externa, desça até a plataforma flutuante abaixo das folhas para a moeda 5. Depois derrote o grande inseto, passe à plataforma atrás dele e alcance a saída. Termine para guardar as moedas; deixe P para outra tentativa.",
+          "conferir": "Forest Follies e Treetop Trouble somam dez moedas. O checklist distingue as cinco de cada fase."
+        },
+        {
+          "titulo": "Procure a moeda da árvore após os cinco contratos",
+          "onde": "Mapa da Ilha I → personagem com cabeça de machado, perto de Floral Fury",
+          "como": "Volte ao mapa depois de vencer todos os cinco chefes no Regular. Procure o personagem machado perto do jardim de Cagney. Ele se afasta do lugar que antes bloqueava.\nCaminhe encostado nas árvores atrás desse personagem, do lado da passagem antes bloqueada, até pegar a moeda escondida. Se não encontrar, confira os cinco contratos e volte à mesma árvore.\nConfira o checklist da Ilha I: uma do tutorial, três de Mac, dez nas duas fases e uma na árvore. São 15 coletadas até aqui, mesmo que parte já tenha sido gasta. O saldo atual não é a contagem total obtida.",
+          "conferir": "Você contabiliza 15 moedas da Ilha I. Comprar equipamentos não apaga a coleta nem impede High Roller."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "moedas-fase-1",
+        "moedas-fase-2",
+        "moedas-mapa"
+      ]
+    },
+    {
+      "id": "ilha-2",
+      "titulo": "4. Ilha II: parque, deserto e dragão",
+      "local": "Saída da Dice House → parque da Ilha Tinteiro II",
+      "alerta": "O avião recebe bombas na progressão. Teste a troca de arma no voo. Não use o desejo de vida de Djimmi nas tentativas de nota: o bônus limita a avaliação.",
+      "passos": [
+        {
+          "titulo": "Baroness Von Bon Bon: abra espaço antes de atacar o castelo",
+          "onde": "Sugarland Shimmy, castelo de doces",
+          "como": "Prepare Roundabout e Spread. Primeiro você enfrenta três doces, um por vez, escolhidos pelo jogo. Observe qual apareceu: desvie do trajeto do doce grande e elimine os pequenos soldados que atravessam a base da tela.\nNo doce redondo, fique fora da trajetória; no chiclete/máquina, procure o espaço entre disparos; na torre de doces, evite ficar embaixo quando ela cair. Não tente memorizar uma ordem fixa, pois os adversários variam.\nQuando o castelo avançar, ande acompanhando a plataforma e atire na baronesa. A cabeça que ela arremessa persegue você em movimentos marcados: espere aproximar e atravesse para o outro lado com espaço. Aparar o doce rosa ajuda a encher o super para o final.",
+          "conferir": "Contrato de Sugarland Shimmy registrado. A rota do parque abre mais conexões."
+        },
+        {
+          "titulo": "Beppi the Clown: olhe o trilho antes de pular",
+          "onde": "Carnival Kerfuffle, montanha-russa do parque",
+          "como": "No carrinho, atire de longe e salte sobre a investida do palhaço. Destrua os patos se bloquearem o salto; os rosas permitem parry.\nNa forma de balão, derrube os cães-balão e evite ficar sobre o trilho quando a montanha-russa se aproxima. Quando Beppi montar o cavalo, use a área segura sob ele quando possível e observe os ferraduras antes de sair.\nNa última parte, suba às plataformas do carrossel para fugir do trem. Atire em Beppi, derrube os pinguins no chão se houver abertura e salte para escapar das bolas que arremessam. Espere o trem passar para reposicionar, sem cair na frente dele.",
+          "conferir": "O palhaço foi vencido e o caminho do parque está liberado."
+        },
+        {
+          "titulo": "Djimmi the Great: use o miniavião para esquivar",
+          "onde": "Pyramid Peril, pirâmide no deserto",
+          "como": "Mantenha o avião à esquerda e atire. No baú inicial, desvie dos tesouros ou dos animais que saem dele; o padrão muda por tentativa. Diminua para atravessar vãos, voltando ao avião normal para atacar.\nNas colunas, atire na peça com rosto para abrir passagem e atravesse o buraco sem tocar nas lâminas. Na múmia, alterne entre alto e baixo para escapar das formas que cruzam a tela.\nContra a marionete, contorne o chapéu e seus projéteis mantendo distância dos fios. No gigante final, veja qual pirâmide abre o olho e saia da linha do raio antes de ele disparar. A bomba de cinco cartas ajuda quando há espaço para aproximar.",
+          "conferir": "Contrato de Pyramid Peril obtido no Regular; não foi necessário usar variante secreta."
+        },
+        {
+          "titulo": "Wally Warbles: escolha uma faixa de voo",
+          "onde": "Aviary Action!, casa de pássaro no alto da ilha",
+          "como": "Contra o pássaro na casa, deixe espaço para os pedaços dos ovos que se quebram na borda. Atire em posição central à esquerda e corrija a altura com movimentos pequenos. Nas penas, concentre-se no corredor seguro, sem atravessar várias faixas de uma vez.\nContra o filhote, observe o anel de ovos: espere expandir para entrar, atacar e sair antes que feche. Não persiga o filhote se isso colocar você dentro de um ovo.\nNo pássaro deitado na maca, use as bombas de avião para atingir a parte baixa. Desvie dos comprimidos e dos ajudantes e alterne tiro/bomba conforme a altura. A bomba-super deve acertar o corpo do chefe, sem se perder fora da tela.",
+          "conferir": "A casa de pássaro tem contrato e você pode usar o atalho da montanha para voltar ao outro lado."
+        },
+        {
+          "titulo": "Grim Matchstick: escolha o salto antes do tiro",
+          "onde": "Fiery Frolic, torre do dragão",
+          "como": "Equipe Lobber e uma segunda arma que você domine. A arena é feita de nuvens móveis: veja onde vai pousar antes de saltar. Atire no dragão e salte os anéis, usando os rosas para parry quando houver chão abaixo.\nQuando o dragão ficar à esquerda e esticar a língua, atire com Lobber em arco e olhe os pequenos soldados de fogo. Eles se agacham antes de saltar em sua direção: mude de nuvem depois dessa preparação.\nNa fase de três cabeças, evite atirar continuamente nas bolas de fogo: atingi-las divide cada uma em projéteis menores. Dispare nos intervalos e use os lobos em arco para acertar a cabeça. Quando a cabeça central virar lança-chamas, suba para uma nuvem alta e espere o jato passar.",
+          "conferir": "Os cinco contratos da Ilha II estão obtidos; A Day at the Fair aparece. Não precisa nota S nesta luta."
+        },
+        {
+          "titulo": "Mausoleum II: pegue a segunda Super Art",
+          "onde": "Segundo mausoléu da rota do parque",
+          "como": "Entre e use parries nos fantasmas antes que alcancem a urna. Observe os menores que chegam mais rápido e deixe os mais distantes para depois.\nContinue cobrindo os dois lados até a Cálice aparecer. A recompensa é a Super Art II, que dá invulnerabilidade temporária; ela não é um golpe ofensivo para Porcelain Power.\nSe precisar de ajuda nas fases pacifistas, equipe essa arte. Para finalizar um chefe com super, volte à Super Art I. Equipamentos podem ser trocados no mapa sem gastar moedas.",
+          "conferir": "A segunda arte está no menu; guarde a primeira para o desafio de dano final."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "super-artes"
+      ]
+    },
+    {
+      "id": "coleta-2",
+      "titulo": "5. Ilha II: moedas, atalho e cinco parries",
+      "local": "Funfair Fever, Funhouse Frazzle e NPCs do parque",
+      "alerta": "Buster pede quatro parries seguidos; Bouncing Ball pede cinco. Faça cinco na mesma sequência para aproveitar os dois objetivos.",
+      "passos": [
+        {
+          "titulo": "Funfair Fever: use o balão rosa sem perder altura",
+          "onde": "Primeiro marcador Run & Gun do parque",
+          "como": "Percorra o início dos balões e recolha a moeda 1. No balão rosa, faça parry, espere cair até ele e faça outro antes de tocar o chão. Repita cinco vezes sem atirar no balão para Bouncing Ball. Depois fale com Buster, o malabarista no mapa, para receber uma moeda.\nA moeda 1 fica acima do trampolim no primeiro toldo. Ao sair dele, pegue a moeda 2 acima das caixas entre os inimigos que correm sobre bolas. No segundo toldo, busque a moeda 3 numa plataforma baixa do segundo conjunto de alvos.\nDepois da parede de canhões, suba à primeira caixa e desça para a moeda 4 junto ao corredor do inimigo na bola. Na sequência de plataformas que soletra SNACKS & TREATS, a moeda 5 está acima do símbolo &. Vença o cachorro-quente e termine para guardar as cinco.",
+          "conferir": "Cinco moedas na fase, uma de Buster e Bouncing Ball confirmado após cinco parries aéreos."
+        },
+        {
+          "titulo": "Funhouse Frazzle: controle a gravidade",
+          "onde": "Marcador Run & Gun diante da casa de diversões",
+          "como": "Avance pelos corredores e pegue a moeda 1 no percurso inicial. Faça parry nas cartas rosas para alternar entre chão e teto: isso muda sua gravidade, então observe onde você vai cair antes de aparar.\nAtire no olho da primeira parede para atravessar. No corredor das estrelas com quatro canhões, recolha as moedas 2 e 3. Inverta a gravidade para alinhar o salto com cada uma e espere uma abertura entre os disparos.\nNas esteiras, a moeda 4 vem imediatamente antes do primeiro trompete gigante; a 5 está diante do terceiro, o último trompete. Mantenha-se do lado oposto ao ataque usando as cartas rosas. Abra a última parede pelo olho e saia para guardar as cinco.",
+          "conferir": "As duas fases da Ilha II somam mais dez moedas guardadas."
+        },
+        {
+          "titulo": "Atravesse a montanha e encontre as duas recompensas",
+          "onde": "Mapa → Aviary Action! → caminho atrás da montanha → Ginger",
+          "como": "Do lado da casa de Wally, caminhe para trás da montanha e contorne a borda superior. Você sai perto da torre de Grim. Percorra a passagem inteira para Cutting Corners.\nVolte a Ginger, a personagem de biscoito perto da casa de Wally. Fale com ela depois de usar o atalho para receber uma moeda; apenas encontrar a entrada sem atravessar pode não concluir o pedido.\nProcure a moeda escondida atrás da pequena caravana/cabana junto de Funhouse Frazzle, ao sul do marcador. Encoste pela lateral de trás até a coleta tocar. Confira o checklist: dez das fases, uma de Buster, uma de Ginger e uma escondida somam 13 moedas na Ilha II.",
+          "conferir": "São 28 moedas base coletadas até aqui, contando as 15 da Ilha I, independentemente do saldo da loja."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "moedas-fase-3",
+        "moedas-fase-4",
+        "moedas-mapa"
+      ]
+    },
+    {
+      "id": "ilha-3",
+      "titulo": "6. Ilha III: os sete contratos da cidade",
+      "local": "Dice House → cidade, porto, teatro e ferrovia",
+      "alerta": "Não precisa enfrentar os sete nesta ordem exata: use os caminhos já abertos. Os nomes de fase abaixo identificam cada entrada no mapa.",
+      "passos": [
+        {
+          "titulo": "Rumor Honeybottoms: suba antes de perder a plataforma",
+          "onde": "Honeycomb Herald, prédio-colmeia",
+          "como": "Equipe Lobber ou Roundabout. Na luta vertical, pule para as plataformas acima antes que as inferiores saiam da tela. Contra o guarda, destrua os trabalhadores e desvie dos fragmentos da bomba.\nQuando a rainha surgir, mantenha altura segura e contorne as formas mágicas. Afaste-se do triângulo que dispara pelas pontas; acompanhe a esfera sem se deixar prender contra a parede.\nNa forma de avião, a rainha fica embaixo: Lobber ajuda a atirar para baixo enquanto você continua subindo. Observe os punhos que se aproximam pela lateral e a inclinação do corpo antes das investidas. Priorize o próximo pouso em vez de ficar parado causando dano.",
+          "conferir": "Contrato da colmeia obtido; não há moeda dentro desta luta."
+        },
+        {
+          "titulo": "Captain Brineybeard: o barril denuncia a queda",
+          "onde": "Shootin N’ Lootin, navio no porto",
+          "como": "Mire no pirata, acima do convés. O barril suspenso persegue você: ande até ele parar e preparar a queda, saia do ponto e volte a atacar.\nObserve a água e o som dos ajudantes. Salte os cães que atravessam o convés, saia da área do tubarão e desvie das bolhas. Os projéteis rosas da arma do capitão dão oportunidades de parry.\nQuando o navio abrir a boca, atire nela e pule os projéteis baixos. Abaixe quando vier o feixe horizontal, sem saltar para dentro dele. Continue vigiando o barril durante a fase final.",
+          "conferir": "O navio é derrotado e o contrato aparece no mapa."
+        },
+        {
+          "titulo": "Sally Stageplay: evite a variante secreta",
+          "onde": "Dramatic Fanatic, entrada do teatro",
+          "como": "Na primeira parte, atire em Sally e desvie das sombrinhas e mergulhos. Não fique fazendo parry repetido nos corações sobre os anjos laterais: essa sequência abre uma variante que não é necessária.\nNa casa, mantenha espaço para as garrafas que caem das janelas e os ratos que atravessam o chão. Contra os efeitos do palco, use o trampolim rosa para passar pela grande onda e procure as aberturas dos raios.\nNo encerramento, atire na atriz enquanto desvia do leque giratório. Roundabout ajuda a causar dano durante a movimentação. Se uma tentativa entrou na variante secreta, você ainda pode vencer, ou reiniciar para seguir os padrões descritos.",
+          "conferir": "Contrato de Dramatic Fanatic registrado."
+        },
+        {
+          "titulo": "Werner Werman: atravesse a lata com segurança",
+          "onde": "Murine Corps, casa do rato",
+          "como": "Atire no rato dentro da lata e salte o lixo que percorre o chão. Espere os projéteis abrirem um espaço; use os objetos rosas para parry quando a trajetória estiver livre.\nQuando a lata ocupar o centro e lançar fogo, suba às plataformas laterais. Atravesse para o outro lado no intervalo dos jatos, tomando cuidado com as tampinhas que avançam das paredes.\nNa parte do gato, desvie das patas e dos fantasmas. Faça parry nos projéteis rosas dos fantasmas para devolvê-los quando puder. Atire no alvo central e mantenha distância das laterais antes de cada golpe.",
+          "conferir": "O gato cai, a cena revela o rato e o contrato fica registrado."
+        },
+        {
+          "titulo": "Dr. Kahl’s Robot: destrua os três pontos iniciais",
+          "onde": "Junkyard Jive!, ferro-velho, fase de avião",
+          "como": "Comece atacando a antena da cabeça para eliminar o laser enquanto desvia dos ataques. Depois ataque o peito e a saída de baixo; destruir as três partes expõe o coração. As bombas ajudam a atingir os pontos baixos, mas não fique na linha dos mísseis.\nDestrua ou afaste os mísseis-caveira antes que explodam perto de você. Quando a cabeça se separar e atravessar a tela, desvie do seu percurso e continue atirando até a última parte.\nNa gema final, fique à esquerda e avance por pequenos corredores entre projéteis. Alterne a altura para passar pelas paredes elétricas, usando miniavião para reposicionar, sem atravessar as linhas de energia. Guarde o super para uma abertura; tentar usá-lo em pânico costuma custar vida.",
+          "conferir": "Contrato do robô obtido. Uma nota baixa não bloqueia a campanha; a revisão de notas vem depois."
+        },
+        {
+          "titulo": "Cala Maria: evite ficar encostado no lado direito",
+          "onde": "High Seas Hi-Jinx!, costa, fase de avião",
+          "como": "Atire da esquerda e leia a combinação de animais. Desvie dos peixes, dos fantasmas piratas e dos projéteis das tartarugas. Ajuste a altura com pequenos movimentos para não entrar num ataque enquanto foge de outro.\nNa forma de Medusa, o olhar pode petrificar o avião. Quando isso ocorrer, mova rapidamente o direcional e pressione ações para se libertar. Mantenha espaço livre à frente antes do olhar e destrua as enguias quando necessário.\nNa caverna, siga os corredores sem tocar nas paredes e desvie dos obstáculos. Continue atirando na cabeça enquanto se solta da petrificação; encolher ajuda nos vãos, mas reduz o dano e o alcance.",
+          "conferir": "Cala foi vencida e o contrato aparece no mapa."
+        },
+        {
+          "titulo": "Phantom Express: mova o carrinho pelos comandos rosas",
+          "onde": "Railroad Wrath, trilho junto à saída da cidade",
+          "como": "Equipe Roundabout e Spread. Faça parry nas alavancas rosas do carrinho para movê-lo entre posições. Contra o fantasma inicial, destrua os olhos verdes antes que cheguem ao carrinho e afaste os abóboras que tentam mexer nele.\nContra o esqueleto, fique na posição que não está sob a cabeça e atire para cima. Contra as duas cabeças laterais, saia da faixa que prepara descarga elétrica e ataque o lado livre.\nNa locomotiva, faça parry na cauda/lâmpada rosa para abrir o compartimento do coração. Acerte o coração enquanto estiver exposto e desvie das chamas e dos ossos. Reabra o ponto fraco sempre que fechar; atirar na lataria fechada não resolve.",
+          "conferir": "Os sete chefes da cidade têm contrato, A Trip Downtown aparece e a passagem para Inkwell Hell fica disponível."
+        },
+        {
+          "titulo": "Mausoleum III: obtenha a última arte",
+          "onde": "Terceiro mausoléu da cidade",
+          "como": "Entre no prédio e faça parry nos fantasmas, priorizando os pequenos e os que já chegaram perto da urna. As ondas são mais rápidas: fique no centro e decida pelo alvo mais próximo.\nTermine a defesa para receber a terceira Super Art. Abra o equipamento e confira as três artes liberadas; não é necessário usar todas em batalha para Magician Lord.\nVolte à arte que você prefere. A primeira facilita o golpe final ofensivo e a segunda ajuda a sobreviver nos trechos pacifistas. A seleção pode ser alterada a qualquer momento no mapa.",
+          "conferir": "Magician Lord desbloqueia ao ter as três Super Arts do jogo base."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "super-artes"
+      ]
+    },
+    {
+      "id": "coleta-3",
+      "titulo": "7. Ilha III: porto, montanha e loja completa",
+      "local": "Perilous Piers, Rugged Ridge e quiosque da cidade",
+      "alerta": "São cinco moedas por Run & Gun. Para a coleta, atire normalmente e conclua o nível. A nota P fica para uma tentativa própria.",
+      "passos": [
+        {
+          "titulo": "Perilous Piers: confira as moedas antes do polvo sair",
+          "onde": "Marcador Run & Gun no porto",
+          "como": "Depois do segundo molusco que lança espinhos, o caminho começa a descer: a moeda 1 fica sobre a primeira plataforma baixa. Na praia, suba aos caranguejos e salte acima da área patrulhada pelo segundo para a moeda 2.\nNo cais seguinte, faça parry na boia rosa para alcançar a moeda 3 acima dela. Na embarcação ao fim desse cais, entre na cabine: a moeda 4 fica dentro, pouco visível pelas janelas. Pegue-a antes de seguir para os tentáculos.\nMonte na cabeça do polvo. Faça parry na gema para quebrar as pedras à frente. No meio da travessia, use a gema ou um camarão rosa para alcançar a moeda 5 acima. Siga até terra e conclua a fase para guardar o conjunto.",
+          "conferir": "Perilous Piers tem cinco moedas registradas."
+        },
+        {
+          "titulo": "Rugged Ridge: planeje a fuga final",
+          "onde": "Marcador Run & Gun na região montanhosa",
+          "como": "A moeda 1 fica na plataforma dourada depois da segunda chama giratória. Depois do primeiro rosto de pedra que sopra vento, use a plataforma suspensa para descer e salte com dash à moeda 2, abaixo e à direita do pilar da cabra.\nDurante a descida do elevador, pegue a moeda 3 quando passar perto do fim do trajeto. Após desembarcar e abrir a primeira porta, procure a moeda 4 sob o arco de pedra, parcialmente escondida pela construção.\nNa fuga do ciclope, desça à plataforma baixa rodeada por uma chama giratória, no meio da perseguição, para a moeda 5. Continue à direita sem tentar matar o perseguidor. Termine e confira cinco moedas; as seis Run & Gun somam 30.",
+          "conferir": "As seis Run & Gun estão com cinco moedas: 30 no total, requisito de Coffers Full.",
+          "antes": "A moeda 3 passa durante a descida do elevador. Observe antes de desembarcar; se perder a passagem, será preciso repetir a fase."
+        },
+        {
+          "titulo": "Encontre a moeda do quiosque e compre os itens base",
+          "onde": "Mapa da Ilha III → pequeno quiosque/bilheteria à esquerda de High Seas Hi-Jinx!",
+          "como": "Localize High Seas Hi-Jinx!, a entrada de avião de Cala Maria no porto. A partir dela, procure à esquerda o pequeno quiosque/bilheteria de cor bege, na área atrás do Empório do Porkrind. Caminhe atrás do prédio encostando na parede até tocar a moeda escondida. O vídeo mostra o edifício a partir de 3:47.\nConfira o acumulado base: 15 na Ilha I, 13 na Ilha II e 11 na Ilha III dão 39. A última fica no mapa do cassino, no próximo capítulo. Não procure moedas em lutas de chefe: elas vêm das fases, dos NPCs, do tutorial e do mapa.\nVolte à loja e compre os itens base conforme o dinheiro permitir. Heart e Twin Heart dão vida, mas reduzem dano; use Smoke Bomb nas lutas terrestres como ponto de partida. Se comprou itens do DLC antes, busque também as moedas do DLC para financiar o restante.",
+          "conferir": "Você tem 39 moedas base contabilizadas, com a última do cassino ainda pendente."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "moedas-fase-5",
+        "moedas-fase-6",
+        "moedas-mapa"
+      ]
+    },
+    {
+      "id": "cassino",
+      "titulo": "8. Cassino e os dois desfechos",
+      "local": "Inkwell Hell → All Bets Are Off! → One Hell of a Time",
+      "alerta": "O final de aceitar o acordo não apaga o save. Volte pelo mesmo arquivo e recuse o acordo para enfrentar o Diabo; não crie uma nova campanha.",
+      "passos": [
+        {
+          "titulo": "Pegue a última moeda antes da porta",
+          "onde": "Mapa de Inkwell Hell, lado esquerdo da entrada do cassino",
+          "como": "Antes de entrar no cassino, caminhe pela esquerda da escadaria/entrada, por trás da decoração de dados. Encoste no canto escondido até coletar a moeda.\nConfira o checklist das 40 moedas base. High Roller conta o total recolhido, não o saldo. Se faltar uma, revise tutorial, Mac, Buster, Ginger, as quatro escondidas e as cinco de cada Run & Gun.\nVolte à loja e compre todas as armas e amuletos originais para Butter-and-Egg Man. Os itens do DLC usam 16 moedas adicionais e não são requisito original desta conquista.",
+          "conferir": "High Roller e, depois de comprar os itens originais, Butter-and-Egg Man aparecem."
+        },
+        {
+          "titulo": "King Dice: aprenda o dado antes de buscar a luta sem dano",
+          "onde": "All Bets Are Off!, tabuleiro do cassino",
+          "como": "O dado rosa alterna entre 1, 2 e 3. Salte e faça parry no número que leva à casa escolhida. SAFE é descanso; as casas com coração dão vida. Treine o tempo do dado no começo, antes de investir numa sequência longa.\nUma rota prática é passar por 2 (Chips Bettigan), 4 (Pip and Dot) e 8 (Mangosteen), usando SAFE quando necessário. No 2, passe pela abertura da pilha de fichas; no 4, salte os obstáculos do piso rolante; no 8, desvie das bolas menores e ataque a bola grande. Se outra rota for mais confortável, pode usá-la.\nVocê precisa vencer pelo menos três minichefes e chegar à casa FIN. Evite START OVER, que devolve ao começo. No confronto final, a mão de King Dice solta cartas: faça parry nas rosas para atravessar a fila, sem encostar nas não rosas. Atire no rosto durante os intervalos.",
+          "conferir": "Casino Night desbloqueia e o caminho até o Diabo abre. A luta sem dano será repetida separadamente."
+        },
+        {
+          "titulo": "Veja Selling Out e retome o mesmo arquivo",
+          "onde": "One Hell of a Time → diálogo inicial do Diabo",
+          "como": "Entre no salão do Diabo e leia a proposta. Para Selling Out, aceite entregar os contratos escolhendo Sim/Yes. Assista ao desfecho até voltar ao título e espere a confirmação da conquista.\nCarregue o mesmo espaço de save. Você mantém o progresso da campanha e pode entrar outra vez na sala. Se o objetivo não apareceu, confirme na lista da plataforma antes de repetir o diálogo.\nDesta vez escolha Não/No para enfrentar o Diabo. Se você já recusou e venceu antes, ainda pode voltar e aceitar depois. Nenhuma das duas escolhas exige apagar o arquivo ou repetir todos os contratos.",
+          "conferir": "Selling Out consta na plataforma e o mesmo save continua permitindo enfrentar o chefe."
+        },
+        {
+          "titulo": "The Devil: saia do centro antes do corpo cair",
+          "onde": "One Hell of a Time, após recusar o acordo",
+          "como": "Na primeira parte, atire no Diabo e vigie os ajudantes nas laterais. Abaixe sob os braços de bode; afaste-se quando a cabeça vira aranha e cai; quando vira serpente, saia da linha horizontal. Faça parry apenas nas formas rosas.\nQuando o esqueleto sair do corpo, siga pelo buraco. Nas plataformas, atire nos olhos e evite as fichas que caem de cima. Mude de plataforma depois que a queda começar, sem saltar para a posição que acabou de ser marcada.\nElimine os ajudantes laterais se estiverem bloqueando espaço. Nas últimas plataformas, faça saltos curtos, desvie das lágrimas e use o super numa abertura segura. Termine a luta no Regular e assista aos créditos para liberar Expert.",
+          "conferir": "Swing You Sinner e Souls Saved aparecem; Expert passa a ser uma opção ao selecionar os chefes."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "moedas-mapa"
+      ]
+    },
+    {
+      "id": "notas",
+      "titulo": "9. Notas A e desafios de combate",
+      "local": "Retorno às fases pelo mapa e lista de resultados",
+      "alerta": "A- também conta para as conquistas regionais. Não é necessário tirar S em todos os chefes nem A nas Run & Gun. Desative o desejo de Djimmi nas tentativas de nota.",
+      "passos": [
+        {
+          "titulo": "Complete a revisão de notas dos 19 chefes",
+          "onde": "Cada entrada de chefe → Regular → tela de resultado",
+          "como": "Use o checklist de notas por chefe. Ao selecionar a fase, confira a melhor nota já obtida. Refaça apenas quem ainda está abaixo de A-. Sheriff cobre cinco chefes na Ilha I; Boss cobre cinco na II; Mayor cobre sete na III; King cobre King Dice e Diabo.\nComo meta de treino, termine com pelo menos três vidas, faça três parries e gaste seis cartas de especial ao longo da luta. Uma Super Art consome cinco; acrescente um EX. Olhe o tempo específico exigido na tela: a referência comum é dois minutos, mas há lutas mais longas, especialmente o cassino.\nSe faltar só um critério, A- ainda pode bastar. O resultado é a conferência definitiva. Roundabout ajuda a atacar enquanto esquiva, Spread funciona perto de alvos grandes e Lobber facilita Grim. Não use Heart/Twin Heart quando a redução de dano estiver alongando demais a luta.",
+          "conferir": "Cada chefe do checklist tem A-, A, A+ ou S; as quatro conquistas regionais estão confirmadas.",
+          "imagem": "notas.svg"
+        },
+        {
+          "titulo": "Perfect Run, Ceramic Strike e Porcelain Power",
+          "onde": "Repetições de Botanic Panic! ou Ruse of an Ooze",
+          "como": "Para Perfect Run, escolha um chefe inicial já aprendido e conclua a fase sem receber dano. Se for atingido, reinicie. Para a tentativa, priorize esquiva e evite parries arriscados; não precisa nota A+.\nPara Ceramic Strike, use uma carta num EX ofensivo quando o chefe estiver no final. Retire a Super Art se estiver acumulando cinco cartas sem querer. O ataque EX precisa encerrar a luta; se outro tiro finalizar, repita.\nPara Porcelain Power, equipe Super Art I, guarde cinco cartas e use a rajada na fase final, alinhada ao alvo. Pare o tiro comum perto do momento de usar a arte. A Super Art II só protege e não é a opção para dar o dano final.",
+          "conferir": "Os três objetivos constam na lista da plataforma. Cada um pode ser feito numa repetição diferente."
+        },
+        {
+          "titulo": "Bravo Zulu P-26: só balas de miniavião",
+          "onde": "Threatenin’ Zeppelin → Simple, tentativa independente das notas",
+          "como": "Selecione Hilda no Simple para uma versão mais curta. Assim que puder controlar o avião, mantenha o comando de encolher pressionado. Aproxime o suficiente para que as balas curtas do miniavião atinjam a chefe.\nUse apenas o disparo do miniavião durante toda a luta. Não dispare em tamanho normal nem por um instante; não use bombas, EX ou a bomba-super. Solte o tiro se precisar voltar ao tamanho normal para reposicionar e encolha outra vez antes de atirar.\nContorne as transformações e continue até A KNOCKOUT!. É uma tentativa mais demorada por causa do dano reduzido. Se não desbloquear, refaça com Cuphead/Mugman e confira se algum disparo saiu fora da forma pequena.",
+          "conferir": "Bravo Zulu P-26 aparece. Esta vitória em Simple não substitui o contrato Regular nem a vitória Expert."
+        },
+        {
+          "titulo": "Rolling Sixes: complete o cassino sem ser atingido",
+          "onde": "All Bets Are Off! → Regular",
+          "como": "Equipe Smoke Bomb e escolha a sequência de minichefes mais consistente para você. Treine o dado para aproveitar casas SAFE e evitar encontros difíceis. O objetivo seguro desta rota é passar a fase inteira sem receber dano, desde os minichefes.\nRepita a rota aprendida e, ao chegar ao King Dice, observe as cartas antes de apertar parry. Aparar uma carta rosa dá altura para alcançar a próxima; não fique apertando sem olhar para onde vai cair.\nSe receber dano, reinicie a fase para fazer uma tentativa limpa. Existem relatos de desbloqueio com vida recuperada, mas este roteiro não depende desse comportamento. Termine, espere o resultado e confira Rolling Sixes na plataforma.",
+          "conferir": "Rolling Sixes confirmado. Salvar etapa no aplicativo não cria checkpoint dentro da luta."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "notas-base"
+      ]
+    },
+    {
+      "id": "pacifista",
+      "titulo": "10. As seis fases com nota P",
+      "local": "Run & Gun das três ilhas",
+      "alerta": "Pacifist vale para Run & Gun, não para chefes. Faça cada fase sem matar inimigos. Não use tiro, EX, super ofensivo ou amuleto Whetstone; use Smoke Bomb e Super Art II.",
+      "passos": [
+        {
+          "titulo": "Forest Follies e Treetop Trouble sem matar",
+          "onde": "Run & Gun da Ilha I",
+          "como": "Equipe Smoke Bomb e Super Art II. Em Forest Follies, salte os inimigos e atravesse os que bloqueiam o chão com dash invulnerável. Contra a máquina de bolotas, use um salto com dash para passar por cima, em vez de destruí-la.\nEm Treetop Trouble, avance pelos troncos e espere a posição dos insetos antes de saltar. No trecho final, use o salto e o dash para ultrapassar o bloqueio sem atirar. Aparar um objeto rosa é permitido; matar com o machado Whetstone não é.\nÉ permitido receber dano, desde que sobreviva. Não reinicie apenas porque perdeu uma vida; reinicie se você matou um inimigo. Termine as duas fases e confirme a letra P em cada resultado e bandeira.",
+          "conferir": "As duas entradas da Ilha I mostram P. A coleta anterior de moedas continua registrada."
+        },
+        {
+          "titulo": "Funfair Fever e Funhouse Frazzle sem matar",
+          "onde": "Run & Gun da Ilha II",
+          "como": "Em Funfair Fever, use os balões rosas para ganhar altura e salte sobre os inimigos do circo. Planeje a passagem dos obstáculos, sem segurar o botão de tiro por hábito.\nEm Funhouse Frazzle, use os parries das cartas para andar pelo teto quando o chão estiver bloqueado. Observe a direção da gravidade e só faça a próxima troca quando houver chão ou teto seguro do outro lado.\nCarregue a Super Art II com parries e ative a invulnerabilidade perto de um bloqueio difícil, não depois de já tomar dano. Chegue à saída e confira P nas duas fases. Uma vitória sem mortes de inimigos pode levar tempo e não precisa ser sem dano.",
+          "conferir": "As duas fases da Ilha II mostram P no registro."
+        },
+        {
+          "titulo": "Perilous Piers e Rugged Ridge sem matar",
+          "onde": "Run & Gun da Ilha III",
+          "como": "Em Perilous Piers, espere o alinhamento dos obstáculos antes de saltar. No polvo, faça parry na gema para a ação necessária da travessia e continue evitando seus próprios ataques contra inimigos. Guarde invulnerabilidade para o fim do percurso.\nEm Rugged Ridge, passe os obstáculos usando salto e dash, sem atacar os inimigos que antes você eliminava. Na fuga do ciclope, continue à direita; use invulnerabilidade no trecho em que os inimigos ou saltos ficam sobrepostos.\nConfira P nas seis fases, uma por uma, e marque o checklist correspondente. Se Pacifist não apareceu, procure uma fase que ainda tem nota de combate. Você pode refazer só essa; não precisa repetir as seis na mesma sessão.",
+          "conferir": "As seis bandeiras têm P e Pacifist aparece na plataforma."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "pacifista-base"
+      ]
+    },
+    {
+      "id": "expert",
+      "titulo": "11. Expert e uma nota S",
+      "local": "Todos os 19 chefes base, no mesmo arquivo de campanha",
+      "alerta": "Expert é uma dificuldade escolhida em cada chefe depois de vencer o Diabo. Não é Novo Jogo+. Não basta vencer apenas o Diabo no Expert.",
+      "passos": [
+        {
+          "titulo": "Refaça os cinco chefes da Ilha I no Expert",
+          "onde": "Botanic Panic!, Ruse of an Ooze, Threatenin’ Zeppelin, Floral Fury e Clip Joint Calamity",
+          "como": "Entre em cada fase e selecione Expert explicitamente. As lutas ficam mais rápidas e certos padrões mudam, então use uma tentativa para observar. Não confunda sua melhor nota Regular com uma vitória Expert.\nNa batata e no Goopy, preserve o ritmo de esquiva sem segurar ataques para buscar nota. Em Hilda, o miniavião continua sendo ferramenta de fuga. Em Cagney, priorize parries seguros; nos sapos, espere a sequência da máquina antes de sair pulando.\nMarque um chefe no checklist Expert somente depois da vitória nessa dificuldade. O indicador dourado da fase ajuda a conferir o registro. Se ficar preso, troque de chefe, mas mantenha a lista para não esquecer quem falta.",
+          "conferir": "Cinco vitórias Expert registradas na Ilha I."
+        },
+        {
+          "titulo": "Escolha uma luta inicial para a nota S",
+          "onde": "Botanic Panic! ou Ruse of an Ooze → Expert",
+          "como": "Escolha o chefe inicial que você domina. Para S, jogue no Expert e busque todos os critérios: tempo adequado, pelo menos três vidas no fim, três parries e seis cartas de especial gastas. A forma mais previsível no jogo base é começar com três vidas e não sofrer dano.\nEm Botanic Panic!, faça os parries nas minhocas da batata e nas lágrimas rosas da cebola quando forem seguras. Gaste seis EX ou uma Super Art de cinco cartas mais um EX. Não termine a luta guardando todo o medidor.\nConfira cada linha do resultado. Se um critério não fechou, ajuste só esse ponto na próxima tentativa. Sem o DLC, não conte com recuperar vida; com Heart Ring, parries podem restaurar vida, mas ainda é preciso atingir o resultado exigido. O desejo de Djimmi não vale para S.",
+          "conferir": "O resultado mostra S e Put On a Show aparece. Uma nota S no jogo base basta para esse objetivo."
+        },
+        {
+          "titulo": "Complete as Ilhas II e III no Expert",
+          "onde": "Cinco chefes da Ilha II e sete da III",
+          "como": "Use a lista Expert e selecione essa dificuldade em cada entrada. Na Ilha II, complete Baroness, Beppi, Djimmi, Wally e Grim. As nuvens e os projéteis do dragão exigem observar o sentido do movimento antes de disparar.\nNa Ilha III, complete Rumor, Brineybeard, Sally, Werner, Dr. Kahl, Cala Maria e Phantom Express. Em Wally e no robô, reduza o avião para passar pelos corredores; volte ao tamanho normal para causar dano.\nUma nota baixa no Expert continua valendo para a conquista de dificuldade. Não tente impor S a todas as lutas. Registre cada vitória separadamente e confirme que todos os 17 chefes das três ilhas estão marcados antes de ir ao cassino.",
+          "conferir": "17 chefes base concluídos no Expert; faltam King Dice e Diabo."
+        },
+        {
+          "titulo": "Feche King Dice e Diabo no Expert",
+          "onde": "Inkwell Hell, as duas entradas finais",
+          "como": "Selecione Expert no cassino. Use os minichefes mais familiares e complete o tabuleiro; não é necessário lutar contra os nove minichefes numa única tentativa. Depois vença King Dice.\nEntre em One Hell of a Time no Expert e recuse o acordo. Os ataques se sobrepõem mais: economize movimentos e use o super nas aberturas aprendidas. Termine a luta e aguarde os créditos.\nConfira Beat The Devil At His Own Game na plataforma. Se faltar, revise as 19 entradas do checklist Expert; as Run & Gun e o DLC não precisam ser concluídos no Expert para esta conquista. No PlayStation, termine também os demais objetivos base para obter Grand Uproar, a platina.",
+          "conferir": "Os 28 objetivos base estão completos; no PlayStation, a platina é o 29º troféu. As 14 conquistas do DLC vêm a seguir."
+        }
+      ],
+      "dlc": false,
+      "listas": [
+        "expert-base"
+      ]
+    },
+    {
+      "id": "dlc-preparo",
+      "titulo": "12. DLC: Cálice, armas e 16 moedas",
+      "local": "Barqueiro junto ao Mausoleum I → Ilha Tinteiro IV",
+      "alerta": "The Delicious Last Course precisa estar comprado e instalado. A rota base anterior funciona sem ele. Você pode antecipar este capítulo após o primeiro mausoléu para usar as armas e a Cálice no jogo base.",
+      "passos": [
+        {
+          "titulo": "Viaje à Ilha IV e treine com Ms. Chalice",
+          "onde": "Barco no mapa → conversa com Cálice e Saltbaker → cartão de receita",
+          "como": "Depois de concluir Mausoleum I, fale com o barqueiro e aceite viajar à Ilha IV. Converse com Cálice e Chef Saltbaker na padaria para entender a busca pelos ingredientes.\nEquipe Astral Cookie no espaço de amuleto para jogar como Ms. Chalice. Ela ocupa esse espaço, então você não combina o biscoito com Smoke Bomb ou Heart Ring. Ela tem salto duplo, parry pelo dash e rolamento invulnerável no chão.\nEntre no tutorial pelo cartão de receita da ilha. Faça dash contra os objetos rosas para aparar, use o rolamento passando abaixado pelos obstáculos e combine salto duplo com dash para alcançar a moeda do tutorial. Conclua e volte ao mapa.",
+          "conferir": "Ms. Chalice aparece ao entrar numa fase com o biscoito equipado e a moeda do tutorial foi obtida."
+        },
+        {
+          "titulo": "Receba três moedas e ache o caminho atrás da loja",
+          "onde": "Praça inicial da Ilha IV → personagem com jornal → Empório do Porkrind",
+          "como": "Fale com o personagem que segura um jornal na praça de chegada. Termine o diálogo para receber três moedas. Com a moeda do tutorial, são quatro disponíveis sem enfrentar chefes.\nCaminhe por trás da loja do Porkrind e siga pela passagem escondida para a esquerda, atrás da padaria. Encoste no fim do caminho para pegar a moeda secreta. Volte pelo mesmo percurso.\nNa loja, priorize Crackshot, cujos projéteis se dividem e buscam o alvo, e reserve uma moeda para Broken Relic quando for fazer o segredo. Heart Ring recupera vida no primeiro, terceiro e sexto parry da luta, mas não pode ser usado junto de Astral Cookie.",
+          "conferir": "Cinco moedas externas ao torneio obtidas: uma do tutorial, três do jornal e uma da passagem."
+        },
+        {
+          "titulo": "Peões e Cavalo: use apenas parry",
+          "onde": "Escada que desce do céu → The King’s Leap",
+          "como": "Suba a escada da ilha e fale com o Rei. No desafio dos Peões, faça parry nas cabeças rosas até remover todas. Pule entre eles sem bater nos corpos e evite aterrissar nos que já perderam a cabeça.\nPegue a recompensa e volte ao Rei para o próximo campeão quando estiver disponível. Contra o Cavalo, fique perto o suficiente para ele atacar. Esquive da estocada ou do salto e faça parry no penacho rosa quando ele estiver exposto após o golpe.\nNão tente vencer atirando: armas e amuletos comuns não resolvem esses desafios. Ms. Chalice pode usar seu dash-parry, mas pratique a distância. Pegue cada recompensa no retorno ao Rei; os dois primeiros campeões rendem duas moedas cada.",
+          "conferir": "Peões e Cavalo vencidos; quatro moedas de recompensa coletadas."
+        },
+        {
+          "titulo": "Bispo, Torre e Rainha: termine os cinco campeões",
+          "onde": "The King’s Leap, desafios seguintes",
+          "como": "Contra o Bispo, atravesse as velas acesas para apagá-las. Quando todas apagarem, faça parry na cabeça rosa. Desvie dos sinos e repita a sequência até vencer. Pegue as duas moedas.\nContra a Torre, faça parry nas cabeças rosas lançadas em sua direção para rebatê-las e causar dano. Ajuste o lado do contato para enviá-las ao alvo; salte os riscos que cruzam o chão. Pegue mais duas moedas.\nContra a Rainha, faça parry no mecanismo rosa dos canhões para disparar quando ela estiver na linha do tiro. Desvie das joias e escolha o canhão com melhor ângulo. Pegue as três moedas finais. Os cinco campeões somam 11, e com as cinco da ilha você obtém 16. Se o caminho até a escada seguinte estiver bloqueado, avance nos chefes dos ingredientes e retorne ao torneio conforme abrir os caminhos.",
+          "conferir": "Checkmate desbloqueia. As 16 moedas do DLC pagam seus cinco itens de loja; o Gauntlet não dá moedas novas."
+        }
+      ],
+      "dlc": true,
+      "listas": [
+        "moedas-dlc"
+      ]
+    },
+    {
+      "id": "dlc-chefes",
+      "titulo": "13. Ilha IV: os cinco ingredientes e o chef",
+      "local": "Entradas de chefes da Ilha IV → padaria",
+      "alerta": "Vença no Regular para obter os ingredientes. A nota S do DLC pede Expert em uma luta, não em todos os seis chefes.",
+      "passos": [
+        {
+          "titulo": "Moonshine Mob: espere o nocaute verdadeiro",
+          "onde": "Bootlegger Boogie, toca da gangue",
+          "como": "Com Crackshot e Spread, atire na aranha e troque de andar para desviar dos insetos e das bombas. Não fique parado entre um inimigo que vem da lateral e uma bomba prestes a explodir.\nNa dançarina, o feixe giratório muda de estado: atravesse quando estiver seguro, acompanhe a rotação quando estiver perigoso. Observe as cores do aparelho e tenha um andar de saída.\nContra o tamanduá, acompanhe a tromba e troque de andar antes de sua passagem. A primeira placa de nocaute é falsa: continue atento ao caracol que aparece depois e atire nele para encerrar de verdade.",
+          "conferir": "A tela de resultado e o ingrediente aparecem após o caracol, não após o falso nocaute."
+        },
+        {
+          "titulo": "Esther Winchester: faça uma tentativa sem matar os ajudantes",
+          "onde": "High-Noon Hoopla, saloon, fase de avião",
+          "como": "Atire na vaca e evite destruir os pequenos ajudantes voadores na primeira fase se estiver buscando The High Hat. Para essa tentativa, use tiros direcionados e não use ataques de área; pode repetir no Simple depois. O contrato da campanha exige Regular.\nNa fase do aspirador, saia da linha dos objetos puxados e depois desvie do cofre e das moedas arremessadas. Quando Esther vira carne enlatada, acompanhe a abertura das latas, sem se prender na borda.\nNa parte final, passe pelos vãos entre as correntes de salsicha e continue atirando. Miniavião ajuda a corrigir posição. Para The High Hat, confirme o desbloqueio depois do resultado; se destruiu um ajudante, refaça a tentativa separada.",
+          "conferir": "Ingrediente obtido no Regular; The High Hat exige a vitória sem matar os ajudantes, confirmada na plataforma."
+        },
+        {
+          "titulo": "Glumstone: as plataformas também são armadilhas",
+          "onde": "Gnome Way Out, montanha do gigante",
+          "como": "Atire no gigante enquanto evita os gnomos nas plataformas. Olhe os espinhos e as mãos que surgem antes de descer ao chão. Afaste-se do lugar indicado pelo gigante quando ele levantar a criatura ou soltar animais.\nNos fantoches, observe a bola sendo passada entre as mãos e os gnomos que sobem. Fique com espaço de salto para o arremesso seguinte, em vez de seguir a bola pela arena inteira.\nDentro do estômago, salte entre as plataformas que afundam. Faça parry no sino rosa quando precisar recuperá-las e atire no alvo central. Confira onde pousar antes do dash da Cálice para não atravessar a plataforma e cair.",
+          "conferir": "Gnome Way Out concluído no Regular e ingrediente registrado."
+        },
+        {
+          "titulo": "Mortimer Freeze: treine para o S do DLC",
+          "onde": "Snow Cult Scuffle, região de neve",
+          "como": "Na primeira parte, atire em Mortimer e desvie da baleia, dos cartões e dos pequenos inimigos de gelo. Use as oportunidades rosas sem cruzar a trajetória do chefe.\nNo boneco de neve, leia se ele vai rolar pelo chão ou saltar e atravesse no intervalo. Desvie dos cubos que se partem em projéteis menores e mantenha distância antes da transformação.\nNa forma de balde, siga o circuito de plataformas. Esquive dos projéteis e faça parries seguros enquanto continua atirando. Use esta luta como candidata ao S depois de conhecer os padrões; não precisa obtê-lo na primeira visita.",
+          "conferir": "Ingrediente obtido. Para S depois, repita no Expert e confira vida, tempo, parries e especiais no resultado."
+        },
+        {
+          "titulo": "The Howling Aces: acompanhe a tela, não a intuição",
+          "onde": "Doggone Dogfight, avião no campo",
+          "como": "Você fica sobre um avião e move a plataforma ao andar. Atire no buldogue e desvie dos ossos e bolas de tênis, sem abandonar a borda quando o avião inclina.\nContra os quatro filhotes, ataque um de cada vez quando houver alinhamento. Deixe espaço para os projéteis que atravessam a tela e use o salto duplo da Cálice para corrigir a aterrissagem.\nNa comandante, a câmera gira. Observe onde está a plataforma depois de cada giro e faça movimentos curtos antes de saltar. Olhe a indicação dos lasers; não mantenha um comando de direção pressionado durante a rotação sem conferir o novo chão.",
+          "conferir": "Os cinco ingredientes estão reunidos; A Vacation in the Wilds aparece e a padaria libera o confronto final."
+        },
+        {
+          "titulo": "Chef Saltbaker: ataque entre as sequências de ingredientes",
+          "onde": "Padaria → porão → A Dish to Die For",
+          "como": "Com os cinco ingredientes obtidos no Regular, volte à padaria e siga a cena até o porão. Comece com Crackshot para continuar causando dano enquanto esquiva dos ingredientes que cruzam a bancada.\nNa segunda fase, atire nos pimenteiros dos cantos para lançá-los contra Saltbaker. Mova-se após o aviso de fogo e observe o inimigo que salta pelo chão. Na arena estreita seguinte, evite os golpes da massa e espere o espaço abrir.\nNa subida final, pule entre as plataformas e faça parry no coração rosa quando necessário, mantendo tiros no alvo. Complete e assista ao encerramento. Compliments to the Chef confirma a missão. Refaça os seis chefes com A- ou melhor para Ranger, incluindo Saltbaker.",
+          "conferir": "Campanha do DLC concluída. O checklist de notas contém os seis chefes, incluindo o chef final."
+        }
+      ],
+      "dlc": true,
+      "listas": [
+        "notas-dlc"
+      ]
+    },
+    {
+      "id": "dlc-segredo",
+      "titulo": "14. Cemitério e Relíquia Divina",
+      "local": "Ilha IV → pódio dos alpinistas → loja → nove túmulos",
+      "alerta": "A combinação do cemitério muda conforme o arquivo. Não copie uma sequência fixa de outro jogador. Compre Broken Relic antes de interagir com o enigma.",
+      "passos": [
+        {
+          "titulo": "Leia as três pistas a partir do túmulo central",
+          "onde": "Pódio dos três competidores, perto da montanha",
+          "como": "Compre Broken Relic por uma moeda na loja. Fale com os competidores na ordem da colocação: primeiro, segundo e terceiro lugar. Anote as palavras de direção nas falas, como cima, baixo, esquerda e direita.\nVá ao cemitério com uma grade de três por três. Cada pista indica uma posição em relação ao túmulo central, não em relação ao túmulo que você acabou de tocar. Por exemplo: cima e direita significa canto superior direito.\nInteraja com os três túmulos indicados na ordem primeiro → segundo → terceiro. O túmulo central brilha quando a sequência está certa. Se não brilhar, releia os três diálogos e repita a partir da referência central. A direção pode estar escondida numa frase comum.",
+          "conferir": "O túmulo central permite descansar e entrar no pesadelo.",
+          "imagem": "cemiterio.svg"
+        },
+        {
+          "titulo": "Venha preparado para o Anjo e Demônio",
+          "onde": "Túmulo central → aceitar descansar",
+          "como": "Entre no pesadelo. O lado para o qual você olha vira o demônio perigoso; o outro vira anjo. Ao virar o personagem, os papéis mudam. Mantenha uma direção estável para aprender os disparos.\nUse a nuvem/plataforma para escapar das chamas e fique atento às barreiras. Trocar de direção pode converter um ataque perigoso em versão inofensiva, mas também torna o outro lado perigoso. Faça a troca de forma deliberada.\nAtire no demônio quando houver abertura e continue até vencer. Ao voltar, confira o amuleto: Broken Relic vira Cursed Relic. Essa relíquia começa você com pouca vida e troca as armas durante a luta; equipe só para o próximo desafio.",
+          "conferir": "A Horrible Night To Have a Curse desbloqueia e a Relíquia Amaldiçoada está no equipamento."
+        },
+        {
+          "titulo": "Purifique a relíquia vencendo chefes diferentes",
+          "onde": "Equipamento → Cursed Relic → chefes no Regular",
+          "como": "Equipe Cursed Relic e vença chefes diferentes no Regular ou Expert, mantendo o amuleto até o fim da luta. A troca aleatória de armas ocorre ao interromper e retomar o tiro; segure para preservar a arma enquanto for útil. Use parries para as recuperações disponíveis da relíquia.\nUma rota conservadora é vencer os cinco chefes da Ilha I e depois três da Ilha II que você domina. O sistema atribui pesos por região: Ilha I vale dois pontos por chefe e Ilha II vale dois e meio; essa rota supera os 16 pontos geralmente documentados. Não conte repetição do mesmo chefe como nova contribuição.\nConfira a evolução do desenho da relíquia após as vitórias e a transformação em Divine Relic. Se já transformou antes de completar a lista sugerida, pare: o requisito é a transformação, não um número fixo de oito lutas. Simple não é a rota válida de purificação.",
+          "conferir": "Divine Relic no inventário e Paladin na plataforma. Essa tarefa não exige vencer todos os chefes DLC com a relíquia."
+        }
+      ],
+      "dlc": true,
+      "listas": [
+        "reliquia"
+      ]
+    },
+    {
+      "id": "dlc-final",
+      "titulo": "15. Feche as 14 conquistas do DLC",
+      "local": "Ilhas I–IV e The King’s Leap",
+      "alerta": "100% de conquistas não é a mesma coisa que 300% no seletor de save. Não precisa concluir todos os chefes DLC no Expert; basta um S na Ilha IV para a lista.",
+      "passos": [
+        {
+          "titulo": "Dez chefes com Ms. Chalice e o golpe final correto",
+          "onde": "Astral Cookie equipado → dez chefes diferentes",
+          "como": "Equipe Astral Cookie e vença um chefe para Alive and Kicking. Para Decadent, use o checklist de dez chefes diferentes: os cinco da Ilha I e os cinco da Ilha II são uma seleção simples. Os chefes do jogo base contam; você não precisa encontrar dez na Ilha IV.\nPara The Latest Sensation, equipe Crackshot, Converge ou Twist-Up e vença um chefe usando a nova arma. Para evitar ambiguidade, faça a tentativa inteira com ela, dando também o golpe final.\nPara The Golden Touch, mantenha Cálice e equipe sua primeira Super Art. Carregue cinco cartas, enfraqueça um chefe inicial e finalize com o super alinhando o golpe ao alvo. Usar um super sem matar não garante a conquista. Repita se um tiro comum der o último dano.",
+          "conferir": "Alive and Kicking, Decadent, The Latest Sensation e The Golden Touch confirmados."
+        },
+        {
+          "titulo": "A King’s Admiration: cinco campeões numa sequência",
+          "onde": "The King’s Leap → conversar com o Rei após os cinco campeões",
+          "como": "Escolha o Gauntlet, o desafio de enfrentar os cinco campeões em sequência. Não confunda com repetir apenas o campeão individual. A vida é restaurada entre confrontos, mas perder reinicia a sequência.\nRepita os métodos do capítulo 12: cabeças dos Peões, penacho do Cavalo, velas do Bispo, cabeças rebatidas da Torre e canhões da Rainha. Não tente atirar. Escolha Cuphead ou Cálice conforme o parry que você domina.\nComplete os cinco sem encerrar a sequência. Se morrer na Rainha, treine-a individualmente antes de voltar ao Gauntlet. Checkmate vem dos cinco individuais; A King’s Admiration vem deste modo consecutivo. No catálogo PlayStation, o troféu deste mesmo desafio se chama Endure.",
+          "conferir": "A King’s Admiration aparece após o quinto confronto da sequência."
+        },
+        {
+          "titulo": "Ranger e Cooked to Perfection: notas do DLC",
+          "onde": "Seis chefes da Ilha IV → Regular para A-; Expert para S",
+          "como": "Confira A- ou superior nos seis chefes: Moonshine, Esther, Glumstone, Mortimer, Howling Aces e Saltbaker. Busque três parries, seis cartas gastas, três vidas no fim e bom tempo; o resultado decide a nota. Ranger inclui o chef final, mas não o cemitério nem os campeões do Rei.\nPara Cooked to Perfection, escolha um chefe DLC que você domina e selecione Expert. Mortimer é uma opção de treino porque oferece uma arena bem definida. Faça os mesmos critérios completos e confirme S na tela. Um S em chefe base não substitui o S da Ilha IV.\nCom Cuphead/Mugman, Heart Ring ajuda a recuperar vida nos parries; com Cálice, o biscoito ocupa o espaço do amuleto. Faça parries reais para a pontuação. Reavalie o critério que faltou em vez de refazer toda a expansão.",
+          "conferir": "Ranger e Cooked to Perfection constam na plataforma."
+        },
+        {
+          "titulo": "Hearty: chegue a nove vidas numa tentativa própria",
+          "onde": "Equipamento → Twin Heart → mapa → cassino no Regular",
+          "como": "Depois de concluir a campanha base, equipe Twin Heart. No mapa, gire o personagem em círculos rápidos até invocar o desejo de Djimmi, que aumenta a vida em Simple/Regular. Não use esse bônus nas tentativas de nota.\nEntre no cassino e confira o contador. Caso iniciar com o bônus não libere Hearty, use as casas de coração para fazer o contador chegar novamente a nove: você pode perder uma vida extra de propósito e recuperar na próxima casa de coração. Não faça isso na tentativa de Rolling Sixes.\nEspere a transição para a próxima luta e confira o desbloqueio. Se o bônus acabou, invoque de novo no mapa depois de terminar a campanha. Depois encerre essa tentativa e volte ao equipamento habitual para as notas.",
+          "conferir": "O contador chegou a 9 HP durante uma luta e Hearty aparece na plataforma. O método com desejo é exclusivo das versões com a atualização do DLC."
+        },
+        {
+          "titulo": "Faça a conferência final por plataforma",
+          "onde": "Menu de conquistas da Steam/Xbox/PlayStation e listas do aplicativo",
+          "como": "Na Steam e no Xbox, confira os 28 objetivos base e os 14 do DLC: 42 no total. No PlayStation, são 29 troféus base contando Grand Uproar, mais 14 do DLC: 43. A platina não depende do DLC.\nSe faltar um objetivo, abra seu cartão em Jogo base ou The Delicious Last Course e use Ver no roteiro. As marcações de checklist são lembretes: não desbloqueiam conquistas no jogo nem substituem o registro da plataforma.\nNa Steam, ative Iniciar platina e abra Cuphead pela mesma conta para que o cliente grave os desbloqueios. O app lê esse cache. Nos consoles, confira a lista da plataforma e mantenha seus checklists separados pelo seletor. Não apague seu save para tentar corrigir uma conquista pendente.",
+          "conferir": "A plataforma confirma todos os objetivos. A porcentagem de save pode ser diferente, pois mede outras atividades."
+        }
+      ],
+      "dlc": true,
+      "listas": [
+        "notas-dlc",
+        "calice"
+      ]
+    }
+  ],
+  "objetivos": [
+    {
+      "id": "taking-names",
+      "titulo": "Taking Names",
+      "ingles": "Taking Names",
+      "texto": "Vença seu primeiro chefe.",
+      "etapa": "ilha-1",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/0355g60.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "a-walk-in-the-park",
+      "titulo": "A Walk in the Park",
+      "ingles": "A Walk in the Park",
+      "texto": "Vença os cinco chefes da Ilha I.",
+      "etapa": "ilha-1",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/8533gb5.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "a-day-at-the-fair",
+      "titulo": "A Day at the Fair",
+      "ingles": "A Day at the Fair",
+      "texto": "Vença os cinco chefes da Ilha II.",
+      "etapa": "ilha-2",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/e3bb4j1.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "a-trip-downtown",
+      "titulo": "A Trip Downtown",
+      "ingles": "A Trip Downtown",
+      "texto": "Vença os sete chefes da Ilha III.",
+      "etapa": "ilha-3",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/4egg3jb.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "casino-night",
+      "titulo": "Casino Night",
+      "ingles": "Casino Night",
+      "texto": "Complete o cassino e vença King Dice.",
+      "etapa": "cassino",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/67jj6eg.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "swing-you-sinner",
+      "titulo": "Swing You Sinner",
+      "ingles": "Swing You Sinner",
+      "texto": "Recuse o acordo e vença o Diabo.",
+      "etapa": "cassino",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/bg550be.png",
+      "listas": [],
+      "oculta": true
+    },
+    {
+      "id": "selling-out",
+      "titulo": "Selling Out",
+      "ingles": "Selling Out",
+      "texto": "Aceite entregar os contratos ao Diabo. Volte ao mesmo save para o outro desfecho.",
+      "etapa": "cassino",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/g1dde88.png",
+      "listas": [],
+      "oculta": true
+    },
+    {
+      "id": "put-on-a-show",
+      "titulo": "Put On a Show",
+      "ingles": "Put On a Show",
+      "texto": "Obtenha uma nota S: jogue um chefe no Expert e cumpra os critérios completos do resultado.",
+      "etapa": "expert",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/d0665d5.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "sheriff",
+      "titulo": "Sheriff",
+      "ingles": "Sheriff",
+      "texto": "Obtenha A- ou melhor nos cinco chefes da Ilha I.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/j633j8d.png",
+      "listas": [
+        "notas-base"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "boss",
+      "titulo": "Boss",
+      "ingles": "Boss",
+      "texto": "Obtenha A- ou melhor nos cinco chefes da Ilha II.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/1744de4.png",
+      "listas": [
+        "notas-base"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "mayor",
+      "titulo": "Mayor",
+      "ingles": "Mayor",
+      "texto": "Obtenha A- ou melhor nos sete chefes da Ilha III.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/37bbedg.png",
+      "listas": [
+        "notas-base"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "king",
+      "titulo": "King",
+      "ingles": "King",
+      "texto": "Obtenha A- ou melhor em King Dice e no Diabo.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/7011e6b.png",
+      "listas": [
+        "notas-base"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "souls-saved",
+      "titulo": "Souls Saved",
+      "ingles": "Souls Saved",
+      "texto": "Conclua a campanha base no Regular (Normal no texto da conquista).",
+      "etapa": "cassino",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/57dd44e.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "beat-the-devil-at-his-own-game",
+      "titulo": "Beat The Devil At His Own Game",
+      "ingles": "Beat The Devil At His Own Game",
+      "texto": "Vença todos os 19 chefes base no Expert, incluindo o cassino e o Diabo.",
+      "etapa": "expert",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/0355gg0.png",
+      "listas": [
+        "expert-base"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "butter-and-egg-man",
+      "titulo": "Butter-and-Egg Man",
+      "ingles": "Butter-and-Egg Man",
+      "texto": "Compre todos os itens originais do Empório do Porkrind. Itens do DLC não são exigidos.",
+      "etapa": "cassino",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/8533gg5.png",
+      "listas": [
+        "moedas-iniciais",
+        "moedas-fase-1",
+        "moedas-fase-2",
+        "moedas-fase-3",
+        "moedas-fase-4",
+        "moedas-fase-5",
+        "moedas-fase-6",
+        "moedas-mapa"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "cutting-corners",
+      "titulo": "Cutting Corners",
+      "ingles": "Cutting Corners",
+      "texto": "Atravesse um atalho do mapa. A rota usa a passagem atrás da montanha da Ilha II.",
+      "etapa": "coleta-2",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/e3bb441.png",
+      "listas": [],
+      "oculta": true
+    },
+    {
+      "id": "ceramic-strike",
+      "titulo": "Ceramic Strike",
+      "ingles": "Ceramic Strike",
+      "texto": "Dê o golpe final num chefe com um ataque EX que gasta uma carta.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/4egg33b.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "porcelain-power",
+      "titulo": "Porcelain Power",
+      "ingles": "Porcelain Power",
+      "texto": "Dê o golpe final num chefe com uma Super Art ofensiva de cinco cartas.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/67jj66g.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "bravo-zulu-p-26",
+      "titulo": "Bravo Zulu P-26",
+      "ingles": "Bravo Zulu P-26",
+      "texto": "Vença um chefe de avião causando dano somente com as balas do miniavião. Não use tiro normal, bombas, EX ou super.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/bg5500e.png",
+      "listas": [],
+      "oculta": true
+    },
+    {
+      "id": "magician-lord",
+      "titulo": "Magician Lord",
+      "ingles": "Magician Lord",
+      "texto": "Conclua os três mausoléus e receba as três Super Arts do jogo base.",
+      "etapa": "ilha-3",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/g1ddee8.png",
+      "listas": [
+        "super-artes"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "perfect-run",
+      "titulo": "Perfect Run",
+      "ingles": "Perfect Run",
+      "texto": "Complete uma fase sem receber dano durante toda a tentativa.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/d066555.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "coffers-full",
+      "titulo": "Coffers Full",
+      "ingles": "Coffers Full",
+      "texto": "Recolha e guarde as 30 moedas das seis fases Run & Gun: cinco em cada uma.",
+      "etapa": "coleta-3",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/j633jjd.png",
+      "listas": [
+        "moedas-fase-1",
+        "moedas-fase-2",
+        "moedas-fase-3",
+        "moedas-fase-4",
+        "moedas-fase-5",
+        "moedas-fase-6"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "bouncing-ball",
+      "titulo": "Bouncing Ball",
+      "ingles": "Bouncing Ball",
+      "texto": "Faça cinco parries seguidos antes de tocar o chão. Use o balão rosa de Funfair Fever.",
+      "etapa": "coleta-2",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/1744dd4.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "parry-persistance",
+      "titulo": "Parry Persistance",
+      "ingles": "Parry Persistance",
+      "texto": "Acumule 20 parries bem-sucedidos ao jogar.",
+      "etapa": "ilha-1",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/37bbeeg.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "parry-performance",
+      "titulo": "Parry Performance",
+      "ingles": "Parry Performance",
+      "texto": "Acumule 100 parries bem-sucedidos ao jogar.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/7011eeb.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "high-roller",
+      "titulo": "High Roller",
+      "ingles": "High Roller",
+      "texto": "Recolha as 40 moedas base, incluindo tutorial, NPCs, fases e quatro escondidas no mapa.",
+      "etapa": "cassino",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/0355g80.png",
+      "listas": [
+        "moedas-iniciais",
+        "moedas-fase-1",
+        "moedas-fase-2",
+        "moedas-fase-3",
+        "moedas-fase-4",
+        "moedas-fase-5",
+        "moedas-fase-6",
+        "moedas-mapa"
+      ],
+      "oculta": true
+    },
+    {
+      "id": "pacifist",
+      "titulo": "Pacifist",
+      "ingles": "Pacifist",
+      "texto": "Complete as seis Run & Gun sem matar inimigos e confira P em cada uma. Chefes não entram.",
+      "etapa": "pacifista",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/8533g85.png",
+      "listas": [
+        "pacifista-base"
+      ],
+      "oculta": true
+    },
+    {
+      "id": "rolling-sixes",
+      "titulo": "Rolling Sixes",
+      "ingles": "Rolling Sixes",
+      "texto": "Vença King Dice sem ser atingido. A rota segura faz toda a sequência do cassino sem dano.",
+      "etapa": "notas",
+      "dlc": null,
+      "icone": "https://m.exophase.com/steam/awards/s/6713b0e.png",
+      "listas": [],
+      "oculta": true
+    },
+    {
+      "id": "a-vacation-in-the-wilds",
+      "titulo": "A Vacation in the Wilds",
+      "ingles": "A Vacation in the Wilds",
+      "texto": "Vença os cinco chefes dos ingredientes da Ilha IV no Regular.",
+      "etapa": "dlc-chefes",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/5jjdeg6.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "ranger",
+      "titulo": "Ranger",
+      "ingles": "Ranger",
+      "texto": "Obtenha A- ou superior nos seis chefes da Ilha IV, incluindo Saltbaker.",
+      "etapa": "dlc-final",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/0ee57j6.png",
+      "listas": [
+        "notas-dlc"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "alive-and-kicking",
+      "titulo": "Alive and Kicking",
+      "ingles": "Alive and Kicking",
+      "texto": "Vença um chefe jogando como Ms. Chalice com Astral Cookie equipado.",
+      "etapa": "dlc-final",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/877310g.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "decadent",
+      "titulo": "Decadent",
+      "ingles": "Decadent",
+      "texto": "Vença dez chefes diferentes com Ms. Chalice. Os chefes do jogo base contam.",
+      "etapa": "dlc-final",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/e55bdg7.png",
+      "listas": [
+        "calice"
+      ],
+      "oculta": false
+    },
+    {
+      "id": "the-golden-touch",
+      "titulo": "The Golden Touch",
+      "ingles": "The Golden Touch",
+      "texto": "Dê o golpe final num chefe com uma das Super Arts ofensivas de Ms. Chalice.",
+      "etapa": "dlc-final",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/4ddg5bg.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "the-latest-sensation",
+      "titulo": "The Latest Sensation",
+      "ingles": "The Latest Sensation",
+      "texto": "Vença um chefe usando uma das armas novas: Crackshot, Converge ou Twist-Up.",
+      "etapa": "dlc-final",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/611j031.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "checkmate",
+      "titulo": "Checkmate",
+      "ingles": "Checkmate",
+      "texto": "Vença os cinco campeões do Rei nos desafios individuais.",
+      "etapa": "dlc-preparo",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/b11574d.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "a-kings-admiration",
+      "titulo": "A King’s Admiration",
+      "ingles": "A King's Admiration",
+      "texto": "Complete o King’s Gauntlet: os cinco campeões em sequência.",
+      "etapa": "dlc-final",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/g44d070.png",
+      "listas": [],
+      "oculta": false,
+      "tituloPlayStation": "Endure"
+    },
+    {
+      "id": "compliments-to-the-chef",
+      "titulo": "Compliments to the Chef",
+      "ingles": "Compliments to the Chef",
+      "texto": "Conclua a missão da Ilha IV vencendo Chef Saltbaker.",
+      "etapa": "dlc-chefes",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/dee6j8g.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "cooked-to-perfection",
+      "titulo": "Cooked to Perfection",
+      "ingles": "Cooked to Perfection",
+      "texto": "Obtenha S num chefe da Ilha IV no Expert. Um S do jogo base não substitui este.",
+      "etapa": "dlc-final",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/jgg3b16.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "the-high-hat",
+      "titulo": "The High Hat",
+      "ingles": "The High Hat",
+      "texto": "Vença um chefe da Ilha IV sem matar seus ajudantes. A rota usa Esther Winchester numa tentativa própria.",
+      "etapa": "dlc-chefes",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/1664510.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "hearty",
+      "titulo": "Hearty",
+      "ingles": "Hearty",
+      "texto": "Tenha nove vidas simultaneamente numa luta. Faça numa tentativa separada das notas.",
+      "etapa": "dlc-final",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/3ggb346.png",
+      "listas": [],
+      "oculta": false
+    },
+    {
+      "id": "a-horrible-night-to-have-a-curse",
+      "titulo": "A Horrible Night To Have a Curse",
+      "ingles": "A Horrible Night To Have a Curse",
+      "texto": "Resolva as pistas do cemitério e sobreviva ao pesadelo do Anjo e Demônio.",
+      "etapa": "dlc-segredo",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/7331jdd.png",
+      "listas": [],
+      "oculta": true
+    },
+    {
+      "id": "paladin",
+      "titulo": "Paladin",
+      "ingles": "Paladin",
+      "texto": "Transforme Cursed Relic em Divine Relic vencendo chefes diferentes no Regular ou Expert com ela equipada.",
+      "etapa": "dlc-segredo",
+      "dlc": "The Delicious Last Course",
+      "icone": "https://m.exophase.com/steam/awards/s/5jjdeb6.png",
+      "listas": [
+        "reliquia"
+      ],
+      "oculta": true
+    }
+  ],
+  "listas": [
+    {
+      "identificador": "moedas-iniciais",
+      "titulo": "Moedas · tutorial e Mac",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "moedas-iniciais-1",
+          "texto": "Tutorial na casa: recolha a moeda antes da saída.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-iniciais-2",
+          "texto": "Mac, maçã na ponte da Ilha I: moeda 1 da recompensa de três.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-iniciais-3",
+          "texto": "Mac: moeda 2 da mesma recompensa.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-iniciais-4",
+          "texto": "Mac: moeda 3 da mesma recompensa.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "moedas-fase-1",
+      "titulo": "Moedas · Forest Follies",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "moedas-fase-1-1",
+          "texto": "1/5 · Plataforma depois do primeiro toco. Vídeo 0:11. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-1-2",
+          "texto": "2/5 · Acima do segundo tronco inclinado. Vídeo 0:20. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-1-3",
+          "texto": "3/5 · Acima da bola de espinhos rosa sobre o tronco: faça parry. Vídeo 0:31. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-1-4",
+          "texto": "4/5 · Plataforma alta depois do grande vão. Vídeo 0:41. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-1-5",
+          "texto": "5/5 · Plataformas com plantas carnívoras após a máquina de bolotas. Vídeo 0:48. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "moedas-fase-2",
+      "titulo": "Moedas · Treetop Trouble",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "moedas-fase-2-1",
+          "texto": "1/5 · Acima do besouro rosa no trecho inicial. Vídeo 0:06. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-2-2",
+          "texto": "2/5 · Extremo direito da área baixa, atrás dos cogumelos. Vídeo 0:18. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-2-3",
+          "texto": "3/5 · Subida da árvore: atrás da folha à direita. Vídeo 0:32. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-2-4",
+          "texto": "4/5 · Saída superior da árvore: salte da folha do mosquito. Vídeo 0:42. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-2-5",
+          "texto": "5/5 · Desça à plataforma abaixo das folhas na travessia externa. Vídeo 0:59. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "moedas-fase-3",
+      "titulo": "Moedas · Funfair Fever",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "moedas-fase-3-1",
+          "texto": "1/5 · Acima do trampolim no primeiro toldo. Vídeo 0:05. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-3-2",
+          "texto": "2/5 · Sobre as caixas depois do primeiro toldo. Vídeo 0:25. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-3-3",
+          "texto": "3/5 · Plataforma baixa do segundo grupo de alvos. Vídeo 0:32. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-3-4",
+          "texto": "4/5 · Depois dos canhões, abaixo da primeira caixa. Vídeo 0:44. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-3-5",
+          "texto": "5/5 · Acima do símbolo & nas plataformas SNACKS & TREATS. Vídeo 0:53. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "moedas-fase-4",
+      "titulo": "Moedas · Funhouse Frazzle",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "moedas-fase-4-1",
+          "texto": "1/5 · Meio do corredor inicial. Vídeo 0:08. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-4-2",
+          "texto": "2/5 · Corredor de estrelas com canhões: primeira moeda. Vídeo 0:15. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-4-3",
+          "texto": "3/5 · Mesmo corredor: segunda moeda, antes das esteiras. Vídeo 0:38. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-4-4",
+          "texto": "4/5 · Esteiras: imediatamente antes do primeiro trompete. Vídeo 0:45. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-4-5",
+          "texto": "5/5 · Diante do terceiro e último trompete. Vídeo 0:55. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "moedas-fase-5",
+      "titulo": "Moedas · Perilous Piers",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "moedas-fase-5-1",
+          "texto": "1/5 · Primeira plataforma baixa após o segundo molusco. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-5-2",
+          "texto": "2/5 · Acima do segundo caranguejo da praia. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-5-3",
+          "texto": "3/5 · Acima da boia rosa no cais: faça parry. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-5-4",
+          "texto": "4/5 · Dentro da cabine do barco antes dos tentáculos. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-5-5",
+          "texto": "5/5 · No meio da viagem no polvo, acima da cabeça: use parry. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "moedas-fase-6",
+      "titulo": "Moedas · Rugged Ridge",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "moedas-fase-6-1",
+          "texto": "1/5 · Plataforma dourada após a segunda chama giratória. Vídeo 0:12. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-6-2",
+          "texto": "2/5 · Abaixo e à direita do pilar da cabra, após o primeiro rosto de pedra. Vídeo 0:24. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-6-3",
+          "texto": "3/5 · Perto do fim da descida do elevador. Vídeo 0:38. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-6-4",
+          "texto": "4/5 · Sob o arco após a primeira porta, depois do elevador. Vídeo 1:02. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-fase-6-5",
+          "texto": "5/5 · Plataforma baixa com chama giratória, no meio da perseguição do ciclope. Vídeo 1:12. Guarde concluindo a fase; confira a sequência no passo e no vídeo de referência.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "moedas-mapa",
+      "titulo": "Moedas · mapa e pedidos",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "moedas-mapa-1",
+          "texto": "Ilha I: atrás das árvores junto ao personagem machado, após os cinco chefes.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-mapa-2",
+          "texto": "Ilha II: Buster, malabarista; fale depois de quatro parries sem tocar o chão.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-mapa-3",
+          "texto": "Ilha II: Ginger, biscoito perto de Wally; fale depois de atravessar a montanha.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-mapa-4",
+          "texto": "Ilha II: atrás da caravana/cabana ao sul de Funhouse Frazzle.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-mapa-5",
+          "texto": "Ilha III: atrás do pequeno quiosque bege à esquerda da entrada de Cala Maria (High Seas Hi-Jinx!), na área atrás da loja. Vídeo no capítulo: 3:47.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-mapa-6",
+          "texto": "Inkwell Hell: atrás da decoração à esquerda da entrada do cassino.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "notas-base",
+      "titulo": "Notas A- ou superiores · 19 chefes base",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "notas-base-1",
+          "texto": "The Root Pack · Botanic Panic!: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-2",
+          "texto": "Goopy Le Grande · Ruse of an Ooze: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-3",
+          "texto": "Hilda Berg · Threatenin’ Zeppelin: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-4",
+          "texto": "Cagney Carnation · Floral Fury: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-5",
+          "texto": "Ribby and Croaks · Clip Joint Calamity: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-6",
+          "texto": "Baroness Von Bon Bon · Sugarland Shimmy: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-7",
+          "texto": "Beppi the Clown · Carnival Kerfuffle: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-8",
+          "texto": "Djimmi the Great · Pyramid Peril: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-9",
+          "texto": "Wally Warbles · Aviary Action!: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-10",
+          "texto": "Grim Matchstick · Fiery Frolic: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-11",
+          "texto": "Rumor Honeybottoms · Honeycomb Herald: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-12",
+          "texto": "Captain Brineybeard · Shootin N’ Lootin: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-13",
+          "texto": "Sally Stageplay · Dramatic Fanatic: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-14",
+          "texto": "Werner Werman · Murine Corps: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-15",
+          "texto": "Dr. Kahl’s Robot · Junkyard Jive!: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-16",
+          "texto": "Cala Maria · High Seas Hi-Jinx!: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-17",
+          "texto": "Phantom Express · Railroad Wrath: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-18",
+          "texto": "King Dice · All Bets Are Off!: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-base-19",
+          "texto": "The Devil · One Hell of a Time: A-, A, A+ ou S confirmado no resultado.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "expert-base",
+      "titulo": "Expert · 19 chefes base",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "expert-base-1",
+          "texto": "The Root Pack · Botanic Panic!: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-2",
+          "texto": "Goopy Le Grande · Ruse of an Ooze: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-3",
+          "texto": "Hilda Berg · Threatenin’ Zeppelin: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-4",
+          "texto": "Cagney Carnation · Floral Fury: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-5",
+          "texto": "Ribby and Croaks · Clip Joint Calamity: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-6",
+          "texto": "Baroness Von Bon Bon · Sugarland Shimmy: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-7",
+          "texto": "Beppi the Clown · Carnival Kerfuffle: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-8",
+          "texto": "Djimmi the Great · Pyramid Peril: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-9",
+          "texto": "Wally Warbles · Aviary Action!: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-10",
+          "texto": "Grim Matchstick · Fiery Frolic: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-11",
+          "texto": "Rumor Honeybottoms · Honeycomb Herald: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-12",
+          "texto": "Captain Brineybeard · Shootin N’ Lootin: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-13",
+          "texto": "Sally Stageplay · Dramatic Fanatic: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-14",
+          "texto": "Werner Werman · Murine Corps: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-15",
+          "texto": "Dr. Kahl’s Robot · Junkyard Jive!: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-16",
+          "texto": "Cala Maria · High Seas Hi-Jinx!: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-17",
+          "texto": "Phantom Express · Railroad Wrath: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-18",
+          "texto": "King Dice · All Bets Are Off!: vitória com Expert selecionado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "expert-base-19",
+          "texto": "The Devil · One Hell of a Time: vitória com Expert selecionado.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "pacifista-base",
+      "titulo": "Pacifista · seis notas P",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "pacifista-base-1",
+          "texto": "Forest Follies: conclua sem matar e confira P.",
+          "spoiler": null
+        },
+        {
+          "identificador": "pacifista-base-2",
+          "texto": "Treetop Trouble: conclua sem matar e confira P.",
+          "spoiler": null
+        },
+        {
+          "identificador": "pacifista-base-3",
+          "texto": "Funfair Fever: conclua sem matar e confira P.",
+          "spoiler": null
+        },
+        {
+          "identificador": "pacifista-base-4",
+          "texto": "Funhouse Frazzle: conclua sem matar e confira P.",
+          "spoiler": null
+        },
+        {
+          "identificador": "pacifista-base-5",
+          "texto": "Perilous Piers: conclua sem matar e confira P.",
+          "spoiler": null
+        },
+        {
+          "identificador": "pacifista-base-6",
+          "texto": "Rugged Ridge: conclua sem matar e confira P.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "super-artes",
+      "titulo": "Super Arts · três mausoléus",
+      "dlc": null,
+      "itens": [
+        {
+          "identificador": "super-artes-1",
+          "texto": "Mausoleum I: primeira arte recebida.",
+          "spoiler": null
+        },
+        {
+          "identificador": "super-artes-2",
+          "texto": "Mausoleum II: segunda arte recebida.",
+          "spoiler": null
+        },
+        {
+          "identificador": "super-artes-3",
+          "texto": "Mausoleum III: terceira arte recebida.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "moedas-dlc",
+      "titulo": "Moedas · 16 da Ilha IV",
+      "dlc": "The Delicious Last Course",
+      "itens": [
+        {
+          "identificador": "moedas-dlc-1",
+          "texto": "Tutorial de Ms. Chalice: moeda acima dos obstáculos.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-2",
+          "texto": "Personagem do jornal: moeda 1 da recompensa de três.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-3",
+          "texto": "Personagem do jornal: moeda 2.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-4",
+          "texto": "Personagem do jornal: moeda 3.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-5",
+          "texto": "Passagem escondida atrás da loja: siga à esquerda atrás da padaria.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-6",
+          "texto": "Recompensa do Rei · Peões: moeda 1.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-7",
+          "texto": "Recompensa do Rei · Peões: moeda 2.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-8",
+          "texto": "Recompensa do Rei · Cavalo: moeda 1.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-9",
+          "texto": "Recompensa do Rei · Cavalo: moeda 2.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-10",
+          "texto": "Recompensa do Rei · Bispo: moeda 1.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-11",
+          "texto": "Recompensa do Rei · Bispo: moeda 2.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-12",
+          "texto": "Recompensa do Rei · Torre: moeda 1.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-13",
+          "texto": "Recompensa do Rei · Torre: moeda 2.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-14",
+          "texto": "Recompensa do Rei · Rainha: moeda 1.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-15",
+          "texto": "Recompensa do Rei · Rainha: moeda 2.",
+          "spoiler": null
+        },
+        {
+          "identificador": "moedas-dlc-16",
+          "texto": "Recompensa do Rei · Rainha: moeda 3.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "notas-dlc",
+      "titulo": "Notas A- ou superiores · seis chefes DLC",
+      "dlc": "The Delicious Last Course",
+      "itens": [
+        {
+          "identificador": "notas-dlc-1",
+          "texto": "Moonshine Mob · Bootlegger Boogie: A- ou melhor.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-dlc-2",
+          "texto": "Esther Winchester · High-Noon Hoopla: A- ou melhor.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-dlc-3",
+          "texto": "Glumstone the Giant · Gnome Way Out: A- ou melhor.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-dlc-4",
+          "texto": "Mortimer Freeze · Snow Cult Scuffle: A- ou melhor.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-dlc-5",
+          "texto": "The Howling Aces · Doggone Dogfight: A- ou melhor.",
+          "spoiler": null
+        },
+        {
+          "identificador": "notas-dlc-6",
+          "texto": "Chef Saltbaker · A Dish to Die For: A- ou melhor.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "calice",
+      "titulo": "Ms. Chalice · dez chefes diferentes",
+      "dlc": "The Delicious Last Course",
+      "itens": [
+        {
+          "identificador": "calice-1",
+          "texto": "The Root Pack: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "calice-2",
+          "texto": "Goopy Le Grande: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "calice-3",
+          "texto": "Hilda Berg: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "calice-4",
+          "texto": "Cagney Carnation: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "calice-5",
+          "texto": "Ribby and Croaks: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "calice-6",
+          "texto": "Baroness Von Bon Bon: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "calice-7",
+          "texto": "Beppi the Clown: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "calice-8",
+          "texto": "Djimmi the Great: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "calice-9",
+          "texto": "Wally Warbles: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        },
+        {
+          "identificador": "calice-10",
+          "texto": "Grim Matchstick: vitória com Astral Cookie equipado.",
+          "spoiler": null
+        }
+      ]
+    },
+    {
+      "identificador": "reliquia",
+      "titulo": "Relíquia · rota sugerida de purificação",
+      "dlc": "The Delicious Last Course",
+      "itens": [
+        {
+          "identificador": "reliquia-1",
+          "texto": "The Root Pack: vitória Regular com Cursed Relic. Pare quando ela virar Divine Relic.",
+          "spoiler": null
+        },
+        {
+          "identificador": "reliquia-2",
+          "texto": "Goopy Le Grande: vitória Regular com Cursed Relic. Pare quando ela virar Divine Relic.",
+          "spoiler": null
+        },
+        {
+          "identificador": "reliquia-3",
+          "texto": "Hilda Berg: vitória Regular com Cursed Relic. Pare quando ela virar Divine Relic.",
+          "spoiler": null
+        },
+        {
+          "identificador": "reliquia-4",
+          "texto": "Cagney Carnation: vitória Regular com Cursed Relic. Pare quando ela virar Divine Relic.",
+          "spoiler": null
+        },
+        {
+          "identificador": "reliquia-5",
+          "texto": "Ribby and Croaks: vitória Regular com Cursed Relic. Pare quando ela virar Divine Relic.",
+          "spoiler": null
+        },
+        {
+          "identificador": "reliquia-6",
+          "texto": "Baroness Von Bon Bon: vitória Regular com Cursed Relic. Pare quando ela virar Divine Relic.",
+          "spoiler": null
+        },
+        {
+          "identificador": "reliquia-7",
+          "texto": "Beppi the Clown: vitória Regular com Cursed Relic. Pare quando ela virar Divine Relic.",
+          "spoiler": null
+        },
+        {
+          "identificador": "reliquia-8",
+          "texto": "Djimmi the Great: vitória Regular com Cursed Relic. Pare quando ela virar Divine Relic.",
+          "spoiler": null
+        }
+      ]
+    }
+  ],
+  "videos": {
+    "Crie um arquivo e conclua o tutorial": {
+      "video": "TQ42y7pYB9Y",
+      "inicio": 0,
+      "titulo": "Moeda do tutorial na casa inicial",
+      "canal": "Philderan Series"
+    },
+    "Receba três moedas e compre defesa": {
+      "video": "TQ42y7pYB9Y",
+      "inicio": 27,
+      "titulo": "Mac na ponte: as três moedas iniciais",
+      "canal": "Philderan Series"
+    },
+    "Forest Follies: recolha as cinco moedas e termine": {
+      "video": "JmEAgMFnbl4",
+      "inicio": 11,
+      "titulo": "Forest Follies: as cinco moedas e rota pacifista",
+      "canal": "Jun Guides"
+    },
+    "Treetop Trouble: suba sem perder os colecionáveis": {
+      "video": "ntvxkfA4Xfs",
+      "inicio": 6,
+      "titulo": "Treetop Trouble: cinco moedas e rota pacifista",
+      "canal": "Jun Guides"
+    },
+    "Procure a moeda da árvore após os cinco contratos": {
+      "video": "TQ42y7pYB9Y",
+      "inicio": 83,
+      "titulo": "Ilha I: moeda junto ao personagem machado",
+      "canal": "Philderan Series"
+    },
+    "Funfair Fever: use o balão rosa sem perder altura": {
+      "video": "ty7LZJQYkXg",
+      "inicio": 5,
+      "titulo": "Funfair Fever: cinco moedas e rota pacifista",
+      "canal": "Jun Guides"
+    },
+    "Funhouse Frazzle: controle a gravidade": {
+      "video": "wHp7-i0JlVc",
+      "inicio": 8,
+      "titulo": "Funhouse Frazzle: moedas e gravidade",
+      "canal": "Jun Guides"
+    },
+    "Atravesse a montanha e encontre as duas recompensas": {
+      "video": "TQ42y7pYB9Y",
+      "inicio": 200,
+      "titulo": "Cabana, atalho de Ginger e recompensa de Buster",
+      "canal": "Philderan Series"
+    },
+    "Perilous Piers: confira as moedas antes do polvo sair": {
+      "video": "TQ42y7pYB9Y",
+      "inicio": 141,
+      "titulo": "Perilous Piers: cinco moedas na travessia",
+      "canal": "Philderan Series"
+    },
+    "Rugged Ridge: planeje a fuga final": {
+      "video": "aSH9mLKbqi4",
+      "inicio": 12,
+      "titulo": "Rugged Ridge: cinco moedas e fuga",
+      "canal": "Jun Guides"
+    },
+    "Encontre a moeda do quiosque e compre os itens base": {
+      "video": "TQ42y7pYB9Y",
+      "inicio": 227,
+      "titulo": "Ilha III: bilheteria perto de Cala Maria",
+      "canal": "Philderan Series"
+    },
+    "Pegue a última moeda antes da porta": {
+      "video": "TQ42y7pYB9Y",
+      "inicio": 237,
+      "titulo": "Cassino: moeda à esquerda da entrada",
+      "canal": "Philderan Series"
+    }
+  },
+  "descricoesDasImagens": {
+    "fundamentos.svg": "Esquema: pular, pressionar pular de novo no objeto rosa para parry, encher cartas e escolher EX ou super.",
+    "notas.svg": "Esquema: Regular permite A; Expert permite S; P vale para Run & Gun sem matar. Notas e vitórias Expert têm registros separados.",
+    "cemiterio.svg": "Esquema da grade de nove túmulos. Todas as direções são relativas ao centro, inclusive a segunda e terceira pistas."
+  },
+  "fontes": {
+    "steam": "https://store.steampowered.com/app/268910/",
+    "dlc": "https://store.steampowered.com/app/1117850/",
+    "listaSteam": "https://steamcommunity.com/achievements/268910",
+    "listaPlayStation": "https://www.playstationtrophies.org/game/cuphead/trophies/",
+    "listaXbox": "https://www.trueachievements.com/game/Cuphead/achievements",
+    "roteiro": "https://www.neoseeker.com/cuphead/walkthrough",
+    "dificuldade": "https://www.playstationtrophies.org/forum/topic/317915-cuphead-trophy-guide-and-roadmap/",
+    "moedas": "https://steamcommunity.com/sharedfiles/filedetails/?id=1171764485",
+    "reliquia": "https://www.gamepressure.com/newsroom/what-does-broken-relic-do-in-cuphead/z146d3"
+  },
+  "platina": {
+    "id": "grand-uproar",
+    "titulo": "Grand Uproar",
+    "texto": "Obtenha todos os outros 28 troféus do jogo base. O DLC não é exigido para a platina.",
+    "etapa": "expert",
+    "icone": "https://m.exophase.com/psn/awards/s/0840781.png"
+  }
+}

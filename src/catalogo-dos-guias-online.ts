@@ -76,7 +76,7 @@ function consultarCatalogo() {
   return consulta;
 }
 
-export function usarEntradaDeGuiaOnline(incluida: EntradaDeGuiaOnline) {
+export function usarCatalogoDeGuiasOnline() {
   const [catalogo, definirCatalogo] = useState(() => lerCatalogo(lerCache(chaveDoCatalogo)));
   useEffect(() => {
     if (!isTauri()) return;
@@ -93,6 +93,10 @@ export function usarEntradaDeGuiaOnline(incluida: EntradaDeGuiaOnline) {
       window.removeEventListener('online', atualizar);
     };
   }, []);
+  return catalogo;
+}
+
+export function encontrarEntradaDeGuiaOnline(catalogo: EntradaDeGuiaOnline[], incluida: EntradaDeGuiaOnline) {
   const entrada = catalogo.find(({ id }) => id === incluida.id);
   return entrada && compararVersoes(entrada.versao, incluida.versao) >= 0 ? entrada : undefined;
 }

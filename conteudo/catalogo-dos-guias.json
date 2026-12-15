@@ -11,6 +11,17 @@
         "tempo": { "minimo": 20, "maximo": 30 }
       },
       "semPerdiveis": false
+    },
+    {
+      "id": "cuphead",
+      "versao": "1.0.0",
+      "titulo": "Cuphead",
+      "plataformas": ["Steam", "Xbox", "PlayStation"],
+      "estimativas": {
+        "dificuldade": { "minimo": 9 },
+        "tempo": { "minimo": 25, "maximo": 50 }
+      },
+      "semPerdiveis": true
     }
   ]
 }

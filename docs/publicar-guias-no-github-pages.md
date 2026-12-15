@@ -1,12 +1,12 @@
 # Catálogo oficial no GitHub Pages
 
-O piloto distribui o guia de Silent Hill 2 Remake pelo mesmo repositório do aplicativo. O Pages publica o catálogo e o pacote JSON. O aplicativo abre a ficha existente, monta o guia a partir dos dados e guarda o progresso no armazenamento local.
+O piloto distribui os guias de Silent Hill 2 Remake e Cuphead pelo mesmo repositório do aplicativo. O Pages publica um catálogo e um pacote JSON por jogo. O aplicativo abre a ficha existente, monta o guia a partir dos dados e guarda o progresso no armazenamento local.
 
 ## Primeira publicação
 
 1. Na configuração **Settings → Pages** do repositório, selecione **GitHub Actions** como origem. A configuração precisa de acesso administrativo ou de manutenção. [Configurar a origem do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-2. Quando a alteração chegar à `main`, o fluxo **Publicar catálogo dos guias** prepara e envia o índice e o pacote na mesma publicação. Também pode ser disparado manualmente na `main`, pela aba **Actions**.
-3. O aplicativo com o leitor consulta `https://kawan-bastos.github.io/casa-da-platina/catalogo.json`. O índice aponta, por jogo e versão, para `guias/silent-hill-2-remake/1.0.0.json`.
+2. Quando a alteração chegar à `main`, o fluxo **Publicar catálogo dos guias** reúne o índice e os pacotes no artefato de publicação. O job **publicar** começa após o job **preparar** concluir o upload e usa o nome do artefato gerado naquela tentativa. O fluxo também pode ser iniciado manualmente na `main`, pela aba **Actions**.
+3. O aplicativo com o leitor consulta `https://kawan-bastos.github.io/casa-da-platina/catalogo.json`. Os pacotes ficam em `guias/<id>/<versao>.json`, como `guias/cuphead/1.0.0.json`.
 
 ## Atualizar o Silent Hill 2
 
@@ -16,4 +16,8 @@ Preserve os IDs existentes de capítulos, listas, itens e conquistas. Os IDs de 
 
 O instalador inclui uma cópia de referência. Ao abrir a ficha, uma revisão recebida do Pages passa a ser usada após a validação e é guardada em um cache separado do progresso. Em caso de indisponibilidade, a ficha usa o último pacote compatível guardado ou o conteúdo incluído. O AppID da Steam, as chaves de progresso de cada plataforma e as rotas existentes vinculam as mesmas jornadas aos dados do guia.
 
-O catálogo remoto atualiza o cartão do Silent Hill 2 em **Guias de Platina**. A ficha e os destaques continuam com o cadastro existente. O piloto prepara o fluxo de publicação para esse jogo; o suporte a outros guias depende de adaptar seus dados e ligar cada ficha ao leitor.
+## Atualizar o Cuphead
+
+Edite o [pacote do Cuphead](../conteudo/guia-cuphead.json) e incremente a versão da entrada `cuphead` no [catálogo](../conteudo/catalogo-dos-guias.json) no mesmo commit. O pacote carrega o jogo base e **The Delicious Last Course**. A seção e o resumo de progresso da expansão seguem a cobertura de cada objetivo. Os IDs de capítulos, conquistas, listas e itens são explícitos e devem permanecer ligados aos mesmos objetivos. Os esquemas locais continuam incluídos no aplicativo.
+
+O leitor consulta o catálogo compartilhado, valida e guarda o pacote de cada jogo em uma chave de cache própria. **Guias de Platina** usa o índice remoto nos cartões dos dois pilotos. Uma versão do aplicativo com a integração do Cuphead é necessária para baixar o primeiro pacote desse jogo. As revisões seguintes podem ser publicadas pelo mesmo fluxo de conteúdo.
