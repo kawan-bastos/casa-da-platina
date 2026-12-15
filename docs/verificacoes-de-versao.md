@@ -6,7 +6,9 @@ Os dois guias adotam o painel recolhido do Witcher acima do índice. A abertura 
 
 Cuphead expande a lista completa em jogo base e The Delicious Last Course. Silent Hill 2 Remake expande apenas a lista completa. No PlayStation, o resumo conta 28 requisitos em Cuphead e 43 em Silent Hill 2. O total da lista inclui a platina e sobe para 43 e 44, respectivamente.
 
-A revisão foi feita no código e nas referências do repositório, sem testes, compilação ou abertura do aplicativo. A conferência visual, o teclado, a troca de plataforma e os totais em cada guia permanecem pendentes. O executável debug registrado abaixo antecede esta integração.
+Após solicitação do usuário, o Vite compilou 170 módulos em 2,01 s e o Tauri concluiu no perfil `dev [unoptimized + debuginfo]` em 7,17 s. O executável `src-tauri/target/debug/casa-da-platina.exe` inclui os painéis do commit `6b8a876` e usa o perfil isolado `com.casadaplatina.ensaio-pomar`. O Vite emitiu o aviso de bloco JavaScript acima de 500 kB.
+
+A compilação foi feita sem testes, checagem TypeScript separada ou abertura do aplicativo. A conferência visual, o teclado, a troca de plataforma e os totais em cada guia permanecem pendentes.
 
 ## Refinamento visual do progresso do Witcher
 
