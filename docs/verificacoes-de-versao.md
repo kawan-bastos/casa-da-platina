@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Compilação debug do guia de Silent Hill 2, sem testes · 15 de dezembro de 2026
+
+O comando solicitado `pnpm.cmd exec vite build --configLoader runner` não encontrou `@vitejs/plugin-react`, conforme a limitação já registrada em [Desenvolvimento no Windows](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário). A interface compilou com o fallback temporário documentado `.tmp/vite-debug.config.ts`: Vite 7.3.8, 170 módulos, 2,33 s. Permaneceu o aviso de chunk JavaScript acima de 500 kB.
+
+O comando Tauri debug com `--no-bundle`, `--locked --offline` e `.tmp/pomar-branco/tauri-ensaio.json` foi repetido após o sandbox bloquear a canonicalização de `../dist`; concluiu no perfil `dev [unoptimized + debuginfo]` em 9,08 s. O arquivo gerado é `src-tauri/target/debug/casa-da-platina.exe`, com a identidade isolada `com.casadaplatina.ensaio-pomar`.
+
+Não foram executados testes ou checagem TypeScript; o aplicativo não foi aberto. Não foi gerado instalador nem build release, e não houve push. Permanecem pendentes a conferência do guia no aplicativo e a validação em gameplay. A compilação confirma apenas que o executável debug foi gerado.
+
 ## Readaptação do guia de Silent Hill 2 à interface compartilhada, sem testes ou compilação · 15 de dezembro de 2026
 
 A preparação do guia agora explica o início de jornada por plataforma, o acompanhamento de conquistas Steam por conta e a preservação da etapa e do checklist ao desistir. Também explicita que Silent Hill 2 não tem mapa interativo nesta ficha: o jogador usa os mapas do próprio jogo e as referências visuais dos capítulos. Links relacionados, grupos recolhidos no fim do capítulo e vídeos já reutilizam os componentes compartilhados; os colecionáveis continuam em texto sem imagens genéricas.
