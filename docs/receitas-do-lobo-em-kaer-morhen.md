@@ -1,5 +1,7 @@
 # Receitas do Lobo em Kaer Morhen
 
+Continuidade em 15 de dezembro de 2026: após esta revisão, o usuário pediu debug sem testes. Vite preparou 164 módulos em 1,83 s e Tauri concluiu em `dev [unoptimized + debuginfo]` em 7,95 s, sem abertura do aplicativo. O executável existente contém os textos e o checklist descritos aqui; não contém [Toussaint](mapa-de-toussaint.md), acrescentada depois sem testes ou compilação. As declarações de ausência de build abaixo registram a entrega editorial original, anterior a esse pedido.
+
 Revisão de 15 de dezembro de 2026, **sem testes e sem compilação**, por pedido do usuário. Complementa [Mapa de Kaer Morhen](mapa-de-kaer-morhen.md), o [sistema de mapas](sistema-de-mapas.md) e o [padrão editorial](padrao-dos-guias.md). A região mantém **64 marcadores**, dos quais nove representam os diagramas desta entrega. Não foram acrescentados interiores, plantas, colmeias, tocos ou coordenadas.
 
 ## Conteúdo e fonte única
@@ -65,7 +67,7 @@ Os argumentos são `mapdata-kaer_morhen.js` e `quests.js` da revisão fixa. Sem 
 
 O motor visual, a otimização, o CSS, a busca com ícones, filtros, zoom, tela cheia, capas e chaves de persistência não foram alterados. Não houve testes, TypeScript, Vite, Cargo, compilação, abertura do aplicativo, visita ao jogo ou medição de desempenho. A pesquisa e a geração editorial não substituem essas conferências.
 
-O debug solicitado **antes desta revisão** já contém Kaer Morhen inicial, com 64 pontos: Vite preparou 163 módulos em 2,18 s e Tauri concluiu em `dev [unoptimized + debuginfo]` em 12,26 s, sem testes e sem instalador. Esse executável ainda não contém o checklist individual nem as novas descrições. Não recompilar sem pedido do usuário; quando ele pedir, usar somente debug conforme [Desenvolvimento](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário).
+O debug solicitado antes desta revisão continha Kaer Morhen inicial, com 64 pontos: Vite 163 módulos/2,18 s e Tauri dev/12,26 s. Foi substituído pelo debug posterior descrito no início deste documento, que já inclui as receitas, sem testes. Não recompilar sem pedido do usuário; quando ele pedir, usar somente debug conforme [Desenvolvimento](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário).
 
 Para a conferência futura do usuário: abrir os nove diagramas, comparar suas receitas com os 12 itens da lista, seguir os links nos dois sentidos e conferir que os quatro itens do conjunto básico levam ao mesmo corpo. Conferir que uma marcação antiga do mapa não marca receitas, que as duas apresentações da coleção usam os mesmos itens e que o progresso permanece separado nos perfis. Este roteiro não autoriza executar testes por iniciativa própria. Sem push ou publicação.
 

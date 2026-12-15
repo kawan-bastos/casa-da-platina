@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Toussaint preparada, sem testes ou compilação · 15 de dezembro de 2026
+
+Quinta região, com **433 posições de Blood and Wine**, terreno plano/XYZ de 144 × 144, nativos 2–6 e máximo visual 6. Foram incorporados metadados de 1.735 tiles, incluindo 14 PNGs de borda, sem baixar imagens. O gerador editorial preparou o JSON com 156 rótulos por ID en/br, 12 editoriais e nove entradas excluídas. Há 19 adversários ligados às cópias anteriores de Gwent, 14 pontos das 30 receitas ligados às cinco escolas e relações de Aerondight, vinhedos, Corvo Bianco, missões e contratos. O contador da expansão é separado do jogo base. Motor otimizado, CSS, capas, IDs anteriores e persistência permanecem. [Montagem, fontes, manutenção e limites](mapa-de-toussaint.md).
+
+**Nenhum teste, TypeScript, Vite, Cargo, compilação, aplicativo, jogo ou medição de desempenho foi executado nesta etapa.** Geração editorial não é teste. As conferências ficam com o usuário; o executável anterior ainda não contém Toussaint. Sem instalador, push ou publicação.
+
+## Debug das receitas de Kaer Morhen, sem testes · 15 de dezembro de 2026
+
+Após o pedido explícito posterior à revisão das receitas, Vite preparou **164 módulos em 1,83 s** e Tauri terminou em **`dev [unoptimized + debuginfo]`, 7,95 s**. O executável `src-tauri/target/debug/casa-da-platina.exe` inclui Kaer Morhen com os nove textos revistos e o checklist individual das 12 receitas. Sem testes, TypeScript, instalador ou abertura do aplicativo. Esse é o último debug anterior à implementação de Toussaint; as entradas abaixo registram entregas históricas e não descrevem o conteúdo atual desse executável.
+
 ## Receitas de Kaer Morhen, sem testes ou compilação · 15 de dezembro de 2026
 
 Nove descrições específicas e 12 receitas individuais em um catálogo JSON compartilhado pelo gerador e guia. O mapa continua com 64 pontos, IDs e coordenadas anteriores, mesmas exclusões, projeção e motor/CSS. A geração editorial preparou o JSON final; não é teste do aplicativo. Os vínculos levam aos itens exatos; as quatro receitas do corpo retornam ao mesmo marcador. Nenhuma marcação antiga foi convertida em receita concluída. [Montagem, fontes e limites](receitas-do-lobo-em-kaer-morhen.md).
