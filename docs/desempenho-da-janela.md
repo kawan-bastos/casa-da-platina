@@ -1,4 +1,4 @@
-# Uso de CPU com a janela minimizada
+# Uso de CPU na janela do aplicativo
 
 ## Diagnóstico de 15 de dezembro de 2026
 
@@ -28,3 +28,11 @@ A alteração foi registrada sem compilação, testes ou nova coleta. Os número
 - Repetir ciclos de minimização e restauração pela barra de tarefas, começando com a janela normal e maximizada. Conferir `hidden` e `visible`, retomada da renderização, navegação por teclado e permanência na mesma página.
 - Repetir o recolhimento e a reabertura pela área de notificação com **Minimizar ao fechar** ativado.
 - Medir a CPU do WebView2 com a janela minimizada e conferir se uma conquista Steam registrada nesse período aparece após restaurar.
+
+## Brilho do cartão do perfil com a janela aberta
+
+No ensaio anterior à alteração, pausar temporariamente só a animação do perfil reduziu a média do WebView2 no Início de **2,83% para 1,46%**. O relato de aproximadamente 7% no mapa e quase 10% no Guia de Platina foi observado durante o uso dessas telas. A economia do brilho durante esse uso ainda precisa ser medida.
+
+O contorno do cartão do perfil agora exibe o gradiente estático em repouso. Ao passar o ponteiro ou ao receber foco visível, o brilho percorre o contorno uma vez em 750 ms e volta à mesma posição. O modo **Reduzido** do aplicativo e a preferência de movimento reduzido do sistema mantêm o contorno estático durante a interação. [Estilos do perfil](../src/perfil-do-jogador.css)
+
+A revisão foi registrada sem compilação, testes ou nova coleta. Ficam pendentes a conferência do efeito com ponteiro e teclado e a medição no Início, no mapa e no Guia de Platina.

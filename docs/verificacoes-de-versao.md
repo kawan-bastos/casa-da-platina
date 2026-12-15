@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Brilho do perfil estático em repouso · 15 de dezembro de 2026
+
+O cartão do perfil mantém o gradiente estático e anima o brilho uma vez por interação com ponteiro ou foco visível quando os efeitos permitem movimento. A mudança foi registrada sem compilação, testes ou nova medição. [Diagnóstico e comportamento do brilho](desempenho-da-janela.md#brilho-do-cartão-do-perfil-com-a-janela-aberta)
+
 ## Debug com a pausa do WebView2 ao minimizar · 15 de dezembro de 2026
 
 O Vite 7.3.8 compilou 170 módulos em 2,54 s com a configuração temporária de debug e avisou sobre um bloco JavaScript acima de 500 kB. O Tauri compilou o executável no perfil `dev [unoptimized + debuginfo]` em 37,53 s, com `--debug --no-bundle --locked --offline`. A primeira execução do Tauri encontrou acesso negado a `../dist`; a repetição com acesso local concluiu.
