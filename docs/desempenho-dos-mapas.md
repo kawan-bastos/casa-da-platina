@@ -1,5 +1,7 @@
 # Desempenho dos mapas · Velen e Novigrad
 
+Atualização de continuidade, 15 de dezembro de 2026: após pedido explícito, o debug foi compilado sem testes; Tauri terminou em `dev [unoptimized + debuginfo]` em 20,74 s. O usuário relatou que ficou ótimo. Esse retorno não é uma medição de CPU/FPS nem um ensaio pelo agente. A adição posterior de [Skellige, com 717 pontos](mapa-de-skellige.md), reutiliza este motor sem alterar `mapa-da-regiao.tsx` ou seu CSS. Skellige ainda não recebeu testes ou compilação. Os registros de ausência de build abaixo descrevem a entrega inicial da otimização.
+
 Correção de 14 de dezembro de 2026. Leia junto com [Sistema de mapas](sistema-de-mapas.md) e [Hearts of Stone](mapa-de-hearts-of-stone.md). O usuário relatou lentidão e travamentos ao navegar pelo continente. A investigação foi feita por leitura do código e da implementação instalada do Leaflet 1.9.4, sem testes, abertura do aplicativo, medição em execução ou compilação. Os problemas abaixo são custos concretos encontrados no código; não representam uma medição de quanto cada um contribuía para o travamento observado.
 
 ## Gargalos encontrados

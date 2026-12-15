@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Skellige preparada, sem testes ou compilação · 15 de dezembro de 2026
+
+Foram investigados os dados/tiles originais e a continuação comunitária de msinger na revisão fixa `76f436674a51e2b5a620d09ec82416b6f3ee7ee9`. A terceira região usa 717 posições planas publicadas, JPG/XYZ com y negativo, limites 256 × 256, níveis nativos 2–6 e máximo visual 6. A árvore da fonte contém 5.456 JPGs e nenhum PNG para Skellige; nenhuma imagem foi baixada para o projeto. O gerador editorial foi executado para preparar o JSON incluído, com 32 entradas excluídas e nomes selecionados na tabela en/br já disponível. Isso é preparação de conteúdo, não teste do aplicativo.
+
+Busca, ícones, filtros, contador próprio de jogo base e links de guia/checklists reutilizam os componentes existentes. A otimização aprovada pelo usuário permanece intacta: não houve alteração no motor visual ou no CSS de desempenho. Coordenadas, IDs e chaves anteriores foram preservados. Fontes, licença dos dados e limitação da arte estão em [Skellige](mapa-de-skellige.md) e no novo texto legal.
+
+**Sem testes, TypeScript, Vite, Cargo, compilação, abertura do aplicativo ou ensaio visual de Skellige.** A conferência de alinhamento, controles, links e persistência fica com o usuário. Nenhum instalador, push ou publicação foi realizado. O executável existente ainda não contém Skellige.
+
+Antes desta etapa, o pedido de debug da otimização foi concluído: Vite preparou 160 módulos e Tauri terminou em `dev [unoptimized + debuginfo]`, em 20,74 s, sem testes ou abertura da janela. O usuário relatou que a navegação ficou ótima. Esse retorno se refere a Velen e Novigrad; não constitui conferência da nova região.
+
 ## Desempenho de Velen e Novigrad · 14 de dezembro de 2026
 
 Após relato de travamentos, a leitura do motor identificou reconstrução integral dos marcadores ao alterar os resultados, manutenção de ícones fora da tela e sombra CSS permanente em todos eles. A correção usa atualização incremental por ID, recorte visual com margem de 25%, preservação de seleção/foco e reutilização dos objetos de ícone. Busca e contadores continuam completos. Os eventos de fim de navegação compartilham um quadro agendado, sem laço contínuo. A sombra fica nos ícones em interação, o terreno desliga o fade e adia a grade durante zoom contínuo. O salvamento deixa de recentralizar o mapa. [Diagnóstico, funcionamento e continuidade](desempenho-dos-mapas.md).

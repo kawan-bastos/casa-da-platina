@@ -1,8 +1,8 @@
 # Sistema de mapas: referência para continuidade
 
-Estado atualizado em 14 de dezembro de 2026. Leia este arquivo antes de modificar os mapas ou retomar o trabalho em outro chat. Ele consolida as decisões do usuário e o funcionamento do código atual. As fontes e configurações específicas estão em [Mapa de Pomar Branco](mapa-de-pomar-branco.md), [Velen e Novigrad, etapa base](mapa-de-velen-e-novigrad.md) e [Hearts of Stone, incluindo a cartografia atual do continente](mapa-de-hearts-of-stone.md); os ensaios anteriores estão em [Verificações de versão](verificacoes-de-versao.md).
+Estado atualizado em 15 de dezembro de 2026. Leia este arquivo antes de modificar os mapas ou retomar o trabalho em outro chat. Ele consolida as decisões do usuário e o funcionamento do código atual. As fontes e configurações específicas estão em [Mapa de Pomar Branco](mapa-de-pomar-branco.md), [Velen e Novigrad, etapa base](mapa-de-velen-e-novigrad.md), [Hearts of Stone, incluindo a cartografia atual do continente](mapa-de-hearts-of-stone.md) e [Skellige](mapa-de-skellige.md); os ensaios anteriores estão em [Verificações de versão](verificacoes-de-versao.md).
 
-A correção de lentidão do continente está em [Desempenho dos mapas](desempenho-dos-mapas.md): atualização incremental por ID, ícones limitados à área visível com margem, catálogo completo para busca e contadores e redução de efeitos gráficos por ícone. Não restaurar `clearLayers()` a cada mudança dos resultados. Esta correção não recebeu testes nem compilação; o executável anterior não a contém.
+A correção de lentidão do continente está em [Desempenho dos mapas](desempenho-dos-mapas.md): atualização incremental por ID, ícones limitados à área visível com margem, catálogo completo para busca e contadores e redução de efeitos gráficos por ícone. Não restaurar `clearLayers()` a cada mudança dos resultados. Depois do pedido explícito, recebeu debug sem testes; o usuário relatou que ficou ótimo. Skellige reutiliza esse motor sem alterá-lo, mas ainda não recebeu testes ou compilação. O executável existente não contém a terceira região.
 
 ## Orientações atuais do usuário
 
@@ -19,14 +19,14 @@ Abra a página de **The Witcher 3 → Mapa interativo**, quarta aba depois de **
 
 Pomar Branco deve mostrar o terreno real: estradas, rios, vegetação e assentamentos, com os ícones reconhecíveis da fonte comunitária. Não reconstruir a região como uma grade, um SVG aproximado ou círculos coloridos. Não inventar coordenadas nem deslocar pontos para evitar sobreposição. A captura de referência enviada pelo usuário orienta a composição; ela não serve para extrair novas posições de marcadores.
 
-A implementação atual inclui Pomar Branco, com 58 pontos, e Velen e Novigrad, com **700 posições**, incluindo Oxenfurt e Hearts of Stone no mesmo terreno. Foram preservados os 599 pontos anteriores (469 iniciais + 130 de contratos, missões e Gwent) e acrescentadas 101 posições explícitas da expansão. Não criar uma divisão geográfica inventada nem outra região só para Hearts of Stone. O conteúdo chega com o aplicativo, sem importação manual de JSON ou instalação de pacote pelo jogador. O terreno e os ícones exigem conexão; os dados, os textos e o progresso são locais. Não afirmar que todos os baús, NPCs ou missões da edição atual estão cobertos. Hearts of Stone, os contadores separados e o filtro receberam debug solicitado, sem testes. Os botões de alternância e o comportamento novo de Todos ainda não foram compilados nem testados.
+A implementação atual inclui Pomar Branco, com 58 pontos, Velen e Novigrad, com **700 posições**, incluindo Oxenfurt e Hearts of Stone no mesmo terreno, e **Skellige, com 717 posições**. Foram preservados os 599 pontos anteriores do continente (469 iniciais + 130 de contratos, missões e Gwent) e as 101 posições da expansão. Não criar uma divisão geográfica inventada nem outra região só para Hearts of Stone. O conteúdo chega com o aplicativo, sem importação manual de JSON ou instalação de pacote pelo jogador. O terreno e os ícones exigem conexão; os dados, os textos e o progresso são locais. Não afirmar que todos os baús, NPCs ou missões da edição atual estão cobertos. As etapas anteriores, incluindo os botões, Todos e a otimização, receberam debug solicitado sem testes. Skellige permanece somente no código e nos dados incluídos, sem compilação ou testes.
 
 ## Composição visual que deve ser preservada
 
 | Área | Comportamento esperado |
 | --- | --- |
 | Cabeçalho do jogo | Capa à esquerda do título e das plataformas, arte panorâmica ao fundo e ação compartilhada de iniciar/desistir da platina. A capa aparece nas abas Mapa interativo e Guia de Platina. |
-| Primeira barra do mapa | Texto **Mapa interativo**, divisor vertical, seletor com **Pomar Branco** e **Velen e Novigrad**, contadores por conteúdo na região, busca e botão de tela cheia. Sem símbolo/emoji junto ao título e sem o rótulo visível Região; o nome acessível do seletor continua existindo. |
+| Primeira barra do mapa | Texto **Mapa interativo**, divisor vertical, seletor com **Pomar Branco**, **Velen e Novigrad** e **Skellige**, contadores por conteúdo na região, busca e botão de tela cheia. Sem símbolo/emoji junto ao título e sem o rótulo visível Região; o nome acessível do seletor continua existindo. |
 | Alinhamento | Título, divisor e seletor centralizados verticalmente na mesma barra. Não compensar com deslocamentos arbitrários ou margens negativas. |
 | Segunda barra | Categorias compactas com ícones, Todos, Ocultar concluídos e Mostrar Hearts of Stone nas regiões que contêm a expansão. Sem seleção Steam/Xbox/PlayStation, sem controle de spoilers e sem barra de rolagem visível. |
 | Navegação pelas categorias | Arrastar com o botão esquerdo, deslizar no toque ou navegar pelo teclado. Arrastar não pode ligar/desligar categorias involuntariamente. |
@@ -42,6 +42,8 @@ Os contadores separam os grupos da região selecionada: **Jogo base: N de 599** 
 **Todos** alterna entre ativar e desativar as categorias disponíveis da região: todas ativas → nenhuma; nenhuma ou seleção parcial → todas. `alternarTodasAsCamadas` preserva o estado de categorias exclusivas das outras regiões. O destaque e `aria-pressed` são calculados com `every` sobre as categorias disponíveis; não usar `camadasOcultas.size === 0`. Todos mantém busca e os dois filtros de opções, encerra o cartão selecionado e reinicia a paginação. Os botões respondem a Enter/Espaço, preservando o bloqueio de clique após arrastar categorias. Mapas não integrados conservam sua apresentação anterior.
 
 `ePontoDeHeartsOfStone` deriva os IDs do metadado explícito `expansao` do conteúdo incluído. `ConteudoDoMapa` calcula os grupos sobre a região completa e fornece `filtrarMarcador` / `opcoesDaRegiao` opcionais ao componente compartilhado. A filtragem é aplicada antes de acrescentar o ponto aos resultados usados pelo terreno, busca e cartão, preservando as regras existentes de categoria e conclusão. Consumidores que não fornecem essas opções mantêm seu comportamento anterior. Não classificar a expansão por palavras do título, coordenadas ou categoria.
+
+Skellige acrescenta **Jogo base: N de 717**, sem contador ou botão de HoS. Seu catálogo mantém 32 entradas excluídas registradas, 160 rótulos selecionados por ID en/br e 20 editoriais. `mapa-skellige.json`, `localizacao-mapa-skellige.json`, `gerar-mapa-skellige.mjs` e `conteudo-mapa-skellige.mjs` separam conteúdo, nomes e preparação editorial. Os novos IDs usam `skellige-`; não há migração ou alteração das chaves anteriores. `pontosComVinculos` reúne as relações de Velen/Skellige para os auxiliares por passo, lista e item, preservando os links anteriores e a independência das conclusões.
 
 Os resultados da busca usam o **mesmo ícone de cada marcador no terreno**, pela URL de `cartografia.icones.get(ID)`, com proporção preservada. `IconeDoResultado` apresenta `?` quando a imagem falha e mantém o botão utilizável; o nome acessível é o título do local. Não substituir os tipos específicos por círculos coloridos no Witcher. Estes continuam apenas no caminho genérico dos pacotes sem cartografia.
 
@@ -86,6 +88,8 @@ FichaDoPiloto
 | [gerar-mapa-velen-novigrad.mjs](../scripts/gerar-mapa-velen-novigrad.mjs) e [textos-velen-novigrad.mjs](../scripts/textos-velen-novigrad.mjs) | Regeneração e textos da segunda região, preservando os IDs e o conjunto base da fonte. |
 
 O motor compartilhado conserva Mercator/TMS em Pomar Branco, plano/TMS como compatibilidade, plano/XYZ no continente ampliado e imagem com `CRS.Simple` nos pacotes sem cartografia. `cartografiasDoWitcher` seleciona a configuração por ID de região; os componentes mantêm a alternativa de cartografia única para os demais consumidores. Não remover o caminho dos pacotes nem aplicar a ele, automaticamente, a retirada de spoilers ou a unificação de progresso específica do Witcher.
+
+Skellige usa `cartografiaDeSkellige` no mesmo registro: plano/XYZ com y negativo, limites `[0,0]..[256,256]`, JPG nativos 2–6 e visualização máxima 6. Dados e terreno são da revisão `76f436674a51e2b5a620d09ec82416b6f3ee7ee9` da continuação de msinger. Os tiles originais Mercator foram investigados, mas não são usados com essas posições. A árvore selecionada tem 5.456 JPGs e nenhum PNG para Skellige. Não copiar sua configuração para Pomar ou Velen, nem passar pelo caminho TMS. [Montagem e fontes](mapa-de-skellige.md#fontes-e-escolha-da-cartografia).
 
 ## Montagem do terreno e alinhamento
 
@@ -185,6 +189,8 @@ A CSP de [tauri.conf.json](../src-tauri/tauri.conf.json) permite as origens/cami
 Marcadores Leaflet são acessíveis por teclado, têm nome/alt e foco com deslocamento. Busca, categorias, seletor, checkbox e links usam controles nativos. O arrasto não elimina a navegação pelo teclado. A entrada/saída de tela cheia conserva os controles e restaura o foco. Textos de tooltips são inseridos como texto, sem interpretar descrições externas como HTML.
 
 ## Continuidade e limites da validação
+
+As descrições de compilação abaixo registram etapas históricas. Em 15 de dezembro, a otimização recebeu debug solicitado, sem testes, e o usuário aprovou a navegação. Depois disso, Skellige foi implementada sem testes ou compilação, preservando o motor aprovado. O executável atual contém a otimização anterior, não Skellige. Essa é a situação que prevalece para o próximo chat.
 
 Antes de editar, localize o problema na camada correta da tabela de arquivos. Preserve IDs, coordenadas, atribuição, migração e separação entre mapa/checklist/conquistas. Para outra região, investigar seus próprios dados, projeção e direitos; não presumir que toda região do projeto usa Mercator. Para outro jogo, reutilizar os componentes e fornecer dados próprios, sem espalhar condições do Witcher no motor genérico.
 
