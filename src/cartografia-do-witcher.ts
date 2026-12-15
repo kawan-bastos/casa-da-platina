@@ -1,7 +1,9 @@
 import dados from '../conteudo/mapa-pomar-branco.json' with { type: 'json' };
 import dadosDeVelen from '../conteudo/mapa-velen-novigrad.json' with { type: 'json' };
 import dadosDeSkellige from '../conteudo/mapa-skellige.json' with { type: 'json' };
+import dadosDeKaerMorhen from '../conteudo/mapa-kaer-morhen.json' with { type: 'json' };
 import terrenoExpandido from '../conteudo/cartografia-velen-expandida.json' with { type: 'json' };
+import terrenoDeKaerMorhen from '../conteudo/cartografia-kaer-morhen.json' with { type: 'json' };
 
 export type IconeDoMapa = { endereco: string; largura: number; altura: number };
 export type CartografiaDoMapa = {
@@ -79,10 +81,26 @@ export const cartografiaDeSkellige: CartografiaDoMapa = {
   })),
 };
 
+const pontosDeKaerMorhen = dadosDeKaerMorhen.regioes[0].marcadores;
+export const cartografiaDeKaerMorhen: CartografiaDoMapa = {
+  projecao: 'plana', numeracao: 'xyz',
+  tiles: `https://raw.githubusercontent.com/msinger/witcher3map/${terrenoDeKaerMorhen.fonte.revisao}/files/maps/kaer_morhen/{z}/{x}/{y}.jpg`,
+  arquivosPng: new Set(terrenoDeKaerMorhen.arquivos_png),
+  limiteSul: terrenoDeKaerMorhen.limites.sul, limiteOeste: terrenoDeKaerMorhen.limites.oeste,
+  limiteNorte: terrenoDeKaerMorhen.limites.norte, limiteLeste: terrenoDeKaerMorhen.limites.leste,
+  zoomMinimo: terrenoDeKaerMorhen.zoom_nativo_minimo, zoomMaximo: terrenoDeKaerMorhen.zoom_nativo_maximo, zoomMaximoDeVisualizacao: 6,
+  coordenadas: new Map(pontosDeKaerMorhen.map((ponto) => [ponto.identificador, ponto.coordenada_original as [number, number]])),
+  icones: new Map(pontosDeKaerMorhen.map((ponto) => {
+    const [arquivo, largura, altura] = tamanhos[ponto.tipo_icone];
+    return [ponto.identificador, { endereco: `${raizDosIcones}${arquivo}.png`, largura, altura }];
+  })),
+};
+
 export const cartografiasDoWitcher: ReadonlyMap<string, CartografiaDoMapa> = new Map([
   ['pomar-branco', cartografiaDePomarBranco],
   ['velen-novigrad', cartografiaDeVelenNovigrad],
   ['skellige', cartografiaDeSkellige],
+  ['kaer-morhen', cartografiaDeKaerMorhen],
 ]);
 
 // Coordenada de imagem no nível 4: o equador é o topo da região, não o topo do mundo Mercator.

@@ -67,6 +67,7 @@ const cartasPorCapitulo: Readonly<Partial<Record<string, readonly string[]>>> = 
     'Eredin: Commander of the Red Riders', 'Scorch (2 de 3)',
   ],
   'hos-inicio': ['Cow'],
+  'antes-ilha': ['Triss Merigold'],
   'hos-final': ['Olgierd von Everec', 'Toad'],
 };
 const normalizarChave = (texto: string) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '')

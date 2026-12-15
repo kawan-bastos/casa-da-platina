@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { caminhoDaFicha, type OrigemDaFicha } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { guiasDoWitcher, type PlataformaDoGuia } from './guia-do-witcher';
-import { alvoDoPassoDoMapa, ePontoDeHeartsOfStone, fonteDoMapaDoWitcher, fonteDoMapaDeVelen, fonteDoMapaDeSkellige, mapasDoWitcher, vinculoDoMarcadorDoWitcher } from './mapa-do-witcher';
+import { alvoDoPassoDoMapa, ePontoDeHeartsOfStone, fonteDoMapaDoWitcher, fonteDoMapaDeVelen, fonteDoMapaDeSkellige, fonteDoMapaDeKaerMorhen, mapasDoWitcher, vinculoDoMarcadorDoWitcher } from './mapa-do-witcher';
 import type { MarcadorDeMapa, RegiaoDeMapa } from './pacotes';
 import { MapasDoJogo } from './mapas-do-jogo';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
@@ -91,6 +91,9 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
       <a href={fonteDoMapaDoWitcher.endereco} target="_blank" rel="noopener noreferrer">Pomar Branco · conjunto original e revisão</a>
       <a href={fonteDoMapaDeVelen.endereco} target="_blank" rel="noopener noreferrer">Velen e Novigrad · conjunto original e revisão</a>
       <a href={fonteDoMapaDeSkellige.endereco} target="_blank" rel="noopener noreferrer">Skellige · dados da continuação comunitária e revisão</a>
+      <a href={fonteDoMapaDeKaerMorhen.endereco} target="_blank" rel="noopener noreferrer">Kaer Morhen · dados da continuação comunitária e revisão</a>
+      <a href="https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/kaer_morhen"
+        target="_blank" rel="noopener noreferrer">Terreno de Kaer Morhen · montagem de msinger a partir do REDkit</a>
       <a href="https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js"
         target="_blank" rel="noopener noreferrer">Skellige · origem das três posições complementares</a>
       <a href="https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/cards.js"
@@ -105,6 +108,7 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
       <a href="/licencas/mapa-velen-novigrad.txt" target="_blank" rel="noopener noreferrer">Velen e Novigrad · créditos e licença</a>
       <a href="/licencas/mapa-hearts-of-stone.txt" target="_blank" rel="noopener noreferrer">Hearts of Stone · créditos e licença</a>
       <a href="/licencas/mapa-skellige.txt" target="_blank" rel="noopener noreferrer">Skellige · créditos e licença</a>
+      <a href="/licencas/mapa-kaer-morhen.txt" target="_blank" rel="noopener noreferrer">Kaer Morhen · créditos e licença</a>
       <a href="https://store.steampowered.com/eula/2684660_eula_1" target="_blank" rel="noopener noreferrer">REDkit · termos da ferramenta, separados da licença dos dados</a>
       <a href="https://github.com/witcher3map/witcher3map-maps/blob/df7fa74609df7587afc324e569d2574cf5b4f1ec/README.md"
         target="_blank" rel="noopener noreferrer">Origem do terreno e créditos de extração</a>
@@ -116,6 +120,7 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
         Em Velen e Novigrad, os nomes selecionados de placas, equipamentos e missões foram conferidos nos arquivos de idioma do jogo em português do Brasil; os rótulos adicionais são editoriais.
         Os textos de orientação são editoriais; os nomes originais e as grafias anteriores continuam pesquisáveis.
         Skellige usa dados e terreno planos da mesma revisão comunitária, com nomes selecionados por ID e rótulos editoriais diferenciados.
+        Kaer Morhen também usa coordenadas planas publicadas e o terreno correspondente, com serviços e encontros condicionados à campanha.
         Outras regiões, Blood and Wine e os mapas de interiores ficam para etapas futuras. Pontos de subsolo são indicados sobre a superfície, com aviso de acesso no cartão.</p>
       <p>Projeto de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED. The Witcher e suas marcas pertencem aos respectivos titulares.</p>
     </details>

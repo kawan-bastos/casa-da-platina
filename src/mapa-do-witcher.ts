@@ -1,6 +1,7 @@
 import dados from '../conteudo/mapa-pomar-branco.json' with { type: 'json' };
 import dadosDeVelen from '../conteudo/mapa-velen-novigrad.json' with { type: 'json' };
 import dadosDeSkellige from '../conteudo/mapa-skellige.json' with { type: 'json' };
+import dadosDeKaerMorhen from '../conteudo/mapa-kaer-morhen.json' with { type: 'json' };
 import type { Mapa } from './pacotes';
 import type { EdicaoPlayStation, PlataformaDoGuia } from './guia-do-witcher';
 import { descricaoDoLocalDoWitcher } from './textos-do-mapa-witcher.ts';
@@ -8,6 +9,7 @@ import { descricaoDoLocalDoWitcher } from './textos-do-mapa-witcher.ts';
 export const fonteDoMapaDoWitcher = dados.fonte;
 export const fonteDoMapaDeVelen = dadosDeVelen.fonte;
 export const fonteDoMapaDeSkellige = dadosDeSkellige.fonte;
+export const fonteDoMapaDeKaerMorhen = dadosDeKaerMorhen.fonte;
 const pontosDeHeartsOfStone = new Set(dadosDeVelen.regioes[0].marcadores
   .filter((ponto) => 'expansao' in ponto && ponto.expansao === 'Hearts of Stone')
   .map(({ identificador }) => identificador));
@@ -19,9 +21,10 @@ export function ePontoDeHeartsOfStone(ponto: { identificador: string }) {
 export type VinculoDoMapaDoWitcher = { capitulo: string; passo: number; listas: string[]; itens?: string[]; rotulo?: string };
 const pontosComVinculos: readonly { identificador: string; titulo: string; guia?: VinculoDoMapaDoWitcher }[] = [
   ...dadosDeVelen.regioes[0].marcadores, ...dadosDeSkellige.regioes[0].marcadores,
+  ...dadosDeKaerMorhen.regioes[0].marcadores,
 ];
 export const mapasDoWitcher: Mapa[] = [{ ...dados, titulo: 'The Witcher 3',
-  camadas: [...new Map([...dados.camadas, ...dadosDeVelen.camadas, ...dadosDeSkellige.camadas].map((camada) => [camada.identificador, camada])).values()],
+  camadas: [...new Map([...dados.camadas, ...dadosDeVelen.camadas, ...dadosDeSkellige.camadas, ...dadosDeKaerMorhen.camadas].map((camada) => [camada.identificador, camada])).values()],
   regioes: [...dados.regioes.map((regiao) => ({
     ...regiao, marcadores: regiao.marcadores.map((marcador) => ({
       ...marcador,
@@ -29,7 +32,7 @@ export const mapasDoWitcher: Mapa[] = [{ ...dados, titulo: 'The Witcher 3',
       spoiler: null,
     })),
   })),
-  ...dadosDeVelen.regioes, ...dadosDeSkellige.regioes] }];
+  ...dadosDeVelen.regioes, ...dadosDeSkellige.regioes, ...dadosDeKaerMorhen.regioes] }];
 
 export function identificadorDoProgressoDoMapa(plataforma: PlataformaDoGuia, edicao: EdicaoPlayStation, conta?: number) {
   const perfil = plataforma === 'steam' ? `steam-${conta === undefined ? 'local' : `conta-${conta}`}`

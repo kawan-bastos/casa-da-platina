@@ -79,7 +79,7 @@
       "texto": "Conclua os checklists de aliados e de decisões políticas antes de embarcar. Algumas missões secundárias desaparecem do diário ao aceitar o aviso da Ilha da Neblina.",
       "dlc": null,
       "conquistas": ["full-crew", "card-collector", "assassin-of-kings"],
-      "listas": ["aliados-kaer-morhen", "rota-regicida"],
+      "listas": ["aliados-kaer-morhen", "rota-regicida", "kaer-morhen-atividades"],
       "pre_requisitos": [],
       "alertas": [
         {"identificador": "entrada-ilha","tipo": "ponto_de_nao_retorno","texto": "não entrar na Ilha da Neblina enquanto as tarefas críticas acima estiverem pendentes. Se algo estiver indisponível, volte a um save anterior.","spoiler": null}
@@ -942,6 +942,19 @@
         {"identificador": "gwent-terapia","texto": "Terapia de choque.","spoiler": null},
         {"identificador": "gwent-random","texto": "Adversários comuns restantes e estoques não visitados; conferir livro.","spoiler": null},
         {"identificador": "gwent-confirmacao","texto": "Colecionador de cartas desbloqueada na plataforma.","spoiler": null}
+      ]
+    },
+    {
+      "identificador": "kaer-morhen-atividades",
+      "titulo": "Kaer Morhen · exploração opcional",
+      "dlc": null,
+      "itens": [
+        {"identificador": "kaer-morhen-espada-berengar","texto": "A espada de Berengar · Ler as notas no pátio, falar com Vesemir antes da Ilha da Neblina e recolher Tor’haerne antes do conselho da batalha.","spoiler": null},
+        {"identificador": "kaer-morhen-bastiao","texto": "Bastião · Investigar as visões com a lâmpada de Keira e sepultar os restos seguindo o Diário.","spoiler": null},
+        {"identificador": "kaer-morhen-exterminador","texto": "Exterminador de monstros · Seguir os afogadores mortos, vencer o troll e ler a carta no covil.","spoiler": null},
+        {"identificador": "kaer-morhen-efeito-estufa","texto": "Efeito estufa · Resolver os monólitos, vencer o chort e retornar ao vale após pelo menos dois dias.","spoiler": null},
+        {"identificador": "kaer-morhen-forja","texto": "A forja do bruxo · Ler o livro na fortaleza e concluir a investigação da Mina de ferro com o Olho de Nehaleni.","spoiler": null},
+        {"identificador": "kaer-morhen-trilha-ecos","texto": "Trilha dos ecos · Examinar os instrumentos e o registro da Prova das Ervas na caverna ao norte do Bastião. Sem entrada própria no Diário.","spoiler": null}
       ]
     },
     {
