@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Uso de CPU observado no debug de desempenho · 15 de dezembro de 2026
+
+Com a janela aberta, o usuário relatou cerca de 0,7% no Início, picos de 6% a 8% no mapa durante o carregamento e o zoom e picos perto de 3% no Guia de Platina. O mapa voltou a cerca de 2% após os picos, sem travamentos relatados, e foi mantido como está. [Observações completas de uso de CPU](desempenho-da-janela.md#uso-de-cpu-observado-no-debug-com-brilho-estático-e-transição-curta)
+
 ## Debug com brilho estático e transição curta no carrossel · 15 de dezembro de 2026
 
 O Vite 7.3.8 compilou 170 módulos em 2,06 s e avisou sobre um bloco JavaScript acima de 500 kB. O Tauri concluiu em 20,52 s no perfil `dev [unoptimized + debuginfo]`, com `--debug --no-bundle --locked --offline`.
