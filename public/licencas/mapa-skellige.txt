@@ -1,0 +1,40 @@
+Skellige · Casa da Platina
+
+Dados comunitários: Witcher 3 Map, autoria original de untamed0, com BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores.
+Fonte utilizada: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-skellige.js
+Catálogo de missões: files/scripts/quests.js, na mesma revisão.
+Rótulos de referência: files/locales/en/s.js e general.js, na mesma revisão.
+Autoria e condições: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/README.md
+Investigação do original: https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/assets/scripts/custom/mapdata-skellige.js
+Terreno original investigado: https://github.com/witcher3map/witcher3map-maps/tree/df7fa74609df7587afc324e569d2574cf5b4f1ec/skellige
+Consulta: 15 de dezembro de 2026.
+
+Adaptação: seleção de 717 posições úteis, com coordenadas planas originais, índices da revisão e IDs próprios estáveis. Excluídos registros explicitamente inexistentes, desativados, dependentes de mods e um vendedor cujo menu a fonte informa não funcionar. Os tipos de recursos naturais, áreas de monstros e mapas de interiores não foram incorporados. Descrições e relações editoriais em português. Pontos, checklist e conquistas mantêm conclusão independente; o aplicativo não detecta visitas ou coletas no jogo.
+
+Dados comunitários adaptados: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Texto integral: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.pt
+O texto integral em inglês acompanha a aplicação em mapa-pomar-branco.txt, nesta pasta.
+Preservar atribuição e avisos, identificar alterações, não usar comercialmente e compartilhar adaptações sob a mesma licença.
+Essa licença é separada da GPL do aplicativo e da licença do Leaflet. O motor externo não foi incorporado ao aplicativo.
+
+Nomes oficiais: propriedade da CD PROJEKT RED. Seleção de 160 rótulos por correspondência do mesmo ID entre content/content0/en.w3strings e br.w3strings, build Steam 26940956, usando a tabela local anteriormente preparada. Há também 20 rótulos editoriais explicitamente sinalizados. Títulos de diagramas são descrições editoriais por escola, peça e grau. Não foram incluídos arquivos de idioma integrais, diálogos ou ferramentas de extração. Os nomes do jogo não passam a receber a licença CC dos contribuidores.
+
+Terreno utilizado: propriedade da CD PROJEKT RED, montagem publicada por msinger a partir do REDkit.
+https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/skellige
+Montagem consultada: scripts/gen_all.sh, colunas 0–15 e linhas 0–15 de gameplay/gui_new/maps/skellige/level4; scripts/gen_tiles.sh da mesma revisão. Nenhum desses scripts de extração foi executado. A cartografia usa CRS.Simple, área 256 × 256, tiles JPG/XYZ com y negativo, níveis nativos 2–6. Não são as coordenadas Mercator da fonte original.
+Ícones: propriedade da CD PROJEKT RED, referências ao conjunto original de assets/images/icons na revisão 437241a978a13a1ca9114301d9ef887fadf4f260 de witcher3map/witcher3map. Extração original creditada a DesignGears e hhrhhr. Os tipos reutilizam os ícones já conhecidos do aplicativo; não foi criado um conjunto aproximado.
+
+Terreno e ícones são consultados por URLs remotas de revisão fixada. Nenhuma imagem foi copiada, espelhada ou incluída no instalador nesta etapa. A disponibilidade no GitHub ou REDkit e a licença comunitária dos dados não comprovam autorização para distribuir a arte em outro produto, funcionar offline ou explorar comercialmente. A consulta remota também não é apresentada como autorização. A permissão específica para redistribuir esses recursos continua sem comprovação.
+Diretrizes oficiais: https://www.cdprojektred.com/pt-br/fan-content
+Contrato de Usuário: https://regulations.cdprojektred.com/pt-br/user_agreement
+REDkit EULA: https://store.steampowered.com/eula/2684660_eula_1
+O EULA concede uso pessoal e não comercial da ferramenta e trata de mods usados como parte de The Witcher 3, sem uso independente; não foi interpretado como autorização para incorporar tiles extraídos a um aplicativo separado.
+
+Referências editoriais consultadas, com redação própria, sem copiar roteiros ou imagens:
+https://guides4gamers.com/witcher-3-wild-hunt/quests/gwent-skellige-style/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/shock-therapy/
+https://www.gamebanshee.com/thewitcher3/walkthrough/kingsgambit.php
+
+Trabalho de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED.
+The Witcher e suas marcas pertencem aos respectivos titulares.

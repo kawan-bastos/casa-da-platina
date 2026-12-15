@@ -1,0 +1,914 @@
+{
+  "fonte": {
+    "titular": "CD PROJEKT RED",
+    "arquivos": [
+      "content/content0/en.w3strings",
+      "content/content0/br.w3strings"
+    ],
+    "build_steam": "26940956",
+    "consulta": "2026-12-15",
+    "criterio": "Seleção de nomes por correspondência do mesmo ID en/br na tabela local já preparada; rótulos editoriais separados. Sem arquivos integrais ou diálogos."
+  },
+  "textos": {
+    "sidequest.nithing.label": {
+      "texto": "A Execração",
+      "original": "The Nithing",
+      "identificador_texto": 492258
+    },
+    "s:alchemy.gremist.label": {
+      "texto": "Gremist",
+      "original": "Gremist",
+      "identificador_texto": 472735
+    },
+    "sidequest.practicum.label": {
+      "texto": "Estágio em Alquimia Avançada",
+      "original": "Practicum in Advanced Alchemy",
+      "identificador_texto": 474119
+    },
+    "craftlevel.amateur": {
+      "texto": "Amador",
+      "original": "Amateur",
+      "identificador_texto": 1086233
+    },
+    "craftlevel.journeyman": {
+      "texto": "Experiente",
+      "original": "Journeyman",
+      "identificador_texto": 1086234
+    },
+    "s:shopkeeper.sjusta.label": {
+      "texto": "Sjusta",
+      "original": "Sjusta",
+      "identificador_texto": 166486
+    },
+    "mainquest.bpreparations.label": {
+      "texto": "Preparativos de batalha",
+      "original": "Battle Preparations",
+      "identificador_texto": 1051436
+    },
+    "mainquest.mists.label": {
+      "texto": "A Ilha da Neblina",
+      "original": "The Isle of Mists",
+      "identificador_texto": 1086365
+    },
+    "sidequest.last.label": {
+      "texto": "O Último Desejo",
+      "original": "The Last Wish",
+      "identificador_texto": 1061982
+    },
+    "contract.dragon.label": {
+      "texto": "Contrato: Dragão",
+      "original": "Contract: Dragon",
+      "identificador_texto": 378940
+    },
+    "contract.groom.label": {
+      "texto": "Contrato: Lá Vem o Noivo",
+      "original": "Contract: Here Comes the Groom",
+      "identificador_texto": 1025655
+    },
+    "contract.miners.label": {
+      "texto": "Contrato: Mineradores Desaparecidos",
+      "original": "Contract: Missing Miners",
+      "identificador_texto": 1065371
+    },
+    "contract.missing.label": {
+      "texto": "Contrato: Filho Desaparecido",
+      "original": "Contract: Missing Son",
+      "identificador_texto": 1073709
+    },
+    "contract.muire.label": {
+      "texto": "Contrato: Muire D'yaeblen",
+      "original": "Contract: Muire D'yaeblen",
+      "identificador_texto": 1083699
+    },
+    "contract.wanted.label": {
+      "texto": "Contrato: Mais Procurado de Skellige",
+      "original": "Contract: Skellige's Most Wanted",
+      "identificador_texto": 1090362
+    },
+    "contract.beast.label": {
+      "texto": "Contrato: Fera Estranha",
+      "original": "Contract: Strange Beast",
+      "identificador_texto": 370714
+    },
+    "contract.eldberg.label": {
+      "texto": "Contrato: O Fantasma de Eldberg",
+      "original": "Contract: The Phantom of Eldberg",
+      "identificador_texto": 1072268
+    },
+    "contract.heart.label": {
+      "texto": "No coração da floresta",
+      "original": "In the Heart of the Woods",
+      "identificador_texto": 386514
+    },
+    "mainquest.elderblood.label": {
+      "texto": "Criança do Sangue Ancestral",
+      "original": "Child of the Elder Blood",
+      "identificador_texto": 538022
+    },
+    "sidequest.undvik.label": {
+      "texto": "O Senhor de Undvik",
+      "original": "The Lord of Undvik",
+      "identificador_texto": 159055
+    },
+    "sidequest.gambit.label": {
+      "texto": "A aposta do Rei",
+      "original": "King's Gambit",
+      "identificador_texto": 346828
+    },
+    "mainquest.sunstone.label": {
+      "texto": "A Pedra Solar",
+      "original": "The Sunstone",
+      "identificador_texto": 318703
+    },
+    "event.wild.label": {
+      "texto": "Chamado da natureza",
+      "original": "Call of the Wild",
+      "editorial": true
+    },
+    "event.farting.label": {
+      "texto": "Trolls na caverna",
+      "original": "Farting Trolls",
+      "editorial": true
+    },
+    "event.children2.label": {
+      "texto": "Armadilha das crianças",
+      "original": "Never Trust Children II - Skellige",
+      "editorial": true
+    },
+    "event.siren.label": {
+      "texto": "Chamado da sereia",
+      "original": "Siren’s Call",
+      "editorial": true
+    },
+    "event.hemdall.label": {
+      "texto": "As quatro faces de Hemdall",
+      "original": "The Four Faces of Hemdall",
+      "editorial": true
+    },
+    "event.woe.label": {
+      "texto": "Um pedido de ajuda",
+      "original": "Woe is Me",
+      "editorial": true
+    },
+    "event.hammond.label": {
+      "texto": "Recompensa por Hammond",
+      "original": "Bounty from Crach",
+      "editorial": true
+    },
+    "sidequest.thread.label": {
+      "texto": "O fio da meada",
+      "original": "Following the Thread",
+      "identificador_texto": 592254
+    },
+    "event.yustianna.label": {
+      "texto": "Perturbação na Gruta de Yustianna",
+      "original": "Yustianna Disturbed",
+      "editorial": true
+    },
+    "event.punishment2.label": {
+      "texto": "Crime e castigo · continuação",
+      "original": "Crime and Punishment (Part 2)",
+      "editorial": true
+    },
+    "sidequest.punishment.label": {
+      "texto": "Crime e castigo",
+      "original": "Crime and Punishment",
+      "identificador_texto": 1028148
+    },
+    "innkeep.label": {
+      "texto": "Taverneiro",
+      "original": "Innkeep",
+      "identificador_texto": 1086252
+    },
+    "blacksmith.label": {
+      "texto": "Ferreiro",
+      "original": "Blacksmith",
+      "identificador_texto": 1209911
+    },
+    "shopkeeper.label": {
+      "texto": "Dono de loja",
+      "original": "Shopkeeper",
+      "identificador_texto": 1076252
+    },
+    "armorer.label": {
+      "texto": "Armeiro",
+      "original": "Armorer",
+      "identificador_texto": 1209910
+    },
+    "herbalist.label": {
+      "texto": "Herbalista",
+      "original": "Herbalist",
+      "identificador_texto": 1164190
+    },
+    "s:innkeep.jonas.label": {
+      "texto": "Jonas",
+      "original": "Jonas",
+      "editorial": true
+    },
+    "gwentquest.ermion.label": {
+      "texto": "Arminho",
+      "original": "Ermion",
+      "identificador_texto": 1060745
+    },
+    "sidequest.gw_skellige.label": {
+      "texto": "Gwent: à la Skellige",
+      "original": "Gwent: Skellige Style",
+      "identificador_texto": 1076765
+    },
+    "mainquest.echoes.label": {
+      "texto": "Ecos do passado",
+      "original": "Echoes of the Past",
+      "identificador_texto": 1050493
+    },
+    "gwentquest.gremist.label": {
+      "texto": "Gremist",
+      "original": "Gremist",
+      "identificador_texto": 472735
+    },
+    "gwentquest.crach.label": {
+      "texto": "Crach an Craite",
+      "original": "Crach an Craite",
+      "identificador_texto": 1060735
+    },
+    "mainquest.ice.label": {
+      "texto": "Sobre gelo fino",
+      "original": "On Thin Ice",
+      "identificador_texto": 532443
+    },
+    "gwentquest.sjusta.label": {
+      "texto": "Sjusta",
+      "original": "Sjusta",
+      "identificador_texto": 166486
+    },
+    "gwentquest.lugos.label": {
+      "texto": "Lugos Maluco",
+      "original": "Madman Lugos",
+      "identificador_texto": 1199817
+    },
+    "mainquest.king.label": {
+      "texto": "O Rei está morto - vida longa ao Rei!",
+      "original": "The King is Dead - Long Live the King",
+      "identificador_texto": 170874
+    },
+    "s:signpost.ancientCrypt.label": {
+      "texto": "Cripta antiga",
+      "original": "Ancient Crypt",
+      "identificador_texto": 1082926
+    },
+    "s:signpost.thePaliGapCoast.label": {
+      "texto": "Costa de Fenda Pali",
+      "original": "The Pali Gap Coast",
+      "identificador_texto": 1088464
+    },
+    "s:signpost.kaerTroldeHarbor.label": {
+      "texto": "Porto de Kaer Trolde",
+      "original": "Kaer Trolde Harbor",
+      "identificador_texto": 1055925
+    },
+    "s:signpost.rannvaig.label": {
+      "texto": "Rannvaig",
+      "original": "Rannvaig",
+      "identificador_texto": 1056643
+    },
+    "s:signpost.marlinCoast.label": {
+      "texto": "Costa do Marlim",
+      "original": "Marlin Coast",
+      "identificador_texto": 1083060
+    },
+    "s:signpost.redgill.label": {
+      "texto": "Guelrúbida",
+      "original": "Redgill",
+      "identificador_texto": 1082980
+    },
+    "s:signpost.grotto.label": {
+      "texto": "Gruta",
+      "original": "Grotto",
+      "identificador_texto": 1082868
+    },
+    "s:signpost.ruinedInn.label": {
+      "texto": "Estalagem em ruínas",
+      "original": "Ruined Inn",
+      "identificador_texto": 1082935
+    },
+    "s:signpost.holmsteinsPort.label": {
+      "texto": "Porto de Holmstein",
+      "original": "Holmstein's Port",
+      "identificador_texto": 1082885
+    },
+    "s:signpost.arinbjorn.label": {
+      "texto": "Arinbjorn",
+      "original": "Arinbjorn",
+      "identificador_texto": 1056645
+    },
+    "s:signpost.eldbergLighthouse.label": {
+      "texto": "Farol de Eldberg",
+      "original": "Eldberg Lighthouse",
+      "identificador_texto": 1056649
+    },
+    "s:signpost.harviken.label": {
+      "texto": "Harviken",
+      "original": "Harviken",
+      "identificador_texto": 1056000
+    },
+    "s:signpost.larvik.label": {
+      "texto": "Larvik",
+      "original": "Larvik",
+      "identificador_texto": 1055996
+    },
+    "s:signpost.uriallaHarbor.label": {
+      "texto": "Porto Urialla",
+      "original": "Urialla Harbor",
+      "identificador_texto": 1083005
+    },
+    "s:signpost.svorlag.label": {
+      "texto": "Svorlag",
+      "original": "Svorlag",
+      "identificador_texto": 1055992
+    },
+    "s:signpost.fyresdal.label": {
+      "texto": "Fyresdal",
+      "original": "Fyresdal",
+      "identificador_texto": 1056647
+    },
+    "s:harbor.lofotenBay.label": {
+      "texto": "Baía de Lofoten",
+      "original": "Lofoten Bay",
+      "identificador_texto": 1086619
+    },
+    "s:harbor.undvikBoatyards.label": {
+      "texto": "Estaleiro de Undvik",
+      "original": "Undvik Boatyards",
+      "identificador_texto": 1086638
+    },
+    "s:herbalist.yolar.label": {
+      "texto": "Yolar",
+      "original": "Yolar",
+      "identificador_texto": 1084975
+    },
+    "s:innkeep.harvikenInn.label": {
+      "texto": "Taverna de Harviken",
+      "original": "Harviken Inn",
+      "editorial": true
+    },
+    "s:innkeep.houseOfWarriors.label": {
+      "texto": "Casa dos Guerreiros",
+      "original": "House of Warriors",
+      "editorial": true
+    },
+    "s:innkeep.uriallaHarborInn.label": {
+      "texto": "Taverna do Porto Urialla",
+      "original": "Urialla Harbor Inn",
+      "editorial": true
+    },
+    "s:innkeep.svorlagInn.label": {
+      "texto": "Taverna de Svorlag",
+      "original": "Svorlag Inn",
+      "editorial": true
+    },
+    "s:innkeep.arinbjornInn.label": {
+      "texto": "Taverna de Arinbjorn",
+      "original": "Arinbjorn Inn",
+      "editorial": true
+    },
+    "s:innkeep.theNewPort.label": {
+      "texto": "Taverna Novo Porto",
+      "original": "The New Port",
+      "editorial": true
+    },
+    "pop.yrden.label": {
+      "texto": "Yrden",
+      "original": "Yrden",
+      "identificador_texto": 1066293
+    },
+    "pop.quen.label": {
+      "texto": "Quen",
+      "original": "Quen",
+      "identificador_texto": 1066292
+    },
+    "pop.igni.label": {
+      "texto": "Igni",
+      "original": "Igni",
+      "identificador_texto": 1066291
+    },
+    "pop.axii.label": {
+      "texto": "Axii",
+      "original": "Axii",
+      "identificador_texto": 1066290
+    },
+    "pop.aard.label": {
+      "texto": "Aard",
+      "original": "Aard",
+      "identificador_texto": 1061945
+    },
+    "s:poi.gship.label": {
+      "texto": "Navio fantasma",
+      "original": "Ghost Ship",
+      "editorial": true
+    },
+    "s:poi.poem.label": {
+      "texto": "Poema de um enigma",
+      "original": "Riddle Poem",
+      "editorial": true
+    },
+    "s:poi.birna.label": {
+      "texto": "Birna Bran",
+      "original": "Birna Bran",
+      "identificador_texto": 1199814
+    },
+    "s:poi.dowry.label": {
+      "texto": "Dote de Timmon",
+      "original": "Timmon's Dowry",
+      "editorial": true
+    },
+    "s:poi.nail.label": {
+      "texto": "Pregos para Octo",
+      "original": "Nail",
+      "editorial": true
+    },
+    "s:poi.octo.label": {
+      "texto": "Octo",
+      "original": "Octo",
+      "identificador_texto": 163529
+    },
+    "s:poi.horn.label": {
+      "texto": "Corneta de chifre",
+      "original": "Hornwall Horn",
+      "identificador_texto": 1057680
+    },
+    "treasurehunt.praised.label": {
+      "texto": "Louvado seja Freya!",
+      "original": "Freya Be Praised!",
+      "identificador_texto": 1078235
+    },
+    "sidequest.beloved.label": {
+      "texto": "A amada do bardo",
+      "original": "A Bard's Beloved",
+      "identificador_texto": 351309
+    },
+    "sidequest.horn.label": {
+      "texto": "Um chifre precioso",
+      "original": "A Hallowed Horn",
+      "identificador_texto": 458983
+    },
+    "sidequest.sawmill.label": {
+      "texto": "Serraria abandonada",
+      "original": "Abandoned Sawmill",
+      "identificador_texto": 1073377
+    },
+    "sidequest.unpaid.label": {
+      "texto": "Uma dívida não paga",
+      "original": "An Unpaid Debt",
+      "identificador_texto": 1051826
+    },
+    "sidequest.stranger.label": {
+      "texto": "Estranho em uma terra estranha",
+      "original": "Stranger in a Strange Land",
+      "identificador_texto": 477183
+    },
+    "sidequest.dreams.label": {
+      "texto": "A Caverna dos Sonhos",
+      "original": "The Cave of Dreams",
+      "identificador_texto": 1054990
+    },
+    "sidequest.assault.label": {
+      "texto": "Assalto armado",
+      "original": "Armed Assault",
+      "identificador_texto": 1062153
+    },
+    "sidequest.brave.label": {
+      "texto": "Tolos corajosos morrem jovens",
+      "original": "Brave Fools Die Young",
+      "identificador_texto": 1049899
+    },
+    "sidequest.coronation.label": {
+      "texto": "Coroação",
+      "original": "Coronation",
+      "identificador_texto": 409320
+    },
+    "sidequest.keepers.label": {
+      "texto": "Achado não é roubado?",
+      "original": "Finders Keepers",
+      "identificador_texto": 440795
+    },
+    "sidequest.flesh.label": {
+      "texto": "Carne à venda",
+      "original": "Flesh for Sale",
+      "identificador_texto": 1043323
+    },
+    "sidequest.glory.label": {
+      "texto": "Por fama e glória",
+      "original": "For Fame and Glory",
+      "identificador_texto": 1046212
+    },
+    "sidequest.spirit.label": {
+      "texto": "Espírito livre",
+      "original": "Free Spirit",
+      "identificador_texto": 1021084
+    },
+    "sidequest.fromfar.label": {
+      "texto": "De uma terra muito, muito distante",
+      "original": "From a Land Far, Far Away",
+      "identificador_texto": 1028150
+    },
+    "sidequest.hardtimes.label": {
+      "texto": "Tempos difíceis",
+      "original": "Hard Times",
+      "identificador_texto": 349251
+    },
+    "sidequest.clothing.label": {
+      "texto": "Disfarce de lobo",
+      "original": "In Wolf's Clothing",
+      "identificador_texto": 503314
+    },
+    "sidequest.maiden.label": {
+      "texto": "Dama de ferro",
+      "original": "Iron Maiden",
+      "identificador_texto": 1018189
+    },
+    "sidequest.possession.label": {
+      "texto": "Possessão",
+      "original": "Possession",
+      "identificador_texto": 1138658
+    },
+    "sidequest.arena.label": {
+      "texto": "Mestre da Arena",
+      "original": "Master of the Arena",
+      "identificador_texto": 481365
+    },
+    "sidequest.disturbed.label": {
+      "texto": "Paz perturbada",
+      "original": "Peace Disturbed",
+      "identificador_texto": 442722
+    },
+    "sidequest.therapy.label": {
+      "texto": "Terapia de choque",
+      "original": "Shock Therapy",
+      "identificador_texto": 1028939
+    },
+    "sidequest.taken.label": {
+      "texto": "Pego como uma mocinha",
+      "original": "Taken as a Lass",
+      "identificador_texto": 460200
+    },
+    "sidequest.blade.label": {
+      "texto": "A espada de família",
+      "original": "The Family Blade",
+      "identificador_texto": 458375
+    },
+    "mainquest.baby.label": {
+      "texto": "Bebê feio",
+      "original": "Ugly Baby",
+      "identificador_texto": 1050687
+    },
+    "mainquest.storm.label": {
+      "texto": "A calmaria antes da tempestade",
+      "original": "The Calm Before the Storm",
+      "identificador_texto": 1048567
+    },
+    "sidequest.warriors.label": {
+      "texto": "O Caminho dos Guerreiros",
+      "original": "The Path of Warriors",
+      "identificador_texto": 1015703
+    },
+    "sidequest.nowheres.label": {
+      "texto": "A torre que veio de lugar nenhum",
+      "original": "The Tower Outta Nowheres",
+      "identificador_texto": 578567
+    },
+    "sidequest.price.label": {
+      "texto": "O preço da honra",
+      "original": "The Price of Honor",
+      "identificador_texto": 1010848
+    },
+    "sidequest.grossbart.label": {
+      "texto": "A triste história dos irmãos Grossbart",
+      "original": "The Sad Tale of the Grossbart Brothers",
+      "identificador_texto": 459470
+    },
+    "sidequest.worthy.label": {
+      "texto": "Digno de confiança",
+      "original": "Worthy of Trust",
+      "identificador_texto": 1074000
+    },
+    "sidequest.ps_fayrlund.label": {
+      "texto": "As Perseguições dos Heróis: Fayrlund",
+      "original": "The Heroes' Pursuits: Fayrlund",
+      "identificador_texto": 573921
+    },
+    "sidequest.ps_goddess.label": {
+      "texto": "As Perseguições dos Heróis: Pela Glória da Deusa!",
+      "original": "The Heroes' Pursuits: For the Goddess' Glory!",
+      "identificador_texto": 592396
+    },
+    "sidequest.ps_fyresdal.label": {
+      "texto": "As Perseguições dos Heróis: Fyresdal",
+      "original": "The Heroes' Pursuits: Fyresdal",
+      "identificador_texto": 574884
+    },
+    "sidequest.ps_trolde.label": {
+      "texto": "As Perseguições dos Heróis: Kaer Trolde",
+      "original": "The Heroes' Pursuits: Kaer Trolde",
+      "identificador_texto": 590360
+    },
+    "sidequest.ff_champion.label": {
+      "texto": "Punhos da Fúria: Campeão dos Campeões",
+      "original": "Fists of Fury: Champion of Champions",
+      "identificador_texto": 1047233
+    },
+    "sidequest.ff_novigrad.label": {
+      "texto": "Punhos da Fúria: Novigrad",
+      "original": "Fists of Fury: Novigrad",
+      "identificador_texto": 1047103
+    },
+    "sidequest.ff_skellige.label": {
+      "texto": "Punhos da Fúria: Skellige",
+      "original": "Fists of Fury: Skellige",
+      "identificador_texto": 1047225
+    },
+    "sidequest.ff_velen.label": {
+      "texto": "Punhos da Fúria: Velen",
+      "original": "Fists of Fury: Velen",
+      "identificador_texto": 1047220
+    },
+    "s:signpost.trottheim.label": {
+      "texto": "Trottheim",
+      "original": "Trottheim",
+      "identificador_texto": 1055999
+    },
+    "s:signpost.freyasGarden.label": {
+      "texto": "Jardim de Freya",
+      "original": "Freya's Garden",
+      "identificador_texto": 1056648
+    },
+    "s:signpost.lofoten.label": {
+      "texto": "Lofoten",
+      "original": "Lofoten",
+      "identificador_texto": 1055995
+    },
+    "s:signpost.lofotenCemetery.label": {
+      "texto": "Cemitério de Lofoten",
+      "original": "Lofoten Cemetery",
+      "identificador_texto": 1083034
+    },
+    "s:signpost.isolatedHut.label": {
+      "texto": "Cabana isolada",
+      "original": "Isolated Hut",
+      "identificador_texto": 1083018
+    },
+    "s:signpost.lurthen.label": {
+      "texto": "Lurthen",
+      "original": "Lurthen",
+      "identificador_texto": 1055997
+    },
+    "s:signpost.trailToYngvarsFang.label": {
+      "texto": "Trilha para a Presa de Yngvar",
+      "original": "Trail to Yngvar's Fang",
+      "identificador_texto": 1083010
+    },
+    "s:signpost.yngvarsFang.label": {
+      "texto": "Presa de Yngvar",
+      "original": "Yngvar's Fang",
+      "identificador_texto": 1082994
+    },
+    "s:signpost.bayOfWinds.label": {
+      "texto": "Baía dos Ventos",
+      "original": "Bay Of Winds",
+      "identificador_texto": 1082990
+    },
+    "s:signpost.hov.label": {
+      "texto": "Hovel",
+      "original": "Hov",
+      "identificador_texto": 1083088
+    },
+    "s:signpost.oldWatchtower.label": {
+      "texto": "Torre de vigia antiga",
+      "original": "Old Watchtower",
+      "identificador_texto": 1083094
+    },
+    "s:signpost.kaerAlmhult.label": {
+      "texto": "Kaer Almhult",
+      "original": "Kaer Almhult",
+      "identificador_texto": 1083132
+    },
+    "s:signpost.gullPoint.label": {
+      "texto": "Ponto da Gaivota",
+      "original": "Gull Point",
+      "identificador_texto": 1084420
+    },
+    "s:signpost.dorveRuins.label": {
+      "texto": "Ruínas Dorve",
+      "original": "Dorve Ruins",
+      "identificador_texto": 1083043
+    },
+    "s:signpost.clanTordarrochForge.label": {
+      "texto": "Forja do clã Tordarroch",
+      "original": "Clan Tordarroch Forge",
+      "identificador_texto": 1083084
+    },
+    "s:signpost.urskar.label": {
+      "texto": "Urskar",
+      "original": "Urskar",
+      "identificador_texto": 1083072
+    },
+    "s:signpost.abandonedVillage.label": {
+      "texto": "Vila abandonada",
+      "original": "Abandoned Village",
+      "identificador_texto": 1083053
+    },
+    "s:signpost.torGvalchca.label": {
+      "texto": "Tor Gvalch'ca",
+      "original": "Tor Gvalch'ca",
+      "identificador_texto": 1056666
+    },
+    "s:signpost.elverumLighthouse.label": {
+      "texto": "Farol Elverum",
+      "original": "Elverum Lighthouse",
+      "identificador_texto": 1056665
+    },
+    "s:signpost.kaerMuire.label": {
+      "texto": "Kaer Muire",
+      "original": "Kaer Muire",
+      "identificador_texto": 1082845
+    },
+    "s:signpost.wildShore.label": {
+      "texto": "Praia selvagem",
+      "original": "Wild Shore",
+      "identificador_texto": 1082858
+    },
+    "s:signpost.fornhala.label": {
+      "texto": "Fornhala",
+      "original": "Fornhala",
+      "identificador_texto": 1056646
+    },
+    "s:signpost.distillery.label": {
+      "texto": "Destilaria",
+      "original": "Distillery",
+      "identificador_texto": 1082735
+    },
+    "s:signpost.palisade.label": {
+      "texto": "Paliçada",
+      "original": "Palisade",
+      "identificador_texto": 1082853
+    },
+    "s:signpost.sund.label": {
+      "texto": "Sund",
+      "original": "Sund",
+      "identificador_texto": 1056650
+    },
+    "s:signpost.fayrlund.label": {
+      "texto": "Fayrlund",
+      "original": "Fayrlund",
+      "identificador_texto": 1056644
+    },
+    "s:signpost.boxholm.label": {
+      "texto": "Boxholm",
+      "original": "Boxholm",
+      "identificador_texto": 1082905
+    },
+    "s:signpost.blandare.label": {
+      "texto": "Blandare",
+      "original": "Blandare",
+      "identificador_texto": 1056654
+    },
+    "s:signpost.druidsCamp.label": {
+      "texto": "Acampamento dos druidas",
+      "original": "Druids' Camp",
+      "identificador_texto": 1082943
+    },
+    "s:signpost.abandonedSawmill.label": {
+      "texto": "Serraria abandonada",
+      "original": "Abandoned Sawmill",
+      "identificador_texto": 1073377
+    },
+    "s:signpost.gedyneith.label": {
+      "texto": "Gedyneith",
+      "original": "Gedyneith",
+      "identificador_texto": 1082900
+    },
+    "s:signpost.whaleGraveyard.label": {
+      "texto": "Cemitério de baleias",
+      "original": "Whale Graveyard",
+      "identificador_texto": 1082909
+    },
+    "s:signpost.crossroads.label": {
+      "texto": "Encruzilhada",
+      "original": "Crossroads",
+      "identificador_texto": 1071192
+    },
+    "s:signpost.minersCamp.label": {
+      "texto": "Acampamento dos mineradores",
+      "original": "Miners' Camp",
+      "identificador_texto": 1082928
+    },
+    "s:signpost.kaerGelen.label": {
+      "texto": "Kaer Gelen",
+      "original": "Kaer Gelen",
+      "identificador_texto": 1082787
+    },
+    "s:signpost.bridgeToKaerTrolde.label": {
+      "texto": "Ponte para Kaer Trolde",
+      "original": "Bridge to Kaer Trolde",
+      "identificador_texto": 1082881
+    },
+    "s:signpost.rogne.label": {
+      "texto": "Rogne",
+      "original": "Rogne",
+      "identificador_texto": 1056642
+    },
+    "s:signpost.yustiannasGrotto.label": {
+      "texto": "Gruta de Yustianna",
+      "original": "Yustianna's Grotto",
+      "identificador_texto": 1082808
+    },
+    "s:signpost.giantsToes.label": {
+      "texto": "Dedos dos Gigantes",
+      "original": "Giants' Toes",
+      "identificador_texto": 1082801
+    },
+    "treasurehunt.nilf.label": {
+      "texto": "Tesouro Nilfgaardiano",
+      "original": "Nilfgaardian Treasure",
+      "identificador_texto": 1083528
+    },
+    "treasurehunt.precious.label": {
+      "texto": "Carga Preciosa",
+      "original": "Precious Haul",
+      "identificador_texto": 1083529
+    },
+    "treasurehunt.inheritance.label": {
+      "texto": "Herança",
+      "original": "Inheritance",
+      "identificador_texto": 1083593
+    },
+    "treasurehunt.unlucky.label": {
+      "texto": "Tesouro da Má Sorte",
+      "original": "Unlucky's Treasure",
+      "identificador_texto": 1084426
+    },
+    "treasurehunt.ironsides.label": {
+      "texto": "Tesouro de Quebra-Ferro",
+      "original": "Ironsides' Treasure",
+      "identificador_texto": 1078051
+    },
+    "treasurehunt.dare.label": {
+      "texto": "Não Apenas Águias se Atrevem",
+      "original": "Not Only Eagles Dare",
+      "identificador_texto": 1077764
+    },
+    "treasurehunt.shortcut.label": {
+      "texto": "Atalho",
+      "original": "Shortcut",
+      "identificador_texto": 1078052
+    },
+    "treasurehunt.depths.label": {
+      "texto": "Escondido nas Profundezas",
+      "original": "Hidden in the Depths",
+      "identificador_texto": 1078431
+    },
+    "treasurehunt.fortune.label": {
+      "texto": "Fortuna da Família",
+      "original": "Family Fortune",
+      "identificador_texto": 1077768
+    },
+    "treasurehunt.pearls.label": {
+      "texto": "Pérolas da Costa",
+      "original": "Pearls of the Coast",
+      "identificador_texto": 1077775
+    },
+    "treasurehunt.ruins.label": {
+      "texto": "Ruínas, tesouros escondidos, você sabe...",
+      "original": "Ruins, Hidden Treasure, You Know...",
+      "identificador_texto": 347104
+    },
+    "treasurehunt.scav_bear1.label": {
+      "texto": "Tradição dos Bruxos: Diagrama de Melhorias do Equipamento da Escola do Urso - Parte 1",
+      "original": "Scavenger Hunt: Bear School Gear Upgrade Diagrams - Part 1",
+      "identificador_texto": 1078833
+    },
+    "treasurehunt.scav_bear2.label": {
+      "texto": "Tradição dos Bruxos: Diagrama de Melhorias do Equipamento da Escola do Urso - Parte 2",
+      "original": "Scavenger Hunt: Bear School Gear Upgrade Diagrams - Part 2",
+      "identificador_texto": 1078834
+    },
+    "treasurehunt.scav_bear3.label": {
+      "texto": "Tradição dos Bruxos: Diagrama de Melhorias do Equipamento da Escola do Urso - Parte 3",
+      "original": "Scavenger Hunt: Bear School Gear Upgrade Diagrams - Part 3",
+      "identificador_texto": 1078835
+    },
+    "treasurehunt.scav_bear4.label": {
+      "texto": "Tradição dos Bruxos: Diagrama de Melhorias do Equipamento da Escola do Urso - Parte 4",
+      "original": "Scavenger Hunt: Bear School Gear Upgrade Diagrams - Part 4",
+      "identificador_texto": 1078836
+    },
+    "treasurehunt.scav_wolf3.label": {
+      "texto": "Tradição dos Bruxos: Diagrama de Melhorias do Equipamento da Escola do Lobo - Parte 3",
+      "original": "Scavenger Hunt: Wolf School Gear Upgrade Diagrams - Part 3",
+      "identificador_texto": 1092210
+    },
+    "treasurehunt.scav_wolf6.label": {
+      "texto": "Tradição dos Bruxos: Diagrama de Melhorias do Equipamento da Escola do Lobo - Parte 6",
+      "original": "Scavenger Hunt: Wolf School Gear Upgrade Diagrams - Part 6",
+      "identificador_texto": 1104351
+    }
+  }
+}
