@@ -170,21 +170,25 @@ export function ColecionaveisDoCapitulo({ listas, destino }: {
 export function VideoDoPasso({ video, inicio, fim, titulo, canal, resumo }: {
   video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string;
 }) {
-  const [reproduzir, definirReproducao] = useState(false);
-  const trecho = new URLSearchParams({ start: String(inicio), autoplay: '1', rel: '0' });
+  const tempoInicial = `${Math.floor(inicio / 60)}:${String(inicio % 60).padStart(2, '0')}`;
+  const trecho = new URLSearchParams({ start: String(inicio), autoplay: '0', controls: '1', rel: '0' });
   if (fim !== undefined) trecho.set('end', String(fim));
   return <section className="video-do-passo" aria-label={titulo}>
-    <strong>{titulo}</strong>
-    <p>{canal}{resumo && ` · ${resumo}`}</p>
-    <button className="botao botao-secundario" type="button" aria-expanded={reproduzir} onClick={() => definirReproducao(!reproduzir)}>
-      {reproduzir ? 'Fechar player' : `Reproduzir a partir de ${Math.floor(inicio / 60)}:${String(inicio % 60).padStart(2, '0')}`}
-    </button>
-    {reproduzir && <>
-      <iframe title={titulo} src={`https://www.youtube-nocookie.com/embed/${video}?${trecho}`}
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin" />
-      <small><ConsultaExterna endereco={`https://www.youtube.com/watch?v=${video}&t=${inicio}s`}>Abrir trecho no YouTube</ConsultaExterna></small>
-    </>}
+    <header className="cabecalho-do-video">
+      <div className="titulo-do-video">
+        <small>YouTube</small>
+        <strong>{titulo}</strong>
+        <p>{canal}</p>
+      </div>
+      <span className="inicio-do-video">A partir de {tempoInicial}</span>
+      {resumo && <p className="resumo-do-video">{resumo}</p>}
+    </header>
+    <iframe title={titulo} src={`https://www.youtube-nocookie.com/embed/${video}?${trecho}`}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin" />
+    <footer className="rodape-do-video">
+      <ConsultaExterna endereco={`https://www.youtube.com/watch?v=${video}&t=${inicio}s`}>Abrir trecho no YouTube</ConsultaExterna>
+    </footer>
   </section>;
 }
 
