@@ -871,7 +871,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
         onde: 'Oficina de Lafargue em Beauclair e missão Vire-se e encare o estranho',
         como: [
           'Visite Lafargue em Beauclair e aceite as caçadas aos diagramas. Ative uma por vez no Diário e confira os achados no inventário.',
-          'O mapa relaciona 14 pontos às 30 receitas das cinco escolas. Confira as peças indicadas em cada cartão e só marque o conjunto no checklist depois de reunir suas seis receitas; alguns locais guardam várias peças.',
+          'Abra Receitas de grão-mestre de Toussaint em Colecionáveis deste capítulo e confira as 30 receitas individuais na fabricação. Os links levam aos 14 locais de coleta; um recipiente pode guardar várias peças. Marque cada receita separadamente e só conclua o conjunto da escola depois de reunir as seis.',
           'Fabrique as seis peças de uma escola para equipá-las juntas. Confira as duas espadas e as quatro peças de armadura.',
           'Leia a carta que abre Vire-se e encare o estranho. Termine a missão, abra o menu de personagem e gaste pontos e mutagênicos para desenvolver a primeira mutação.',
         ].join('\n'),
