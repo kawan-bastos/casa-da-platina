@@ -871,6 +871,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
         onde: 'Oficina de Lafargue em Beauclair e missão Vire-se e encare o estranho',
         como: [
           'Visite Lafargue em Beauclair e aceite as caçadas aos diagramas. Ative uma por vez no Diário e confira os achados no inventário.',
+          'O mapa relaciona 14 pontos às 30 receitas das cinco escolas. Confira as peças indicadas em cada cartão e só marque o conjunto no checklist depois de reunir suas seis receitas; alguns locais guardam várias peças.',
           'Fabrique as seis peças de uma escola para equipá-las juntas. Confira as duas espadas e as quatro peças de armadura.',
           'Leia a carta que abre Vire-se e encare o estranho. Termine a missão, abra o menu de personagem e gaste pontos e mutagênicos para desenvolver a primeira mutação.',
         ].join('\n'),
@@ -898,6 +899,17 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
           'Congele o alvo com a bomba e dê o golpe final com a besta antes de o gelo acabar.',
         ].join('\n'),
         conquista: 'hasta-la-vista',
+      },
+      {
+        titulo: 'Explore as bases e resolva os contratos de Toussaint',
+        onde: 'Quadros de avisos, camerlengo de Beauclair e pontos de exploração no mapa',
+        como: [
+          'Leia os quadros de avisos. Para Cavaleiro de aluguel, procure o camerlengo em Beauclair e consulte as 15 tarefas no Diário. Os marcadores de missão podem indicar o aviso inicial, enquanto o contratante ou objetivo fica em outro local.',
+          'Salve antes de atacar uma base hanseática. Confira o nível dos inimigos, impeça os pedidos de reforço nas fogueiras e derrote o líder. Ajude os cavaleiros em apuros e confira o retorno dos moradores nos povoados libertados; depois cobre as recompensas registradas pelo camerlengo.',
+          'Abra os cinco contratos no mapa para localizar seus inícios. Converse com cada contratante, investigue com os sentidos de bruxo e siga o Diário até a entrega. Salve antes de acompanhar François ou decidir o destino de personagens.',
+          'Marque cada ponto somente após conferir sua conclusão no jogo. Essas atividades são opcionais e o contador de Blood and Wine não representa requisitos da platina do jogo base; pontos, checklists e conquistas continuam independentes.',
+        ].join('\n'),
+        conferir: 'Confira o Diário e os pagamentos pendentes. Libertar uma base ou visitar um quadro não conclui automaticamente as demais tarefas ou o mapa.',
       },
     ],
     consulta: { rotulo: 'Ver a cadeia dos vinhedos e a posição das pistas', autor: 'Gamepressure · em inglês', url: 'https://www.gamepressure.com/thewitcher3bloodandwine/wine-wars/z18a7a' },
