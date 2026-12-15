@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug com brilho estático e transição curta no carrossel · 15 de dezembro de 2026
+
+O Vite 7.3.8 compilou 170 módulos em 2,06 s e avisou sobre um bloco JavaScript acima de 500 kB. O Tauri concluiu em 20,52 s no perfil `dev [unoptimized + debuginfo]`, com `--debug --no-bundle --locked --offline`.
+
+O executável `src-tauri/target/debug/casa-da-platina.exe` reúne a pausa do WebView2 ao minimizar, o brilho estático do perfil e a transição curta do carrossel. A cópia anterior, `src-tauri/target/debug/casa-da-platina-antes-do-brilho-e-carrossel.exe`, já inclui a pausa ao minimizar e serve de referência para comparar as duas mudanças de interface. Ambos usam o perfil de ensaio `com.casadaplatina.ensaio-pomar`. A abertura do app, os testes e a medição comparativa continuam pendentes. [Diagnóstico de desempenho](desempenho-da-janela.md)
+
 ## Transição curta no carrossel do Início · 15 de dezembro de 2026
 
 O carrossel passou a trocar os destaques com uma transição de opacidade. A rotação automática usa um temporizador de 4,6 segundos e as setas mantêm a troca manual. A revisão foi registrada sem compilação, testes ou nova medição. [Comportamento e validação pendente](desempenho-da-janela.md#transição-do-carrossel-do-início)
