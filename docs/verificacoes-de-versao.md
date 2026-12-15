@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Transição curta no carrossel do Início · 15 de dezembro de 2026
+
+O carrossel passou a trocar os destaques com uma transição de opacidade. A rotação automática usa um temporizador de 4,6 segundos e as setas mantêm a troca manual. A revisão foi registrada sem compilação, testes ou nova medição. [Comportamento e validação pendente](desempenho-da-janela.md#transição-do-carrossel-do-início)
+
 ## Brilho do perfil estático em repouso · 15 de dezembro de 2026
 
 O cartão do perfil mantém o gradiente estático e anima o brilho uma vez por interação com ponteiro ou foco visível quando os efeitos permitem movimento. A mudança foi registrada sem compilação, testes ou nova medição. [Diagnóstico e comportamento do brilho](desempenho-da-janela.md#brilho-do-cartão-do-perfil-com-a-janela-aberta)

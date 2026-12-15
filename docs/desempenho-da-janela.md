@@ -36,3 +36,11 @@ No ensaio anterior à alteração, pausar temporariamente só a animação do pe
 O contorno do cartão do perfil agora exibe o gradiente estático em repouso. Ao passar o ponteiro ou ao receber foco visível, o brilho percorre o contorno uma vez em 750 ms e volta à mesma posição. O modo **Reduzido** do aplicativo e a preferência de movimento reduzido do sistema mantêm o contorno estático durante a interação. [Estilos do perfil](../src/perfil-do-jogador.css)
 
 A revisão foi registrada sem compilação, testes ou nova coleta. Ficam pendentes a conferência do efeito com ponteiro e teclado e a medição no Início, no mapa e no Guia de Platina.
+
+## Transição do carrossel do Início
+
+O ensaio anterior mediu cerca de **1% de CPU do WebView2** com só o carrossel ativo. O zoom do cenário durava 4,6 segundos e seu término avançava o destaque. Agora um temporizador conserva o intervalo de 4,6 segundos enquanto cenário, capa e texto ficam estáticos entre as trocas. Ao trocar de jogo, cenário e capa usam uma transição de opacidade de 260 ms e o texto entra em 220 ms. [Controle do destaque](../src/destaque-do-jogo.tsx) · [Estilos da transição](../src/destaque-do-jogo.css)
+
+As setas no canto superior direito percorrem os mesmos destaques. A rotação automática pausa quando o ponteiro está sobre o carrossel, quando um de seus controles ou links tem foco e quando o WebView2 informa que a página está oculta. Ao retomar, o destaque tem um novo intervalo completo. O modo **Reduzido** e a preferência de movimento reduzido do sistema mantêm a navegação manual com as setas.
+
+A revisão foi registrada sem compilação, testes ou nova coleta. Ficam pendentes a conferência da troca automática e manual, das pausas, do modo reduzido e da CPU com os mesmos destaques da medição anterior.
