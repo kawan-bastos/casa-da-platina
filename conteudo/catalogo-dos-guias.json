@@ -1,0 +1,16 @@
+{
+  "versao_esquema": 1,
+  "guias": [
+    {
+      "id": "silent-hill-2-remake",
+      "versao": "1.0.0",
+      "titulo": "Silent Hill 2 Remake",
+      "plataformas": ["Steam", "Xbox", "PlayStation"],
+      "estimativas": {
+        "dificuldade": { "minimo": 3 },
+        "tempo": { "minimo": 20, "maximo": 30 }
+      },
+      "semPerdiveis": false
+    }
+  ]
+}
