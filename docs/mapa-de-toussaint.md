@@ -1,5 +1,7 @@
 # Mapa de Toussaint
 
+Estado atual: a entrega inicial recebeu depois **debug solicitado sem testes** (Vite 166 módulos/2,07 s; Tauri dev/12,82 s). A [revisão das 30 receitas individuais e descrições](receitas-e-descricoes-de-toussaint.md) mantém os 433 pontos, acrescenta a coleção e os links por receita e especifica 49 orientações de atividades. Essa revisão posterior **não foi testada nem compilada**. O debug existente contém Toussaint inicial, sem os novos textos e itens. Os registros da entrega inicial abaixo são históricos quando indicam ausência de build.
+
 Entrega inicial de 15 de dezembro de 2026, **sem testes e sem compilação**, a pedido do usuário. Leia primeiro [Sistema de mapas](sistema-de-mapas.md), [Desempenho dos mapas](desempenho-dos-mapas.md), [Padrão editorial](padrao-dos-guias.md) e [Padrão de interface](interface-dos-guias.md). A quinta região entra em **The Witcher 3 → Mapa interativo → Toussaint**, no seletor existente. O conteúdo acompanha o aplicativo; o jogador não importa JSON nem instala um pacote.
 
 ## Alcance desta etapa
@@ -90,7 +92,7 @@ Os auxiliares existentes por marcador, passo, lista e item incorporam Toussaint 
 | 19 adversários | `baw-limpeza`, passo 5, cópia exata já existente da carta |
 | Monnier / Nada tema, Skellige vale a pena | Mesmo passo e cartas iniciais cuja origem já identifica o baralho de Monnier |
 | Aviso do torneio | Mesmo passo, separado da conclusão das 19 cartas |
-| 14 pontos de diagramas e Lafargue | `baw-limpeza`, passo 4; itens das cinco escolas em `baw-diagramas` |
+| 14 pontos de diagramas e Lafargue | `baw-limpeza`, passo 4; escolas em `baw-diagramas` e 30 receitas individuais em `toussaint-receitas-grao-mestre` |
 | Só pode haver um | `baw-limpeza`, passo 1, lista de virtudes e item Aerondight |
 | Vire-se e encare o estranho | `baw-limpeza`, passo 4, oportunidade de generosidade |
 | Corvo Bianco, baú e placa | `baw-limpeza`, passo 3, reformas existentes |
@@ -105,7 +107,7 @@ Os seis passos anteriores de `baw-limpeza` mantêm seus números/âncoras. O pas
 
 Os 19 adversários foram conferidos pela identidade do vendedor e pelas origens das cartas do checklist anterior. A numeração das cópias é a do aplicativo, que difere de `cards.js` da comunidade; esse arquivo também apresenta divergências de origem. **Não renumerar ou recriar itens salvos.** Exemplo: Francollarts permanece com a cópia 3 de Donzela Escudeira de Drummond, enquanto a estalagem da Cocatriz mantém a 2. O quadro completo das relações está em `recompensasDeGwent` no módulo editorial. As recompensas vêm da vitória, não do estoque das tavernas. O torneio e a coleta das 19 cartas são atividades diferentes. As cartas iniciais de Monnier continuam manuais; não aplicar o tratamento automático de Baralho inicial.
 
-Os 14 recipientes de diagramas distribuem **30 receitas, seis de cada escola**: Gato, Grifo, Urso, Lobo e Mantícora. Os cartões indicam as peças e o acesso, mas o checklist anterior continua agregado por escola. Não concluir a escola ao marcar um recipiente. Ainda não há checklist individual dessas 30 receitas; esta etapa não altera os 12 itens individuais de Kaer Morhen. Os pontos de Tesham Mutna e Hen Gaidth são equipamento coletado, não esses diagramas.
+Os 14 recipientes de diagramas distribuem **30 receitas, seis de cada escola**: Gato, Grifo, Urso, Lobo e Mantícora. O checklist anterior por escola permanece e a revisão acrescenta **30 itens individuais**, definidos com os acessos em `receitas-grao-mestre-toussaint.json`. Os cartões levam às receitas exatas e cada item retorna ao recipiente correto. Não concluir a escola ou as receitas ao marcar um ponto; o aplicativo não conhece o inventário. Os 12 itens de Kaer Morhen não mudam. [Correspondências, fontes e progresso](receitas-e-descricoes-de-toussaint.md). Os pontos de Tesham Mutna e Hen Gaidth são equipamento coletado, não esses diagramas.
 
 ## Progresso, apresentação e desempenho
 
@@ -123,6 +125,8 @@ Cabeçalhos, capa do jogo à esquerda, arte panorâmica, indicador de progresso 
 - `conteudo/localizacao-mapa-toussaint.json`: nomes selecionados e procedência.
 - `conteudo/cartografia-toussaint.json`: limites, níveis e exceções PNG; somente metadados.
 - `scripts/conteudo-mapa-toussaint.mjs`: categorias, textos, relações e recompensas.
+- `conteudo/receitas-grao-mestre-toussaint.json`: 30 itens, 14 recipientes e acessos compartilhados pelo guia e pelo gerador.
+- `conteudo/orientacoes-toussaint.json`: 26 missões, 15 caças ao tesouro e oito encontros com referências por atividade.
 - `scripts/gerar-mapa-toussaint.mjs`: extração editorial das estruturas publicadas, sem copiar o motor externo.
 - `src/mapa-do-witcher.ts`, `src/cartografia-do-witcher.ts` e `src/interface-do-mapa-witcher.tsx`: registros e contador.
 - `src/capitulos-do-witcher.ts`: complemento do passo 4 e novo passo 7.
@@ -143,9 +147,9 @@ Dados adaptados sob **CC BY-NC-SA 4.0**, com atribuição, uso não comercial e 
 
 A arte pertence à CD PROJEKT RED. A montagem REDkit é de msinger; a extração original credita DesignGears e hhrhhr. Foram consultadas as [diretrizes de fãs](https://www.cdprojektred.com/pt-br/fan-content) e o [EULA do REDkit](https://store.steampowered.com/eula/2684660_eula_1), separadamente da licença comunitária. Não se estabeleceu autorização para redistribuir terreno/ícones no instalador. URLs remotas de revisão fixa preservam o modelo anterior, exigem internet e não equivalem a permissão. Nenhuma imagem foi baixada, espelhada ou incluída nesta etapa. Não prometer mapa offline nem uso comercial autorizado. Preservar créditos e aviso de projeto não oficial no painel recolhido e na licença.
 
-Ficam para depois mapas de interiores/outros mundos, plantas, colmeias e tocos. Subsolo necessário aos pontos confiáveis continua representado na superfície com orientação, sem mapas internos. A cobertura adicional, o checklist individual das 30 receitas, mídia do novo passo e conferência completa no jogo permanecem pendentes. As 19 cartas adicionais e os vínculos de conjuntos já estão incluídos nesta etapa.
+Ficam para depois mapas de interiores/outros mundos, plantas, colmeias e tocos. Subsolo necessário aos pontos confiáveis continua representado na superfície com orientação, sem mapas internos. Cobertura adicional, mídia do passo 7, eventual checklist das 15 tarefas do camerlengo e conferência completa no jogo permanecem pendentes. O checklist das 30 receitas e as descrições adicionais já foram implementados na revisão vinculada acima, sem mudar os 19 adversários ou as marcações anteriores.
 
-**Não foram executados testes, TypeScript, Vite, Cargo, build, aplicativo, jogo ou medição de desempenho.** A execução do gerador foi preparação editorial do JSON, não teste do aplicativo. Não houve instalador, push ou publicação. Após pedido anterior explícito, o último debug recebeu as receitas de Kaer Morhen: Vite 164 módulos/1,83 s, Tauri `dev [unoptimized + debuginfo]`/7,95 s, sem testes. Esse executável não contém Toussaint; não recompilar até novo pedido.
+Na entrega editorial inicial, **não foram executados testes, TypeScript, Vite, Cargo, build, aplicativo, jogo ou medição de desempenho**. O debug de Toussaint foi gerado somente depois do pedido explícito, conforme registrado no início deste documento e em [Verificações](verificacoes-de-versao.md). A revisão atual de receitas e descrições não foi testada ou compilada. Geração editorial não é teste do aplicativo. Sem instalador, push ou publicação; não recompilar até novo pedido.
 
 Roteiro reservado ao usuário após solicitar debug: selecionar Toussaint, conferir terreno/bordas em zoom e tela cheia, alinhamento dos pontos, filtro de infestações e busca com ícones. Conferir contador separado, Todos, Ocultar concluídos, persistência por perfil e progresso das regiões antigas. Abrir Gwent/diagramas/Aerondight/vinhedos nos dois sentidos, conferir os inícios de aviso e confirmar que marcar ponto não marca carta, receita ou conquista. Esse roteiro não autoriza testes pelo próximo chat.
 

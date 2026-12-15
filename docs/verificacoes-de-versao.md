@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Receitas e descrições de Toussaint, sem testes ou compilação · 15 de dezembro de 2026
+
+Coleção manual de 30 receitas em catálogo compartilhado, nos mesmos 14 recipientes, com links individuais mapa/checklist e acesso pela coleção de `baw-limpeza`. Há 49 orientações adicionais por identidade de atividade: 26 missões, 15 caças e oito encontros. Os 433 IDs, coordenadas, exclusões, condições de campanha e contador permanecem. Escola agregada, receita, ponto e conquistas não se marcam automaticamente. Motor/CSS otimizado, cartografia, ícones, capas e persistência intactos. A geração editorial preparou o JSON final; não é teste do aplicativo. [Relações e alcance](receitas-e-descricoes-de-toussaint.md).
+
+**Sem testes, TypeScript, Vite, Cargo, build, aplicativo, jogo ou medição nesta revisão.** Conferências ficam com o usuário. Sem instalador, push ou publicação.
+
+## Debug de Toussaint inicial, sem testes · 15 de dezembro de 2026
+
+Após pedido explícito, Vite preparou **166 módulos em 2,07 s** e Tauri terminou em **`dev [unoptimized + debuginfo]`, 12,82 s**, sem testes, TypeScript, instalador ou abertura do aplicativo. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado já documentado. Inclui os 433 pontos iniciais de Toussaint; ainda não contém o checklist individual de receitas e os textos acrescentados depois. Os registros seguintes são históricos.
+
 ## Toussaint preparada, sem testes ou compilação · 15 de dezembro de 2026
 
 Quinta região, com **433 posições de Blood and Wine**, terreno plano/XYZ de 144 × 144, nativos 2–6 e máximo visual 6. Foram incorporados metadados de 1.735 tiles, incluindo 14 PNGs de borda, sem baixar imagens. O gerador editorial preparou o JSON com 156 rótulos por ID en/br, 12 editoriais e nove entradas excluídas. Há 19 adversários ligados às cópias anteriores de Gwent, 14 pontos das 30 receitas ligados às cinco escolas e relações de Aerondight, vinhedos, Corvo Bianco, missões e contratos. O contador da expansão é separado do jogo base. Motor otimizado, CSS, capas, IDs anteriores e persistência permanecem. [Montagem, fontes, manutenção e limites](mapa-de-toussaint.md).
