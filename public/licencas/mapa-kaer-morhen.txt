@@ -1,0 +1,48 @@
+Kaer Morhen · Casa da Platina
+
+Dados comunitários: Witcher 3 Map, autoria original de untamed0, com BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores.
+Fonte utilizada: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-kaer_morhen.js
+Catálogo de missões: files/scripts/quests.js da mesma revisão.
+Rótulos de referência: files/locales/en/k.js e files/locales/en/general.js da mesma revisão.
+Autoria e condições: https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/README.md
+Original investigado: https://github.com/witcher3map/witcher3map/blob/437241a978a13a1ca9114301d9ef887fadf4f260/assets/scripts/custom/mapdata-kaer_morhen.js
+Consulta: 15 de dezembro de 2026.
+
+Adaptação: seleção de 64 posições, com coordenadas planas preservadas, nomes e descrições em português, identificação de atividades opcionais e vínculos ao guia e checklists. Uma entrada de caverna marcada como inexistente na fonte foi excluída. O prazo de Lambert antes de Bebê feio e a exigência de concluir Bebê feio para iniciar A espada de Berengar não foram aplicados literalmente por contradizerem as referências de campanha; as divergências e o tratamento acompanham o JSON. Não foram incluídos interiores, áreas de monstros, plantas, colmeias ou tocos. Conclusão de ponto, checklist e conquistas são independentes. O aplicativo não detecta visitas, coletas ou vitórias.
+
+Dados comunitários adaptados: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Texto integral: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.pt
+O texto integral em inglês acompanha a aplicação em mapa-pomar-branco.txt, nesta pasta.
+Preservar atribuição e avisos, identificar alterações, não usar comercialmente e compartilhar adaptações sob a mesma licença. A licença do código do aplicativo e a licença do Leaflet continuam separadas. O motor comunitário não foi incorporado.
+
+Nomes oficiais: propriedade da CD PROJEKT RED. Seleção de 24 rótulos por correspondência do mesmo ID en/br entre content/content0/en.w3strings e br.w3strings, build Steam 26940956, na tabela local anteriormente preparada; quatro rótulos editoriais diferenciados. Os títulos dos diagramas são descrições editoriais por peça, escola e grau. Não foram incluídos arquivos de idioma integrais, diálogos ou ferramentas de extração. Nomes e arte do jogo não recebem a licença dos contribuidores comunitários.
+
+Terreno: propriedade da CD PROJEKT RED, montagem de msinger a partir do REDkit.
+https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/kaer_morhen
+Montagem consultada: scripts/gen_all.sh, colunas 6–9 e linhas 6–10 de gameplay/gui_new/maps/kaer_morhen/level4; numeração por scripts/gen_tiles.sh, na mesma revisão. Nenhum script de extração foi executado. CRS.Simple, limites 128 × 160, tiles XYZ com y negativo, níveis nativos 2–5. A árvore consultada tem 424 JPGs e dois PNGs de borda; somente seus metadados foram usados.
+Ícones: propriedade da CD PROJEKT RED, referências ao conjunto original assets/images/icons de witcher3map/witcher3map, revisão 437241a978a13a1ca9114301d9ef887fadf4f260. Extração original creditada a DesignGears e hhrhhr. Categorias reutilizam os ícones existentes; nenhum ícone aproximado foi criado.
+
+Terreno e ícones usam URLs remotas de revisão fixa. Nenhuma imagem foi baixada, copiada, espelhada ou incluída no instalador nesta etapa. O README declara uso da arte sem permissão específica. A disponibilidade no GitHub/REDkit, a atribuição e a licença comunitária não comprovam autorização para redistribuição offline ou uso comercial desses recursos em outro produto. O acesso remoto também não é apresentado como autorização. Essa permissão continua sem comprovação.
+Diretrizes oficiais: https://www.cdprojektred.com/pt-br/fan-content
+Contrato de Usuário: https://regulations.cdprojektred.com/pt-br/user_agreement
+REDkit EULA: https://store.steampowered.com/eula/2684660_eula_1
+Os termos do REDkit tratam de uso pessoal/não comercial e de mods dentro de The Witcher 3, sem uso independente; não foram interpretados como autorização para incluir a arte em um aplicativo separado.
+
+Referências factuais para redação própria, sem importar mapas, coordenadas, roteiros ou imagens desses sites:
+https://guides4gamers.com/witcher-3-wild-hunt/quests/gwent-old-pals/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/the-bastion/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/greenhouse-effect/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/monster-slayer/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/the-witchers-forge/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/scavenger-hunt-wolf-school-gear/
+https://witcher.fandom.com/wiki/Berengar%27s_Blade
+https://www.gamebanshee.com/thewitcher3/walkthrough/berengarsblade.php
+https://witcher.fandom.com/wiki/Trail_of_Echoes
+https://witcher.fandom.com/wiki/Triss%27_earring
+https://witcher.fandom.com/wiki/Keira_Metz
+https://witcher.fandom.com/wiki/The_Battle_of_Kaer_Morhen
+https://witcher.fandom.com/wiki/Place_of_Power
+
+Trabalho de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED.
+The Witcher e suas marcas pertencem aos respectivos titulares.

@@ -1,0 +1,1505 @@
+{
+  "fonte": {
+    "nome": "Witcher 3 Map · Kaer Morhen",
+    "autoria": "untamed0, BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores",
+    "revisao": "76f436674a51e2b5a620d09ec82416b6f3ee7ee9",
+    "endereco": "https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-kaer_morhen.js",
+    "licenca": "CC BY-NC-SA 4.0",
+    "endereco_licenca": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "consulta": "2026-12-15",
+    "alteracoes": "Seleção de posições publicadas, exclusão de entrada inexistente, nomes em português, descrições próprias e vínculos ao guia/checklists. Prazos contraditórios tratados com registro de divergência. Coordenadas planas preservadas, sem imagens, interiores ou alteração do motor otimizado."
+  },
+  "localizacao": {
+    "titular": "CD PROJEKT RED",
+    "arquivos": [
+      "content/content0/en.w3strings",
+      "content/content0/br.w3strings"
+    ],
+    "build_steam": "26940956",
+    "consulta": "2026-12-15",
+    "criterio": "Seleção por correspondência do mesmo ID en/br na tabela local anteriormente preparada; rótulos editoriais diferenciados. Sem arquivos de idioma integrais ou diálogos."
+  },
+  "excluidos": [
+    {
+      "referencia": "entrance[3]",
+      "motivo": "Desativado ou inexistente na fonte"
+    }
+  ],
+  "divergencias": [
+    {
+      "referencia": "gwentquest[0].before",
+      "valor_fonte": "mainquest.baby",
+      "tratamento": "Não aplicado: Kaer Morhen é liberada durante Bebê feio; as referências de Gwent confirmam a partida em Não há lugar como o lar. O cartão prioriza antes da Ilha da Neblina, sem prazo contraditório."
+    },
+    {
+      "referencia": "sidequest.berengar.after",
+      "valor_fonte": "mainquest.baby",
+      "tratamento": "Acesso durante o retorno em Bebê feio, sem exigir sua conclusão. A orientação prioriza Vesemir antes da Ilha da Neblina e a conclusão antes do conselho da batalha."
+    }
+  ],
+  "quantidades": {
+    "alchemy": 1,
+    "armorer": 1,
+    "armorerstable": 1,
+    "boat": 2,
+    "entrance": 12,
+    "event": 1,
+    "grindstone": 3,
+    "guarded": 2,
+    "gwentquest": 1,
+    "pop": 1,
+    "poi": 4,
+    "scavengerhunt": 9,
+    "sidequest": 5,
+    "signpost": 5,
+    "stash": 1,
+    "treasure": 15
+  },
+  "identificador": "kaer-morhen",
+  "titulo": "Kaer Morhen",
+  "camadas": [
+    {
+      "identificador": "servicos",
+      "titulo": "Comércio e serviços"
+    },
+    {
+      "identificador": "barcos",
+      "titulo": "Barcos"
+    },
+    {
+      "identificador": "entradas",
+      "titulo": "Entradas e cavernas"
+    },
+    {
+      "identificador": "eventos",
+      "titulo": "Encontros"
+    },
+    {
+      "identificador": "tesouros",
+      "titulo": "Tesouros"
+    },
+    {
+      "identificador": "gwent",
+      "titulo": "Gwent"
+    },
+    {
+      "identificador": "locais-de-poder",
+      "titulo": "Locais de Poder"
+    },
+    {
+      "identificador": "colecionaveis",
+      "titulo": "Colecionáveis e descobertas"
+    },
+    {
+      "identificador": "missoes",
+      "titulo": "Missões"
+    },
+    {
+      "identificador": "viagem",
+      "titulo": "Viagem rápida"
+    }
+  ],
+  "regioes": [
+    {
+      "identificador": "kaer-morhen",
+      "titulo": "Kaer Morhen",
+      "imagem": "",
+      "largura": 8192,
+      "altura": 10240,
+      "marcadores": [
+        {
+          "identificador": "kaer-morhen-alquimista-1-1",
+          "titulo": "Keira Metz",
+          "texto": "Keira oferece alquimia na preparação de A Batalha de Kaer Morhen se você a enviou para a fortaleza ao concluir sua história em Velen. Esta é uma presença de missão; não conte com ela como comerciante permanente após a batalha nas versões atuais. Serviço durante A Batalha de Kaer Morhen.",
+          "camada": "servicos",
+          "x": 4288,
+          "y": 6107.968,
+          "coordenada_original": [
+            64.563,
+            67
+          ],
+          "referencia_original": "alchemy[0].coords[0]",
+          "tipo_icone": "alchemy",
+          "titulo_original": "Keira Metz",
+          "termos_busca": "Keira Metz",
+          "identificador_texto": 1061782,
+          "guia": {
+            "capitulo": "final-campanha",
+            "passo": 1,
+            "listas": [
+              "aliados-kaer-morhen"
+            ],
+            "itens": [
+              "aliados-passo-2"
+            ]
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-armeiro-1-1",
+          "titulo": "Zoltan Chivay · armeiro amador",
+          "texto": "Se foi convidado em Irmãos de guerra: Novigrad, Zoltan oferece serviços de armeiro durante a preparação da batalha. Use-o para reparos e comércio; seu grau amador não permite fabricar todo equipamento de bruxo. Não é um comerciante permanente da região. Serviço durante A Batalha de Kaer Morhen.",
+          "camada": "servicos",
+          "x": 3916.992,
+          "y": 6222.016,
+          "coordenada_original": [
+            62.781,
+            61.203
+          ],
+          "referencia_original": "armorer[0].coords[0]",
+          "tipo_icone": "armourer",
+          "titulo_original": "",
+          "termos_busca": "",
+          "guia": {
+            "capitulo": "final-campanha",
+            "passo": 1,
+            "listas": [
+              "aliados-kaer-morhen"
+            ],
+            "itens": [
+              "aliados-passo-5"
+            ]
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-bancada-1-1",
+          "titulo": "Bancada de armeiro · 1",
+          "texto": "Interaja com a bancada para receber um bônus temporário na armadura.",
+          "camada": "servicos",
+          "x": 4387.008,
+          "y": 6027.968,
+          "coordenada_original": [
+            65.813,
+            68.547
+          ],
+          "referencia_original": "armorerstable[0].coords[0]",
+          "tipo_icone": "armourerstable",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-barco-1-1",
+          "titulo": "Barco · 1",
+          "texto": "Procure a embarcação junto à margem. Sua disponibilidade depende da campanha e do estado do barco; marcar o ponto não registra uma viagem. A disponibilidade depende do avanço de O teste final.",
+          "camada": "barcos",
+          "x": 4275.008,
+          "y": 2752,
+          "coordenada_original": [
+            117,
+            66.797
+          ],
+          "referencia_original": "boat[0].coords[0]",
+          "tipo_icone": "boat",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-barco-2-1",
+          "titulo": "Barco · 2",
+          "texto": "Procure a embarcação junto à margem. Sua disponibilidade depende da campanha e do estado do barco; marcar o ponto não registra uma viagem.",
+          "camada": "barcos",
+          "x": 4139.968,
+          "y": 4885.056,
+          "coordenada_original": [
+            83.671,
+            64.687
+          ],
+          "referencia_original": "boat[1].coords[0]",
+          "tipo_icone": "boat",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-1-1",
+          "titulo": "Entrada · 1",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 4728,
+          "y": 1544,
+          "coordenada_original": [
+            135.875,
+            73.875
+          ],
+          "referencia_original": "entrance[0].coords[0]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "no_pointy_sticks_cave",
+          "grupo_original": "no_pointy_sticks_cave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-2-1",
+          "titulo": "Entrada · 2",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 4267.008,
+          "y": 2062.0159999999996,
+          "coordenada_original": [
+            127.781,
+            66.672
+          ],
+          "referencia_original": "entrance[1].coords[0]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "speartip_cave",
+          "grupo_original": "speartip_cave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-1",
+          "titulo": "Entrada · 3",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 4486.976,
+          "y": 1758.0159999999996,
+          "coordenada_original": [
+            132.531,
+            70.109
+          ],
+          "referencia_original": "entrance[2].coords[0]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-2",
+          "titulo": "Entrada · 4",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 4590.016,
+          "y": 8009.984,
+          "coordenada_original": [
+            34.844,
+            71.719
+          ],
+          "referencia_original": "entrance[2].coords[1]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-3",
+          "titulo": "Entrada · 5",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 3292.992,
+          "y": 7291.968,
+          "coordenada_original": [
+            46.063,
+            51.453
+          ],
+          "referencia_original": "entrance[2].coords[2]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-4",
+          "titulo": "Entrada · 6",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 4680,
+          "y": 4595.968,
+          "coordenada_original": [
+            88.188,
+            73.125
+          ],
+          "referencia_original": "entrance[2].coords[3]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-5",
+          "titulo": "Entrada · 7",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 2756.032,
+          "y": 5412.992,
+          "coordenada_original": [
+            75.422,
+            43.063
+          ],
+          "referencia_original": "entrance[2].coords[4]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-6",
+          "titulo": "Entrada · 8",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 4313.984,
+          "y": 5702.016,
+          "coordenada_original": [
+            70.906,
+            67.406
+          ],
+          "referencia_original": "entrance[2].coords[5]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-7",
+          "titulo": "Entrada · 9",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 5667.008,
+          "y": 6310.976000000001,
+          "coordenada_original": [
+            61.391,
+            88.547
+          ],
+          "referencia_original": "entrance[2].coords[6]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-8",
+          "titulo": "Entrada · 10",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 3878.016,
+          "y": 7025.984,
+          "coordenada_original": [
+            50.219,
+            60.594
+          ],
+          "referencia_original": "entrance[2].coords[7]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-9",
+          "titulo": "Entrada · 11",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 3822.016,
+          "y": 7123.968,
+          "coordenada_original": [
+            48.688,
+            59.719
+          ],
+          "referencia_original": "entrance[2].coords[8]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-entrada-3-10",
+          "titulo": "Entrada · 12",
+          "texto": "Procure o acesso à caverna ou passagem subterrânea e confira os objetivos ativos no Diário.",
+          "camada": "entradas",
+          "x": 3840,
+          "y": 6603.968,
+          "coordenada_original": [
+            56.813,
+            60
+          ],
+          "referencia_original": "entrance[2].coords[9]",
+          "tipo_icone": "entrance",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-encontro-1-1",
+          "titulo": "Trilha dos ecos",
+          "texto": "Explore a caverna ao norte do Bastião. Derrote os monstros, examine os antigos instrumentos e leia o registro da Prova das Ervas. É uma atividade sem entrada própria no Diário; confira os objetos e a experiência recebida antes de marcá-la.",
+          "camada": "eventos",
+          "x": 2643.968,
+          "y": 5436.032,
+          "coordenada_original": [
+            75.062,
+            41.312
+          ],
+          "referencia_original": "event[0].coords[0]",
+          "tipo_icone": "sidequest",
+          "titulo_original": "Trail of Echoes",
+          "termos_busca": "Trail of Echoes trail",
+          "chave_missao": "event.trail",
+          "guia": {
+            "capitulo": "antes-ilha",
+            "passo": 5,
+            "listas": [
+              "kaer-morhen-atividades"
+            ],
+            "itens": [
+              "kaer-morhen-trilha-ecos"
+            ]
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-pedra-de-amolar-1-1",
+          "titulo": "Pedra de amolar · 1",
+          "texto": "Interaja com a pedra para receber um bônus temporário no dano das armas.",
+          "camada": "servicos",
+          "x": 3924.992,
+          "y": 6124.992,
+          "coordenada_original": [
+            64.297,
+            61.328
+          ],
+          "referencia_original": "grindstone[0].coords[0]",
+          "tipo_icone": "grindstone",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-pedra-de-amolar-1-2",
+          "titulo": "Pedra de amolar · 2",
+          "texto": "Interaja com a pedra para receber um bônus temporário no dano das armas.",
+          "camada": "servicos",
+          "x": 4404.032,
+          "y": 5971.008,
+          "coordenada_original": [
+            66.703,
+            68.813
+          ],
+          "referencia_original": "grindstone[0].coords[1]",
+          "tipo_icone": "grindstone",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-pedra-de-amolar-1-3",
+          "titulo": "Pedra de amolar · 3",
+          "texto": "Interaja com a pedra para receber um bônus temporário no dano das armas.",
+          "camada": "servicos",
+          "x": 3948.032,
+          "y": 6262.016,
+          "coordenada_original": [
+            62.156,
+            61.688
+          ],
+          "referencia_original": "grindstone[0].coords[2]",
+          "tipo_icone": "grindstone",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-guardado-1-1",
+          "titulo": "Tesouro guardado · 1",
+          "texto": "Confira os inimigos, proteja-se e examine o recipiente de saque com os sentidos de bruxo.",
+          "camada": "tesouros",
+          "x": 4793.984,
+          "y": 2603.968,
+          "coordenada_original": [
+            119.313,
+            74.906
+          ],
+          "referencia_original": "guarded[0].coords[0]",
+          "tipo_icone": "guarded",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-guardado-1-2",
+          "titulo": "Tesouro guardado · 2",
+          "texto": "Confira os inimigos, proteja-se e examine o recipiente de saque com os sentidos de bruxo.",
+          "camada": "tesouros",
+          "x": 3385.984,
+          "y": 3672,
+          "coordenada_original": [
+            102.625,
+            52.906
+          ],
+          "referencia_original": "guarded[0].coords[1]",
+          "tipo_icone": "guarded",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-gwent-missao-1-1",
+          "titulo": "Gwent · Lambert",
+          "texto": "Avance Gwent: Velhos Amigos com Zoltan e Roche. Em Kaer Morhen, aproveite a oportunidade de jogar com Lambert, inclusive em Não há lugar como o lar. Salve antes da partida e confira Triss Merigold no baralho. Priorize antes da Ilha da Neblina; o ponto não indica uma presença permanente.",
+          "camada": "gwent",
+          "x": 4433.984,
+          "y": 6129.984,
+          "coordenada_original": [
+            64.219,
+            69.281
+          ],
+          "referencia_original": "gwentquest[0].coords[0]",
+          "tipo_icone": "gwent",
+          "titulo_original": "Lambert",
+          "termos_busca": "Lambert lambert",
+          "identificador_texto": 1061644,
+          "chave_missao": "sidequest.gw_pals",
+          "guia": {
+            "capitulo": "antes-ilha",
+            "passo": 4,
+            "listas": [
+              "gwent-risco",
+              "gwent-regioes"
+            ],
+            "itens": [
+              "gwent-lambert",
+              "gwent-velhos-amigos",
+              "gwent-cartas-neutras-e-especiais-jogo-base-triss-merigold"
+            ]
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-poder-1-1",
+          "titulo": "Local de Poder · Igni",
+          "texto": "Absorva Igni no caminho entre a caverna da montanha e o Círculo dos Elementos, durante a exploração de O teste final com Lambert. A primeira absorção concede um ponto de habilidade; o bônus do sinal é temporário.",
+          "camada": "locais-de-poder",
+          "x": 4345.024,
+          "y": 2190.0159999999996,
+          "coordenada_original": [
+            125.781,
+            67.891
+          ],
+          "referencia_original": "pop[0].coords[0]",
+          "tipo_icone": "pop",
+          "titulo_original": "Igni",
+          "termos_busca": "Igni igniPop",
+          "identificador_texto": 1066291,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-descoberta-1-1",
+          "titulo": "Cão morto",
+          "texto": "Descoberta opcional ligada ao encontro com Yennefer em Não há lugar como o lar, após manter o romance em O último desejo. A presença depende dessas escolhas. Não há colecionável ou requisito da platina neste ponto.",
+          "camada": "colecionaveis",
+          "x": 3480,
+          "y": 7281.984,
+          "coordenada_original": [
+            46.219,
+            54.375
+          ],
+          "referencia_original": "poi[0].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "Dead Dog",
+          "termos_busca": "Dead Dog",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-descoberta-2-1",
+          "titulo": "Brinco da Triss",
+          "texto": "Examine os restos da cama lançada para fora da fortaleza por Yennefer. Recolha o brinco e confira-o no inventário; você pode devolvê-lo a Triss quando o diálogo estiver disponível. É um encontro opcional, sem carta ou conquista associada.",
+          "camada": "colecionaveis",
+          "x": 4270.976,
+          "y": 5958.016,
+          "coordenada_original": [
+            66.906,
+            66.734
+          ],
+          "referencia_original": "poi[1].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "Triss' Earring",
+          "termos_busca": "Triss' Earring",
+          "identificador_texto": 1054896,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-descoberta-3-1",
+          "titulo": "Cemitério de Kaer Morhen",
+          "texto": "Cemitério próximo à fortaleza. Explore as sepulturas como descoberta opcional; visitar o local não conclui missão, coleta ou requisito da platina.",
+          "camada": "colecionaveis",
+          "x": 3329.024,
+          "y": 5190.016,
+          "coordenada_original": [
+            78.906,
+            52.016
+          ],
+          "referencia_original": "poi[2].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "Kaer Morhen Graveyard",
+          "termos_busca": "Kaer Morhen Graveyard",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-descoberta-4-1",
+          "titulo": "Túmulo de Leo",
+          "texto": "Túmulo de Leo, bruxo do primeiro jogo. É uma referência de exploração e memória, sem missão ou colecionável obrigatório.",
+          "camada": "colecionaveis",
+          "x": 3768,
+          "y": 7256,
+          "coordenada_original": [
+            46.625,
+            58.875
+          ],
+          "referencia_original": "poi[3].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "Leo's Grave",
+          "termos_busca": "Leo's Grave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-diagrama-1-1",
+          "titulo": "Diagrama: botas do Lobo · superior",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o diagrama. Confira a receita na fabricação; recolher a receita não fabrica o equipamento.",
+          "camada": "colecionaveis",
+          "x": 5752,
+          "y": 6420.032,
+          "coordenada_original": [
+            59.687,
+            89.875
+          ],
+          "referencia_original": "scavengerhunt[0].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "",
+          "termos_busca": "superiorWolvenBootsDiag",
+          "guia": {
+            "capitulo": "limpeza-base",
+            "passo": 3,
+            "listas": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-diagrama-2-1",
+          "titulo": "Diagrama: manoplas do Lobo · aprimorado",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o diagrama. Confira a receita na fabricação; recolher a receita não fabrica o equipamento.",
+          "camada": "colecionaveis",
+          "x": 4664,
+          "y": 8000,
+          "coordenada_original": [
+            35,
+            72.875
+          ],
+          "referencia_original": "scavengerhunt[1].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "",
+          "termos_busca": "enhancedWolvenGauntletsDiag",
+          "guia": {
+            "capitulo": "limpeza-base",
+            "passo": 3,
+            "listas": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-diagrama-3-1",
+          "titulo": "Diagrama: manoplas do Lobo · superior",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o diagrama. Confira a receita na fabricação; recolher a receita não fabrica o equipamento.",
+          "camada": "colecionaveis",
+          "x": 3253.952,
+          "y": 7292.032,
+          "coordenada_original": [
+            46.062,
+            50.843
+          ],
+          "referencia_original": "scavengerhunt[2].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "",
+          "termos_busca": "superiorWolvenGauntletsDiag",
+          "guia": {
+            "capitulo": "limpeza-base",
+            "passo": 3,
+            "listas": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-diagrama-4-1",
+          "titulo": "Diagrama: espada de prata do Lobo · básico",
+          "texto": "Investigue a Torre de vigia em ruínas e examine o corpo com os sentidos de bruxo. Recolha a receita da espada de prata do Lobo e confira-a na fabricação.",
+          "camada": "colecionaveis",
+          "x": 3859.968,
+          "y": 2750.0159999999996,
+          "coordenada_original": [
+            117.031,
+            60.312
+          ],
+          "referencia_original": "scavengerhunt[3].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "",
+          "termos_busca": "wolvenSilverSwordDiag",
+          "guia": {
+            "capitulo": "limpeza-base",
+            "passo": 3,
+            "listas": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-diagrama-5-1",
+          "titulo": "Diagrama: espada de aço do Lobo · básico",
+          "texto": "Examine o corpo nas ruínas do Bastião e recolha a receita da espada de aço do Lobo. Prepare-se para aparições e confira o diagrama na fabricação.",
+          "camada": "colecionaveis",
+          "x": 2669.952,
+          "y": 6221.0560000000005,
+          "coordenada_original": [
+            62.796,
+            41.718
+          ],
+          "referencia_original": "scavengerhunt[4].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "",
+          "termos_busca": "wolvenSteelSwordDiag",
+          "guia": {
+            "capitulo": "limpeza-base",
+            "passo": 3,
+            "listas": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-diagrama-6-1",
+          "titulo": "Diagrama: espada de aço do Lobo · aprimorado",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o diagrama. Confira a receita na fabricação; recolher a receita não fabrica o equipamento.",
+          "camada": "colecionaveis",
+          "x": 3755.968,
+          "y": 2724.032,
+          "coordenada_original": [
+            117.437,
+            58.687
+          ],
+          "referencia_original": "scavengerhunt[5].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "",
+          "termos_busca": "enhancedWolvenSteelSwordDiag",
+          "guia": {
+            "capitulo": "limpeza-base",
+            "passo": 3,
+            "listas": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-diagrama-7-1",
+          "titulo": "Diagrama: calças do Lobo · aprimorado",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o diagrama. Confira a receita na fabricação; recolher a receita não fabrica o equipamento.",
+          "camada": "colecionaveis",
+          "x": 4477.952,
+          "y": 4490.048,
+          "coordenada_original": [
+            89.843,
+            69.968
+          ],
+          "referencia_original": "scavengerhunt[6].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "",
+          "termos_busca": "enhancedWolvenTrousersDiag",
+          "guia": {
+            "capitulo": "limpeza-base",
+            "passo": 3,
+            "listas": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-diagrama-8-1",
+          "titulo": "Diagrama: calças do Lobo · superior",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o diagrama. Confira a receita na fabricação; recolher a receita não fabrica o equipamento.",
+          "camada": "colecionaveis",
+          "x": 2718.976,
+          "y": 5412.032,
+          "coordenada_original": [
+            75.437,
+            42.484
+          ],
+          "referencia_original": "scavengerhunt[7].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "",
+          "termos_busca": "superiorWolvenTrousersDiag",
+          "guia": {
+            "capitulo": "limpeza-base",
+            "passo": 3,
+            "listas": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-diagrama-9-1",
+          "titulo": "Diagrama: conjunto de armadura do Lobo · básico",
+          "texto": "O ponto indica o corpo na caverna sob a antiga torre de sinalização. Na torre, encontre e encaixe o cristal que falta e energize os cristais com Aard para abrir o portal. Recolha no corpo as quatro receitas: armadura, botas, manoplas e calças do Lobo. Confira todas na fabricação.",
+          "camada": "colecionaveis",
+          "x": 3736,
+          "y": 6590.016,
+          "coordenada_original": [
+            57.031,
+            58.375
+          ],
+          "referencia_original": "scavengerhunt[8].coords[0]",
+          "tipo_icone": "poi",
+          "titulo_original": "",
+          "termos_busca": "wolvenArmorDiags",
+          "guia": {
+            "capitulo": "limpeza-base",
+            "passo": 3,
+            "listas": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-missao-1-1",
+          "titulo": "A espada de Berengar",
+          "texto": "Antes de partir para a Ilha da Neblina, leia as notas no baú junto à muralha oeste do pátio intermediário e fale com Vesemir. Siga o Diário até a caverna, derrote o chort e recolha o diagrama de Tor’haerne. Conclua antes do conselho de A Batalha de Kaer Morhen. Nível sugerido: 27. Priorize antes de A Batalha de Kaer Morhen. Priorize antes de A Ilha da Neblina.",
+          "camada": "missoes",
+          "x": 3828.992,
+          "y": 6134.016,
+          "coordenada_original": [
+            64.156,
+            59.828
+          ],
+          "referencia_original": "sidequest[0].coords[0]",
+          "tipo_icone": "sidequest",
+          "titulo_original": "Berengar's Blade",
+          "termos_busca": "Berengar's Blade berengar",
+          "identificador_texto": 1028037,
+          "chave_missao": "sidequest.berengar",
+          "guia": {
+            "capitulo": "antes-ilha",
+            "passo": 5,
+            "listas": [
+              "kaer-morhen-atividades"
+            ],
+            "itens": [
+              "kaer-morhen-espada-berengar"
+            ]
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-missao-2-1",
+          "titulo": "Efeito estufa",
+          "texto": "Investigue a anomalia no vale a sudeste da fortaleza. Use o Olho de Nehaleni para encontrar a carta e leia as instruções. Ative dois monólitos com Igni e o terceiro com Aard, derrote o chort e retorne depois de pelo menos dois dias para encerrar a missão. Nível sugerido: 27.",
+          "camada": "missoes",
+          "x": 4928,
+          "y": 7699.008,
+          "coordenada_original": [
+            39.703,
+            77
+          ],
+          "referencia_original": "sidequest[1].coords[0]",
+          "tipo_icone": "sidequest",
+          "titulo_original": "Greenhouse Effect",
+          "termos_busca": "Greenhouse Effect greenhouse",
+          "identificador_texto": 1024080,
+          "chave_missao": "sidequest.greenhouse",
+          "guia": {
+            "capitulo": "antes-ilha",
+            "passo": 5,
+            "listas": [
+              "kaer-morhen-atividades"
+            ],
+            "itens": [
+              "kaer-morhen-efeito-estufa"
+            ]
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-missao-3-1",
+          "titulo": "Exterminador de monstros",
+          "texto": "Examine o corpo de afogador perto da Cabana do lago. Siga os outros corpos pela margem com os sentidos de bruxo até a caverna. Derrote o troll, procure a carta no covil e leia-a para concluir a investigação. Nível sugerido: 26.",
+          "camada": "missoes",
+          "x": 4233.984,
+          "y": 4960,
+          "coordenada_original": [
+            82.5,
+            66.156
+          ],
+          "referencia_original": "sidequest[2].coords[0]",
+          "tipo_icone": "sidequest",
+          "titulo_original": "Monster Slayer",
+          "termos_busca": "Monster Slayer slayer",
+          "identificador_texto": 1026248,
+          "chave_missao": "sidequest.slayer",
+          "guia": {
+            "capitulo": "antes-ilha",
+            "passo": 5,
+            "listas": [
+              "kaer-morhen-atividades"
+            ],
+            "itens": [
+              "kaer-morhen-exterminador"
+            ]
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-missao-4-1",
+          "titulo": "Bastião",
+          "texto": "Leve a lâmpada mágica recebida de Keira. Nas ruínas do Bastião, elimine as aparições e use a lâmpada nos vestígios do treinamento. Procure os restos no alto da torre, examine-os com a lâmpada e siga o Diário para dar-lhes sepultura. Nível sugerido: 23. Requer Lâmpada mágica.",
+          "camada": "missoes",
+          "x": 2721.984,
+          "y": 6224,
+          "coordenada_original": [
+            62.75,
+            42.531
+          ],
+          "referencia_original": "sidequest[3].coords[0]",
+          "tipo_icone": "sidequest",
+          "titulo_original": "The Bastion",
+          "termos_busca": "The Bastion bastion",
+          "identificador_texto": 1029387,
+          "chave_missao": "sidequest.bastion",
+          "guia": {
+            "capitulo": "antes-ilha",
+            "passo": 5,
+            "listas": [
+              "kaer-morhen-atividades"
+            ],
+            "itens": [
+              "kaer-morhen-bastiao"
+            ]
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-missao-5-1",
+          "titulo": "A forja do bruxo",
+          "texto": "Leia o livro Monstrum, volume 2, na base da torre onde Yennefer se hospeda. Leve-o à Mina de ferro e use-o no pedestal após vencer o elemental. Investigue a câmara, enfrente o ifrit e use o Olho de Nehaleni na ilusão para alcançar os baús. Nível sugerido: 30. Requer Vagando na escuridão.",
+          "camada": "missoes",
+          "x": 4336,
+          "y": 6078.016,
+          "coordenada_original": [
+            65.031,
+            67.75
+          ],
+          "referencia_original": "sidequest[4].coords[0]",
+          "tipo_icone": "sidequest",
+          "titulo_original": "The Witcher's Forge",
+          "termos_busca": "The Witcher's Forge forge",
+          "identificador_texto": 1031235,
+          "chave_missao": "sidequest.forge",
+          "guia": {
+            "capitulo": "antes-ilha",
+            "passo": 5,
+            "listas": [
+              "kaer-morhen-atividades"
+            ],
+            "itens": [
+              "kaer-morhen-forja"
+            ]
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-placa-1-1",
+          "titulo": "Cabana do lago",
+          "texto": "Aproxime-se para descobrir a placa. Use uma placa já conhecida para viajar a outra.",
+          "camada": "viagem",
+          "x": 4201.984,
+          "y": 4985.024,
+          "coordenada_original": [
+            82.109,
+            65.656
+          ],
+          "referencia_original": "signpost[0].coords[0]",
+          "tipo_icone": "signpost",
+          "titulo_original": "Lakeside Hut",
+          "termos_busca": "Lakeside Hut k:lakesideHut",
+          "identificador_texto": 1082185,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-placa-2-1",
+          "titulo": "Mina de ferro",
+          "texto": "Aproxime-se para descobrir a placa. Use uma placa já conhecida para viajar a outra.",
+          "camada": "viagem",
+          "x": 3555.008,
+          "y": 7172.992,
+          "coordenada_original": [
+            47.922,
+            55.547
+          ],
+          "referencia_original": "signpost[1].coords[0]",
+          "tipo_icone": "signpost",
+          "titulo_original": "Iron Mine",
+          "termos_busca": "Iron Mine k:ironMine",
+          "identificador_texto": 1082201,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-placa-3-1",
+          "titulo": "Kaer Morhen",
+          "texto": "Descubra a placa da fortaleza ao chegar a Kaer Morhen durante Bebê feio. O mapa representa a região explorável da campanha; o tutorial inicial não libera a viagem por todo o vale.",
+          "camada": "viagem",
+          "x": 3758.976,
+          "y": 6324.992,
+          "coordenada_original": [
+            61.172,
+            58.734
+          ],
+          "referencia_original": "signpost[2].coords[0]",
+          "tipo_icone": "signpost",
+          "titulo_original": "Kaer Morhen",
+          "termos_busca": "Kaer Morhen k:kaerMorhen",
+          "identificador_texto": 1082176,
+          "guia": {
+            "capitulo": "antes-ilha",
+            "passo": 5,
+            "listas": [
+              "kaer-morhen-atividades"
+            ],
+            "itens": []
+          },
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-placa-4-1",
+          "titulo": "Bastião",
+          "texto": "Aproxime-se para descobrir a placa. Use uma placa já conhecida para viajar a outra.",
+          "camada": "viagem",
+          "x": 2798.016,
+          "y": 6238.016,
+          "coordenada_original": [
+            62.531,
+            43.719
+          ],
+          "referencia_original": "signpost[3].coords[0]",
+          "tipo_icone": "signpost",
+          "titulo_original": "Bastion",
+          "termos_busca": "Bastion k:bastion",
+          "identificador_texto": 1082181,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-placa-5-1",
+          "titulo": "Torre de vigia em ruínas",
+          "texto": "Aproxime-se para descobrir a placa. Use uma placa já conhecida para viajar a outra.",
+          "camada": "viagem",
+          "x": 3764.032,
+          "y": 2776,
+          "coordenada_original": [
+            116.625,
+            58.813
+          ],
+          "referencia_original": "signpost[4].coords[0]",
+          "tipo_icone": "signpost",
+          "titulo_original": "Ruined Watchtower",
+          "termos_busca": "Ruined Watchtower k:ruinedWatchtower",
+          "identificador_texto": 1082183,
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-bau-pessoal-1-1",
+          "titulo": "Baú pessoal · Kaer Morhen · 1",
+          "texto": "Use o baú na fortaleza para guardar equipamentos. É armazenamento pessoal, sem saque ou missão a concluir; a marcação registra apenas que você encontrou o serviço.",
+          "camada": "servicos",
+          "x": 4320,
+          "y": 6107.52,
+          "coordenada_original": [
+            64.57,
+            67.5
+          ],
+          "referencia_original": "stash[0].coords[0]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-1-1",
+          "titulo": "Recipiente de saque · 1",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica.",
+          "camada": "tesouros",
+          "x": 3900.032,
+          "y": 3355.968,
+          "coordenada_original": [
+            107.563,
+            60.938
+          ],
+          "referencia_original": "treasure[0].coords[0]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-1-2",
+          "titulo": "Recipiente de saque · 2",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica.",
+          "camada": "tesouros",
+          "x": 3508.032,
+          "y": 3984,
+          "coordenada_original": [
+            97.75,
+            54.813
+          ],
+          "referencia_original": "treasure[0].coords[1]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-1-3",
+          "titulo": "Recipiente de saque · 3",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica.",
+          "camada": "tesouros",
+          "x": 4320,
+          "y": 5936,
+          "coordenada_original": [
+            67.25,
+            67.5
+          ],
+          "referencia_original": "treasure[0].coords[2]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-1-4",
+          "titulo": "Recipiente de saque · 4",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica.",
+          "camada": "tesouros",
+          "x": 2744,
+          "y": 6331.968,
+          "coordenada_original": [
+            61.063,
+            42.875
+          ],
+          "referencia_original": "treasure[0].coords[3]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-1-5",
+          "titulo": "Recipiente de saque · 5",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica.",
+          "camada": "tesouros",
+          "x": 3584,
+          "y": 5587.968,
+          "coordenada_original": [
+            72.688,
+            56
+          ],
+          "referencia_original": "treasure[0].coords[4]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-1-6",
+          "titulo": "Recipiente de saque · 6",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica.",
+          "camada": "tesouros",
+          "x": 4121.984,
+          "y": 7211.968,
+          "coordenada_original": [
+            47.313,
+            64.406
+          ],
+          "referencia_original": "treasure[0].coords[5]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-1-7",
+          "titulo": "Recipiente de saque · 7",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica.",
+          "camada": "tesouros",
+          "x": 4737.984,
+          "y": 1595.9680000000008,
+          "coordenada_original": [
+            135.063,
+            74.031
+          ],
+          "referencia_original": "treasure[0].coords[6]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-2-1",
+          "titulo": "Recipiente de saque · 8",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica. Ponto subterrâneo; procure a entrada da caverna, não o terreno acima.",
+          "camada": "tesouros",
+          "x": 4784,
+          "y": 1505.9840000000004,
+          "coordenada_original": [
+            136.469,
+            74.75
+          ],
+          "referencia_original": "treasure[1].coords[0]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "no_pointy_sticks_cave",
+          "entradas_originais": "no_pointy_sticks_cave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-3-1",
+          "titulo": "Recipiente de saque · 9",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica. Ponto subterrâneo; procure a entrada da caverna, não o terreno acima.",
+          "camada": "tesouros",
+          "x": 4388.032,
+          "y": 2395.008,
+          "coordenada_original": [
+            122.578,
+            68.563
+          ],
+          "referencia_original": "treasure[2].coords[0]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "speartip_cave",
+          "entradas_originais": "speartip_cave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-3-2",
+          "titulo": "Recipiente de saque · 10",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica. Ponto subterrâneo; procure a entrada da caverna, não o terreno acima.",
+          "camada": "tesouros",
+          "x": 4230.976,
+          "y": 2483.008,
+          "coordenada_original": [
+            121.203,
+            66.109
+          ],
+          "referencia_original": "treasure[2].coords[1]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "speartip_cave",
+          "entradas_originais": "speartip_cave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-3-3",
+          "titulo": "Recipiente de saque · 11",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica. Ponto subterrâneo; procure a entrada da caverna, não o terreno acima.",
+          "camada": "tesouros",
+          "x": 4353.984,
+          "y": 2337.9840000000004,
+          "coordenada_original": [
+            123.469,
+            68.031
+          ],
+          "referencia_original": "treasure[2].coords[2]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "speartip_cave",
+          "entradas_originais": "speartip_cave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-3-4",
+          "titulo": "Recipiente de saque · 12",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica. Ponto subterrâneo; procure a entrada da caverna, não o terreno acima.",
+          "camada": "tesouros",
+          "x": 4102.976,
+          "y": 2131.008,
+          "coordenada_original": [
+            126.703,
+            64.109
+          ],
+          "referencia_original": "treasure[2].coords[3]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "speartip_cave",
+          "entradas_originais": "speartip_cave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-3-5",
+          "titulo": "Recipiente de saque · 13",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica. Ponto subterrâneo; procure a entrada da caverna, não o terreno acima.",
+          "camada": "tesouros",
+          "x": 4097.984,
+          "y": 2022.9760000000006,
+          "coordenada_original": [
+            128.391,
+            64.031
+          ],
+          "referencia_original": "treasure[2].coords[4]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "speartip_cave",
+          "entradas_originais": "speartip_cave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-3-6",
+          "titulo": "Recipiente de saque · 14",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica. Ponto subterrâneo; procure a entrada da caverna, não o terreno acima.",
+          "camada": "tesouros",
+          "x": 4225.024,
+          "y": 1977.0239999999994,
+          "coordenada_original": [
+            129.109,
+            66.016
+          ],
+          "referencia_original": "treasure[2].coords[5]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "speartip_cave",
+          "entradas_originais": "speartip_cave",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "kaer-morhen-recipiente-4-1",
+          "titulo": "Recipiente de saque · 15",
+          "texto": "Examine o recipiente com os sentidos de bruxo e recolha o saque. Este ponto não confirma automaticamente uma missão ou receita específica. Ponto submerso; observe o fôlego durante o mergulho.",
+          "camada": "tesouros",
+          "x": 3648,
+          "y": 7219.968,
+          "coordenada_original": [
+            47.188,
+            57
+          ],
+          "referencia_original": "treasure[3].coords[0]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        }
+      ]
+    }
+  ]
+}

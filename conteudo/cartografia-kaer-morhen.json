@@ -1,0 +1,13 @@
+{
+  "fonte": {
+    "endereco": "https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/kaer_morhen",
+    "revisao": "76f436674a51e2b5a620d09ec82416b6f3ee7ee9",
+    "titular": "CD PROJEKT RED",
+    "montagem": "Montagem publicada por msinger a partir das colunas 6–9 e linhas 6–10 de gameplay/gui_new/maps/kaer_morhen/level4 do REDkit. Referências remotas, sem extração, cópia de imagens ou autorização de redistribuição estabelecida."
+  },
+  "limites": { "sul": 0, "oeste": 0, "norte": 160, "leste": 128 },
+  "zoom_nativo_minimo": 2,
+  "zoom_nativo_maximo": 5,
+  "quantidade_de_tiles": 426,
+  "arquivos_png": ["2/0/-3", "2/1/-3"]
+}

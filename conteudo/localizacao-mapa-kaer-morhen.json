@@ -1,0 +1,154 @@
+{
+  "fonte": {
+    "titular": "CD PROJEKT RED",
+    "arquivos": [
+      "content/content0/en.w3strings",
+      "content/content0/br.w3strings"
+    ],
+    "build_steam": "26940956",
+    "consulta": "2026-12-15",
+    "criterio": "Seleção por correspondência do mesmo ID en/br na tabela local anteriormente preparada; rótulos editoriais diferenciados. Sem arquivos de idioma integrais ou diálogos."
+  },
+  "textos": {
+    "mainquest.place.label": {
+      "texto": "Não há lugar como o lar",
+      "original": "No Place Like Home",
+      "identificador_texto": 1189396
+    },
+    "mainquest.mists.label": {
+      "texto": "A Ilha da Neblina",
+      "original": "The Isle of Mists",
+      "identificador_texto": 1086365
+    },
+    "k:alchemy.keira.label": {
+      "texto": "Keira Metz",
+      "original": "Keira Metz",
+      "identificador_texto": 1061782
+    },
+    "mainquest.battle.label": {
+      "texto": "A Batalha de Kaer Morhen",
+      "original": "The Battle of Kaer Morhen",
+      "identificador_texto": 314235
+    },
+    "craftlevel.amateur": {
+      "texto": "Amador",
+      "original": "Amateur",
+      "identificador_texto": 1086233
+    },
+    "k:armorer.zoltan.label": {
+      "texto": "Zoltan Chivay",
+      "original": "Zoltan Chivay",
+      "identificador_texto": 1061636
+    },
+    "mainquest.trial.label": {
+      "texto": "O teste final",
+      "original": "The Final Trial",
+      "identificador_texto": 1050684
+    },
+    "event.trail.label": {
+      "texto": "Trilha dos ecos",
+      "original": "Trail of Echoes",
+      "editorial": true
+    },
+    "gwentquest.lambert.label": {
+      "texto": "Lambert",
+      "original": "Lambert",
+      "identificador_texto": 1061644
+    },
+    "sidequest.gw_pals.label": {
+      "texto": "Gwent: Velhos Amigos",
+      "original": "Gwent: Old Pals",
+      "identificador_texto": 1076783
+    },
+    "mainquest.baby.label": {
+      "texto": "Bebê feio",
+      "original": "Ugly Baby",
+      "identificador_texto": 1050687
+    },
+    "pop.igni.label": {
+      "texto": "Igni",
+      "original": "Igni",
+      "identificador_texto": 1066291
+    },
+    "k:poi.deadDog.label": {
+      "texto": "Cão morto",
+      "original": "Dead Dog",
+      "editorial": true
+    },
+    "k:poi.earring.label": {
+      "texto": "Brinco da Triss",
+      "original": "Triss' Earring",
+      "identificador_texto": 1054896
+    },
+    "k:poi.graveyard.label": {
+      "texto": "Cemitério de Kaer Morhen",
+      "original": "Kaer Morhen Graveyard",
+      "editorial": true
+    },
+    "k:poi.leoGrave.label": {
+      "texto": "Túmulo de Leo",
+      "original": "Leo's Grave",
+      "editorial": true
+    },
+    "sidequest.berengar.label": {
+      "texto": "A espada de Berengar",
+      "original": "Berengar's Blade",
+      "identificador_texto": 1028037
+    },
+    "sidequest.greenhouse.label": {
+      "texto": "Efeito estufa",
+      "original": "Greenhouse Effect",
+      "identificador_texto": 1024080
+    },
+    "sidequest.slayer.label": {
+      "texto": "Exterminador de monstros",
+      "original": "Monster Slayer",
+      "identificador_texto": 1026248
+    },
+    "sidequest.bastion.label": {
+      "texto": "Bastião",
+      "original": "The Bastion",
+      "identificador_texto": 1029387
+    },
+    "sidequest.magiclamp.label": {
+      "texto": "Lâmpada mágica",
+      "original": "Magic Lamp",
+      "identificador_texto": 1034372
+    },
+    "sidequest.forge.label": {
+      "texto": "A forja do bruxo",
+      "original": "The Witcher's Forge",
+      "identificador_texto": 1031235
+    },
+    "mainquest.wandering.label": {
+      "texto": "Vagando na escuridão",
+      "original": "Wandering in the Dark",
+      "identificador_texto": 335171
+    },
+    "k:signpost.lakesideHut.label": {
+      "texto": "Cabana do lago",
+      "original": "Lakeside Hut",
+      "identificador_texto": 1082185
+    },
+    "k:signpost.ironMine.label": {
+      "texto": "Mina de ferro",
+      "original": "Iron Mine",
+      "identificador_texto": 1082201
+    },
+    "k:signpost.kaerMorhen.label": {
+      "texto": "Kaer Morhen",
+      "original": "Kaer Morhen",
+      "identificador_texto": 1082176
+    },
+    "k:signpost.bastion.label": {
+      "texto": "Bastião",
+      "original": "Bastion",
+      "identificador_texto": 1082181
+    },
+    "k:signpost.ruinedWatchtower.label": {
+      "texto": "Torre de vigia em ruínas",
+      "original": "Ruined Watchtower",
+      "identificador_texto": 1082183
+    }
+  }
+}
