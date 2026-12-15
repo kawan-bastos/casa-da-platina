@@ -1,6 +1,7 @@
 // Textos editoriais; posições e condições vêm da revisão comunitária declarada no gerador.
 import { categoriasDeVelen } from './textos-velen-novigrad.mjs';
 import cartas from '../conteudo/cartas-de-gwent.json' with { type: 'json' };
+import { cartasDosTaverneirosDeSkellige, descricoesDosContratosDeSkellige, descricoesDasMissoesDeSkellige } from './descricoes-mapa-skellige.mjs';
 
 export const categoriasDeSkellige = {
   ...Object.fromEntries(Object.entries(categoriasDeVelen).filter(([tipo]) => !['armourer', 'armourerstable', 'brothel'].includes(tipo))),
@@ -14,10 +15,11 @@ export const categoriasDeSkellige = {
   sidequest: ['missoes', 'Missões', 'missao', 'Missão secundária', 'Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado.'],
   treasure: ['tesouros', 'Tesouros', 'recipiente', 'Recipiente de saque', 'Examine o recipiente com os sentidos de bruxo e recolha o saque. Este marcador representa um recipiente ou conjunto local, sem concluir automaticamente uma missão.'],
   treasurehunt: ['tesouros', 'Tesouros', 'caca-ao-tesouro', 'Caça ao tesouro', 'Examine o contato, documento ou objeto que inicia a caça. Leia a pista e siga o Diário até o tesouro; este ponto pode indicar o início da busca, não o baú final.'],
+  stash: ['servicos', 'Comércio e serviços', 'bau-pessoal', 'Baú pessoal · Porto de Kaer Trolde', 'Use o baú no quarto de Yennefer na Taverna Novo Porto para guardar equipamentos. É armazenamento pessoal, sem saque ou missão a concluir; a marcação deste ponto registra apenas que você o encontrou.'],
 };
 
 export const tiposDeSkellige = Object.keys(categoriasDeSkellige);
-export const iconesDeSkellige = { armorer: 'armourer', armorerstable: 'armourerstable', event: 'sidequest', gwentquest: 'gwent', scavengerhunt: 'poi', treasure: 'hidden', treasurehunt: 'hidden' };
+export const iconesDeSkellige = { armorer: 'armourer', armorerstable: 'armourerstable', event: 'sidequest', gwentquest: 'gwent', scavengerhunt: 'poi', treasure: 'hidden', treasurehunt: 'hidden', stash: 'hidden' };
 const normalizar = (texto) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/u, '');
 function itemDaCarta(chave) {
   const carta = cartas.find(([original]) => original === chave);
@@ -29,14 +31,15 @@ const recompensas = {
   sjusta: ['Yaevinn', 'Yaevinn'], lugos: ['Vampire: Katakan', 'Vampiro: Katakan'],
 };
 const itensDosContratos = { dragon: 'contrato-dragon', groom: 'contrato-groom', missing: 'contrato-missing-son',
-  muire: 'contrato-muire', eldberg: 'contrato-eldberg', beast: 'contrato-strange-beast' };
+  muire: 'contrato-muire', eldberg: 'contrato-eldberg', beast: 'contrato-strange-beast',
+  miners: 'contrato-missing-miners', wanted: 'contrato-most-wanted', heart: 'contrato-woodland-spirit' };
 const itensDasCorridas = { ps_fayrlund: 'corrida-fayrlund', ps_fyresdal: 'corrida-fyresdal', ps_trolde: 'corrida-kaer-trolde', ps_goddess: 'corrida-deusa' };
 const escolas = { feline: 'Gato', griffin: 'Grifo', ursine: 'Urso', wolven: 'Lobo' };
 const graus = { '#': '', basic: 'básico', enhanced: 'aprimorado', superior: 'superior', mastercrafted: 'obra-prima' };
 const pecas = { armor: 'armadura', boots: 'botas', gauntlets: 'manoplas', trousers: 'calças', steelSword: 'espada de aço', silverSword: 'espada de prata', crossbow: 'besta' };
 const passo = (numero, listas = [], itens = []) => ({ capitulo: 'skellige', passo: numero, listas, itens });
 
-export function conteudoDeSkellige(tipo, entrada, nome) {
+export function conteudoDeSkellige(tipo, entrada, nome, posicao = 0) {
   const categoria = categoriasDeSkellige[tipo];
   let titulo = categoria[3], texto = categoria[4], guia;
   if (['contract', 'sidequest', 'event', 'treasurehunt'].includes(tipo)) titulo = nome(`${tipo}.${entrada.name}.label`);
@@ -69,18 +72,21 @@ export function conteudoDeSkellige(tipo, entrada, nome) {
   }
   if (tipo === 'gwent') guia = passo(3, ['gwent-regioes']);
   if (tipo === 'innkeep' && entrada.sells?.includes('gwent')) {
-    texto = 'Confira as cartas à venda antes de continuar a viagem. Compre as que faltam e compare as cópias no checklist; jogar Gwent com o taverneiro é um ponto separado.';
-    guia = passo(3, ['gwent-regioes']);
+    const chaves = cartasDosTaverneirosDeSkellige[entrada.id] ?? [];
+    const nomes = chaves.map((chave) => cartas.find(([original]) => original === chave)?.[1]);
+    texto = `Confira no estoque: ${nomes.join(', ')}. Compre as cópias que faltam e compare o baralho com os itens vinculados. A partida de Gwent é um ponto separado.`;
+    guia = passo(3, ['gwent-regioes'], chaves.map(itemDaCarta));
   }
   if (tipo === 'alchemy' && entrada.extraLabel === 's:alchemy.gremist.label') {
     texto = 'Procure Gremist em Gedyneith. Seus serviços e a partida de Gwent dependem de concluir Estágio em Alquimia Avançada.';
     guia = passo(3, ['gwent-regioes']);
   }
   if (tipo === 'contract') {
+    texto = descricoesDosContratosDeSkellige[entrada.name] ?? texto;
     guia = { capitulo: 'limpeza-base', passo: 2, listas: ['contratos-base'], itens: itensDosContratos[entrada.name] ? [itensDosContratos[entrada.name]] : [] };
     if (entrada.name === 'heart') {
       texto = 'Investigue No coração da floresta em Fayrlund. Salve antes de escolher entre Sven e Harald. Para Espírito do bosque, siga a rota de Sven e derrote o leshen; consulte o guia antes da decisão.';
-      guia = passo(4);
+      guia = passo(4, ['contratos-base'], [itensDosContratos.heart]);
     }
   }
   if (tipo === 'monsternest') guia = passo(5);
@@ -107,7 +113,21 @@ export function conteudoDeSkellige(tipo, entrada, nome) {
     if (['ff_skellige', 'ff_champion'].includes(entrada.name)) {
       texto = entrada.name === 'ff_champion' ? 'Conclua as cadeias de lutas de Velen, Novigrad e Skellige. Em Hov, resolva Mestre da Arena e siga o Diário para desafiar o campeão dos campeões.' : 'Procure o organizador e vença os adversários indicados no Diário para liberar o combate com Olaf. Este ponto é uma referência de início, não identifica uma luta numerada do checklist.';
       guia = passo(5, ['lutas-base'], entrada.name === 'ff_champion' ? ['luta-campeao-campeoes'] : []);
+      if (entrada.name === 'ff_skellige') {
+        if (posicao === 0) texto = 'Leia o aviso no Porto de Kaer Trolde para iniciar a cadeia. Vença Valgard, Einar e Grim em qualquer ordem; depois, o Diário indica a arena de Olaf perto do Porto Urialla. Este ponto é o quadro, não uma luta individual.';
+        if (posicao === 1) {
+          titulo = 'Punhos da Fúria · Valgard';
+          texto = 'Procure Valgard diante da Taverna Novo Porto, no Porto de Kaer Trolde. Salve antes de apostar. Se aceitar perder uma rodada a pedido dele, desafie-o novamente e vença para avançar na cadeia.';
+          guia = passo(5, ['lutas-base'], ['luta-skellige-1']);
+        }
+        if (posicao === 2) {
+          titulo = 'Punhos da Fúria · Grim';
+          texto = 'Procure Grim a oeste de Arinbjorn. Converse com o organizador, salve antes da aposta e vença o combate. As três lutas iniciais podem ser feitas em qualquer ordem; a final contra Olaf só abre depois delas.';
+          guia = passo(5, ['lutas-base'], ['luta-skellige-3']);
+        }
+      }
     }
+    texto = descricoesDasMissoesDeSkellige[entrada.name] ?? texto;
   }
   if (tipo === 'pop' && entrada.id === 'quenPopTrolde') {
     texto = 'Local de Poder na passagem secreta de Kaer Trolde, acessível ao investigar com Cerys em A aposta do Rei. Absorva Quen durante o percurso; a outra rota não abre essa passagem.';

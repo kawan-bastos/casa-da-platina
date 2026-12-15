@@ -10,6 +10,11 @@
     "criterio": "Seleção de nomes por correspondência do mesmo ID en/br na tabela local já preparada; rótulos editoriais separados. Sem arquivos integrais ou diálogos."
   },
   "textos": {
+    "mainquest.passenger.label": {
+      "texto": "Um passageiro misterioso",
+      "original": "A Mysterious Passenger",
+      "identificador_texto": 1054662
+    },
     "sidequest.nithing.label": {
       "texto": "A Execração",
       "original": "The Nithing",

@@ -970,12 +970,15 @@
         {"identificador": "contrato-apiarian","texto": "Contrato: O Fantasma Apiário · Novigrad","spoiler": null},
         {"identificador": "contrato-oxenfurt-forest","texto": "Contrato: A Criatura da Floresta de Oxenfurt · Novigrad","spoiler": null},
         {"identificador": "contrato-white-lady","texto": "Contrato: A Dama Branca · Novigrad","spoiler": null},
-        {"identificador": "contrato-dragon","texto": "Dragon · Skellige","spoiler": null},
-        {"identificador": "contrato-groom","texto": "Here Comes the Groom · Skellige","spoiler": null},
-        {"identificador": "contrato-missing-son","texto": "Missing Son · Skellige","spoiler": null},
-        {"identificador": "contrato-muire","texto": "Muire D'yaeblen · Skellige","spoiler": null},
-        {"identificador": "contrato-eldberg","texto": "The Phantom of Eldberg · Skellige","spoiler": null},
-        {"identificador": "contrato-strange-beast","texto": "Strange Beast · Skellige","spoiler": null}
+        {"identificador": "contrato-dragon","texto": "Contrato: Dragão · Fyresdal, Skellige","spoiler": null},
+        {"identificador": "contrato-groom","texto": "Contrato: Lá Vem o Noivo · Svorlag, Skellige","spoiler": null},
+        {"identificador": "contrato-missing-son","texto": "Contrato: Filho Desaparecido · Rannvaig, Skellige","spoiler": null},
+        {"identificador": "contrato-muire","texto": "Contrato: Muire D'yaeblen · Porto de Kaer Trolde, Skellige","spoiler": null},
+        {"identificador": "contrato-eldberg","texto": "Contrato: O Fantasma de Eldberg · Arinbjorn, Skellige","spoiler": null},
+        {"identificador": "contrato-strange-beast","texto": "Contrato: Fera Estranha · Larvik, Skellige","spoiler": null},
+        {"identificador": "contrato-woodland-spirit","texto": "No coração da floresta · Fayrlund, Skellige. Para Espírito do bosque, salve antes da escolha e siga Sven.","spoiler": null},
+        {"identificador": "contrato-missing-miners","texto": "Contrato: Mineradores Desaparecidos · Blandare, Skellige. Conteúdo gratuito adicional.","spoiler": null},
+        {"identificador": "contrato-most-wanted","texto": "Contrato: Mais Procurado de Skellige · Fyresdal. Conteúdo gratuito adicional.","spoiler": null}
       ]
     },
     {
@@ -1009,10 +1012,10 @@
         {"identificador": "luta-novigrad-2","texto": "Novigrad: segunda luta regional.","spoiler": null},
         {"identificador": "luta-novigrad-3","texto": "Novigrad: terceira luta regional.","spoiler": null},
         {"identificador": "luta-novigrad-campeao","texto": "Vencer o campeão de Novigrad.","spoiler": null},
-        {"identificador": "luta-skellige-1","texto": "Skellige: primeira luta regional.","spoiler": null},
-        {"identificador": "luta-skellige-2","texto": "Skellige: segunda luta regional.","spoiler": null},
-        {"identificador": "luta-skellige-3","texto": "Skellige: terceira luta regional.","spoiler": null},
-        {"identificador": "luta-olaf","texto": "Derrotar Olaf.","spoiler": null},
+        {"identificador": "luta-skellige-1","texto": "Valgard · Porto de Kaer Trolde, diante da Taverna Novo Porto. Uma das três lutas iniciais, em qualquer ordem.","spoiler": null},
+        {"identificador": "luta-skellige-2","texto": "Einar · Harviken, na ilha de Faroe. Uma das três lutas iniciais, em qualquer ordem.","spoiler": null},
+        {"identificador": "luta-skellige-3","texto": "Grim · A oeste de Arinbjorn. Uma das três lutas iniciais, em qualquer ordem.","spoiler": null},
+        {"identificador": "luta-olaf","texto": "Olaf · Arena a nordeste do Porto Urialla, em An Skellig. Vença Valgard, Einar e Grim para liberar a final.","spoiler": null},
         {"identificador": "luta-campeao-campeoes","texto": "Vencer o campeão dos campeões.","spoiler": null},
         {"identificador": "luta-sem-dano","texto": "Confirmar Na raça.","spoiler": null}
       ]

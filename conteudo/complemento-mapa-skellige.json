@@ -1,0 +1,88 @@
+{
+  "fonte": {
+    "nome": "Witcher 3 Map · complemento de Skellige",
+    "autoria": "untamed0, BaHTsIzBEdEvi (root-BB), mcarver, Gerignak e colaboradores",
+    "revisao": "b023eb7e882915308dfd4e20cb75249005902d5a",
+    "endereco": "https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js",
+    "licenca": "CC BY-NC-SA 4.0",
+    "consulta": "2026-12-15",
+    "transformacao": "https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/scripts/coord_transform/convert_coord_skel.py",
+    "alteracoes": "Seleção de Um passageiro misterioso e dos dois reencontros de Digno de confiança; conversão Mercator para o plano pelo procedimento publicado, coordenada da fonte preservada, textos próprios e IDs independentes. Sem dados de mods ou imagens."
+  },
+  "marcadores": [
+    {
+      "identificador": "skellige-missao-passageiro-misterioso",
+      "titulo": "Um passageiro misterioso",
+      "texto": "Quando esta pista aparecer no Diário, procure Donar em Larvik e pergunte sobre o passageiro da embarcação de Ciri. A atividade depende da ordem da campanha; se Geralt já conhece o destino da criatura, ela pode não ser oferecida.",
+      "guia": {
+        "capitulo": "skellige",
+        "passo": 1,
+        "listas": []
+      },
+      "camada": "missoes",
+      "x": 14333.952,
+      "y": 8022.976000000001,
+      "coordenada_original": [
+        130.641,
+        223.968
+      ],
+      "coordenada_fonte": [
+        -28.439,
+        101.557
+      ],
+      "referencia_original": "sidequests[3].coords[0]",
+      "origem_complementar": "https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js",
+      "tipo_icone": "sidequest",
+      "termos_busca": "A Mysterious Passenger Donar Larvik",
+      "conquistas": [],
+      "itens": [],
+      "spoiler": null
+    },
+    {
+      "identificador": "skellige-missao-digno-de-confianca-estrada",
+      "titulo": "Digno de confiança · reencontro na estrada",
+      "texto": "Depois de emprestar 150 coroas no Porto de Kaer Trolde, espere até o dia seguinte e procure o homem na estrada ao sul. Salve antes de confrontá-lo. Dar uma segunda chance permite reencontrá-lo em Fyresdal.",
+      "camada": "missoes",
+      "x": 8227.008,
+      "y": 7355.968000000001,
+      "coordenada_original": [
+        141.063,
+        128.547
+      ],
+      "coordenada_fonte": [
+        -14.859,
+        -32.629
+      ],
+      "referencia_original": "sidequests[38].coords[0]",
+      "origem_complementar": "https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js",
+      "tipo_icone": "sidequest",
+      "termos_busca": "Worthy of Trust devedor empréstimo",
+      "conquistas": [],
+      "itens": [],
+      "spoiler": null
+    },
+    {
+      "identificador": "skellige-missao-digno-de-confianca-fyresdal",
+      "titulo": "Digno de confiança · retorno em Fyresdal",
+      "texto": "Se deu uma segunda chance ao devedor na estrada, espere mais um dia e procure-o em Fyresdal. Converse para receber o pagamento e conferir o encerramento; ele não aparece aqui se foi morto antes.",
+      "camada": "missoes",
+      "x": 9004.992,
+      "y": 9742.975999999999,
+      "coordenada_original": [
+        103.766,
+        140.703
+      ],
+      "coordenada_fonte": [
+        -55.764,
+        -15.535
+      ],
+      "referencia_original": "sidequests[39].coords[0]",
+      "origem_complementar": "https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js",
+      "tipo_icone": "sidequest",
+      "termos_busca": "Worthy of Trust devedor empréstimo",
+      "conquistas": [],
+      "itens": [],
+      "spoiler": null
+    }
+  ]
+}

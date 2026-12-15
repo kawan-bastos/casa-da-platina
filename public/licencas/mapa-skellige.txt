@@ -9,7 +9,15 @@ Investigação do original: https://github.com/witcher3map/witcher3map/blob/4372
 Terreno original investigado: https://github.com/witcher3map/witcher3map-maps/tree/df7fa74609df7587afc324e569d2574cf5b4f1ec/skellige
 Consulta: 15 de dezembro de 2026.
 
-Adaptação: seleção de 717 posições úteis, com coordenadas planas originais, índices da revisão e IDs próprios estáveis. Excluídos registros explicitamente inexistentes, desativados, dependentes de mods e um vendedor cujo menu a fonte informa não funcionar. Os tipos de recursos naturais, áreas de monstros e mapas de interiores não foram incorporados. Descrições e relações editoriais em português. Pontos, checklist e conquistas mantêm conclusão independente; o aplicativo não detecta visitas ou coletas no jogo.
+Adaptação: seleção inicial de 717 posições úteis preservada e ampliada para 721, com o baú pessoal e três posições complementares da versão de root-BB. Índices e IDs anteriores mantidos. Excluídos registros explicitamente inexistentes, desativados, dependentes de mods e um vendedor cujo menu a fonte informa não funcionar. Os tipos de recursos naturais, áreas de monstros e mapas de interiores não foram incorporados. Descrições e relações editoriais em português. Pontos, checklist e conquistas mantêm conclusão independente; o aplicativo não detecta visitas ou coletas no jogo.
+
+Complemento de coordenadas sob a mesma licença comunitária:
+https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js
+Seleção: sidequests[3] (Um passageiro misterioso), sidequests[38] e sidequests[39] (dois reencontros de Digno de confiança). Os pares Mercator permanecem registrados em coordenada_fonte. Conversão para a cartografia plana conforme o procedimento publicado por msinger:
+https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/scripts/coord_transform/convert_coord_skel.py
+Não houve deslocamento visual ou ajuste por tentativa. O algoritmo foi adaptado em português, com referência preservada, para preparar os três pontos.
+Relações de vinte cópias de cartas a cinco taverneiros: files/scripts/cards.js da revisão de msinger, sob CC BY-NC-SA 4.0. Chaves de coleção mantidas, nomes e textos de origem adaptados ao português. O baú pessoal usa o ponto stash[0] da mesma tabela de Skellige, sem importar um mapa de interior.
+https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/cards.js
 
 Dados comunitários adaptados: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
 https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -18,7 +26,7 @@ O texto integral em inglês acompanha a aplicação em mapa-pomar-branco.txt, ne
 Preservar atribuição e avisos, identificar alterações, não usar comercialmente e compartilhar adaptações sob a mesma licença.
 Essa licença é separada da GPL do aplicativo e da licença do Leaflet. O motor externo não foi incorporado ao aplicativo.
 
-Nomes oficiais: propriedade da CD PROJEKT RED. Seleção de 160 rótulos por correspondência do mesmo ID entre content/content0/en.w3strings e br.w3strings, build Steam 26940956, usando a tabela local anteriormente preparada. Há também 20 rótulos editoriais explicitamente sinalizados. Títulos de diagramas são descrições editoriais por escola, peça e grau. Não foram incluídos arquivos de idioma integrais, diálogos ou ferramentas de extração. Os nomes do jogo não passam a receber a licença CC dos contribuidores.
+Nomes oficiais: propriedade da CD PROJEKT RED. Seleção de 161 rótulos por correspondência do mesmo ID entre content/content0/en.w3strings e br.w3strings, build Steam 26940956, usando a tabela local anteriormente preparada. Um passageiro misterioso usa o ID 1054662. Há também 20 rótulos editoriais explicitamente sinalizados. Títulos de diagramas são descrições editoriais por escola, peça e grau. Não foram incluídos arquivos de idioma integrais, diálogos ou ferramentas de extração. Os nomes do jogo não passam a receber a licença CC dos contribuidores.
 
 Terreno utilizado: propriedade da CD PROJEKT RED, montagem publicada por msinger a partir do REDkit.
 https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/skellige
@@ -35,6 +43,11 @@ Referências editoriais consultadas, com redação própria, sem copiar roteiros
 https://guides4gamers.com/witcher-3-wild-hunt/quests/gwent-skellige-style/
 https://guides4gamers.com/witcher-3-wild-hunt/quests/shock-therapy/
 https://www.gamebanshee.com/thewitcher3/walkthrough/kingsgambit.php
+Ampliação: consulta factual dos contratos, missões, reencontros e lutas, com catálogo de referências em docs/ampliacao-do-mapa-de-skellige.md. Não foram importados mapas, coordenadas, imagens ou roteiros do Guides4Gamers; seus termos não foram interpretados como licença do conjunto cartográfico.
+https://guides4gamers.com/witcher-3-wild-hunt/quests/fists-of-fury-skellige/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/worthy-of-trust/
+https://guides4gamers.com/witcher-3-wild-hunt/quests/a-mysterious-passenger/
+https://witcher.fandom.com/wiki/Stash
 
 Trabalho de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED.
 The Witcher e suas marcas pertencem aos respectivos titulares.

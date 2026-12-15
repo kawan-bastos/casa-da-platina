@@ -2,6 +2,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import localizacao from '../conteudo/localizacao-mapa-skellige.json' with { type: 'json' };
+import complemento from '../conteudo/complemento-mapa-skellige.json' with { type: 'json' };
 import { categoriasDeSkellige, tiposDeSkellige, iconesDeSkellige, conteudoDeSkellige } from './conteudo-mapa-skellige.mjs';
 
 const revisao = '76f436674a51e2b5a620d09ec82416b6f3ee7ee9';
@@ -46,7 +47,7 @@ for (const tipo of tiposDeSkellige) {
     const coordenadas = typeof entrada.coords?.[0] === 'number' ? [entrada.coords] : entrada.coords;
     if (!coordenadas?.length) throw new Error(`Posição ausente na fonte: ${referencia}`);
     for (const [posicao, coordenada] of coordenadas.entries()) {
-      const conteudo = conteudoDeSkellige(tipo, entrada, nome);
+      const conteudo = conteudoDeSkellige(tipo, entrada, nome, posicao);
       const condicoes = [];
       if (ficha?.level) condicoes.push(`Nível sugerido: ${ficha.level}.`);
       for (const dados of [entrada, ficha]) for (const campo of ['notBefore', 'after', 'before', 'weakBefore', 'during']) {
@@ -85,6 +86,7 @@ for (const tipo of tiposDeSkellige) {
     }
   }
 }
+marcadores.push(...complemento.marcadores);
 const categoriasUsadas = new Set(marcadores.map((ponto) => ponto.camada));
 const camadas = [...new Map(Object.values(categoriasDeSkellige).filter(([id]) => categoriasUsadas.has(id))
   .map(([identificador, titulo]) => [identificador, { identificador, titulo }])).values()];
@@ -92,8 +94,11 @@ await writeFile('conteudo/mapa-skellige.json', JSON.stringify({
   fonte: { nome: 'Witcher 3 Map · Skellige', autoria: 'untamed0, BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores',
     revisao, endereco: `https://github.com/msinger/witcher3map/blob/${revisao}/${arquivo}`,
     licenca: 'CC BY-NC-SA 4.0', endereco_licenca: 'https://creativecommons.org/licenses/by-nc-sa/4.0/', consulta: '2026-12-15',
-    alteracoes: 'Seleção de tipos úteis ao jogador, com coordenadas planas originais e IDs por índice da fonte; exclusão de pontos inexistentes, desativados, de mods e de expansões. Nomes selecionados por ID en/br, rótulos e descrições editoriais, vínculos verificados ao guia. Sem cópia de terreno, ícones, motor ou interiores.' },
-  localizacao: localizacao.fonte, excluidos, quantidades,
+    alteracoes: '717 posições anteriores preservadas; acréscimo do baú pessoal e de três posições complementares publicadas por root-BB, convertidas pelo procedimento de msinger. Descrições específicas de contratos e missões, vinte cópias de cartas ligadas às tavernas e vínculos individuais de lutas e contratos. Sem imagens, interiores, plantas, colmeias, tocos ou alteração do motor otimizado.' },
+  localizacao: localizacao.fonte, fontes_complementares: [complemento.fonte, {
+    endereco: `https://github.com/msinger/witcher3map/blob/${revisao}/files/scripts/cards.js`, revisao,
+    licenca: 'CC BY-NC-SA 4.0', alteracoes: 'Relações de vinte cartas aos cinco taverneiros de Skellige, preservando as cópias e as chaves do checklist.'
+  }], excluidos, quantidades, posicoes_complementares: complemento.marcadores.length,
   identificador: 'skellige', titulo: 'Skellige', camadas,
   regioes: [{ identificador: 'skellige', titulo: 'Skellige', imagem: '', largura: 16384, altura: 16384, marcadores }],
 }, null, 2) + '\n');

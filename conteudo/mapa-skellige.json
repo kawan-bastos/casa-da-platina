@@ -7,7 +7,7 @@
     "licenca": "CC BY-NC-SA 4.0",
     "endereco_licenca": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "consulta": "2026-12-15",
-    "alteracoes": "Seleção de tipos úteis ao jogador, com coordenadas planas originais e IDs por índice da fonte; exclusão de pontos inexistentes, desativados, de mods e de expansões. Nomes selecionados por ID en/br, rótulos e descrições editoriais, vínculos verificados ao guia. Sem cópia de terreno, ícones, motor ou interiores."
+    "alteracoes": "717 posições anteriores preservadas; acréscimo do baú pessoal e de três posições complementares publicadas por root-BB, convertidas pelo procedimento de msinger. Descrições específicas de contratos e missões, vinte cópias de cartas ligadas às tavernas e vínculos individuais de lutas e contratos. Sem imagens, interiores, plantas, colmeias, tocos ou alteração do motor otimizado."
   },
   "localizacao": {
     "titular": "CD PROJEKT RED",
@@ -19,6 +19,24 @@
     "consulta": "2026-12-15",
     "criterio": "Seleção de nomes por correspondência do mesmo ID en/br na tabela local já preparada; rótulos editoriais separados. Sem arquivos integrais ou diálogos."
   },
+  "fontes_complementares": [
+    {
+      "nome": "Witcher 3 Map · complemento de Skellige",
+      "autoria": "untamed0, BaHTsIzBEdEvi (root-BB), mcarver, Gerignak e colaboradores",
+      "revisao": "b023eb7e882915308dfd4e20cb75249005902d5a",
+      "endereco": "https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js",
+      "licenca": "CC BY-NC-SA 4.0",
+      "consulta": "2026-12-15",
+      "transformacao": "https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/scripts/coord_transform/convert_coord_skel.py",
+      "alteracoes": "Seleção de Um passageiro misterioso e dos dois reencontros de Digno de confiança; conversão Mercator para o plano pelo procedimento publicado, coordenada da fonte preservada, textos próprios e IDs independentes. Sem dados de mods ou imagens."
+    },
+    {
+      "endereco": "https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/cards.js",
+      "revisao": "76f436674a51e2b5a620d09ec82416b6f3ee7ee9",
+      "licenca": "CC BY-NC-SA 4.0",
+      "alteracoes": "Relações de vinte cartas aos cinco taverneiros de Skellige, preservando as cópias e as chaves do checklist."
+    }
+  ],
   "excluidos": [
     {
       "referencia": "banditcamp[5]",
@@ -182,8 +200,10 @@
     "scavengerhunt": 25,
     "sidequest": 50,
     "treasure": 208,
-    "treasurehunt": 18
+    "treasurehunt": 18,
+    "stash": 1
   },
+  "posicoes_complementares": 3,
   "identificador": "skellige",
   "titulo": "Skellige",
   "camadas": [
@@ -3550,7 +3570,7 @@
         {
           "identificador": "skellige-taverna-1-1",
           "titulo": "Taverna de Harviken",
-          "texto": "Confira as cartas à venda antes de continuar a viagem. Compre as que faltam e compare as cópias no checklist; jogar Gwent com o taverneiro é um ponto separado.",
+          "texto": "Confira no estoque: Vampiro: Fleder, Carniçal (3 de 3), Harpia, Nekker (2 de 3). Compre as cópias que faltam e compare o baralho com os itens vinculados. A partida de Gwent é um ponto separado.",
           "camada": "servicos",
           "x": 11942.336,
           "y": 12435.968,
@@ -3568,7 +3588,12 @@
             "listas": [
               "gwent-regioes"
             ],
-            "itens": []
+            "itens": [
+              "gwent-cartas-monstros-jogo-base-vampire-fleder",
+              "gwent-cartas-monstros-jogo-base-ghoul-3-de-3",
+              "gwent-cartas-monstros-jogo-base-harpy",
+              "gwent-cartas-monstros-jogo-base-nekker-2-de-3"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -3596,7 +3621,7 @@
         {
           "identificador": "skellige-taverna-3-1",
           "titulo": "Taverna do Porto Urialla",
-          "texto": "Confira as cartas à venda antes de continuar a viagem. Compre as que faltam e compare as cópias no checklist; jogar Gwent com o taverneiro é um ponto separado.",
+          "texto": "Confira no estoque: Aracnas (2 de 3), Lobisomem, Elfo Escaramuçador (3 de 3), Queimar (3 de 3). Compre as cópias que faltam e compare o baralho com os itens vinculados. A partida de Gwent é um ponto separado.",
           "camada": "servicos",
           "x": 11552,
           "y": 3996.0319999999992,
@@ -3614,7 +3639,12 @@
             "listas": [
               "gwent-regioes"
             ],
-            "itens": []
+            "itens": [
+              "gwent-cartas-monstros-jogo-base-arachas-2-de-3",
+              "gwent-cartas-monstros-jogo-base-werewolf",
+              "gwent-cartas-scoia-tael-jogo-base-elven-skirmisher-3-de-3",
+              "gwent-cartas-neutras-e-especiais-jogo-base-scorch-3-de-3"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -3623,7 +3653,7 @@
         {
           "identificador": "skellige-taverna-4-1",
           "titulo": "Taverna de Svorlag",
-          "texto": "Confira as cartas à venda antes de continuar a viagem. Compre as que faltam e compare as cópias no checklist; jogar Gwent com o taverneiro é um ponto separado.",
+          "texto": "Confira no estoque: Aracnas (3 de 3), Vampiro: Ekimmu, Nevoloso, Gigante de Gelo. Compre as cópias que faltam e compare o baralho com os itens vinculados. A partida de Gwent é um ponto separado.",
           "camada": "servicos",
           "x": 4567.04,
           "y": 5174.016,
@@ -3641,7 +3671,12 @@
             "listas": [
               "gwent-regioes"
             ],
-            "itens": []
+            "itens": [
+              "gwent-cartas-monstros-jogo-base-arachas-3-de-3",
+              "gwent-cartas-monstros-jogo-base-vampire-ekimmara",
+              "gwent-cartas-monstros-jogo-base-foglet",
+              "gwent-cartas-monstros-jogo-base-ice-giant"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -3650,7 +3685,7 @@
         {
           "identificador": "skellige-taverna-5-1",
           "titulo": "Taverna de Arinbjorn",
-          "texto": "Confira as cartas à venda antes de continuar a viagem. Compre as que faltam e compare as cópias no checklist; jogar Gwent com o taverneiro é um ponto separado.",
+          "texto": "Confira no estoque: Aracnas (1 de 3), Demônio, Moira: Sibilante, Thaler. Compre as cópias que faltam e compare o baralho com os itens vinculados. A partida de Gwent é um ponto separado.",
           "camada": "servicos",
           "x": 6886.976,
           "y": 8790.016,
@@ -3668,7 +3703,12 @@
             "listas": [
               "gwent-regioes"
             ],
-            "itens": []
+            "itens": [
+              "gwent-cartas-monstros-jogo-base-arachas-1-de-3",
+              "gwent-cartas-monstros-jogo-base-fiend",
+              "gwent-cartas-monstros-jogo-base-crone-whispess",
+              "gwent-cartas-reinos-do-norte-jogo-base-thaler"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -3677,7 +3717,7 @@
         {
           "identificador": "skellige-taverna-6-1",
           "titulo": "Taverna Novo Porto · Jonas",
-          "texto": "Confira as cartas à venda antes de continuar a viagem. Compre as que faltam e compare as cópias no checklist; jogar Gwent com o taverneiro é um ponto separado.",
+          "texto": "Confira no estoque: Fetulho, Elemental da Terra, Eredin — Comandante dos Cavaleiros Vermelhos, Queimar (2 de 3). Compre as cópias que faltam e compare o baralho com os itens vinculados. A partida de Gwent é um ponto separado.",
           "camada": "servicos",
           "x": 8065.984,
           "y": 6822.016,
@@ -3695,7 +3735,12 @@
             "listas": [
               "gwent-regioes"
             ],
-            "itens": []
+            "itens": [
+              "gwent-cartas-monstros-jogo-base-botchling",
+              "gwent-cartas-monstros-jogo-base-earth-elemental",
+              "gwent-cartas-monstros-jogo-base-eredin-commander-of-the-red-riders",
+              "gwent-cartas-neutras-e-especiais-jogo-base-scorch-2-de-3"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -8213,7 +8258,7 @@
         {
           "identificador": "skellige-contrato-1-1",
           "titulo": "Contrato: Dragão",
-          "texto": "Leia o aviso ou fale com o contratante indicado. Ative a missão no Diário, investigue as pistas e volte para receber a recompensa quando solicitado. Nível sugerido: 28.",
+          "texto": "Em Fyresdal, fale com Vagn e examine os corpos na casa de Karli. Siga as pistas até a torre, volte para obter a ovelha usada como isca e conduza-a ao local indicado. Recolha o troféu e retorne a Vagn. Nível sugerido: 28.",
           "camada": "contratos",
           "x": 9030.016,
           "y": 9718.975999999999,
@@ -8244,7 +8289,7 @@
         {
           "identificador": "skellige-contrato-2-1",
           "titulo": "Contrato: Lá Vem o Noivo",
-          "texto": "Leia o aviso ou fale com o contratante indicado. Ative a missão no Diário, investigue as pistas e volte para receber a recompensa quando solicitado. Nível sugerido: 19.",
+          "texto": "Fale com Kevan em Svorlag e ouça Britt. Investigue a caverna indicada com os sentidos de bruxo até encontrar Melusine. Após o combate, recolha o troféu e volte a Kevan; o Diário pode pedir que informe Britt. Nível sugerido: 19.",
           "camada": "contratos",
           "x": 4662.016,
           "y": 5132.992,
@@ -8275,7 +8320,7 @@
         {
           "identificador": "skellige-contrato-3-1",
           "titulo": "Contrato: Mineradores Desaparecidos",
-          "texto": "Leia o aviso ou fale com o contratante indicado. Ative a missão no Diário, investigue as pistas e volte para receber a recompensa quando solicitado. Nível sugerido: 27.",
+          "texto": "Leia o aviso em Blandare e fale com Gjarr. Examine o acampamento dos mineradores e siga os rastros até a caverna. Salve antes de conversar com o troll: é possível resolver a situação sem matá-lo. Depois informe Gjarr. Nível sugerido: 27.",
           "camada": "contratos",
           "x": 9640,
           "y": 8128.959999999999,
@@ -8295,7 +8340,9 @@
             "listas": [
               "contratos-base"
             ],
-            "itens": []
+            "itens": [
+              "contrato-missing-miners"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -8304,7 +8351,7 @@
         {
           "identificador": "skellige-contrato-4-1",
           "titulo": "Contrato: Filho Desaparecido",
-          "texto": "Leia o aviso ou fale com o contratante indicado. Ative a missão no Diário, investigue as pistas e volte para receber a recompensa quando solicitado. Nível sugerido: 29.",
+          "texto": "Converse com Odhen em Rannvaig. Investigue as ruínas e siga os rastros de Morvudd quando ele fugir. Examine o covil, recolha o troféu e volte ao pai para concluir a entrega. Nível sugerido: 29.",
           "camada": "contratos",
           "x": 8508.992,
           "y": 8053.951999999999,
@@ -8335,7 +8382,7 @@
         {
           "identificador": "skellige-contrato-5-1",
           "titulo": "Contrato: Muire D'yaeblen · 5",
-          "texto": "Leia o aviso ou fale com o contratante indicado. Ative a missão no Diário, investigue as pistas e volte para receber a recompensa quando solicitado. Nível sugerido: 18.",
+          "texto": "Fale com Bjorg no Porto de Kaer Trolde e ouça os sobreviventes. Examine os ataques na costa e siga as pistas à caverna. Prepare e use a poção de feromônios pedida pelo Diário, espere a criatura no covil e volte a Bjorg após recolher o troféu. Nível sugerido: 18.",
           "camada": "contratos",
           "x": 8026.048,
           "y": 6968.959999999999,
@@ -8366,7 +8413,7 @@
         {
           "identificador": "skellige-contrato-5-2",
           "titulo": "Contrato: Muire D'yaeblen · 6",
-          "texto": "Leia o aviso ou fale com o contratante indicado. Ative a missão no Diário, investigue as pistas e volte para receber a recompensa quando solicitado. Nível sugerido: 18.",
+          "texto": "Fale com Bjorg no Porto de Kaer Trolde e ouça os sobreviventes. Examine os ataques na costa e siga as pistas à caverna. Prepare e use a poção de feromônios pedida pelo Diário, espere a criatura no covil e volte a Bjorg após recolher o troféu. Nível sugerido: 18.",
           "camada": "contratos",
           "x": 8084.992,
           "y": 6986.495999999999,
@@ -8397,7 +8444,7 @@
         {
           "identificador": "skellige-contrato-6-1",
           "titulo": "Contrato: Mais Procurado de Skellige",
-          "texto": "Leia o aviso ou fale com o contratante indicado. Ative a missão no Diário, investigue as pistas e volte para receber a recompensa quando solicitado. Nível sugerido: 29.",
+          "texto": "Comece pelo aviso de Fyresdal e investigue o local da emboscada. Siga a trilha pela caverna e compareça ao encontro à noite. Salve antes do diálogo; ter poupado criaturas em outras missões pode liberar uma solução com menos combates. Nível sugerido: 29.",
           "camada": "contratos",
           "x": 9041.024,
           "y": 9755.008,
@@ -8417,7 +8464,9 @@
             "listas": [
               "contratos-base"
             ],
-            "itens": []
+            "itens": [
+              "contrato-most-wanted"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -8426,7 +8475,7 @@
         {
           "identificador": "skellige-contrato-7-1",
           "titulo": "Contrato: Fera Estranha",
-          "texto": "Leia o aviso ou fale com o contratante indicado. Ative a missão no Diário, investigue as pistas e volte para receber a recompensa quando solicitado. Nível sugerido: 16.",
+          "texto": "Fale com Thorleif em Larvik e ouça os guerreiros sobreviventes. Examine a carroça atacada, siga os rastros à caverna e enfrente Hagubman. Recolha o troféu e retorne a Thorleif. Nível sugerido: 16.",
           "camada": "contratos",
           "x": 14180.992,
           "y": 8074.9439999999995,
@@ -8457,7 +8506,7 @@
         {
           "identificador": "skellige-contrato-8-1",
           "titulo": "Contrato: O Fantasma de Eldberg",
-          "texto": "Leia o aviso ou fale com o contratante indicado. Ative a missão no Diário, investigue as pistas e volte para receber a recompensa quando solicitado. Nível sugerido: 17.",
+          "texto": "Procure Jorund na taverna de Arinbjorn e Mikkjal perto do farol de Eldberg. Investigue a maldição e proteja-se até o farol ser aceso durante o combate. Recolha o troféu e receba a recompensa. Salve antes de voltar à taverna. Nível sugerido: 17.",
           "camada": "contratos",
           "x": 6860.992,
           "y": 8834.944,
@@ -8505,8 +8554,12 @@
           "guia": {
             "capitulo": "skellige",
             "passo": 4,
-            "listas": [],
-            "itens": []
+            "listas": [
+              "contratos-base"
+            ],
+            "itens": [
+              "contrato-woodland-spirit"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -8532,8 +8585,12 @@
           "guia": {
             "capitulo": "skellige",
             "passo": 4,
-            "listas": [],
-            "itens": []
+            "listas": [
+              "contratos-base"
+            ],
+            "itens": [
+              "contrato-woodland-spirit"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -9640,7 +9697,7 @@
         {
           "identificador": "skellige-missao-7-1",
           "titulo": "Coroação",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 18. Disponível após A aposta do Rei. Priorize antes de Preparativos de batalha.",
+          "texto": "Depois de A aposta do Rei, compareça ao local da coroação indicado no Diário. Converse com o novo governante e confirme o encerramento da sequência antes de partir para a Ilha da Neblina. Nível sugerido: 18. Disponível após A aposta do Rei. Priorize antes de Preparativos de batalha.",
           "camada": "missoes",
           "x": 7874.496,
           "y": 6736.512000000001,
@@ -9711,7 +9768,7 @@
         {
           "identificador": "skellige-missao-10-1",
           "titulo": "Carne à venda",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 12. Priorize antes de O fio da meada.",
+          "texto": "Entre por um dos portões de Trottheim para conversar com Dagr antes de atacar. Obtenha a chave da cela por diálogo ou combate e liberte os prisioneiros. Na solução pacífica, acompanhe-os até uma distância segura da vila. Nível sugerido: 12. Priorize antes de O fio da meada.",
           "camada": "missoes",
           "x": 12808.96,
           "y": 12460.032,
@@ -9816,7 +9873,7 @@
         {
           "identificador": "skellige-missao-15-1",
           "titulo": "Disfarce de lobo",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 15.",
+          "texto": "Investigue Morkvarg no Jardim de Freya. Fale com Josta em Lofoten e Einar no porto de Larvik; examine as comportas e os documentos do jardim. Salve antes de decidir como desfazer a maldição. Não mate Einar antes de esclarecer a origem da presa. Nível sugerido: 15.",
           "camada": "missoes",
           "x": 14286.976,
           "y": 8017.984,
@@ -9837,7 +9894,7 @@
         {
           "identificador": "skellige-missao-16-1",
           "titulo": "Dama de ferro",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 19.",
+          "texto": "Fale com Jutta na arena das colinas de Faroe. Cumpra a prova que ela pedir e salve antes do duelo. Evite sinais ofensivos e sair da arena; depois da vitória, siga a conversa e o Diário para encerrar a atividade. Nível sugerido: 19.",
           "camada": "missoes",
           "x": 12328,
           "y": 12350.848,
@@ -9887,7 +9944,7 @@
         {
           "identificador": "skellige-missao-18-1",
           "titulo": "Mestre da Arena",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 14.",
+          "texto": "Em Hovel, fale com os guerreiros que observam a arena. Para libertar Ulle da maldição, deixe que ele vença o combate. Volte aos contratantes e, depois de alguns dias, retorne para receber a parcela da renda. Isso prepara a arena para o campeão dos campeões. Nível sugerido: 14.",
           "camada": "missoes",
           "x": 5158.016,
           "y": 5185.984,
@@ -9929,7 +9986,7 @@
         {
           "identificador": "skellige-missao-20-1",
           "titulo": "Possessão",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 17. Avance O Rei está morto - vida longa ao Rei! para liberar o acesso. Priorize antes de Preparativos de batalha.",
+          "texto": "Procure Cerys e Udalryk em Svorlag. Investigue a casa da família e acompanhe as pistas até escolher uma solução. Salve antes de executar o plano de Cerys ou enfrentar o espírito; conclua essa ajuda antes de resolver a sucessão. Nível sugerido: 17. Avance O Rei está morto - vida longa ao Rei! para liberar o acesso. Priorize antes de Preparativos de batalha.",
           "camada": "missoes",
           "x": 4589.056,
           "y": 5295.040000000001,
@@ -10021,7 +10078,7 @@
         {
           "identificador": "skellige-missao-23-1",
           "titulo": "Estranho em uma terra estranha",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 14. Disponível após Contrato: O Fantasma de Eldberg.",
+          "texto": "A sequência pode começar ao receber a recompensa de Eldberg em Arinbjorn, antes de A aposta do Rei. Salve antes da taverna. Na prisão, converse com os presentes e resolva a audiência com Lugos; aceitar ajuda de Simun cria uma dívida posterior. Nível sugerido: 14. Disponível após Contrato: O Fantasma de Eldberg.",
           "camada": "missoes",
           "x": 8059.008,
           "y": 10320.96,
@@ -10084,7 +10141,7 @@
         {
           "identificador": "skellige-missao-25-1",
           "titulo": "A Caverna dos Sonhos",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 14. Disponível após O Rei está morto - vida longa ao Rei!.",
+          "texto": "Procure o barco do jovem Lugos junto à Caverna dos Sonhos ou siga o pedido de Lugos Maluco. Faça a missão antes de A aposta do Rei. Converse com a tripulação e acompanhe os objetivos da expedição até sair da caverna. Nível sugerido: 14. Disponível após O Rei está morto - vida longa ao Rei!.",
           "camada": "missoes",
           "x": 8680.064,
           "y": 11173.952000000001,
@@ -10168,7 +10225,7 @@
         {
           "identificador": "skellige-missao-27-1",
           "titulo": "O Último Desejo",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 15. Disponível após A calmaria antes da tempestade. Priorize antes de Bebê feio.",
+          "texto": "Depois da investigação em Hindarsfjall, encontre Yennefer na taverna de Larvik e acompanhe a busca de barco. Salve antes da conversa final. Conclua antes de buscar Uma no Poleiro do Corvo em Bebê feio, ou a missão falhará. Nível sugerido: 15. Disponível após A calmaria antes da tempestade. Priorize antes de Bebê feio.",
           "camada": "missoes",
           "x": 14272,
           "y": 8052.992,
@@ -10218,7 +10275,7 @@
         {
           "identificador": "skellige-missao-29-1",
           "titulo": "A Execração · 33",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 14.",
+          "texto": "Converse com Lothar perto de Rannvaig e investigue a execração. Siga os rastros e o cheiro do xale até identificar sua dona. Salve antes de voltar a Lothar: a decisão final afeta a família e a disponibilidade de Jonna como vendedora. Nível sugerido: 14.",
           "camada": "missoes",
           "x": 8688,
           "y": 8223.936,
@@ -10239,7 +10296,7 @@
         {
           "identificador": "skellige-missao-29-2",
           "titulo": "A Execração · 34",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 14.",
+          "texto": "Converse com Lothar perto de Rannvaig e investigue a execração. Siga os rastros e o cheiro do xale até identificar sua dona. Salve antes de voltar a Lothar: a decisão final afeta a família e a disponibilidade de Jonna como vendedora. Nível sugerido: 14.",
           "camada": "missoes",
           "x": 8594.048,
           "y": 7974.976000000001,
@@ -10344,7 +10401,7 @@
         {
           "identificador": "skellige-missao-33-1",
           "titulo": "A torre que veio de lugar nenhum",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado. Nível sugerido: 30.",
+          "texto": "Ouça os moradores do Porto Urialla e salve antes de entrar na torre. Ajude Sigo Buntz a procurar a chave da biblioteca e o grimório. Depois de desativar as defesas e sair, volte aos moradores para finalizar a missão. Nível sugerido: 30.",
           "camada": "missoes",
           "x": 11460.992,
           "y": 4008.0640000000003,
@@ -10365,7 +10422,7 @@
         {
           "identificador": "skellige-missao-34-1",
           "titulo": "Digno de confiança",
-          "texto": "Procure o início da atividade neste local e acompanhe os objetivos no Diário. Salve antes de escolhas ou combates e marque o ponto depois de conferir o resultado.",
+          "texto": "No Porto de Kaer Trolde, um homem pede 150 coroas emprestadas. Se aceitar, procure-o no dia seguinte na estrada ao sul. A missão só é registrada ao final; os dois reencontros possuem pontos próprios no mapa.",
           "camada": "missoes",
           "x": 7926.016,
           "y": 7005.951999999999,
@@ -10604,7 +10661,7 @@
         {
           "identificador": "skellige-missao-41-1",
           "titulo": "Punhos da Fúria: Skellige · 48",
-          "texto": "Procure o organizador e vença os adversários indicados no Diário para liberar o combate com Olaf. Este ponto é uma referência de início, não identifica uma luta numerada do checklist. Nível sugerido: 30.",
+          "texto": "Leia o aviso no Porto de Kaer Trolde para iniciar a cadeia. Vença Valgard, Einar e Grim em qualquer ordem; depois, o Diário indica a arena de Olaf perto do Porto Urialla. Este ponto é o quadro, não uma luta individual. Nível sugerido: 30.",
           "camada": "missoes",
           "x": 8129.024,
           "y": 6985.984,
@@ -10632,8 +10689,8 @@
         },
         {
           "identificador": "skellige-missao-41-2",
-          "titulo": "Punhos da Fúria: Skellige · 49",
-          "texto": "Procure o organizador e vença os adversários indicados no Diário para liberar o combate com Olaf. Este ponto é uma referência de início, não identifica uma luta numerada do checklist. Nível sugerido: 30.",
+          "titulo": "Punhos da Fúria · Valgard · 49",
+          "texto": "Procure Valgard diante da Taverna Novo Porto, no Porto de Kaer Trolde. Salve antes de apostar. Se aceitar perder uma rodada a pedido dele, desafie-o novamente e vença para avançar na cadeia. Nível sugerido: 30.",
           "camada": "missoes",
           "x": 8099.968,
           "y": 6859.968000000001,
@@ -10653,7 +10710,9 @@
             "listas": [
               "lutas-base"
             ],
-            "itens": []
+            "itens": [
+              "luta-skellige-1"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -10661,8 +10720,8 @@
         },
         {
           "identificador": "skellige-missao-41-3",
-          "titulo": "Punhos da Fúria: Skellige · 50",
-          "texto": "Procure o organizador e vença os adversários indicados no Diário para liberar o combate com Olaf. Este ponto é uma referência de início, não identifica uma luta numerada do checklist. Nível sugerido: 30.",
+          "titulo": "Punhos da Fúria · Grim · 50",
+          "texto": "Procure Grim a oeste de Arinbjorn. Converse com o organizador, salve antes da aposta e vença o combate. As três lutas iniciais podem ser feitas em qualquer ordem; a final contra Olaf só abre depois delas. Nível sugerido: 30.",
           "camada": "missoes",
           "x": 6756.032,
           "y": 8813.056,
@@ -10682,7 +10741,9 @@
             "listas": [
               "lutas-base"
             ],
-            "itens": []
+            "itens": [
+              "luta-skellige-3"
+            ]
           },
           "conquistas": [],
           "itens": [],
@@ -15064,6 +15125,99 @@
           "termos_busca": "Scavenger Hunt: Wolf School Gear Upgrade Diagrams - Part 6 scav_wolf6",
           "identificador_texto": 1104351,
           "chave_missao": "treasurehunt.scav_wolf6",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "skellige-bau-pessoal-1-1",
+          "titulo": "Baú pessoal · Porto de Kaer Trolde · 1",
+          "texto": "Use o baú no quarto de Yennefer na Taverna Novo Porto para guardar equipamentos. É armazenamento pessoal, sem saque ou missão a concluir; a marcação deste ponto registra apenas que você o encontrou.",
+          "camada": "servicos",
+          "x": 8057.728,
+          "y": 6856.255999999999,
+          "coordenada_original": [
+            148.871,
+            125.902
+          ],
+          "referencia_original": "stash[0].coords[0]",
+          "tipo_icone": "hidden",
+          "titulo_original": "",
+          "termos_busca": "",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "skellige-missao-passageiro-misterioso",
+          "titulo": "Um passageiro misterioso",
+          "texto": "Quando esta pista aparecer no Diário, procure Donar em Larvik e pergunte sobre o passageiro da embarcação de Ciri. A atividade depende da ordem da campanha; se Geralt já conhece o destino da criatura, ela pode não ser oferecida.",
+          "guia": {
+            "capitulo": "skellige",
+            "passo": 1,
+            "listas": []
+          },
+          "camada": "missoes",
+          "x": 14333.952,
+          "y": 8022.976000000001,
+          "coordenada_original": [
+            130.641,
+            223.968
+          ],
+          "coordenada_fonte": [
+            -28.439,
+            101.557
+          ],
+          "referencia_original": "sidequests[3].coords[0]",
+          "origem_complementar": "https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js",
+          "tipo_icone": "sidequest",
+          "termos_busca": "A Mysterious Passenger Donar Larvik",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "skellige-missao-digno-de-confianca-estrada",
+          "titulo": "Digno de confiança · reencontro na estrada",
+          "texto": "Depois de emprestar 150 coroas no Porto de Kaer Trolde, espere até o dia seguinte e procure o homem na estrada ao sul. Salve antes de confrontá-lo. Dar uma segunda chance permite reencontrá-lo em Fyresdal.",
+          "camada": "missoes",
+          "x": 8227.008,
+          "y": 7355.968000000001,
+          "coordenada_original": [
+            141.063,
+            128.547
+          ],
+          "coordenada_fonte": [
+            -14.859,
+            -32.629
+          ],
+          "referencia_original": "sidequests[38].coords[0]",
+          "origem_complementar": "https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js",
+          "tipo_icone": "sidequest",
+          "termos_busca": "Worthy of Trust devedor empréstimo",
+          "conquistas": [],
+          "itens": [],
+          "spoiler": null
+        },
+        {
+          "identificador": "skellige-missao-digno-de-confianca-fyresdal",
+          "titulo": "Digno de confiança · retorno em Fyresdal",
+          "texto": "Se deu uma segunda chance ao devedor na estrada, espere mais um dia e procure-o em Fyresdal. Converse para receber o pagamento e conferir o encerramento; ele não aparece aqui se foi morto antes.",
+          "camada": "missoes",
+          "x": 9004.992,
+          "y": 9742.975999999999,
+          "coordenada_original": [
+            103.766,
+            140.703
+          ],
+          "coordenada_fonte": [
+            -55.764,
+            -15.535
+          ],
+          "referencia_original": "sidequests[39].coords[0]",
+          "origem_complementar": "https://github.com/root-BB/witcher3map/blob/b023eb7e882915308dfd4e20cb75249005902d5a/files/scripts/mapdata-skellige.js",
+          "tipo_icone": "sidequest",
+          "termos_busca": "Worthy of Trust devedor empréstimo",
           "conquistas": [],
           "itens": [],
           "spoiler": null
