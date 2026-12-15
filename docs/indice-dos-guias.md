@@ -5,7 +5,7 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 | Jogo | Plataformas | Situação |
 | --- | --- | --- |
 | [The Witcher 3: Wild Hunt](#the-witcher-3-wild-hunt) | Steam, Xbox e PlayStation | Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Campanha de validação ainda incompleta. |
-| [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
+| [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Readaptado à interface compartilhada em 15/12/2026; conferência no app e campanha completa pendentes. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Jogo base e DLC incluídos. Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Ainda incompleta. |
 
 ## Validação em gameplay informada pelo autor — 15 de dezembro de 2026
@@ -153,6 +153,8 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 
 ## Silent Hill 2 Remake
 
+**Readaptação à interface compartilhada (15 de dezembro de 2026).** A preparação explica **Iniciar platina** e **Desistir da platina**, o acompanhamento Steam por conta e a separação do progresso por plataforma. Desistir mantém a etapa e o checklist. Os links relacionados usam o estilo azul compartilhado; os grupos de conquistas continuam recolhidos ao trocar de capítulo, e os vídeos usam o player nativo que aparece ao abrir o passo. Os colecionáveis permanecem em texto, pois não há imagens confiáveis do próprio item cadastradas. Não há mapa interativo do Silent Hill nesta ficha; os mapas do jogo e as referências visuais por capítulo continuam sendo os meios de localização. A alteração aguarda conferência pelo usuário, sem testes ou compilação nesta revisão. [Registro e pendências](verificacoes-de-versao.md#readaptação-do-guia-de-silent-hill-2-à-interface-compartilhada-sem-testes-ou-compilação--15-de-dezembro-de-2026).
+
 Abra **Guias de Platina → Silent Hill 2 Remake → Guia de Platina**, **Catálogo de Jogos → Remakes** ou os destaques do **Início**. O cartão mostra **3/10**, **20-30 h** e **perdíveis**. O tempo estimado é para a platina ou 100% do jogo base. No Xbox, o catálogo de referência indica **20-25 h**. [Estimativa PS5, PowerPyx](https://www.powerpyx.com/silent-hill-2-remake-trophy-guide-roadmap/) · [Lista e estimativa Xbox, TrueAchievements](https://www.trueachievements.com/game/Silent-Hill-2/achievements)
 
 | Plataforma | Edições cobertas | Meta |
@@ -175,9 +177,9 @@ O roteiro usa combate e enigmas no Leve. A primeira campanha concentra os 68 mem
 ### Alcance da revisão
 
 - Em 5 de dezembro de 2026, os totais e as condições foram comparados com os catálogos das três plataformas. O roteiro se apoia em demonstrações gravadas em PS5/PC e no catálogo do lançamento Xbox de 21 de novembro de 2025. Os títulos em português foram conferidos nos catálogos Steam e PS5. A ficha Xbox usa títulos em português como referência e inclui o nome em inglês da lista consultada.
-- **Interface.** A aba Conquistas usa os mesmos cartões, a busca e os filtros da ficha de The Witcher 3. O Jogo base usa objetivos recolhidos com busca e modo de spoilers. O fim de cada capítulo mostra os cartões de conquista e agrupa os colecionáveis com links para os itens no checklist.
-- **Acompanhamento.** O botão **Iniciar platina** ativa a leitura contínua do AppID 2124490. Os desbloqueios confirmados na Steam aparecem na aba Conquistas, no Jogo base e nos cartões do roteiro. O armazenamento do Steam usa chaves de jogo e conta, e o checklist continua separado por plataforma. As marcações anteriores permanecem no banco local.
-- **Mídias.** A galeria usa três capturas oficiais Full HD. O roteiro mostra a captura do mirante e os esquemas ampliáveis do cofre do 206, do relógio do 212 e das nove marcas vermelhas. O player incorporado tem trechos de coleta, perdíveis e da caixa do Brookhaven. Capturas próprias do primeiro rádio e do vislumbre no telhado e trechos específicos dos chefes ainda faltam.
+- **Interface.** A aba Conquistas usa os mesmos cartões, a busca e os filtros da ficha de The Witcher 3. O Jogo base usa objetivos recolhidos com busca e modo de spoilers. O fim de cada capítulo mostra os cartões de conquista em grupo recolhido e os colecionáveis em texto, com links azuis para os itens exatos do checklist. O Silent Hill não tem mapa interativo nesta ficha; não há pontos editoriais para relacionar ao novo mapa do Witcher.
+- **Acompanhamento.** **Iniciar platina** registra a jornada da plataforma selecionada; na Steam, também ativa a leitura contínua do AppID 2124490 e os desbloqueios da conta escolhida. As jornadas Xbox e PlayStation são locais. Etapas e checklists ficam separados por plataforma. **Desistir da platina** encerra apenas a jornada selecionada e mantém etapa e checklist. Os desbloqueios Steam aparecem na aba Conquistas, no Jogo base e nos cartões do roteiro. As marcações existentes permanecem no banco local.
+- **Mídias.** A galeria usa três capturas oficiais Full HD. O roteiro mostra a captura do mirante e os esquemas ampliáveis do cofre do 206, do relógio do 212 e das nove marcas vermelhas. Ao abrir um passo, o player nativo incorpora os trechos de coleta, perdíveis e da caixa do Brookhaven, aguardando o controle do YouTube. Capturas próprias do primeiro rádio e do vislumbre no telhado e trechos específicos dos chefes ainda faltam.
 - Falta percorrer a rota completa no jogo, com atenção às transições do Brookhaven, aos finais que dependem de pontuação e aos desbloqueios no Xbox. O histórico inclui os patches 1.07 e 1.08 do PS5 e a publicação de lançamento do Xbox. O histórico de patches específico do Xbox ainda carece de notas oficiais confirmadas. [Notas oficiais do PS5 1.08](https://www.konami.com/games/silenthill/2r/news/jp/ja/update_108_ps)
 
 ### Conferência anterior à revisão de layout

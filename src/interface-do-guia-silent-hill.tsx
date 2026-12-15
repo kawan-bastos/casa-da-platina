@@ -167,6 +167,11 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
                 : 'São 43 conquistas na versão Windows da Steam.'} As duas edições da plataforma usam a mesma lista.</p>
             <p>Seis finais da campanha contam para os objetivos. Bliss e Stillness são opcionais.</p>
           </li>
+          <li><h4>Progresso no aplicativo</h4>
+            <p>No cabeçalho, escolha a plataforma e clique em <strong>Iniciar platina</strong> para registrar essa jornada. Na Steam, o aplicativo também acompanha os desbloqueios da conta selecionada; Xbox e PlayStation guardam o início localmente, sem conexão com a Steam.</p>
+            <p>O progresso do roteiro e do checklist fica separado por plataforma. <strong>Desistir da platina</strong> encerra o acompanhamento selecionado e mantém a etapa salva e as marcações do checklist. Você pode retomar pelo link da etapa salva.</p>
+            <p>Silent Hill 2 não tem mapa interativo nesta ficha. Use os mapas encontrados no jogo e as referências de localização dos capítulos quando disponíveis.</p>
+          </li>
           <li><h4>Primeira campanha · exploração e coleta</h4>
             <p>No menu Novo Jogo, ajuste combate e enigmas para Leve. São opções separadas. Os códigos deste roteiro usam a dificuldade Leve de enigmas.</p>
             <p>Recolha os 68 memorandos, 26 fotos e 26 vislumbres na mesma campanha. Memorandos e fotos ficam no inventário.

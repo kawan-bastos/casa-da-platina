@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Readaptação do guia de Silent Hill 2 à interface compartilhada, sem testes ou compilação · 15 de dezembro de 2026
+
+A preparação do guia agora explica o início de jornada por plataforma, o acompanhamento de conquistas Steam por conta e a preservação da etapa e do checklist ao desistir. Também explicita que Silent Hill 2 não tem mapa interativo nesta ficha: o jogador usa os mapas do próprio jogo e as referências visuais dos capítulos. Links relacionados, grupos recolhidos no fim do capítulo e vídeos já reutilizam os componentes compartilhados; os colecionáveis continuam em texto sem imagens genéricas.
+
+Esta revisão alterou o texto de preparação em `src/interface-do-guia-silent-hill.tsx` e atualizou o registro do jogo no índice. Não foram executados testes, checagem TypeScript, compilação, abertura do aplicativo ou push. A apresentação do player, o foco e a navegação dos links, a abertura dos grupos ao trocar de capítulo e o fluxo de progresso permanecem para conferência do usuário; a campanha completa também segue pendente.
+
 ## Debug da interface do Cuphead, sem testes · 15 de dezembro de 2026
 
 Após solicitação do usuário, Vite compilou **170 módulos em 2,04 s** com a configuração temporária `.tmp/vite-debug.config.ts`, usando `preserveSymlinks` e a resolução explícita do `scheduler@0.28.0`. O Tauri concluiu em **`dev [unoptimized + debuginfo]`, 13,27 s**, com `--debug --no-bundle --locked --offline` e `.tmp/pomar-branco/tauri-ensaio.json`. Saída: `src-tauri/target/debug/casa-da-platina.exe`, identidade `com.casadaplatina.ensaio-pomar`. O Vite manteve o aviso de tamanho do bloco JavaScript principal.
