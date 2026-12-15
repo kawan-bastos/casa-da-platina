@@ -14,7 +14,7 @@ The Witcher 3, Silent Hill 2 Remake e Cuphead agora reúnem os cartões de fim d
 
 **The Witcher 3:** os colecionáveis de Gwent podem mostrar a face da carta junto ao nome, usando 254 referências remotas associadas às cópias já cadastradas, incluindo Isca. Carpeado, receitas, diagramas e outros itens sem imagem continuam em texto. Ao falhar a imagem, o item volta ao texto; se todas falharem, a lista volta à apresentação textual. As listas ilustradas usam grade responsiva e o acesso ao checklist permanece no nome e na imagem. **Silent Hill 2 e Cuphead:** colecionáveis permanecem em texto, sem ilustrações genéricas. [Padrão](interface-dos-guias.md#o-que-reutilizar) · [Fonte das imagens](conteudo-de-terceiros.md#imagens-das-cartas-nos-colecionáveis).
 
-Sem testes, TypeScript, compilação ou abertura do aplicativo nesta revisão. Pendente: conferir imagens com rede e ausência/falha de imagem, grade em janela estreita, foco/abertura por teclado, reinício fechado ao trocar de capítulo e destinos do checklist. O debug anterior não inclui esta revisão. Os registros abaixo são históricos.
+Sem testes, TypeScript, compilação ou abertura do aplicativo durante a revisão. Após pedido posterior, o debug foi recompilado com esta revisão: Vite 170 módulos/2,48 s e Tauri dev/11,21 s, sem testes ou abertura do aplicativo. Pendente: conferir imagens com rede e ausência/falha de imagem, grade em janela estreita, foco/abertura por teclado, reinício fechado ao trocar de capítulo e destinos do checklist. Os registros abaixo são históricos.
 
 ## Ícones dos locais e grupos em Pomar Branco — 15 de dezembro de 2026
 

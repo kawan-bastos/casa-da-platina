@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug com colecionáveis ilustrados e conquistas recolhidas, sem testes · 15 de dezembro de 2026
+
+Após pedido explícito do usuário, Vite compilou **170 módulos em 2,48 s** e Tauri concluiu em **`dev [unoptimized + debuginfo]`, 11,21 s**. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado `com.casadaplatina.ensaio-pomar`, com `--debug --no-bundle --locked --offline`. O executável inclui imagens opcionais das cartas nos colecionáveis, retorno ao texto em caso de falha e conquistas de fim de capítulo recolhidas nos três guias. O Vite manteve o aviso de tamanho do chunk principal.
+
+Nenhum teste, checagem TypeScript, instalador, abertura do aplicativo ou push foi executado. Apresentação, carregamento das imagens, teclado e destinos continuam pendentes de conferência. As entradas seguintes registram as entregas anteriores.
+
 ## Colecionáveis ilustrados e conquistas recolhidas, sem testes ou compilação · 15 de dezembro de 2026
 
 O componente compartilhado de colecionáveis recebeu imagens opcionais por item, grade responsiva para listas ilustradas e retorno ao texto se a imagem falhar. O Witcher associa 254 entradas de Gwent às faces das cartas do catálogo público já usado como referência, incluindo Isca; Carpeado e os demais itens sem imagem permanecem em texto. Foram incluídos somente metadados e uma permissão `img-src` restrita ao caminho remoto das imagens, sem arquivos de arte no pacote. Um gerador editorial temporário associou os nomes das cópias; isso não constitui teste do aplicativo.
