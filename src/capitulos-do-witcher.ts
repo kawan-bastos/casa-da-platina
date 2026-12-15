@@ -463,7 +463,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
           'No vale a sudeste, investigue Efeito estufa com o Olho de Nehaleni. Leia a carta, use Igni em dois monólitos e Aard no terceiro, enfrente o chort e retorne após pelo menos dois dias.',
           'Na base da torre de Yennefer, leia Monstrum, volume 2. Leve o livro à Mina de ferro para iniciar a investigação da forja; examine o pedestal e a câmara e use o Olho de Nehaleni para alcançar os baús.',
           'Ao norte do Bastião, explore a caverna da Trilha dos ecos: elimine os monstros, examine os instrumentos e leia o registro da Prova das Ervas. Essa atividade não recebe uma entrada própria no Diário.',
-          'Durante a exploração com Lambert em O teste final, absorva o Local de Poder de Igni no caminho após a caverna. Para os diagramas do Lobo, abra os pontos específicos do mapa e confira cada receita na fabricação; obter receitas e fabricar o conjunto são tarefas diferentes.',
+          'Durante a exploração com Lambert em O teste final, absorva o Local de Poder de Igni no caminho após a caverna. Para os diagramas do Lobo, abra os pontos específicos do mapa e compare a fabricação com as 12 receitas individuais reunidas nos colecionáveis deste capítulo. O corpo sob a antiga torre de sinalização contém quatro delas; confira cada receita antes de marcá-la.',
         ].join('\n'),
         checklist: 'kaer-morhen-atividades',
       },
@@ -551,10 +551,12 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         onde: 'Missões de caça ao tesouro e artesãos',
         como: [
           'Ative a caça aos diagramas de uma escola, como a do Grifo. Siga os marcadores e saqueie os diagramas nos recipientes indicados.',
+          'Se escolher o Lobo, o checklist de Kaer Morhen acompanha seis receitas básicas, três aprimoradas e três superiores em nove pontos. Ele cobre a coleta dessa região, não todas as melhorias da escola. Marque apenas as receitas confirmadas na fabricação; os pontos do mapa têm marcações próprias.',
           'Procure um armeiro para fabricar as quatro peças de armadura e um ferreiro para fazer as duas espadas. Confira materiais e nível do artesão se a receita estiver bloqueada.',
           'Equipe as quatro peças e as duas espadas da mesma escola ao mesmo tempo e confirme o desbloqueio.',
         ].join('\n'),
         conquista: 'armed-and-dangerous',
+        checklist: 'kaer-morhen-receitas-lobo',
       },
       {
         titulo: 'Separe alvos para os desafios cumulativos',

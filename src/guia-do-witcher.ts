@@ -2,6 +2,7 @@ import anterior from '../conteudo/the-witcher-3-remastered.json' with { type: 'j
 import roteiro from '../conteudo/roteiro-the-witcher-3.json' with { type: 'json' };
 import variantes from '../conteudo/plataformas-the-witcher-3.json' with { type: 'json' };
 import cartas from '../conteudo/cartas-de-gwent.json' with { type: 'json' };
+import receitasDoLobo from '../conteudo/receitas-lobo-kaer-morhen.json' with { type: 'json' };
 import type { Conquista, Etapa, Guia, ListaDeVerificacao } from './pacotes';
 
 export const nomesDasPlataformasDoGuia = { steam: 'Steam', xbox: 'Xbox', playstation: 'PlayStation' } as const;
@@ -86,8 +87,14 @@ for (const [chaveAnterior, nome, faccao, grupo, origem] of cartas) {
   });
   listasDeCartas.set(identificador, lista);
 }
+const listaDeReceitasDoLobo: ListaDeVerificacao = {
+  ...receitasDoLobo.lista, dlc: null,
+  itens: receitasDoLobo.pontos.flatMap((ponto) => ponto.receitas.map((receita) => ({
+    identificador: receita.identificador, texto: `${receita.titulo} · ${ponto.local}. Confira a receita na fabricação.`, spoiler: null,
+  }))),
+};
 const listas = [
-  listaDaCartaDeZoltan, ...roteiro.listas,
+  listaDaCartaDeZoltan, ...roteiro.listas, listaDeReceitasDoLobo,
   ...Array.from(listasDeCartas.values()).sort((primeira, segunda) => primeira.titulo.localeCompare(segunda.titulo, 'pt-BR')),
 ];
 
@@ -97,7 +104,7 @@ export function colecionaveisDoCapituloDoWitcher(etapa: Etapa) {
     || (etapa.identificador === 'baw-limpeza' && grupo === 'Blood and Wine'))
     .map(([chave, , faccao, grupo]) => `gwent-cartas-${normalizarChave(faccao)}-${normalizarChave(grupo)}-${normalizarChave(chave)}`));
   return listas.flatMap((lista) => {
-    if (etapa.listas.includes(lista.identificador) && ['hos-ofier-lista', 'baw-diagramas'].includes(lista.identificador)) return [lista];
+    if (etapa.listas.includes(lista.identificador) && ['hos-ofier-lista', 'baw-diagramas', receitasDoLobo.lista.identificador].includes(lista.identificador)) return [lista];
     const itens = lista.itens.filter(({ identificador }) => idsDasCartas.has(identificador));
     return itens.length ? [{ ...lista, itens }] : [];
   });

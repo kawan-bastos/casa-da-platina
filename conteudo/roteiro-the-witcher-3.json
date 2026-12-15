@@ -79,7 +79,7 @@
       "texto": "Conclua os checklists de aliados e de decisões políticas antes de embarcar. Algumas missões secundárias desaparecem do diário ao aceitar o aviso da Ilha da Neblina.",
       "dlc": null,
       "conquistas": ["full-crew", "card-collector", "assassin-of-kings"],
-      "listas": ["aliados-kaer-morhen", "rota-regicida", "kaer-morhen-atividades"],
+      "listas": ["aliados-kaer-morhen", "rota-regicida", "kaer-morhen-atividades", "kaer-morhen-receitas-lobo"],
       "pre_requisitos": [],
       "alertas": [
         {"identificador": "entrada-ilha","tipo": "ponto_de_nao_retorno","texto": "não entrar na Ilha da Neblina enquanto as tarefas críticas acima estiverem pendentes. Se algo estiver indisponível, volte a um save anterior.","spoiler": null}
@@ -105,7 +105,7 @@
       "texto": "Confirmar Colecionador de cartas; revisar o livro de Gwent e a lista regional externa.\nConcluir os contratos restantes e verificar O que é justo, é justo.\nFinalizar lutas, corridas, ninhos, nível 35, fórmulas, livros, equipamentos e 100 pontos de viagem rápida descobertos.\nUsar combates disponíveis para as conquistas cumulativas (besta, sinais, efeitos e ambiente).\nSe uma missão perdível foi cancelada, volte a um save anterior. A plataforma mantém os desbloqueios já registrados, mas a coleção de cartas volta ao estado do save carregado.",
       "dlc": null,
       "conquistas": ["geralt-the-professional", "card-collector", "all-in", "armed-and-dangerous", "dendrologist", "mutant", "munchkin", "globetrotter", "fire-in-the-hole", "butcher-of-blaviken", "cant-touch-this", "what-was-that", "kaer-morhen-trained", "humpty-dumpty", "the-enemy-of-my-enemy", "environmentally-unfriendly", "that-is-the-evilest-thing", "overkill", "master-marksman", "o-limite-das-possibilidades"],
-      "listas": ["gwent-risco", "gwent-regioes", "contratos-base"],
+      "listas": ["gwent-risco", "gwent-regioes", "contratos-base", "kaer-morhen-receitas-lobo"],
       "pre_requisitos": [],
       "alertas": [],
       "spoiler": null
