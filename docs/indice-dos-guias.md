@@ -12,7 +12,7 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 
 The Witcher 3 passa a mostrar os ícones usados no mapa junto aos nomes dos locais dentro dos grupos expansíveis, com o mesmo componente da busca e as mesmas referências remotas por ID. O ícone de mapa foi retirado do cabeçalho. Os grupos agora também aparecem com um único local, incluindo os passos e as referências de checklist de Pomar Branco que antes usavam links diretos separados. Pomar Branco reúne os pontos relacionados por camada/título; as outras regiões mantêm seus vínculos editoriais. IDs, coordenadas, destinos e conclusões permanecem. [Padrão e componentes](interface-dos-guias.md#o-que-reutilizar).
 
-Sem testes, TypeScript, compilação ou abertura do aplicativo nesta revisão. Pendem a apresentação dos ícones com rede, a alternativa sem imagens, os grupos de Pomar Branco, foco por teclado e navegação aos pontos. O debug anterior ainda não contém esta revisão. Os registros abaixo descrevem as entregas anteriores.
+Sem testes, TypeScript, compilação ou abertura do aplicativo durante a revisão. Após pedido posterior, o debug foi recompilado com esta revisão: Vite 169 módulos/1,98 s e Tauri dev/5,99 s, sem testes ou abertura do aplicativo. Pendem a apresentação dos ícones com rede, a alternativa sem imagens, os grupos de Pomar Branco, foco por teclado e navegação aos pontos. Os registros abaixo descrevem as entregas anteriores.
 
 ## Controle para expandir locais no mapa — 15 de dezembro de 2026
 
