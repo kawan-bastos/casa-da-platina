@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug com a pausa do WebView2 ao minimizar · 15 de dezembro de 2026
+
+O Vite 7.3.8 compilou 170 módulos em 2,54 s com a configuração temporária de debug e avisou sobre um bloco JavaScript acima de 500 kB. O Tauri compilou o executável no perfil `dev [unoptimized + debuginfo]` em 37,53 s, com `--debug --no-bundle --locked --offline`. A primeira execução do Tauri encontrou acesso negado a `../dist`; a repetição com acesso local concluiu.
+
+O executável `src-tauri/target/debug/casa-da-platina.exe` inclui a pausa do WebView2 ao minimizar e usa o perfil de ensaio `com.casadaplatina.ensaio-pomar`. A abertura do aplicativo, os testes e a medição após a mudança continuam pendentes. [Diagnóstico e validação pendente](desempenho-da-janela.md)
+
 ## Pausa do WebView2 ao minimizar no Windows · 15 de dezembro de 2026
 
 A janela principal agora oculta o WebView2 ao minimizar e volta a exibi-lo ao restaurar pela barra de tarefas. O acompanhamento de conquistas Steam continua no processo nativo. A implementação foi registrada sem compilação, testes ou nova medição. [Diagnóstico, implementação e validação pendente](desempenho-da-janela.md)
