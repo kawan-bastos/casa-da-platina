@@ -31,7 +31,7 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
   const preparar = useCallback(() => prepararProgressoDoMapa(conta), [conta]);
   const controle = useProgressoDoJogo(identificador, true, preparar);
   const [mostrarHeartsOfStone, definirMostrarHeartsOfStone] = useState(true);
-  const filtrarMarcador = useCallback((ponto: MarcadorDeMapa) => mostrarHeartsOfStone || !ePontoDeHeartsOfStone(ponto), [mostrarHeartsOfStone]);
+  const filtrarMarcador = useCallback((ponto: Pick<MarcadorDeMapa, 'identificador'>) => mostrarHeartsOfStone || !ePontoDeHeartsOfStone(ponto), [mostrarHeartsOfStone]);
   const topo = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // Links do guia revelam a expansão para permitir a abertura do ponto solicitado.

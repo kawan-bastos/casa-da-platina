@@ -1,5 +1,7 @@
 # Receitas individuais e descrições de Toussaint
 
+O build release da candidata v0.12.0 inclui esta revisão dos 30 itens e das orientações do mapa. Não foram executados testes nem conferida a apresentação no aplicativo; a compilação não confirma os vínculos em uso. [Registro do build](verificacoes-de-versao.md#candidata-v0120-beta-para-windows). A declaração de ausência de compilação abaixo descreve o momento da revisão editorial.
+
 Revisão de 15 de dezembro de 2026, **sem testes e sem compilação**, a pedido do usuário. Complementa [Toussaint](mapa-de-toussaint.md), [Sistema de mapas](sistema-de-mapas.md) e [Desempenho](desempenho-dos-mapas.md). Preserva os **433 marcadores**, suas coordenadas, IDs, condições, categorias e exclusões. Não acrescenta interiores, outros mundos, plantas, colmeias, tocos, imagens ou novas posições.
 
 ## Checklist das 30 receitas

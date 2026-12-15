@@ -2,6 +2,8 @@
 
 Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda precisam de validação. Para criar ou revisar um guia, consulte o [padrão editorial](padrao-dos-guias.md).
 
+A candidata local `v0.12.0` foi compilada em 15 de dezembro de 2026 e inclui o estado atual dos três guias. A compilação TypeScript, o frontend e o instalador passaram; não foram executados testes nem aberta a janela. Isso não conclui a conferência visual ou a validação em gameplay. Os registros datados abaixo descrevem as verificações disponíveis em cada etapa. [Build da candidata](verificacoes-de-versao.md#candidata-v0120-beta-para-windows) · [Notas da beta](notas-beta-v0.12.0.md).
+
 | Jogo | Plataformas | Situação |
 | --- | --- | --- |
 | [The Witcher 3: Wild Hunt](#the-witcher-3-wild-hunt) | Steam, Xbox e PlayStation | Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Campanha de validação ainda incompleta. |
@@ -20,7 +22,7 @@ Os locais de cada capítulo aparecem em um grupo recolhido com ícones e contage
 
 Commit de implementação `1041f94`. A revisão reutiliza os componentes e dados atuais, incluindo os colecionáveis ilustrados, os grupos fechados, o player nativo e os pontos das receitas. Sem novos marcadores, coordenadas, chaves de progresso ou migrações. A referência de comportamento está em [Sistema de mapas](sistema-de-mapas.md#guia-readaptado-ao-mapa-atual--15-de-dezembro-de-2026), e o alcance da revisão em [Verificações](verificacoes-de-versao.md#readaptação-do-guia-ao-mapa-atual-sem-testes-ou-compilação--15-de-dezembro-de-2026).
 
-Esta readaptação ainda precisa de conferência pelo usuário no aplicativo e no jogo. **Não foram executados testes, checagem TypeScript, compilação, aplicativo ou push nesta entrega.** O debug anterior não contém estas alterações. Continuam pendentes os interiores, outros mundos, a localização do nobre de Vizíma, Einar e Olaf e as demais ressalvas regionais já documentadas. O progresso de gameplay de aproximadamente 50% não valida automaticamente esta revisão.
+Esta readaptação ainda precisa de conferência pelo usuário no aplicativo e no jogo. A compilação TypeScript e o build release da candidata v0.12.0 incluem estas alterações; não foram executados testes nem aberta a janela. Continuam pendentes os interiores, outros mundos, a localização do nobre de Vizíma, Einar e Olaf e as demais ressalvas regionais já documentadas. O progresso de gameplay de aproximadamente 50% não valida automaticamente esta revisão.
 
 ## Imagens de colecionáveis e conquistas de capítulo recolhidas — 15 de dezembro de 2026
 

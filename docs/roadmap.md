@@ -13,6 +13,7 @@
 - [x] `v0.9.0` — Atualizações para Windows com verificação, download e instalação pelo aplicativo. [Verificações](verificacoes-de-versao.md#verificação-da-v090)
 - [x] `v0.10.0` — Pausa da renderização ao recolher o aplicativo para a área de notificação. [Medição e verificações](verificacoes-de-versao.md#verificação-da-v0100)
 - [x] `v0.11.0` — Guias de **The Witcher 3** para Steam, Xbox e PlayStation com jogo base, **Hearts of Stone**, **Blood and Wine** e progresso por lista. [Escopo e verificações](verificacoes-de-versao.md#verificação-da-v0110)
+- [x] `v0.12.0` — Candidata beta local com guias de **Cuphead** e **Silent Hill 2 Remake**, componentes compartilhados, mapa integrado de The Witcher 3 e roteiros ampliados. Setup NSIS gerado localmente; publicação no GitHub pendente. [Notas da beta](notas-beta-v0.12.0.md) · [Build](verificacoes-de-versao.md#candidata-v0120-beta-para-windows)
 
 ## Distribuição no Windows
 
@@ -20,16 +21,16 @@
 
 ## Próximas versões
 
-O escopo da `v0.12.0` e das entregas seguintes será definido conforme os testes, o uso do aplicativo e as prioridades do projeto. Entre as possibilidades estão ampliar os guias e mapas, melhorar os fluxos existentes e facilitar a revisão e a publicação de conteúdo. Um beta público poderá ser aberto conforme a maturidade do aplicativo.
+A candidata local `v0.12.0` está preparada, mas ainda não foi publicada. As próximas entregas serão definidas conforme a validação dos guias, o uso do aplicativo e as prioridades do projeto. Um beta público poderá ser aberto conforme a maturidade do aplicativo e a configuração da distribuição.
 
 - [ ] `v1.0.0` — Primeira versão estável para Windows, com o catálogo online e os principais fluxos verificados em uma instalação limpa.
 
 ## Funcionalidades planejadas
 
-- Expansão do catálogo de mapas com conteúdo de jogos cuja licença possa ser verificada.
+- Guias e mapas de outros jogos, considerando a cobertura editorial e as licenças disponíveis.
 - Curadoria de guias externos e vídeos incorporados por meios autorizados.
 - Infraestrutura para traduções da interface.
-- Opções de aparência e acessibilidade, restauração dos padrões e atualizações automáticas do aplicativo.
+- Opções de aparência e acessibilidade, restauração dos padrões e configuração de produção das atualizações automáticas.
 - Novos recortes do catálogo e recomendações com base nas platinas concluídas.
 - Notificações de eventos confirmados, como sincronizações da Steam ou atualizações de conteúdo.
 

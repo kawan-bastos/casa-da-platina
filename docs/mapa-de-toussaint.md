@@ -1,6 +1,6 @@
 # Mapa de Toussaint
 
-Estado atual: a entrega inicial recebeu depois **debug solicitado sem testes** (Vite 166 módulos/2,07 s; Tauri dev/12,82 s). A [revisão das 30 receitas individuais e descrições](receitas-e-descricoes-de-toussaint.md) mantém os 433 pontos, acrescenta a coleção e os links por receita e especifica 49 orientações de atividades. Essa revisão posterior **não foi testada nem compilada**. O debug existente contém Toussaint inicial, sem os novos textos e itens. Os registros da entrega inicial abaixo são históricos quando indicam ausência de build.
+Estado atual: o build release da candidata v0.12.0 inclui os 433 pontos, as 30 receitas individuais e as orientações atuais. Não foram executados testes nem conferida a apresentação no aplicativo. Os registros da entrega inicial abaixo preservam o estado de cada etapa anterior à candidata atual. [Registro do build](verificacoes-de-versao.md#candidata-v0120-beta-para-windows).
 
 Entrega inicial de 15 de dezembro de 2026, **sem testes e sem compilação**, a pedido do usuário. Leia primeiro [Sistema de mapas](sistema-de-mapas.md), [Desempenho dos mapas](desempenho-dos-mapas.md), [Padrão editorial](padrao-dos-guias.md) e [Padrão de interface](interface-dos-guias.md). A quinta região entra em **The Witcher 3 → Mapa interativo → Toussaint**, no seletor existente. O conteúdo acompanha o aplicativo; o jogador não importa JSON nem instala um pacote.
 

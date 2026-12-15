@@ -1,6 +1,6 @@
 # Ampliação do mapa de Skellige
 
-Atualização de continuidade: depois da entrega descrita abaixo, o usuário pediu debug sem testes. A ampliação de 721 posições foi incorporada ao executável, com Vite em 1,76 s e Tauri em 10,89 s no perfil `dev [unoptimized + debuginfo]`. A adição posterior de [Kaer Morhen](mapa-de-kaer-morhen.md) também recebeu debug sem testes; a [revisão de receitas](receitas-do-lobo-em-kaer-morhen.md), acrescentada depois, não foi compilada ou testada. As menções de ausência de compilação abaixo descrevem o momento da entrega da ampliação.
+Atualização de continuidade em 15 de dezembro de 2026: o build release da candidata v0.12.0 inclui os 721 pontos de Skellige e as revisões atuais de Kaer Morhen e Toussaint. Não houve testes ou conferência no aplicativo. As menções de ausência de compilação abaixo descrevem o momento de cada entrega; veja o [registro do build](verificacoes-de-versao.md#candidata-v0120-beta-para-windows).
 
 Entrega de 15 de dezembro de 2026. Complementa [a montagem inicial](mapa-de-skellige.md), seguindo o [sistema de mapas](sistema-de-mapas.md) e a [otimização existente](desempenho-dos-mapas.md). **Sem testes e sem compilação**, por pedido do usuário. O conteúdo atual tem **721 posições: 717 anteriores, um baú pessoal e três posições complementares publicadas**. O acesso continua em **The Witcher 3 → Mapa interativo → Skellige**.
 

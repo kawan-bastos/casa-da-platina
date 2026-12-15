@@ -1,5 +1,17 @@
 # Verificações de versão
 
+## Candidata v0.12.0 beta para Windows
+
+Em 15 de dezembro de 2026, o usuário solicitou preparar uma nova nota de release, gerar o setup e fazer commit local. A versão foi atualizada para `0.12.0` em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`.
+
+O comando padrão `pnpm.cmd tauri build -- --locked` parou ao resolver `node_modules` com `EPERM`. A compilação prosseguiu pelos comandos diretos, usando `.tmp/vite-debug.config.ts` e uma configuração temporária do Tauri com `beforeBuildCommand` vazio:
+
+- `node node_modules/typescript/bin/tsc --noEmit` passou. Para corrigir os erros de tipo encontrados na montagem dos locais relacionados e no filtro dos pontos revelados, foram ajustadas as entradas e assinaturas em `src/guia-do-piloto.tsx`, `src/mapas-do-jogo.tsx` e `src/interface-do-mapa-witcher.tsx`.
+- `node node_modules/vite/bin/vite.js build --config .tmp/vite-debug.config.ts` compilou 170 módulos em 2,61 s. O Vite manteve o aviso de bloco JavaScript acima de 500 kB.
+- `node node_modules/@tauri-apps/cli/tauri.js build --config .tmp/tauri-production-build.json -- --locked` concluiu o perfil release em 58,29 s e gerou o setup NSIS x64 `src-tauri/target/release/bundle/nsis/Casa da Platina_0.12.0_x64-setup.exe` (8.038.156 bytes; SHA-256 `F140C126457774C9BB9CE0F867FE2632497A5810C173BDD7461E9D01033599FE`). O build precisou de acesso para canonicalizar `../dist`; o artefato foi escrito dentro do workspace.
+
+Nenhuma suíte de testes foi executada e o aplicativo não foi aberto. O build confirma a compilação e a geração do instalador, mas não valida a instalação, a apresentação visual, os serviços online ou as rotas em gameplay. Não houve publicação ou push. A release publicada mais recente do GitHub continua sendo a v0.11.0.
+
 ## Compilação debug do guia de Silent Hill 2, sem testes · 15 de dezembro de 2026
 
 O comando solicitado `pnpm.cmd exec vite build --configLoader runner` não encontrou `@vitejs/plugin-react`, conforme a limitação já registrada em [Desenvolvimento no Windows](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário). A interface compilou com o fallback temporário documentado `.tmp/vite-debug.config.ts`: Vite 7.3.8, 170 módulos, 2,33 s. Permaneceu o aviso de chunk JavaScript acima de 500 kB.
