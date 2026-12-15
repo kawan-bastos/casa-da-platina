@@ -1,0 +1,30 @@
+# Uso de CPU com a janela minimizada
+
+## Diagnóstico de 15 de dezembro de 2026
+
+A investigação usou o executável debug da v0.11.0, WebView2 158.0.4370.61, Windows com 16 processadores lógicos e um perfil temporário do WebView2. As coletas foram feitas sem jogo aberto. Os percentuais representam o tempo de CPU agregado dos processos do WebView2, normalizado pela capacidade total da máquina.
+
+| Cenário antes da mudança | CPU do WebView2 |
+| --- | ---: |
+| Início maximizado e depois minimizado na barra de tarefas, maior coleta de 10 segundos | 7,39% em média, com pico de 8,71% em um segundo |
+| Início na barra de tarefas, repetição | 3,01% em média |
+| Mesma repetição, com o brilho do perfil pausado temporariamente | 1,50% em média |
+| Aplicativo recolhido para a área de notificação, entre as coletas | 0,004% a 0,019% em média |
+
+O WebView2 continuava com `document.visibilityState === 'visible'` ao minimizar pela barra de tarefas. O brilho do perfil, o carrossel e a borda WebGL mantinham atividade mesmo com a janela minimizada. Ao recolher para a área de notificação, a página passava para `hidden`. O pico variou entre as coletas. O impacto no FPS dos jogos ficou fora da medição.
+
+## Implementação no Windows
+
+A inicialização registra um ouvinte de eventos na janela principal. O Windows envia `WM_SIZE` ao minimizar e ao restaurar, e o Tauri encaminha essa mensagem como `WindowEvent::Resized`. O ouvinte consulta `is_minimized()` e só ajusta o WebView2 quando o estado muda. Isso cobre o botão **Minimizar janela** e as ações de minimizar e restaurar do Windows. [Mensagem WM_SIZE](https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-size)
+
+Ao minimizar, o ouvinte oculta o WebView2 com a mesma operação de visibilidade usada ao recolher para a área de notificação. Ao restaurar, exibe o WebView2 na janela existente e a página retoma a renderização. A janela nativa continua acessível pela barra de tarefas. A preferência **Minimizar ao fechar** usa o fluxo próprio da área de notificação, que controla o ícone e a reabertura. [Visibilidade do controlador WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller?view=webview2-1.0.4258.31#get_isvisible)
+
+O acompanhamento de conquistas Steam roda no processo nativo, com leitura periódica a cada dois segundos. A pausa de renderização atua no WebView2. [Monitor Steam](../src-tauri/src/comandos_de_rastreamento_steam.rs) · [Ouvinte de minimização](../src-tauri/src/visibilidade_da_janela.rs) · [Área de notificação](../src-tauri/src/area_de_notificacao.rs)
+
+## Validação pendente
+
+A alteração foi registrada sem compilação, testes ou nova coleta. Os números acima são da investigação anterior à implementação. A faixa medida com o app na área de notificação serve como referência para a medição após minimizar pela barra de tarefas.
+
+- Repetir ciclos de minimização e restauração pela barra de tarefas, começando com a janela normal e maximizada. Conferir `hidden` e `visible`, retomada da renderização, navegação por teclado e permanência na mesma página.
+- Repetir o recolhimento e a reabertura pela área de notificação com **Minimizar ao fechar** ativado.
+- Medir a CPU do WebView2 com a janela minimizada e conferir se uma conquista Steam registrada nesse período aparece após restaurar.

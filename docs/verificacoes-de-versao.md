@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Pausa do WebView2 ao minimizar no Windows · 15 de dezembro de 2026
+
+A janela principal agora oculta o WebView2 ao minimizar e volta a exibi-lo ao restaurar pela barra de tarefas. O acompanhamento de conquistas Steam continua no processo nativo. A implementação foi registrada sem compilação, testes ou nova medição. [Diagnóstico, implementação e validação pendente](desempenho-da-janela.md)
+
 ## Compilação debug do guia de Silent Hill 2, sem testes · 15 de dezembro de 2026
 
 O comando solicitado `pnpm.cmd exec vite build --configLoader runner` não encontrou `@vitejs/plugin-react`, conforme a limitação já registrada em [Desenvolvimento no Windows](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário). A interface compilou com o fallback temporário documentado `.tmp/vite-debug.config.ts`: Vite 7.3.8, 170 módulos, 2,33 s. Permaneceu o aviso de chunk JavaScript acima de 500 kB.
