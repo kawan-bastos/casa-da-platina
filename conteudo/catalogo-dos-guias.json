@@ -3,7 +3,7 @@
   "guias": [
     {
       "id": "silent-hill-2-remake",
-      "versao": "1.0.0",
+      "versao": "1.0.1",
       "titulo": "Silent Hill 2 Remake",
       "plataformas": ["Steam", "Xbox", "PlayStation"],
       "estimativas": {
