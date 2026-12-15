@@ -227,9 +227,6 @@
 }
 .identidade-do-topo-do-guia { min-width: 0; }
 .locais-do-item-no-mapa { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; margin: 0.25rem 0 0.5rem 1.65rem; font-size: 0.8rem; }
-.locais-do-guia-no-mapa { margin-block: 0.7rem; }
-.locais-do-guia-no-mapa summary { cursor: pointer; }
-.locais-do-guia-no-mapa ul { display: grid; gap: 0.4rem; margin-block: 0.5rem; padding-inline-start: 1.2rem; }
 .topo-ficha-do-guia > .capa-no-topo-da-ficha { flex: none; width: 5.2rem; height: 7rem; object-fit: cover; border: 1px solid #657580; border-radius: 0.3rem; }
 .topo-ficha-do-guia:has(> .capa-no-topo-da-ficha) > .identidade-do-topo-do-guia { flex: 1 1 16rem; }
 @media (max-width: 700px) {
@@ -565,3 +562,37 @@
 .colecionaveis-do-capitulo h6 { font-size: 0.9rem; margin-block-end: 0.2rem; }
 .colecionaveis-do-capitulo ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.25rem; }
 .colecionaveis-do-capitulo li::marker { color: #97b6ca; }
+
+.guia-publicado details.locais-do-guia-no-mapa {
+  margin-block: 0.7rem;
+  border: 0;
+  background: transparent;
+}
+.guia-publicado details.locais-do-guia-no-mapa > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-block-size: 2.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #456479;
+  border-radius: 0.5rem;
+  background: #182a37;
+  color: var(--ciano-inicio);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.guia-publicado details.locais-do-guia-no-mapa > summary::-webkit-details-marker { display: none; }
+.guia-publicado details.locais-do-guia-no-mapa > summary::after { content: none; }
+.guia-publicado details.locais-do-guia-no-mapa > summary:hover { background: #203847; border-color: var(--ciano-inicio); }
+.guia-publicado details.locais-do-guia-no-mapa > summary:focus-visible { outline: 2px solid var(--foco-inicio); outline-offset: 3px; }
+.guia-publicado details.locais-do-guia-no-mapa[open] > summary { background: #1d3443; border-color: #6ca2bd; }
+.guia-publicado details.locais-do-guia-no-mapa > summary > svg { inline-size: 1.1rem; block-size: 1.1rem; }
+.guia-publicado details.locais-do-guia-no-mapa > summary > svg:last-child { transform: rotate(90deg); }
+.guia-publicado details.locais-do-guia-no-mapa[open] > summary > svg:last-child { transform: rotate(270deg); }
+.rotulo-dos-locais-no-mapa { overflow-wrap: anywhere; }
+.quantidade-de-locais-no-mapa { padding: 0.15rem 0.45rem; border-radius: 0.35rem; background: #0b1923; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.locais-do-guia-no-mapa > ul { display: grid; gap: 0.6rem; margin-block: 0.75rem 0; padding-inline-start: 1.5rem; }

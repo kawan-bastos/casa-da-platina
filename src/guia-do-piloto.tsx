@@ -238,7 +238,12 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
       secao: 'mapa', marcador: pontos[0].identificador,
     }, origem)}>{rotulo}</a>;
     return <details className="locais-do-guia-no-mapa">
-      <summary>{rotulo} ({pontos.length})</summary>
+      <summary>
+        <Icone nome="mapa" />
+        <span className="rotulo-dos-locais-no-mapa">{rotulo}</span>
+        <span className="quantidade-de-locais-no-mapa">{pontos.length}<span className="rotulo-acessivel"> locais</span></span>
+        <Icone nome="chevron" />
+      </summary>
       <ul>{pontos.map((ponto) => <li key={ponto.identificador}><a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, {
         secao: 'mapa', marcador: ponto.identificador,
       }, origem)}>{ponto.titulo}</a></li>)}</ul>
