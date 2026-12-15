@@ -68,6 +68,12 @@ As imagens de Elsa, Aldert e da carta de Zoltan aparecem diretamente nos passos 
 | Aldert diante das cartas de Gwent | Imagem de divulgação de The Witcher 3 na [GamesRadar+](https://www.gamesradar.com/games-like-hearthstone/). |
 | Carta Zoltan Chivay de força 5 | Arte de The Witcher 3 no [catálogo de cartas da Millenium](https://www.millenium.org/guide/195219.html). |
 
+### Imagens das cartas nos colecionáveis
+
+Em 15 de dezembro de 2026, foram associadas 254 entradas da coleção local às referências de faces de cartas de The Witcher 3 do [Gwent Cards Checklist](https://gwentcards.github.io/), incluindo Isca. O [catálogo JSON](https://gwentcards.github.io/cards.json) fornece nome e arquivo; o [repositório da fonte](https://github.com/gwentcards/gwentcards.github.io) e seu [catálogo de origem](https://github.com/gwentcards/gwentcards.github.io/blob/develop/cards.csv) registram as imagens originalmente referenciadas na Witcher Wiki. O registro local é [imagens-das-cartas-de-gwent.json](../conteudo/imagens-das-cartas-de-gwent.json), com data de consulta, raiz remota e nomes anteriores por cópia.
+
+As imagens são carregadas de `https://gwentcards.github.io/pictures/`; nenhum arquivo de carta foi baixado ou incluído no aplicativo. As artes pertencem aos respectivos titulares, incluindo CD PROJEKT RED, e ficam fora da licença GPL do código. Esta associação não estabelece autorização de redistribuição offline. Os títulos em português e as marcações anteriores permanecem. Carpeado não possui imagem nessa fonte e fica em texto, assim como os demais colecionáveis sem referência visual. Falhas de rede/imagem conservam o nome e o link do checklist.
+
 ### Ícones e vídeos no guia de The Witcher 3
 
 Os ícones das 78 conquistas são os publicados pela CD PROJEKT RED na Steam. O guia usa a mesma arte para os objetivos equivalentes de Xbox e PlayStation. Para o troféu exclusivo **O limite das possibilidades**, a imagem vem da lista PlayStation da edição correspondente. [Comunidade Steam](https://steamcommunity.com/achievements/292030) · [PS4 Complete Edition](https://www.exophase.com/game/the-witcher-3-wild-hunt-complete-edition-ps4/trophies/pt-BR/) · [PS5](https://www.exophase.com/game/the-witcher-3-wild-hunt-psn/trophies/pt-BR/)

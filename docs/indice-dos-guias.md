@@ -8,6 +8,14 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Guia incluído: jogo base e The Delicious Last Course. Campanha completa de validação pendente. |
 
+## Imagens de colecionáveis e conquistas de capítulo recolhidas — 15 de dezembro de 2026
+
+The Witcher 3, Silent Hill 2 Remake e Cuphead agora reúnem os cartões de fim de capítulo em **Conquistas deste capítulo** ou **Troféus deste capítulo**, fechado ao entrar/trocar de capítulo, com título, quantidade e seta visíveis. Os cartões dentro dos passos permanecem junto das instruções. O componente compartilhado também apresenta os grupos de locais do Witcher, preservando seus ícones e links.
+
+**The Witcher 3:** os colecionáveis de Gwent podem mostrar a face da carta junto ao nome, usando 254 referências remotas associadas às cópias já cadastradas, incluindo Isca. Carpeado, receitas, diagramas e outros itens sem imagem continuam em texto. Ao falhar a imagem, o item volta ao texto; se todas falharem, a lista volta à apresentação textual. As listas ilustradas usam grade responsiva e o acesso ao checklist permanece no nome e na imagem. **Silent Hill 2 e Cuphead:** colecionáveis permanecem em texto, sem ilustrações genéricas. [Padrão](interface-dos-guias.md#o-que-reutilizar) · [Fonte das imagens](conteudo-de-terceiros.md#imagens-das-cartas-nos-colecionáveis).
+
+Sem testes, TypeScript, compilação ou abertura do aplicativo nesta revisão. Pendente: conferir imagens com rede e ausência/falha de imagem, grade em janela estreita, foco/abertura por teclado, reinício fechado ao trocar de capítulo e destinos do checklist. O debug anterior não inclui esta revisão. Os registros abaixo são históricos.
+
 ## Ícones dos locais e grupos em Pomar Branco — 15 de dezembro de 2026
 
 The Witcher 3 passa a mostrar os ícones usados no mapa junto aos nomes dos locais dentro dos grupos expansíveis, com o mesmo componente da busca e as mesmas referências remotas por ID. O ícone de mapa foi retirado do cabeçalho. Os grupos agora também aparecem com um único local, incluindo os passos e as referências de checklist de Pomar Branco que antes usavam links diretos separados. Pomar Branco reúne os pontos relacionados por camada/título; as outras regiões mantêm seus vínculos editoriais. IDs, coordenadas, destinos e conclusões permanecem. [Padrão e componentes](interface-dos-guias.md#o-que-reutilizar).

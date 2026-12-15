@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Colecionáveis ilustrados e conquistas recolhidas, sem testes ou compilação · 15 de dezembro de 2026
+
+O componente compartilhado de colecionáveis recebeu imagens opcionais por item, grade responsiva para listas ilustradas e retorno ao texto se a imagem falhar. O Witcher associa 254 entradas de Gwent às faces das cartas do catálogo público já usado como referência, incluindo Isca; Carpeado e os demais itens sem imagem permanecem em texto. Foram incluídos somente metadados e uma permissão `img-src` restrita ao caminho remoto das imagens, sem arquivos de arte no pacote. Um gerador editorial temporário associou os nomes das cópias; isso não constitui teste do aplicativo.
+
+Nos três guias, os cartões de conquistas de fim de capítulo ficam em um grupo fechado inicialmente, com contador e seta. A chave por capítulo reinicia o grupo fechado ao trocar de capítulo. `GrupoRecolhivelDoCapitulo` também concentra a apresentação dos locais no mapa. Os cartões dos passos, os destinos e as chaves de progresso foram preservados. [Padrão](interface-dos-guias.md#o-que-reutilizar) · [Fontes e pendências](indice-dos-guias.md#imagens-de-colecionáveis-e-conquistas-de-capítulo-recolhidas--15-de-dezembro-de-2026).
+
+Nenhum teste, checagem TypeScript, compilação ou abertura do aplicativo foi executado. A pesquisa consultou os metadados públicos da fonte e a referência da imagem Isca na árvore do repositório; a apresentação e o carregamento no aplicativo permanecem pendentes. Entrega em commits locais, sem push. O debug anterior não contém esta revisão.
+
 ## Debug com ícones dos locais e grupos de Pomar Branco, sem testes · 15 de dezembro de 2026
 
 Após pedido explícito do usuário, Vite compilou **169 módulos em 1,98 s** e Tauri concluiu em **`dev [unoptimized + debuginfo]`, 5,99 s**. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado `com.casadaplatina.ensaio-pomar`, com `--debug --no-bundle --locked --offline`. O executável inclui os ícones da cartografia nas listas de locais, o cabeçalho sem ícone genérico e os grupos expansíveis de Pomar Branco. O Vite manteve o aviso de tamanho do chunk principal.
