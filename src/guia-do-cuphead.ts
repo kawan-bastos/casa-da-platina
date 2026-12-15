@@ -5,6 +5,7 @@ export const idSteamDoCuphead = 268910;
 export const caminhoDoCuphead = '#/jogos/steam/268910';
 export const slugDoCuphead = 'cuphead';
 export const dlcDoCuphead = 'The Delicious Last Course';
+export const idDaPlatinaDoCuphead = 'grand-uproar';
 export const jogoDoCuphead = {
   identificador: 'guia-casa-cuphead-steam-268910', titulo: 'Cuphead',
   descricao: 'Cuphead e Mugman precisam recuperar contratos para pagar uma dívida com o Diabo. Explore as Ilhas Tinteiro, aprenda os padrões dos chefes e combine tiro, salto e parry em batalhas desenhadas à mão.',
@@ -99,7 +100,7 @@ export const catalogoDoCuphead = objetivos.map(([titulo, texto, etapa, icone], i
 const secretos = new Set(['swing-you-sinner', 'selling-out', 'bravo-zulu-p-26', 'cutting-corners', 'high-roller', 'pacifist', 'rolling-sixes', 'a-horrible-night-to-have-a-curse', 'paladin']);
 export const podeOcultarConquistaDoCuphead = (id: string) => secretos.has(id);
 export const iconesDoCuphead = { ...Object.fromEntries(catalogoDoCuphead.map(({ id, icone }) => [id, icone])),
-  'grand-uproar': 'https://m.exophase.com/psn/awards/s/0840781.png' };
+  [idDaPlatinaDoCuphead]: 'https://m.exophase.com/psn/awards/s/0840781.png' };
 
 function lista(id: string, titulo: string, itens: readonly string[], dlc: string | null = null): ListaDeVerificacao {
   return { identificador: id, titulo, dlc, itens: itens.map((texto, i) => ({ identificador: `${id}-${i + 1}`, texto, spoiler: null })) };
@@ -159,7 +160,7 @@ function montarGuia(plataforma: PlataformaDoCuphead): Guia {
     identificador: id, titulo: plataforma === 'playstation' && id === 'a-kings-admiration' ? 'Endure' : titulo,
     texto, dlc, spoiler: null, listas: listasPorObjetivo[id] ?? [],
   }));
-  if (plataforma === 'playstation') conquistas.push({ identificador: 'grand-uproar', titulo: 'Grand Uproar',
+  if (plataforma === 'playstation') conquistas.push({ identificador: idDaPlatinaDoCuphead, titulo: 'Grand Uproar',
     texto: 'Obtenha todos os outros 28 troféus do jogo base. O DLC não é exigido para a platina.', dlc: null, spoiler: null, listas: [] });
   return {
     conquistas, listas: listasDoCuphead,
@@ -167,7 +168,7 @@ function montarGuia(plataforma: PlataformaDoCuphead): Guia {
       identificador: id, titulo, texto: local, dlc: dlc ? dlcDoCuphead : null, spoiler: null,
       pre_requisitos: [], alertas: [], listas: listasPorEtapa[id] ?? [],
       conquistas: [...catalogoDoCuphead.filter(({ etapa }) => etapa === id).map(({ id }) => id),
-        ...(id === 'expert' && plataforma === 'playstation' ? ['grand-uproar'] : [])],
+        ...(id === 'expert' && plataforma === 'playstation' ? [idDaPlatinaDoCuphead] : [])],
     })),
   };
 }

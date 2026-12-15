@@ -10,6 +10,8 @@ mod guias_online;
 mod inicializacao_windows;
 #[cfg(windows)]
 mod player_do_guia;
+#[cfg(windows)]
+mod visibilidade_da_janela;
 
 use std::path::Path;
 
@@ -330,6 +332,7 @@ fn main() {
             comandos_de_rastreamento_steam::preparar(aplicativo.handle(), &pasta);
             #[cfg(windows)]
             if let Some(janela) = aplicativo.get_webview_window("principal") {
+                visibilidade_da_janela::acompanhar_minimizacao(&janela);
                 player_do_guia::preparar(&janela);
             }
             Ok(())

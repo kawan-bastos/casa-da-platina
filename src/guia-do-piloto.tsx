@@ -5,7 +5,8 @@ import { ConsultaExterna } from './consulta-externa';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, GrupoRecolhivelDoCapitulo, ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia,
+  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, GrupoRecolhivelDoCapitulo, ObjetivosDoGuia, PassoDoGuia,
+  ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia,
   SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
@@ -313,6 +314,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     <EstruturaDoGuia idTitulo={tituloDoGuia}
       plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-witcher" opcoes={opcoesDePlataforma}
         selecionada={plataforma} aoEscolher={(valor) => aoEscolher(valor, edicao)} />}
+      progresso={salvo && <ProgressoDaPlatinaNoGuia key={`${plataforma}-${edicao}`}
+        conquistas={guia.conquistas} concluidas={concluidas} idDaPlatina={conquistaDaPlatina} />}
       indice={<IndiceDoGuiaDoWitcher parteAtiva={parteExibida} origem={origem} />}>
           {trofeus && <label className="campo edicao-do-guia-publicado">
             Edição PlayStation

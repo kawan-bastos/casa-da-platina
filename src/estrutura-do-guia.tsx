@@ -24,8 +24,8 @@ export function focarAoReabrirGuia(evento: MouseEvent<HTMLAnchorElement>, identi
   focarNoGuia(identificador);
 }
 
-export function EstruturaDoGuia({ idTitulo, plataformas, indice, children }: {
-  idTitulo: string; plataformas?: ReactNode; indice: ReactNode; children: ReactNode;
+export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, children }: {
+  idTitulo: string; plataformas?: ReactNode; progresso?: ReactNode; indice: ReactNode; children: ReactNode;
 }) {
   return (
     <article className="guia-publicado" aria-labelledby={idTitulo}>
@@ -33,11 +33,86 @@ export function EstruturaDoGuia({ idTitulo, plataformas, indice, children }: {
         <h2 id={idTitulo} tabIndex={-1}>Guia de Platina</h2>
         {plataformas}
       </header>
+      {progresso}
       <div className="grade-guia-publicado">
         {indice}
         <div className="painel leitura-guia-publicado">{children}</div>
       </div>
     </article>
+  );
+}
+
+type ContagemDoProgresso = { marcadas: number; total: number };
+
+function percentualDoProgresso({ marcadas, total }: ContagemDoProgresso) {
+  return total > 0 ? Math.round(marcadas / total * 100) : 0;
+}
+
+export function ProgressoDaPlatinaNoGuia({ conquistas, concluidas, idDaPlatina }: {
+  conquistas: readonly Conquista[];
+  concluidas: ReadonlySet<string>;
+  idDaPlatina: string;
+}) {
+  function contar(objetivos: readonly Conquista[]): ContagemDoProgresso {
+    return {
+      marcadas: objetivos.filter(({ identificador }) => concluidas.has(identificador)).length,
+      total: objetivos.length,
+    };
+  }
+
+  const jogoBase = conquistas.filter(({ dlc }) => dlc === null);
+  const expansoes = [...new Set(conquistas.flatMap(({ dlc }) => dlc === null ? [] : [dlc]))];
+  const temPlatina = jogoBase.some(({ identificador }) => identificador === idDaPlatina);
+  const rotulo = temPlatina ? 'troféus' : 'conquistas';
+  const progressoDaPlatina = contar(jogoBase.filter(({ identificador }) => identificador !== idDaPlatina));
+  const progressoCompleto = contar(conquistas);
+  const grupos = [
+    { nome: 'Jogo base', ...contar(jogoBase) },
+    ...expansoes.map((nome) => ({ nome, ...contar(conquistas.filter(({ dlc }) => dlc === nome)) })),
+  ];
+
+  return (
+    <details className="progresso-da-platina-no-guia">
+      <summary>
+        <span className="leitura-do-progresso-da-platina">
+          <span className="texto-do-progresso-da-platina">
+            <strong>Progresso rumo à platina</strong>
+            <span className="contagem-do-progresso-da-platina">
+              <b>{progressoDaPlatina.marcadas} de {progressoDaPlatina.total}</b> {rotulo} do jogo base
+            </span>
+          </span>
+          <span className="percentual-do-progresso-da-platina">{percentualDoProgresso(progressoDaPlatina)}%</span>
+        </span>
+        <span className="seta-do-progresso-da-platina">
+          <Icone nome="chevron" />
+        </span>
+        <progress className="barra-principal-da-platina" max={progressoDaPlatina.total}
+          value={progressoDaPlatina.marcadas} aria-hidden="true" />
+      </summary>
+      <div className="detalhes-do-progresso-da-platina">
+        <div className="progresso-completo-da-lista">
+          <div className="leitura-da-lista-completa">
+            <div>
+              <strong>Lista completa</strong>
+              <span>{progressoCompleto.marcadas} de {progressoCompleto.total} {rotulo}</span>
+            </div>
+            <b>{percentualDoProgresso(progressoCompleto)}%</b>
+          </div>
+          <progress max={progressoCompleto.total} value={progressoCompleto.marcadas}
+            aria-label="Lista completa" />
+        </div>
+        {expansoes.length > 0 && <ul className="faixas-do-progresso-da-platina">
+          {grupos.map(({ nome, marcadas, total }) => (
+            <li key={nome}>
+              <span>{nome}</span>
+              <small><b>{marcadas}</b> / {total} {rotulo}</small>
+              <progress max={total} value={marcadas} aria-label={nome} />
+            </li>
+          ))}
+        </ul>}
+        {temPlatina && <p className="nota-do-progresso-da-platina">A lista completa inclui o troféu de platina.</p>}
+      </div>
+    </details>
   );
 }
 

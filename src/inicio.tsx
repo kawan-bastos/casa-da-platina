@@ -1,5 +1,5 @@
 import { arteDoCuphead, capaDoCuphead, guiaPublicadoDoCuphead, idSteamDoCuphead } from './guia-do-cuphead';
-import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { BordaDoResumo } from './borda-do-resumo';
 import { jogosLocaisReais, percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { buscarNoCatalogoIncluido } from './catalogo-incluido';
@@ -215,9 +215,9 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
   const progressoDisponivel = jornadas?.tipo === 'pronto';
   const progressoCarregando = !jornadas;
 
-  function mudarDestaque(passo: number) {
+  const mudarDestaque = useCallback((passo = 1) => {
     escolherDestaque((atual) => (atual + passo + destaquesDoInicio.length) % destaquesDoInicio.length);
-  }
+  }, []);
 
   function cartaoDeGuia({ pacote, imagens, plataformas }: (typeof destaquesDoInicio)[number]) {
     const { jogo } = pacote;
@@ -246,9 +246,9 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
         <DestaqueDoJogo jogo={destaqueDoCatalogo ?? destaque.jogo} imagens={destaque.imagens} classe="destaque-inicio" nivel="h2"
           controles={destaquesDoInicio.length > 1 && <div className="alternar-destaque-do-inicio" role="group" aria-label="Jogos em destaque">
             <button type="button" aria-label="Destaque anterior" onClick={() => mudarDestaque(-1)}><Icone nome="chevron" /></button>
-            <button type="button" aria-label="Próximo destaque" onClick={() => mudarDestaque(1)}><Icone nome="chevron" /></button>
+            <button type="button" aria-label="Próximo destaque" onClick={() => mudarDestaque()}><Icone nome="chevron" /></button>
           </div>}
-          aoTerminarAnimacao={!efeitosReduzidos && destaquesDoInicio.length > 1 ? () => mudarDestaque(1) : undefined}
+          aoAvancarAutomaticamente={mudarDestaque}
           efeitosReduzidos={efeitosReduzidos}
           contexto={destaque.plataformas.join(' · ')}
           subtitulo={destaque.pacote.jogo.descricao}>
