@@ -8,6 +8,12 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Guia revisado no app. Campanha completa no jogo pendente. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Guia incluído: jogo base e The Delicious Last Course. Campanha completa de validação pendente. |
 
+## Controle para expandir locais no mapa — 15 de dezembro de 2026
+
+Em The Witcher 3, os grupos **Ver locais deste passo no mapa** e **Abrir locais relacionados no mapa**, usados nos passos e checklists, receberam aparência de botão expansível com fundo, borda, ícone, contador e seta de abertura. A lista conserva os links azuis e os destinos anteriores; um único ponto continua como link direto. A interação permanece em `details`/`summary` nativos, com foco visível e quebra de título. [Padrão](interface-dos-guias.md#o-que-reutilizar).
+
+Sem testes, compilação ou abertura do aplicativo nesta revisão. Pendem a conferência visual nos passos e checklists, teclado, janela estreita e navegação aos pontos. O debug existente ainda não contém esse ajuste.
+
 ## Links relacionados nos grupos recolhíveis — 15 de dezembro de 2026
 
 The Witcher 3, Silent Hill 2 Remake e Cuphead passam a compartilhar links de texto azul para conquistas e checklists relacionados. No Witcher, o estilo inclui as posições no mapa e o retorno do cartão do mapa ao roteiro ou à coleta. Os colecionáveis de fim de capítulo também usam azul. Foram retirados preenchimento, borda e espaçamento de botão desses vínculos, com sublinhado ao passar o mouse/receber foco e contorno para foco por teclado. Destinos, abertura dos grupos, cartões de conquista e gravação do progresso foram preservados. [Padrão de apresentação](interface-dos-guias.md#o-que-reutilizar).

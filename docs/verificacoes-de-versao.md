@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Aparência do controle de locais no mapa, sem testes ou compilação · 15 de dezembro de 2026
+
+Após o relato de que **Ver locais deste passo no mapa** não parecia clicável, o cabeçalho do grupo recebeu fundo, borda, ícone de mapa, contador separado e seta de abertura. O mesmo controle atende os grupos de locais dos checklists do Witcher. Foram preservados `details`/`summary` nativos, os links azuis internos, os destinos e o progresso. [Padrão](interface-dos-guias.md#o-que-reutilizar) · [Pendências](indice-dos-guias.md#controle-para-expandir-locais-no-mapa--15-de-dezembro-de-2026).
+
+Nenhum teste, checagem TypeScript, compilação ou abertura do aplicativo foi executado. A revisão se limitou ao código, ao diff e à imagem enviada pelo usuário. Entrega em commits locais, sem push; conferência visual e por teclado pendente. O debug anterior não inclui esta revisão.
+
 ## Debug com os links azuis, sem testes · 15 de dezembro de 2026
 
 Após pedido explícito do usuário, Vite compilou **167 módulos em 1,97 s** e Tauri concluiu em **`dev [unoptimized + debuginfo]`, 7,46 s**. Saída: `src-tauri/target/debug/casa-da-platina.exe`, no perfil isolado `com.casadaplatina.ensaio-pomar`, com `--debug --no-bundle --locked --offline`. O executável inclui os links azuis de conquistas, mapa e checklist. O Vite manteve o aviso de tamanho do chunk principal.
