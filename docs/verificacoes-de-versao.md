@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Desempenho de Velen e Novigrad · 14 de dezembro de 2026
+
+Após relato de travamentos, a leitura do motor identificou reconstrução integral dos marcadores ao alterar os resultados, manutenção de ícones fora da tela e sombra CSS permanente em todos eles. A correção usa atualização incremental por ID, recorte visual com margem de 25%, preservação de seleção/foco e reutilização dos objetos de ícone. Busca e contadores continuam completos. Os eventos de fim de navegação compartilham um quadro agendado, sem laço contínuo. A sombra fica nos ícones em interação, o terreno desliga o fade e adia a grade durante zoom contínuo. O salvamento deixa de recentralizar o mapa. [Diagnóstico, funcionamento e continuidade](desempenho-dos-mapas.md).
+
+**Sem testes, TypeScript, Vite, Cargo, compilação, abertura do aplicativo ou medição de desempenho em execução.** Foram consultados o código local e a documentação da versão instalada do Leaflet. Não há percentual de melhoria ou confirmação de fluidez nesta revisão; a conferência fica com o usuário. O executável existente não contém essa correção. Nenhum dado, licença, capa ou persistência foi alterado; nenhum push ou publicação foi feito.
+
 ## Botões de opções e alternância de Todos · 14 de dezembro de 2026
 
 Ocultar concluídos e Mostrar Hearts of Stone passaram a botões nativos na aba integrada, com `aria-pressed`, destaque ciano quando ativos, foco visível e operação por Enter/Espaço. O controle de concluídos continua aguardando o progresso carregar. O caminho não integrado conserva o checkbox anterior. Os filtros mantêm sua lógica, estado da sessão e independência dos contadores/conclusões.

@@ -4,6 +4,8 @@ Implementação de 14 de dezembro de 2026. Leia também [Sistema de mapas](siste
 
 O acesso continua em **The Witcher 3 → Mapa interativo → Velen e Novigrad**. Hearts of Stone amplia esse continente, sem criar outra região, outra aba ou mapa por plataforma. Os dados chegam com o aplicativo e não exigem importação. Terreno e ícones continuam exigindo internet. A composição compacta, capas, Centralizar, tela cheia, categorias arrastáveis, busca com ícones e ausência de seletor de spoilers/plataformas permanecem.
 
+Correção posterior de navegação: [Desempenho dos mapas](desempenho-dos-mapas.md) registra os gargalos encontrados e a atualização incremental com recorte visual. Os 700 pontos, o terreno, os contadores e o progresso não foram alterados. A correção de desempenho ainda não recebeu compilação ou testes.
+
 ## Conteúdo desta entrega
 
 Foram acrescentadas **101 posições explícitas de Hearts of Stone** às 599 anteriores, totalizando **700 pontos em Velen e Novigrad**. Pomar Branco continua com 58. Após o pedido de separação, a interface apresenta **Jogo base: N de 599** e **Hearts of Stone: M de 101**, em linhas compactas, sem somar os dois como progresso da platina. Pomar Branco apresenta somente Jogo base: N de 58. Cada contador usa todos os pontos de seu grupo na região, independentemente de filtros, busca ou Ocultar concluídos.

@@ -2,6 +2,8 @@
 
 Estado atualizado em 14 de dezembro de 2026. Leia este arquivo antes de modificar os mapas ou retomar o trabalho em outro chat. Ele consolida as decisões do usuário e o funcionamento do código atual. As fontes e configurações específicas estão em [Mapa de Pomar Branco](mapa-de-pomar-branco.md), [Velen e Novigrad, etapa base](mapa-de-velen-e-novigrad.md) e [Hearts of Stone, incluindo a cartografia atual do continente](mapa-de-hearts-of-stone.md); os ensaios anteriores estão em [Verificações de versão](verificacoes-de-versao.md).
 
+A correção de lentidão do continente está em [Desempenho dos mapas](desempenho-dos-mapas.md): atualização incremental por ID, ícones limitados à área visível com margem, catálogo completo para busca e contadores e redução de efeitos gráficos por ícone. Não restaurar `clearLayers()` a cada mudança dos resultados. Esta correção não recebeu testes nem compilação; o executável anterior não a contém.
+
 ## Orientações atuais do usuário
 
 - Não executar testes automatizados, abrir o aplicativo para testar ou realizar ensaios de interface por iniciativa própria. O usuário assumiu essa parte. Os roteiros de conferência nos documentos são para ele; não autorizam sua execução pelo próximo chat.
