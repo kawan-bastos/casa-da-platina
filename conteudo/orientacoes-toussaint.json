@@ -1,0 +1,209 @@
+{
+  "fonte_comunitaria": "https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-toussaint.js",
+  "consulta": "2026-12-15",
+  "criterio": "Redação própria em português, por nome de atividade da fonte. Referências factuais sem copiar mapas, coordenadas, imagens ou roteiros. Posições publicadas e avisos de campanha preservados; inícios e destinos finais podem ser diferentes.",
+  "raiz_das_referencias": "https://www.gamebanshee.com/thewitcher3/walkthrough/",
+  "missoes": {
+    "wildkingdom": {
+      "texto": "Leia o aviso de escolta e investigue a caravana destruída no Posto de comércio. Ouça o conde Borhis e siga os rastros antes de decidir sobre o basilisco. Salve antes da conversa com os caçadores: matar ou poupar a criatura muda o resultado e as oportunidades de virtude.",
+      "referencia": "mutualofbeauclairswildkingdom.php"
+    },
+    "knightstale": {
+      "texto": "Fale com Jacob junto à árvore que sangra e examine-a com os sentidos de bruxo. Investigue a cabana da bruxa e procure os restos de Gareth na caverna antes do ritual. Salve antes de negociar: ameaçar a bruxa ou realizar o ritual sem a pista pode prejudicar Jacob e Daphne.",
+      "referencia": "aknightstales.php"
+    },
+    "tilldeath": {
+      "texto": "Após ler o aviso, procure Charles Lanzano na taverna e investigue as catacumbas do cemitério à noite. Esconda-se atrás da estátua na cripta para ouvir os espíritos e decida qual urna mudar de lugar. Volte a Charles; contar a verdade é uma oportunidade de honra.",
+      "referencia": "tilldeathdoyoupart.php"
+    },
+    "granite": {
+      "texto": "Converse com o curador Rolande junto à estátua de Reginald. Examine as marcas do roubo e siga o perfume até Hughes. Salve antes de decidir o destino da peça: devolvê-la ao curador permite restaurar a estátua, enquanto deixá-la com Hughes produz outro desfecho.",
+      "referencia": "goodnessgraciousgreatballsofgranite.php"
+    },
+    "paperchase": {
+      "texto": "Ouça o antigo contratante e procure seu pagamento no banco Cianfanelli. Siga as exigências dos guichês, aguarde o intervalo e fale com as atendentes quando voltarem. Salve antes de cobrar Cianfanelli: aceitar esperar uma semana e exigir pagamento imediato têm consequências diferentes.",
+      "referencia": "paperchase.php"
+    },
+    "portrait": {
+      "texto": "Após o torneio de Guillaume, converse com o pintor no mercado e encontre-o ao meio-dia no portão combinado. Recupere os materiais seguindo o cheiro de tinta, prepare-se para um grifo e escolha a pose. No dia seguinte, volte ao artista se quiser comprar o retrato para Corvo Bianco.",
+      "referencia": "aportraitofthewitcherasanoldman.php"
+    },
+    "cosplay": {
+      "texto": "Fale com Gaston diante da propriedade Doren Alma e investigue o banquete interrompido. Salve antes de repetir a cerimônia à noite; equipe a máscara, a espada e o escudo indicados. Na luta, priorize as estátuas que lançam magia: o dano delas é alto mesmo para o nível sugerido.",
+      "referencia": "extremecosplay.php"
+    },
+    "grist": {
+      "texto": "Investigue o moinho do Conde de la Croix logo após A gaiola do louco, antes de concluir a missão principal seguinte. Resolva o confronto e examine pegadas, anúncio e sangue com os sentidos de bruxo. Essa ocorrência tem uma janela curta entre duas missões principais.",
+      "referencia": "amidstthemillsgrist.php"
+    },
+    "father": {
+      "texto": "Converse com os irmãos na entrada da caverna e procure Hugo seguindo os rastros de sangue após enfrentar as kikimoras. Ouça sua versão antes de julgar os outros. Se for buscar o filtro na água quente, use proteção e saia rapidamente; salve antes do reencontro da família.",
+      "referencia": "fatherknowsworst.php"
+    },
+    "sheers": {
+      "texto": "Após o torneio de Guillaume, fale com Le Papillon diante do salão. Abra a porta com Aard, encontre o mapa no andar superior e acompanhe a busca pelo barbeiro. Siga os rastros junto à cesta de ervas e salve antes de confrontar o cavaleiro na caverna.",
+      "referencia": "ofsheersandawitcherising.php"
+    },
+    "hunger": {
+      "texto": "Esta conversa depende de ter curado Marlene em A gaiola do louco. Aguarde sua recuperação em Corvo Bianco e pergunte sobre o futuro dela. Convidá-la a ficar é uma oportunidade de compaixão e revela a pista de seu antigo dote; visitar a casa sem esse desfecho não inicia a conversa.",
+      "referencia": "thehungergame.php"
+    },
+    "jailbird": {
+      "texto": "Durante a passagem pela prisão em uma das rotas de final, examine o tijolo solto no lado leste do pátio e leia o bilhete. Encontre martelo e cinzel na carroça, deposite-os no esconderijo e volte após uma semana. Essa atividade depende da rota que permite entrar na prisão.",
+      "referencia": "theperksofbeingajailbird.php"
+    },
+    "prophet": {
+      "texto": "No Templo Abandonado do Profeta Lebioda, abra a passagem frágil e enfrente a aparição do Grande Mendigo. Recolha os ossos do esqueleto e deposite-os no sarcófago vazio da parte externa da câmara. As receitas da Mantícora ficam em uma caixinha separada.",
+      "referencia": "thewordsoftheprophetsarewrittenonsarcophagi.php"
+    },
+    "ff_toussaint": {
+      "texto": "Procure os organizadores das três lutas e aposte antes de cada combate. O Colosso aceita três contra-ataques no desafio especial; Mancomb pode ser vencido escolhendo respostas que rimam. Complete também a luta de Águas Paradas para abrir a disputa contra o Maestro.",
+      "referencia": "fistsoffury-toussaint.php"
+    },
+    "ff_raging": {
+      "texto": "Após vencer as três lutas de Toussaint, fale com o organizador ao lado do Maestro. Ele exige que Geralt beba antes da disputa. Mantenha distância para provocar golpes mais fáceis de contra-atacar e confira o troféu de campeão após a vitória.",
+      "referencia": "ragingwolf.php"
+    },
+    "vc_dun": {
+      "texto": "Negocie com o vinicultor diante da caverna nas colinas de Dun Tynne. Elimine as centopeias gigantes no interior e volte para receber o pagamento. O comércio do contratante aparece depois da limpeza; aceitar o serviço não libera a loja imediatamente.",
+      "referencia": "vintnerscontract-duntynnehillside.php"
+    },
+    "vc_cleaning": {
+      "texto": "Converse com o vinicultor diante da caverna e investigue o funcionário desaparecido. Prepare-se para duas gárgulas, examine o corpo e o saque e retorne ao contratante após limpar o local. O pagamento encerra o serviço; os recipientes opcionais continuam separados.",
+      "referencia": "vintnerscontract-cleaningthosehardtoreachplaces.php"
+    },
+    "vc_rivecalme": {
+      "texto": "Fale com o vinicultor junto ao armazém Rivecalme e aceite investigar o depósito infestado. Entre, elimine os carniçais e procure os inimigos restantes nas passagens do local. Depois volte ao contratante para conferir o pagamento e a conclusão no Diário.",
+      "referencia": "vintnerscontract-rivecalmestorehouse.php"
+    },
+    "vc_chuchote": {
+      "texto": "Negocie com o vinicultor diante da Gruta Chuchote e elimine os aracnomorfos que ocupam o interior. Depois volte para receber a recompensa. A limpeza permite que ele abra o comércio; visitar a entrada sem eliminar os monstros não conclui o serviço.",
+      "referencia": "vintnerscontract-chuchotecave.php"
+    },
+    "vc_duchaton": {
+      "texto": "Converse com o vinicultor diante da caverna de Duchaton e prepare-se para um shaelmaar. Desvie de sua investida para fazê-lo bater na parede e ataque enquanto estiver vulnerável. Após derrotá-lo, retorne ao contratante para receber o pagamento.",
+      "referencia": "vintnerscontract-duchatoncrest.php"
+    },
+    "bf": {
+      "texto": "Após o contrato bovino, fale com Pafnuzio na Pedreira Ardaiso. Resolva as ocorrências dos cinco grupos e retorne para acompanhar a estátua concluída.",
+      "referencia": "bigfeettofill.php"
+    },
+    "bf1": {
+      "texto": "Defenda o primeiro grupo dos bandidos que atacam a estrada. Converse após o combate e confira a retomada do trabalho.",
+      "referencia": "bigfeettofill.php"
+    },
+    "bf2": {
+      "texto": "Converse com o segundo grupo junto à carroça. Vença a briga com os trabalhadores para permitir que o arquiteto retome a viagem.",
+      "referencia": "bigfeettofill.php"
+    },
+    "bf3": {
+      "texto": "Examine os cavalos e as carroças abandonadas do terceiro grupo. Siga as pegadas, derrote o spriggan e encontre os trabalhadores escondidos na caverna.",
+      "referencia": "bigfeettofill.php"
+    },
+    "bf4": {
+      "texto": "No acampamento do quarto grupo, siga sangue e rastros de kikimoras. Examine os restos no ninho e destrua os ovos com Igni.",
+      "referencia": "bigfeettofill.php"
+    },
+    "bf5": {
+      "texto": "Derrote os bandidos junto ao barco e desamarre o mercador do quinto grupo. Confira a libertação dos trabalhadores antes de voltar a Pafnuzio.",
+      "referencia": "bigfeettofill.php"
+    }
+  },
+  "cacas_ao_tesouro": {
+    "experiment": {
+      "texto": "Nas Ruínas da Prisão Bastoy, enfrente a vampira e procure o diário e a chave no corpo da mulher. Leia o documento e abra o pequeno baú junto ao baú maior no lado leste das ruínas. A receita da Mantícora na torre é outra coleta.",
+      "referencia": "thetoussaintprisonexperiment.php"
+    },
+    "stranger": {
+      "texto": "Procure o diário de Augustin e a chave no corpo junto à cabana, atento aos necrófagos. Leia a pista e siga para os campos de girassóis perto de Vermentino. Use os sentidos de bruxo para localizar e abrir o baú entre as plantas.",
+      "referencia": "donttakecandyfromastranger.php"
+    },
+    "carnarvon": {
+      "texto": "Derrote os barghests perto de Castel Ravello e recolha o diário de Carnarvon e a chave. A pista leva ao acampamento dos caçadores de tesouros a noroeste. Prepare-se contra veneno, elimine as arquesporas e abra o baú trancado.",
+      "referencia": "thecurseofcarnarvon.php"
+    },
+    "escapology": {
+      "texto": "Leia o diário de fuga no saco junto à árvore fora da prisão de Toussaint. Primeiro busque a chave no túnel submerso de fuga; depois abra o baú da câmara élfica debaixo d’água ao sul. Planeje os mergulhos e controle o fôlego.",
+      "referencia": "appliedescapology.php"
+    },
+    "suffering": {
+      "texto": "Investigue o corpo pendurado na árvore junto à casa abandonada e leia o diário, após lidar com a aparição. A pista leva às joias perto do santuário no limite sudoeste da propriedade Cutterin. Use os sentidos de bruxo e prepare-se para os monstros do terreno.",
+      "referencia": "thesufferingofyoungfrancois.php"
+    },
+    "again": {
+      "texto": "Examine o baú no porão do navio naufragado e leia o diário do capitão. Leve a chave para a caverna submersa, enfrente o shaelmaar e alcance o baú na saliência. Recolher a pista inicial não abre automaticamente o tesouro final.",
+      "referencia": "whatwasthisaboutagain.php"
+    },
+    "enjoytheplay": {
+      "texto": "No anfiteatro, recolha o diário e o vinho no corpo da mulher. Salve antes de acender as velas: refaça o percurso pelas pegadas para descobrir a ordem e acertar de primeira. Beba o vinho, enfrente a aparição e use a chave dela na passagem atrás da coluna caída.",
+      "referencia": "butotherthanthat.php"
+    },
+    "gardener": {
+      "texto": "Na oficina abandonada de tanoeiros, vença os bandidos e procure o saco com as ordens de Pellegrin e a chave do jardineiro. Leia as ordens e examine o baú escondido atrás dos barris na própria oficina.",
+      "referencia": "theinconstantgardener.php"
+    },
+    "eightdays": {
+      "texto": "No acampamento dos bandidos, recolha o relatório inacabado e a chave do baú de viagem. Siga a pista até o lago a leste e procure a carroça do viajante. Elimine os guardas restantes e saqueie os suprimentos para concluir a busca.",
+      "referencia": "aroundtheworldineightdays.php"
+    },
+    "selina": {
+      "texto": "Leia as ordens dos saqueadores nas catacumbas e procure a chave com Bruce na água junto ao cemitério Orlémurs. Depois volte ao baú trancado perto do túmulo de Selina. A chave e o tesouro ficam em locais distintos desta cadeia.",
+      "referencia": "thelastexploitsofselinasgang.php"
+    },
+    "widow": {
+      "texto": "Após enfrentar os afogadores, examine o corpo com a carta a Pascal e a pequena chave. Leia a carta e mergulhe até o navio naufragado próximo. Abra o baú trancado entre os destroços, atento ao fôlego.",
+      "referencia": "theblackwidow.php"
+    },
+    "filibert": {
+      "texto": "Na propriedade abandonada Casteldaccia, enfrente o cavaleiro espectral e leia as notas encontradas no corpo. No andar superior do edifício mais ao norte, examine o castiçal com os sentidos de bruxo e acione a alavanca para revelar o baú.",
+      "referencia": "filibertalwayspayshisdebts.php"
+    },
+    "doh": {
+      "texto": "Examine o acampamento destruído e recolha as ordens manchadas e a chave após lidar com os afogadores. A pista aponta para a carga do naufrágio a oeste. Mergulhe, procure o baú trancado entre os destroços e recolha o conteúdo.",
+      "referencia": "waitingforgoeanddoh.php"
+    },
+    "stink": {
+      "texto": "Na ponte guardada por trolls, procure a carta a Cosmo Cyrille e a chave no corpo. Leia a pista e vá ao lado sul de Coronata. Use os sentidos de bruxo para achar a caixa parcialmente enterrada no esterco e abri-la.",
+      "referencia": "coindoesntstink.php"
+    },
+    "spoon": {
+      "texto": "Na Cabine de caça de Trastamara, procure a chave-colher e leia o bilhete. Fale com o taverneiro de O Faisão, investigue o livro de receitas no porão e siga a pista até as Ruínas do Templo de Danamebi. As receitas culinárias encontradas ali não são diagramas de grão-mestre.",
+      "referencia": "spoontaneousprofits.php"
+    }
+  },
+  "encontros": {
+    "contract": {
+      "texto": "Durante O homem de Cintra, procure o documento de contrato que tem um bruxo como alvo e leia-o no inventário ao encontrá-lo. Este ponto indica uma ocorrência da campanha; não é um contrato de monstro oferecido a Geralt.",
+      "referencia_comunitaria": "event.contract; files/scripts/quests.js"
+    },
+    "grave": {
+      "texto": "Durante a investigação noturna do cemitério, desça às catacumbas e enfrente os saqueadores da cripta. Examine o saque e os documentos; a caça ligada a Selina tem outro marcador para acompanhar sua chave e seu baú.",
+      "referencia": "tilldeathdoyoupart.php"
+    },
+    "naughty": {
+      "texto": "Encontro posterior com Guillaume e Vivienne, condicionado ao desfecho do torneio e ao avanço da campanha. Procure os dois neste local para observar o resultado da história; eles não aparecem em todos os desfechos.",
+      "referencia_comunitaria": "event.naughty; files/scripts/quests.js e files/locales/en/general.js"
+    },
+    "ring": {
+      "texto": "Durante as festividades de A Fera de Toussaint, procure a mulher que perdeu o anel perto da água. Investigue com os sentidos de bruxo e devolva o objeto encontrado. É uma ajuda opcional da festa; não é parte do baralho ou das receitas.",
+      "referencia_comunitaria": "event.ring; files/scripts/quests.js",
+      "referencia_adicional": "https://deciphered.dev/apps/witcher3/"
+    },
+    "grain": {
+      "texto": "Interação opcional com os pavões dos Jardins do Palácio durante A Fera de Toussaint. Procure o copo de grãos na carroça e equipe-o para alimentar as aves. A coleta era problemática antes do patch 4.0; não trate o objeto como requisito da platina.",
+      "referencia_adicional": "https://witcher.fandom.com/wiki/Grain_cup"
+    },
+    "drunk": {
+      "texto": "Encontro com Guillaume após a conclusão da campanha de Toussaint. A presença e a conversa dependem do destino dele no torneio. Visite o local para acompanhar esse desfecho; não é uma nova luta do campeonato.",
+      "referencia_comunitaria": "event.drunk; files/scripts/quests.js"
+    },
+    "delwyn": {
+      "texto": "Durante A noite das longas presas, proteja Delwyn de Creigiau do katakan neste trecho da cidade. Intervenha antes que o cavaleiro seja morto e confira o resultado da conversa. O resgate pode contribuir para uma das cinco virtudes.",
+      "referencia_comunitaria": "event.delwyn; files/scripts/quests.js e files/locales/en/general.js"
+    },
+    "child": {
+      "texto": "Durante A noite das longas presas, procure a criança escondida sob a carroça. Elimine o katakan que a ameaça e confira se ela está a salvo antes de prosseguir pela cidade.",
+      "referencia_comunitaria": "event.child; files/scripts/quests.js e files/locales/en/general.js"
+    }
+  }
+}

@@ -19,7 +19,8 @@ Preservar autoria, atribuição e avisos, identificar alterações, não usar co
 
 Nomes oficiais: propriedade da CD PROJEKT RED. Seleção de 156 rótulos por correspondência do mesmo ID en/br entre content/content0/en.w3strings e br.w3strings, build Steam 26940956, na tabela local anteriormente preparada. Doze rótulos editoriais diferenciados. Grafias incorretas ou qualificadores da fonte são conservados como original, com o inglês oficial em original_localizacao quando diferente. Não foram incorporados arquivos de idioma integrais, diálogos ou ferramentas de extração. Os nomes do jogo não recebem a licença dos contribuidores comunitários.
 
-Gwent: os 19 adversários foram relacionados às cópias do checklist anterior pela identidade do vendedor, origem já registrada e referência factual. A numeração das cópias do aplicativo foi preservada, mesmo quando difere de cards.js da comunidade. As cartas iniciais recebidas de Monnier continuam manuais. Os 14 pontos de diagramas levam às cinco escolas existentes; um ponto não confirma as seis receitas da escola, sua fabricação ou equipamento.
+Gwent: os 19 adversários foram relacionados às cópias do checklist anterior pela identidade do vendedor, origem já registrada e referência factual. A numeração das cópias do aplicativo foi preservada, mesmo quando difere de cards.js da comunidade. As cartas iniciais recebidas de Monnier continuam manuais.
+Revisão de receitas e orientações: conteudo/receitas-grao-mestre-toussaint.json relaciona os 14 IDs da fonte a 30 receitas individuais de cinco escolas, com nomes descritivos e acessos redigidos em português. conteudo/orientacoes-toussaint.json registra referências e redação própria para 26 missões, 15 caças ao tesouro e oito encontros. Escola agregada, receita individual, fabricação, equipamento, mapa e conquistas continuam independentes. Nenhuma marcação anterior foi convertida em receita concluída. IDs, coordenadas e a atribuição comunitária foram preservados.
 
 Terreno: propriedade da CD PROJEKT RED, montagem de msinger a partir do REDkit.
 https://github.com/msinger/witcher3map/tree/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/maps/toussaint
@@ -49,6 +50,48 @@ https://www.gamebanshee.com/thewitcher3/walkthrough/feetascoldasice.php
 https://www.gamebanshee.com/thewitcher3/walkthrough/contract-bovineblues.php
 https://www.gamebanshee.com/thewitcher3/walkthrough/contract-thetufomonster.php
 https://www.gamebanshee.com/thewitcher3/walkthrough/equinephantoms.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/location-toussaint-n.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/location-toussaint-s.php
+https://vulkk.com/2023/02/08/how-to-get-the-grandmaster-wolven-gear-in-the-witcher-3-wolf-school-set/
+https://vulkk.com/2023/02/16/how-to-get-the-grandmaster-manticore-gear-in-the-witcher-3/
+https://www.gamebanshee.com/thewitcher3/walkthrough/mutualofbeauclairswildkingdom.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/aknightstales.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/tilldeathdoyoupart.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/goodnessgraciousgreatballsofgranite.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/paperchase.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/aportraitofthewitcherasanoldman.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/extremecosplay.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/amidstthemillsgrist.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/fatherknowsworst.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/ofsheersandawitcherising.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/thehungergame.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/theperksofbeingajailbird.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/thewordsoftheprophetsarewrittenonsarcophagi.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/fistsoffury-toussaint.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/ragingwolf.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/vintnerscontract-duntynnehillside.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/vintnerscontract-cleaningthosehardtoreachplaces.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/vintnerscontract-rivecalmestorehouse.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/vintnerscontract-chuchotecave.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/vintnerscontract-duchatoncrest.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/bigfeettofill.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/thetoussaintprisonexperiment.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/donttakecandyfromastranger.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/thecurseofcarnarvon.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/appliedescapology.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/thesufferingofyoungfrancois.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/whatwasthisaboutagain.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/butotherthanthat.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/theinconstantgardener.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/aroundtheworldineightdays.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/thelastexploitsofselinasgang.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/theblackwidow.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/filibertalwayspayshisdebts.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/waitingforgoeanddoh.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/coindoesntstink.php
+https://www.gamebanshee.com/thewitcher3/walkthrough/spoontaneousprofits.php
+https://witcher.fandom.com/wiki/Grain_cup
+https://deciphered.dev/apps/witcher3/
 
 Trabalho de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED.
 The Witcher e suas marcas pertencem aos respectivos titulares.

@@ -1,0 +1,184 @@
+{
+  "fonte": {
+    "endereco": "https://github.com/msinger/witcher3map/blob/76f436674a51e2b5a620d09ec82416b6f3ee7ee9/files/scripts/mapdata-toussaint.js",
+    "revisao": "76f436674a51e2b5a620d09ec82416b6f3ee7ee9",
+    "licenca_dos_dados_comunitarios": "CC BY-NC-SA 4.0",
+    "autoria_dos_dados": "untamed0, BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores",
+    "consulta": "2026-12-15",
+    "criterio": "Identidade das 30 receitas pelos campos id, school, upgrade e items dos 14 pontos publicados. Nomes descritivos e orientações próprios em português; sem novas coordenadas ou marcação automática."
+  },
+  "fontes_editoriais": [
+    "https://www.gamebanshee.com/thewitcher3/walkthrough/catschoolgear.php",
+    "https://www.gamebanshee.com/thewitcher3/walkthrough/griffinschoolgear.php",
+    "https://www.gamebanshee.com/thewitcher3/walkthrough/bearschoolgear.php",
+    "https://www.gamebanshee.com/thewitcher3/walkthrough/wolfschoolgear.php",
+    "https://www.gamebanshee.com/thewitcher3/walkthrough/grandmastermanticoregear.php",
+    "https://www.gamebanshee.com/thewitcher3/walkthrough/location-toussaint-n.php",
+    "https://www.gamebanshee.com/thewitcher3/walkthrough/location-toussaint-s.php",
+    "https://vulkk.com/2023/02/08/how-to-get-the-grandmaster-wolven-gear-in-the-witcher-3-wolf-school-set/",
+    "https://vulkk.com/2023/02/16/how-to-get-the-grandmaster-manticore-gear-in-the-witcher-3/"
+  ],
+  "lista": {
+    "identificador": "toussaint-receitas-grao-mestre",
+    "titulo": "Receitas de grão-mestre de Toussaint · coleta individual",
+    "dlc": "Blood and Wine"
+  },
+  "pontos": [
+    {
+      "identificador_fonte": "grandmasterFelineArmorDiag",
+      "escola": "Gato",
+      "item_do_conjunto": "diagrama-gato",
+      "local": "Quadro no edifício noroeste da Villa Vedette",
+      "texto": "Contorne a Villa Vedette até os andaimes no canto sudeste e escale o muro. Vença os bandidos e entre no edifício noroeste. Examine o quadro que esconde o diagrama da armadura. A chave dos bandidos permite abrir o portão para sair.",
+      "receitas": [
+        { "peca_fonte": "armor", "identificador": "toussaint-receita-grao-mestre-gato-armadura", "titulo": "Armadura do Gato · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "grandmasterFelineDiags1",
+      "escola": "Gato",
+      "item_do_conjunto": "diagrama-gato",
+      "local": "Bolsa no fundo da toca Covas de Brume",
+      "texto": "Entre na toca Covas de Brume e avance até o fundo, enfrentando as arquesporas. Procure a bolsa com as três receitas; preparar proteção contra veneno ajuda no percurso.",
+      "receitas": [
+        { "peca_fonte": "gauntlets", "identificador": "toussaint-receita-grao-mestre-gato-manoplas", "titulo": "Manoplas do Gato · grão-mestre" },
+        { "peca_fonte": "silverSword", "identificador": "toussaint-receita-grao-mestre-gato-espada-prata", "titulo": "Espada de prata do Gato · grão-mestre" },
+        { "peca_fonte": "steelSword", "identificador": "toussaint-receita-grao-mestre-gato-espada-aco", "titulo": "Espada de aço do Gato · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "grandmasterFelineDiags2",
+      "escola": "Gato",
+      "item_do_conjunto": "diagrama-gato",
+      "local": "Recipiente junto à fogueira de sinalização nas Ruínas do Palácio de Arthach",
+      "texto": "Prepare-se para a base hanseática das Ruínas do Palácio de Arthach. Procure o recipiente junto à fogueira de sinalização e recolha botas e calças. Derrotar o líder da base não adiciona essas receitas ao inventário.",
+      "receitas": [
+        { "peca_fonte": "boots", "identificador": "toussaint-receita-grao-mestre-gato-botas", "titulo": "Botas do Gato · grão-mestre" },
+        { "peca_fonte": "trousers", "identificador": "toussaint-receita-grao-mestre-gato-calcas", "titulo": "Calças do Gato · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "grandmasterGriffinDiags1",
+      "escola": "Grifo",
+      "item_do_conjunto": "diagrama-grifo",
+      "local": "Laboratório de Moreau sob o Castelo do Monte da Garça",
+      "texto": "No piso térreo do Castelo do Monte da Garça, desfaça a parede ilusória com o Olho de Nehaleni. No subsolo, encontre o cristal, encaixe-o no portal e use Aard. Atravesse, enfrente o golem e examine o laboratório de Moreau para recolher as três receitas.",
+      "receitas": [
+        { "peca_fonte": "armor", "identificador": "toussaint-receita-grao-mestre-grifo-armadura", "titulo": "Armadura do Grifo · grão-mestre" },
+        { "peca_fonte": "trousers", "identificador": "toussaint-receita-grao-mestre-grifo-calcas", "titulo": "Calças do Grifo · grão-mestre" },
+        { "peca_fonte": "silverSword", "identificador": "toussaint-receita-grao-mestre-grifo-espada-prata", "titulo": "Espada de prata do Grifo · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "grandmasterGriffinDiags2",
+      "escola": "Grifo",
+      "item_do_conjunto": "diagrama-grifo",
+      "local": "Baú sob a escada nas Ruínas do Forte Ussar",
+      "texto": "Vá às Ruínas do Forte Ussar, atento aos draconídeos. Examine o baú sob a escada e recolha botas, manoplas e espada de aço. O Local de Poder na caverna sob o forte é outra descoberta.",
+      "receitas": [
+        { "peca_fonte": "boots", "identificador": "toussaint-receita-grao-mestre-grifo-botas", "titulo": "Botas do Grifo · grão-mestre" },
+        { "peca_fonte": "gauntlets", "identificador": "toussaint-receita-grao-mestre-grifo-manoplas", "titulo": "Manoplas do Grifo · grão-mestre" },
+        { "peca_fonte": "steelSword", "identificador": "toussaint-receita-grao-mestre-grifo-espada-aco", "titulo": "Espada de aço do Grifo · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "manticoreArmorDiag",
+      "escola": "Mantícora",
+      "item_do_conjunto": "diagrama-manticora",
+      "local": "Oração de Merten na parede da caverna ao norte da Cabine de caça de Trastamara",
+      "texto": "Entre na caverna ao norte da Cabine de caça de Trastamara e procure o santuário com orações presas às paredes. Recolha e leia a oração de Merten: o diagrama da armadura está no verso do documento.",
+      "receitas": [
+        { "peca_fonte": "armor", "identificador": "toussaint-receita-grao-mestre-manticora-armadura", "titulo": "Armadura da Mantícora · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "manticoreGauntletsDiag",
+      "escola": "Mantícora",
+      "item_do_conjunto": "diagrama-manticora",
+      "local": "Lago a nordeste da Fazenda Basane",
+      "texto": "Procure o lago a nordeste da Fazenda Basane indicado pela caça de Merten. Examine o saque na água para encontrar as manoplas e a última carta de Merten; controle o fôlego ao mergulhar.",
+      "receitas": [
+        { "peca_fonte": "gauntlets", "identificador": "toussaint-receita-grao-mestre-manticora-manoplas", "titulo": "Manoplas da Mantícora · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "manticoreSilverSwordDiag",
+      "escola": "Mantícora",
+      "item_do_conjunto": "diagrama-manticora",
+      "local": "Caverna de alucinações a oeste de Beauclair",
+      "texto": "Entre na caverna a oeste de Beauclair indicada pela caça da Mantícora. Vença as bruxas, dê moedas aos mendigos e ajude o homem atacado pelas kikimoras. Quebre a parede com Aard no túnel seguinte e procure o pequeno baú junto à figura de Lebioda, no fim da subida.",
+      "receitas": [
+        { "peca_fonte": "silverSword", "identificador": "toussaint-receita-grao-mestre-manticora-espada-prata", "titulo": "Espada de prata da Mantícora · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "manticoreSteelSwordDiag",
+      "escola": "Mantícora",
+      "item_do_conjunto": "diagrama-manticora",
+      "local": "Cela na torre das Ruínas da Prisão Bastoy",
+      "texto": "Explore a torre das Ruínas da Prisão Bastoy e alcance a cela. Examine o esconderijo do diagrama e o diário do prisioneiro com os sentidos de bruxo. Recolha a espada de aço antes de seguir a próxima pista.",
+      "receitas": [
+        { "peca_fonte": "steelSword", "identificador": "toussaint-receita-grao-mestre-manticora-espada-aco", "titulo": "Espada de aço da Mantícora · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "manticoreDiags",
+      "escola": "Mantícora",
+      "item_do_conjunto": "diagrama-manticora",
+      "local": "Recipiente no Templo Abandonado do Profeta Lebioda",
+      "texto": "No Templo Abandonado do Profeta Lebioda, quebre a parede frágil com Aard e vença a aparição. Procure a caixinha sobre o pedestal de madeira junto à parede oposta à entrada da câmara. Ela guarda botas, calças e o diário do Grande Mendigo; os ossos no chão pertencem a outra missão.",
+      "receitas": [
+        { "peca_fonte": "boots", "identificador": "toussaint-receita-grao-mestre-manticora-botas", "titulo": "Botas da Mantícora · grão-mestre" },
+        { "peca_fonte": "trousers", "identificador": "toussaint-receita-grao-mestre-manticora-calcas", "titulo": "Calças da Mantícora · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "grandmasterUrsineDiags1",
+      "escola": "Urso",
+      "item_do_conjunto": "diagrama-urso",
+      "local": "Porão da casa arruinada no norte de Flovive",
+      "texto": "No norte de Flovive, encontre a casa arruinada e remova com Aard as pedras que bloqueiam o porão. Desça, enfrente as aparições e examine o saque das três receitas. As outras três peças estão na caverna a noroeste do povoado.",
+      "receitas": [
+        { "peca_fonte": "armor", "identificador": "toussaint-receita-grao-mestre-urso-armadura", "titulo": "Armadura do Urso · grão-mestre" },
+        { "peca_fonte": "gauntlets", "identificador": "toussaint-receita-grao-mestre-urso-manoplas", "titulo": "Manoplas do Urso · grão-mestre" },
+        { "peca_fonte": "silverSword", "identificador": "toussaint-receita-grao-mestre-urso-espada-prata", "titulo": "Espada de prata do Urso · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "grandmasterUrsineDiags2",
+      "escola": "Urso",
+      "item_do_conjunto": "diagrama-urso",
+      "local": "Corpo do bruxo na câmara central da caverna a noroeste de Flovive",
+      "texto": "Entre na caverna a noroeste de Flovive e prepare-se para centopeias gigantes. Procure o corpo do bruxo na pequena câmara perto do centro da caverna. Saqueie botas, calças e espada de aço; não basta recolher apenas os baús próximos.",
+      "receitas": [
+        { "peca_fonte": "boots", "identificador": "toussaint-receita-grao-mestre-urso-botas", "titulo": "Botas do Urso · grão-mestre" },
+        { "peca_fonte": "trousers", "identificador": "toussaint-receita-grao-mestre-urso-calcas", "titulo": "Calças do Urso · grão-mestre" },
+        { "peca_fonte": "steelSword", "identificador": "toussaint-receita-grao-mestre-urso-espada-aco", "titulo": "Espada de aço do Urso · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "grandmasterWolvenDiags1",
+      "escola": "Lobo",
+      "item_do_conjunto": "diagrama-lobo",
+      "local": "Restos do bruxo nas passagens das Ruínas do Palácio de Termes",
+      "texto": "Nas Ruínas do Palácio de Termes, encaixe o rubi roxo recolhido na entrada para atravessar a barreira. Avance pelo subsolo, abrindo paredes frágeis com Aard. Após a sala das aparições, procure os restos do bruxo na câmara a leste: ali estão manoplas e as duas espadas.",
+      "receitas": [
+        { "peca_fonte": "gauntlets", "identificador": "toussaint-receita-grao-mestre-lobo-manoplas", "titulo": "Manoplas do Lobo · grão-mestre" },
+        { "peca_fonte": "silverSword", "identificador": "toussaint-receita-grao-mestre-lobo-espada-prata", "titulo": "Espada de prata do Lobo · grão-mestre" },
+        { "peca_fonte": "steelSword", "identificador": "toussaint-receita-grao-mestre-lobo-espada-aco", "titulo": "Espada de aço do Lobo · grão-mestre" }
+      ]
+    },
+    {
+      "identificador_fonte": "grandmasterWolvenDiags2",
+      "escola": "Lobo",
+      "item_do_conjunto": "diagrama-lobo",
+      "local": "Bolsa nas passagens das Ruínas do Palácio de Termes",
+      "texto": "No subsolo das Ruínas do Palácio de Termes, avance até a sala com aparições e barghests. Na câmara à esquerda, examine a bolsa do bruxo: ela guarda armadura, botas e calças. As manoplas e espadas ficam nos restos do bruxo na câmara a leste.",
+      "receitas": [
+        { "peca_fonte": "armor", "identificador": "toussaint-receita-grao-mestre-lobo-armadura", "titulo": "Armadura do Lobo · grão-mestre" },
+        { "peca_fonte": "boots", "identificador": "toussaint-receita-grao-mestre-lobo-botas", "titulo": "Botas do Lobo · grão-mestre" },
+        { "peca_fonte": "trousers", "identificador": "toussaint-receita-grao-mestre-lobo-calcas", "titulo": "Calças do Lobo · grão-mestre" }
+      ]
+    }
+  ]
+}

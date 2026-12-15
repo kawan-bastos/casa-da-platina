@@ -76,7 +76,7 @@ await writeFile('conteudo/mapa-toussaint.json', JSON.stringify({ fonte: {
   nome: 'Witcher 3 Map · Toussaint', autoria: 'untamed0, BaHTsIzBEdEvi (root-BB), msinger, mcarver, Gerignak e colaboradores',
   revisao, endereco: `https://github.com/msinger/witcher3map/blob/${revisao}/files/scripts/mapdata-toussaint.js`,
   licenca: 'CC BY-NC-SA 4.0', endereco_licenca: 'https://creativecommons.org/licenses/by-nc-sa/4.0/', consulta: '2026-12-15',
-  alteracoes: 'Seleção de posições planas publicadas, exclusão de entradas inexistentes e fotografia fora da área jogável, nomes selecionados e redação própria em português. Blood and Wine explícito em cada ponto, 19 cartas relacionadas por identidade do vendedor com numeração anterior preservada, vínculos aos passos e checklists existentes. Sem interiores, recursos naturais, imagens ou alteração do motor otimizado.'
+  alteracoes: 'Seleção de posições planas publicadas, exclusões e nomes selecionados em português. Revisão editorial das orientações e das 30 receitas individuais de grão-mestre em 14 posições. Blood and Wine explícito em cada ponto, 19 cartas com numeração anterior preservada, vínculos aos passos e checklists. Sem novas posições, interiores, recursos naturais, imagens ou alteração do motor otimizado.'
 }, localizacao: localizacao.fonte, excluidos, quantidades,
   identificador: 'toussaint', titulo: 'Toussaint', camadas,
   regioes: [{ identificador: 'toussaint', titulo: 'Toussaint', imagem: '', largura: 9216, altura: 9216, marcadores }],

@@ -7,7 +7,7 @@
     "licenca": "CC BY-NC-SA 4.0",
     "endereco_licenca": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "consulta": "2026-12-15",
-    "alteracoes": "Seleção de posições planas publicadas, exclusão de entradas inexistentes e fotografia fora da área jogável, nomes selecionados e redação própria em português. Blood and Wine explícito em cada ponto, 19 cartas relacionadas por identidade do vendedor com numeração anterior preservada, vínculos aos passos e checklists existentes. Sem interiores, recursos naturais, imagens ou alteração do motor otimizado."
+    "alteracoes": "Seleção de posições planas publicadas, exclusões e nomes selecionados em português. Revisão editorial das orientações e das 30 receitas individuais de grão-mestre em 14 posições. Blood and Wine explícito em cada ponto, 19 cartas com numeração anterior preservada, vínculos aos passos e checklists. Sem novas posições, interiores, recursos naturais, imagens ou alteração do motor otimizado."
   },
   "localizacao": {
     "titular": "CD PROJEKT RED",
@@ -789,7 +789,8 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": []
           },
@@ -6012,7 +6013,7 @@
         {
           "identificador": "toussaint-encontro-1-1",
           "titulo": "Contrato para um bruxo",
-          "texto": "Observe o encontro e converse com os envolvidos antes de agir. A presença pode depender da campanha; confira o resultado no jogo antes de marcar o ponto. Acesso durante O homem de Cintra.",
+          "texto": "Durante O homem de Cintra, procure o documento de contrato que tem um bruxo como alvo e leia-o no inventário ao encontrá-lo. Este ponto indica uma ocorrência da campanha; não é um contrato de monstro oferecido a Geralt. Acesso durante O homem de Cintra.",
           "camada": "eventos",
           "expansao": "Blood and Wine",
           "x": 4381.952,
@@ -6034,7 +6035,7 @@
         {
           "identificador": "toussaint-encontro-2-1",
           "titulo": "Ladrões de túmulos",
-          "texto": "Observe o encontro e converse com os envolvidos antes de agir. A presença pode depender da campanha; confira o resultado no jogo antes de marcar o ponto. Acesso durante Descanse em pedaços. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
+          "texto": "Durante a investigação noturna do cemitério, desça às catacumbas e enfrente os saqueadores da cripta. Examine o saque e os documentos; a caça ligada a Selina tem outro marcador para acompanhar sua chave e seu baú. Acesso durante Descanse em pedaços. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
           "camada": "eventos",
           "expansao": "Blood and Wine",
           "x": 4184,
@@ -6056,7 +6057,7 @@
         {
           "identificador": "toussaint-encontro-3-1",
           "titulo": "Penas rebeldes",
-          "texto": "Observe o encontro e converse com os envolvidos antes de agir. A presença pode depender da campanha; confira o resultado no jogo antes de marcar o ponto. Disponível após Por mais humilde que seja....",
+          "texto": "Encontro posterior com Guillaume e Vivienne, condicionado ao desfecho do torneio e ao avanço da campanha. Procure os dois neste local para observar o resultado da história; eles não aparecem em todos os desfechos. Disponível após Por mais humilde que seja....",
           "camada": "eventos",
           "expansao": "Blood and Wine",
           "x": 3641.984,
@@ -6077,7 +6078,7 @@
         {
           "identificador": "toussaint-encontro-4-1",
           "titulo": "Anel de noivado perdido",
-          "texto": "Observe o encontro e converse com os envolvidos antes de agir. A presença pode depender da campanha; confira o resultado no jogo antes de marcar o ponto. Acesso durante A Fera de Toussaint.",
+          "texto": "Durante as festividades de A Fera de Toussaint, procure a mulher que perdeu o anel perto da água. Investigue com os sentidos de bruxo e devolva o objeto encontrado. É uma ajuda opcional da festa; não é parte do baralho ou das receitas. Acesso durante A Fera de Toussaint.",
           "camada": "eventos",
           "expansao": "Blood and Wine",
           "x": 3646.016,
@@ -6098,7 +6099,7 @@
         {
           "identificador": "toussaint-encontro-5-1",
           "titulo": "Xícara de grãos",
-          "texto": "Observe o encontro e converse com os envolvidos antes de agir. A presença pode depender da campanha; confira o resultado no jogo antes de marcar o ponto. Acesso durante A Fera de Toussaint.",
+          "texto": "Interação opcional com os pavões dos Jardins do Palácio durante A Fera de Toussaint. Procure o copo de grãos na carroça e equipe-o para alimentar as aves. A coleta era problemática antes do patch 4.0; não trate o objeto como requisito da platina. Acesso durante A Fera de Toussaint.",
           "camada": "eventos",
           "expansao": "Blood and Wine",
           "x": 3422.976,
@@ -6120,7 +6121,7 @@
         {
           "identificador": "toussaint-encontro-6-1",
           "titulo": "Guillaume embriagado",
-          "texto": "Observe o encontro e converse com os envolvidos antes de agir. A presença pode depender da campanha; confira o resultado no jogo antes de marcar o ponto. A disponibilidade depende do avanço de Por mais humilde que seja.... Disponível após Por mais humilde que seja....",
+          "texto": "Encontro com Guillaume após a conclusão da campanha de Toussaint. A presença e a conversa dependem do destino dele no torneio. Visite o local para acompanhar esse desfecho; não é uma nova luta do campeonato. A disponibilidade depende do avanço de Por mais humilde que seja.... Disponível após Por mais humilde que seja....",
           "camada": "eventos",
           "expansao": "Blood and Wine",
           "x": 3908.032,
@@ -6141,7 +6142,7 @@
         {
           "identificador": "toussaint-encontro-7-1",
           "titulo": "Socorro a Delwyn de Creigiau",
-          "texto": "Observe o encontro e converse com os envolvidos antes de agir. A presença pode depender da campanha; confira o resultado no jogo antes de marcar o ponto. Acesso durante A noite das longas presas.",
+          "texto": "Durante A noite das longas presas, proteja Delwyn de Creigiau do katakan neste trecho da cidade. Intervenha antes que o cavaleiro seja morto e confira o resultado da conversa. O resgate pode contribuir para uma das cinco virtudes. Acesso durante A noite das longas presas.",
           "camada": "eventos",
           "expansao": "Blood and Wine",
           "x": 3803.008,
@@ -6162,7 +6163,7 @@
         {
           "identificador": "toussaint-encontro-8-1",
           "titulo": "Resgate de uma criança",
-          "texto": "Observe o encontro e converse com os envolvidos antes de agir. A presença pode depender da campanha; confira o resultado no jogo antes de marcar o ponto. Acesso durante A noite das longas presas.",
+          "texto": "Durante A noite das longas presas, procure a criança escondida sob a carroça. Elimine o katakan que a ameaça e confira se ela está a salvo antes de prosseguir pela cidade. Acesso durante A noite das longas presas.",
           "camada": "eventos",
           "expansao": "Blood and Wine",
           "x": 4147.008,
@@ -6338,8 +6339,8 @@
         },
         {
           "identificador": "toussaint-diagrama-1-1",
-          "titulo": "Diagrama: armadura do Gato · grão-mestre",
-          "texto": "Examine o quadro na Villa Vedette para encontrar a receita. Recolha: armadura. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto.",
+          "titulo": "Diagrama: Armadura do Gato · grão-mestre",
+          "texto": "Contorne a Villa Vedette até os andaimes no canto sudeste e escale o muro. Vença os bandidos e entre no edifício noroeste. Examine o quadro que esconde o diagrama da armadura. A chave dos bandidos permite abrir o portão para sair. Receitas: Armadura do Gato. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 5188.992,
@@ -6356,10 +6357,12 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-gato"
+              "diagrama-gato",
+              "toussaint-receita-grao-mestre-gato-armadura"
             ]
           },
           "conquistas": [],
@@ -6369,7 +6372,7 @@
         {
           "identificador": "toussaint-diagrama-2-1",
           "titulo": "Diagramas do Gato · grão-mestre",
-          "texto": "Procure o recipiente na toca de monstros das Covas de Brume. Recolha: manoplas, espada de prata, espada de aço. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto.",
+          "texto": "Entre na toca Covas de Brume e avance até o fundo, enfrentando as arquesporas. Procure a bolsa com as três receitas; preparar proteção contra veneno ajuda no percurso. Receitas: Manoplas do Gato, Espada de prata do Gato, Espada de aço do Gato. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 4928,
@@ -6386,10 +6389,14 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-gato"
+              "diagrama-gato",
+              "toussaint-receita-grao-mestre-gato-manoplas",
+              "toussaint-receita-grao-mestre-gato-espada-prata",
+              "toussaint-receita-grao-mestre-gato-espada-aco"
             ]
           },
           "conquistas": [],
@@ -6399,7 +6406,7 @@
         {
           "identificador": "toussaint-diagrama-3-1",
           "titulo": "Diagramas do Gato · grão-mestre",
-          "texto": "Procure o recipiente perto da fogueira de sinalização da base nas Ruínas do Palácio de Arthach. Recolha: botas, calças. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto.",
+          "texto": "Prepare-se para a base hanseática das Ruínas do Palácio de Arthach. Procure o recipiente junto à fogueira de sinalização e recolha botas e calças. Derrotar o líder da base não adiciona essas receitas ao inventário. Receitas: Botas do Gato, Calças do Gato. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 4576,
@@ -6416,10 +6423,13 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-gato"
+              "diagrama-gato",
+              "toussaint-receita-grao-mestre-gato-botas",
+              "toussaint-receita-grao-mestre-gato-calcas"
             ]
           },
           "conquistas": [],
@@ -6429,7 +6439,7 @@
         {
           "identificador": "toussaint-diagrama-4-1",
           "titulo": "Diagramas do Grifo · grão-mestre",
-          "texto": "Investigue o laboratório subterrâneo sob o Castelo do Monte da Garça seguindo a caça indicada por Lafargue. Recolha: armadura, calças, espada de prata. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
+          "texto": "No piso térreo do Castelo do Monte da Garça, desfaça a parede ilusória com o Olho de Nehaleni. No subsolo, encontre o cristal, encaixe-o no portal e use Aard. Atravesse, enfrente o golem e examine o laboratório de Moreau para recolher as três receitas. Receitas: Armadura do Grifo, Calças do Grifo, Espada de prata do Grifo. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 6953.024,
@@ -6447,10 +6457,14 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-grifo"
+              "diagrama-grifo",
+              "toussaint-receita-grao-mestre-grifo-armadura",
+              "toussaint-receita-grao-mestre-grifo-calcas",
+              "toussaint-receita-grao-mestre-grifo-espada-prata"
             ]
           },
           "conquistas": [],
@@ -6460,7 +6474,7 @@
         {
           "identificador": "toussaint-diagrama-5-1",
           "titulo": "Diagramas do Grifo · grão-mestre",
-          "texto": "Examine o baú sob a escada nas Ruínas do Forte Ussar. Recolha: botas, manoplas, espada de aço. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto.",
+          "texto": "Vá às Ruínas do Forte Ussar, atento aos draconídeos. Examine o baú sob a escada e recolha botas, manoplas e espada de aço. O Local de Poder na caverna sob o forte é outra descoberta. Receitas: Botas do Grifo, Manoplas do Grifo, Espada de aço do Grifo. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 7460.992,
@@ -6477,10 +6491,14 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-grifo"
+              "diagrama-grifo",
+              "toussaint-receita-grao-mestre-grifo-botas",
+              "toussaint-receita-grao-mestre-grifo-manoplas",
+              "toussaint-receita-grao-mestre-grifo-espada-aco"
             ]
           },
           "conquistas": [],
@@ -6489,8 +6507,8 @@
         },
         {
           "identificador": "toussaint-diagrama-6-1",
-          "titulo": "Diagrama: armadura da Mantícora · grão-mestre",
-          "texto": "Investigue a caverna ao norte da Cabine de caça de Trastamara; examine os documentos ligados à busca de Merten. Recolha: armadura. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto.",
+          "titulo": "Diagrama: Armadura da Mantícora · grão-mestre",
+          "texto": "Entre na caverna ao norte da Cabine de caça de Trastamara e procure o santuário com orações presas às paredes. Recolha e leia a oração de Merten: o diagrama da armadura está no verso do documento. Receitas: Armadura da Mantícora. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 6160,
@@ -6507,10 +6525,12 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-manticora"
+              "diagrama-manticora",
+              "toussaint-receita-grao-mestre-manticora-armadura"
             ]
           },
           "conquistas": [],
@@ -6519,8 +6539,8 @@
         },
         {
           "identificador": "toussaint-diagrama-7-1",
-          "titulo": "Diagrama: manoplas da Mantícora · grão-mestre",
-          "texto": "Procure o recipiente no lago a nordeste da Fazenda Basane; observe o fôlego ao entrar na água. Recolha: manoplas. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto.",
+          "titulo": "Diagrama: Manoplas da Mantícora · grão-mestre",
+          "texto": "Procure o lago a nordeste da Fazenda Basane indicado pela caça de Merten. Examine o saque na água para encontrar as manoplas e a última carta de Merten; controle o fôlego ao mergulhar. Receitas: Manoplas da Mantícora. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 6795.008,
@@ -6537,10 +6557,12 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-manticora"
+              "diagrama-manticora",
+              "toussaint-receita-grao-mestre-manticora-manoplas"
             ]
           },
           "conquistas": [],
@@ -6549,8 +6571,8 @@
         },
         {
           "identificador": "toussaint-diagrama-8-1",
-          "titulo": "Diagrama: espada de prata da Mantícora · grão-mestre",
-          "texto": "Explore a caverna a oeste de Beauclair seguindo os objetivos da caça de Merten. Recolha: espada de prata. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
+          "titulo": "Diagrama: Espada de prata da Mantícora · grão-mestre",
+          "texto": "Entre na caverna a oeste de Beauclair indicada pela caça da Mantícora. Vença as bruxas, dê moedas aos mendigos e ajude o homem atacado pelas kikimoras. Quebre a parede com Aard no túnel seguinte e procure o pequeno baú junto à figura de Lebioda, no fim da subida. Receitas: Espada de prata da Mantícora. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 3260.032,
@@ -6568,10 +6590,12 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-manticora"
+              "diagrama-manticora",
+              "toussaint-receita-grao-mestre-manticora-espada-prata"
             ]
           },
           "conquistas": [],
@@ -6580,8 +6604,8 @@
         },
         {
           "identificador": "toussaint-diagrama-9-1",
-          "titulo": "Diagrama: espada de aço da Mantícora · grão-mestre",
-          "texto": "Examine a cela na torre em ruínas da Prisão Bastoy. Recolha: espada de aço. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto.",
+          "titulo": "Diagrama: Espada de aço da Mantícora · grão-mestre",
+          "texto": "Explore a torre das Ruínas da Prisão Bastoy e alcance a cela. Examine o esconderijo do diagrama e o diário do prisioneiro com os sentidos de bruxo. Recolha a espada de aço antes de seguir a próxima pista. Receitas: Espada de aço da Mantícora. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 2740.032,
@@ -6598,10 +6622,12 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-manticora"
+              "diagrama-manticora",
+              "toussaint-receita-grao-mestre-manticora-espada-aco"
             ]
           },
           "conquistas": [],
@@ -6611,7 +6637,7 @@
         {
           "identificador": "toussaint-diagrama-10-1",
           "titulo": "Diagramas da Mantícora · grão-mestre",
-          "texto": "Explore o Templo Abandonado do Profeta Lebioda e examine o recipiente da caça. Recolha: botas, calças. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
+          "texto": "No Templo Abandonado do Profeta Lebioda, quebre a parede frágil com Aard e vença a aparição. Procure a caixinha sobre o pedestal de madeira junto à parede oposta à entrada da câmara. Ela guarda botas, calças e o diário do Grande Mendigo; os ossos no chão pertencem a outra missão. Receitas: Botas da Mantícora, Calças da Mantícora. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 3707.008,
@@ -6629,10 +6655,13 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-manticora"
+              "diagrama-manticora",
+              "toussaint-receita-grao-mestre-manticora-botas",
+              "toussaint-receita-grao-mestre-manticora-calcas"
             ]
           },
           "conquistas": [],
@@ -6642,7 +6671,7 @@
         {
           "identificador": "toussaint-diagrama-11-1",
           "titulo": "Diagramas do Urso · grão-mestre",
-          "texto": "Procure o porão da casa arruinada em Flovive; o ponto fica abaixo da superfície. Recolha: armadura, manoplas, espada de prata. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
+          "texto": "No norte de Flovive, encontre a casa arruinada e remova com Aard as pedras que bloqueiam o porão. Desça, enfrente as aparições e examine o saque das três receitas. As outras três peças estão na caverna a noroeste do povoado. Receitas: Armadura do Urso, Manoplas do Urso, Espada de prata do Urso. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 5884.992,
@@ -6660,10 +6689,14 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-urso"
+              "diagrama-urso",
+              "toussaint-receita-grao-mestre-urso-armadura",
+              "toussaint-receita-grao-mestre-urso-manoplas",
+              "toussaint-receita-grao-mestre-urso-espada-prata"
             ]
           },
           "conquistas": [],
@@ -6673,7 +6706,7 @@
         {
           "identificador": "toussaint-diagrama-12-1",
           "titulo": "Diagramas do Urso · grão-mestre",
-          "texto": "Examine o corpo do bruxo na caverna a noroeste de Flovive. Recolha: botas, calças, espada de aço. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
+          "texto": "Entre na caverna a noroeste de Flovive e prepare-se para centopeias gigantes. Procure o corpo do bruxo na pequena câmara perto do centro da caverna. Saqueie botas, calças e espada de aço; não basta recolher apenas os baús próximos. Receitas: Botas do Urso, Calças do Urso, Espada de aço do Urso. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 5638.976,
@@ -6691,10 +6724,14 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-urso"
+              "diagrama-urso",
+              "toussaint-receita-grao-mestre-urso-botas",
+              "toussaint-receita-grao-mestre-urso-calcas",
+              "toussaint-receita-grao-mestre-urso-espada-aco"
             ]
           },
           "conquistas": [],
@@ -6704,7 +6741,7 @@
         {
           "identificador": "toussaint-diagrama-13-1",
           "titulo": "Diagramas do Lobo · grão-mestre",
-          "texto": "Investigue as passagens subterrâneas das Ruínas do Palácio de Termes seguindo a caça do Lobo. Recolha: manoplas, espada de prata, espada de aço. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
+          "texto": "Nas Ruínas do Palácio de Termes, encaixe o rubi roxo recolhido na entrada para atravessar a barreira. Avance pelo subsolo, abrindo paredes frágeis com Aard. Após a sala das aparições, procure os restos do bruxo na câmara a leste: ali estão manoplas e as duas espadas. Receitas: Manoplas do Lobo, Espada de prata do Lobo, Espada de aço do Lobo. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 6484.992,
@@ -6722,10 +6759,14 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-lobo"
+              "diagrama-lobo",
+              "toussaint-receita-grao-mestre-lobo-manoplas",
+              "toussaint-receita-grao-mestre-lobo-espada-prata",
+              "toussaint-receita-grao-mestre-lobo-espada-aco"
             ]
           },
           "conquistas": [],
@@ -6735,7 +6776,7 @@
         {
           "identificador": "toussaint-diagrama-14-1",
           "titulo": "Diagramas do Lobo · grão-mestre",
-          "texto": "Procure o outro recipiente da caça nas passagens das Ruínas do Palácio de Termes. Recolha: armadura, botas, calças. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
+          "texto": "No subsolo das Ruínas do Palácio de Termes, avance até a sala com aparições e barghests. Na câmara à esquerda, examine a bolsa do bruxo: ela guarda armadura, botas e calças. As manoplas e espadas ficam nos restos do bruxo na câmara a leste. Receitas: Armadura do Lobo, Botas do Lobo, Calças do Lobo. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
           "camada": "colecionaveis",
           "expansao": "Blood and Wine",
           "x": 6411.008,
@@ -6753,10 +6794,14 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": [
-              "diagrama-lobo"
+              "diagrama-lobo",
+              "toussaint-receita-grao-mestre-lobo-armadura",
+              "toussaint-receita-grao-mestre-lobo-botas",
+              "toussaint-receita-grao-mestre-lobo-calcas"
             ]
           },
           "conquistas": [],
@@ -6798,7 +6843,7 @@
         {
           "identificador": "toussaint-missao-2-1",
           "titulo": "No reino selvagem de Beauclair",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 46.",
+          "texto": "Leia o aviso de escolta e investigue a caravana destruída no Posto de comércio. Ouça o conde Borhis e siga os rastros antes de decidir sobre o basilisco. Salve antes da conversa com os caçadores: matar ou poupar a criatura muda o resultado e as oportunidades de virtude. Nível sugerido: 46.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4928,
@@ -6880,7 +6925,7 @@
         {
           "identificador": "toussaint-missao-5-1",
           "titulo": "Um coração de cavaleiro",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 40.",
+          "texto": "Fale com Jacob junto à árvore que sangra e examine-a com os sentidos de bruxo. Investigue a cabana da bruxa e procure os restos de Gareth na caverna antes do ritual. Salve antes de negociar: ameaçar a bruxa ou realizar o ritual sem a pista pode prejudicar Jacob e Daphne. Nível sugerido: 40.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 3529.984,
@@ -6902,7 +6947,7 @@
         {
           "identificador": "toussaint-missao-6-1",
           "titulo": "Um coração de cavaleiro",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 40.",
+          "texto": "Fale com Jacob junto à árvore que sangra e examine-a com os sentidos de bruxo. Investigue a cabana da bruxa e procure os restos de Gareth na caverna antes do ritual. Salve antes de negociar: ameaçar a bruxa ou realizar o ritual sem a pista pode prejudicar Jacob e Daphne. Nível sugerido: 40.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 3190.016,
@@ -6924,7 +6969,7 @@
         {
           "identificador": "toussaint-missao-7-1",
           "titulo": "Descanse em pedaços · 7",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 36.",
+          "texto": "Após ler o aviso, procure Charles Lanzano na taverna e investigue as catacumbas do cemitério à noite. Esconda-se atrás da estátua na cripta para ouvir os espíritos e decida qual urna mudar de lugar. Volte a Charles; contar a verdade é uma oportunidade de honra. Nível sugerido: 36.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4086.016,
@@ -6946,7 +6991,7 @@
         {
           "identificador": "toussaint-missao-7-2",
           "titulo": "Descanse em pedaços · 8",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 36.",
+          "texto": "Após ler o aviso, procure Charles Lanzano na taverna e investigue as catacumbas do cemitério à noite. Esconda-se atrás da estátua na cripta para ouvir os espíritos e decida qual urna mudar de lugar. Volte a Charles; contar a verdade é uma oportunidade de honra. Nível sugerido: 36.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4120,
@@ -6987,7 +7032,8 @@
             "capitulo": "baw-limpeza",
             "passo": 4,
             "listas": [
-              "baw-diagramas"
+              "baw-diagramas",
+              "toussaint-receitas-grao-mestre"
             ],
             "itens": []
           },
@@ -6998,7 +7044,7 @@
         {
           "identificador": "toussaint-missao-9-1",
           "titulo": "Bondade, beleza e bagos de granito",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 36.",
+          "texto": "Converse com o curador Rolande junto à estátua de Reginald. Examine as marcas do roubo e siga o perfume até Hughes. Salve antes de decidir o destino da peça: devolvê-la ao curador permite restaurar a estátua, enquanto deixá-la com Hughes produz outro desfecho. Nível sugerido: 36.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4174.976,
@@ -7077,7 +7123,7 @@
         {
           "identificador": "toussaint-missao-12-1",
           "titulo": "Protocolos perpétuos",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 36.",
+          "texto": "Ouça o antigo contratante e procure seu pagamento no banco Cianfanelli. Siga as exigências dos guichês, aguarde o intervalo e fale com as atendentes quando voltarem. Salve antes de cobrar Cianfanelli: aceitar esperar uma semana e exigir pagamento imediato têm consequências diferentes. Nível sugerido: 36.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4078.976,
@@ -7099,7 +7145,7 @@
         {
           "identificador": "toussaint-missao-13-1",
           "titulo": "Retrato do bruxo quando idoso",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 43. Disponível após O gorjeio de um cavaleiro ferido.",
+          "texto": "Após o torneio de Guillaume, converse com o pintor no mercado e encontre-o ao meio-dia no portão combinado. Recupere os materiais seguindo o cheiro de tinta, prepare-se para um grifo e escolha a pose. No dia seguinte, volte ao artista se quiser comprar o retrato para Corvo Bianco. Nível sugerido: 43. Disponível após O gorjeio de um cavaleiro ferido.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4083.008,
@@ -7121,7 +7167,7 @@
         {
           "identificador": "toussaint-missao-14-1",
           "titulo": "Cosplay como nos velhos tempos",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 40.",
+          "texto": "Fale com Gaston diante da propriedade Doren Alma e investigue o banquete interrompido. Salve antes de repetir a cerimônia à noite; equipe a máscara, a espada e o escudo indicados. Na luta, priorize as estátuas que lançam magia: o dano delas é alto mesmo para o nível sugerido. Nível sugerido: 40.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 5736,
@@ -7143,7 +7189,7 @@
         {
           "identificador": "toussaint-missao-15-1",
           "titulo": "Dentre grãos do moinho",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Disponível após A gaiola do louco. Priorize antes de concluir Divino vinho.",
+          "texto": "Investigue o moinho do Conde de la Croix logo após A gaiola do louco, antes de concluir a missão principal seguinte. Resolva o confronto e examine pegadas, anúncio e sangue com os sentidos de bruxo. Essa ocorrência tem uma janela curta entre duas missões principais. Disponível após A gaiola do louco. Priorize antes de concluir Divino vinho.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4812.992,
@@ -7165,7 +7211,7 @@
         {
           "identificador": "toussaint-missao-16-1",
           "titulo": "O pai nada sabe",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 37.",
+          "texto": "Converse com os irmãos na entrada da caverna e procure Hugo seguindo os rastros de sangue após enfrentar as kikimoras. Ouça sua versão antes de julgar os outros. Se for buscar o filtro na água quente, use proteção e saia rapidamente; salve antes do reencontro da família. Nível sugerido: 37.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 2784,
@@ -7187,7 +7233,7 @@
         {
           "identificador": "toussaint-missao-17-1",
           "titulo": "Sobre tesouras e um bruxos eu canto",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 43. Disponível após O gorjeio de um cavaleiro ferido.",
+          "texto": "Após o torneio de Guillaume, fale com Le Papillon diante do salão. Abra a porta com Aard, encontre o mapa no andar superior e acompanhe a busca pelo barbeiro. Siga os rastros junto à cesta de ervas e salve antes de confrontar o cavaleiro na caverna. Nível sugerido: 43. Disponível após O gorjeio de um cavaleiro ferido.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4080,
@@ -7239,7 +7285,7 @@
         {
           "identificador": "toussaint-missao-19-1",
           "titulo": "Um jogo voraz",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 42. A disponibilidade depende do avanço de A gaiola do louco.",
+          "texto": "Esta conversa depende de ter curado Marlene em A gaiola do louco. Aguarde sua recuperação em Corvo Bianco e pergunte sobre o futuro dela. Convidá-la a ficar é uma oportunidade de compaixão e revela a pista de seu antigo dote; visitar a casa sem esse desfecho não inicia a conversa. Nível sugerido: 42. A disponibilidade depende do avanço de A gaiola do louco.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4316.992,
@@ -7261,7 +7307,7 @@
         {
           "identificador": "toussaint-missao-20-1",
           "titulo": "As vantagens da prisão",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Acesso durante Couture do claustro.",
+          "texto": "Durante a passagem pela prisão em uma das rotas de final, examine o tijolo solto no lado leste do pátio e leia o bilhete. Encontre martelo e cinzel na carroça, deposite-os no esconderijo e volte após uma semana. Essa atividade depende da rota que permite entrar na prisão. Acesso durante Couture do claustro.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 5568,
@@ -7283,7 +7329,7 @@
         {
           "identificador": "toussaint-missao-21-1",
           "titulo": "As palavras dos profetas estão escritas nos sarcófagos",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 40. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
+          "texto": "No Templo Abandonado do Profeta Lebioda, abra a passagem frágil e enfrente a aparição do Grande Mendigo. Recolha os ossos do esqueleto e deposite-os no sarcófago vazio da parte externa da câmara. As receitas da Mantícora ficam em uma caixinha separada. Nível sugerido: 40. Ponto subterrâneo; procure a entrada da caverna ou passagem, não o terreno acima.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 3724.032,
@@ -7306,7 +7352,7 @@
         {
           "identificador": "toussaint-missao-22-1",
           "titulo": "Lobo indomável · 23",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 36.",
+          "texto": "Procure os organizadores das três lutas e aposte antes de cada combate. O Colosso aceita três contra-ataques no desafio especial; Mancomb pode ser vencido escolhendo respostas que rimam. Complete também a luta de Águas Paradas para abrir a disputa contra o Maestro. Nível sugerido: 36.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4044.992,
@@ -7334,7 +7380,7 @@
         {
           "identificador": "toussaint-missao-22-2",
           "titulo": "Lobo indomável · 24",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 36.",
+          "texto": "Procure os organizadores das três lutas e aposte antes de cada combate. O Colosso aceita três contra-ataques no desafio especial; Mancomb pode ser vencido escolhendo respostas que rimam. Complete também a luta de Águas Paradas para abrir a disputa contra o Maestro. Nível sugerido: 36.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4192,
@@ -7362,7 +7408,7 @@
         {
           "identificador": "toussaint-missao-22-3",
           "titulo": "Lobo indomável · 25",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 36.",
+          "texto": "Procure os organizadores das três lutas e aposte antes de cada combate. O Colosso aceita três contra-ataques no desafio especial; Mancomb pode ser vencido escolhendo respostas que rimam. Complete também a luta de Águas Paradas para abrir a disputa contra o Maestro. Nível sugerido: 36.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4340.032,
@@ -7390,7 +7436,7 @@
         {
           "identificador": "toussaint-missao-23-1",
           "titulo": "Punho da Fúria: Toussaint",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 40. Disponível após Lobo indomável.",
+          "texto": "Após vencer as três lutas de Toussaint, fale com o organizador ao lado do Maestro. Ele exige que Geralt beba antes da disputa. Mantenha distância para provocar golpes mais fáceis de contra-atacar e confira o troféu de campeão após a vitória. Nível sugerido: 40. Disponível após Lobo indomável.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4809.024,
@@ -7546,7 +7592,7 @@
         {
           "identificador": "toussaint-missao-28-1",
           "titulo": "Contrato de vinicultor: As colinas de Dun Tynne",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 40.",
+          "texto": "Negocie com o vinicultor diante da caverna nas colinas de Dun Tynne. Elimine as centopeias gigantes no interior e volte para receber o pagamento. O comércio do contratante aparece depois da limpeza; aceitar o serviço não libera a loja imediatamente. Nível sugerido: 40.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 5548.992,
@@ -7574,7 +7620,7 @@
         {
           "identificador": "toussaint-missao-29-1",
           "titulo": "Contrato de vinicultor: Limpando os lugares difíceis de alcançar",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 43.",
+          "texto": "Converse com o vinicultor diante da caverna e investigue o funcionário desaparecido. Prepare-se para duas gárgulas, examine o corpo e o saque e retorne ao contratante após limpar o local. O pagamento encerra o serviço; os recipientes opcionais continuam separados. Nível sugerido: 43.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 5937.984,
@@ -7602,7 +7648,7 @@
         {
           "identificador": "toussaint-missao-30-1",
           "titulo": "Contrato de vinicultor: Armazém de Rivecalme",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 37.",
+          "texto": "Fale com o vinicultor junto ao armazém Rivecalme e aceite investigar o depósito infestado. Entre, elimine os carniçais e procure os inimigos restantes nas passagens do local. Depois volte ao contratante para conferir o pagamento e a conclusão no Diário. Nível sugerido: 37.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4619.008,
@@ -7630,7 +7676,7 @@
         {
           "identificador": "toussaint-missao-31-1",
           "titulo": "Contrato de vinicultor: Caverna Chuchote",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 40.",
+          "texto": "Negocie com o vinicultor diante da Gruta Chuchote e elimine os aracnomorfos que ocupam o interior. Depois volte para receber a recompensa. A limpeza permite que ele abra o comércio; visitar a entrada sem eliminar os monstros não conclui o serviço. Nível sugerido: 40.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 3433.984,
@@ -7658,7 +7704,7 @@
         {
           "identificador": "toussaint-missao-32-1",
           "titulo": "Contrato de vinicultor: Cume Duchaton",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 43.",
+          "texto": "Converse com o vinicultor diante da caverna de Duchaton e prepare-se para um shaelmaar. Desvie de sua investida para fazê-lo bater na parede e ataque enquanto estiver vulnerável. Após derrotá-lo, retorne ao contratante para receber o pagamento. Nível sugerido: 43.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 2837.952,
@@ -7686,7 +7732,7 @@
         {
           "identificador": "toussaint-missao-33-1",
           "titulo": "Assumindo responsabilidades",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade. Nível sugerido: 40. Disponível após Contrato: Blues Bovino.",
+          "texto": "Após o contrato bovino, fale com Pafnuzio na Pedreira Ardaiso. Resolva as ocorrências dos cinco grupos e retorne para acompanhar a estátua concluída. Nível sugerido: 40. Disponível após Contrato: Blues Bovino.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 6478.976,
@@ -7714,7 +7760,7 @@
         {
           "identificador": "toussaint-missao-34-1",
           "titulo": "Assumindo responsabilidades: o primeiro grupo",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade.",
+          "texto": "Defenda o primeiro grupo dos bandidos que atacam a estrada. Converse após o combate e confira a retomada do trabalho.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 3219.008,
@@ -7742,7 +7788,7 @@
         {
           "identificador": "toussaint-missao-35-1",
           "titulo": "Assumindo responsabilidades: o segundo grupo",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade.",
+          "texto": "Converse com o segundo grupo junto à carroça. Vença a briga com os trabalhadores para permitir que o arquiteto retome a viagem.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4054.016,
@@ -7770,7 +7816,7 @@
         {
           "identificador": "toussaint-missao-36-1",
           "titulo": "Assumindo responsabilidades: o terceiro grupo",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade.",
+          "texto": "Examine os cavalos e as carroças abandonadas do terceiro grupo. Siga as pegadas, derrote o spriggan e encontre os trabalhadores escondidos na caverna.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 3646.976,
@@ -7798,7 +7844,7 @@
         {
           "identificador": "toussaint-missao-37-1",
           "titulo": "Assumindo responsabilidades: o quarto grupo",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade.",
+          "texto": "No acampamento do quarto grupo, siga sangue e rastros de kikimoras. Examine os restos no ninho e destrua os ovos com Igni.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 4625.024,
@@ -7826,7 +7872,7 @@
         {
           "identificador": "toussaint-missao-38-1",
           "titulo": "Assumindo responsabilidades: o quinto grupo",
-          "texto": "Procure o aviso ou contato que inicia a missão neste ponto. Siga os objetivos no Diário, salve antes de escolhas e confira a conclusão. O início publicado pode ser um quadro de avisos, não o destino final da atividade.",
+          "texto": "Derrote os bandidos junto ao barco e desamarre o mercador do quinto grupo. Confira a libertação dos trabalhadores antes de voltar a Pafnuzio.",
           "camada": "missoes",
           "expansao": "Blood and Wine",
           "x": 3937.984,
@@ -9387,7 +9433,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-1-1",
           "titulo": "O experimento da prisão de Toussaint",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 47.",
+          "texto": "Nas Ruínas da Prisão Bastoy, enfrente a vampira e procure o diário e a chave no corpo da mulher. Leia o documento e abra o pequeno baú junto ao baú maior no lado leste das ruínas. A receita da Mantícora na torre é outra coleta. Nível sugerido: 47.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 2689.024,
@@ -9409,7 +9455,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-2-1",
           "titulo": "Não aceite doce de estranhos",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 37.",
+          "texto": "Procure o diário de Augustin e a chave no corpo junto à cabana, atento aos necrófagos. Leia a pista e siga para os campos de girassóis perto de Vermentino. Use os sentidos de bruxo para localizar e abrir o baú entre as plantas. Nível sugerido: 37.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 3516.032,
@@ -9431,7 +9477,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-3-1",
           "titulo": "A maldição de Carnarvon",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 46.",
+          "texto": "Derrote os barghests perto de Castel Ravello e recolha o diário de Carnarvon e a chave. A pista leva ao acampamento dos caçadores de tesouros a noroeste. Prepare-se contra veneno, elimine as arquesporas e abra o baú trancado. Nível sugerido: 46.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 3416,
@@ -9453,7 +9499,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-4-1",
           "titulo": "Escapologia avançada",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 40.",
+          "texto": "Leia o diário de fuga no saco junto à árvore fora da prisão de Toussaint. Primeiro busque a chave no túnel submerso de fuga; depois abra o baú da câmara élfica debaixo d’água ao sul. Planeje os mergulhos e controle o fôlego. Nível sugerido: 40.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 5441.984,
@@ -9475,7 +9521,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-5-1",
           "titulo": "Os sofrimentos do jovem François",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 47.",
+          "texto": "Investigue o corpo pendurado na árvore junto à casa abandonada e leia o diário, após lidar com a aparição. A pista leva às joias perto do santuário no limite sudoeste da propriedade Cutterin. Use os sentidos de bruxo e prepare-se para os monstros do terreno. Nível sugerido: 47.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 2691.008,
@@ -9497,7 +9543,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-6-1",
           "titulo": "Sobre o que era isso mesmo?",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 43.",
+          "texto": "Examine o baú no porão do navio naufragado e leia o diário do capitão. Leve a chave para a caverna submersa, enfrente o shaelmaar e alcance o baú na saliência. Recolher a pista inicial não abre automaticamente o tesouro final. Nível sugerido: 43.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 4102.976,
@@ -9519,7 +9565,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-7-1",
           "titulo": "Mas fora isso, você gostou da peça?",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 43.",
+          "texto": "No anfiteatro, recolha o diário e o vinho no corpo da mulher. Salve antes de acender as velas: refaça o percurso pelas pegadas para descobrir a ordem e acertar de primeira. Beba o vinho, enfrente a aparição e use a chave dela na passagem atrás da coluna caída. Nível sugerido: 43.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 3500.032,
@@ -9541,7 +9587,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-8-1",
           "titulo": "O jardineiro inconstante",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 37.",
+          "texto": "Na oficina abandonada de tanoeiros, vença os bandidos e procure o saco com as ordens de Pellegrin e a chave do jardineiro. Leia as ordens e examine o baú escondido atrás dos barris na própria oficina. Nível sugerido: 37.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 4635.008,
@@ -9563,7 +9609,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-9-1",
           "titulo": "Volta ao mundo em... oito dias",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 40.",
+          "texto": "No acampamento dos bandidos, recolha o relatório inacabado e a chave do baú de viagem. Siga a pista até o lago a leste e procure a carroça do viajante. Elimine os guardas restantes e saqueie os suprimentos para concluir a busca. Nível sugerido: 40.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 5148.992,
@@ -9585,7 +9631,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-10-1",
           "titulo": "Os últimos feitos de Selina Gang",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 37.",
+          "texto": "Leia as ordens dos saqueadores nas catacumbas e procure a chave com Bruce na água junto ao cemitério Orlémurs. Depois volte ao baú trancado perto do túmulo de Selina. A chave e o tesouro ficam em locais distintos desta cadeia. Nível sugerido: 37.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 4126.976,
@@ -9607,7 +9653,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-11-1",
           "titulo": "A Viúva Negra",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 37.",
+          "texto": "Após enfrentar os afogadores, examine o corpo com a carta a Pascal e a pequena chave. Leia a carta e mergulhe até o navio naufragado próximo. Abra o baú trancado entre os destroços, atento ao fôlego. Nível sugerido: 37.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 5198.976,
@@ -9629,7 +9675,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-12-1",
           "titulo": "Filibert sempre paga as suas dívidas",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 48.",
+          "texto": "Na propriedade abandonada Casteldaccia, enfrente o cavaleiro espectral e leia as notas encontradas no corpo. No andar superior do edifício mais ao norte, examine o castiçal com os sentidos de bruxo e acione a alavanca para revelar o baú. Nível sugerido: 48.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 6569.024,
@@ -9651,7 +9697,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-13-1",
           "titulo": "Esperando Goe e Doh",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 40.",
+          "texto": "Examine o acampamento destruído e recolha as ordens manchadas e a chave após lidar com os afogadores. A pista aponta para a carga do naufrágio a oeste. Mergulhe, procure o baú trancado entre os destroços e recolha o conteúdo. Nível sugerido: 40.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 6836.992,
@@ -9673,7 +9719,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-14-1",
           "titulo": "Dinheiro não fede",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 37.",
+          "texto": "Na ponte guardada por trolls, procure a carta a Cosmo Cyrille e a chave no corpo. Leia a pista e vá ao lado sul de Coronata. Use os sentidos de bruxo para achar a caixa parcialmente enterrada no esterco e abri-la. Nível sugerido: 37.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 5672,
@@ -9695,7 +9741,7 @@
         {
           "identificador": "toussaint-caca-ao-tesouro-15-1",
           "titulo": "Lucros espontâneos!",
-          "texto": "Recolha e leia o documento que inicia a busca; acompanhe os objetivos no Diário. Este ponto pode representar a pista inicial, não o recipiente final. Nível sugerido: 42. A disponibilidade depende do avanço de A gaiola do louco.",
+          "texto": "Na Cabine de caça de Trastamara, procure a chave-colher e leia o bilhete. Fale com o taverneiro de O Faisão, investigue o livro de receitas no porão e siga a pista até as Ruínas do Templo de Danamebi. As receitas culinárias encontradas ali não são diagramas de grão-mestre. Nível sugerido: 42. A disponibilidade depende do avanço de A gaiola do louco.",
           "camada": "tesouros",
           "expansao": "Blood and Wine",
           "x": 6249.024,

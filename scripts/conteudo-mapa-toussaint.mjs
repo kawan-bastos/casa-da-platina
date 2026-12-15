@@ -2,6 +2,8 @@
 import { categoriasDeVelen } from './textos-velen-novigrad.mjs';
 import localizacao from '../conteudo/localizacao-mapa-toussaint.json' with { type: 'json' };
 import cartas from '../conteudo/cartas-de-gwent.json' with { type: 'json' };
+import receitasDeGraoMestre from '../conteudo/receitas-grao-mestre-toussaint.json' with { type: 'json' };
+import orientacoes from '../conteudo/orientacoes-toussaint.json' with { type: 'json' };
 
 export const categoriasDeToussaint = {
   ...Object.fromEntries(Object.entries(categoriasDeVelen).filter(([tipo]) => !['armourer', 'armourerstable'].includes(tipo))),
@@ -56,25 +58,6 @@ const recompensasDeGwent = {
   pierreGwent: ['Young Berserker (3 de 3)', 'alfaiate Pierre'],
 };
 const passo = (numero, listas = [], itens = []) => ({ capitulo: 'baw-limpeza', passo: numero, listas, itens });
-const escolas = { feline: ['Gato', 'diagrama-gato'], griffin: ['Grifo', 'diagrama-grifo'], ursine: ['Urso', 'diagrama-urso'],
-  wolven: ['Lobo', 'diagrama-lobo'], manticore: ['Mantícora', 'diagrama-manticora'] };
-const pecas = { armor: 'armadura', boots: 'botas', gauntlets: 'manoplas', trousers: 'calças', steelSword: 'espada de aço', silverSword: 'espada de prata' };
-const locaisDosDiagramas = {
-  grandmasterFelineArmorDiag: 'Examine o quadro na Villa Vedette para encontrar a receita.',
-  grandmasterFelineDiags1: 'Procure o recipiente na toca de monstros das Covas de Brume.',
-  grandmasterFelineDiags2: 'Procure o recipiente perto da fogueira de sinalização da base nas Ruínas do Palácio de Arthach.',
-  grandmasterGriffinDiags1: 'Investigue o laboratório subterrâneo sob o Castelo do Monte da Garça seguindo a caça indicada por Lafargue.',
-  grandmasterGriffinDiags2: 'Examine o baú sob a escada nas Ruínas do Forte Ussar.',
-  manticoreArmorDiag: 'Investigue a caverna ao norte da Cabine de caça de Trastamara; examine os documentos ligados à busca de Merten.',
-  manticoreGauntletsDiag: 'Procure o recipiente no lago a nordeste da Fazenda Basane; observe o fôlego ao entrar na água.',
-  manticoreSilverSwordDiag: 'Explore a caverna a oeste de Beauclair seguindo os objetivos da caça de Merten.',
-  manticoreSteelSwordDiag: 'Examine a cela na torre em ruínas da Prisão Bastoy.',
-  manticoreDiags: 'Explore o Templo Abandonado do Profeta Lebioda e examine o recipiente da caça.',
-  grandmasterUrsineDiags1: 'Procure o porão da casa arruinada em Flovive; o ponto fica abaixo da superfície.',
-  grandmasterUrsineDiags2: 'Examine o corpo do bruxo na caverna a noroeste de Flovive.',
-  grandmasterWolvenDiags1: 'Investigue as passagens subterrâneas das Ruínas do Palácio de Termes seguindo a caça do Lobo.',
-  grandmasterWolvenDiags2: 'Procure o outro recipiente da caça nas passagens das Ruínas do Palácio de Termes.',
-};
 const descricoesDosContratos = {
   biggamehunter: 'Leia o aviso e encontre o conde Beledal perto da Gruta Chuchote. Acompanhe-o durante o dia e siga suas instruções para registrar os animais, evitando matá-los sem necessidade. Confira a conclusão da expedição e o convite posterior no Diário.',
   coldasice: 'Fale com Jacquette e procure François na caverna indicada. Salve antes de acompanhá-lo; deixá-lo entrar sozinho pode matá-lo. Investigue Grottore com os sentidos de bruxo e siga o bestiário para atraí-lo. Depois confira o retorno a Jacquette.',
@@ -104,13 +87,15 @@ export function conteudoDeToussaint(tipo, entrada) {
     guia = passo(5, [], [itemDaCarta(recompensa[0])]);
   }
   if (tipo === 'scavengerhunt') {
-    const escola = escolas[entrada.school], itens = Array.isArray(entrada.items) ? entrada.items : [entrada.items];
-    if (!escola || !locaisDosDiagramas[entrada.id] || itens.some(item => !pecas[item])) throw new Error(`Diagrama de Toussaint sem adaptação: ${entrada.id}`);
-    titulo = itens.length === 1 ? `Diagrama: ${pecas[itens[0]]} ${escola[0] === 'Mantícora' ? 'da' : 'do'} ${escola[0]} · grão-mestre` : `Diagramas ${escola[0] === 'Mantícora' ? 'da' : 'do'} ${escola[0]} · grão-mestre`;
-    texto = `${locaisDosDiagramas[entrada.id]} Recolha: ${itens.map(item => pecas[item]).join(', ')}. Confira cada receita na fabricação; o item do checklist da escola só deve ser marcado após reunir as seis peças, em todos os pontos correspondentes. Coletar receitas não fabrica ou equipa o conjunto.`;
-    guia = passo(4, ['baw-diagramas'], [escola[1]]);
+    const coleta = receitasDeGraoMestre.pontos.find(ponto => ponto.identificador_fonte === entrada.id);
+    if (!coleta) throw new Error(`Diagrama de Toussaint sem adaptação: ${entrada.id}`);
+    titulo = coleta.receitas.length === 1 ? `Diagrama: ${coleta.receitas[0].titulo}`
+      : `Diagramas ${coleta.escola === 'Mantícora' ? 'da' : 'do'} ${coleta.escola} · grão-mestre`;
+    texto = `${coleta.texto} Receitas: ${coleta.receitas.map(receita => receita.titulo.split(' · ')[0]).join(', ')}. Confira cada uma na fabricação e marque os itens individuais. O conjunto exige seis receitas; coleta, fabricação e equipamento são etapas distintas.`;
+    guia = passo(4, ['baw-diagramas', receitasDeGraoMestre.lista.identificador],
+      [coleta.item_do_conjunto, ...coleta.receitas.map(receita => receita.identificador)]);
   }
-  if (tipo === 'blacksmith' && entrada.master) { titulo = 'Lafargue · armeiro e ferreiro grão-mestre'; texto = 'Converse com Lafargue em Beauclair para iniciar as caçadas de grão-mestre. Ele fabrica armaduras e espadas quando você possui receitas, materiais e dinheiro. Aceitar as caçadas não confirma a coleta dos diagramas.'; guia = passo(4, ['baw-diagramas']); }
+  if (tipo === 'blacksmith' && entrada.master) { titulo = 'Lafargue · armeiro e ferreiro grão-mestre'; texto = 'Converse com Lafargue em Beauclair para iniciar as caçadas de grão-mestre. Ele fabrica armaduras e espadas quando você possui receitas, materiais e dinheiro. Aceitar as caçadas não confirma a coleta dos diagramas.'; guia = passo(4, ['baw-diagramas', receitasDeGraoMestre.lista.identificador]); }
   if (tipo === 'contract') { texto = descricoesDosContratos[entrada.name]; guia = passo(7); }
   if (['hansebase', 'kid', 'signalfire'].includes(tipo)) guia = passo(7);
   if (tipo === 'hansebase') {
@@ -136,7 +121,7 @@ export function conteudoDeToussaint(tipo, entrada) {
   if (tipo === 'sidequest') {
     if (entrada.name === 'onlyone') { texto = 'Leia o aviso de Só pode haver um em Beauclair e procure o eremita no lago Lac Célavy. Confira as cinco virtudes no checklist e complete as pendentes. Volte ao lago para o desafio e confira Aerondight no inventário; este marcador representa o início publicado, não a posição do eremita.'; guia = passo(1, ['baw-virtudes'], ['virtude-aerondight']); }
     if (entrada.name === 'facethestrange') { texto = 'Receba e leia a carta entregue pelo mensageiro em Beauclair. Dar gorjeta é uma oportunidade de generosidade. Siga a busca de Moreau no Diário, conclua a investigação do laboratório e desenvolva uma mutação no menu de personagem.'; guia = passo(4, ['baw-virtudes'], ['virtude-generosidade']); }
-    if (entrada.name === 'master') { texto = 'Converse com Lafargue em Beauclair e aceite as buscas das cinco escolas. Acompanhe cada caça e confira as receitas na fabricação. Os diagramas estão distribuídos por vários recipientes; a visita ao artesão não conclui os conjuntos.'; guia = passo(4, ['baw-diagramas']); }
+    if (entrada.name === 'master') { texto = 'Converse com Lafargue em Beauclair e aceite as buscas das cinco escolas. Acompanhe cada caça e confira as receitas na fabricação. Os diagramas estão distribuídos por vários recipientes; a visita ao artesão não conclui os conjuntos.'; guia = passo(4, ['baw-diagramas', receitasDeGraoMestre.lista.identificador]); }
     if (entrada.name === 'placelikehome') { texto = 'Leia o aviso ou procure Barnabás-Basílio em Corvo Bianco após receber a propriedade. Contrate as reformas, aguarde os prazos e confira os serviços concluídos. Este ponto de início não confirma todas as nove melhorias.'; guia = passo(3, ['baw-corvo-bianco']); }
     if (entrada.name === 'smittenkight') { texto = 'Leia o aviso e procure Guillaume na tenda dos médicos do torneio. Salve antes de se inscrever. Vença tiro, corrida e combates, continue na competição quando puder desistir e conclua a missão antes de Capture o castelo.'; guia = { capitulo: 'baw-inicio', passo: 4, listas: [] }; }
     if (entrada.name.startsWith('ww_')) { texto = 'Em Guerra dos Vinhos, investigue Coronata e Vermentino e leia as duas pistas de sabotagem antes de entregar qualquer propriedade isoladamente. Abra O deus na máquina e siga a resolução conjunta indicada no Diário. Este ponto é uma posição de início da cadeia, não todos os seus objetivos.'; guia = { capitulo: 'baw-inicio', passo: 5, listas: ['baw-vinhedos'], itens: entrada.name === 'ww_belgaard' ? ['vinhedos-iniciar'] : entrada.name === 'ww_consorting' ? ['vinhedos-consorting'] : ['vinhedos-investigar'] }; }
@@ -146,6 +131,8 @@ export function conteudoDeToussaint(tipo, entrada) {
     if (entrada.name.startsWith('vc_') || entrada.name.startsWith('bf') || entrada.name.startsWith('ff_')) guia = passo(7);
   }
   if (tipo === 'signpost' && entrada.name === 't:corvobianco') guia = passo(3, ['baw-corvo-bianco']);
+  const orientacao = ({ sidequest: orientacoes.missoes, treasurehunt: orientacoes.cacas_ao_tesouro, event: orientacoes.encontros })[tipo]?.[entrada.name];
+  if (orientacao) texto = orientacao.texto;
   if (tipo === 'pid') texto = 'Derrote os guardas, recolha a chave quando necessária e liberte o prisioneiro. Converse após o resgate; a posição posterior de seu comércio fica em outro ponto.';
   if (entrada.liberate) texto += ' Disponível após libertar o local associado.';
   if (entrada.rescueFrom) texto += ' Este serviço depende de libertar o personagem no ponto de Pessoa em perigo correspondente.';
