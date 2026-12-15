@@ -6,7 +6,9 @@ A revisão dos três mockups resultou em um resumo compacto com indicador ciano,
 
 No PlayStation, a meta principal mede os 52 troféus necessários para a platina. O detalhamento do jogo base conta a platina entre os 53 troféus, de modo que as três linhas correspondam ao total de 79. Os números seguem as listas e os desbloqueios já usados no guia.
 
-Revisão de código e referências estáticas. O executável debug registrado abaixo corresponde à primeira implementação. A revisão visual ainda não foi compilada nem conferida no aplicativo. Permanecem pendentes a leitura em janela estreita, o foco pelo teclado e a comparação do detalhamento em Steam, Xbox, PS4 e PS5.
+Após solicitação do usuário, o Vite compilou 170 módulos em 2,05 s e o Tauri concluiu no perfil `dev [unoptimized + debuginfo]` em 7,59 s. O executável `src-tauri/target/debug/casa-da-platina.exe` inclui o refinamento do commit `14e29ae` e usa o perfil isolado `com.casadaplatina.ensaio-pomar`. O Vite emitiu o aviso de bloco JavaScript acima de 500 kB.
+
+A compilação foi feita sem testes, checagem TypeScript separada ou abertura do aplicativo. Permanecem pendentes a leitura em janela estreita, o foco pelo teclado e a comparação do detalhamento em Steam, Xbox, PS4 e PS5.
 
 ## Debug da barra compacta de progresso do Witcher, sem testes · 15 de dezembro de 2026
 
