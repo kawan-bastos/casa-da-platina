@@ -24,7 +24,7 @@ import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a-steam';
-import { alvoDoPassoDoMapa, marcadoresDaListaDoWitcher, marcadoresDoItemDoWitcher, marcadoresDoPassoDoWitcher } from './mapa-do-witcher';
+import { alvoDoPassoDoMapa, marcadoresDaListaDoWitcher, marcadoresDoCapituloDoWitcher, marcadoresDoItemDoWitcher, marcadoresDoPassoDoWitcher } from './mapa-do-witcher';
 import { iconeDoPontoDoWitcher } from './cartografia-do-witcher';
 import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
 
@@ -272,9 +272,9 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                 <ListasDeVerificacao listas={[lista]} idDoItem={idDoItem} renderizarComplementoDoItem={(item) => {
                   const pontos = marcadoresDoItemDoWitcher(item.identificador);
                   return pontos.length > 0 && <nav className="locais-do-item-no-mapa" aria-label={`Mapa: ${item.texto.split(' · ')[0]}`}>
-                    {pontos.map((ponto, indice) => <a className="ligacao-inicio" key={ponto.identificador} href={caminhoDaFicha(guiaPublicado.jogo, {
+                    {pontos.map((ponto) => <a className="ligacao-inicio" key={ponto.identificador} href={caminhoDaFicha(guiaPublicado.jogo, {
                       secao: 'mapa', marcador: ponto.identificador,
-                    }, origem)}>{pontos.length === 1 ? 'Ver no mapa' : `Ver ponto ${indice + 1} no mapa`}</a>)}
+                    }, origem)}>Ver no mapa · {ponto.titulo}</a>)}
                   </nav>;
                 }} controles={{
                   itens: itensMarcados, gravando: !salvo || gravando,
@@ -351,11 +351,20 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               <li>
                 <h4>Progresso neste guia</h4>
                 <p>Use os checklists para registrar o que você já fez. Cada {trofeus ? 'troféu é concedido pela PSN' : 'conquista é desbloqueada na plataforma'} quando você cumpre os requisitos dentro do jogo.</p>
+                <p>Use Iniciar platina na plataforma e edição em que vai jogar. A jornada fica salva mesmo sem integração de conquistas. Desistir encerra essa jornada e mantém as etapas e os checklists para retomar depois.</p>
                 <p>{plataforma === 'steam'
-                  ? 'Use Iniciar platina para acompanhar os desbloqueios locais da Steam neste guia.'
+                  ? 'Na Steam, Iniciar platina também acompanha os desbloqueios locais da conta em uso.'
                   : trofeus
                     ? 'Confira os desbloqueios dos troféus na PSN. Cada edição tem seu próprio progresso no guia. Se jogar a versão PS4 por retrocompatibilidade, use a edição PS4. A Remastered mantém os troféus da lista PS5.'
                     : 'Confira os desbloqueios das conquistas no Xbox. Use a lista Complete Edition / GOTY ou sua atualização Remastered. A edição original tem outra lista e pode mostrar Mandou ver em Atualização de título.'}</p>
+              </li>
+              <li>
+                <h4>Explore com o mapa interativo</h4>
+                <p>A aba Mapa interativo reúne Pomar Branco, Velen e Novigrad, Skellige, Kaer Morhen e Toussaint. Hearts of Stone aparece junto de Velen e Novigrad. No roteiro, abra Ver locais deste passo no mapa e escolha um local para ir direto ao seu cartão.</p>
+                <p>No mapa, use a busca, selecione categorias ou amplie para tela cheia. O cartão explica o acesso e oferece os vínculos disponíveis para voltar ao passo ou ao item do checklist. Antes de agir, leia os avisos de perdíveis do roteiro. Os pontos podem revelar missões e personagens.</p>
+                <p>Marque um local depois de conferir o resultado no jogo. O mapa compartilha suas marcações entre plataformas no mesmo perfil, com separação para contas identificadas. Os checklists continuam separados por plataforma, edição e conta. Visitas, cartas, receitas e conquistas têm confirmações próprias.</p>
+                <p>O terreno e os ícones exigem internet. Os textos, pontos cadastrados e progresso ficam no aplicativo. Há locais condicionados à campanha e áreas ainda sem cobertura, como interiores e outros mundos.</p>
+                <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa' }, origem)}>Abrir mapa interativo</a>
               </li>
               <li>
                 <h4>Dificuldade e ordem de jogo</h4>
@@ -412,6 +421,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                 </ol>
               </figure>
 
+              {capitulo.mapa && <p className="confirmacao-do-passo">{capitulo.mapa}</p>}
+
               <ol className="passos-do-capitulo">
                 {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, video }, indice) => (
                   <PassoDoGuia key={titulo} titulo={titulo} onde={onde} antes={antes} como={como} conferir={conferir}
@@ -441,6 +452,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                 ))}
               </ol>
 
+              {locaisNoMapa(marcadoresDoCapituloDoWitcher(etapaAberta.identificador), 'Locais deste capítulo no mapa')}
               <AjudaDoCapitulo consulta={capitulo.consulta} />
               <GrupoRecolhivelDoCapitulo key={etapaAberta.identificador} classe="conquistas-do-capitulo"
                 titulo={trofeus ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapaAberta.conquistas.length}>
@@ -510,12 +522,19 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   detalhes={(conquista) => {
                     const detalhe = consultarSpoiler(conquista.spoiler);
                     const etapa = etapasDoRoteiro.find((entrada) => entrada.conquistas.includes(conquista.identificador));
+                    const pontosDosPassos = Object.entries(capitulos).flatMap(([capitulo, conteudo]) =>
+                      conteudo.passos.flatMap((passo, indice) => passo.conquista === conquista.identificador
+                        ? marcadoresDoPassoDoWitcher(indice + 1, capitulo) : []));
+                    const pontosDasListas = conquista.listas.flatMap(marcadoresDaListaDoWitcher);
+                    const pontos = [...new Map([...pontosDosPassos, ...pontosDasListas]
+                      .map((ponto) => [ponto.identificador, ponto])).values()];
                     return <>
                       {detalhe && <p className="detalhe-com-spoiler">{detalhe}</p>}
                       {etapa && <LinkDoGuia parte="roteiro" alvo={`guia-etapa-${etapa.identificador}`} origem={origem}>
                         Ver no roteiro: {etapa.titulo}
                       </LinkDoGuia>}
                       {vinculos(conquista.listas, 'lista')}
+                      {locaisNoMapa(pontos, 'Locais relacionados a este objetivo no mapa')}
                     </>;
                   }} />
               </SecaoDoGuia>

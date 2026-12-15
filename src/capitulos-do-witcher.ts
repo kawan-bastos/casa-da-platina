@@ -17,6 +17,7 @@ type PassoDoCapitulo = {
 
 type CapituloDoWitcher = {
   objetivo: string;
+  mapa?: string;
   percurso: readonly string[];
   passos: readonly PassoDoCapitulo[];
   consulta: { rotulo: string; autor: string; url: string };
@@ -85,6 +86,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver a rota e as condições de dificuldade', autor: 'PowerPyx', url: powerPyx },
   },
   'pomar-branco': {
+    mapa: 'Abra os locais deste capítulo para encontrar a taverna de Elsa e Aldert, Bram, o quadro do Demônio do Poço e as seis pedras de Poder. Comece pelas compras e pela partida, antes da conversa com Vesemir que encerra a visita. Os pontos são da região de Pomar Branco; o nobre de Vizíma fica no pátio descrito no último passo e ainda não tem posição neste mapa.',
     objetivo: 'Saia da primeira região com a carta do estudioso, as compras da taverna e a preparação de combate feitas.',
     percurso: ['Chegada à taverna', 'Elsa no balcão', 'Aldert em uma mesa', 'Nobre no pátio de Vizíma'],
     passos: [
@@ -144,7 +146,18 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         conquista: 'card-collector',
         checklist: 'carta-de-zoltan',
       },
-      { titulo: 'Aprenda a usar os Locais de Poder', onde: 'Pedras altas marcadas entre os pontos de interesse do mapa', como: 'Interaja segurando o botão até Geralt absorver o poder. Ative os bônus dos cinco sinais antes que o primeiro expire: Aard, Axii, Igni, Quen e Yrden. Pomar Branco tem seis pedras porque um sinal se repete. Se estiver difícil chegar a todas, descubra as placas de viagem primeiro e repita o trajeto com calma.', conquista: 'power-overwhelming' },
+      {
+        titulo: 'Aprenda a usar os Locais de Poder',
+        onde: 'Pedras altas marcadas entre os pontos de interesse de Pomar Branco',
+        como: [
+          'Abra Ver locais deste passo no mapa. Localize as pedras de Aard, Axii, Igni e Yrden e escolha uma das duas de Quen para planejar o percurso. Pomar Branco tem seis pedras porque Quen se repete.',
+          'Descubra as placas de viagem próximas e reconheça os acessos antes da tentativa. Elimine os inimigos que atrapalharem o caminho, mantendo Marcha da Morte! nas opções.',
+          'No jogo, aproxime-se de uma pedra e segure o botão de interação até Geralt absorver o poder. Repita nas pedras dos outros sinais antes que o primeiro bônus expire.',
+          'Confira os cinco bônus ativos ao mesmo tempo e o desbloqueio de Poder para dar e vender. Se um bônus expirar, absorva aquele sinal novamente e complete o que faltar.',
+        ].join('\n'),
+        conferir: 'As marcações dos locais ajudam a lembrar quais pedras você visitou. A conquista depende dos cinco bônus simultâneos no jogo.',
+        conquista: 'power-overwhelming',
+      },
       { titulo: 'Resolva o contrato do poço e a caçada ao grifo', captura: 'grifo', onde: 'Quadro de avisos da vila e marcadores da missão principal', como: 'Leia o aviso do Demônio do Poço e siga a investigação com os sentidos de bruxo. Para o grifo, siga o diário até falar com a herbalista e encontre o caçador que mostra a área de ataque. Conclua a caçada antes de voltar à taverna. Se usar sinais ou óleo no poço, faça O que é justo, é justo mais tarde com outros contratos.', conquista: 'even-odds' },
       {
         titulo: 'Desafie o nobre em Vizíma',
@@ -161,6 +174,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver Aldert, Elsa e Bram no guia ilustrado', autor: 'Prima Games · em inglês', url: 'https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/the-gwentlefolk-of-the-northern-realms/the-gwentlefolk-of-white-orchard' },
   },
   velen: {
+    mapa: 'Use Velen e Novigrad para localizar o Poleiro do Corvo, Keira, o comerciante preso de Arginas e os inícios dos contratos. Leia o cartão do ponto para saber quem procurar e as condições de acesso. Depois, ative a missão no Diário do jogo para seguir os objetivos intermediários. Faça as partidas de Gwent enquanto os personagens estiverem disponíveis.',
     objetivo: 'Avance a busca por Ciri, convença Keira a ajudar e aproveite Velen para contratos, cartas e corridas.',
     percurso: ['Poleiro do Corvo', 'Keira Metz', 'Arginas', 'Contratos e corridas'],
     passos: [
@@ -230,6 +244,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver no índice as missões do Barão e a sequência de Keira', autor: 'Prima Games · em inglês', url: atlas },
   },
   novigrad: {
+    mapa: 'Os locais deste capítulo ficam no terreno de Velen e Novigrad, que também inclui Oxenfurt. Abra o ponto da atividade desejada para encontrar o baile, o Passiflora, os jogadores, as corridas e os contratantes. Leia os avisos dos passos antes de entrar nos eventos ou entregar recompensas. Um início de missão no mapa pode ficar distante do alvo final do contrato.',
     objetivo: 'Proteja as cartas que aparecem uma única vez e prepare as missões políticas antes de seguir para Skellige.',
     percurso: ['Triss e o baile', 'Zoltan', 'Roche e Ves', 'Passiflora'],
     passos: [
@@ -336,6 +351,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver os pontos de coleta de cartas em Novigrad', autor: 'Prima Games · em inglês', url: 'https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/the-gwentlefolk-of-the-northern-realms/the-gwentlefolk-or-novigrad' },
   },
   skellige: {
+    mapa: 'Abra os locais em Skellige para planejar as travessias entre ilhas. Os links dos passos reúnem tavernas com cartas, jogadores de missão, contratos, provas e ninhos. Use o cartão de cada ponto para conferir o estoque ou o início da atividade e o Diário para acompanhar a missão. Einar e Olaf são explicados no roteiro, mas ainda não têm posições confirmadas neste mapa.',
     objetivo: 'Resolva a sucessão das ilhas para recrutar Hjalmar e conclua as atividades que completam as cadeias do continente.',
     percurso: ['Porto de Novigrad', 'Kaer Trolde', 'Cerys ou Hjalmar', 'Gedyneith e Fayrlund'],
     passos: [
@@ -372,6 +388,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         onde: 'Gwent: à la Skellige e Gedyneith',
         como: [
           'Ative Gwent: à la Skellige e siga os marcadores dos oponentes. Procure os druidas Arminho e Gremist quando aparecerem no Diário.',
+          'Abra os locais deste passo para encontrar as cinco tavernas com cartas à venda. No cartão do taverneiro, abra cada cópia do checklist, compre a carta no jogo e confira o baralho antes de marcá-la. Comprar cartas e vencer a partida com o vendedor são ações separadas.',
           'Em Gedyneith, aceite Terapia de choque. Observe Egill e use o ambiente para assustá-lo durante as três rotinas da missão.',
           'Pegue Iorveth como recompensa e confira o checklist de Gwent antes de sair das ilhas.',
         ].join('\n'),
@@ -403,6 +420,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver a rota do banquete e as escolhas em Kaer Trolde', autor: 'Prima Games · em inglês', url: 'https://primagames.com/eguides/the-witcher-3-wild-hunt-eguide/quest-walkthrough-act-i-skellige/secondary-quest-kings-gambit/at-a-good-feast-mead-and-blood-flow-in-equal-measure' },
   },
   'antes-ilha': {
+    mapa: 'Use os pontos de Kaer Morhen para explorar a fortaleza, procurar Lambert, absorver Igni e buscar os diagramas do Lobo antes de avançar. O checklist separa 12 receitas em nove posições; um mesmo corpo pode guardar várias receitas. Confira cada peça na fabricação e leia os prazos dos passos antes de entrar na Ilha da Neblina. Explorar todos os pontos opcionais desta região fica a seu critério.',
     objetivo: 'Conclua a preparação para Rapaziada e Regicida antes de aceitar o aviso de viagem da Ilha da Neblina.',
     percurso: ['Save separado', 'Aliados de Novigrad', 'Aliados de Skellige', 'Aviso da Ilha da Neblina'],
     passos: [
@@ -471,6 +489,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver onde encontrar e convidar cada aliado', autor: 'PowerPyx · em inglês', url: 'https://www.powerpyx.com/guide/the-witcher-3-wild-hunt-full-crew-trophy-achievement-guide.html' },
   },
   'final-campanha': {
+    mapa: 'Os pontos relacionados ajudam a voltar aos encontros de Kaer Morhen e à trama política de Novigrad. Eles indicam os locais publicados, enquanto o Diário mostra para onde a missão avançou na sua campanha. Guarde o save de antes da conversa com Dijkstra e mantenha Marcha da Morte! até confirmar os desbloqueios nos créditos.',
     objetivo: 'Termine o recrutamento, desbloqueie Motivo de Estado e conclua a campanha em Marcha da Morte.',
     percurso: ['A Ilha da Neblina', 'Kaer Morhen', 'Dijkstra em Novigrad', 'Créditos'],
     passos: [
@@ -516,6 +535,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver as preparações finais e localizar a missão política', autor: 'Prima Games · em inglês', url: 'https://primagames.com/eguides/the-witcher-3-wild-hunt-eguide/quest-walkthrough-act-iii/main-quest-final-preparations/tying-up-loose-ends/' },
   },
   'limpeza-base': {
+    mapa: 'Compare suas pendências com os locais deste capítulo e com os links de cada item do checklist. Use a busca e as categorias da região para encontrar contratos, diagramas, placas, ninhos e adversários de Gwent. Se ativar Ocultar concluídos, desative-o para rever um ponto já marcado. Os contadores do mapa acompanham sua exploração; a meta de platina ou 100% está nas conquistas e troféus.',
     objetivo: 'Use os checklists para terminar o que sobrou do jogo base antes de partir para as expansões.',
     percurso: ['Coleção de Gwent', 'Contratos e provas', 'Equipamento e combate'],
     passos: [
@@ -530,6 +550,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         como: [
           'Abra Inventário, procure Um guia miraculoso de gwent entre os livros e anote as regiões com pendências.',
           'No app, abra Checklist e depois Gwent. Compare os grupos por facção com o Baralho de Gwent e use a lista de regiões para achar vendedores e adversários.',
+          'Use Ver no mapa nos itens que têm uma origem cadastrada. Se o livro apontar uma região, selecione-a no Mapa interativo, ative Gwent nas categorias e procure os adversários que ainda precisa vencer. Desative Ocultar concluídos se quiser conferir um ponto já marcado.',
           'Se o livro indicar cartas de jogadores sem renome, enfrente taverneiros, mercadores e artesãos que ainda não venceu. Para eventos encerrados sem alternativa, volte a um save anterior.',
         ].join('\n'),
         conquista: 'card-collector',
@@ -541,6 +562,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         como: [
           'Compare as missões concluídas no Diário com cada checklist.',
           'Acompanhe uma pendência por vez. Se a missão não estiver no Diário, volte aos quadros de avisos das cidades.',
+          'Abra o local pelo item do checklist para encontrar o início do contrato. Leia quem contrata e a investigação no cartão, depois siga o Diário no jogo até o alvo. Faça a entrega e confira o pagamento antes de concluir a atividade.',
           'Confira o resultado de cada disputa. Depois de um contrato, volte ao contratante se o Diário ainda pedir a entrega.',
         ].join('\n'),
         conquista: 'geralt-the-professional',
@@ -551,6 +573,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
         onde: 'Missões de caça ao tesouro e artesãos',
         como: [
           'Ative a caça aos diagramas de uma escola, como a do Grifo. Siga os marcadores e saqueie os diagramas nos recipientes indicados.',
+          'Abra a receita no checklist e use Ver no mapa para consultar o acesso e o recipiente. Pontos subterrâneos aparecem sobre a superfície; siga a entrada descrita no cartão, em vez de procurar o baú a céu aberto.',
           'Se escolher o Lobo, o checklist de Kaer Morhen acompanha seis receitas básicas, três aprimoradas e três superiores em nove pontos. Ele cobre a coleta dessa região, não todas as melhorias da escola. Marque apenas as receitas confirmadas na fabricação; os pontos do mapa têm marcações próprias.',
           'Procure um armeiro para fabricar as quatro peças de armadura e um ferreiro para fazer as duas espadas. Confira materiais e nível do artesão se a receita estiver bloqueada.',
           'Equipe as quatro peças e as duas espadas da mesma escola ao mesmo tempo e confirme o desbloqueio.',
@@ -574,6 +597,7 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
 };
 export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
   'hos-inicio': {
+    mapa: 'Hearts of Stone usa o mesmo terreno de Velen e Novigrad. Os links abrem os pontos da expansão e tornam Mostrar Hearts of Stone ativo. Comece pelo contrato, depois use os pontos do casamento, da carta Vaca e do leilão conforme os passos. Salve antes dos eventos e confira os avisos de perdíveis antes de entrar.',
     objetivo: 'Entre em Hearts of Stone e conclua as oportunidades únicas do casamento e do leilão.',
     percurso: ['Aviso dos Sete Gatos', 'Esgotos de Oxenfurt', 'Casamento de Shani', 'Casa de leilão'],
     passos: [
@@ -636,6 +660,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver a localização das dez atividades da festa', autor: 'Dayngls’ Guides · em inglês', url: 'https://daynglsgameguides.com/2026/05/27/the-witcher-3-hearts-of-stone-trophy-guide-roadmap-ps5/amp/' },
   },
   'hos-final': {
+    mapa: 'Use os pontos de Hearts of Stone no continente para localizar o acesso à propriedade, o mercador ofieri, as cartas e os oito acampamentos dos cavaleiros caídos. Cada acampamento tem seu item no checklist. O Mundo Pintado e outros interiores exigem seguir os passos e as referências visuais do roteiro; o mapa de superfície serve para localizar os acessos.',
     objetivo: 'Restaure oito memórias, ative os seis inimigos do combate especial e complete o restante da expansão.',
     percurso: ['Jardim da propriedade', 'Memórias da casa', 'Seis pesadelos', 'Moinho dos ofieris'],
     passos: [
@@ -706,6 +731,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver o percurso das oito memórias e os objetos de cada sala', autor: 'Neoseeker · em inglês', url: 'https://www.neoseeker.com/the-witcher-3-hearts-of-stone/Scenes_From_a_Marriage' },
   },
   'baw-inicio': {
+    mapa: 'Os locais de Toussaint incluem a chegada, a arena, o torneio e os vinhedos. Prepare o save e a besta antes de viajar, conforme o primeiro passo. Abra os pontos para reconhecer os inícios e leia as condições no cartão. Depois siga o Diário, respeitando o prazo do torneio e a investigação conjunta dos dois vinhedos.',
     objetivo: 'Entre em Toussaint com a besta pronta, vença o torneio e abra as duas investigações dos vinhedos.',
     percurso: ['Aviso em Velen', 'Golyat', 'Arena e torneio', 'Ponte de Plegmund'],
     passos: [
@@ -773,6 +799,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Ver imagens da mira para Golyat e das provas em Toussaint', autor: 'PowerPyx · em inglês', url: toussaint },
   },
   'baw-finais': {
+    mapa: 'Use os pontos de Toussaint como apoio para os acessos da rota final. A escolha de caminho e a fita dependem dos passos e dos saves deste capítulo. O mundo dos contos de fadas ainda não tem mapa próprio no aplicativo. Preserve os dois arquivos indicados antes de avançar e confira um desfecho antes de carregar o save para o outro.',
     objetivo: 'Consiga os dois objetivos de desfecho fazendo uma cópia manual antes da escolha decisiva.',
     percurso: ['Save antes da noite', 'Rota de Syanna', 'Save antes da fita', 'Duas tentativas'],
     passos: [
@@ -825,6 +852,7 @@ export const capitulosDasExpansoes: Record<string, CapituloDoWitcher> = {
     consulta: { rotulo: 'Consultar os dois desfechos com detalhes de enredo', autor: 'PowerPyx · em inglês · contém spoilers', url: toussaint },
   },
   'baw-limpeza': {
+    mapa: 'Toussaint reúne os pontos de Aerondight, Corvo Bianco, vinhedos, mutações, o torneio e os 19 adversários do baralho de Skellige. Os links das 30 receitas de grão-mestre levam aos 14 recipientes correspondentes. Escolha uma atividade, leia o acesso no cartão e confira o resultado no jogo antes de marcar a receita, a carta ou o local. Bases, contratos e tarefas opcionais também estão reunidos nos locais deste capítulo.',
     objetivo: 'Complete os objetivos de exploração e desenvolvimento de Toussaint e confira o total da sua plataforma.',
     percurso: ['Lago e eremita', 'Vinhedos', 'Corvo Bianco', 'Beauclair e cartas'],
     passos: [

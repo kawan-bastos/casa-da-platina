@@ -95,3 +95,9 @@ export function marcadoresDoPassoDoWitcher(passo: number, capitulo: string) {
   }
   return pontosComVinculos.filter((ponto) => ponto.guia?.capitulo === capitulo && ponto.guia.passo === passo);
 }
+
+export function marcadoresDoCapituloDoWitcher(capitulo: string) {
+  if (capitulo === 'pomar-branco') return mapasDoWitcher[0].regioes[0].marcadores
+    .filter((ponto) => passoDoMarcadorDoWitcher(ponto.camada, ponto.titulo) !== undefined);
+  return pontosComVinculos.filter((ponto) => ponto.guia?.capitulo === capitulo);
+}
