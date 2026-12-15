@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug do guia readaptado ao mapa, sem testes · 15 de dezembro de 2026
+
+Após solicitação do usuário, o Vite compilou 170 módulos em **2,08 s** e o Tauri concluiu em **`dev [unoptimized + debuginfo]`, 12,32 s**, com `--debug --no-bundle --locked --offline` e a configuração isolada `.tmp/pomar-branco/tauri-ensaio.json`. Executável gerado em `src-tauri/target/debug/casa-da-platina.exe`, identidade `com.casadaplatina.ensaio-pomar`. Inclui a readaptação do guia e dos vínculos com o mapa documentada no commit `1041f94`.
+
+Nenhum teste foi executado. Não houve instalador, abertura do aplicativo ou push. A compilação do Vite apresentou o aviso de tamanho do bloco JavaScript principal.
+
 ## Readaptação do guia ao mapa atual, sem testes ou compilação · 15 de dezembro de 2026
 
 Revisão documental e leitura do código atual, das imagens de referência e dos diffs. O guia de The Witcher 3 foi alinhado às jornadas locais em todas as plataformas, às cinco regiões do mapa, às receitas e cartas com vínculos, aos grupos recolhidos e aos componentes de mídia já compartilhados. A implementação está no commit local `1041f94`.
