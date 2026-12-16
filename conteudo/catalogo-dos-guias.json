@@ -26,7 +26,7 @@
     {
       "id": "the-witcher-3",
       "versao": "1.0.0",
-      "mapa": { "formato": 2, "versao": "2.0.0" },
+      "mapa": { "formato": 2, "versao": "2.0.1" },
       "titulo": "The Witcher 3: Wild Hunt — Remastered",
       "plataformas": ["Steam", "Xbox", "PlayStation"],
       "estimativas": {
@@ -37,7 +37,7 @@
     },
     {
       "id": "a-short-hike",
-      "versao": "1.0.1",
+      "versao": "1.0.2",
       "titulo": "A Short Hike",
       "plataformas": ["Steam", "Xbox", "PlayStation"],
       "estimativas": {
