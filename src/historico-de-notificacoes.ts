@@ -74,8 +74,20 @@ export function marcarNotificacoesComoLidas(identificador?: string) {
 }
 
 export function registrarNotificacao(notificacao: Notificacao) {
+  registrarNotificacoes([notificacao]);
+}
+
+export function registrarNotificacoes(notificacoes: readonly Notificacao[]) {
+  if (notificacoes.length === 0) return;
   const historico = interpretarHistorico(localStorage.getItem(chaveDoHistorico));
-  if (historico.some(({ identificador }) => identificador === notificacao.identificador)) return;
-  localStorage.setItem(chaveDoHistorico, JSON.stringify([notificacao, ...historico]));
+  const identificadores = new Set(historico.map(({ identificador }) => identificador));
+  const novas: Notificacao[] = [];
+  for (const notificacao of notificacoes) {
+    if (identificadores.has(notificacao.identificador)) continue;
+    novas.push(notificacao);
+    identificadores.add(notificacao.identificador);
+  }
+  if (novas.length === 0) return;
+  localStorage.setItem(chaveDoHistorico, JSON.stringify([...novas, ...historico]));
   window.dispatchEvent(new Event(eventoDoHistorico));
 }

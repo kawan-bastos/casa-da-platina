@@ -90,7 +90,7 @@ function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {
   return [...entradas.values()];
 }
 
-function consultarCatalogo() {
+export function consultarCatalogo() {
   consulta ??= invoke<unknown>('baixar_catalogo_dos_guias')
     .then((valor) => {
       if (!ehObjeto(valor) || valor.versao_esquema !== 1 || !Array.isArray(valor.guias)) {
