@@ -12,6 +12,8 @@ import { lerFichaOficial, type ConquistaDaFicha, type DadosDaFichaOficial, type 
 import { GuiaOficial } from './interface-do-guia-oficial';
 import { usarPublicacaoDoGuia } from './guia-online';
 import { Icone } from './inicio';
+import { chaveDaEdicaoDoGuiaOficial, edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial,
+  lerEdicaoDoGuiaOficial, listasDaEdicaoOficial } from './progresso-do-guia-oficial';
 import { AcaoDaPlatina } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { GaleriaDoJogo } from './visao-geral-do-piloto';
@@ -50,22 +52,19 @@ type PropriedadesDaEdicao = PropriedadesDaFicha & { entrada: EntradaDeGuiaOnline
 
 function FichaComEdicao(propriedades: PropriedadesDaEdicao) {
   const { id, dados } = propriedades;
-  const chave = `casa-da-platina:guia-oficial:${id}:edicao`;
-  const [escolha, definirEdicao] = useState(() => {
-    try { return localStorage.getItem(chave); } catch { return null; }
-  });
-  const edicao = dados.edicoes.find((opcao) => opcao.id === escolha) ?? dados.edicoes[0];
+  const [escolha, definirEdicao] = useState(() => lerEdicaoDoGuiaOficial(id));
+  const edicao = edicaoDoGuiaOficial(dados, escolha);
   const seletorEmFoco = useRef<string | null>(null);
   useLayoutEffect(() => {
     if (seletorEmFoco.current) document.querySelector<HTMLElement>(seletorEmFoco.current)?.focus();
     seletorEmFoco.current = null;
   }, [edicao.id]);
-  function escolher(id: string) {
-    if (id === edicao.id) return;
+  function escolher(novaEdicao: string) {
+    if (novaEdicao === edicao.id) return;
     seletorEmFoco.current = document.activeElement?.closest('.plataformas-guia-publicado')
       ? 'input[name="edicao-guia-oficial"]:checked' : '#edicao-ficha-oficial';
-    definirEdicao(id);
-    try { localStorage.setItem(chave, id); } catch { /* A escolha continua nesta sessão. */ }
+    definirEdicao(novaEdicao);
+    try { localStorage.setItem(chaveDaEdicaoDoGuiaOficial(id), novaEdicao); } catch { /* A escolha continua nesta sessão. */ }
   }
   return <ConteudoDaFicha key={edicao.id} {...propriedades} edicao={edicao} escolher={escolher} />;
 }
@@ -81,8 +80,8 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   ];
   const aba = !destino ? 'geral' : destino.secao === 'conquistas' ? 'conquistas' : 'guia';
   const conquistas = dados.conquistas.filter((meta) => !meta.edicoes || meta.edicoes.includes(edicao.id));
-  const listas = dados.listas.filter((lista) => !lista.edicoes || lista.edicoes.includes(edicao.id));
-  const progresso = useProgressoDoJogo(`guia-oficial-${id.length}-${id}-${edicao.id}`, true);
+  const listas = listasDaEdicaoOficial(dados, edicao.id);
+  const progresso = useProgressoDoJogo(identificadorDoProgressoDoGuiaOficial(id, edicao.id), true);
   const marcadas = new Set(progresso.estado.estado === 'pronto' ? progresso.estado.progresso.conquistas_concluidas : []);
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
     id_capa: null, id_arte: null, id_aplicativo_steam: null };

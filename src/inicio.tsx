@@ -3,23 +3,28 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type R
 import { BordaDoResumo } from './borda-do-resumo';
 import { jogosLocaisReais, percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { buscarNoCatalogoIncluido } from './catalogo-incluido';
-import { usarCatalogoDeGuiasOnline } from './catalogo-dos-guias-online';
+import { usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaComunidade, caminhoDaFicha, caminhoDaFichaOficial, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoInicio,
   caminhoDoMeuProgresso, caminhoDosGuias, caminhoDoSobreMais,
   destinoParaAbrirGuia, textoDeVoltaDoJogo } from './destinos-do-inicio';
+import { lerFichaOficial } from './formato-do-guia-oficial';
 import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
+import { usarPublicacaoDoGuia } from './guia-online';
 import { guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, dadosDoPiloto, type DadosDoJogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import { PerfilDoJogador } from './perfil-do-jogador';
+import { edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, lerEdicaoDoGuiaOficial,
+  listasDaEdicaoOficial } from './progresso-do-guia-oficial';
 import marcaCasaDaPlatina from './recursos/marca-casa-da-platina.png';
 import trofeuPlatina from './recursos/trofeu-platina.png';
 import { usePlatinasDosGuiasOficiais, usePlatinasSteam } from './rastreamento-steam';
 import { PainelDeRetomada } from './retomada-da-platina';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
+import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import './inicio.css';
 
 const desenhos = {
@@ -139,6 +144,28 @@ export function BarraDoInicio({ progresso, rotulo }: { progresso: ProgressoMedid
   );
 }
 
+function BarraDoChecklistOficial({ identificador, itens, rotulo }: {
+  identificador: string; itens: readonly { id: string }[]; rotulo: string;
+}) {
+  const { estado } = useProgressoDoJogo(identificador, true);
+  if (estado.estado !== 'pronto') return null;
+  const salvos = new Set(estado.progresso.itens_concluidos);
+  const marcados = itens.filter(({ id }) => salvos.has(id)).length;
+  return <BarraDoInicio progresso={{ marcados, total: itens.length }} rotulo={rotulo} />;
+}
+
+function BarraDoGuiaOficialNoInicio({ entrada }: { entrada: EntradaDeGuiaOnline }) {
+  const { id, titulo } = entrada;
+  const { dados } = usarPublicacaoDoGuia(id, 2, entrada, lerFichaOficial);
+  if (!dados) return null;
+  const edicao = edicaoDoGuiaOficial(dados, lerEdicaoDoGuiaOficial(id));
+  const itens = listasDaEdicaoOficial(dados, edicao.id).flatMap((lista) => lista.itens);
+  if (!itens.length) return null;
+  const identificador = identificadorDoProgressoDoGuiaOficial(id, edicao.id);
+  return <BarraDoChecklistOficial key={identificador} identificador={identificador} itens={itens}
+    rotulo={`Progresso do checklist de ${titulo}, ${edicao.rotulo}`} />;
+}
+
 type HistoricoDaJanela = EventTarget & {
   currentEntry: NavigationHistoryEntry | null;
   entries(): NavigationHistoryEntry[];
@@ -191,7 +218,7 @@ type Propriedades = {
 
 type DestaqueEditorial = {
   id: string; jogo: DadosDoJogoOnline; plataformas: string[]; imagens: { capa?: string; destaque?: string };
-  descricao: string; pagina: string; guia: string;
+  descricao: string; pagina: string; guia: string; entradaOficial?: EntradaDeGuiaOnline;
 };
 
 const destaquesIncluidos: DestaqueEditorial[] = [
@@ -218,12 +245,15 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
   const platinasSteam = usePlatinasSteam();
   const platinasOficiais = usePlatinasDosGuiasOficiais();
   const catalogoOficial = usarCatalogoDeGuiasOnline();
-  const destaquesDoInicio = useMemo(() => [...destaquesIncluidos, ...catalogoOficial.flatMap(({ id, titulo, plataformas, ficha }) =>
-    ficha?.destaque && ficha.imagem ? [{
-      id, plataformas, descricao: ficha.resumo, imagens: { capa: ficha.imagem, destaque: ficha.imagem },
+  const destaquesDoInicio = useMemo<DestaqueEditorial[]>(() => [...destaquesIncluidos, ...catalogoOficial.flatMap((entradaOficial) => {
+    const { id, titulo, plataformas, ficha } = entradaOficial;
+    if (!ficha?.destaque || !ficha.imagem) return [];
+    return [{
+      id, plataformas, entradaOficial, descricao: ficha.resumo, imagens: { capa: ficha.imagem, destaque: ficha.imagem },
       jogo: { titulo, plataformas, edicao: null, slug: id, id_aplicativo_steam: null, id_capa: null, id_arte: null },
       pagina: caminhoDaFichaOficial(id), guia: caminhoDaFichaOficial(id, { secao: 'guia' }),
-    }] : [])], [catalogoOficial]);
+    }];
+  })], [catalogoOficial]);
   const [indiceDoDestaque, escolherDestaque] = useState(0);
   const destaque = destaquesDoInicio[indiceDoDestaque % destaquesDoInicio.length];
   const resumo = useMemo(() => guias.length && jornadas?.tipo === 'pronto'
@@ -237,7 +267,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
     escolherDestaque((atual) => (atual + passo + destaquesDoInicio.length) % destaquesDoInicio.length);
   }, [destaquesDoInicio.length]);
 
-  function cartaoDeGuia({ id, jogo, imagens, plataformas, guia }: DestaqueEditorial) {
+  function cartaoDeGuia({ id, jogo, imagens, plataformas, guia, entradaOficial }: DestaqueEditorial) {
     const progresso = resumo.porJogo.get(id);
     const capa = jogo.id_aplicativo_steam
       ? selecao.primeiraPagina.find(({ id_aplicativo_steam }) => id_aplicativo_steam === jogo.id_aplicativo_steam)?.id_capa : undefined;
@@ -250,7 +280,8 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
           <span className="legenda-do-cartao-inicio">
             <strong>{jogo.titulo}</strong>
             <small>{plataformas.join(' · ')}</small>
-            {progresso?.total ? <BarraDoInicio progresso={progresso} rotulo={`Progresso do roteiro de ${jogo.titulo}`} /> : null}
+            {entradaOficial ? <BarraDoGuiaOficialNoInicio entrada={entradaOficial} />
+              : progresso && <BarraDoInicio progresso={progresso} rotulo={`Progresso do roteiro de ${jogo.titulo}`} />}
           </span>
         </a>
       </li>
