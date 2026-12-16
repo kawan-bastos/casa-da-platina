@@ -363,6 +363,7 @@ fn main() {
             catalogo_online::ler_capa_online,
             guias_online::baixar_catalogo_dos_guias,
             guias_online::baixar_guia_oficial,
+            guias_online::baixar_mapa_oficial,
             ler_armazenamento_de_pacotes,
             instalar_pacote,
             atualizar_pacote,

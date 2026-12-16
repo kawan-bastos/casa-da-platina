@@ -5,7 +5,7 @@ use serde_json::Value;
 
 const BASE: &str = "https://kawan-bastos.github.io/casa-da-platina";
 const LIMITE_CATALOGO: u64 = 4 * 1024 * 1024;
-const LIMITE_GUIA: u64 = 1024 * 1024;
+const LIMITE_PACOTE: u64 = 1024 * 1024;
 const INDISPONIVEL: &str = "O conteúdo oficial está indisponível.";
 const INVALIDO: &str = "O conteúdo oficial é inválido.";
 
@@ -63,10 +63,19 @@ pub(crate) async fn baixar_catalogo_dos_guias() -> Result<Value, &'static str> {
     baixar("catalogo.json".into(), LIMITE_CATALOGO).await
 }
 
-#[tauri::command]
-pub(crate) async fn baixar_guia_oficial(id: String, versao: String) -> Result<Value, &'static str> {
-    if !identificador_valido(&id) || !versao_valida(&versao) {
+async fn baixar_pacote(pasta: &str, id: &str, versao: &str) -> Result<Value, &'static str> {
+    if !identificador_valido(id) || !versao_valida(versao) {
         return Err(INVALIDO);
     }
-    baixar(format!("guias/{id}/{versao}.json"), LIMITE_GUIA).await
+    baixar(format!("{pasta}/{id}/{versao}.json"), LIMITE_PACOTE).await
+}
+
+#[tauri::command]
+pub(crate) async fn baixar_guia_oficial(id: String, versao: String) -> Result<Value, &'static str> {
+    baixar_pacote("guias", &id, &versao).await
+}
+
+#[tauri::command]
+pub(crate) async fn baixar_mapa_oficial(id: String, versao: String) -> Result<Value, &'static str> {
+    baixar_pacote("mapas", &id, &versao).await
 }

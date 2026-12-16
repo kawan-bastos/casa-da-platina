@@ -33,6 +33,12 @@ A ficha lê o pacote compatível e guarda uma cópia separada do progresso. O gu
 
 Depois de publicar a `1.0.0`, abra o guia num executável que inclua o leitor do Witcher. Confira os avisos, as duas expansões, as listas por plataforma e os vínculos entre os passos e o mapa. Salve uma etapa, marque um item e confirme que os dois permanecem após uma revisão pelo Pages. Confira também a abertura sem conexão. [Registro do piloto](indice-dos-guias.md#the-witcher-3-wild-hunt)
 
+### Publicar uma revisão das descrições de Pomar Branco
+
+Edite o [JSON das descrições](../conteudo/descricoes-mapa-the-witcher-3.json) e incremente `mapa.versao` na entrada `the-witcher-3` do [catálogo](../conteudo/catalogo-dos-guias.json). A versão do guia tem seu próprio campo `versao`. O fluxo publica o pacote de descrições em `mapas/the-witcher-3/<versao>.json`, com `versao_esquema: 1`, a fonte e os textos agrupados pelo ID da região e pelo ID do ponto.
+
+O aplicativo consulta o pacote ao abrir **Mapa interativo**. Os textos atualizam a busca e o cartão dos pontos existentes. O cache do mapa tem chave própria e a cópia incluída continua disponível para os pontos sem revisão. Preserve os IDs de região e ponto. Coordenadas, categorias, terreno, ícones, vínculos e marcações continuam associados ao mapa atual. O pacote `1.0.0` cobre as 58 descrições de Pomar Branco. [Escopo e conferência](mapa-de-pomar-branco.md#piloto-de-descrições-pelo-github-pages)
+
 ## Adicionar um jogo pela ficha genérica
 
 A ficha genérica usa o endereço `#/jogos/guia/<id>`. Para publicar um jogo nesse formato, crie `conteudo/guia-<id>.json` com o objeto `ficha` e adicione a entrada ao catálogo. O identificador do arquivo precisa ser o mesmo da entrada. O fluxo de publicação acrescenta o identificador, a versão do catálogo e `versao_esquema: 2` ao arquivo entregue pelo Pages. [Exemplo fictício com jogo base e expansão](../exemplos/guias-oficiais/guia-exemplo-de-ficha.json)

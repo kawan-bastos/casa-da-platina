@@ -8,6 +8,7 @@ import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import './mapas-do-jogo.css';
 import './mapa-integrado.css';
 import type { CartografiaDoMapa } from './cartografia-do-witcher';
+import type { DescricoesDoMapa } from './mapa-online';
 import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
 import { ProtecaoDoMapa } from './protecao-do-mapa';
 import { Icone } from './inicio';
@@ -22,6 +23,7 @@ type ContextoDoMapa = {
   imagemIncluida?: string;
   cartografia?: CartografiaDoMapa;
   cartografias?: ReadonlyMap<string, CartografiaDoMapa>;
+  descricoes?: DescricoesDoMapa;
   integrado?: boolean;
   informacaoDoMapa?: ReactNode;
   informacaoDaRegiao?: (regiao: RegiaoDeMapa) => ReactNode;
@@ -207,7 +209,7 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
 
 function NavegacaoDaRegiao({
   pacote, mapa, regiao, guia, controle, conquistasSteam, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
-  imagemIncluida, cartografia, integrado, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
+  imagemIncluida, cartografia, descricoes, integrado, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
   opcoes, seletorDeRegiao, alternarTodasAsCamadas, informacaoDoMapa, telaCheia, alternarTelaCheia, filtrarMarcador,
 }: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
@@ -230,13 +232,17 @@ function NavegacaoDaRegiao({
   const marcacoes = useMemo(() => ({
     conquistas: new Set([...marcacoesManuais.conquistas, ...conquistasSteam]), itens: marcacoesManuais.itens,
   }), [marcacoesManuais, conquistasSteam]);
+  const descricoesDaRegiao = descricoes?.get(regiao.identificador);
   const catalogo = useMemo(() => {
     const consultar = criarConsultaDeSpoilers(guia?.etapas ?? [], { modo_spoilers: modoSpoilers, etapa_atual: etapaSalva });
-    return revelarMarcadores(regiao.marcadores, consultar).map((marcador) => ({
-      marcador,
-      indice: normalizarTextoDeBusca(`${marcador.titulo} ${marcador.texto} ${marcador.termos_busca ?? ''} ${marcador.textoDoSpoiler ?? ''}`),
-    }));
-  }, [regiao, guia, modoSpoilers, etapaSalva]);
+    return revelarMarcadores(regiao.marcadores, consultar).map((marcador) => {
+      const texto = descricoesDaRegiao?.get(marcador.identificador) ?? marcador.texto;
+      return {
+        marcador: texto === marcador.texto ? marcador : { ...marcador, texto },
+        indice: normalizarTextoDeBusca(`${marcador.titulo} ${texto} ${marcador.termos_busca ?? ''} ${marcador.textoDoSpoiler ?? ''}`),
+      };
+    });
+  }, [regiao, guia, modoSpoilers, etapaSalva, descricoesDaRegiao]);
   const camadasDaRegiao = useMemo(() => new Set(catalogo.map(({ marcador }) => marcador.camada)), [catalogo]);
   const consulta = normalizarTextoDeBusca(busca);
   const resultados = useMemo(() => {

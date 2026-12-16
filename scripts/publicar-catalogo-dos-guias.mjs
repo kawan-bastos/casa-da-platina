@@ -3,6 +3,8 @@ import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 const conteudo = new URL('../conteudo/', import.meta.url);
 const destino = new URL('../.tmp/pages-guias/', import.meta.url);
 const ler = async (arquivo) => JSON.parse(await readFile(new URL(arquivo, conteudo), 'utf8'));
+const idValido = (valor) => typeof valor === 'string' && valor.length <= 100 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(valor);
+const versaoValida = (valor) => typeof valor === 'string' && /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/.test(valor);
 
 async function gravar(destino, dados) {
   await writeFile(destino, `${JSON.stringify(dados)}\n`);
@@ -47,10 +49,29 @@ async function lerGuia(id) {
   return { roteiro, objetivos, icones };
 }
 
+function entradasDoObjeto(valor) {
+  return valor && typeof valor === 'object' && !Array.isArray(valor) ? Object.entries(valor) : [];
+}
+
+async function publicarMapa(id, mapa) {
+  const versao = mapa?.versao;
+  if (!versaoValida(versao)) throw new Error(`Versão inválida para o mapa de ${id}.`);
+  const { fonte, regioes } = await ler(`descricoes-mapa-${id}.json`);
+  const entradas = entradasDoObjeto(regioes);
+  if (!entradas.length || entradas.some(([regiao, pontos]) => {
+    const descricoes = entradasDoObjeto(pontos);
+    return !idValido(regiao) || !descricoes.length || descricoes.some(([ponto, texto]) =>
+      !idValido(ponto) || typeof texto !== 'string' || !texto.trim());
+  })) throw new Error(`Descrições inválidas para o mapa de ${id}.`);
+
+  const pasta = new URL(`mapas/${id}/`, destino);
+  await mkdir(pasta, { recursive: true });
+  await gravar(new URL(`${versao}.json`, pasta), { versao_esquema: 1, id, versao, fonte, regioes });
+}
+
 await mkdir(destino, { recursive: true });
-for (const { id, versao, ficha } of catalogo.guias) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id.length > 100
-    || !/^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/.test(versao)) {
+for (const { id, versao, ficha, mapa } of catalogo.guias) {
+  if (!idValido(id) || !versaoValida(versao)) {
     throw new Error(`Entrada de publicação inválida para ${id} na versão ${versao}.`);
   }
   const dados = await lerGuia(id);
@@ -62,6 +83,7 @@ for (const { id, versao, ficha } of catalogo.guias) {
   const pasta = new URL(`guias/${id}/`, destino);
   await mkdir(pasta, { recursive: true });
   await gravar(new URL(`${versao}.json`, pasta), { ...dados, versao_esquema: esquema, id, versao });
+  if (mapa !== undefined) await publicarMapa(id, mapa);
 }
 
 try {

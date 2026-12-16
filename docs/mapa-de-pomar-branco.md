@@ -12,7 +12,7 @@ A aba usa duas barras compactas: título, Pomar Branco, progresso, busca e tela 
 
 O terreno ocupa a área disponível da ficha, inclusive atrás do cartão. O cartão inclui o ícone do local, uma descrição direta e os vínculos verificados. Locais de Poder não possuem o controle Orientação e cuidados. Tela cheia mantém busca, categorias, detalhes e progresso; o botão de saída e Esc restauram a ficha. Centralizar recupera a visão inicial. O afastamento mínimo acompanha a proporção da área e fica no máximo 0,75 nível abaixo do zoom que a preenche, sem ultrapassar o limite que mostra a região inteira. A ampliação máxima permanece no nível 6. Créditos em branco sobre fundo preto translúcido ficam no canto inferior direito; o aviso de independência permanece apenas em Fontes e licença.
 
-O mapa agora mostra o terreno real publicado pelo Witcher 3 Map: estradas, rios, assentamentos e relevo, com seus ícones originais. A carta esquemática foi retirada do aplicativo e do gerador. Terreno e ícones são referências remotas consultadas sob demanda no GitHub, sem cópias no instalador. A cartografia exige internet; os dados dos pontos, os detalhes, os vínculos e o progresso continuam locais. Essa consulta remota não equivale a uma autorização para redistribuir ou explorar comercialmente os recursos.
+O mapa mostra o terreno publicado pelo Witcher 3 Map, com estradas, rios, assentamentos, relevo e os ícones originais. A carta esquemática foi retirada do aplicativo e do gerador. Terreno e ícones são referências remotas consultadas sob demanda no GitHub, sem cópias no instalador. As posições, os vínculos, o progresso e uma cópia das descrições ficam no aplicativo. As revisões das descrições podem chegar pelo [piloto do Pages](#piloto-de-descrições-pelo-github-pages). Essa consulta remota não equivale a uma autorização para redistribuir ou explorar comercialmente os recursos.
 
 ## Conteúdo e fontes
 
@@ -26,7 +26,7 @@ Os [dados originais](https://github.com/witcher3map/witcher3map/blob/437241a978a
 
 Há 58 marcadores: seis Locais de Poder (cinco sinais, Quen repetido), Aldert, Elsa, Bram, dois diagramas da Escola da Víbora, caveira de cristal, campo de batalha, tesouros, ninhos, acampamentos, locais abandonados, dez placas de viagem, entradas e serviços. A categoria de contratos leva ao quadro que inicia Demônio do Poço, com instruções para a investigação. Duas entradas editoriais de missões usam as posições dos serviços de Willis e Tomira, conferidas no [GameBanshee](https://www.gamebanshee.com/thewitcher3/walkthrough/location-whiteorchard.php) e no [Guides4Gamers](https://guides4gamers.com/witcher-3-wild-hunt/maps/white-orchard/). A fonte comunitária traz duas posições quase coincidentes para a pedra de amolar junto à forja; foi mantida uma, alinhando o total a três pedras. Não foram inventadas coordenadas de outros NPCs, objetivos ou baús.
 
-As descrições em português foram redigidas para esta adaptação e revisadas para os cartões compactos. O JSON preserva as orientações antigas calculadas em linha reta, mas os cartões usam os textos concisos de `src/textos-do-mapa-witcher.ts`, sem repetir direções genéricas. Os nomes de placas traduzidos ainda precisam de conferência integral da localização brasileira da edição instalada. Não se afirma cobertura completa das missões, de cada baú ou das diferenças de patch. Não houve campanha jogada para validar presencialmente os 58 pontos.
+As descrições em português foram redigidas para esta adaptação e revisadas para os cartões compactos. O JSON dos pontos conserva as orientações antigas calculadas em linha reta. Os cartões usam os textos concisos do [pacote editorial de Pomar Branco](../conteudo/descricoes-mapa-the-witcher-3.json). Os nomes de placas traduzidos ainda precisam de conferência integral da localização brasileira da edição instalada. Não se afirma cobertura completa das missões, de cada baú ou das diferenças de patch. Não houve campanha jogada para validar presencialmente os 58 pontos.
 
 ## Direitos por material
 
@@ -53,9 +53,19 @@ Para regenerar os dados: `node scripts/gerar-mapa-pomar-branco.mjs`. O script co
 
 Roteiro de conferência reservado ao usuário, que assumiu os testes em 13 de dezembro de 2026: buscar `Quen`, conferir os dois pontos, concluir só um e ativar **Ocultar concluídos**; reabrir o app para conferir a persistência; trocar a plataforma no guia sem mudar o mapa; conferir perfis identificados e a migração, inclusive desmarcar um ponto sem que volte a ser importado. Conferir também zoom, Centralizar, tela cheia/Esc, arrasto sem alterar categorias, vínculos de ida e volta com roteiro/checklist e busca vazia. Esta lista não autoriza o próximo chat a executar esses testes.
 
-As descrições concisas ficam em `src/textos-do-mapa-witcher.ts`, sem alterar as coordenadas, referências e IDs do JSON comunitário. A capa reaproveita a arte já incluída no aplicativo e aparece nos cabeçalhos de Mapa interativo e Guia de Platina, por solicitação posterior. O indicador Platina em andamento continua somente no mapa, condicionado à jornada Steam ativa existente; quando há progresso disponível, o arco usa a proporção real de conquistas. Na ausência dessa leitura, não apresenta uma porcentagem inventada. Iniciar platina e Desistir da platina permanecem no componente compartilhado. [Arquivos, medidas e limites de uso das capas](sistema-de-mapas.md#capas-e-indicador-de-platina).
+As descrições concisas usam as mesmas coordenadas, referências e IDs do JSON comunitário. A capa reaproveita a arte já incluída no aplicativo e aparece nos cabeçalhos de Mapa interativo e Guia de Platina, por solicitação posterior. O indicador Platina em andamento continua somente no mapa, condicionado à jornada Steam ativa existente; quando há progresso disponível, o arco usa a proporção real de conquistas. Na ausência dessa leitura, não apresenta uma porcentagem inventada. Iniciar platina e Desistir da platina permanecem no componente compartilhado. [Arquivos, medidas e limites de uso das capas](sistema-de-mapas.md#capas-e-indicador-de-platina).
 
 Consulte os resultados efetivamente executados em [Verificações de versão](verificacoes-de-versao.md). Permanecem pendentes a validação presencial no jogo, a localização integral dos nomes de placas, o inventário completo de missões e a autorização para redistribuição offline da cartografia.
+
+## Piloto de descrições pelo GitHub Pages
+
+O pacote inicial `1.0.0` publica os textos dos 58 pontos, com os créditos da adaptação, em uma versão própria do mapa. O leitor valida o pacote e aplica cada descrição pelo ID da região e do ponto, tanto no cartão quanto na busca. Quando houver uma cópia válida baixada, o app pode reutilizá-la sem rede. As descrições da edição incluída servem de reserva. A composição do mapa, o terreno, os ícones, a posição e a conclusão dos pontos continuam usando os dados locais e as referências existentes. [Formato e publicação](publicar-guias-no-github-pages.md#publicar-uma-revisão-das-descrições-de-pomar-branco)
+
+Depois que o pacote estiver publicado, abra **Mapa interativo** no debug com o leitor e consulte a versão no console. Salve uma marcação e, após publicar uma revisão de uma descrição, confirme no mesmo debug que o texto novo aparece no cartão e na busca e que a marcação e o link para o roteiro continuam disponíveis. A publicação e a conferência ficam pendentes. Este piloto foi preparado sem testes ou compilação.
+
+```js
+JSON.parse(localStorage.getItem('casa-da-platina:mapa-online:the-witcher-3:1'))?.versao ?? null
+```
 
 ![Pomar Branco no aplicativo, com terreno real e ícones da fonte comunitária](capturas/mapa-pomar-branco-terreno.png)
 

@@ -26,6 +26,7 @@
     {
       "id": "the-witcher-3",
       "versao": "1.0.0",
+      "mapa": { "versao": "1.0.0" },
       "titulo": "The Witcher 3: Wild Hunt — Remastered",
       "plataformas": ["Steam", "Xbox", "PlayStation"],
       "estimativas": {

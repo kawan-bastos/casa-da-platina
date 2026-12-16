@@ -3,9 +3,9 @@ import dadosDeVelen from '../conteudo/mapa-velen-novigrad.json' with { type: 'js
 import dadosDeSkellige from '../conteudo/mapa-skellige.json' with { type: 'json' };
 import dadosDeKaerMorhen from '../conteudo/mapa-kaer-morhen.json' with { type: 'json' };
 import dadosDeToussaint from '../conteudo/mapa-toussaint.json' with { type: 'json' };
+import descricoesDoWitcher from '../conteudo/descricoes-mapa-the-witcher-3.json' with { type: 'json' };
 import type { Mapa } from './pacotes';
 import type { EdicaoPlayStation, PlataformaDoGuia } from './guia-do-witcher';
-import { descricaoDoLocalDoWitcher } from './textos-do-mapa-witcher.ts';
 
 export const fonteDoMapaDoWitcher = dados.fonte;
 export const fonteDoMapaDeVelen = dadosDeVelen.fonte;
@@ -33,12 +33,13 @@ const pontosComVinculos: readonly { identificador: string; titulo: string; guia?
   ...dadosDeVelen.regioes[0].marcadores, ...dadosDeSkellige.regioes[0].marcadores,
   ...dadosDeKaerMorhen.regioes[0].marcadores, ...dadosDeToussaint.regioes[0].marcadores,
 ];
+const descricoesDePomarBranco: Readonly<Partial<Record<string, string>>> = descricoesDoWitcher.regioes['pomar-branco'];
 export const mapasDoWitcher: Mapa[] = [{ ...dados, titulo: 'The Witcher 3',
   camadas: [...new Map([...dados.camadas, ...dadosDeVelen.camadas, ...dadosDeSkellige.camadas, ...dadosDeKaerMorhen.camadas, ...dadosDeToussaint.camadas].map((camada) => [camada.identificador, camada])).values()],
   regioes: [...dados.regioes.map((regiao) => ({
     ...regiao, marcadores: regiao.marcadores.map((marcador) => ({
       ...marcador,
-      texto: descricaoDoLocalDoWitcher(marcador),
+      texto: descricoesDePomarBranco[marcador.identificador] ?? marcador.texto,
       spoiler: null,
     })),
   })),

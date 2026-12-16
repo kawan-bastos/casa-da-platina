@@ -10,6 +10,7 @@ export type EntradaDeGuiaOnline = {
   plataformas: string[];
   estimativas: { dificuldade: Estimativa; tempo: Estimativa };
   semPerdiveis: boolean;
+  mapa?: { versao: string };
   ficha?: {
     formato: 1; imagem?: string; resumo: string; colecao?: (typeof colecoesOficiais)[number];
     destaque?: true; idIgdb?: number; plataformasIgdb?: number[];
@@ -78,6 +79,7 @@ function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {
       estimativas: { dificuldade: item.estimativas.dificuldade, tempo: item.estimativas.tempo },
       semPerdiveis: item.semPerdiveis,
       ficha: lerResumoDaFicha(item.ficha),
+      mapa: ehObjeto(item.mapa) && ehVersao(item.mapa.versao) ? { versao: item.mapa.versao } : undefined,
     });
   }
   return [...entradas.values()];
