@@ -4238,7 +4238,7 @@
         {
           "identificador": "skellige-poder-4-1",
           "titulo": "Local de Poder · Igni · 4",
-          "texto": "Aqui você fortalece o sinal Igni. Segure o botão de interação até terminar a absorção. A primeira absorção concede um ponto de habilidade, e o bônus de Igni é temporário.",
+          "texto": "Segure o botão de interação até concluir a absorção. Na primeira vez que usar este Local de Poder, você ganha um ponto de habilidade. O reforço do sinal Igni dura por tempo limitado.",
           "camada": "locais-de-poder",
           "x": 4225.024,
           "y": 5006.016,

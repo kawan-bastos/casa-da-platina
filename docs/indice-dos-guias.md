@@ -15,6 +15,8 @@ A candidata local `v0.12.0` foi compilada em 15 de dezembro de 2026 e inclui o e
 
 ## A Short Hike
 
+**Ensaio de notificações.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. O aviso de atualização no sino aguarda conferência após a publicação.
+
 **Entrega concluída em 16 de dezembro de 2026.** O pacote `1.0.0` cobre a partida do chalé até o Pico do Gavião e as atividades restantes do jogo base. A entrada editorial aparece em **Guias de Platina**, **Catálogo de Jogos → Jogos para descobrir** e nos destaques do **Início** quando o catálogo publicado for carregado. A rota da ficha é `#/jogos/guia/a-short-hike`. [Pacote JSON](../conteudo/guia-a-short-hike.json) · [Catálogo](../conteudo/catalogo-dos-guias.json) · [IGDB](https://www.igdb.com/games/a-short-hike)
 
 O autor confirmou que o jogo apareceu e abriu na ficha genérica do mesmo executável debug usado nos pilotos. A inclusão foi distribuída apenas pelo catálogo e pelo pacote JSON no Pages, sem recompilação do aplicativo. O guia está na `main`. [Registro da primeira publicação](verificacoes-de-versao.md#publicação-de-a-short-hike-pela-ficha-genérica--16-de-dezembro-de-2026)
@@ -119,6 +121,8 @@ Conferido: totais 42/42/43, vínculos e IDs separados por plataforma; ícones St
 Pendências: percorrer a campanha no jogo; conferir visualmente a capa no cabeçalho compacto; ensaiar desbloqueios reais em cada plataforma e a persistência de todas as opções na interface; conferir reprodução dos vídeos com rede disponível e a resolução efetiva das três capturas externas. A rede do ensaio nativo não carregou as artes externas. O guia, os checklists e três esquemas ficam incluídos offline; as artes oficiais são referências remotas, sem redistribuição de arquivos de terceiros. Os títulos oficiais consultados estão em inglês e as condições são explicadas em português.
 
 ## The Witcher 3: Wild Hunt
+
+**Ensaio de notificações do mapa.** A versão `2.0.1` revisa a descrição do Local de Poder de Igni em Svorlag, Skellige. O aviso de atualização no sino aguarda conferência após a publicação.
 
 **Distribuição do guia pelo GitHub Pages.** O pacote inicial `1.0.0` reúne **Antes de começar**, 13 capítulos com 66 passos, jogo base, **Hearts of Stone**, **Blood and Wine**, objetivos por plataforma, checklists, mídias e fontes. O app inclui uma cópia de reserva. A ficha, a integração Steam, os destinos numerados dos passos e as chaves de etapa, checklist e mapa continuam em uso. A abertura sem conexão ainda aguarda conferência. [Publicação do piloto](publicar-guias-no-github-pages.md#atualizar-o-piloto-de-the-witcher-3)
 

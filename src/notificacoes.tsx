@@ -1,9 +1,11 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { acompanharHistoricoDeNotificacoes, lerHistoricoDeNotificacoes, marcarNotificacoesComoLidas } from './historico-de-notificacoes';
 import { Icone } from './inicio';
+import { consultarNotificacoesDeConteudo } from './notificacoes-de-conteudo';
 import './notificacoes.css';
 
 const formatoDoHorario = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+const intervaloDeConsulta = 5 * 60 * 1000;
 const iconesDaNotificacao = { steam: 'trofeu', guia: 'livro', aplicativo: 'atualizacoes' } as const;
 const filtrosDoHistorico = [
   { valor: 'todas', rotulo: 'Todas' },
@@ -37,7 +39,21 @@ export function Notificacoes() {
   }
 
   useEffect(() => {
+    function consultar() { void consultarNotificacoesDeConteudo(); }
+    consultar();
+    window.addEventListener('focus', consultar);
+    window.addEventListener('online', consultar);
+    const intervalo = window.setInterval(consultar, intervaloDeConsulta);
+    return () => {
+      window.removeEventListener('focus', consultar);
+      window.removeEventListener('online', consultar);
+      window.clearInterval(intervalo);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!aberto) return;
+    void consultarNotificacoesDeConteudo();
 
     function fecharAoClicarFora(evento: MouseEvent) {
       const caminho = evento.composedPath();
