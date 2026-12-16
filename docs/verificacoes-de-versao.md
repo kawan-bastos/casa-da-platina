@@ -1,5 +1,16 @@
 # Verificações de versão
 
+## Notificações de atualização de guia e mapa
+
+O autor abriu o debug com o perfil de ensaio `com.casadaplatina.ensaio-pomar` antes de publicar as revisões no GitHub Pages. Depois da publicação, confirmou os dois avisos no sino no mesmo executável.
+
+| Conteúdo publicado | Aviso confirmado |
+| --- | --- |
+| Guia de [A Short Hike](indice-dos-guias.md#a-short-hike) `1.0.2`, com uma frase revisada em **Antes de começar** | Guia atualizado |
+| Mapa de [The Witcher 3](indice-dos-guias.md#the-witcher-3-wild-hunt) `2.0.1`, com a descrição de Igni em Svorlag revisada | Mapa atualizado |
+
+A conferência do aviso de **guia novo** ficou adiada para uma próxima publicação.
+
 ## Publicação de A Short Hike pela ficha genérica · 16 de dezembro de 2026
 
 **Entrega concluída.** O autor confirmou que A Short Hike `1.0.0` apareceu no catálogo e abriu em `#/jogos/guia/a-short-hike` no mesmo executável debug usado nos pilotos. A inclusão do jogo foi feita com a publicação do catálogo e do pacote JSON pelo GitHub Pages. A `main` contém o guia, a entrada de catálogo e a ficha genérica. [Pacote publicado](https://kawan-bastos.github.io/casa-da-platina/guias/a-short-hike/1.0.0.json) · [Guia na main](https://github.com/kawan-bastos/casa-da-platina/blob/main/conteudo/guia-a-short-hike.json)

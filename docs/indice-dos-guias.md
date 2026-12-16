@@ -15,7 +15,7 @@ A candidata local `v0.12.0` foi compilada em 15 de dezembro de 2026 e inclui o e
 
 ## A Short Hike
 
-**Ensaio de notificações.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. O aviso de atualização no sino aguarda conferência após a publicação.
+**Notificação de atualização confirmada.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do guia apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)
 
 **Entrega concluída em 16 de dezembro de 2026.** O pacote `1.0.0` cobre a partida do chalé até o Pico do Gavião e as atividades restantes do jogo base. A entrada editorial aparece em **Guias de Platina**, **Catálogo de Jogos → Jogos para descobrir** e nos destaques do **Início** quando o catálogo publicado for carregado. A rota da ficha é `#/jogos/guia/a-short-hike`. [Pacote JSON](../conteudo/guia-a-short-hike.json) · [Catálogo](../conteudo/catalogo-dos-guias.json) · [IGDB](https://www.igdb.com/games/a-short-hike)
 
@@ -122,7 +122,7 @@ Pendências: percorrer a campanha no jogo; conferir visualmente a capa no cabeç
 
 ## The Witcher 3: Wild Hunt
 
-**Ensaio de notificações do mapa.** A versão `2.0.1` revisa a descrição do Local de Poder de Igni em Svorlag, Skellige. O aviso de atualização no sino aguarda conferência após a publicação.
+**Notificação de atualização do mapa confirmada.** A versão `2.0.1` revisa a descrição do Local de Poder de Igni em Svorlag, Skellige. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do mapa apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)
 
 **Distribuição do guia pelo GitHub Pages.** O pacote inicial `1.0.0` reúne **Antes de começar**, 13 capítulos com 66 passos, jogo base, **Hearts of Stone**, **Blood and Wine**, objetivos por plataforma, checklists, mídias e fontes. O app inclui uma cópia de reserva. A ficha, a integração Steam, os destinos numerados dos passos e as chaves de etapa, checklist e mapa continuam em uso. A abertura sem conexão ainda aguarda conferência. [Publicação do piloto](publicar-guias-no-github-pages.md#atualizar-o-piloto-de-the-witcher-3)
 
