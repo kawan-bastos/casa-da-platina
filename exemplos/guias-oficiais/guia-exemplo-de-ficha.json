@@ -1,0 +1,97 @@
+{
+  "ficha": {
+    "descricao": "Exemplo fictício de uma ficha publicada com roteiro do jogo base e de uma expansão.",
+    "informacoes": [
+      { "titulo": "Modo", "texto": "Um jogador" }
+    ],
+    "sobrePlatina": [
+      "O objetivo do jogo base é concluir a travessia. A expansão acrescenta uma conquista à lista completa."
+    ],
+    "edicoes": [
+      { "id": "steam-pc", "plataforma": "steam", "rotulo": "Steam · PC" },
+      { "id": "playstation-5", "plataforma": "playstation", "rotulo": "PlayStation · PS5", "platina": "platina-da-travessia" }
+    ],
+    "preparacao": {
+      "aviso": "O roteiro revela a localização da saída e o objetivo da expansão.",
+      "blocos": [
+        {
+          "titulo": "Antes de sair do acampamento",
+          "paragrafos": ["Guarde um save manual quando receber a lanterna. A expansão começa no cais depois da travessia."]
+        }
+      ]
+    },
+    "expansoes": [
+      { "id": "a-ilha", "titulo": "A Ilha" }
+    ],
+    "capitulos": [
+      {
+        "id": "travessia",
+        "titulo": "Atravesse o vale",
+        "local": "Acampamento, na entrada do vale",
+        "aviso": "Guarde um save no acampamento antes de atravessar a ponte.",
+        "listas": ["achados-do-vale"],
+        "passos": [
+          {
+            "titulo": "Pegue a lanterna e encontre a saída",
+            "onde": "Mesa ao lado da barraca azul",
+            "instrucoes": [
+              "Pegue a lanterna sobre a mesa.",
+              "Atravesse a ponte e siga as placas até o portão."
+            ],
+            "conferir": "O portão abre e a plataforma registra Travessia concluída."
+          }
+        ]
+      },
+      {
+        "id": "cais",
+        "titulo": "Leve a caixa ao cais",
+        "local": "Praia da ilha",
+        "expansao": "a-ilha",
+        "passos": [
+          {
+            "titulo": "Entregue a caixa ao barqueiro",
+            "onde": "Depósito ao lado da praia",
+            "instrucoes": [
+              "Pegue a caixa ao lado da porta do depósito.",
+              "Procure o barqueiro no fim do cais e entregue a caixa."
+            ],
+            "conferir": "O barqueiro recebe a caixa e entrega o recibo."
+          }
+        ]
+      }
+    ],
+    "conquistas": [
+      {
+        "id": "travessia-concluida",
+        "titulo": "Travessia concluída",
+        "descricao": "Atravesse o vale e abra o portão.",
+        "capitulo": "travessia",
+        "listas": ["achados-do-vale"]
+      },
+      {
+        "id": "platina-da-travessia",
+        "titulo": "Platina da travessia",
+        "descricao": "Obtenha o troféu do jogo base.",
+        "capitulo": "travessia",
+        "edicoes": ["playstation-5"]
+      },
+      {
+        "id": "entrega-confirmada",
+        "titulo": "Entrega confirmada",
+        "descricao": "Entregue a caixa ao barqueiro e obtenha o recibo.",
+        "capitulo": "cais",
+        "expansao": "a-ilha"
+      }
+    ],
+    "listas": [
+      {
+        "id": "achados-do-vale",
+        "titulo": "Achados do vale",
+        "colecionaveis": true,
+        "itens": [
+          { "id": "achado-lanterna", "texto": "Lanterna sobre a mesa ao lado da barraca azul." }
+        ]
+      }
+    ]
+  }
+}

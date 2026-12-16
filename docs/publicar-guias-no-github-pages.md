@@ -21,3 +21,36 @@ O instalador inclui uma cópia de referência. Ao abrir a ficha, uma revisão re
 Edite o [pacote do Cuphead](../conteudo/guia-cuphead.json) e incremente a versão da entrada `cuphead` no [catálogo](../conteudo/catalogo-dos-guias.json) no mesmo commit. O pacote carrega o jogo base e **The Delicious Last Course**. A seção e o resumo de progresso da expansão seguem a cobertura de cada objetivo. Os IDs de capítulos, conquistas, listas e itens são explícitos e devem permanecer ligados aos mesmos objetivos. Os esquemas locais continuam incluídos no aplicativo.
 
 O leitor consulta o catálogo compartilhado, valida e guarda o pacote de cada jogo em uma chave de cache própria. **Guias de Platina** usa o índice remoto nos cartões dos dois pilotos. Uma versão do aplicativo com a integração do Cuphead é necessária para baixar o primeiro pacote desse jogo. As revisões seguintes podem ser publicadas pelo mesmo fluxo de conteúdo.
+
+## Adicionar um jogo pela ficha genérica
+
+A ficha genérica usa o endereço `#/jogos/guia/<id>`. Para publicar um jogo nesse formato, crie `conteudo/guia-<id>.json` com o objeto `ficha` e adicione a entrada ao catálogo. O identificador do arquivo precisa ser o mesmo da entrada. O fluxo de publicação acrescenta o identificador, a versão do catálogo e `versao_esquema: 2` ao arquivo entregue pelo Pages. [Exemplo fictício com jogo base e expansão](../exemplos/guias-oficiais/guia-exemplo-de-ficha.json)
+
+O exemplo pode ser cadastrado com a seguinte entrada no catálogo.
+
+```json
+{
+  "id": "exemplo-de-ficha",
+  "versao": "1.0.0",
+  "titulo": "Travessia do Vale",
+  "plataformas": ["Steam", "PlayStation"],
+  "estimativas": {
+    "dificuldade": { "minimo": 2 },
+    "tempo": { "minimo": 3, "maximo": 5 }
+  },
+  "semPerdiveis": true,
+  "ficha": {
+    "formato": 1,
+    "resumo": "Roteiro do jogo base e da expansão A Ilha.",
+    "colecao": "descobrir",
+    "plataformasIgdb": [6, 167]
+  }
+}
+```
+
+- **Catálogo.** A ficha aparece em **Guias de Platina** e em **Catálogo de Jogos → Todos os jogos**. `colecao` seleciona uma coleção editorial entre `novos`, `atualizados`, `remakes` e `descobrir`. Use `idIgdb` se o mesmo jogo já aparece no catálogo externo e `plataformasIgdb` para o filtro de plataformas do catálogo geral. Com `imagem` e `destaque: true`, a entrada também pode aparecer no Início.
+- **Pacote.** A preparação, os capítulos, os passos, as conquistas e os checklists são dados. O campo opcional `expansao` vincula capítulos e conquistas a uma expansão. Uma conquista ou lista com `edicoes` aparece apenas nas edições listadas. Cada edição traz seu próprio identificador e pode apontar para o troféu de platina.
+- **Mídias.** Use imagens de origem permitida na Steam ou no Exophase ou inclua arquivos raster autorizados em `conteudo/midias/<id>/`. Eles são servidos pelo Pages em `/casa-da-platina/midias/<id>/`. Galeria, capas, ícones e imagens do roteiro usam endereços HTTPS. Para vídeos, indique o ID do YouTube e o intervalo em segundos.
+- **Progresso.** Mantenha fixos o ID do jogo, os IDs das edições e os IDs das etapas, conquistas, listas e itens. O cache do pacote e o progresso local usam armazenamentos separados. A ficha genérica inicia jornadas locais por edição. Os pilotos anteriores continuam em suas rotas e a leitura automática da Steam continua disponível nos jogos que já têm essa integração.
+
+O exemplo fica fora do catálogo publicado. Para a primeira validação após compilar o aplicativo com a ficha genérica, publique um pacote nesse formato e abra sua entrada pelo catálogo. Para verificar a atualização, salve uma etapa, marque um item e incremente a versão depois de alterar uma frase. O mesmo executável deve exibir a nova frase preservando os registros e a edição selecionada.

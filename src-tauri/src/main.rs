@@ -201,6 +201,20 @@ async fn ler_atualizacoes_steam(id_aplicativo: u32) -> Result<Vec<AtualizacaoSte
 }
 
 #[tauri::command]
+fn abrir_referencia_oficial(endereco: &str) -> Result<(), &'static str> {
+    let url = url::Url::parse(endereco).map_err(|_| "Endereço do guia inválido.")?;
+    if url.scheme() != "https"
+        || !url.domain().is_some_and(|dominio| dominio.contains('.'))
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.port().is_some()
+    {
+        return Err("Endereço do guia inválido.");
+    }
+    abrir_endereco_no_navegador(url.as_str())
+}
+
+#[tauri::command]
 fn abrir_guia_no_navegador(endereco: &str) -> Result<(), &'static str> {
     let url = url::Url::parse(endereco).map_err(|_| "Endereço do guia inválido.")?;
     let fonte_permitida = match url.host_str() {
@@ -355,6 +369,7 @@ fn main() {
             remover_pacote,
             recolher_para_area_de_notificacao,
             abrir_guia_no_navegador,
+            abrir_referencia_oficial,
             abrir_repositorio_no_navegador,
             inicializacao_windows::ler_inicializacao_windows,
             inicializacao_windows::definir_inicializacao_windows,

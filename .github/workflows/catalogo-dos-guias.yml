@@ -8,6 +8,7 @@ on:
       - "scripts/publicar-catalogo-dos-guias.mjs"
       - "conteudo/catalogo-dos-guias.json"
       - "conteudo/guia-*.json"
+      - "conteudo/midias/**"
       - "conteudo/*silent-hill*.json"
   workflow_dispatch:
 

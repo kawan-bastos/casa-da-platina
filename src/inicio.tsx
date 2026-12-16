@@ -3,20 +3,21 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type R
 import { BordaDoResumo } from './borda-do-resumo';
 import { jogosLocaisReais, percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { buscarNoCatalogoIncluido } from './catalogo-incluido';
+import { usarCatalogoDeGuiasOnline } from './catalogo-dos-guias-online';
 import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDaComunidade, caminhoDaFicha, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoInicio,
+import { caminhoDaComunidade, caminhoDaFicha, caminhoDaFichaOficial, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoInicio,
   caminhoDoMeuProgresso, caminhoDosGuias, caminhoDoSobreMais,
   destinoParaAbrirGuia, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
 import { guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { acompanharConexao, lerConexao } from './integracao-steam';
-import { CapaDoJogoOnline, dadosDoPiloto, type usePaginaDoCatalogo } from './jogos-do-catalogo';
+import { CapaDoJogoOnline, dadosDoPiloto, type DadosDoJogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
 import { PerfilDoJogador } from './perfil-do-jogador';
 import marcaCasaDaPlatina from './recursos/marca-casa-da-platina.png';
 import trofeuPlatina from './recursos/trofeu-platina.png';
-import { usePlatinasSteam } from './rastreamento-steam';
+import { usePlatinasDosGuiasOficiais, usePlatinasSteam } from './rastreamento-steam';
 import { PainelDeRetomada } from './retomada-da-platina';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './inicio.css';
@@ -188,7 +189,12 @@ type Propriedades = {
   efeitosReduzidos: boolean;
 };
 
-const destaquesDoInicio = [
+type DestaqueEditorial = {
+  id: string; jogo: DadosDoJogoOnline; plataformas: string[]; imagens: { capa?: string; destaque?: string };
+  descricao: string; pagina: string; guia: string;
+};
+
+const destaquesIncluidos: DestaqueEditorial[] = [
   { pacote: guiaPublicadoDoCuphead, plataformas: guiaPublicadoDoCuphead.jogo.plataformas,
     imagens: { capa: capaDoCuphead, destaque: arteDoCuphead },
     jogo: buscarNoCatalogoIncluido().find(({ id_aplicativo_steam }) => id_aplicativo_steam === idSteamDoCuphead)! },
@@ -196,7 +202,10 @@ const destaquesDoInicio = [
   { pacote: guiaPublicadoDoSilentHill, plataformas: guiaPublicadoDoSilentHill.jogo.plataformas,
     imagens: { capa: capaDoSilentHill, destaque: arteDoSilentHill },
     jogo: buscarNoCatalogoIncluido().find(({ id_aplicativo_steam }) => id_aplicativo_steam === idSteamDoSilentHill)! },
-];
+].map(({ pacote, plataformas, imagens, jogo }) => ({
+  id: pacote.jogo.identificador, jogo, plataformas, imagens, descricao: pacote.jogo.descricao,
+  pagina: caminhoDaFicha(pacote.jogo), guia: caminhoDaFicha(pacote.jogo, destinoParaAbrirGuia(pacote.jogo)),
+}));
 
 export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : pacotesVazios;
@@ -207,25 +216,34 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
 
   const platinasSteam = usePlatinasSteam();
+  const platinasOficiais = usePlatinasDosGuiasOficiais();
+  const catalogoOficial = usarCatalogoDeGuiasOnline();
+  const destaquesDoInicio = useMemo(() => [...destaquesIncluidos, ...catalogoOficial.flatMap(({ id, titulo, plataformas, ficha }) =>
+    ficha?.destaque && ficha.imagem ? [{
+      id, plataformas, descricao: ficha.resumo, imagens: { capa: ficha.imagem, destaque: ficha.imagem },
+      jogo: { titulo, plataformas, edicao: null, slug: id, id_aplicativo_steam: null, id_capa: null, id_arte: null },
+      pagina: caminhoDaFichaOficial(id), guia: caminhoDaFichaOficial(id, { secao: 'guia' }),
+    }] : [])], [catalogoOficial]);
   const [indiceDoDestaque, escolherDestaque] = useState(0);
-  const destaque = destaquesDoInicio[indiceDoDestaque];
+  const destaque = destaquesDoInicio[indiceDoDestaque % destaquesDoInicio.length];
   const resumo = useMemo(() => guias.length && jornadas?.tipo === 'pronto'
     ? resumirJornadas(guias, jornadas.progressos, platinasSteam) : resumoVazio, [guias, jornadas, platinasSteam]);
-  const destaqueDoCatalogo = selecao.primeiraPagina.find(({ id_aplicativo_steam }) => id_aplicativo_steam === destaque.jogo.id_aplicativo_steam);
+  const destaqueDoCatalogo = destaque.jogo.id_aplicativo_steam
+    ? selecao.primeiraPagina.find(({ id_aplicativo_steam }) => id_aplicativo_steam === destaque.jogo.id_aplicativo_steam) : undefined;
   const progressoDisponivel = jornadas?.tipo === 'pronto';
   const progressoCarregando = !jornadas;
 
   const mudarDestaque = useCallback((passo = 1) => {
     escolherDestaque((atual) => (atual + passo + destaquesDoInicio.length) % destaquesDoInicio.length);
-  }, []);
+  }, [destaquesDoInicio.length]);
 
-  function cartaoDeGuia({ pacote, imagens, plataformas }: (typeof destaquesDoInicio)[number]) {
-    const { jogo } = pacote;
-    const progresso = resumo.porJogo.get(jogo.identificador);
-    const capa = selecao.primeiraPagina.find(({ id_aplicativo_steam }) => id_aplicativo_steam === jogo.id_aplicativo_steam)?.id_capa;
+  function cartaoDeGuia({ id, jogo, imagens, plataformas, guia }: DestaqueEditorial) {
+    const progresso = resumo.porJogo.get(id);
+    const capa = jogo.id_aplicativo_steam
+      ? selecao.primeiraPagina.find(({ id_aplicativo_steam }) => id_aplicativo_steam === jogo.id_aplicativo_steam)?.id_capa : undefined;
     return (
-      <li key={jogo.identificador}>
-        <a className={`cartao-ilustrado-inicio ${classeDaCapa(jogo.identificador)}`} href={caminhoDaFicha(jogo, destinoParaAbrirGuia(jogo))}>
+      <li key={id}>
+        <a className={`cartao-ilustrado-inicio ${classeDaCapa(id)}`} href={guia}>
           <span className="ilustracao-do-cartao-inicio" aria-hidden="true">
             <CapaDoJogoOnline identificador={capa} incluida={imagens.capa} classe="capa-do-cartao-inicio" />
           </span>
@@ -251,8 +269,8 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
           aoAvancarAutomaticamente={mudarDestaque}
           efeitosReduzidos={efeitosReduzidos}
           contexto={destaque.plataformas.join(' · ')}
-          subtitulo={destaque.pacote.jogo.descricao}>
-          <a className="botao ver-jogo-destaque" href={caminhoDaFicha(destaque.pacote.jogo)}>
+          subtitulo={destaque.descricao}>
+          <a className="botao ver-jogo-destaque" href={destaque.pagina}>
             <span>Ver jogo</span>
           </a>
         </DestaqueDoJogo>
@@ -281,7 +299,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
               <TrofeuDaCasa />
               <dl>
                 <div><dt>Platinas concluídas</dt><dd>{progressoDisponivel ? resumo.guiasConcluidos : '—'}</dd></div>
-                <div><dt>Platinas em progresso</dt><dd>{progressoDisponivel ? resumo.emAndamento.length : '—'}</dd></div>
+                <div><dt>Platinas em progresso</dt><dd>{progressoDisponivel ? resumo.emAndamento.length + platinasOficiais.size : '—'}</dd></div>
               </dl>
             </div>
           )}

@@ -13,7 +13,7 @@ function passoValido(passo: unknown) {
   return video === undefined || ehVideoDoGuia(video);
 }
 
-function lerDadosDoSilentHill(valor: Record<string, unknown>, anterior: DadosDoSilentHill): DadosDoSilentHill | undefined {
+function lerDadosDoSilentHill(valor: Record<string, unknown>, anterior = dadosIncluidosDoSilentHill): DadosDoSilentHill | undefined {
   const { roteiro, objetivos, icones } = valor;
   if (!ehObjeto(roteiro) || !ehObjeto(roteiro.preparacao) || !Array.isArray(roteiro.etapas) || !Array.isArray(roteiro.listas)
     || !Array.isArray(objetivos) || !ehObjeto(icones)) return;

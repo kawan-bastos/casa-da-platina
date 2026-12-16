@@ -14,9 +14,10 @@ import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoFiltrado,
   caminhoDoInicio, caminhoDoMeuProgresso, caminhoDoProgressoInicial, caminhoDosGuias, caminhoDosMapas, caminhoDoSobreMais,
-  colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, linkDeVoltaDoJogo, textoDeVoltaDoJogo } from './destinos-do-inicio';
+  colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, idDaFichaOficial, linkDeVoltaDoJogo, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
+import { FichaDoGuiaOficial } from './ficha-do-guia-oficial';
 import { FichaDoSilentHill } from './ficha-do-silent-hill';
 import { filtrosValidosDosGuias, lerFiltrosLembrados, opcoesIniciaisDosGuias, salvarFiltrosLembrados,
   type FiltrosLembrados, type OpcoesDosGuias } from './filtros-de-navegacao';
@@ -75,8 +76,9 @@ function Aplicativo() {
   const paginaPiloto = pagina === caminhoDoPiloto;
   const paginaSilentHill = pagina === caminhoDoSilentHill;
   const paginaCuphead = pagina === caminhoDoCuphead;
+  const guiaOficial = idDaFichaOficial(pagina);
   const parametrosDoJogo = new URLSearchParams(parametros);
-  const paginaDoCatalogo = paginaPiloto || paginaSilentHill || paginaCuphead || identificadorOnline !== undefined;
+  const paginaDoCatalogo = paginaPiloto || paginaSilentHill || paginaCuphead || guiaOficial !== undefined || identificadorOnline !== undefined;
   const termoDoCaminho = buscaDoCatalogoNoCaminho(caminho);
   const colecao = pagina === caminhoDoCatalogo ? colecaoDoCatalogoNosParametros(parametros) : undefined;
   const colecaoAberta = colecao ?? (caminho === caminhoDoCatalogoFiltrado('todos') ? 'todos' : undefined);
@@ -89,7 +91,7 @@ function Aplicativo() {
   const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso
     || paginaConfiguracoes || paginaSaibaMais || paginaMapas || tituloEmManutencao !== undefined;
   const caminhoAtivoNaLateral = paginaInicio ? caminhoDoInicio
-    : paginaCatalogoOnline ? caminhoDoCatalogo : paginaConfiguracoes ? caminhoDasConfiguracoes : paginaSaibaMais ? pagina : caminho;
+    : guiaOficial ? caminhoDosGuias : paginaCatalogoOnline ? caminhoDoCatalogo : paginaConfiguracoes ? caminhoDasConfiguracoes : paginaSaibaMais ? pagina : caminho;
   const identificadorJogo = jogoDaPagina(caminho);
   const paginaSteam = caminho === caminhoDaSteam;
   const [geracaoDoProgresso, definirGeracaoDoProgresso] = useState(0);
@@ -127,9 +129,9 @@ function Aplicativo() {
   const guiaDoPiloto = paginaPiloto && !mostrarPacoteDoPiloto;
   const pacoteDaSecao = pacoteDaPagina ?? (mostrarPacoteDoPiloto ? pacoteDoPiloto : undefined);
   const abriuSecao = (paginaPiloto && conquistaSelecionada !== null)
-    || ((paginaSilentHill || paginaCuphead) && (destino?.secao === 'guia' || (destino?.secao === 'conquistas' && Boolean(destino.conquista))))
+    || ((paginaSilentHill || paginaCuphead || guiaOficial) && (destino?.secao === 'guia' || (destino?.secao === 'conquistas' && Boolean(destino.conquista))))
     || Boolean(destino && (destino.secao === 'mapa' ? guiaDoPiloto || pacoteDaSecao?.mapas?.length : pacoteDaSecao?.guia || guiaDoPiloto
-      || ((paginaSilentHill || paginaCuphead) && ['roteiro', 'checklists'].includes(destino.secao))));
+      || ((paginaSilentHill || paginaCuphead || guiaOficial) && ['roteiro', 'checklists'].includes(destino.secao))));
 
   useEffect(() => {
     let vigente = true;
@@ -153,7 +155,7 @@ function Aplicativo() {
       const caminhoAnterior = new URL(evento.oldURL).hash;
       voltarParaBusca.current = caminhoAnterior.split('?')[0] === caminhoDoPiloto
         || caminhoAnterior.split('?')[0] === caminhoDoSilentHill || caminhoAnterior.split('?')[0] === caminhoDoCuphead
-        || Boolean(lerRotaDoJogoOnline(caminhoAnterior));
+        || Boolean(lerRotaDoJogoOnline(caminhoAnterior) || idDaFichaOficial(caminhoAnterior));
       const proximoJogo = jogoDaPagina(proximoCaminho);
       const filtroDoAtalho = filtrosDoAtalho(proximoCaminho);
       if (filtroDoAtalho && proximoCaminho !== caminhoDosGuias && !titulosEmManutencao.has(proximoCaminho)) {
@@ -417,6 +419,9 @@ function Aplicativo() {
         </div>
       </section>
     );
+  } else if (guiaOficial) {
+    conteudoPrincipal = <FichaDoGuiaOficial key={`${guiaOficial}:${geracaoDoProgresso}`} id={guiaOficial}
+      titulo={tituloPagina} caminhoDeVolta={caminhoDeVolta} destino={destino} />;
   } else if (paginaCuphead) {
     conteudoPrincipal = <FichaDoCuphead key={geracaoDoProgresso} titulo={tituloPagina} caminhoDeVolta={caminhoDeVolta}
       destino={destino} mostrarGuia={destino?.secao === 'guia'} />;
@@ -501,7 +506,7 @@ function Aplicativo() {
         )}
 
         <main ref={areaPrincipal} tabIndex={-1}
-          className={paginaCatalogo ? 'pagina-inicio pagina-descoberta' : paginaPiloto || paginaSilentHill || paginaCuphead ? 'pagina-inicio pagina-ficha' : paginaDoCatalogo ? 'pagina-inicio pagina-catalogo-online'
+          className={paginaCatalogo ? 'pagina-inicio pagina-descoberta' : paginaPiloto || paginaSilentHill || paginaCuphead || guiaOficial ? 'pagina-inicio pagina-ficha' : paginaDoCatalogo ? 'pagina-inicio pagina-catalogo-online'
           : paginaGuias ? 'pagina-inicio pagina-guias' : comNavegacaoLateral ? 'pagina-inicio' : 'largura pagina'}>
           {(paginaDeJogo || paginaSteam) && (
             <a className="voltar-catalogo" href={caminhoDeVolta}>

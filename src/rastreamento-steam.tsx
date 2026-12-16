@@ -9,6 +9,7 @@ import { mensagemDeErro } from './mensagem-de-erro';
 import type { DefinicaoConquistaSteam } from './steam';
 import { idSteamDoSilentHill } from './guia-do-silent-hill';
 import { idDoPilotoSteam, type DesbloqueiosSteam } from './vinculos-com-a-steam';
+import { useProgressoDoJogo, type ControleDoProgresso } from './usar-progresso-do-jogo';
 
 type Situacao = 'inativo' | 'procurando' | 'sem_instalacao' | 'sem_conta' | 'escolher_conta'
   | 'aguardando_cache' | 'cache_indisponivel' | 'acompanhando';
@@ -91,6 +92,31 @@ type ControleLocal = {
   alterar: (jogo: number, plataforma: string, ativa: boolean) => Promise<boolean>;
 };
 const ContextoDasPlatinasLocais = createContext<ControleLocal | null>(null);
+const ContextoDosGuiasOficiais = createContext<ControleDoProgresso | null>(null);
+
+function ProvedorDosGuiasOficiais({ children }: { children: ReactNode }) {
+  const progresso = useProgressoDoJogo('platinas-locais-fichas-oficiais', true);
+  return <ContextoDosGuiasOficiais.Provider value={progresso}>{children}</ContextoDosGuiasOficiais.Provider>;
+}
+
+const chaveDaJornadaOficial = (guia: string, edicao: string) => `${guia.length}-${guia}-${edicao}`;
+
+export function usePlatinasDosGuiasOficiais() {
+  const estado = useContext(ContextoDosGuiasOficiais)?.estado;
+  const itens = estado?.estado === 'pronto' ? estado.progresso.itens_concluidos : undefined;
+  return useMemo(() => {
+    const guias = new Set<string>();
+    for (const item of itens ?? []) {
+      const separador = item.indexOf('-');
+      const tamanho = Number(item.slice(0, separador));
+      const fim = separador + 1 + tamanho;
+      if (separador > 0 && Number.isInteger(tamanho) && tamanho > 0 && item[fim] === '-') {
+        guias.add(item.slice(separador + 1, fim));
+      }
+    }
+    return guias;
+  }, [itens]);
+}
 
 function ProvedorDasPlatinasLocais({ children }: { children: ReactNode }) {
   const [plataformas, definirPlataformas] = useState<Record<number, string[]>>({});
@@ -125,22 +151,45 @@ function ProvedorDasPlatinasLocais({ children }: { children: ReactNode }) {
   return <ContextoDasPlatinasLocais.Provider value={{ plataformas, carregado, erro, ocupado, alterar }}>{children}</ContextoDasPlatinasLocais.Provider>;
 }
 
-export function AcaoDaPlatina({ idAplicativo = idDoPilotoSteam, plataforma }: { idAplicativo?: number; plataforma: string }) {
+export function AcaoDaPlatina({ idAplicativo = idDoPilotoSteam, plataforma, fichaOficial }: {
+  idAplicativo?: number; plataforma: string; fichaOficial?: string;
+}) {
+  return fichaOficial ? <AcaoDaFichaOficial ficha={fichaOficial} edicao={plataforma} />
+    : <AcaoDaPlatinaVinculada idAplicativo={idAplicativo} plataforma={plataforma} />;
+}
+
+function AcaoDaFichaOficial({ ficha, edicao }: { ficha: string; edicao: string }) {
+  const controle = useContext(ContextoDosGuiasOficiais)!;
+  const chave = chaveDaJornadaOficial(ficha, edicao);
+  const itens = controle.estado.estado === 'pronto' ? controle.estado.progresso.itens_concluidos : undefined;
+  return <AcaoDaPlatinaLocal ativa={itens?.includes(chave) ?? false} carregado={Boolean(itens)} ocupado={controle.gravando}
+    erro={controle.estado.estado === 'erro' ? controle.estado.mensagem : controle.aviso?.mensagem}
+    alterar={(concluido) => controle.salvar({ tipo: 'item_de_lista', identificador: chave, concluido }, 'roteiro')} />;
+}
+
+function AcaoDaPlatinaVinculada({ idAplicativo, plataforma }: { idAplicativo: number; plataforma: string }) {
   const local = useContext(ContextoDasPlatinasLocais)!;
-  const [confirmando, definirConfirmando] = useState(false);
   if (plataforma === 'steam') return <AcaoDaPlatinaSteam idAplicativo={idAplicativo} />;
-  const ativa = local.plataformas[idAplicativo]?.includes(plataforma) ?? false;
+  return <AcaoDaPlatinaLocal ativa={local.plataformas[idAplicativo]?.includes(plataforma) ?? false}
+    carregado={local.carregado} ocupado={local.ocupado} erro={local.erro}
+    alterar={(ativa) => local.alterar(idAplicativo, plataforma, ativa)} />;
+}
+
+function AcaoDaPlatinaLocal({ ativa, carregado, ocupado, erro, alterar }: {
+  ativa: boolean; carregado: boolean; ocupado: boolean; erro?: string; alterar: (ativa: boolean) => Promise<boolean>;
+}) {
+  const [confirmando, definirConfirmando] = useState(false);
   return <div>
     <button className={`botao ${ativa ? 'botao-secundario' : 'botao-principal'}`} type="button"
-      disabled={!local.carregado || local.ocupado}
-      onClick={() => ativa ? definirConfirmando(true) : void local.alterar(idAplicativo, plataforma, true)}>
+      disabled={!carregado || ocupado}
+      onClick={() => ativa ? definirConfirmando(true) : void alterar(true)}>
       {ativa ? 'Desistir da platina' : 'Iniciar platina'}
     </button>
-    {local.erro && <p role="alert">{local.erro}</p>}
+    {erro && <p role="alert">{erro}</p>}
     {confirmando && <Confirmacao titulo="Desistir da platina?"
-      descricao={local.erro ?? 'O acompanhamento desta plataforma será encerrado. Suas etapas e checklists continuam salvos.'}
-      textoAcao="Desistir da platina" ocupado={local.ocupado} aoCancelar={() => definirConfirmando(false)}
-      aoConfirmar={() => void local.alterar(idAplicativo, plataforma, false).then((salvou) => { if (salvou) definirConfirmando(false); })} />}
+      descricao={erro ?? 'O acompanhamento desta plataforma será encerrado. Suas etapas e checklists continuam salvos.'}
+      textoAcao="Desistir da platina" ocupado={ocupado} aoCancelar={() => definirConfirmando(false)}
+      aoConfirmar={() => void alterar(false).then((salvou) => { if (salvou) definirConfirmando(false); })} />}
   </div>;
 }
 
@@ -148,7 +197,9 @@ export function ProvedorDoRastreamentoSteam({ children }: { children: ReactNode 
   const witcher = usarControleDoRastreamento(idDoPilotoSteam);
   const silentHill = usarControleDoRastreamento(idSteamDoSilentHill);
   const cuphead = usarControleDoRastreamento(idSteamDoCuphead);
-  return <ContextoDoRastreamento.Provider value={{ [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill, [idSteamDoCuphead]: cuphead }}><ProvedorDasPlatinasLocais>{children}</ProvedorDasPlatinasLocais></ContextoDoRastreamento.Provider>;
+  return <ContextoDoRastreamento.Provider value={{ [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill, [idSteamDoCuphead]: cuphead }}>
+    <ProvedorDasPlatinasLocais><ProvedorDosGuiasOficiais>{children}</ProvedorDosGuiasOficiais></ProvedorDasPlatinasLocais>
+  </ContextoDoRastreamento.Provider>;
 }
 
 export function useRastreamentoSteam(idAplicativo = idDoPilotoSteam) {

@@ -3,7 +3,7 @@ import { dadosIncluidosDoCuphead, dlcDoCuphead, idDaPlatinaDoCuphead, resumoDoCu
 import { usarGuiaOnline } from './guia-online';
 import { ehLinkHttps, ehTexto, ehVideoDoGuia, preservaIds, temTextos } from './validacao-do-guia-online';
 
-function lerDadosDoCuphead(valor: Record<string, unknown>, anterior: DadosDoCuphead): DadosDoCuphead | undefined {
+function lerDadosDoCuphead(valor: Record<string, unknown>, anterior = dadosIncluidosDoCuphead): DadosDoCuphead | undefined {
   const { preparacao, capitulos, objetivos, listas, platina, videos, descricoesDasImagens, fontes } = valor;
   if (!ehObjeto(preparacao) || !ehObjeto(preparacao.metas) || !ehTexto(preparacao.aviso) || !ehTexto(preparacao.localizacao)
     || ![preparacao.metas.steam, preparacao.metas.xbox, preparacao.metas.playstation].every(ehTexto)

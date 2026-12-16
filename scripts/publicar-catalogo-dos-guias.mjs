@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const conteudo = new URL('../conteudo/', import.meta.url);
 const destino = new URL('../.tmp/pages-guias/', import.meta.url);
@@ -18,15 +18,25 @@ async function lerGuia(id) {
 }
 
 await mkdir(destino, { recursive: true });
-for (const { id, versao } of catalogo.guias) {
+for (const { id, versao, ficha } of catalogo.guias) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id.length > 100
     || !/^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/.test(versao)) {
     throw new Error(`Entrada de publicação inválida para ${id} na versão ${versao}.`);
   }
   const dados = await lerGuia(id);
+  const esquema = ficha === undefined ? 1 : 2;
+  if (esquema === 2 && (ficha?.formato !== 1 || typeof ficha.resumo !== 'string' || !ficha.resumo.trim()
+    || !dados.ficha || typeof dados.ficha !== 'object' || Array.isArray(dados.ficha))) {
+    throw new Error(`A entrada de ${id} deve declarar o formato, o resumo e um pacote com a ficha do jogo.`);
+  }
   const pasta = new URL(`guias/${id}/`, destino);
   await mkdir(pasta, { recursive: true });
-  await gravar(new URL(`${versao}.json`, pasta), { ...dados, versao_esquema: 1, id, versao });
+  await gravar(new URL(`${versao}.json`, pasta), { ...dados, versao_esquema: esquema, id, versao });
 }
 
+try {
+  await cp(new URL('midias/', conteudo), new URL('midias/', destino), { recursive: true });
+} catch (erro) {
+  if (erro.code !== 'ENOENT') throw erro;
+}
 await gravar(new URL('catalogo.json', destino), catalogo);

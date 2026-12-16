@@ -271,8 +271,8 @@ export function ColecionaveisDoCapitulo({ listas, destino, imagem }: {
   </section>;
 }
 
-export function VideoDoPasso({ video, inicio, fim, titulo, canal, resumo }: {
-  video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string;
+export function VideoDoPasso({ video, inicio, fim, titulo, canal, resumo, publica }: {
+  video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string; publica?: boolean;
 }) {
   const tempoInicial = `${Math.floor(inicio / 60)}:${String(inicio % 60).padStart(2, '0')}`;
   const trecho = new URLSearchParams({ start: String(inicio), autoplay: '0', controls: '1', rel: '0' });
@@ -291,7 +291,7 @@ export function VideoDoPasso({ video, inicio, fim, titulo, canal, resumo }: {
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
       referrerPolicy="strict-origin-when-cross-origin" />
     <footer className="rodape-do-video">
-      <ConsultaExterna endereco={`https://www.youtube.com/watch?v=${video}&t=${inicio}s`}>Abrir trecho no YouTube</ConsultaExterna>
+      <ConsultaExterna publica={publica} endereco={`https://www.youtube.com/watch?v=${video}&t=${inicio}s`}>Abrir trecho no YouTube</ConsultaExterna>
     </footer>
   </section>;
 }
