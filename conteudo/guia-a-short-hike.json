@@ -1,0 +1,670 @@
+{
+  "ficha": {
+    "descricao": "Claire passa uns dias com a tia May no Parque Provincial do Pico do Gavião. Para conseguir sinal no celular, ela precisa chegar ao ponto mais alto da ilha. No caminho, as penas douradas tornam as escaladas mais longas e permitem ganhar altura enquanto plana. As trilhas abaixo da neve levam a praias, lagos e caminhantes com atividades próprias.",
+    "arte": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1055540/library_hero.jpg",
+    "capa": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1055540/library_600x900.jpg",
+    "capturas": [
+      {
+        "imagem": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1055540/ss_f2123fea859e299736a3e99d130238c784d53e75.1920x1080.jpg?t=1777758958",
+        "descricao": "Claire na praia, junto à parede de escalada e abaixo de uma ponte de madeira."
+      },
+      {
+        "imagem": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1055540/ss_a22817e259c4220cad0c25db315f417b6d3641b8.1920x1080.jpg?t=1777758958",
+        "descricao": "Claire pesca da margem enquanto a boia flutua perto de um píer."
+      },
+      {
+        "imagem": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1055540/ss_4c7c9650606ac7b451f8d2e5b71b503649e43edc.1920x1080.jpg?t=1777758958",
+        "descricao": "Claire conversa com um caminhante na trilha nevada, ao lado de um abrigo de madeira e de um marco vermelho."
+      }
+    ],
+    "informacoes": [
+      { "titulo": "Versões cobertas", "texto": "Steam (Windows, macOS e Linux), Xbox One e Series X|S (também no PC via Xbox Play Anywhere), PlayStation 4 (jogável no PS5 por retrocompatibilidade)" },
+      { "titulo": "Gênero", "texto": "Aventura de exploração e plataforma" },
+      { "titulo": "Modo", "texto": "Um jogador" },
+      { "titulo": "Desenvolvedora", "texto": "adamgryu (Adam Robinson-Yu)" },
+      { "titulo": "Idioma", "texto": "Interface e textos em português do Brasil nas edições cobertas" },
+      { "titulo": "Edição", "texto": "Jogo base atualizado, com o conteúdo gratuito de navegação" }
+    ],
+    "sobrePlatina": [
+      "O objetivo é desbloquear as 12 conquistas da Steam ou do Xbox (1.000 G). No PlayStation, os mesmos 12 objetivos concedem o 13º troféu, a platina Vacation Maximized.",
+      "Reserve de 4 a 6 horas para concluir a lista do jogo base em uma partida, com dificuldade estimada de 3/10. A subida faz parte da história. As corridas, a pesca e a coleta podem ser retomadas depois do pico."
+    ],
+    "fontes": [
+      { "titulo": "Steam · ficha e mídias oficiais", "endereco": "https://store.steampowered.com/app/1055540/A_Short_Hike/?l=brazilian" },
+      { "titulo": "Steam · conquistas", "endereco": "https://steamcommunity.com/achievements/1055540" },
+      { "titulo": "Xbox · edição e idiomas", "endereco": "https://www.xbox.com/pt-br/play/games/a-short-hike/9nk78df207sd" },
+      { "titulo": "PlayStation Store · edição e idiomas", "endereco": "https://store.playstation.com/pt-pt/concept/10003019" },
+      { "titulo": "Exophase · lista completa da Steam", "endereco": "https://www.exophase.com/game/a-short-hike-steam/achievements/" },
+      { "titulo": "Exophase · conquistas do Xbox", "endereco": "https://www.exophase.com/game/a-short-hike-xbox/achievements/" },
+      { "titulo": "Exophase · troféus do PS4", "endereco": "https://www.exophase.com/game/a-short-hike-psn/trophies/" },
+      { "titulo": "The Wayside · rota, coletas e atividades", "endereco": "https://thewayside.no/guides/trophies/a-short-hike" },
+      { "titulo": "PlatGet · penas, brotos e peixes do diário", "endereco": "https://platget.com/guides/a-short-hike-collectible-guide/" },
+      { "titulo": "Voxel · mapa da ilha para consulta", "endereco": "https://voxelse.github.io/aShortHike/interactiveMap/" }
+    ],
+    "atualizacoes": [
+      {
+        "data": "2021-11-16",
+        "titulo": "Quatro conquistas adicionadas na Steam",
+        "endereco": "https://store.steampowered.com/news/app/1055540/view/4875704460637658744",
+        "resumo": "A lista da Steam passou a incluir a corrida de barco, os brotos, a foto no pico e as fogueiras, na data do lançamento para Xbox e PlayStation."
+      },
+      {
+        "data": "2021-02-01",
+        "titulo": "Tradução oficial para português do Brasil na Steam",
+        "endereco": "https://store.steampowered.com/news/app/1055540/view/3060727718246045839",
+        "resumo": "A atualização incluiu textos em português do Brasil e correções no jogo."
+      },
+      {
+        "data": "2020-08-18",
+        "titulo": "Atualização gratuita de navegação",
+        "endereco": "https://store.steampowered.com/news/app/1055540/view/2765726722326038264",
+        "resumo": "No PC, a atualização abriu o aluguel de barco a motor e a exploração da costa em torno da ilha."
+      }
+    ],
+    "edicoes": [
+      { "id": "steam-pc", "plataforma": "steam", "rotulo": "Steam · PC" },
+      { "id": "xbox", "plataforma": "xbox", "rotulo": "Xbox" },
+      { "id": "playstation-4", "plataforma": "playstation", "rotulo": "PlayStation · PS4", "platina": "vacation-maximized" }
+    ],
+    "preparacao": {
+      "aviso": "O roteiro revela o que acontece no cume e como ver o final. Os capítulos posteriores indicam as recompensas e os locais das atividades opcionais.",
+      "blocos": [
+        {
+          "titulo": "Uma partida basta",
+          "paragrafos": [
+            "Use a edição atualizada. O jogo tem uma única dificuldade e as conquistas cabem em uma partida. Priorize o primeiro cume e retorne para as atividades com mais penas.",
+            "Mantenha o salvamento automático ativo. Se for pausar a partida, use Salvar e sair depois de reunir as penas para a subida ou depois de confirmar a sequência no cume. Ao voltar, escolha Continuar no mesmo arquivo."
+          ]
+        },
+        {
+          "titulo": "Antes de gastar moedas",
+          "paragrafos": [
+            "Reserve 80 moedas para as duas penas de Ranger Jon. Para completar a coleção, guarde moedas para o vendedor da montanha, para a mensalidade dele e para o aluguel do barco. Abra baús pelo caminho e venda peixes diferentes ao capitão quando precisar de mais."
+          ]
+        },
+        {
+          "titulo": "Como acompanhar",
+          "paragrafos": [
+            "Escolha a edição na ficha e use Iniciar platina para registrar uma jornada local. Salve o capítulo atual no roteiro e marque as ações no Checklist conforme as conclui. Consulte os desbloqueios na plataforma em que estiver jogando.",
+            "Desistir da platina encerra a jornada da edição selecionada e conserva o capítulo salvo e os itens marcados. Os nomes em inglês nas listas ajudam a localizar os objetivos e os pontos mostrados nas demonstrações."
+          ]
+        }
+      ]
+    },
+    "expansoes": [],
+    "capitulos": [
+      {
+        "id": "costa-e-centro",
+        "titulo": "Saia do chalé e aprenda a escalar",
+        "local": "Chalé da tia May, Costa Branca e Centro de Visitantes",
+        "listas": ["penas-do-inicio"],
+        "passos": [
+          {
+            "titulo": "Fale com tia May e siga pela costa",
+            "onde": "Fogueira junto ao chalé de início",
+            "instrucoes": [
+              "Fale com a tia May junto da fogueira. Ela indica a subida ao Pico do Gavião e a trilha da Costa Branca.",
+              "Saia pelo caminho à beira-mar. Quando encontrar o caminhante que oferece a bússola, aceite-a e use-a no inventário para localizar o norte.",
+              "Continue pela costa até a bifurcação e siga a placa para o Centro de Visitantes. Recolha moedas e abra os baús ao alcance da trilha."
+            ],
+            "conferir": "Você chega ao prédio do Centro de Visitantes, onde o guarda-parque Jon atende do lado de fora."
+          },
+          {
+            "titulo": "Compre as primeiras penas e teste a escalada",
+            "onde": "Balcão do guarda-parque Jon e paredes baixas perto do Centro de Visitantes",
+            "instrucoes": [
+              "Fale com Jon e compre as duas penas douradas, a 40 moedas cada. Volte para a segunda compra depois de abrir mais baús se estiver com poucas moedas.",
+              "Se encontrar os alpinistas na parede perto de Sid Beach, converse com eles para ver a explicação de escalada.",
+              "Numa parede baixa, pule na direção da rocha e mantenha pressionado o botão de salto para escalar. Descanse numa superfície plana para recuperar as penas gastas. Fora da parede, mantenha o salto pressionado no ar para planar e toque outra vez para bater as asas.",
+              "Procure a pena solta no topo da colina rochosa a noroeste do Centro de Visitantes."
+            ],
+            "conferir": "Cada pena obtida aparece no inventário e acrescenta uma carga de movimento. Pousar fora da neve recupera as cargas usadas.",
+            "foto": {
+              "imagem": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1055540/ss_f2123fea859e299736a3e99d130238c784d53e75.1920x1080.jpg?t=1777758958",
+              "descricao": "Os alpinistas estão ao pé da parede cinza que dá para a praia, abaixo da ponte."
+            },
+            "video": {
+              "video": "TM1Pcd-0qJg",
+              "inicio": 152,
+              "fim": 375,
+              "titulo": "Clube de alpinismo e primeira pena dourada",
+              "canal": "CharlieBarley",
+              "resumo": "Demonstração em inglês da parede de treino e das primeiras penas."
+            }
+          }
+        ]
+      },
+      {
+        "id": "penas-antes-da-neve",
+        "titulo": "Junte penas antes da neve",
+        "local": "Blackwood Trail, Meteor Lake e o mirante de Outlook Point",
+        "listas": ["penas-do-inicio", "penas-dos-mirantes", "penas-do-vendedor"],
+        "passos": [
+          {
+            "titulo": "Procure penas nas trilhas baixas",
+            "onde": "Placa ao norte do Centro de Visitantes, na bifurcação para Blackwood Trail",
+            "instrucoes": [
+              "Siga Blackwood Trail até Sue, a coelha que procura a faixa de cabeça. Vá para leste até a parte alta da cachoeira e procure uma pena sobre a rocha a sudoeste do farol.",
+              "Siga até o farol e suba por etapas até o baú da varanda superior. Se faltar fôlego, ganhe altura numa encosta próxima e plane até a varanda.",
+              "Volte à trilha e procure Outlook Point. Abra o baú perto da cabine do mirante e desça até a saliência imediatamente a sudoeste para pegar uma segunda pena.",
+              "Se ainda precisar de penas, procure o baú no topo da torre de pedra de Royal Ridge ou entregue à tia May o colar que Jen faz em troca de 15 conchas nas praias."
+            ],
+            "conferir": "Some as penas recolhidas às duas compras de Jon. Mire em 10 penas douradas antes da primeira subida para ter margem nas paredes nevadas."
+          },
+          {
+            "titulo": "Passe pelo lago e complete a reserva",
+            "onde": "Meteor Lake e a base da parede alta da Hawk Peak Trail",
+            "instrucoes": [
+              "No lago, fale com Bill, o pescador, para pegar a vara. Na margem acima do lado norte do lago, procure uma lagoa pequena e pegue o balde ao lado da placa. Deixe-o vazio para a subida.",
+              "Acima da margem norte de Meteor Lake, procure a pena sobre uma saliência rochosa na encosta. Suba pelas plataformas próximas às flores.",
+              "No pé da parede alta da Hawk Peak Trail, procure a ave que revende penas. Use as moedas recolhidas para completar a reserva se precisar."
+            ],
+            "conferir": "Confira a quantidade no inventário. A plataforma registra Feather Finder assim que a décima pena dourada é obtida."
+          }
+        ]
+      },
+      {
+        "id": "primeira-subida",
+        "titulo": "Alcance o Pico do Gavião",
+        "local": "Hawk Peak Trail, encosta nevada e cume",
+        "aviso": "Na neve, penas gastas congelam. Aqueça-se entre os trechos de escalada e preserve a fogueira do abrigo para a primeira subida.",
+        "listas": ["primeiro-cume"],
+        "passos": [
+          {
+            "titulo": "Siga os marcadores vermelhos e recupere as penas",
+            "onde": "Da parede alta da Hawk Peak Trail até o abrigo na neve",
+            "instrucoes": [
+              "Suba a parede perto do vendedor e siga a trilha com os marcadores vermelhos. Fale com a raposa se a encontrar na parte baixa.",
+              "Ao entrar na neve, pare na fogueira do abrigo. Espere as penas descongelarem e localize a próxima plataforma antes de sair.",
+              "Use os marcadores para alternar paredes curtas e descansos nas fontes termais. Entre na água de cada fonte até que as penas descongelem. Reserve batidas de asa para alcançar plataformas que a escalada sozinha não cobre.",
+              "Perto da ponte quebrada, procure a fonte no terreno abaixo ou a fonte acima da outra margem. Se errar um salto e ficar com poucas penas, volte planando até a água quente mais próxima."
+            ],
+            "conferir": "Depois de entrar numa fonte ou se aquecer numa fogueira, as penas deixam de aparecer congeladas e você pode voltar a usá-las.",
+            "foto": {
+              "imagem": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1055540/ss_4c7c9650606ac7b451f8d2e5b71b503649e43edc.1920x1080.jpg?t=1777758958",
+              "descricao": "Reconheça o abrigo de madeira e os marcos vermelhos que indicam o caminho quando começa a nevar."
+            },
+            "video": {
+              "video": "QmSe5ELkK_Y",
+              "inicio": 1897,
+              "fim": 2379,
+              "titulo": "Subida pela trilha nevada",
+              "canal": "GameVaultX",
+              "resumo": "Trecho da subida até a parte final, com a sequência no cume reservada ao passo seguinte."
+            }
+          },
+          {
+            "titulo": "Chegue ao ponto mais alto e atenda o celular",
+            "onde": "Últimas plataformas acima das fontes termais",
+            "aviso": "O vídeo deste passo mostra a ligação no cume.",
+            "instrucoes": [
+              "Reaqueça todas as penas na fonte que encontrar antes do último trecho. Siga os marcadores da trilha para cima e alcance as saliências antes de tentar ganhar mais altura.",
+              "Suba até o topo plano onde começa a sequência do celular. Atenda a ligação e conclua a conversa.",
+              "Plane de volta para um ponto conhecido da ilha. Se encerrar a sessão aqui, salve e continue no mesmo arquivo para as atividades opcionais."
+            ],
+            "conferir": "A ligação acontece no cume e a plataforma registra Hawk Peak. Use a opção de continuar no mesmo arquivo para preparar a foto e a corrida final de Avery.",
+            "video": {
+              "video": "QmSe5ELkK_Y",
+              "inicio": 2379,
+              "fim": 2450,
+              "titulo": "Chegada ao cume e ligação",
+              "canal": "GameVaultX"
+            }
+          }
+        ]
+      },
+      {
+        "id": "coleta-pesca-e-fogueiras",
+        "titulo": "Complete as coletas e ajude o capitão",
+        "local": "Trilhas e cachoeiras do parque, costa leste e ilhas ao norte",
+        "listas": ["penas-do-inicio", "penas-dos-mirantes", "penas-do-vendedor", "penas-de-atividades", "penas-prateadas", "peixes-do-diario", "brotos", "fogueiras"],
+        "passos": [
+          {
+            "titulo": "Complete as penas douradas e prateadas",
+            "onde": "Trilhas já abertas e dois trailers próximos ao Centro de Visitantes",
+            "instrucoes": [
+              "Use as listas de penas para conferir baús e recompensas. Para a recompensa de Jim, troque uma pá de brinquedo pela pá de verdade, saia da praia e visite a obra dos castelos de areia outra vez até que ele termine.",
+              "Para a pena do artista, fale com o guaxinim em Shirley’s Point, a oeste do farol, na nascente a oeste do vendedor, no penhasco do cemitério, junto aos binóculos de Outlook Point e, por último, no Centro de Visitantes.",
+              "Para o relógio, fale com o campista perto dos trailers. Compre pelo menos uma pena do vendedor da montanha e pergunte por que ele precisa do dinheiro. Pague as 400 moedas da mensalidade quando ele aceitar e devolva ao campista o relógio que recebeu.",
+              "Para a segunda prateada, use os binóculos de Outlook Point para avistar a ilha alta ao largo a sudeste. Plane até uma saliência da ilha e recupere o fôlego entre as escaladas até chegar à pena no topo.",
+              "Busque as duas douradas de atividades no capítulo da praia e do barco. As metas para as penas são um rali de 10 e uma corrida de barco abaixo de dois minutos."
+            ],
+            "conferir": "O inventário mostra 20 penas douradas e duas prateadas quando Feathers Forever é concluída."
+          },
+          {
+            "titulo": "Venda um peixe de cada espécie ao capitão",
+            "onde": "Meteor Lake, águas indicadas no checklist e barco grande na costa leste",
+            "instrucoes": [
+              "Pegue a vara com Bill em Meteor Lake, se ainda não tiver uma. Equipe a vara junto à água. Lance, espere a boia afundar e acione a vara para fisgar. Recolha a linha até puxar o peixe para fora d’água.",
+              "Procure o navio grande ao largo da costa leste e fale com o capitão no convés. Venda três espécies diferentes para receber o diário de pesca.",
+              "Pesque nos habitats da lista Peixes do diário. Marque cada espécie depois de vendê-la ao capitão. Se faltar alguma, selecione a silhueta no diário e leia a pista do habitat.",
+              "Depois de vender as 14 espécies comuns, fale com o capitão novamente para receber a vara dourada."
+            ],
+            "conferir": "A vara dourada e The Fish Are Biting Today confirmam as vendas. As variantes raras são opcionais para esta conquista.",
+            "foto": {
+              "imagem": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1055540/ss_a22817e259c4220cad0c25db315f417b6d3641b8.1920x1080.jpg?t=1777758958",
+              "descricao": "A boia é o ponto claro na ponta da linha. Espere que ela afunde antes de fisgar o peixe."
+            }
+          },
+          {
+            "titulo": "Regue os 27 brotos e apague quatro fogueiras",
+            "onde": "Lagoa acima de Meteor Lake e pontos das listas Brotos e Fogueiras",
+            "aviso": "Um balde cheio impede escalar e bater as asas. Na neve, recupere suas penas ao calor da fogueira antes de apagá-la.",
+            "instrucoes": [
+              "Equipe o balde perto da lagoa acima de Meteor Lake e entre na água para enchê-lo.",
+              "Pare ao lado de cada broto do checklist e use o balde. Leve água de cima para baixo quando a parede entre a fonte e o broto for alta. Use flores já abertas para saltar com o balde cheio.",
+              "Use o mesmo balde para apagar as fogueiras da lista. Reabasteça-o a cada uso e deixe a do abrigo nevado para quando estiver pronto para sair da área."
+            ],
+            "conferir": "O broto vira uma flor elástica. Uma fogueira apagada perde a chama. Confira Green Thumb ao concluir os 27 brotos e Only You Can Prevent Campfires ao apagar a quarta fogueira.",
+            "video": {
+              "video": "l4j-dOZrgOw",
+              "inicio": 0,
+              "titulo": "Localização dos brotos do parque",
+              "canal": "PS5Trophies",
+              "resumo": "A rota visual percorre os pontos de rega da edição PlayStation."
+            }
+          }
+        ]
+      },
+      {
+        "id": "praia-e-barco",
+        "titulo": "Ganhe o boné e complete o percurso de barco",
+        "local": "Praia noroeste, Orange Islands e barco do capitão",
+        "listas": ["penas-de-atividades", "desafios-da-praia-e-do-barco"],
+        "passos": [
+          {
+            "titulo": "Mantenha um rali de 30 no Beachstickball",
+            "onde": "Quadra na praia noroeste, perto do cemitério",
+            "instrucoes": [
+              "Fale com os jogadores à beira da quadra. Pegue um graveto na praia, equipe-o e entre no quadrado marcado do lado esquerdo.",
+              "Use a sombra da bola para se posicionar. Rebata quando ela estiver ao alcance e volte para perto do meio do seu lado. Os golpes dos dois lados mantêm o mesmo rali.",
+              "Converse com os jogadores para resgatar os prêmios. A pena vem com 10 rebatidas e o boné com 30. Se receber uma recompensa anterior primeiro, repita o rali até conseguir retirar o boné."
+            ],
+            "conferir": "O boné comemorativo entra no inventário e a plataforma registra Remember This Day Forever.",
+            "video": {
+              "video": "TM1Pcd-0qJg",
+              "inicio": 911,
+              "fim": 1150,
+              "titulo": "Como rebater no Beachstickball",
+              "canal": "CharlieBarley"
+            }
+          },
+          {
+            "titulo": "Alugue o barco e faça o primeiro percurso",
+            "onde": "Cabana de aluguel nas Orange Islands, ao norte do cemitério",
+            "aviso": "O primeiro desafio inclui uma pane que faz parte da história. Leve o barco ao capitão para desbloquear a tentativa cronometrada.",
+            "instrucoes": [
+              "Leve 100 moedas ao balcão de aluguel e pegue a chave. Convide a criança na areia para passear no barco.",
+              "Com a criança a bordo, mantenha a aceleração por alguns segundos em água aberta. Quando ela reagir, solte o timão e fale com ela para iniciar o desafio.",
+              "Depois da pane, leve o barco ao navio do capitão a leste da ilha principal. Peça o reparo e volte a falar com a criança para repetir o percurso."
+            ],
+            "conferir": "O barco volta a funcionar e a conversa com a criança permite disputar o percurso entre as boias."
+          },
+          {
+            "titulo": "Cruze as boias em menos de 45 segundos",
+            "onde": "No barco reparado, com a criança a bordo",
+            "instrucoes": [
+              "Passe pelas boias na ordem em que aparecem. Acelere nas retas e alivie o acelerador antes das curvas apertadas e das pedras perto da chegada.",
+              "Cada colisão acrescenta dez segundos. Se errar, solte o timão ao terminar e fale com a criança para tentar de novo.",
+              "Recolha a pena da tentativa abaixo de dois minutos e continue até baixar o tempo para menos de 45 segundos."
+            ],
+            "conferir": "O cronômetro final precisa ficar abaixo de 0:45 para a plataforma registrar Not A Scratch.",
+            "video": {
+              "video": "CfPD99Y2v-4",
+              "inicio": 15,
+              "titulo": "Percurso de barco entre as boias",
+              "canal": "PS5Trophies",
+              "resumo": "Use o trecho para reconhecer as boias e as curvas do desafio."
+            }
+          }
+        ]
+      },
+      {
+        "id": "corridas-e-foto",
+        "titulo": "Vença Avery e volte ao pico para a foto",
+        "local": "Royal Ridge, cemitério, Centro de Visitantes e ponte quebrada",
+        "listas": ["corridas-de-avery", "foto-no-cume"],
+        "passos": [
+          {
+            "titulo": "Vença os três percursos de parkour",
+            "onde": "Árvores com fita em Royal Ridge e no morro do cemitério",
+            "instrucoes": [
+              "Procure Avery na árvore com fita branca ao sul da torre de pedra de Royal Ridge para a corrida até a porta do farol. Ganhe altura no início e plane na direção da torre do farol.",
+              "Procure a segunda árvore com fita acima do cemitério para correr até o telhado do prédio abandonado. Use as flores já abertas ou os guarda-sóis na praia para ganhar altura.",
+              "Depois de vencer nos dois trajetos e alcançar o cume por conta própria, procure Avery a sudoeste do Centro de Visitantes para a corrida até o pico. Use as fontes termais para descongelar as penas durante a subida.",
+              "Se Avery sumir, use o rádio que ela entrega após a primeira corrida para pedir o ponto de encontro. Se o resultado contar como treino, dispute de novo até registrar uma vitória."
+            ],
+            "conferir": "Registre uma vitória válida em cada trajeto. A terceira vitória distinta libera Parkour Master."
+          },
+          {
+            "titulo": "Empreste seis penas à raposa e pose para a foto",
+            "onde": "Ponte quebrada no trecho de neve abaixo do cume",
+            "aviso": "Leve pelo menos 13 penas douradas para manter sete depois do empréstimo. Suba ao pico pela primeira vez antes de combinar a foto.",
+            "instrucoes": [
+              "Volte à ponte quebrada e fale com a raposa até aparecer a opção de emprestar seis penas douradas. Se ela só falar da ponte, converse novamente.",
+              "Aceite emprestar as penas. Repita a subida pelas fontes termais e espere no cume se a raposa ainda estiver a caminho.",
+              "Fale com ela no topo para tirar a foto e recuperar as seis penas."
+            ],
+            "conferir": "Veja a foto, confirme a devolução das penas no inventário e confira Photo Friends na sua plataforma.",
+            "video": {
+              "video": "VZ4DbF1Iw6w",
+              "inicio": 15,
+              "titulo": "Da ponte quebrada à foto com a raposa",
+              "canal": "PS5Trophies"
+            }
+          }
+        ]
+      },
+      {
+        "id": "torrada-e-final",
+        "titulo": "Pegue a torrada e descanse no chalé",
+        "local": "Centro de Visitantes e chalé da tia May",
+        "listas": ["retorno-ao-chale"],
+        "passos": [
+          {
+            "titulo": "Coma uma torrada no horário de atendimento",
+            "onde": "Placa de comida e balcão de Ranger Jon no Centro de Visitantes",
+            "aviso": "A torrada é servida entre 17h00 e 17h59 pelo relógio local do aparelho. Se passar do horário, volte no próximo horário de atendimento.",
+            "instrucoes": [
+              "Leia o aviso dos morangos às 17h na placa junto ao Centro de Visitantes.",
+              "Fale com Jon e pergunte pelos morangos. Se ele se apresentar primeiro, termine o diálogo e fale novamente.",
+              "Aceite a torrada, selecione-a no inventário e escolha comer."
+            ],
+            "conferir": "A torrada é consumida e a plataforma registra Crispy."
+          },
+          {
+            "titulo": "Volte ao chalé e tire uma soneca",
+            "onde": "Chalé de início, ao lado da fogueira da tia May",
+            "instrucoes": [
+              "Depois do primeiro cume, retorne pela trilha da Costa Branca ou plane até a costa sul e siga para o chalé.",
+              "Fale com tia May junto à fogueira. Interaja com a porta do chalé e aceite descansar.",
+              "Deixe os créditos terminarem. Se ainda houver atividades pendentes, volte à ilha com Continuar."
+            ],
+            "conferir": "Confira The End após os créditos. No PS4, Vacation Maximized aparece quando os 12 outros troféus estão desbloqueados.",
+            "video": {
+              "video": "3M-FnLZlHXo",
+              "inicio": 0,
+              "titulo": "Volta ao chalé para The End",
+              "canal": "Ebanks Studios",
+              "resumo": "O trecho no Xbox One mostra a interação que inicia o final."
+            }
+          }
+        ]
+      }
+    ],
+    "conquistas": [
+      {
+        "id": "feather-finder",
+        "titulo": "Feather Finder",
+        "descricao": "Obtenha 10 penas douradas.",
+        "capitulo": "penas-antes-da-neve",
+        "listas": ["penas-do-inicio", "penas-dos-mirantes", "penas-do-vendedor"],
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1055540/ed9e1b7fbd63e41598eb1f0547abe0f5664b2732.jpg"
+      },
+      {
+        "id": "hawk-peak",
+        "titulo": "Hawk Peak",
+        "descricao": "Alcance o cume do Pico do Gavião.",
+        "capitulo": "primeira-subida",
+        "listas": ["primeiro-cume"],
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1055540/c6d3a5c5124ca1f8de7e64e417747756091ef674.jpg"
+      },
+      {
+        "id": "feathers-forever",
+        "titulo": "Feathers Forever",
+        "descricao": "Reúna as 20 penas douradas e as duas prateadas.",
+        "capitulo": "coleta-pesca-e-fogueiras",
+        "listas": ["penas-do-inicio", "penas-dos-mirantes", "penas-do-vendedor", "penas-de-atividades", "penas-prateadas"],
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1055540/af10049f4965b59673029b716ba63ab13c9a58ef.jpg"
+      },
+      {
+        "id": "the-fish-are-biting-today",
+        "titulo": "The Fish Are Biting Today",
+        "descricao": "Venda ao capitão um exemplar de cada espécie comum do diário de pesca.",
+        "capitulo": "coleta-pesca-e-fogueiras",
+        "listas": ["peixes-do-diario"],
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1055540/a6893c87557a2a4f69edea996b3910c234f10dca.jpg"
+      },
+      {
+        "id": "green-thumb",
+        "titulo": "Green Thumb",
+        "descricao": "Regue os 27 brotos que viram flores elásticas.",
+        "capitulo": "coleta-pesca-e-fogueiras",
+        "listas": ["brotos"],
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1055540/a20cd10bf073a55cabe30b4d5c42f1ec7e86a033.jpg"
+      },
+      {
+        "id": "only-you-can-prevent-campfires",
+        "titulo": "Only You Can Prevent Campfires",
+        "descricao": "Apague quatro fogueiras com um balde de água.",
+        "capitulo": "coleta-pesca-e-fogueiras",
+        "listas": ["fogueiras"],
+        "oculta": true,
+        "icone": "https://m.exophase.com/steam/awards/s/615e7g3.png?f3613677ad9098cd79a9dd3ad7c43052="
+      },
+      {
+        "id": "remember-this-day-forever",
+        "titulo": "Remember This Day Forever",
+        "descricao": "Complete um rali de pelo menos 30 rebatidas no Beachstickball e retire o boné comemorativo.",
+        "capitulo": "praia-e-barco",
+        "listas": ["desafios-da-praia-e-do-barco"],
+        "oculta": true,
+        "icone": "https://m.exophase.com/steam/awards/s/1dg5e48.png?f3613677ad9098cd79a9dd3ad7c43052="
+      },
+      {
+        "id": "not-a-scratch",
+        "titulo": "Not A Scratch",
+        "descricao": "Termine o percurso cronometrado de barco em menos de 45 segundos.",
+        "capitulo": "praia-e-barco",
+        "listas": ["desafios-da-praia-e-do-barco"],
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1055540/b2b1ed7af02c3adb41253e5f375df65fc7800b51.jpg"
+      },
+      {
+        "id": "parkour-master",
+        "titulo": "Parkour Master",
+        "descricao": "Vença uma corrida válida em cada um dos três percursos de Avery.",
+        "capitulo": "corridas-e-foto",
+        "listas": ["corridas-de-avery"],
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1055540/f4bca53be828a125226a83c44089bb04520dc5ab.jpg"
+      },
+      {
+        "id": "photo-friends",
+        "titulo": "Photo Friends",
+        "descricao": "Empreste seis penas douradas à raposa e tire uma foto com ela no cume.",
+        "capitulo": "corridas-e-foto",
+        "listas": ["foto-no-cume"],
+        "oculta": true,
+        "icone": "https://m.exophase.com/steam/awards/s/4d1je61.png?f3613677ad9098cd79a9dd3ad7c43052="
+      },
+      {
+        "id": "crispy",
+        "titulo": "Crispy",
+        "descricao": "Consuma a torrada servida por Ranger Jon.",
+        "capitulo": "torrada-e-final",
+        "listas": ["retorno-ao-chale"],
+        "oculta": true,
+        "icone": "https://m.exophase.com/steam/awards/s/jj4b83j.png?f3613677ad9098cd79a9dd3ad7c43052="
+      },
+      {
+        "id": "the-end",
+        "titulo": "The End",
+        "descricao": "Depois de chegar ao cume, volte ao chalé da tia May e aceite tirar uma soneca.",
+        "capitulo": "torrada-e-final",
+        "listas": ["retorno-ao-chale"],
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1055540/39d1e58d46de8ef54d4080dc89d7329ae9a11e74.jpg"
+      },
+      {
+        "id": "vacation-maximized",
+        "titulo": "Vacation Maximized",
+        "descricao": "Obtenha os 12 outros troféus da edição PlayStation 4.",
+        "capitulo": "torrada-e-final",
+        "edicoes": ["playstation-4"],
+        "icone": "https://m.exophase.com/psn/awards/s/1601e47.png?1f6a11783a06c0241b718245b21a7f81="
+      }
+    ],
+    "listas": [
+      {
+        "id": "penas-do-inicio",
+        "titulo": "Penas douradas da costa e do Centro de Visitantes",
+        "colecionaveis": true,
+        "itens": [
+          { "id": "pena-jon-1", "texto": "Primeira pena de Jon, no Centro de Visitantes, por 40 moedas." },
+          { "id": "pena-jon-2", "texto": "Segunda pena de Jon, no Centro de Visitantes, por mais 40 moedas." },
+          { "id": "pena-colina-centro", "texto": "Pena solta no topo da colina rochosa a noroeste do Centro de Visitantes." },
+          { "id": "pena-colar", "texto": "Recompensa da tia May no chalé. Entregue a ela o colar que Jen, na praia ao lado do chalé, faz com 15 conchas." },
+          { "id": "pena-castelos", "texto": "Castelos de areia de Jim, na baía sul. Troque a pá de brinquedo com ele e volte à praia até ver o castelo concluído." }
+        ]
+      },
+      {
+        "id": "penas-dos-mirantes",
+        "titulo": "Penas douradas das trilhas e mirantes",
+        "colecionaveis": true,
+        "itens": [
+          { "id": "pena-blackwood", "texto": "Rocha no alto da cachoeira de Blackwood, a leste de Sue e a sudoeste do farol." },
+          { "id": "pena-varanda-farol", "texto": "Baú da varanda no alto do farol, acima da costa próxima a Blackwood." },
+          { "id": "pena-sombra-farol", "texto": "Baú enterrado na ponta da sombra do farol, ao norte. Use a pá que Jim entrega na praia." },
+          { "id": "pena-royal-ridge", "texto": "Baú no topo da torre alta de pedra de Royal Ridge. Suba pelas bordas da torre." },
+          { "id": "pena-outlook-bau", "texto": "Baú no mirante de Outlook Point, junto à cabine perto da plataforma de observação." },
+          { "id": "pena-outlook-saliencia", "texto": "Saliência abaixo do mirante de Outlook Point. Plane para sudoeste saindo da cabine." },
+          { "id": "pena-meteor-saliencia", "texto": "Saliência bem acima da margem norte de Meteor Lake. Suba pela encosta próxima às flores." },
+          { "id": "pena-cemiterio", "texto": "Baú no penhasco acima da árvore com fita perto do cemitério. Alcance o alto pela parede ou plane da montanha." }
+        ]
+      },
+      {
+        "id": "penas-do-vendedor",
+        "titulo": "Penas douradas da base da montanha",
+        "colecionaveis": true,
+        "itens": [
+          { "id": "pena-revenda-1", "texto": "Primeira pena comprada da ave no pé da parede alta da Hawk Peak Trail." },
+          { "id": "pena-revenda-2", "texto": "Segunda pena comprada da ave no pé da parede alta da Hawk Peak Trail." },
+          { "id": "pena-revenda-3", "texto": "Terceira pena comprada da ave no pé da parede alta da Hawk Peak Trail." },
+          { "id": "pena-revenda-4", "texto": "Quarta pena comprada da ave no pé da parede alta da Hawk Peak Trail." }
+        ]
+      },
+      {
+        "id": "penas-de-atividades",
+        "titulo": "Penas douradas de atividades",
+        "colecionaveis": true,
+        "itens": [
+          { "id": "pena-artista", "texto": "Recompensa do artista no Centro de Visitantes após falar com ele nas outras cinco paradas." },
+          { "id": "pena-beachstickball", "texto": "Prêmio por 10 rebatidas no Beachstickball. Resgate com os jogadores na quadra da praia noroeste." },
+          { "id": "pena-barco", "texto": "Prêmio por terminar o percurso de boias abaixo de dois minutos depois de reparar o barco das Orange Islands." }
+        ]
+      },
+      {
+        "id": "penas-prateadas",
+        "titulo": "Penas prateadas",
+        "colecionaveis": true,
+        "itens": [
+          { "id": "prateada-relogio", "texto": "Recompensa do relógio perdido. Pague a mensalidade do vendedor de penas e entregue o relógio ao campista junto aos trailers." },
+          { "id": "prateada-ilha", "texto": "Topo da ilha alta ao largo a sudeste. Use os binóculos de Outlook Point para avistá-la e plane até uma das saliências." }
+        ]
+      },
+      {
+        "id": "peixes-do-diario",
+        "titulo": "Peixes do diário vendidos ao capitão",
+        "itens": [
+          { "id": "peixe-common-carp", "texto": "Common Carp · Meteor Lake." },
+          { "id": "peixe-northern-pike", "texto": "Northern Pike · Meteor Lake." },
+          { "id": "peixe-yellow-perch", "texto": "Yellow Perch · parte com vegetação de Meteor Lake." },
+          { "id": "peixe-crayfish", "texto": "Crayfish · lagoas pequenas, como a lagoa com nenúfares acima de Meteor Lake." },
+          { "id": "peixe-pumpkinseed", "texto": "Pumpkinseed Fish · lagoa com nenúfares." },
+          { "id": "peixe-bluegill", "texto": "Bluegill · baía da Costa Branca, no sul da ilha." },
+          { "id": "peixe-brook-trout", "texto": "Brook Trout · água mais profunda perto da costa." },
+          { "id": "peixe-spotted-brook-trout", "texto": "Spotted Brook Trout · água mais profunda perto da costa." },
+          { "id": "peixe-rainbow-trout", "texto": "Rainbow Trout · água mais profunda perto da costa." },
+          { "id": "peixe-catfish", "texto": "Catfish · rio com correnteza." },
+          { "id": "peixe-burbot", "texto": "Burbot · corredeiras abaixo de Royal Ridge, no oeste." },
+          { "id": "peixe-white-perch", "texto": "White Perch · trecho calmo do rio acima de uma queda d’água." },
+          { "id": "peixe-salmon", "texto": "Salmon · poço na base da cachoeira de Blackwood Trail." },
+          { "id": "peixe-white-bass", "texto": "White Bass · fonte termal na parte nevada da montanha." }
+        ]
+      },
+      {
+        "id": "brotos",
+        "titulo": "Brotos regados",
+        "colecionaveis": true,
+        "itens": [
+          { "id": "broto-chale", "texto": "Ao lado do chalé da tia May, na costa sul." },
+          { "id": "broto-ponte-da-jen", "texto": "Junto à ponte e à queda d’água perto da praia de Jen." },
+          { "id": "broto-abaixo-do-centro", "texto": "Na encosta logo abaixo do Centro de Visitantes." },
+          { "id": "broto-lagoa-blackwood", "texto": "À beira da lagoa na aproximação de Blackwood Trail a partir do Centro de Visitantes." },
+          { "id": "broto-trailers", "texto": "Acima dos trailers, perto da extremidade norte da ponte." },
+          { "id": "broto-blackwood-base", "texto": "Junto à parte baixa da cachoeira próxima da trilha de Sue em Blackwood." },
+          { "id": "broto-blackwood-topo", "texto": "No alto da mesma cachoeira, acima do primeiro broto." },
+          { "id": "broto-blackwood-saliencia", "texto": "Na saliência a oeste do broto do alto da cachoeira. Use a flor de cima e plane." },
+          { "id": "broto-farol", "texto": "Atrás do farol, no caminho que contorna a torre." },
+          { "id": "broto-royal-ridge", "texto": "Ao lado da cachoeira perto da torre de pedra de Royal Ridge." },
+          { "id": "broto-meteor-banhista", "texto": "À margem de Meteor Lake perto de quem toma sol." },
+          { "id": "broto-meteor-balde", "texto": "Na lagoa acima de Meteor Lake, ao lado da placa e do balde." },
+          { "id": "broto-meteor-crista", "texto": "Na saliência abaixo da lagoa do balde. Encha na lagoa e plane até o broto." },
+          { "id": "broto-beachstickball", "texto": "Na costa próxima à quadra de Beachstickball, a partir da praia do cemitério." },
+          { "id": "broto-predio-praia", "texto": "Na areia abaixo do prédio abandonado, seguindo a costa a partir da quadra." },
+          { "id": "broto-predio-saliencia", "texto": "Na saliência da parede acima da praia do prédio abandonado. Use a flor da praia." },
+          { "id": "broto-predio-caixa", "texto": "Ao lado da caixa na frente do prédio abandonado. Suba pela flor da saliência." },
+          { "id": "broto-costa-palmeira", "texto": "Junto à palmeira perto do poste de energia ao sul do navio do capitão." },
+          { "id": "broto-costa-saliencia", "texto": "Na saliência logo acima da palmeira. Salte com a flor de baixo." },
+          { "id": "broto-costa-penhasco", "texto": "Junto ao penhasco a oeste do navio do capitão, na costa nordeste." },
+          { "id": "broto-orange-chegada", "texto": "No caminho entre o cemitério e as Orange Islands, perto da travessia." },
+          { "id": "broto-orange-balde", "texto": "Junto à placa e ao segundo balde, a leste da cabana de aluguel de barcos." },
+          { "id": "broto-orange-fim", "texto": "Na ponta da trilha que continua depois da placa e do balde das Orange Islands." },
+          { "id": "broto-neve-bifurcacao", "texto": "No platô nevado à esquerda da bifurcação com o marcador de fita vermelha." },
+          { "id": "broto-neve-ponte", "texto": "No platô do outro lado da ponte quebrada, após pular a abertura." },
+          { "id": "broto-neve-fonte-alta", "texto": "Junto à fonte termal acima do platô onde fica o broto da ponte quebrada." },
+          { "id": "broto-neve-fonte-baixa", "texto": "No platô perto da fonte termal debaixo da ponte quebrada." }
+        ]
+      },
+      {
+        "id": "fogueiras",
+        "titulo": "Fogueiras apagadas",
+        "itens": [
+          { "id": "fogo-chale", "texto": "Apague a fogueira ao lado do chalé da tia May." },
+          { "id": "fogo-centro", "texto": "Apague a fogueira perto do Centro de Visitantes." },
+          { "id": "fogo-aluguel", "texto": "Apague a fogueira perto da praia do aluguel de barcos nas Orange Islands." },
+          { "id": "fogo-neve", "texto": "Apague a fogueira do abrigo na trilha nevada depois de aquecer Claire." }
+        ]
+      },
+      {
+        "id": "primeiro-cume",
+        "titulo": "Primeira subida ao cume",
+        "itens": [
+          { "id": "cume-ligacao", "texto": "Chegue ao cume pela primeira vez e termine a ligação." }
+        ]
+      },
+      {
+        "id": "foto-no-cume",
+        "titulo": "Foto no cume",
+        "itens": [
+          { "id": "cume-emprestimo", "texto": "Empreste seis penas douradas à raposa perto da ponte quebrada." },
+          { "id": "cume-foto", "texto": "Tire a foto com a raposa no cume e recupere as penas." }
+        ]
+      },
+      {
+        "id": "desafios-da-praia-e-do-barco",
+        "titulo": "Desafios da praia e do barco",
+        "itens": [
+          { "id": "beachstickball-bone", "texto": "Faça um rali de pelo menos 30 no Beachstickball e retire o boné." },
+          { "id": "barco-reparo", "texto": "Após a pane inicial, peça ao capitão que conserte o barco." },
+          { "id": "barco-45-segundos", "texto": "Complete o percurso de boias com o barco reparado em menos de 45 segundos." }
+        ]
+      },
+      {
+        "id": "corridas-de-avery",
+        "titulo": "Vitórias nas corridas de Avery",
+        "itens": [
+          { "id": "avery-farol", "texto": "Vença da árvore com fita em Royal Ridge até a porta do farol." },
+          { "id": "avery-predio", "texto": "Vença da árvore acima do cemitério até o telhado do prédio abandonado." },
+          { "id": "avery-cume", "texto": "Vença da largada a sudoeste do Centro de Visitantes até o cume." }
+        ]
+      },
+      {
+        "id": "retorno-ao-chale",
+        "titulo": "Torrada e fim da história",
+        "itens": [
+          { "id": "torrada-jon", "texto": "Receba a torrada de Jon entre 17h00 e 17h59 e coma pelo inventário." },
+          { "id": "soneca-no-chale", "texto": "Depois de alcançar o pico, descanse no chalé da tia May e veja os créditos." }
+        ]
+      }
+    ]
+  }
+}

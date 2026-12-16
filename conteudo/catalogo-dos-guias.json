@@ -22,6 +22,26 @@
         "tempo": { "minimo": 25, "maximo": 50 }
       },
       "semPerdiveis": true
+    },
+    {
+      "id": "a-short-hike",
+      "versao": "1.0.0",
+      "titulo": "A Short Hike",
+      "plataformas": ["Steam", "Xbox", "PlayStation"],
+      "estimativas": {
+        "dificuldade": { "minimo": 3 },
+        "tempo": { "minimo": 4, "maximo": 6 }
+      },
+      "semPerdiveis": true,
+      "ficha": {
+        "formato": 1,
+        "imagem": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1055540/library_hero.jpg",
+        "resumo": "Do chalé da tia May ao Pico do Gavião, com roteiro e checklists para completar o jogo base.",
+        "colecao": "descobrir",
+        "destaque": true,
+        "idIgdb": 116753,
+        "plataformasIgdb": [3, 6, 14, 48, 49, 167, 169]
+      }
     }
   ]
 }
