@@ -16,7 +16,7 @@ import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { temConquistasSteam, useImagemDoJogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
-import type { Pacote } from './pacotes';
+import type { Guia, Pacote } from './pacotes';
 import { usePlatinasDosGuiasOficiais } from './rastreamento-steam';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './guias.css';
@@ -25,7 +25,7 @@ type Situacao = ReturnType<typeof resumirProgressoDoGuia>['situacao'];
 type Jornada = ReturnType<typeof resumirJornadas>['emAndamento'][number];
 type Faixa = (typeof dificuldadesDosGuias)[number];
 type Cartao = {
-  pacote: Pacote;
+  pacote: Pacote & { guia: Guia };
   resumo?: EntradaDeGuiaOnline;
   titulo?: string;
   plataformas: string[];
