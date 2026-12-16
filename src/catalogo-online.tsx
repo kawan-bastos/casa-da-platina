@@ -3,9 +3,10 @@ import { useEffect, useRef, useState, useSyncExternalStore, type Ref, type RefOb
 import { invoke } from '@tauri-apps/api/core';
 import { normalizarTextoDeBusca } from './busca';
 import { buscarNoCatalogoIncluido, combinarComOIncluido, jogosNaColecaoEditorial } from './catalogo-incluido';
+import { usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { jogosLocaisReais } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDaColecaoDoCatalogo, caminhoDoCatalogo, caminhoDoJogo, type ColecaoDoCatalogo } from './destinos-do-inicio';
+import { caminhoDaColecaoDoCatalogo, caminhoDaFichaOficial, caminhoDoCatalogo, caminhoDoJogo, type ColecaoDoCatalogo } from './destinos-do-inicio';
 import { plataformasDoFiltro, validarPlataformaDoCatalogo } from './filtros-de-navegacao';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
 import { arteDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
@@ -66,14 +67,15 @@ function caminhoDoCartao(caminho: string, colecao?: ColecaoDoCatalogo) {
   return colecao ? `${caminho}?origem=colecao-${colecao}` : caminho;
 }
 
-function ListaDoCatalogo({ jogos, colecao, fileira, referencia, qualidadeDasCapas }: {
+function ListaDoCatalogo({ jogos, oficiais = [], colecao, fileira, referencia, qualidadeDasCapas }: {
   jogos: JogoOnline[];
+  oficiais?: EntradaDeGuiaOnline[];
   colecao?: ColecaoDoCatalogo;
   fileira?: Ref<HTMLDivElement>;
   referencia?: Ref<HTMLUListElement>;
   qualidadeDasCapas: QualidadeDasCapas;
 }) {
-  if (!jogos.length) return null;
+  if (!jogos.length && !oficiais.length) return null;
 
   const lista = (
     <ul ref={referencia} className={`lista-de-cartoes-catalogo ${fileira ? 'linha-de-cartoes-catalogo' : 'grade-do-catalogo'}`}>
@@ -85,6 +87,14 @@ function ListaDoCatalogo({ jogos, colecao, fileira, referencia, qualidadeDasCapa
           </a>
         </li>
       ))}
+      {oficiais.map(({ id, titulo, ficha }) => <li key={`oficial-${id}`}>
+        <a className="cartao-da-descoberta" href={caminhoDaFichaOficial(id, undefined, colecao ? `colecao-${colecao}` : 'colecao-todos')}>
+          <span className="imagem-cartao-catalogo" aria-hidden="true">
+            {ficha?.imagem ? <img src={ficha.imagem} alt="" loading="lazy" /> : <Icone nome="imagem" />}
+          </span>
+          <span>{titulo}</span>
+        </a>
+      </li>)}
     </ul>
   );
   return fileira ? <div ref={fileira} className="janela-da-fileira-catalogo">{lista}</div> : lista;
@@ -100,10 +110,17 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   const mostrarTodos = colecao === 'todos' || (!colecao && Boolean(termoAplicado || plataforma));
   const mostrarDescoberta = !colecao && !mostrarTodos;
   const mostrarDisponiveisNoDispositivo = mostrarTodos || (mostrarDescoberta && (!conectado || erro != null));
-  const jogos = combinarComOIncluido(jogosOnline, buscarNoCatalogoIncluido(termoAplicado, plataforma));
-  const jogosParaDescobrir = combinarComOIncluido(primeiraPagina.filter(temConquistasSteam), jogosNaColecaoEditorial('descobrir'));
-  const fileira = useRolagemDaFileira(mostrarDescoberta ? jogosParaDescobrir.length : 0, rolagemAutomatica);
+  const catalogoOficial = usarCatalogoDeGuiasOnline();
   const termoNormalizado = normalizarTextoDeBusca(termoAplicado);
+  const oficiais = catalogoOficial.filter(({ titulo, ficha }) => ficha?.formato === 1
+    && normalizarTextoDeBusca(titulo).includes(termoNormalizado)
+    && (!plataforma || ficha.plataformasIgdb?.includes(plataforma)));
+  const idsOficiais = new Set(oficiais.map(({ ficha }) => ficha?.idIgdb));
+  const jogos = combinarComOIncluido(jogosOnline, buscarNoCatalogoIncluido(termoAplicado, plataforma))
+    .filter(({ identificador }) => !idsOficiais.has(identificador));
+  const jogosParaDescobrir = combinarComOIncluido(primeiraPagina.filter(temConquistasSteam), jogosNaColecaoEditorial('descobrir'));
+  const fileira = useRolagemDaFileira(mostrarDescoberta
+    ? jogosParaDescobrir.length + oficiais.filter(({ ficha }) => ficha?.colecao === 'descobrir').length : 0, rolagemAutomatica);
   const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
   const associados = new Set(jogos.map((jogo) => pacoteDaEdicao(jogo, pacotes)?.jogo.identificador));
   const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
@@ -135,11 +152,11 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
     if (secaoAberta) window.location.hash = caminhoDaColecaoDoCatalogo('todos');
   }
 
-  const estadoDaLista = usandoIncluido
+  const estadoDaLista = usandoIncluido && oficiais.length ? null : usandoIncluido
     ? jogos.length ? 'Mostrando os jogos incluídos no aplicativo.' : 'Nenhum jogo incluído corresponde à busca e aos filtros.'
     : !conectado ? 'Sem conexão. Os jogos e conteúdos já disponíveis continuam acessíveis.'
     : carregando ? (jogos.length ? 'Carregando mais jogos…' : 'Carregando jogos…')
-    : !erro && !jogos.length ? 'Nenhum jogo corresponde à busca e aos filtros.'
+    : !erro && !jogos.length && !oficiais.length ? 'Nenhum jogo corresponde à busca e aos filtros.'
     : null;
 
   return (
@@ -198,7 +215,12 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
 
       {(mostrarDescoberta || secaoAberta) && (
         <div className="secoes-do-catalogo">
-          {(secaoAberta ? [secaoAberta] : secoesDoCatalogo).map((secao) => (
+          {(secaoAberta ? [secaoAberta] : secoesDoCatalogo).map((secao) => {
+            const fichas = oficiais.filter(({ ficha }) => ficha?.colecao === secao.colecao);
+            const ids = new Set(fichas.map(({ ficha }) => ficha?.idIgdb));
+            const jogosDaSecao = (secao.colecao === 'descobrir' ? jogosParaDescobrir : jogosNaColecaoEditorial(secao.colecao))
+              .filter(({ identificador }) => !ids.has(identificador));
+            return (
             <section key={secao.colecao} className="secao-catalogo-online" aria-labelledby={`catalogo-${secao.colecao}`}>
               <header className="cabecalho-da-colecao-catalogo">
                 <h2 id={`catalogo-${secao.colecao}`}>{secao.titulo}</h2>
@@ -207,13 +229,12 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
                     aria-label={`Ver todos: ${secao.titulo}`}>Ver todos <Icone nome="avancar" /></a>
                 )}
               </header>
-              {secao.colecao === 'descobrir' ? <ListaDoCatalogo jogos={jogosParaDescobrir} colecao={secao.colecao}
-                qualidadeDasCapas={qualidadeDasCapas} fileira={mostrarDescoberta ? fileira : undefined} />
-                : jogosNaColecaoEditorial(secao.colecao).length ? <ListaDoCatalogo jogos={jogosNaColecaoEditorial(secao.colecao)}
-                  colecao={secao.colecao} qualidadeDasCapas={qualidadeDasCapas} />
-                  : <p className="aviso-da-colecao-catalogo">Nenhum jogo nesta coleção por enquanto.</p>}
+              {jogosDaSecao.length || fichas.length ? <ListaDoCatalogo jogos={jogosDaSecao} oficiais={fichas} colecao={secao.colecao}
+                qualidadeDasCapas={qualidadeDasCapas} fileira={mostrarDescoberta && secao.colecao === 'descobrir' ? fileira : undefined} />
+                : <p className="aviso-da-colecao-catalogo">Nenhum jogo nesta coleção por enquanto.</p>}
             </section>
-          ))}
+            );
+          })}
           {mostrarDescoberta && (
             <section className="recomp-no-catalogo" aria-labelledby="titulo-jogos-recomp">
               <Icone nome="catalogo" />
@@ -236,7 +257,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
               }}>Limpar filtros</button>
             )}
           </header>
-          {jogos.length > 0 && <ListaDoCatalogo jogos={jogos} colecao={colecao} referencia={resultados} qualidadeDasCapas={qualidadeDasCapas} />}
+          <ListaDoCatalogo jogos={jogos} oficiais={oficiais} colecao={colecao} referencia={resultados} qualidadeDasCapas={qualidadeDasCapas} />
           {conectado && temMais && erro == null && (
             <button className="botao botao-secundario carregar-mais-catalogo" type="button"
               aria-disabled={carregando} onClick={() => { if (!carregando) verMais(); }}>Carregar mais jogos</button>

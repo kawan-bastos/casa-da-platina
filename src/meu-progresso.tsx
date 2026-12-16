@@ -1,8 +1,9 @@
 import { capaDoCuphead, guiaPublicadoDoCuphead } from './guia-do-cuphead';
 import { useMemo, useRef, useState, type Ref } from 'react';
 import { caminhoDasConquistasSteam } from './conquistas-steam';
+import { usarCatalogoDeGuiasOnline } from './catalogo-dos-guias-online';
 import { jogosLocaisReais, resumirGuiasPorJogo, type EstadoCatalogo } from './dados-do-inicio';
-import { caminhoDaFicha } from './destinos-do-inicio';
+import { caminhoDaFicha, caminhoDaFichaOficial } from './destinos-do-inicio';
 import { capaDoSilentHill, guiaPublicadoDoSilentHill } from './guia-do-silent-hill';
 import { guiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
@@ -11,7 +12,7 @@ import { CapaDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
 import type { Guia, Pacote } from './pacotes';
 import { atualizarProgresso, type AlteracaoProgresso } from './progresso';
-import { SituacaoDaPlatinaSteam, usePlatinasSteam } from './rastreamento-steam';
+import { SituacaoDaPlatinaSteam, usePlatinasDosGuiasOficiais, usePlatinasSteam } from './rastreamento-steam';
 import { PainelDeRetomada } from './retomada-da-platina';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
 import './meu-progresso.css';
@@ -40,6 +41,8 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
   const guias = useMemo(() => fichas.filter((pacote): pacote is PacoteComGuia => Boolean(pacote.guia)), [fichas]);
   const { estado, recarregar, registrarAlteracaoConfirmada } = useProgressoDosGuias(guias);
   const platinasSteam = usePlatinasSteam();
+  const platinasOficiais = usePlatinasDosGuiasOficiais();
+  const catalogoOficial = usarCatalogoDeGuiasOnline();
   const [filtro, definirFiltro] = useState<Filtro>('em-andamento');
   const [guiaEmEdicao, definirGuiaEmEdicao] = useState<string>();
   const [platinaSelecionada, definirPlatinaSelecionada] = useState<string>();
@@ -56,7 +59,9 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
   const itensDaEtapa = destaque?.pacote.guia.listas
     .filter(({ identificador }) => etapa?.listas.includes(identificador)).flatMap(({ itens }) => itens) ?? [];
   const conquistaDosGuias = resumos.reduce((total, resumo) => total + resumo.conquistasMarcadas, 0);
-  const totalEmAndamento = emAndamento.length;
+  const totalEmAndamento = emAndamento.length + platinasOficiais.size;
+  const oficiaisVisiveis = filtro === 'em-andamento'
+    ? catalogoOficial.filter(({ id, ficha }) => ficha?.formato === 1 && platinasOficiais.has(id)) : [];
   const lista = filtro === 'concluido' ? concluidos : emAndamento.filter((resumo) => resumo !== retomada || resumo.steam?.ativa);
   const carregando = !estado || catalogo.estado === 'carregando';
   const dadosDoResumo = !carregando && estado?.tipo === 'pronto';
@@ -113,7 +118,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                     <button key={valor} type="button" aria-pressed={filtro === valor} onClick={() => definirFiltro(valor)}>{rotulo}</button>
                   ))}
                 </div>
-                {lista.length ? (
+                {lista.length || oficiaisVisiveis.length ? (
                   <ul className="lista-meus-roteiros">
                     {lista.map(({ pacote, etapa: etapaSalva, objetivos, situacao, steam }) => {
                       const capa = classeDaCapa(pacote.jogo.identificador);
@@ -140,6 +145,13 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                         </li>
                       );
                     })}
+                    {oficiaisVisiveis.map((entrada) => <li key={`oficial-${entrada.id}`}>
+                      <a href={caminhoDaFichaOficial(entrada.id, { secao: 'roteiro' }, 'progresso')}>
+                        {entrada.ficha?.imagem && <CapaDoJogoOnline classe="imagem-meus-roteiros" incluida={entrada.ficha.imagem} />}
+                        <div><h3>{entrada.titulo}</h3><p>{entrada.plataformas.join(' · ')}</p></div>
+                        <Icone nome="avancar" />
+                      </a>
+                    </li>)}
                   </ul>
                 ) : <p className="vazio-meus-roteiros" role="status">{filtro === 'concluido' ? 'Nenhuma Platina concluída.'
                   : retomada ? 'Nenhuma outra Platina em andamento.' : 'Nenhuma Platina em andamento.'}</p>}

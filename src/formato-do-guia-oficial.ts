@@ -1,0 +1,110 @@
+import { ehIdentificador, ehObjeto } from './catalogo-dos-guias-online';
+import { ehMidiaDeGuiaOficial } from './midias-dos-guias-oficiais';
+import { ehTexto, ehVideoDoGuia, preservaIds, temTextos } from './validacao-do-guia-online';
+
+export type PlataformaDaFicha = 'steam' | 'xbox' | 'playstation';
+type Referencia = { titulo: string; endereco: string };
+type Foto = { imagem: string; descricao: string };
+type Video = { video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string };
+export type EdicaoDaFicha = { id: string; plataforma: PlataformaDaFicha; rotulo: string; platina?: string };
+type Passo = { titulo: string; onde: string; instrucoes: string[]; conferir: string; aviso?: string; foto?: Foto; video?: Video };
+export type CapituloDaFicha = { id: string; titulo: string; local: string; aviso?: string; expansao?: string; passos: Passo[]; listas?: string[] };
+export type ConquistaDaFicha = {
+  id: string; titulo: string; descricao: string; capitulo: string; expansao?: string;
+  edicoes?: string[]; listas?: string[]; oculta?: boolean; icone?: string;
+};
+type ListaDaFicha = { id: string; titulo: string; colecionaveis?: boolean; edicoes?: string[]; itens: { id: string; texto: string }[] };
+export type DadosDaFichaOficial = {
+  descricao: string;
+  arte?: string;
+  capa?: string;
+  capturas?: Foto[];
+  informacoes?: { titulo: string; texto: string }[];
+  sobrePlatina?: string[];
+  atualizacoes?: (Referencia & { data: string; resumo?: string })[];
+  fontes?: Referencia[];
+  edicoes: EdicaoDaFicha[];
+  preparacao: { aviso: string; blocos: { titulo: string; paragrafos: string[] }[] };
+  expansoes: { id: string; titulo: string }[];
+  capitulos: CapituloDaFicha[];
+  conquistas: ConquistaDaFicha[];
+  listas: ListaDaFicha[];
+};
+
+type Objeto = Record<string, unknown>;
+const listaDe = (valor: unknown, validar: (item: Objeto) => boolean): valor is Objeto[] =>
+  Array.isArray(valor) && valor.every((item) => ehObjeto(item) && validar(item));
+const opcional = (valor: unknown, validar: (item: unknown) => boolean) => valor === undefined || validar(valor);
+const imagem = (valor: Objeto) => ehMidiaDeGuiaOficial(valor.imagem) && ehTexto(valor.descricao);
+const tituloEId = (valor: Objeto) => ehIdentificador(valor.id) && ehTexto(valor.titulo);
+
+function referencia(valor: Objeto) {
+  if (!ehTexto(valor.titulo) || !ehTexto(valor.endereco)) return false;
+  try {
+    const url = new URL(valor.endereco);
+    const dominio = url.hostname.includes('.') && !/^[\d.]+$/.test(url.hostname);
+    return url.protocol === 'https:' && dominio && !url.username && !url.password && !url.port;
+  } catch { return false; }
+}
+
+function edicaoValida(valor: Objeto) {
+  return ehIdentificador(valor.id) && ehTexto(valor.rotulo)
+    && (valor.plataforma === 'steam' || valor.plataforma === 'xbox' || valor.plataforma === 'playstation')
+    && opcional(valor.platina, ehIdentificador);
+}
+
+function passoValido(valor: Objeto) {
+  return [valor.titulo, valor.onde, valor.conferir].every(ehTexto) && temTextos(valor.instrucoes)
+    && opcional(valor.aviso, ehTexto) && opcional(valor.foto, (foto) => ehObjeto(foto) && imagem(foto))
+    && opcional(valor.video, (video) => ehObjeto(video) && ehVideoDoGuia(video) && opcional(video.resumo, ehTexto));
+}
+
+function idsValidos(ids: unknown, permitidos: ReadonlySet<unknown>) {
+  return ids === undefined || (Array.isArray(ids) && ids.every((id) => permitidos.has(id)) && new Set(ids).size === ids.length);
+}
+
+export function lerFichaOficial(valor: Objeto, anterior?: DadosDaFichaOficial): DadosDaFichaOficial | undefined {
+  const { ficha } = valor;
+  if (!ehObjeto(ficha) || !ehTexto(ficha.descricao) || ![ficha.arte, ficha.capa].every((url) => opcional(url, ehMidiaDeGuiaOficial))
+    || !opcional(ficha.capturas, (itens) => listaDe(itens, imagem))
+    || !opcional(ficha.informacoes, (itens) => listaDe(itens, ({ titulo, texto }) => ehTexto(titulo) && ehTexto(texto)))
+    || !opcional(ficha.sobrePlatina, temTextos) || !opcional(ficha.fontes, (itens) => listaDe(itens, referencia))
+    || !opcional(ficha.atualizacoes, (itens) => listaDe(itens, (nota) => referencia(nota) && typeof nota.data === 'string'
+      && /^\d{4}-\d{2}-\d{2}$/.test(nota.data) && Number.isFinite(Date.parse(nota.data)) && opcional(nota.resumo, ehTexto)))) return;
+  const { preparacao, capitulos, conquistas, expansoes, listas, edicoes } = ficha;
+  if (!ehObjeto(preparacao) || !ehTexto(preparacao.aviso)
+    || !listaDe(preparacao.blocos, ({ titulo, paragrafos }) => ehTexto(titulo) && temTextos(paragrafos))
+    || !listaDe(edicoes, edicaoValida) || !edicoes.length || !listaDe(expansoes, tituloEId)) return;
+  const idsDeEdicao = new Set(edicoes.map(({ id }) => id));
+  const idsDeExpansao = new Set(expansoes.map(({ id }) => id));
+  if (!listaDe(listas, (lista) => tituloEId(lista) && idsValidos(lista.edicoes, idsDeEdicao)
+    && opcional(lista.colecionaveis, (colecionaveis) => typeof colecionaveis === 'boolean')
+    && listaDe(lista.itens, ({ id, texto }) => ehIdentificador(id) && ehTexto(texto)) && lista.itens.length > 0)) return;
+  const idsDeLista = new Set(listas.map(({ id }) => id));
+  if (!listaDe(capitulos, (capitulo) => tituloEId(capitulo) && ehTexto(capitulo.local)
+    && opcional(capitulo.aviso, ehTexto) && opcional(capitulo.expansao, (id) => idsDeExpansao.has(id))
+    && listaDe(capitulo.passos, passoValido) && capitulo.passos.length > 0
+    && idsValidos(capitulo.listas, idsDeLista)) || !capitulos.length) return;
+  const idsDeCapitulo = new Set(capitulos.map(({ id }) => id));
+  if (!listaDe(conquistas, (meta) => tituloEId(meta) && ehTexto(meta.descricao) && idsDeCapitulo.has(meta.capitulo)
+    && opcional(meta.expansao, (id) => idsDeExpansao.has(id)) && idsValidos(meta.edicoes, idsDeEdicao)
+    && idsValidos(meta.listas, idsDeLista) && opcional(meta.oculta, (oculta) => typeof oculta === 'boolean')
+    && opcional(meta.icone, ehMidiaDeGuiaOficial))) return;
+
+  const dados = ficha as DadosDaFichaOficial;
+  const id = (item: { id: string }) => item.id;
+  if (idsDeEdicao.size !== edicoes.length || !preservaIds(dados.edicoes, anterior?.edicoes ?? [], (edicao) => `${edicao.id}:${edicao.plataforma}`)
+    || !preservaIds(dados.expansoes, anterior?.expansoes ?? [], id)
+    || !preservaIds(dados.expansoes, [], ({ titulo }) => titulo)
+    || !preservaIds(dados.capitulos, anterior?.capitulos ?? [], id)
+    || !preservaIds(dados.conquistas, anterior?.conquistas ?? [], id)
+    || !preservaIds(dados.listas, anterior?.listas ?? [], id)
+    || !preservaIds(dados.listas.flatMap((lista) => lista.itens), [], id)
+    || !dados.edicoes.every((edicao) => !edicao.platina || dados.conquistas.some((meta) =>
+      meta.id === edicao.platina && !meta.expansao && (!meta.edicoes || meta.edicoes.includes(edicao.id))))) return;
+  if (anterior) {
+    const listasNovas = new Map(dados.listas.map((lista) => [lista.id, lista.itens]));
+    if (!anterior.listas.every((lista) => preservaIds(listasNovas.get(lista.id) ?? [], lista.itens, id))) return;
+  }
+  return dados;
+}

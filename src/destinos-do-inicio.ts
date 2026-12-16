@@ -57,7 +57,7 @@ export type DestinoDoJogo =
   | { secao: 'mapa'; marcador?: string }
   | { secao: 'checklists' }
   | { secao: 'roteiro'; etapa?: string }
-  | { secao: 'guia'; parte?: ParteDoGuia; alvo?: string }
+  | { secao: 'guia'; parte?: ParteDoGuia; alvo?: string; expansao?: string }
   | { secao: 'conquistas'; conquista?: string };
 
 export function caminhoDoCatalogoFiltrado(conteudo: FiltroDeAtalho) {
@@ -83,6 +83,18 @@ export function caminhoDoJogo(jogo: string, destino?: DestinoDoJogo, origem?: Or
   return caminhoComDestino(`${caminhoDosJogos}${jogo}`, destino, origem);
 }
 
+const prefixoDaFichaOficial = `${caminhoDosJogos}guia/`;
+
+export function caminhoDaFichaOficial(id: string, destino?: DestinoDoJogo, origem: OrigemDaFicha = 'guias') {
+  return caminhoComDestino(prefixoDaFichaOficial + id, destino, origem);
+}
+
+export function idDaFichaOficial(caminho: string) {
+  const [pagina] = caminho.split('?');
+  const id = pagina.startsWith(prefixoDaFichaOficial) ? pagina.slice(prefixoDaFichaOficial.length) : '';
+  return id.length <= 100 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) ? id : undefined;
+}
+
 export function caminhoDaFicha(jogo: Pacote['jogo'], destino?: DestinoDoJogo, origem?: OrigemDaFicha) {
   if (jogo === jogoDoCuphead) return caminhoComDestino(caminhoDoCuphead, destino, origem);
   if (jogo === jogoDoSilentHill) return caminhoComDestino(caminhoDoSilentHill, destino, origem);
@@ -100,6 +112,7 @@ function caminhoComDestino(pagina: string, destino?: DestinoDoJogo, origem?: Ori
   if (destino) consulta.set('abrir', destino.secao);
   if (destino?.secao === 'guia' && destino.parte) consulta.set('parte', destino.parte);
   if (destino?.secao === 'guia' && destino.alvo) consulta.set('alvo', destino.alvo);
+  if (destino?.secao === 'guia' && destino.expansao) consulta.set('expansao', destino.expansao);
   if (destino?.secao === 'roteiro' && destino.etapa) consulta.set('etapa', destino.etapa);
   if (destino?.secao === 'conquistas' && destino.conquista) consulta.set('conquista', destino.conquista);
   if (destino?.secao === 'mapa' && destino.marcador) consulta.set('marcador', destino.marcador);
@@ -112,13 +125,16 @@ export function destinoDoJogo(caminho: string): DestinoDoJogo | undefined {
   const [pagina, parametros] = caminho.split('?');
   const consulta = new URLSearchParams(parametros);
   const secao = consulta.get('abrir');
-  if (secao === 'guia' && (pagina === caminhoDoPiloto || pagina === caminhoDoSilentHill || pagina === caminhoDoCuphead)) {
+  const fichaOficial = idDaFichaOficial(pagina);
+  if (secao === 'guia' && (fichaOficial || pagina === caminhoDoPiloto || pagina === caminhoDoSilentHill || pagina === caminhoDoCuphead)) {
     const alvo = consulta.get('alvo');
+    const expansao = fichaOficial && consulta.get('expansao');
     return { secao, parte: partesDoGuia.find(({ identificador }) => identificador === consulta.get('parte'))?.identificador,
+      ...(expansao && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(expansao) ? { expansao } : {}),
       alvo: alvo && /^guia-(?:etapa|lista|conquista|item)-[a-z0-9-]+$/.test(alvo) ? alvo : undefined };
   }
   if (secao === 'roteiro') {
-    const etapa = (pagina === caminhoDoSilentHill || pagina === caminhoDoCuphead) ? consulta.get('etapa') : null;
+    const etapa = (fichaOficial || pagina === caminhoDoSilentHill || pagina === caminhoDoCuphead) ? consulta.get('etapa') : null;
     return { secao, etapa: etapa && /^[a-z0-9-]+$/.test(etapa) ? etapa : undefined };
   }
   if (secao === 'mapa') {

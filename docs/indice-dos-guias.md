@@ -1,5 +1,7 @@
 # Índice dos guias
 
+**Ficha genérica para guias oficiais.** Novos jogos podem usar a entrada de catálogo com `ficha.formato: 1` e um pacote com a ficha, as edições e o roteiro. Os dois pilotos continuam aceitando os pacotes e links que já foram publicados. A publicação de um jogo novo e a conferência no aplicativo estão pendentes. [Formato e exemplo de publicação](publicar-guias-no-github-pages.md#adicionar-um-jogo-pela-ficha-genérica)
+
 Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda precisam de validação. Para criar ou revisar um guia, consulte o [padrão editorial](padrao-dos-guias.md).
 
 A candidata local `v0.12.0` foi compilada em 15 de dezembro de 2026 e inclui o estado atual dos três guias. A compilação TypeScript, o frontend e o instalador passaram; não foram executados testes nem aberta a janela. Isso não conclui a conferência visual ou a validação em gameplay. Os registros datados abaixo descrevem as verificações disponíveis em cada etapa. [Build da candidata](verificacoes-de-versao.md#candidata-v0120-beta-para-windows) · [Notas da beta](notas-beta-v0.12.0.md).

@@ -75,9 +75,11 @@ type Propriedades = {
   origem?: OrigemDaFicha;
 };
 
-export function IconeDaConquista({ arquivo, idAplicativo }: { arquivo: string | null; idAplicativo: number }) {
+export function IconeDaConquista({ arquivo, idAplicativo = 0, publica = false }: {
+  arquivo: string | null; idAplicativo?: number; publica?: boolean;
+}) {
   const [falhou, definirFalha] = useState(false);
-  const url = urlDoIconeDaConquista(arquivo, idAplicativo);
+  const url = publica ? arquivo : urlDoIconeDaConquista(arquivo, idAplicativo);
   useEffect(() => definirFalha(false), [url]);
   return (
     <span className="icone-ficha-atalho icone-conquista-steam">

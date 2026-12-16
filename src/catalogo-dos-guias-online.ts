@@ -1,6 +1,7 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { useEffect, useState } from 'react';
 import type { Estimativa } from './comparacoes-de-platina';
+import { ehMidiaDeGuiaOficial } from './midias-dos-guias-oficiais';
 
 export type EntradaDeGuiaOnline = {
   id: string;
@@ -9,8 +10,13 @@ export type EntradaDeGuiaOnline = {
   plataformas: string[];
   estimativas: { dificuldade: Estimativa; tempo: Estimativa };
   semPerdiveis: boolean;
+  ficha?: {
+    formato: 1; imagem?: string; resumo: string; colecao?: (typeof colecoesOficiais)[number];
+    destaque?: true; idIgdb?: number; plataformasIgdb?: number[];
+  };
 };
 
+const colecoesOficiais = ['remakes', 'novos', 'atualizados', 'descobrir'] as const;
 const chaveDoCatalogo = 'casa-da-platina:catalogo-dos-guias:1';
 let consulta: Promise<EntradaDeGuiaOnline[]> | undefined;
 
@@ -44,6 +50,20 @@ function ehEstimativa(valor: unknown, maximo: number): valor is Estimativa {
     && (valor.maximo === undefined || (typeof valor.maximo === 'number' && valor.maximo >= valor.minimo && valor.maximo <= maximo));
 }
 
+function lerResumoDaFicha(valor: unknown): EntradaDeGuiaOnline['ficha'] {
+  if (!ehObjeto(valor) || valor.formato !== 1 || typeof valor.resumo !== 'string' || !valor.resumo.trim()) return;
+  return {
+    formato: 1, resumo: valor.resumo, imagem: ehMidiaDeGuiaOficial(valor.imagem) ? valor.imagem : undefined,
+    colecao: colecoesOficiais.find((colecao) => colecao === valor.colecao), destaque: valor.destaque === true ? true : undefined,
+    idIgdb: ehIdIgdb(valor.idIgdb) ? valor.idIgdb : undefined,
+    plataformasIgdb: Array.isArray(valor.plataformasIgdb) ? valor.plataformasIgdb.filter(ehIdIgdb) : undefined,
+  };
+}
+
+function ehIdIgdb(valor: unknown): valor is number {
+  return typeof valor === 'number' && Number.isSafeInteger(valor) && valor > 0;
+}
+
 function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {
   if (!ehObjeto(valor) || valor.versao_esquema !== 1 || !Array.isArray(valor.guias)) return [];
   const entradas = new Map<string, EntradaDeGuiaOnline>();
@@ -57,6 +77,7 @@ function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {
       id: item.id, versao: item.versao, titulo: item.titulo, plataformas: item.plataformas,
       estimativas: { dificuldade: item.estimativas.dificuldade, tempo: item.estimativas.tempo },
       semPerdiveis: item.semPerdiveis,
+      ficha: lerResumoDaFicha(item.ficha),
     });
   }
   return [...entradas.values()];
@@ -76,15 +97,23 @@ function consultarCatalogo() {
   return consulta;
 }
 
-export function usarCatalogoDeGuiasOnline() {
+export function usarEstadoDoCatalogoDeGuias() {
   const [catalogo, definirCatalogo] = useState(() => lerCatalogo(lerCache(chaveDoCatalogo)));
+  const [estado, definirEstado] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
+  const [tentativa, definirTentativa] = useState(0);
   useEffect(() => {
-    if (!isTauri()) return;
+    if (!isTauri()) {
+      definirEstado('erro');
+      return;
+    }
     let vigente = true;
     function atualizar() {
       void consultarCatalogo().then((guias) => {
-        if (vigente) definirCatalogo(guias);
-      }).catch(() => undefined);
+        if (vigente) {
+          definirCatalogo(guias);
+          definirEstado('pronto');
+        }
+      }).catch(() => { if (vigente) definirEstado('erro'); });
     }
     atualizar();
     window.addEventListener('online', atualizar);
@@ -92,8 +121,16 @@ export function usarCatalogoDeGuiasOnline() {
       vigente = false;
       window.removeEventListener('online', atualizar);
     };
-  }, []);
-  return catalogo;
+  }, [tentativa]);
+  function recarregar() {
+    definirEstado('carregando');
+    definirTentativa((valor) => valor + 1);
+  }
+  return { catalogo, estado, recarregar };
+}
+
+export function usarCatalogoDeGuiasOnline() {
+  return usarEstadoDoCatalogoDeGuias().catalogo;
 }
 
 export function encontrarEntradaDeGuiaOnline(catalogo: EntradaDeGuiaOnline[], incluida: EntradaDeGuiaOnline) {

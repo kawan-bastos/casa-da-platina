@@ -4,7 +4,8 @@ use reqwest::{blocking::Client, redirect::Policy};
 use serde_json::Value;
 
 const BASE: &str = "https://kawan-bastos.github.io/casa-da-platina";
-const LIMITE_JSON: u64 = 1024 * 1024;
+const LIMITE_CATALOGO: u64 = 4 * 1024 * 1024;
+const LIMITE_GUIA: u64 = 1024 * 1024;
 const INDISPONIVEL: &str = "O conteúdo oficial está indisponível.";
 const INVALIDO: &str = "O conteúdo oficial é inválido.";
 
@@ -29,7 +30,7 @@ fn versao_valida(versao: &str) -> bool {
         })
 }
 
-async fn baixar(rota: String) -> Result<Value, &'static str> {
+async fn baixar(rota: String, limite: u64) -> Result<Value, &'static str> {
     tauri::async_runtime::spawn_blocking(move || {
         let resposta = Client::builder()
             .connect_timeout(Duration::from_secs(3))
@@ -45,10 +46,10 @@ async fn baixar(rota: String) -> Result<Value, &'static str> {
         }
         let mut dados = Vec::new();
         resposta
-            .take(LIMITE_JSON + 1)
+            .take(limite + 1)
             .read_to_end(&mut dados)
             .map_err(|_| INDISPONIVEL)?;
-        if dados.len() as u64 > LIMITE_JSON {
+        if dados.len() as u64 > limite {
             return Err(INVALIDO);
         }
         serde_json::from_slice(&dados).map_err(|_| INVALIDO)
@@ -59,7 +60,7 @@ async fn baixar(rota: String) -> Result<Value, &'static str> {
 
 #[tauri::command]
 pub(crate) async fn baixar_catalogo_dos_guias() -> Result<Value, &'static str> {
-    baixar("catalogo.json".into()).await
+    baixar("catalogo.json".into(), LIMITE_CATALOGO).await
 }
 
 #[tauri::command]
@@ -67,5 +68,5 @@ pub(crate) async fn baixar_guia_oficial(id: String, versao: String) -> Result<Va
     if !identificador_valido(&id) || !versao_valida(&versao) {
         return Err(INVALIDO);
     }
-    baixar(format!("guias/{id}/{versao}.json")).await
+    baixar(format!("guias/{id}/{versao}.json"), LIMITE_GUIA).await
 }
