@@ -1,6 +1,6 @@
 # Atualizações do aplicativo no Windows
 
-A v0.12.0 Beta é a primeira versão prevista para o canal público do atualizador. Ela será uma release normal do GitHub, com “Beta” no título. O aplicativo consulta `https://github.com/kawan-bastos/casa-da-platina/releases/latest/download/latest.json` ao abrir e quando a pessoa escolhe **Configurações → Atualizações → Verificar atualizações**. Quando encontra uma versão superior, registra um aviso no sino e aguarda a confirmação em **Baixar e instalar**. [Atualizador do Tauri](https://v2.tauri.app/plugin/updater/) · [Última release no GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)
+A v0.13.0 é a primeira versão prevista para o canal público do atualizador e será uma release normal do GitHub. O aplicativo consulta `https://github.com/kawan-bastos/casa-da-platina/releases/latest/download/latest.json` ao abrir e quando a pessoa escolhe **Configurações → Atualizações → Verificar atualizações**. Quando encontra uma versão superior, registra um aviso no sino e aguarda a confirmação em **Baixar e instalar**. [Atualizador do Tauri](https://v2.tauri.app/plugin/updater/) · [Última release no GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)
 
 Quem instalou a v0.11.0 ou o setup local anterior da v0.12.0 precisa instalar uma vez o novo setup da release. O canal vem embutido nessa compilação, que usa o mesmo identificador `com.casadaplatina.app` e o NSIS por usuário. Em uma atualização sobre a instalação atual, o assistente usa a mesma pasta do aplicativo e o perfil continua com seus dados locais.
 
@@ -22,7 +22,7 @@ O arquivo `.sig` contém a assinatura que o atualizador verifica usando a chave 
 
 ## Preparar os arquivos da release
 
-Mantenha a mesma versão `X.Y.Z` em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A primeira release do canal usa `0.12.0`, com a tag `v0.12.0`. O manifesto recebe a versão do build.
+Quando a v0.13.0 estiver pronta para empacotar, alinhe a versão em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A primeira release do canal usa `0.13.0`, com a tag `v0.13.0`. O manifesto recebe a versão do build.
 
 No Windows local, prepare as [dependências de desenvolvimento](desenvolvimento.md#pré-requisitos) e execute o bloco abaixo em uma sessão do PowerShell 7. Feche a sessão que recebeu a senha ao final.
 
@@ -42,20 +42,20 @@ O [script de empacotamento](../scripts/preparar-release-windows.mjs) aplica a ch
 
 Na subpasta `artefatos`, reúna os três arquivos da mesma execução.
 
-| Arquivo da v0.12.0 | Uso |
+| Arquivo da v0.13.0 | Uso |
 | --- | --- |
-| `Casa-da-Platina_0.12.0_x64-setup.exe` | Instalação inicial, atualização manual e download pelo aplicativo. |
-| `Casa-da-Platina_0.12.0_x64-setup.exe.sig` | Assinatura do instalador gerada pelo Tauri. |
+| `Casa-da-Platina_0.13.0_x64-setup.exe` | Instalação inicial, atualização manual e download pelo aplicativo. |
+| `Casa-da-Platina_0.13.0_x64-setup.exe.sig` | Assinatura do instalador gerada pelo Tauri. |
 | `latest.json` | Versão, URL HTTPS do instalador daquela tag e conteúdo da assinatura para `windows-x86_64`. |
 
 ## Publicar quando autorizado
 
-1. Prepare uma release em rascunho para a tag exata do build, `v0.12.0` na primeira vez. Anexe os três arquivos gerados, com os nomes originais. O manifesto aponta para `releases/download/v0.12.0/Casa-da-Platina_0.12.0_x64-setup.exe`.
-2. Publique como release normal e marque-a como a mais recente. A opção **Pre-release** fica desmarcada para que `releases/latest` passe a servir o manifesto dessa versão. O título pode continuar **Casa da Platina v0.12.0 Beta**. [Como o GitHub escolhe a última release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
+1. Prepare uma release em rascunho para a tag exata do build, `v0.13.0` na primeira vez. Anexe os três arquivos gerados, com os nomes originais. O manifesto aponta para `releases/download/v0.13.0/Casa-da-Platina_0.13.0_x64-setup.exe`.
+2. Publique como release normal e marque-a como a mais recente. A opção **Pre-release** fica desmarcada para que `releases/latest` passe a servir o manifesto dessa versão. [Como o GitHub escolhe a última release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
 3. Confira o download público de `latest.json` e do instalador. Na primeira instalação com o canal, **Verificar atualizações** deve responder **Você está em dia**. Na próxima release assinada, confira em um perfil Windows de ensaio a detecção da versão mais nova, o download, a reabertura e a preservação do progresso e das preferências.
 
 Em cada versão posterior, gere um novo conjunto de arquivos, preserve a chave de produção e associe o manifesto à tag correspondente. Se o canal falhar, confira primeiro qual release está marcada como a mais recente e se a versão, a URL do instalador e a assinatura em `latest.json` correspondem aos arquivos daquela release.
 
-## Estado da v0.12.0
+## Estado da preparação
 
-O fluxo e a documentação foram preparados em 16 de dezembro de 2026. Nesta etapa ficaram pendentes a configuração do par de produção, a compilação assinada, a geração dos artefatos, os testes e a publicação. O setup local de 15 de dezembro foi gerado antes dessa configuração. [Registro da candidata](verificacoes-de-versao.md#candidata-v0120-beta-para-windows)
+O fluxo e a documentação foram preparados em 16 de dezembro de 2026, enquanto o projeto ainda declarava a versão `0.12.0`. A estreia do canal foi reservada para a v0.13.0, depois das demais mudanças da versão. Ainda ficam pendentes a configuração do par de produção, a compilação assinada, a geração dos artefatos, os testes e a publicação. [Registro da candidata v0.12.0](verificacoes-de-versao.md#candidata-v0120-beta-para-windows)

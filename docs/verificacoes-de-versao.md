@@ -2,7 +2,7 @@
 
 ## Preparação do canal público de atualização · 16 de dezembro de 2026
 
-O empacotamento da v0.12.0 Beta foi preparado para gerar o instalador NSIS com o canal configurado, a assinatura e o `latest.json`. A versão está prevista como release normal do GitHub. O workflow manual prepara os arquivos para publicação posterior. Nesta etapa não houve compilação, testes, assinatura de artefatos ou publicação. A configuração do par de produção e a execução do fluxo seguem pendentes. [Canal de atualizações do aplicativo](atualizacoes-do-aplicativo.md)
+O empacotamento foi preparado para gerar o instalador NSIS com o canal configurado, a assinatura e o `latest.json`. A estreia do canal foi reservada para a v0.13.0, prevista como release normal do GitHub após as demais mudanças da versão. O workflow manual prepara os arquivos para publicação posterior. Nesta etapa não houve compilação, testes, assinatura de artefatos ou publicação. A configuração do par de produção e a execução do fluxo seguem pendentes. [Canal de atualizações do aplicativo](atualizacoes-do-aplicativo.md)
 
 ## Notificações de atualização de guia e mapa
 
@@ -638,7 +638,7 @@ A v0.9.0 acrescenta **Configurações → Atualizações**. A busca começa em s
 
 ### Preparar a distribuição Windows
 
-O procedimento atual para a v0.12.0 Beta está em [Atualizações do aplicativo no Windows](atualizacoes-do-aplicativo.md). O empacotamento de produção gera a assinatura e o manifesto a partir do mesmo instalador NSIS. Os passos a seguir descrevem o ensaio local anterior com a v0.9.0 e chaves próprias de teste.
+O procedimento atual para a v0.13.0 está em [Atualizações do aplicativo no Windows](atualizacoes-do-aplicativo.md). O empacotamento de produção gera a assinatura e o manifesto a partir do mesmo instalador NSIS. Os passos a seguir descrevem o ensaio local anterior com a v0.9.0 e chaves próprias de teste.
 
 ### Repetir os dois caminhos no Windows
 
