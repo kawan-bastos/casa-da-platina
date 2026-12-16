@@ -1,0 +1,61 @@
+# Atualizações do aplicativo no Windows
+
+A v0.12.0 Beta é a primeira versão prevista para o canal público do atualizador. Ela será uma release normal do GitHub, com “Beta” no título. O aplicativo consulta `https://github.com/kawan-bastos/casa-da-platina/releases/latest/download/latest.json` ao abrir e quando a pessoa escolhe **Configurações → Atualizações → Verificar atualizações**. Quando encontra uma versão superior, registra um aviso no sino e aguarda a confirmação em **Baixar e instalar**. [Atualizador do Tauri](https://v2.tauri.app/plugin/updater/) · [Última release no GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)
+
+Quem instalou a v0.11.0 ou o setup local anterior da v0.12.0 precisa instalar uma vez o novo setup da release. O canal vem embutido nessa compilação, que usa o mesmo identificador `com.casadaplatina.app` e o NSIS por usuário. Em uma atualização sobre a instalação atual, o assistente usa a mesma pasta do aplicativo e o perfil continua com seus dados locais.
+
+## Configurar a assinatura de produção
+
+Use o mesmo par de assinatura do Tauri em todas as versões deste canal. Na primeira publicação, se o projeto ainda precisar de um par, crie-o no Windows em um local protegido fora do repositório. O comando pede uma senha e grava o arquivo privado e seu correspondente `.pub`. Guarde uma cópia protegida da chave privada e da senha.
+
+```powershell
+pnpm.cmd tauri signer generate -w 'CAMINHO_PROTEGIDO\casa-da-platina.key'
+```
+
+| Entrada | Conteúdo | Onde configurar no GitHub Actions |
+| --- | --- | --- |
+| `TAURI_SIGNING_PUBLIC_KEY` | Texto completo do arquivo `.pub`. O script inclui esse valor no aplicativo. | Variável do repositório |
+| `TAURI_SIGNING_PRIVATE_KEY` | Chave privada. No Windows local, pode ser o caminho absoluto para o arquivo protegido. | Segredo com o conteúdo do arquivo privado |
+| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Senha da chave privada. | Segredo do repositório |
+
+O arquivo `.sig` contém a assinatura que o atualizador verifica usando a chave pública embutida. O Tauri vincula a assinatura ao instalador e à sua versão. Para continuar atendendo instalações existentes, preserve o par de chaves e o endereço do canal. [Assinatura e configuração do Tauri](https://v2.tauri.app/plugin/updater/#signing-updates)
+
+## Preparar os arquivos da release
+
+Mantenha a mesma versão `X.Y.Z` em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A primeira release do canal usa `0.12.0`, com a tag `v0.12.0`. O manifesto recebe a versão do build.
+
+No Windows local, prepare as [dependências de desenvolvimento](desenvolvimento.md#pré-requisitos) e execute o bloco abaixo em uma sessão do PowerShell 7. Feche a sessão que recebeu a senha ao final.
+
+```powershell
+$arquivoDeAssinatura = Read-Host 'Caminho absoluto do arquivo privado do Tauri'
+$env:TAURI_SIGNING_PUBLIC_KEY = (Get-Content -Raw -LiteralPath "$arquivoDeAssinatura.pub").Trim()
+$env:TAURI_SIGNING_PRIVATE_KEY = $arquivoDeAssinatura
+$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = Read-Host 'Senha da chave privada' -MaskInput
+pnpm.cmd preparar-release-windows
+```
+
+No GitHub Actions, quando o workflow estiver na `main` e a assinatura estiver configurada, acione manualmente **Preparar release Windows** nessa branch. O workflow tem acesso de leitura ao repositório. A saída fica em **Artifacts → release-windows-x64** na página da execução. A publicação em GitHub Releases é uma etapa manual.
+
+Para incluir os serviços online no mesmo build, defina as origens HTTPS em `CASA_DA_PLATINA_CATALOGO_URL` e `CASA_DA_PLATINA_STEAM_URL_PROXY` na sessão do PowerShell ou nas variáveis do repositório no Actions. [Empacotar a beta](desenvolvimento.md#empacotar-a-beta-para-publicação)
+
+O [script de empacotamento](../scripts/preparar-release-windows.mjs) aplica a chave pública e o endereço do canal em uma configuração complementar do Tauri, ativa `createUpdaterArtifacts` e empacota para `x86_64-pc-windows-msvc` com `--locked`. A configuração de desenvolvimento continua com o canal indisponível. Cada execução usa uma pasta nova em `.tmp/release-windows/v<versão>-<sufixo>/`. O script confere a versão e o identificador da chave na assinatura gerada antes de montar o manifesto.
+
+Na subpasta `artefatos`, reúna os três arquivos da mesma execução.
+
+| Arquivo da v0.12.0 | Uso |
+| --- | --- |
+| `Casa-da-Platina_0.12.0_x64-setup.exe` | Instalação inicial, atualização manual e download pelo aplicativo. |
+| `Casa-da-Platina_0.12.0_x64-setup.exe.sig` | Assinatura do instalador gerada pelo Tauri. |
+| `latest.json` | Versão, URL HTTPS do instalador daquela tag e conteúdo da assinatura para `windows-x86_64`. |
+
+## Publicar quando autorizado
+
+1. Prepare uma release em rascunho para a tag exata do build, `v0.12.0` na primeira vez. Anexe os três arquivos gerados, com os nomes originais. O manifesto aponta para `releases/download/v0.12.0/Casa-da-Platina_0.12.0_x64-setup.exe`.
+2. Publique como release normal e marque-a como a mais recente. A opção **Pre-release** fica desmarcada para que `releases/latest` passe a servir o manifesto dessa versão. O título pode continuar **Casa da Platina v0.12.0 Beta**. [Como o GitHub escolhe a última release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
+3. Confira o download público de `latest.json` e do instalador. Na primeira instalação com o canal, **Verificar atualizações** deve responder **Você está em dia**. Na próxima release assinada, confira em um perfil Windows de ensaio a detecção da versão mais nova, o download, a reabertura e a preservação do progresso e das preferências.
+
+Em cada versão posterior, gere um novo conjunto de arquivos, preserve a chave de produção e associe o manifesto à tag correspondente. Se o canal falhar, confira primeiro qual release está marcada como a mais recente e se a versão, a URL do instalador e a assinatura em `latest.json` correspondem aos arquivos daquela release.
+
+## Estado da v0.12.0
+
+O fluxo e a documentação foram preparados em 16 de dezembro de 2026. Nesta etapa ficaram pendentes a configuração do par de produção, a compilação assinada, a geração dos artefatos, os testes e a publicação. O setup local de 15 de dezembro foi gerado antes dessa configuração. [Registro da candidata](verificacoes-de-versao.md#candidata-v0120-beta-para-windows)

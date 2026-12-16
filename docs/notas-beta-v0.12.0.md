@@ -26,13 +26,13 @@ O terreno e os ícones são consultados remotamente. As fontes e licenças dos d
 
 ## Instalar ou atualizar
 
-O instalador NSIS para Windows x64 foi gerado localmente em `src-tauri/target/release/bundle/nsis`, com o nome `Casa da Platina_0.12.0_x64-setup.exe`. **A release v0.12.0 ainda não está publicada**; até sua publicação, a release disponível no GitHub permanece a v0.11.0. Quando publicada, uma instalação existente pode ser atualizada pelo assistente para manter progresso e preferências.
+**A release v0.12.0 Beta ainda aguarda publicação.** O setup local de 15 de dezembro foi gerado antes da configuração do canal público. Para a release, o novo empacotamento prepara o instalador NSIS para Windows x64 com o canal embutido, sua assinatura e o `latest.json`. Quem já usa uma versão anterior deve instalar esse novo setup uma vez. A partir dele, as próximas versões poderão chegar por **Configurações → Atualizações**. [Canal de atualização e distribuição](atualizacoes-do-aplicativo.md)
 
 ## Validação e limitações conhecidas
 
 - The Witcher 3 e Cuphead seguem em validação de gameplay pelo autor, estimada em aproximadamente 50% em 15 de dezembro de 2026.
 - A revisão recente da interface compartilhada aguarda conferência no aplicativo; a campanha completa de Silent Hill 2 também está pendente. Consulte o [índice dos guias](indice-dos-guias.md) para o estado por jogo.
-- O catálogo IGDB, os recursos online da Steam e o canal público de atualizações dependem de configuração de produção. Mapas e imagens remotas precisam de conexão.
+- O catálogo IGDB e os recursos online da Steam dependem de configuração de produção. A geração dos arquivos assinados e a validação do canal público de atualizações estão pendentes. Mapas e imagens remotas precisam de conexão.
 - O build do instalador não executou testes nem substitui a conferência visual e em gameplay pendente.
 
 O histórico técnico e os resultados anteriores estão em [Verificações de versão](verificacoes-de-versao.md#candidata-v0120-beta-para-windows).

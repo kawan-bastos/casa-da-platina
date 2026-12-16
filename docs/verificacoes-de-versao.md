@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Preparação do canal público de atualização · 16 de dezembro de 2026
+
+O empacotamento da v0.12.0 Beta foi preparado para gerar o instalador NSIS com o canal configurado, a assinatura e o `latest.json`. A versão está prevista como release normal do GitHub. O workflow manual prepara os arquivos para publicação posterior. Nesta etapa não houve compilação, testes, assinatura de artefatos ou publicação. A configuração do par de produção e a execução do fluxo seguem pendentes. [Canal de atualizações do aplicativo](atualizacoes-do-aplicativo.md)
+
 ## Notificações de atualização de guia e mapa
 
 O autor abriu o debug com o perfil de ensaio `com.casadaplatina.ensaio-pomar` antes de publicar as revisões no GitHub Pages. Depois da publicação, confirmou os dois avisos no sino no mesmo executável.
@@ -634,32 +638,14 @@ A v0.9.0 acrescenta **Configurações → Atualizações**. A busca começa em s
 
 ### Preparar a distribuição Windows
 
-O fluxo mantém o instalador NSIS por usuário e usa o atualizador do Tauri. A compilação local padrão mostra a versão instalada e informa que o serviço está indisponível. Para ativar o canal de produção, prepare uma configuração adicional fora do repositório com o conteúdo abaixo. Substitua `CHAVE_PUBLICA` pelo texto completo do arquivo `.pub`. O endpoint pressupõe um repositório público com uma versão publicada marcada como a mais recente. Em outro serviço, use a URL HTTPS que disponibiliza o mesmo manifesto aos jogadores.
-
-```json
-{
-  "bundle": { "createUpdaterArtifacts": true },
-  "plugins": {
-    "updater": {
-      "pubkey": "CHAVE_PUBLICA",
-      "endpoints": ["https://github.com/kawan-bastos/casa-da-platina/releases/latest/download/latest.json"]
-    }
-  }
-}
-```
-
-1. Gere o par de produção com `pnpm.cmd tauri signer generate -w CAMINHO_PROTEGIDO`. Guarde uma cópia segura da chave privada e da senha. Use a mesma chave para as versões atendidas pelo canal. Mantenha a chave privada e a senha no armazenamento de segredos ou em um arquivo protegido fora do repositório. Injete `TAURI_SIGNING_PRIVATE_KEY` e `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` no processo de compilação e remova-as ao terminar. A variável da chave aceita um caminho para o arquivo protegido. Desative a impressão dos valores no terminal ou no serviço de compilação. Apenas a chave pública entra no aplicativo.
-2. Compile com `pnpm.cmd tauri build --config CAMINHO_DA_CONFIGURACAO -- --locked`. Confira o instalador e o arquivo `.sig` em `src-tauri/target/release/bundle/nsis`. O Tauri 2.13.0 grava a versão na assinatura. O atualizador exige HTTPS, valida o certificado TLS, recusa versões menores e verifica se o instalador e a versão anunciada correspondem à assinatura. Se assinar um instalador à parte, use `tauri signer sign --app-version VERSAO` e assine o arquivo final.
-3. Prepare um `latest.json` por versão. Use `{"version":"0.9.0","platforms":{"windows-x86_64":{"url":"URL_HTTPS_DO_INSTALADOR","signature":"CONTEUDO_DO_ARQUIVO_SIG"}}}` para a primeira. Copie o conteúdo da assinatura como valor de `signature`. No fluxo de distribuição, disponibilize o instalador e a assinatura no endereço daquela versão antes de promovê-la e disponibilizar o manifesto mais recente. A primeira publicação precisa de um manifesto válido para que a própria 0.9.0 possa responder **Você está em dia**.
-
-Não há um fluxo de release versionado no repositório. A preparação reutiliza o comando de compilação e a distribuição do instalador NSIS. A criação da chave de produção, a escolha do serviço HTTPS, o provisionamento do manifesto e a disponibilização pública dos artefatos ficam pendentes. [Configuração e assinatura do atualizador Tauri](https://v2.tauri.app/plugin/updater/)
+O procedimento atual para a v0.12.0 Beta está em [Atualizações do aplicativo no Windows](atualizacoes-do-aplicativo.md). O empacotamento de produção gera a assinatura e o manifesto a partir do mesmo instalador NSIS. Os passos a seguir descrevem o ensaio local anterior com a v0.9.0 e chaves próprias de teste.
 
 ### Repetir os dois caminhos no Windows
 
 Use uma máquina virtual Windows x64 ou uma conta de teste sem dados reais do aplicativo. Faça os dois caminhos no mesmo perfil. Para builds de teste na mesma conta de uso diário, sobrescreva `identifier` e `productName` com os mesmos valores exclusivos em todas as versões e instale em uma pasta própria.
 
 1. Gere o instalador da v0.8.0 em uma cópia do commit `ecf5e39` com `pnpm.cmd tauri build -- --locked`. Instale, acompanhe The Witcher 3, confira uma conquista local, marque um item do checklist, salve a etapa de um roteiro e mude a página de abertura. Se usar um cache Steam fictício, guarde seus arquivos fora da instalação habitual. Feche por **Configurações → Geral → Sair do aplicativo**.
-2. Gere a v0.9.0 com a configuração adicional acima, usando um endpoint HTTPS controlado e uma chave exclusiva de teste. Para HTTPS local, confie no certificado somente na máquina virtual de teste. Execute o instalador da v0.9.0 sobre a mesma instalação. Abra o aplicativo e confira a versão instalada, a platina, o checklist, a etapa salva, a página de abertura e a conta e conquista Steam. Para provar a leitura do histórico persistido, retire temporariamente o cache fictício depois da primeira leitura e confira o desbloqueio com o cache indisponível.
+2. Gere a v0.9.0 com uma configuração adicional passada pelo `--config` do Tauri. Ative `bundle.createUpdaterArtifacts`, preencha `plugins.updater.pubkey` com uma chave exclusiva de teste e aponte `plugins.updater.endpoints` para o manifesto em um servidor HTTPS controlado. Para HTTPS local, confie no certificado somente na máquina virtual de teste. Execute o instalador da v0.9.0 sobre a mesma instalação. Abra o aplicativo e confira a versão instalada, a platina, o checklist, a etapa salva, a página de abertura e a conta e conquista Steam. Para provar a leitura do histórico persistido, retire temporariamente o cache fictício depois da primeira leitura e confira o desbloqueio com o cache indisponível.
 3. Gere outro instalador com a mesma configuração e uma segunda sobrescrita `--config` contendo `{"version":"0.9.1"}`. Preserve a versão do repositório em 0.9.0. Sirva o instalador e o manifesto da 0.9.1 assinada pelo mesmo par de teste. Abra a 0.9.0 e confirme o aviso no sino. Clique em **Agora não**. Confira que a versão instalada continua 0.9.0 e que a mesma atualização pode ser instalada pela tela. O servidor deve registrar apenas consultas ao manifesto até que você autorize o download.
 4. Antes de instalar, faça o endpoint devolver `204` e confirme **Você está em dia**. Em seguida, devolva `503` e confira o erro e **Tentar verificar novamente**. Volte a servir o manifesto, mas altere um byte de uma cópia do instalador servido, mantendo a assinatura original. Clique em **Baixar e instalar**. Confira a rejeição da assinatura e que a 0.9.0 continua aberta. Repita com o arquivo original e o manifesto válido.
 5. Ao usar o instalador assinado correto, confira o andamento, o fechamento e a reabertura pela 0.9.1. Volte à tela de atualizações e confira **Você está em dia** com a nova versão. Repita a conferência dos mesmos dados do passo 2.
