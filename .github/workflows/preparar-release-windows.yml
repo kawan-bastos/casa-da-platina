@@ -1,0 +1,40 @@
+name: Preparar release Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  empacotar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - name: Preparar o alvo Rust para Windows x64
+        run: rustup target add x86_64-pc-windows-msvc
+      - name: Instalar dependências do projeto
+        run: pnpm install --frozen-lockfile
+      - name: Compilar, assinar e gerar o manifesto
+        env:
+          TAURI_SIGNING_PUBLIC_KEY: ${{ vars.TAURI_SIGNING_PUBLIC_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          CASA_DA_PLATINA_CATALOGO_URL: ${{ vars.CASA_DA_PLATINA_CATALOGO_URL }}
+          CASA_DA_PLATINA_STEAM_URL_PROXY: ${{ vars.CASA_DA_PLATINA_STEAM_URL_PROXY }}
+        run: pnpm preparar-release-windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows-x64
+          path: |
+            .tmp/release-windows/*/artefatos/*-setup.exe
+            .tmp/release-windows/*/artefatos/*-setup.exe.sig
+            .tmp/release-windows/*/artefatos/latest.json
+          include-hidden-files: true
+          if-no-files-found: error
