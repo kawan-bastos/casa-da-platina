@@ -1,6 +1,6 @@
 # Catálogo oficial no GitHub Pages
 
-O GitHub Pages publica um catálogo e um pacote JSON por jogo a partir do repositório do aplicativo. Silent Hill 2 Remake e Cuphead usam as fichas dos pilotos. A Short Hike foi o primeiro jogo distribuído pela ficha genérica. O piloto de The Witcher 3 reaproveita a ficha atual e prepara a distribuição de duas partes do guia. O aplicativo monta o guia a partir dos dados e guarda o progresso no armazenamento local.
+O GitHub Pages publica um catálogo e um pacote JSON por jogo a partir do repositório do aplicativo. Silent Hill 2 Remake e Cuphead usam as fichas dos pilotos. A Short Hike foi o primeiro jogo distribuído pela ficha genérica. The Witcher 3 usa sua ficha atual para ler o guia completo. O aplicativo monta o guia a partir dos dados e guarda o progresso no armazenamento local.
 
 ## Primeira publicação
 
@@ -24,11 +24,14 @@ O leitor consulta o catálogo compartilhado, valida e guarda o pacote de cada jo
 
 ## Atualizar o piloto de The Witcher 3
 
-Edite o [pacote do Witcher 3](../conteudo/guia-the-witcher-3.json) e incremente a versão da entrada `the-witcher-3` no [catálogo](../conteudo/catalogo-dos-guias.json) no mesmo commit. O fluxo inclui `versao_esquema: 1` e publica em `guias/the-witcher-3/<versao>.json`. O pacote `1.0.0` cobre os textos de **Antes de começar** e do capítulo **Pomar Branco**. O tutorial com Vesemir, os demais capítulos e as expansões continuam no roteiro incluído no aplicativo.
+O pacote `1.0.0` inclui **Antes de começar**, os 13 capítulos do jogo base, de **Hearts of Stone** e de **Blood and Wine**, os checklists de Gwent e de receitas, os objetivos por plataforma, as referências de mídia e as fontes. Edite a fonte correspondente e incremente a versão da entrada `the-witcher-3` no [catálogo](../conteudo/catalogo-dos-guias.json) no mesmo commit. O [script de publicação](../scripts/publicar-catalogo-dos-guias.mjs) reúne os arquivos, acrescenta `versao_esquema: 1` e publica em `guias/the-witcher-3/<versao>.json`.
 
-A ficha existente lê o pacote compatível do Pages e guarda uma cópia separada do progresso. Sem uma cópia válida no cache, usa o JSON incluído no aplicativo. Conserve as chaves de `pomarBranco.passos`. A ordem dos sete passos, seus vínculos com mídias, conquistas, checklists e mapa e as chaves de progresso ficam definidos na ficha e no roteiro. Os dados do mapa continuam no aplicativo, e a ficha continua lendo as conquistas Steam pela integração existente.
+- A [preparação, os capítulos, as mídias e as fontes](../conteudo/guia-the-witcher-3.json) ficam no JSON do guia.
+- A [ordem dos capítulos, as metas e os checklists](../conteudo/roteiro-the-witcher-3.json), os [nomes e metadados por plataforma](../conteudo/plataformas-the-witcher-3.json) e a [coleção de Gwent](../conteudo/cartas-de-gwent.json) mantêm suas fontes próprias. As receitas entram no pacote com os textos e IDs dos itens que aparecem no checklist.
 
-Depois de publicar a `1.0.0`, abra o guia num executável que inclua o leitor do Witcher. Confira os avisos e os vínculos de ida e volta entre Pomar Branco e o mapa, inclusive pelo teclado. Salve uma etapa, marque um item e confirme que os dois permanecem após uma revisão dos textos no Pages. Confira também o progresso na edição usada e a abertura do guia sem conexão. [Registro do piloto](indice-dos-guias.md#the-witcher-3-wild-hunt)
+A ficha lê o pacote compatível e guarda uma cópia separada do progresso. O guia usa o JSON incluído no aplicativo quando precisa recorrer à cópia local. Preserve a ordem e os IDs dos capítulos e passos e as chaves das conquistas e dos checklists ao revisar o pacote. O leitor confere esses vínculos antes de aceitar a versão. Os pontos, o terreno e o progresso do mapa continuam no aplicativo, assim como a integração que lê os desbloqueios Steam.
+
+Depois de publicar a `1.0.0`, abra o guia num executável que inclua o leitor do Witcher. Confira os avisos, as duas expansões, as listas por plataforma e os vínculos entre os passos e o mapa. Salve uma etapa, marque um item e confirme que os dois permanecem após uma revisão pelo Pages. Confira também a abertura sem conexão. [Registro do piloto](indice-dos-guias.md#the-witcher-3-wild-hunt)
 
 ## Adicionar um jogo pela ficha genérica
 
