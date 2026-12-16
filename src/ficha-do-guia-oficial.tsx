@@ -12,6 +12,8 @@ import { lerFichaOficial, type ConquistaDaFicha, type DadosDaFichaOficial, type 
 import { GuiaOficial } from './interface-do-guia-oficial';
 import { usarPublicacaoDoGuia } from './guia-online';
 import { Icone } from './inicio';
+import { MapaDaFichaOficial } from './mapa-da-ficha-oficial';
+import { usarMapaOficial } from './mapa-online';
 import { chaveDaEdicaoDoGuiaOficial, edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial,
   lerEdicaoDoGuiaOficial, listasDaEdicaoOficial } from './progresso-do-guia-oficial';
 import { AcaoDaPlatina } from './rastreamento-steam';
@@ -78,7 +80,12 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
     { alvo: 'conquistas', rotulo: 'Conquistas', href: caminhoDaFichaOficial(id, { secao: 'conquistas' }, origem) },
     { alvo: 'guia', rotulo: 'Guia de Platina', href: caminhoDaFichaOficial(id, { secao: 'guia' }, origem) },
   ];
-  const aba = !destino ? 'geral' : destino.secao === 'conquistas' ? 'conquistas' : 'guia';
+  const entradaDoMapa = entrada.mapa?.formato === 2 ? entrada.mapa : undefined;
+  if (entradaDoMapa) paginas.push({ alvo: 'mapa', rotulo: 'Mapa interativo', href: caminhoDaFichaOficial(id, { secao: 'mapa' }, origem) });
+  const aba = !destino ? 'geral' : destino.secao === 'conquistas' ? 'conquistas'
+    : destino.secao === 'mapa' && entradaDoMapa ? 'mapa' : 'guia';
+  const guiaOuMapa = aba === 'guia' || aba === 'mapa';
+  const { dados: mapa, erro: erroDoMapa, recarregar: recarregarMapa } = usarMapaOficial(id, guiaOuMapa ? entradaDoMapa : undefined);
   const conquistas = dados.conquistas.filter((meta) => !meta.edicoes || meta.edicoes.includes(edicao.id));
   const listas = listasDaEdicaoOficial(dados, edicao.id);
   const progresso = useProgressoDoJogo(identificadorDoProgressoDoGuiaOficial(id, edicao.id), true);
@@ -88,13 +95,13 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const arte = dados.arte ?? entrada.ficha?.imagem ?? dados.capa;
   const plataformas = entrada.plataformas.join(' · ');
   const acao = <AcaoDaPlatina fichaOficial={id} plataforma={edicao.id} />;
-  return <div className={`ficha-piloto ${aba === 'guia' ? 'ficha-piloto-com-guia' : 'ficha-piloto-com-historico'}`}>
-    {aba === 'guia' ? <TopoDaFichaDoGuia titulo={entrada.titulo} tituloRef={titulo} arte={arte}
+  return <div className={`ficha-piloto ${guiaOuMapa ? 'ficha-piloto-com-guia' : 'ficha-piloto-com-historico'}${aba === 'mapa' ? ' ficha-piloto-com-mapa' : ''}`}>
+    {guiaOuMapa ? <TopoDaFichaDoGuia titulo={entrada.titulo} tituloRef={titulo} arte={arte}
       capa={dados.capa} plataformas={plataformas}>{acao}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}
         imagens={{ capa: dados.capa, destaque: arte }}>{acao}</DestaqueDoJogo>}
     <AbasDaFicha abas={paginas} selecionada={aba} />
-    <div className="conteudo-ficha">
+    <div className={aba === 'mapa' ? 'conteudo-ficha conteudo-ficha-com-mapa-oficial' : 'conteudo-ficha'}>
       {aba !== 'guia' && dados.edicoes.length > 1 && <label className="campo edicao-do-guia-publicado">Plataforma e edição
         <select id="edicao-ficha-oficial" value={edicao.id} onChange={(evento) => escolher(evento.currentTarget.value)}>
           {dados.edicoes.map(({ id, rotulo }) => <option key={id} value={id}>{rotulo}</option>)}
@@ -119,9 +126,17 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       {aba === 'conquistas' && <ConquistasOficiais conquistas={conquistas} marcadas={marcadas}
         alvo={destino?.secao === 'conquistas' ? destino.conquista : undefined} />}
       {aba === 'guia' && <GuiaOficial id={id} dados={dados} edicao={edicao} escolher={escolher} progresso={progresso}
-        destino={destino} origem={origem} conquistas={conquistas} listas={listas} marcadas={marcadas} />}
+        destino={destino} origem={origem} conquistas={conquistas} listas={listas} marcadas={marcadas} mapa={mapa} />}
+      {aba === 'mapa' && (mapa
+        ? <MapaDaFichaOficial id={id} edicao={edicao.id} mapa={mapa} dados={dados} listas={listas} conquistas={conquistas}
+          origem={origem} marcador={destino?.secao === 'mapa' ? destino.marcador : undefined}
+          etapaAtual={progresso.estado.estado === 'pronto' ? progresso.estado.progresso.etapa_atual : null} />
+        : erroDoMapa ? <div className="aviso aviso-erro" role="alert">
+          <p>Não foi possível abrir o pacote do mapa.</p>
+          <button className="botao botao-secundario" type="button" onClick={recarregarMapa}>Tentar novamente</button>
+        </div> : <p role="status">Carregando mapa…</p>)}
     </div>
-    {aba !== 'guia' && <aside className="lateral-ficha"><section className="painel painel-ficha">
+    {!guiaOuMapa && <aside className="lateral-ficha"><section className="painel painel-ficha">
       <h2><Icone nome="informacao" /> Informações do jogo</h2>
       <dl className="informacoes-ficha">
         <div><dt>Plataformas</dt><dd>{plataformas}</dd></div>

@@ -59,12 +59,12 @@ Consulte os resultados efetivamente executados em [Verificações de versão](ve
 
 ## Piloto de descrições pelo GitHub Pages
 
-O pacote inicial `1.0.0` publica os textos dos 58 pontos, com os créditos da adaptação, em uma versão própria do mapa. O leitor valida o pacote e aplica cada descrição pelo ID da região e do ponto, tanto no cartão quanto na busca. Quando houver uma cópia válida baixada, o app pode reutilizá-la sem rede. As descrições da edição incluída servem de reserva. A composição do mapa, o terreno, os ícones, a posição e a conclusão dos pontos continuam usando os dados locais e as referências existentes. [Formato e publicação](publicar-guias-no-github-pages.md#publicar-uma-revisão-das-descrições-de-pomar-branco)
+No piloto `1.0.0`, o autor simulou o pacote baixado e confirmou que o texto mudou no ponto correto e que a marcação continuou salva. O pacote completo `2.0.0` inclui Pomar Branco e as outras quatro regiões, com uma chave de cache separada da simulação. O terreno em tiles e os ícones continuam nas fontes existentes. [Formato e publicação](publicar-guias-no-github-pages.md#publicar-uma-revisão-do-mapa-de-the-witcher-3)
 
-Depois que o pacote estiver publicado, abra **Mapa interativo** no debug com o leitor e consulte a versão no console. Salve uma marcação e, após publicar uma revisão de uma descrição, confirme no mesmo debug que o texto novo aparece no cartão e na busca e que a marcação e o link para o roteiro continuam disponíveis. A publicação e a conferência ficam pendentes. Este piloto foi preparado sem testes ou compilação.
+Depois de publicar o pacote completo, abra **Mapa interativo** no debug correspondente e consulte a versão no console. Confira as regiões, a marcação anterior e os links de ida e volta entre mapa e roteiro. A publicação e a conferência do mapa completo estão pendentes.
 
 ```js
-JSON.parse(localStorage.getItem('casa-da-platina:mapa-online:the-witcher-3:1'))?.versao ?? null
+JSON.parse(localStorage.getItem('casa-da-platina:mapa-online:the-witcher-3:2'))?.versao ?? null
 ```
 
 ![Pomar Branco no aplicativo, com terreno real e ícones da fonte comunitária](capturas/mapa-pomar-branco-terreno.png)

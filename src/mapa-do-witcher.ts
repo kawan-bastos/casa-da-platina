@@ -6,6 +6,7 @@ import dadosDeToussaint from '../conteudo/mapa-toussaint.json' with { type: 'jso
 import descricoesDoWitcher from '../conteudo/descricoes-mapa-the-witcher-3.json' with { type: 'json' };
 import type { Mapa } from './pacotes';
 import type { EdicaoPlayStation, PlataformaDoGuia } from './guia-do-witcher';
+import type { MapaPublicado, VinculoDoMapaDoWitcher } from './mapa-online';
 
 export const fonteDoMapaDoWitcher = dados.fonte;
 export const fonteDoMapaDeVelen = dadosDeVelen.fonte;
@@ -16,19 +17,18 @@ const pontosDeHeartsOfStone = new Set(dadosDeVelen.regioes[0].marcadores
   .filter((ponto) => 'expansao' in ponto && ponto.expansao === 'Hearts of Stone')
   .map(({ identificador }) => identificador));
 
-export function ePontoDeHeartsOfStone(ponto: { identificador: string }) {
-  return pontosDeHeartsOfStone.has(ponto.identificador);
+export function ePontoDeHeartsOfStone(ponto: { identificador: string; expansao?: string }) {
+  return ponto.expansao === 'Hearts of Stone' || pontosDeHeartsOfStone.has(ponto.identificador);
 }
 
 const pontosDeBloodAndWine = new Set(dadosDeToussaint.regioes[0].marcadores
   .filter((ponto) => ponto.expansao === 'Blood and Wine')
   .map(({ identificador }) => identificador));
 
-export function ePontoDeBloodAndWine(ponto: { identificador: string }) {
-  return pontosDeBloodAndWine.has(ponto.identificador);
+export function ePontoDeBloodAndWine(ponto: { identificador: string; expansao?: string }) {
+  return ponto.expansao === 'Blood and Wine' || pontosDeBloodAndWine.has(ponto.identificador);
 }
 
-export type VinculoDoMapaDoWitcher = { capitulo: string; passo: number; listas: string[]; itens?: string[]; rotulo?: string };
 const pontosComVinculos: readonly { identificador: string; titulo: string; guia?: VinculoDoMapaDoWitcher }[] = [
   ...dadosDeVelen.regioes[0].marcadores, ...dadosDeSkellige.regioes[0].marcadores,
   ...dadosDeKaerMorhen.regioes[0].marcadores, ...dadosDeToussaint.regioes[0].marcadores,
@@ -72,33 +72,33 @@ export function marcadorDoPassoDoWitcher(passo: number, capitulo = 'pomar-branco
   return marcadores.find((marcador) => passoDoMarcadorDoWitcher(marcador.camada, marcador.titulo) === passo)?.identificador;
 }
 
-export function vinculoDoMarcadorDoWitcher(ponto: { identificador: string; camada: string; titulo: string }): VinculoDoMapaDoWitcher | undefined {
-  if (ponto.identificador.startsWith('pomar-')) {
-    const passo = passoDoMarcadorDoWitcher(ponto.camada, ponto.titulo);
-    return passo ? { capitulo: 'pomar-branco', passo, listas: [] as string[] } : undefined;
-  }
-  return pontosComVinculos.find(({ identificador }) => identificador === ponto.identificador)?.guia;
+const pomarIncluido = new Map(mapasDoWitcher[0].regioes[0].marcadores.map((ponto) => [ponto.identificador, ponto]));
+const vinculosIncluidos = new Map(pontosComVinculos.map((ponto) => [ponto.identificador, ponto.guia]));
+
+export function vinculosDoMapaDoWitcher(mapa?: MapaPublicado) {
+  const pontos: readonly { identificador: string; titulo: string; guia?: VinculoDoMapaDoWitcher }[] =
+    mapa ? mapa.regioes.flatMap(({ marcadores }) => marcadores)
+    : [...pomarIncluido.values(), ...pontosComVinculos];
+  const vinculados: { identificador: string; titulo: string; guia: VinculoDoMapaDoWitcher }[] = pontos.flatMap((ponto) => {
+    const { identificador, titulo } = ponto;
+    const original = pomarIncluido.get(identificador);
+    const passo = original ? passoDoMarcadorDoWitcher(original.camada, original.titulo) : undefined;
+    const guia = passo ? { capitulo: 'pomar-branco', passo, listas: [] }
+      : ponto.guia ?? vinculosIncluidos.get(identificador);
+    return guia ? [{ identificador, titulo, guia }] : [];
+  });
+  const porPonto = new Map(vinculados.map(({ identificador, guia }) => [identificador, guia]));
+  return {
+    vinculoDoMarcadorDoWitcher: ({ identificador }: { identificador: string }) => porPonto.get(identificador),
+    marcadoresDaListaDoWitcher: (lista: string) => vinculados.filter(({ guia }) => guia.listas.includes(lista)),
+    marcadoresDoItemDoWitcher: (item: string) => vinculados.filter(({ guia }) => guia.itens?.includes(item)),
+    marcadoresDoPassoDoWitcher: (passo: number, capitulo: string) => {
+      const relacionado = capitulo === 'pomar-branco' ? passo === 1 ? 2 : passo === 4 ? 3 : passo : passo;
+      return vinculados.filter(({ guia }) => guia.capitulo === capitulo && guia.passo === relacionado);
+    },
+    marcadoresDoCapituloDoWitcher: (capitulo: string) => vinculados.filter(({ guia }) => guia.capitulo === capitulo),
+  };
 }
 
-export function marcadoresDaListaDoWitcher(lista: string) {
-  return pontosComVinculos.filter((ponto) => ponto.guia?.listas.includes(lista));
-}
-
-export function marcadoresDoItemDoWitcher(item: string) {
-  return pontosComVinculos.filter((ponto) => ponto.guia?.itens?.includes(item));
-}
-
-export function marcadoresDoPassoDoWitcher(passo: number, capitulo: string) {
-  if (capitulo === 'pomar-branco') {
-    const passoRelacionado = passo === 1 ? 2 : passo === 4 ? 3 : passo;
-    return mapasDoWitcher[0].regioes[0].marcadores.filter((ponto) =>
-      passoDoMarcadorDoWitcher(ponto.camada, ponto.titulo) === passoRelacionado);
-  }
-  return pontosComVinculos.filter((ponto) => ponto.guia?.capitulo === capitulo && ponto.guia.passo === passo);
-}
-
-export function marcadoresDoCapituloDoWitcher(capitulo: string) {
-  if (capitulo === 'pomar-branco') return mapasDoWitcher[0].regioes[0].marcadores
-    .filter((ponto) => passoDoMarcadorDoWitcher(ponto.camada, ponto.titulo) !== undefined);
-  return pontosComVinculos.filter((ponto) => ponto.guia?.capitulo === capitulo);
-}
+export const { vinculoDoMarcadorDoWitcher, marcadoresDaListaDoWitcher, marcadoresDoItemDoWitcher,
+  marcadoresDoPassoDoWitcher, marcadoresDoCapituloDoWitcher } = vinculosDoMapaDoWitcher();

@@ -33,11 +33,47 @@ A ficha lê o pacote compatível e guarda uma cópia separada do progresso. O gu
 
 Depois de publicar a `1.0.0`, abra o guia num executável que inclua o leitor do Witcher. Confira os avisos, as duas expansões, as listas por plataforma e os vínculos entre os passos e o mapa. Salve uma etapa, marque um item e confirme que os dois permanecem após uma revisão pelo Pages. Confira também a abertura sem conexão. [Registro do piloto](indice-dos-guias.md#the-witcher-3-wild-hunt)
 
-### Publicar uma revisão das descrições de Pomar Branco
+### Publicar uma revisão do mapa de The Witcher 3
 
-Edite o [JSON das descrições](../conteudo/descricoes-mapa-the-witcher-3.json) e incremente `mapa.versao` na entrada `the-witcher-3` do [catálogo](../conteudo/catalogo-dos-guias.json). A versão do guia tem seu próprio campo `versao`. O fluxo publica o pacote de descrições em `mapas/the-witcher-3/<versao>.json`, com `versao_esquema: 1`, a fonte e os textos agrupados pelo ID da região e pelo ID do ponto.
+O pacote inicial do mapa completo é `2.0.0`. O [script de publicação](../scripts/publicar-catalogo-dos-guias.mjs) reúne as cinco regiões do Witcher e aplica as [descrições de Pomar Branco](../conteudo/descricoes-mapa-the-witcher-3.json). Ao revisar pontos, categorias, textos ou vínculos, edite a fonte correspondente e incremente `mapa.versao` na entrada `the-witcher-3` do [catálogo](../conteudo/catalogo-dos-guias.json). O guia tem uma versão própria. O pacote sai em `mapas/the-witcher-3/<versao>.json` com `versao_esquema: 2`.
 
-O aplicativo consulta o pacote ao abrir **Mapa interativo**. Os textos atualizam a busca e o cartão dos pontos existentes. O cache do mapa tem chave própria e a cópia incluída continua disponível para os pontos sem revisão. Preserve os IDs de região e ponto. Coordenadas, categorias, terreno, ícones, vínculos e marcações continuam associados ao mapa atual. O pacote `1.0.0` cobre as 58 descrições de Pomar Branco. [Escopo e conferência](mapa-de-pomar-branco.md#piloto-de-descrições-pelo-github-pages)
+Preserve os IDs de região e ponto para manter os vínculos e as marcações. O app mantém a cópia incluída para uso quando precisa recorrer ao conteúdo local. O terreno em tiles e os ícones do Witcher usam as referências atuais. [Escopo e conferência](mapa-de-pomar-branco.md#piloto-de-descrições-pelo-github-pages)
+
+### Adicionar um mapa à ficha genérica
+
+Acrescente `"mapa": { "formato": 2, "versao": "1.0.0" }` à entrada do jogo no catálogo e crie `conteudo/mapa-<id>.json`. O app abre a aba **Mapa interativo** e usa a mesma versão do pacote para os links do guia. Os arquivos raster podem ficar em `conteudo/midias/<id>/` ou em uma origem de mídias oficiais já suportada pelo aplicativo.
+
+```json
+{
+  "mapa": {
+    "identificador": "ilha",
+    "titulo": "Mapa da ilha",
+    "credito": "Arte e dados de exemplo",
+    "camadas": [{ "identificador": "coletas", "titulo": "Coletas" }],
+    "regioes": [{
+      "identificador": "enseada",
+      "titulo": "Enseada",
+      "imagem": "https://kawan-bastos.github.io/casa-da-platina/midias/exemplo/enseada.webp",
+      "largura": 1024,
+      "altura": 768,
+      "marcadores": [{
+        "identificador": "diario-na-ponte",
+        "titulo": "Diário na ponte",
+        "texto": "Procure o diário no começo da ponte.",
+        "camada": "coletas",
+        "x": 212,
+        "y": 310,
+        "capitulo": "primeiros-passos",
+        "conquistas": [],
+        "itens": ["recolher-diario"],
+        "spoiler": null
+      }]
+    }]
+  }
+}
+```
+
+As coordenadas têm origem no canto superior esquerdo da imagem. O campo opcional `icone` aceita um endereço de mídia oficial na camada ou no ponto. Os campos `capitulo`, `conquistas` e `itens` usam IDs do guia publicado e habilitam links de ida e volta. Use um ID único para cada ponto no jogo e mantenha-o nas revisões. A marcação de ponto fica separada das conquistas e do checklist, por jogo e edição.
 
 ## Adicionar um jogo pela ficha genérica
 

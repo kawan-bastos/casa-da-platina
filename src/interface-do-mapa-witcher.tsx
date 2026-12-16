@@ -2,15 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { caminhoDaFicha, type OrigemDaFicha } from './destinos-do-inicio';
 import { guiaPublicado } from './guia-publicado';
 import { guiasDoWitcher, type PlataformaDoGuia } from './guia-do-witcher';
-import { alvoDoPassoDoMapa, ePontoDeHeartsOfStone, ePontoDeBloodAndWine, fonteDoMapaDoWitcher, fonteDoMapaDeVelen, fonteDoMapaDeSkellige, fonteDoMapaDeKaerMorhen, fonteDoMapaDeToussaint, mapasDoWitcher, vinculoDoMarcadorDoWitcher } from './mapa-do-witcher';
+import { alvoDoPassoDoMapa, ePontoDeHeartsOfStone, ePontoDeBloodAndWine, fonteDoMapaDoWitcher, fonteDoMapaDeVelen, fonteDoMapaDeSkellige, fonteDoMapaDeKaerMorhen, fonteDoMapaDeToussaint, mapasDoWitcher } from './mapa-do-witcher';
 import type { MarcadorDeMapa, RegiaoDeMapa } from './pacotes';
 import { MapasDoJogo } from './mapas-do-jogo';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import { useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
-import { cartografiasDoWitcher } from './cartografia-do-witcher';
 import { identificadorDoMapaUnico, prepararProgressoDoMapa } from './progresso-do-mapa-witcher';
-import { usarDescricoesDoMapaOnline } from './mapa-online';
+import { usarMapaDoWitcher } from './mapa-witcher-online';
 
 const semConquistas = new Set<string>();
 
@@ -31,7 +30,7 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
 }) {
   const preparar = useCallback(() => prepararProgressoDoMapa(conta), [conta]);
   const controle = useProgressoDoJogo(identificador, true, preparar);
-  const descricoes = usarDescricoesDoMapaOnline('the-witcher-3');
+  const { mapas, cartografias, vinculoDoMarcadorDoWitcher } = usarMapaDoWitcher();
   const [mostrarHeartsOfStone, definirMostrarHeartsOfStone] = useState(true);
   const filtrarMarcador = useCallback((ponto: Pick<MarcadorDeMapa, 'identificador'>) => mostrarHeartsOfStone || !ePontoDeHeartsOfStone(ponto), [mostrarHeartsOfStone]);
   const topo = useRef<HTMLDivElement>(null);
@@ -53,11 +52,12 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
   }
   function vinculos(ponto: MarcadorVisivel) {
     const vinculo = vinculoDoMarcadorDoWitcher(ponto);
+    const pomar = mapasDoWitcher[0].regioes[0].marcadores.find(({ identificador }) => identificador === ponto.identificador);
     const itens = guiasDoWitcher[plataforma].listas.flatMap(({ itens }) => itens).filter(({ identificador, texto }) =>
-      vinculo?.itens?.includes(identificador) || (ponto.identificador.startsWith('pomar-') && (
-      ponto.titulo.startsWith('Aldert') ? texto.startsWith('Zoltan Chivay ·')
-        : ponto.titulo.startsWith('Elsa') || ponto.titulo.startsWith('Bram') ? texto.includes('Comprar de Elsa,')
-          : ponto.camada === 'contratos' ? texto.startsWith('Demônio do Poço ·') : false)));
+      vinculo?.itens?.includes(identificador) || (pomar && (
+      pomar.titulo.startsWith('Aldert') ? texto.startsWith('Zoltan Chivay ·')
+        : pomar.titulo.startsWith('Elsa') || pomar.titulo.startsWith('Bram') ? texto.includes('Comprar de Elsa,')
+          : pomar.camada === 'contratos' ? texto.startsWith('Demônio do Poço ·') : false)));
     const listas = guiasDoWitcher[plataforma].listas.filter(({ identificador, itens: entradas }) => vinculo?.listas.includes(identificador)
       && !entradas.some(({ identificador: item }) => itens.some((entrada) => entrada.identificador === item)));
     return <nav className="vinculos-guia-publicado" aria-label="Guia e fontes deste ponto">
@@ -73,9 +73,9 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
     </nav>;
   }
   return <div ref={topo} tabIndex={-1} aria-label="Mapas interativos de The Witcher 3" className="mapa-do-witcher">
-    <MapasDoJogo pacote="mapa-incluido-pomar-branco" mapas={mapasDoWitcher} guia={guiasDoWitcher[plataforma]}
-      controle={controle} conquistasSteam={semConquistas} abrirAoEntrar focarAoAbrir={false} cartografias={cartografiasDoWitcher} integrado
-      descricoes={descricoes} informacaoDaRegiao={informacaoDaRegiao} filtrarMarcador={filtrarMarcador}
+    <MapasDoJogo pacote="mapa-incluido-pomar-branco" mapas={mapas} guia={guiasDoWitcher[plataforma]}
+      controle={controle} conquistasSteam={semConquistas} abrirAoEntrar focarAoAbrir={false} cartografias={cartografias} integrado
+      informacaoDaRegiao={informacaoDaRegiao} filtrarMarcador={filtrarMarcador}
       opcoesDaRegiao={(regiao) => regiao.marcadores.some(ePontoDeHeartsOfStone) && <button type="button" className="botao-filtro-mapa filtro-de-expansao"
         aria-pressed={mostrarHeartsOfStone} onClick={() => definirMostrarHeartsOfStone((atual) => !atual)}>
         Mostrar Hearts of Stone
@@ -87,7 +87,7 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
         As marcações do mapa, os checklists do guia e os desbloqueios Steam são independentes.
         Os contadores separam jogo base, Hearts of Stone e Blood and Wine; ocultar pontos não altera suas conclusões ou os totais de cada grupo.
         O mapa é único, sem divisão por plataforma. Contas identificadas mantêm perfis próprios.</p>
-      <p>Terreno e ícones são carregados dos repositórios Witcher 3 Map e exigem internet. Velen e Novigrad usam o terreno ampliado da continuação comunitária, incluindo Hearts of Stone. As descrições de Pomar Branco podem receber revisões pelo catálogo. As posições dos pontos e o progresso ficam no aplicativo.</p>
+      <p>Terreno e ícones são carregados dos repositórios Witcher 3 Map e exigem internet. Velen e Novigrad usam o terreno ampliado da continuação comunitária, incluindo Hearts of Stone. Os pontos de todas as regiões podem receber revisões pelo catálogo. O progresso fica no aplicativo.</p>
       <p>Dados de {fonteDoMapaDoWitcher.autoria}, adaptados do Witcher 3 Map: seleção, adaptação de coordenadas,
         descrições em português e vínculos editoriais. Dados adaptados sob CC BY-NC-SA 4.0, com uso não comercial e compartilhamento pela mesma licença.</p>
       <p>Missões e contratos complementados pela continuação de BaHTsIzBEdEvi (root-BB), msinger, Gerignak e colaboradores,

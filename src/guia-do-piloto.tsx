@@ -24,7 +24,8 @@ import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a-steam';
-import { alvoDoPassoDoMapa, marcadoresDaListaDoWitcher, marcadoresDoCapituloDoWitcher, marcadoresDoItemDoWitcher, marcadoresDoPassoDoWitcher } from './mapa-do-witcher';
+import { alvoDoPassoDoMapa } from './mapa-do-witcher';
+import { usarMapaDoWitcher } from './mapa-witcher-online';
 import { iconeDoPontoDoWitcher } from './cartografia-do-witcher';
 import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
 import { usarDadosDoWitcher, type CapturaDoWitcher } from './witcher-online';
@@ -154,6 +155,8 @@ type Propriedades = {
 };
 
 export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, aoEscolher, avisoDaEscolha }: Propriedades) {
+  const { marcadoresDaListaDoWitcher, marcadoresDoCapituloDoWitcher,
+    marcadoresDoItemDoWitcher, marcadoresDoPassoDoWitcher } = usarMapaDoWitcher();
   const { estado, gravando, aviso, recarregar, salvar } = progresso;
   const { estado: estadoSteam } = useRastreamentoSteam();
   const { preparacao, capitulos, capturas, guiasDoWitcher, icones, iconesDaPlatina, orientacoes, fontes, dadosDoRoteiro,
