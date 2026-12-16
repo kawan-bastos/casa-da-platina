@@ -17,11 +17,15 @@ type EstadoDasAtualizacoes = {
   versaoInstalada?: string;
   ultimaVerificacao?: number;
   versaoAdiada?: string;
+  avisoNaAbertura: boolean;
 };
 
+export const caminhoDasAtualizacoes = `${caminhoDasConfiguracoes}?categoria=atualizacoes`;
 const chaveDaVerificacao = 'casa-da-platina:ultima-verificacao-de-atualizacoes';
 const assinantes = new Set<() => void>();
-let estado: EstadoDasAtualizacoes = { situacao: { etapa: 'inicial' }, ultimaVerificacao: lerUltimaVerificacao() };
+let estado: EstadoDasAtualizacoes = {
+  situacao: { etapa: 'inicial' }, ultimaVerificacao: lerUltimaVerificacao(), avisoNaAbertura: false,
+};
 let iniciou = false;
 
 function lerUltimaVerificacao() {
@@ -78,14 +82,14 @@ function guardarVerificacao(instante: number, versao: string | null) {
       detalhes: `A versão ${versao} está disponível para baixar e instalar.`,
       criadaEm: instante,
       lida: false,
-      destino: `${caminhoDasConfiguracoes}?categoria=atualizacoes`,
+      destino: caminhoDasAtualizacoes,
     });
   } catch {
     // A atualização continua disponível em Configurações.
   }
 }
 
-export async function verificarAtualizacoes() {
+export async function verificarAtualizacoes({ naAbertura = false } = {}) {
   if (operacaoEmAndamento() || estado.situacao.etapa === 'sem-canal') return;
   if (!isTauri()) {
     publicar({ situacao: { etapa: 'sem-canal' } });
@@ -109,6 +113,7 @@ export async function verificarAtualizacoes() {
       ultimaVerificacao: instante,
       situacao: versao ? { etapa: 'disponivel', versao } : { etapa: 'em-dia' },
       versaoAdiada: versao === estado.versaoAdiada ? estado.versaoAdiada : undefined,
+      avisoNaAbertura: naAbertura && Boolean(versao),
     });
   } catch {
     publicar({ situacao: { etapa: 'falha-na-verificacao',
@@ -119,7 +124,7 @@ export async function verificarAtualizacoes() {
 export function iniciarVerificacaoDeAtualizacoes() {
   if (iniciou) return;
   iniciou = true;
-  void verificarAtualizacoes();
+  void verificarAtualizacoes({ naAbertura: true });
 }
 
 export function adiarAtualizacao() {

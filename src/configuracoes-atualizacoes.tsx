@@ -1,8 +1,9 @@
-import { useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import {
-  acompanharAtualizacoes, adiarAtualizacao, baixarEInstalarAtualizacao, lerEstadoDasAtualizacoes,
-  verificarAtualizacoes,
+  acompanharAtualizacoes, adiarAtualizacao, baixarEInstalarAtualizacao, caminhoDasAtualizacoes,
+  iniciarVerificacaoDeAtualizacoes, lerEstadoDasAtualizacoes, verificarAtualizacoes,
 } from './atualizacoes-do-aplicativo';
+import { Confirmacao } from './confirmacao';
 import { Icone } from './inicio';
 import './configuracoes-atualizacoes.css';
 
@@ -24,6 +25,29 @@ const hora = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short' });
 
 function horarioDaVerificacao(instante: number) {
   return data.format(instante) === data.format(Date.now()) ? `Hoje, ${hora.format(instante)}` : dataEHora.format(instante);
+}
+
+export function AvisoDeAtualizacaoNaAbertura() {
+  useEffect(iniciarVerificacaoDeAtualizacoes, []);
+  const { avisoNaAbertura, situacao, versaoAdiada } =
+    useSyncExternalStore(acompanharAtualizacoes, lerEstadoDasAtualizacoes);
+  if (!avisoNaAbertura || situacao.etapa !== 'disponivel' || situacao.versao === versaoAdiada) return null;
+
+  return (
+    <Confirmacao
+      titulo={textos.disponivel[0]}
+      descricao={<>A versão <strong>{situacao.versao}</strong> da Casa da Platina está disponível. {textos.disponivel[1]}</>}
+      textoAcao="Baixar e instalar"
+      textoCancelar="Agora não"
+      estiloAcao="principal"
+      ocupado={false}
+      aoCancelar={adiarAtualizacao}
+      aoConfirmar={() => {
+        window.location.hash = caminhoDasAtualizacoes;
+        void baixarEInstalarAtualizacao();
+      }}
+    />
+  );
 }
 
 export function Atualizacoes() {

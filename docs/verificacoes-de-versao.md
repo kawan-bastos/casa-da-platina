@@ -4,6 +4,8 @@
 
 O empacotamento foi preparado para gerar o instalador NSIS com o canal configurado, a assinatura e o `latest.json`. A estreia do canal foi reservada para a v0.13.0, prevista como release normal do GitHub após as demais mudanças da versão. O workflow manual prepara os arquivos para publicação posterior. Nesta etapa não houve compilação, testes, assinatura de artefatos ou publicação. A configuração do par de produção e a execução do fluxo seguem pendentes. [Canal de atualizações do aplicativo](atualizacoes-do-aplicativo.md)
 
+A verificação de abertura ganhou um pop-up para quando o Tauri encontrar uma versão superior. O sino continua registrando o aviso por versão. O usuário pode adiar naquela sessão ou iniciar o download e acompanhar o andamento nas configurações. A alteração de interface foi registrada sem compilação ou testes e aguarda conferência com duas versões assinadas. [Fluxo da notificação ao abrir](atualizacoes-do-aplicativo.md)
+
 ## Notificações de atualização de guia e mapa
 
 O autor abriu o debug com o perfil de ensaio `com.casadaplatina.ensaio-pomar` antes de publicar as revisões no GitHub Pages. Depois da publicação, confirmou os dois avisos no sino no mesmo executável.
