@@ -10,6 +10,11 @@ on:
       - "conteudo/guia-*.json"
       - "conteudo/midias/**"
       - "conteudo/*silent-hill*.json"
+      - "conteudo/*witcher*.json"
+      - "conteudo/cartas-de-gwent.json"
+      - "conteudo/imagens-das-cartas-de-gwent.json"
+      - "conteudo/receitas-lobo-kaer-morhen.json"
+      - "conteudo/receitas-grao-mestre-toussaint.json"
   workflow_dispatch:
 
 concurrency:

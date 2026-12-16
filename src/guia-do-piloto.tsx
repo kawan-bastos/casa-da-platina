@@ -1,21 +1,20 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { capitulosDasExpansoes, capitulosDoWitcher, type EsquemaDoCapitulo } from './capitulos-do-witcher';
+import type { CapituloDoWitcher, EsquemaDoCapitulo } from './capitulos-do-witcher';
 import { caminhoDasConquistasSteam, CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
-import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
   AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, GrupoRecolhivelDoCapitulo, ObjetivosDoGuia, PassoDoGuia,
   ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia,
   SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
-import { fonteDoGuia, guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
+import { guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
 import {
-  colecionaveisDoCapituloDoWitcher, conquistaDaPlatina, edicoesPlayStation, etapaDaCartaDeZoltan, guiasDoWitcher, listaDaCartaDeZoltan,
-  imagemDoColecionavelDoWitcher, nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
+  conquistaDaPlatina, edicoesPlayStation, listaDaCartaDeZoltan,
+  nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
 import { Icone } from './inicio';
-import { capturasDosPassos } from './imagens-do-witcher';
+import { enderecoDaCapturaDoWitcher } from './imagens-do-witcher';
 import { focarAoReabrirGuia, focarNoGuia, idDaParte, IndiceDoGuiaDoWitcher, LinkDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import type { ListaDeVerificacao } from './pacotes';
 import { SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
@@ -28,27 +27,27 @@ import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a
 import { alvoDoPassoDoMapa, marcadoresDaListaDoWitcher, marcadoresDoCapituloDoWitcher, marcadoresDoItemDoWitcher, marcadoresDoPassoDoWitcher } from './mapa-do-witcher';
 import { iconeDoPontoDoWitcher } from './cartografia-do-witcher';
 import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
+import { usarDadosDoWitcher, type CapturaDoWitcher } from './witcher-online';
 
 const tituloDoGuia = 'titulo-guia-publicado';
 const idDaColecaoDeGwent = 'guia-lista-colecao-de-cartas';
 const opcoesDePlataforma = (Object.keys(nomesDasPlataformasDoGuia) as PlataformaDoGuia[]).map((valor) => ({
   valor, rotulo: nomesDasPlataformasDoGuia[valor], simbolo: valor,
 }));
-const iconesDasConquistas: Readonly<Partial<Record<string, { desbloqueado: string; pendente: string }>>> = iconesDoWitcher;
-const iconeDaPlatinaPorEdicao: Record<EdicaoPlayStation, string> = {
-  ps4: 'https://m.exophase.com/psn/awards/s/460j8d.png',
-  ps5: 'https://m.exophase.com/psn/awards/s/6463415.png',
-};
 const eChecklistDeGwent = (id: string) => id === listaDaCartaDeZoltan.identificador || id.startsWith('gwent-');
 const idDoItem = (identificador: string) => `guia-lista-item-${identificador}`;
+const passosDoPomarBrancoPorLista: Readonly<Partial<Record<string, number>>> = {
+  'contratos-base': 6,
+  'gwent-cartas-neutras-e-especiais-jogo-base': 3,
+  'gwent-cartas-reinos-do-norte-jogo-base': 2,
+};
 
 const grupos = [
   { parte: 'jogo-base', dlc: null },
-  { parte: 'hearts-of-stone', dlc: 'Hearts of Stone' },
-  { parte: 'blood-and-wine', dlc: 'Blood and Wine' },
+  { parte: 'hearts-of-stone', dlc: 'Hearts of Stone', orientacao: 'heartsOfStone', alvos: ['hos-inicio', 'hos-final'] },
+  { parte: 'blood-and-wine', dlc: 'Blood and Wine', orientacao: 'bloodAndWine', alvos: ['baw-inicio', 'baw-finais'] },
 ] as const;
 
-const capitulos = { ...capitulosDoWitcher, ...capitulosDasExpansoes };
 const gruposDoChecklist = [
   { id: idDaParte('gwent'), titulo: 'Gwent', inclui: ({ identificador }: ListaDeVerificacao) => eChecklistDeGwent(identificador) },
   ...grupos.map(({ dlc }) => ({
@@ -57,13 +56,6 @@ const gruposDoChecklist = [
     inclui: (lista: ListaDeVerificacao) => lista.dlc === dlc && !eChecklistDeGwent(lista.identificador),
   })),
 ];
-
-const catalogos = {
-  steam: 'https://www.exophase.com/game/the-witcher-3-wild-hunt-steam/achievements/pt-BR/',
-  xbox: 'https://www.exophase.com/game/the-witcher-3-wild-hunt-complete-edition-xbox-one/achievements/pt-BR/',
-  ps5: 'https://www.exophase.com/game/the-witcher-3-wild-hunt-psn/trophies/pt-BR/',
-  ps4: 'https://www.exophase.com/game/the-witcher-3-wild-hunt-complete-edition-ps4/trophies/pt-BR/',
-};
 
 function EsquemaDoPasso({ esquema }: { esquema: EsquemaDoCapitulo }) {
   return (
@@ -76,13 +68,15 @@ function EsquemaDoPasso({ esquema }: { esquema: EsquemaDoCapitulo }) {
 }
 
 function CapturaDoPasso({ captura, esquema }: {
-  captura: (typeof capturasDosPassos)[keyof typeof capturasDosPassos];
+  captura: CapturaDoWitcher;
   esquema?: EsquemaDoCapitulo;
 }) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const titulo = useId();
   const [falhou, definirFalha] = useState(false);
-  const { url, descricao, legenda, credito, fonte, largura, altura } = captura;
+  const { arquivo, descricao, legenda, credito, fonte, largura, altura } = captura;
+  const url = enderecoDaCapturaDoWitcher(arquivo);
+  useEffect(() => definirFalha(false), [url]);
   const remota = url.startsWith('https://');
   const vertical = altura > largura ? ' captura-vertical' : '';
   if (falhou) return (
@@ -103,7 +97,7 @@ function CapturaDoPasso({ captura, esquema }: {
         </button>
         <figcaption>
           {legenda}
-          <small><ConsultaExterna endereco={fonte}>{credito}</ConsultaExterna></small>
+          <small><ConsultaExterna publica endereco={fonte}>{credito}</ConsultaExterna></small>
         </figcaption>
         <dialog className={`confirmacao captura-ampliada-do-passo${vertical}`} ref={dialogo} aria-labelledby={titulo}>
           <h2 id={titulo}>Imagem do jogo</h2>
@@ -119,7 +113,7 @@ function CapturaDoPasso({ captura, esquema }: {
   );
 }
 
-function AjudaDoCapitulo({ consulta }: { consulta: (typeof capitulosDoWitcher)[string]['consulta'] }) {
+function AjudaDoCapitulo({ consulta }: { consulta: CapituloDoWitcher['consulta'] }) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const titulo = useId();
   return <>
@@ -130,7 +124,7 @@ function AjudaDoCapitulo({ consulta }: { consulta: (typeof capitulosDoWitcher)[s
     <dialog ref={dialogo} className="confirmacao consulta-do-capitulo" aria-labelledby={titulo}>
       <h2 id={titulo}>Ajuda para este capítulo</h2>
       <div className="referencia-do-capitulo">
-        <ConsultaExterna endereco={consulta.url}>{consulta.rotulo} <Icone nome="linkExterno" /></ConsultaExterna>
+        <ConsultaExterna publica endereco={consulta.url}>{consulta.rotulo} <Icone nome="linkExterno" /></ConsultaExterna>
         <p>{consulta.autor} · abre no navegador</p>
       </div>
       <form className="acoes-confirmacao" method="dialog">
@@ -162,6 +156,9 @@ type Propriedades = {
 export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, aoEscolher, avisoDaEscolha }: Propriedades) {
   const { estado, gravando, aviso, recarregar, salvar } = progresso;
   const { estado: estadoSteam } = useRastreamentoSteam();
+  const { preparacao, capitulos, capturas, guiasDoWitcher, icones, iconesDaPlatina, orientacoes, fontes, dadosDoRoteiro,
+    colecionaveisDoCapituloDoWitcher, imagemDoColecionavelDoWitcher } = usarDadosDoWitcher();
+  const etapaDaCartaDeZoltan = dadosDoRoteiro.zoltan.etapa;
   const guia = guiasDoWitcher[plataforma];
   const etapasDoRoteiro = guia.etapas.filter((etapa) => etapa.identificador !== etapaDaCartaDeZoltan.identificador);
   const salvo = estado.estado === 'pronto' ? estado.progresso : undefined;
@@ -217,8 +214,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   }
 
   function iconeDoObjetivo(identificador: string) {
-    const arquivos = iconesDasConquistas[identificador];
-    const arquivo = identificador === conquistaDaPlatina ? iconeDaPlatinaPorEdicao[edicao]
+    const arquivos = icones[identificador];
+    const arquivo = identificador === conquistaDaPlatina ? iconesDaPlatina[edicao]
       : arquivos?.[concluidas.has(identificador) ? 'desbloqueado' : 'pendente'] ?? null;
     return <IconeDaConquista key={arquivo} arquivo={arquivo} idAplicativo={idDoPilotoSteam} />;
   }
@@ -253,6 +250,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
         {listas.map((lista) => {
           const cartaDeZoltan = lista.identificador === listaDaCartaDeZoltan.identificador;
           const localizacao = etapaDaCartaDeZoltan.spoiler?.texto;
+          const passoNoPomarBranco = passosDoPomarBrancoPorLista[lista.identificador];
           return (
             <details key={lista.identificador}>
               <summary id={`guia-lista-${lista.identificador}`}>
@@ -263,9 +261,9 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   <p>{etapaDaCartaDeZoltan.texto}</p>
                   {localizacao && <p className="detalhe-com-spoiler">
                     {trofeus && edicao === 'ps4'
-                      ? 'Procure primeiro o estudioso da taverna em Pomar Branco. Confira as alternativas da sua versão no checklist externo de cartas.'
+                      ? orientacoes.zoltanNoChecklist.ps4
                       : plataforma === 'xbox'
-                        ? 'No Xbox Series X|S com o patch 5.02, procure no pé da Árvore do Enforcado em Velen. No Xbox One, priorize o estudioso da taverna em Pomar Branco e consulte as alternativas da sua versão.'
+                        ? orientacoes.zoltanNoChecklist.xbox
                         : localizacao.replace(' para PC', '')}
                   </p>}
                   {gravarEtapa(etapaDaCartaDeZoltan.identificador)}
@@ -281,10 +279,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   itens: itensMarcados, gravando: !salvo || gravando,
                   aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: (spoiler) => spoiler?.texto ?? null,
                 }} />
-                {lista.itens.some(({ texto }) => texto.includes('Comprar de Elsa,') || texto.startsWith('Zoltan Chivay ·')
-                  || texto.startsWith('Demônio do Poço ·')) && locaisNoMapa(marcadoresDoPassoDoWitcher(
-                    lista.identificador === 'contratos-base' ? 6 : lista.identificador.includes('neutras') ? 3 : 2,
-                    'pomar-branco'), 'Ver locais em Pomar Branco no mapa')}
+                {passoNoPomarBranco !== undefined && locaisNoMapa(marcadoresDoPassoDoWitcher(passoNoPomarBranco, 'pomar-branco'),
+                  'Ver locais em Pomar Branco no mapa')}
                 {locaisNoMapa(marcadoresDaListaDoWitcher(lista.identificador), 'Abrir locais relacionados no mapa')}
                 {vinculos(guia.conquistas.filter((conquista) => conquista.listas.includes(lista.identificador))
                   .map(({ identificador }) => identificador), 'conquista')}
@@ -333,50 +329,32 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
 
           {parteExibida === 'preparacao' && <SecaoDoGuia parte="preparacao">
             <AvisoDoGuia titulo="O roteiro contém spoilers">
-              O passo a passo revela acontecimentos da história e escolhas importantes para ajudar você a concluir os objetivos da plataforma com menos retrabalho.
-              Use o roteiro se quiser buscar a platina ou o 100% já na primeira campanha, ou se já tiver terminado o jogo pelo menos uma vez.
-              Seguir o roteiro pode prejudicar a experiência de descobrir a história por conta própria. Use por sua conta e risco.
+              {preparacao.aviso}
             </AvisoDoGuia>
             <ul className="avisos-de-preparacao">
               <li>
                 <h4>{trofeus ? 'Platina e 100%' : 'Meta de 100%'}</h4>
-                <p>{trofeus
-                  ? 'Em The Witcher 3: Wild Hunt, a PSN concede a platina O limite das possibilidades quando você obtém os outros 52 troféus do jogo base na mesma edição.'
-                  : plataforma === 'xbox'
-                    ? 'Para completar The Witcher 3: Wild Hunt no Xbox, obtenha as 78 conquistas e 2.000 G na mesma edição.'
-                    : 'Para completar The Witcher 3: Wild Hunt na Steam, obtenha as 78 conquistas do jogo base e das duas expansões.'}</p>
-                <p>{trofeus
-                  ? 'Para chegar a 100%, são 79 troféus ao todo. O jogo base tem 53, contando a platina, e cada expansão tem 13.'
-                  : plataforma === 'xbox'
-                    ? 'O jogo base vale 52 conquistas e 1.000 G. Hearts of Stone e Blood and Wine valem 13 conquistas e 500 G cada. A conquista Mandou ver vale 50 G e está em Hearts of Stone no roteiro.'
-                    : 'O jogo base tem 52 conquistas. Hearts of Stone e Blood and Wine têm 13 cada.'}</p>
+                {preparacao.metas[plataforma].map((texto, indice) => <p key={indice}>{texto}</p>)}
               </li>
               <li>
                 <h4>Progresso neste guia</h4>
-                <p>Use os checklists para registrar o que você já fez. Cada {trofeus ? 'troféu é concedido pela PSN' : 'conquista é desbloqueada na plataforma'} quando você cumpre os requisitos dentro do jogo.</p>
-                <p>Use Iniciar platina na plataforma e edição em que vai jogar. A jornada fica salva mesmo sem integração de conquistas. Desistir encerra essa jornada e mantém as etapas e os checklists para retomar depois.</p>
-                <p>{plataforma === 'steam'
-                  ? 'Na Steam, Iniciar platina também acompanha os desbloqueios locais da conta em uso.'
-                  : trofeus
-                    ? 'Confira os desbloqueios dos troféus na PSN. Cada edição tem seu próprio progresso no guia. Se jogar a versão PS4 por retrocompatibilidade, use a edição PS4. A Remastered mantém os troféus da lista PS5.'
-                    : 'Confira os desbloqueios das conquistas no Xbox. Use a lista Complete Edition / GOTY ou sua atualização Remastered. A edição original tem outra lista e pode mostrar Mandou ver em Atualização de título.'}</p>
+                <p>{trofeus ? preparacao.progresso.trofeus : preparacao.progresso.conquistas}</p>
+                <p>{preparacao.progresso.jornada}</p>
+                <p>{preparacao.progresso.plataformas[plataforma]}</p>
               </li>
               <li>
                 <h4>Explore com o mapa interativo</h4>
-                <p>A aba Mapa interativo reúne Pomar Branco, Velen e Novigrad, Skellige, Kaer Morhen e Toussaint. Hearts of Stone aparece junto de Velen e Novigrad. No roteiro, abra Ver locais deste passo no mapa e escolha um local para ir direto ao seu cartão.</p>
-                <p>No mapa, use a busca, selecione categorias ou amplie para tela cheia. O cartão explica o acesso e oferece os vínculos disponíveis para voltar ao passo ou ao item do checklist. Antes de agir, leia os avisos de perdíveis do roteiro. Os pontos podem revelar missões e personagens.</p>
-                <p>Marque um local depois de conferir o resultado no jogo. O mapa compartilha suas marcações entre plataformas no mesmo perfil, com separação para contas identificadas. Os checklists continuam separados por plataforma, edição e conta. Visitas, cartas, receitas e conquistas têm confirmações próprias.</p>
-                <p>O terreno e os ícones exigem internet. Os textos, pontos cadastrados e progresso ficam no aplicativo. Há locais condicionados à campanha e áreas ainda sem cobertura, como interiores e outros mundos.</p>
+                {preparacao.mapa.map((texto, indice) => <p key={indice}>{texto}</p>)}
                 <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa' }, origem)}>Abrir mapa interativo</a>
               </li>
               <li>
                 <h4>Dificuldade e ordem de jogo</h4>
-                <p>Comece uma campanha nova em <strong>Marcha da Morte!</strong> e mantenha a dificuldade até confirmar Passou no Teste, Superou o Desafio e Seguiu o Caminho. Sangue e Glória! também atende a Superou o Desafio.</p>
-                <p>Depois da campanha, você pode baixar a dificuldade para concluir o que ficou pendente. Jogue Hearts of Stone primeiro e deixe Blood and Wine para o fim.</p>
+                <p>{preparacao.campanha.inicio} <strong>{preparacao.campanha.dificuldade}</strong> {preparacao.campanha.conclusao}</p>
+                <p>{preparacao.campanha.expansoes}</p>
               </li>
               <li>
                 <h4>Saves manuais</h4>
-                <p>Alterne arquivos e guarde cópias antes dos avisos do roteiro. Uma campanha é suficiente se você conservar o save para os dois desfechos de Blood and Wine. Use um save limpo para os desbloqueios, especialmente em consoles com mods.</p>
+                <p>{preparacao.saves}</p>
               </li>
             </ul>
             <LinkDoGuia parte="roteiro" origem={origem} classe="botao botao-secundario abrir-roteiro-da-preparacao">
@@ -386,7 +364,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
 
           {parteExibida === 'roteiro' && <SecaoDoGuia parte="roteiro">
             <AvisoDoGuia titulo={trofeus ? 'Troféus perdíveis' : 'Conquistas perdíveis'}>
-              Siga os capítulos na ordem e faça um save manual antes das missões e escolhas sinalizadas.
+              {orientacoes.roteiro}
             </AvisoDoGuia>
             <form className="navegacao-capitulos" aria-label="Capítulos do roteiro" onSubmit={(evento) => {
               evento.preventDefault();
@@ -427,20 +405,19 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               {capitulo.mapa && <p className="confirmacao-do-passo">{capitulo.mapa}</p>}
 
               <ol className="passos-do-capitulo">
-                {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, video }, indice) => (
-                  <PassoDoGuia key={titulo} titulo={titulo} onde={onde} antes={antes} como={como} conferir={conferir}
+                {capitulo.passos.map(({ id, titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, video }, indice) => (
+                  <PassoDoGuia key={id} titulo={titulo} onde={onde} antes={antes} como={como} conferir={conferir}
                     id={alvoDoPassoDoMapa(indice + 1, etapaAberta.identificador)}
                     video={video && <VideoDoPasso {...video} />}
-                    midia={captura ? <CapturaDoPasso captura={capturasDosPassos[captura]} esquema={imagem} />
+                    midia={captura ? <CapturaDoPasso captura={capturas[captura]} esquema={imagem} />
                       : imagem && <EsquemaDoPasso esquema={imagem} />}>
                         {etapaAberta.identificador === 'pomar-branco' && conquista === 'card-collector' && (
                           <p className="confirmacao-do-passo">
-                            <strong>Se já saiu da região</strong>
+                            <strong>Se já saiu da região</strong>{' '}
                             {trofeus && edicao === 'ps4'
-                              ? ' Consulte a Árvore do Enforcado na sua versão de PS4. O patch 5.02 citado nas notas oficiais é da Remastered.'
+                              ? orientacoes.zoltanNoRoteiro.ps4
                               : plataforma === 'xbox'
-                                ? ' No Series X|S, atualize para 5.02 ou posterior e procure embaixo da Árvore do Enforcado, em Velen. No Xbox One, confira a recuperação na versão instalada.'
-                                : ' No patch 5.02 ou posterior, procure embaixo da Árvore do Enforcado, em Velen.'}
+                                ? orientacoes.zoltanNoRoteiro.xbox : orientacoes.zoltanNoRoteiro.demais}
                           </p>
                         )}
                         {cartaoDaConquista(conquista)}
@@ -492,8 +469,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                       <details>
                         <summary id={idDaColecaoDeGwent}>Coleção de cartas</summary>
                         <div className="conteudo-capitulo-publicado">
-                          <p>As cartas que você recebe no começo da campanha já vêm marcadas. Marque as outras cópias conforme forem obtidas. Em Blood and Wine, marque as cartas entregues em conjunto depois de receber o baralho de Skellige em Toussaint.</p>
-                          <p>Para Colecionador de cartas, confira as regiões pendentes no livro Um guia miraculoso de gwent. As cartas das expansões têm listas próprias.</p>
+                          {orientacoes.gwent.map((texto, indice) => <p key={indice}>{texto}</p>)}
                           {verChecklists(guia.listas.filter(({ identificador }) => identificador.startsWith('gwent-cartas-')))}
                         </div>
                       </details>
@@ -505,17 +481,18 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
             </div>
           </SecaoDoGuia>}
 
-          {grupos.filter(({ parte }) => parte === parteExibida).map(({ parte, dlc }) => {
+          {grupos.filter(({ parte }) => parte === parteExibida).map((grupo) => {
+            const { parte, dlc } = grupo;
             const conquistas = guia.conquistas.filter((conquista) => conquista.dlc === dlc);
             const consultarSpoiler = salvo ? criarConsultaDeSpoilers(guia.etapas, salvo) : () => null;
+            const nota = 'orientacao' in grupo ? orientacoes[grupo.orientacao] : undefined;
             return (
               <SecaoDoGuia key={parte} parte={parte}>
-                {parte === 'hearts-of-stone' && <p>Comece perto do nível indicado na missão, em geral 30–32. Consulte os avisos para
-                  {' '}<LinkDoGuia parte="roteiro" alvo="guia-etapa-hos-inicio" origem={origem}>casamento e leilão</LinkDoGuia> e para o
-                  {' '}<LinkDoGuia parte="roteiro" alvo="guia-etapa-hos-final" origem={origem}>mundo pintado</LinkDoGuia> antes de avançar.</p>}
-                {parte === 'blood-and-wine' && <p>Comece depois da campanha, em geral a partir do nível 34. Consulte os avisos antes do
-                  {' '}<LinkDoGuia parte="roteiro" alvo="guia-etapa-baw-inicio" origem={origem}>primeiro combate em Toussaint</LinkDoGuia> e
-                  {' '}<LinkDoGuia parte="roteiro" alvo="guia-etapa-baw-finais" origem={origem}>dos finais alternativos</LinkDoGuia>.</p>}
+                {nota && 'alvos' in grupo && <p>{nota.inicio}{' '}
+                  <LinkDoGuia parte="roteiro" alvo={`guia-etapa-${grupo.alvos[0]}`} origem={origem}>{nota.primeiroVinculo}</LinkDoGuia>
+                  {' '}{nota.transicao}{' '}
+                  <LinkDoGuia parte="roteiro" alvo={`guia-etapa-${grupo.alvos[1]}`} origem={origem}>{nota.segundoVinculo}</LinkDoGuia>
+                  {nota.fim}</p>}
                 <ObjetivosDoGuia key={parte} objetivos={conquistas} concluidas={concluidas} sincronizadas={desbloqueios}
                   rotulo={objetivos} alvo={alvoDoDestino} icone={(objetivo) => iconeDoObjetivo(objetivo.identificador)}
                   resumo={plataforma === 'xbox' && ` · ${conquistas.filter(({ identificador }) => concluidas.has(identificador))
@@ -555,14 +532,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
           </SecaoDoGuia>}
           {parteExibida === 'fontes' && <SecaoDoGuia parte="fontes">
             <ul className="fontes-guia-publicado">
-              <li><ConsultaExterna endereco={catalogos[trofeus ? edicao : plataforma]}>Lista de {objetivos} em português</ConsultaExterna></li>
-              <li><ConsultaExterna endereco={fonteDoGuia}>Notas do patch 5.02 · CD PROJEKT RED</ConsultaExterna></li>
-              <li><ConsultaExterna endereco="https://gwentcards.github.io/">Checklist externo de cartas de Gwent</ConsultaExterna></li>
-              <li><ConsultaExterna endereco="https://steamcommunity.com/sharedfiles/filedetails/?id=852367583">Gwent em português · Jogo base</ConsultaExterna></li>
-              <li><ConsultaExterna endereco="https://gamergeek.com.br/topico/2782/the-witcher-3-como-conseguir-todas-as-cartas-de-gwent-dos-dlcs">Gwent em português · Expansões</ConsultaExterna></li>
-              <li><ConsultaExterna endereco="https://cdn-l-thewitcher.cdprojektred.com/media/TW3/Pdf/GwentManuals/en-Manual-Gwent-ONLINE.pdf">
-                Manual ilustrado de Gwent · CD PROJEKT RED · em inglês
-              </ConsultaExterna></li>
+              <li><ConsultaExterna publica endereco={fontes.catalogos[trofeus ? edicao : plataforma]}>Lista de {objetivos} em português</ConsultaExterna></li>
+              {fontes.referencias.map(({ titulo, url }) => <li key={url}><ConsultaExterna publica endereco={url}>{titulo}</ConsultaExterna></li>)}
             </ul>
           </SecaoDoGuia>}
           <footer className="rodape-guia-publicado">

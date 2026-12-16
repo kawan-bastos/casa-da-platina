@@ -24,6 +24,17 @@
       "semPerdiveis": true
     },
     {
+      "id": "the-witcher-3",
+      "versao": "1.0.0",
+      "titulo": "The Witcher 3: Wild Hunt — Remastered",
+      "plataformas": ["Steam", "Xbox", "PlayStation"],
+      "estimativas": {
+        "dificuldade": { "minimo": 6 },
+        "tempo": { "minimo": 150, "maximo": 200 }
+      },
+      "semPerdiveis": false
+    },
+    {
       "id": "a-short-hike",
       "versao": "1.0.1",
       "titulo": "A Short Hike",

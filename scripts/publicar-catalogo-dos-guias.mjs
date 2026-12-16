@@ -9,7 +9,37 @@ async function gravar(destino, dados) {
 }
 
 const catalogo = await ler('catalogo-dos-guias.json');
+
+function receitasDoGuia({ lista: { identificador, titulo, dlc = null }, pontos }) {
+  return {
+    lista: { identificador, titulo, dlc },
+    pontos: pontos.map(({ local, receitas }) => ({
+      local, receitas: receitas.map(({ identificador, titulo }) => ({ identificador, titulo })),
+    })),
+  };
+}
+
+async function lerGuiaDoWitcher() {
+  const [conteudoDoGuia, roteiro, variantes, cartas, imagens, lobo, graoMestre, anterior, icones] = await Promise.all([
+    ler('guia-the-witcher-3.json'), ler('roteiro-the-witcher-3.json'), ler('plataformas-the-witcher-3.json'),
+    ler('cartas-de-gwent.json'), ler('imagens-das-cartas-de-gwent.json'), ler('receitas-lobo-kaer-morhen.json'),
+    ler('receitas-grao-mestre-toussaint.json'), ler('the-witcher-3-remastered.json'), ler('icones-das-conquistas-do-witcher.json'),
+  ]);
+  return {
+    ...conteudoDoGuia,
+    icones,
+    dadosDoRoteiro: {
+      roteiro, variantes, cartas,
+      imagensDasCartas: { raiz: imagens.raiz, cartas: imagens.cartas },
+      receitasDoLobo: receitasDoGuia(lobo),
+      receitasDeGraoMestre: receitasDoGuia(graoMestre),
+      zoltan: { etapa: anterior.guia.etapas[0], lista: anterior.guia.listas[0] },
+    },
+  };
+}
+
 async function lerGuia(id) {
+  if (id === 'the-witcher-3') return lerGuiaDoWitcher();
   if (id !== 'silent-hill-2-remake') return ler(`guia-${id}.json`);
   const [roteiro, objetivos, icones] = await Promise.all([
     ler('roteiro-silent-hill-2.json'), ler('conquistas-silent-hill-2.json'), ler('icones-das-conquistas-do-silent-hill.json'),
