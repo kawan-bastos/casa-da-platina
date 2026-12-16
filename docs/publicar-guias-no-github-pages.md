@@ -1,6 +1,6 @@
 # Catálogo oficial no GitHub Pages
 
-O GitHub Pages publica um catálogo e um pacote JSON por jogo a partir do repositório do aplicativo. Silent Hill 2 Remake e Cuphead usam as fichas dos pilotos. A Short Hike foi o primeiro jogo distribuído pela ficha genérica. O aplicativo monta o guia a partir dos dados e guarda o progresso no armazenamento local.
+O GitHub Pages publica um catálogo e um pacote JSON por jogo a partir do repositório do aplicativo. Silent Hill 2 Remake e Cuphead usam as fichas dos pilotos. A Short Hike foi o primeiro jogo distribuído pela ficha genérica. O piloto de The Witcher 3 reaproveita a ficha atual e prepara a distribuição de duas partes do guia. O aplicativo monta o guia a partir dos dados e guarda o progresso no armazenamento local.
 
 ## Primeira publicação
 
@@ -21,6 +21,14 @@ O instalador inclui uma cópia de referência. Ao abrir a ficha, uma revisão re
 Edite o [pacote do Cuphead](../conteudo/guia-cuphead.json) e incremente a versão da entrada `cuphead` no [catálogo](../conteudo/catalogo-dos-guias.json) no mesmo commit. O pacote carrega o jogo base e **The Delicious Last Course**. A seção e o resumo de progresso da expansão seguem a cobertura de cada objetivo. Os IDs de capítulos, conquistas, listas e itens são explícitos e devem permanecer ligados aos mesmos objetivos. Os esquemas locais continuam incluídos no aplicativo.
 
 O leitor consulta o catálogo compartilhado, valida e guarda o pacote de cada jogo em uma chave de cache própria. **Guias de Platina** usa o índice remoto nos cartões dos dois pilotos. Uma versão do aplicativo com a integração do Cuphead é necessária para baixar o primeiro pacote desse jogo. As revisões seguintes podem ser publicadas pelo mesmo fluxo de conteúdo.
+
+## Atualizar o piloto de The Witcher 3
+
+Edite o [pacote do Witcher 3](../conteudo/guia-the-witcher-3.json) e incremente a versão da entrada `the-witcher-3` no [catálogo](../conteudo/catalogo-dos-guias.json) no mesmo commit. O fluxo inclui `versao_esquema: 1` e publica em `guias/the-witcher-3/<versao>.json`. O pacote `1.0.0` cobre os textos de **Antes de começar** e do capítulo **Pomar Branco**. O tutorial com Vesemir, os demais capítulos e as expansões continuam no roteiro incluído no aplicativo.
+
+A ficha existente lê o pacote compatível do Pages e guarda uma cópia separada do progresso. Sem uma cópia válida no cache, usa o JSON incluído no aplicativo. Conserve as chaves de `pomarBranco.passos`. A ordem dos sete passos, seus vínculos com mídias, conquistas, checklists e mapa e as chaves de progresso ficam definidos na ficha e no roteiro. Os dados do mapa continuam no aplicativo, e a ficha continua lendo as conquistas Steam pela integração existente.
+
+Depois de publicar a `1.0.0`, abra o guia num executável que inclua o leitor do Witcher. Confira os avisos e os vínculos de ida e volta entre Pomar Branco e o mapa, inclusive pelo teclado. Salve uma etapa, marque um item e confirme que os dois permanecem após uma revisão dos textos no Pages. Confira também o progresso na edição usada e a abertura do guia sem conexão. [Registro do piloto](indice-dos-guias.md#the-witcher-3-wild-hunt)
 
 ## Adicionar um jogo pela ficha genérica
 

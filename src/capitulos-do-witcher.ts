@@ -1,4 +1,5 @@
 import type { capturasDosPassos } from './imagens-do-witcher';
+import type { TextosDoPomarBranco } from './witcher-online';
 
 export type EsquemaDoCapitulo = { arquivo: string; descricao: string; legenda: string };
 
@@ -31,6 +32,44 @@ const imagemDaTaverna = {
   descricao: 'Da placa da ponte, vá à taverna. Procure Elsa no balcão e Aldert nas mesas do salão.',
   legenda: 'Esquema de localização. Elsa e Aldert ficam dentro da mesma taverna.',
 };
+
+export function capituloDoPomarBranco({ mapa, percurso, passos }: TextosDoPomarBranco): CapituloDoWitcher {
+  function passo(id: keyof typeof passos, vinculos: Pick<PassoDoCapitulo, 'checklist' | 'conquista' | 'captura' | 'imagem' | 'video'> = {}) {
+    const { titulo, onde, antes, como, conferir } = passos[id];
+    return { titulo, onde, antes, como: como.join('\n'), conferir, ...vinculos };
+  }
+
+  return {
+    mapa,
+    percurso,
+    objetivo: 'Saia da primeira região com a carta do estudioso, as compras da taverna e a preparação de combate feitas.',
+    // A posição destes passos define os destinos dos links do mapa.
+    passos: [
+      passo('taverna'),
+      passo('cartas-de-elsa', { captura: 'elsa', imagem: imagemDaTaverna, checklist: 'gwent-regioes' }),
+      passo('partida-com-aldert', {
+        captura: 'aldert',
+        imagem: imagemDaTaverna,
+        video: { video: 'JH1s3UYiDbU', inicio: 0, titulo: 'Como jogar uma partida contra Aldert', canal: 'Echolallies',
+          resumo: 'Interface em inglês. O vídeo demonstra as rodadas contra o estudioso com cartas disponíveis em Pomar Branco.' },
+      }),
+      passo('carta-de-zoltan', {
+        captura: 'cartaDeZoltan',
+        imagem: {
+          arquivo: 'pomar-branco-zoltan.svg',
+          descricao: 'Identificação da carta Zoltan Chivay pelo nome, pela força 5 e pelo tipo combate corpo a corpo.',
+          legenda: 'Esquema de identificação. Confira o nome e a força da carta no jogo.',
+        },
+        conquista: 'card-collector',
+        checklist: 'carta-de-zoltan',
+      }),
+      passo('locais-de-poder', { conquista: 'power-overwhelming' }),
+      passo('poco-e-grifo', { captura: 'grifo', conquista: 'even-odds' }),
+      passo('nobre-de-vizima', { checklist: 'gwent-risco' }),
+    ],
+    consulta: { rotulo: 'Ver Aldert, Elsa e Bram no guia ilustrado', autor: 'Prima Games · em inglês', url: 'https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/the-gwentlefolk-of-the-northern-realms/the-gwentlefolk-of-white-orchard' },
+  };
+}
 
 export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
   preparacao: {
@@ -84,94 +123,6 @@ export const capitulosDoWitcher: Record<string, CapituloDoWitcher> = {
       },
     ],
     consulta: { rotulo: 'Ver a rota e as condições de dificuldade', autor: 'PowerPyx', url: powerPyx },
-  },
-  'pomar-branco': {
-    mapa: 'Abra os locais deste capítulo para encontrar a taverna de Elsa e Aldert, Bram, o quadro do Demônio do Poço e as seis pedras de Poder. Comece pelas compras e pela partida, antes da conversa com Vesemir que encerra a visita. Os pontos são da região de Pomar Branco; o nobre de Vizíma fica no pátio descrito no último passo e ainda não tem posição neste mapa.',
-    objetivo: 'Saia da primeira região com a carta do estudioso, as compras da taverna e a preparação de combate feitas.',
-    percurso: ['Chegada à taverna', 'Elsa no balcão', 'Aldert em uma mesa', 'Nobre no pátio de Vizíma'],
-    passos: [
-      {
-        titulo: 'Encontre a taverna e faça um save manual',
-        onde: 'Missão Lilás e Groselha, primeira parada com Vesemir',
-        antes: 'Faça as compras, vença Aldert e confira Zoltan antes de falar com Vesemir na taverna depois de matar o grifo. Essa conversa inicia O Incidente em Pomar Branco. Quando a história avançar, Elsa e Aldert saem da taverna.',
-        como: [
-          'No Diário, acompanhe Lilás e Groselha. Depois do encontro com o grifo na estrada, siga Vesemir até a taverna da aldeia, perto da placa de viagem rápida da Ponte da Canção do Desalento.',
-          'Quando terminar a conversa inicial e voltar a controlar Geralt, pause e escolha Salvar jogo. Se a opção estiver bloqueada, espere a conversa ou o combate acabar.',
-          'Escolha um espaço manual novo. Guarde esse arquivo até confirmar as compras e a carta de Zoltan.',
-        ].join('\n'),
-      },
-      {
-        titulo: 'Compre as cinco cartas de Elsa',
-        captura: 'elsa',
-        onde: 'Elsa, atrás do balcão da taverna',
-        imagem: imagemDaTaverna,
-        como: [
-          'Dentro da taverna, vá ao balcão e fale com Elsa. Escolha a opção de ver o que ela tem à venda e destaque cada carta na loja para ler seu nome.',
-          'Compre Isca, Catapulta, Comando dos Listras Azuis, Caçador de Dragões Saqueadores de Crinfrid e a carta de líder Foltest — Comandante do Norte.',
-          'Se faltarem coroas, volte antes de entregar a caçada ao grifo. Se Elsa já tiver saído, procure Bram, o mercador que você salvou do grifo, na entrada da aldeia perto da ponte. Confira o estoque dele antes de viajar para outra região.',
-        ].join('\n'),
-        conferir: 'Revise as cinco compras antes de sair da região. Zoltan vem da partida contra Aldert.',
-        checklist: 'gwent-regioes',
-      },
-      {
-        titulo: 'Vença Aldert Geert na partida de Gwent',
-        captura: 'aldert',
-        onde: 'Aldert é o estudioso sentado a uma mesa no salão da taverna',
-        imagem: imagemDaTaverna,
-        antes: 'Faça outro save manual antes de falar com Aldert, especialmente se já fez as compras. Se perder, fale com ele de novo enquanto ainda estiver na taverna ou carregue esse save.',
-        como: [
-          'Procure as mesas do salão. Fale com Aldert Geert, o estudioso de Oxenfurt, e aceite aprender ou jogar Gwent quando a opção aparecer.',
-          'Use o baralho inicial de Reinos do Norte. Em cada turno, jogue uma carta ou passe. Quando os dois passarem, vence a rodada quem tiver mais pontos na mesa. Você precisa vencer duas rodadas.',
-          'Se Aldert passar primeiro e você estiver atrás por pouco, jogue só o suficiente para ultrapassar a pontuação dele e passe. Como a mão precisa durar até o fim da partida, guarde algumas cartas fortes para a próxima rodada.',
-        ].join('\n'),
-        conferir: 'Ao vencer a partida, procure Zoltan Chivay na recompensa. Confirme no baralho no próximo passo.',
-        video: { video: 'JH1s3UYiDbU', inicio: 0, titulo: 'Como jogar uma partida contra Aldert', canal: 'Echolallies',
-          resumo: 'Interface em inglês. O vídeo demonstra as rodadas contra o estudioso com cartas disponíveis em Pomar Branco.' },
-      },
-      {
-        titulo: 'Confirme que Zoltan Chivay entrou na coleção',
-        captura: 'cartaDeZoltan',
-        onde: 'Menu de pausa → Baralho de Gwent → Reinos do Norte',
-        imagem: {
-          arquivo: 'pomar-branco-zoltan.svg',
-          descricao: 'Identificação da carta Zoltan Chivay pelo nome, pela força 5 e pelo tipo combate corpo a corpo.',
-          legenda: 'Esquema de identificação. Confira o nome e a força da carta no jogo.',
-        },
-        como: [
-          'Depois da vitória, feche o resultado e abra Baralho de Gwent pelo menu de pausa. Selecione Reinos do Norte.',
-          'Procure Zoltan Chivay entre as cartas disponíveis. É uma unidade neutra de combate corpo a corpo com força 5. Se você já a adicionou ao baralho, procure entre as cartas em uso.',
-          'Selecione a carta para conferir o nome e marque a confirmação no checklist do aplicativo. Faça um save manual com a carta já obtida antes de continuar a história.',
-        ].join('\n'),
-        conferir: 'A carta conta para a coleção assim que é obtida. Você pode mantê-la entre as cartas disponíveis.',
-        conquista: 'card-collector',
-        checklist: 'carta-de-zoltan',
-      },
-      {
-        titulo: 'Aprenda a usar os Locais de Poder',
-        onde: 'Pedras altas marcadas entre os pontos de interesse de Pomar Branco',
-        como: [
-          'Abra Ver locais deste passo no mapa. Localize as pedras de Aard, Axii, Igni e Yrden e escolha uma das duas de Quen para planejar o percurso. Pomar Branco tem seis pedras porque Quen se repete.',
-          'Descubra as placas de viagem próximas e reconheça os acessos antes da tentativa. Elimine os inimigos que atrapalharem o caminho, mantendo Marcha da Morte! nas opções.',
-          'No jogo, aproxime-se de uma pedra e segure o botão de interação até Geralt absorver o poder. Repita nas pedras dos outros sinais antes que o primeiro bônus expire.',
-          'Confira os cinco bônus ativos ao mesmo tempo e o desbloqueio de Poder para dar e vender. Se um bônus expirar, absorva aquele sinal novamente e complete o que faltar.',
-        ].join('\n'),
-        conferir: 'As marcações dos locais ajudam a lembrar quais pedras você visitou. A conquista depende dos cinco bônus simultâneos no jogo.',
-        conquista: 'power-overwhelming',
-      },
-      { titulo: 'Resolva o contrato do poço e a caçada ao grifo', captura: 'grifo', onde: 'Quadro de avisos da vila e marcadores da missão principal', como: 'Leia o aviso do Demônio do Poço e siga a investigação com os sentidos de bruxo. Para o grifo, siga o diário até falar com a herbalista e encontre o caçador que mostra a área de ataque. Conclua a caçada antes de voltar à taverna. Se usar sinais ou óleo no poço, faça O que é justo, é justo mais tarde com outros contratos.', conquista: 'even-odds' },
-      {
-        titulo: 'Desafie o nobre em Vizíma',
-        onde: 'Pátio do Castelo Real de Vizíma, depois da audiência com Emhyr',
-        como: [
-          'Depois da audiência, quando o jogo deixar você circular pelo castelo, procure o nobre nilfgaardiano sentado num banco no pátio.',
-          'Fale com ele e escolha jogar Gwent. Se o seu baralho ainda estiver fraco, volte pelo ponto de viagem do castelo depois de reforçá-lo.',
-          'Ao vencer, abra Baralho de Gwent, selecione Reinos do Norte e confira Foltest — Mestre do Cerco entre os líderes.',
-        ].join('\n'),
-        conferir: 'A carta dá força dobrada às suas unidades de cerco quando você usa a habilidade do líder.',
-        checklist: 'gwent-risco',
-      },
-    ],
-    consulta: { rotulo: 'Ver Aldert, Elsa e Bram no guia ilustrado', autor: 'Prima Games · em inglês', url: 'https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/the-gwentlefolk-of-the-northern-realms/the-gwentlefolk-of-white-orchard' },
   },
   velen: {
     mapa: 'Use Velen e Novigrad para localizar o Poleiro do Corvo, Keira, o comerciante preso de Arginas e os inícios dos contratos. Leia o cartão do ponto para saber quem procurar e as condições de acesso. Depois, ative a missão no Diário do jogo para seguir os objetivos intermediários. Faça as partidas de Gwent enquanto os personagens estiverem disponíveis.',

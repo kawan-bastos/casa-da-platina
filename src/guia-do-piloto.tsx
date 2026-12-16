@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { capitulosDasExpansoes, capitulosDoWitcher, type EsquemaDoCapitulo } from './capitulos-do-witcher';
+import { capituloDoPomarBranco, capitulosDasExpansoes, capitulosDoWitcher, type EsquemaDoCapitulo } from './capitulos-do-witcher';
 import { caminhoDasConquistasSteam, CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import iconesDoWitcher from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
@@ -28,6 +28,7 @@ import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a
 import { alvoDoPassoDoMapa, marcadoresDaListaDoWitcher, marcadoresDoCapituloDoWitcher, marcadoresDoItemDoWitcher, marcadoresDoPassoDoWitcher } from './mapa-do-witcher';
 import { iconeDoPontoDoWitcher } from './cartografia-do-witcher';
 import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
+import { usarTextosDoWitcher } from './witcher-online';
 
 const tituloDoGuia = 'titulo-guia-publicado';
 const idDaColecaoDeGwent = 'guia-lista-colecao-de-cartas';
@@ -162,6 +163,7 @@ type Propriedades = {
 export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, aoEscolher, avisoDaEscolha }: Propriedades) {
   const { estado, gravando, aviso, recarregar, salvar } = progresso;
   const { estado: estadoSteam } = useRastreamentoSteam();
+  const { preparacao, pomarBranco } = usarTextosDoWitcher();
   const guia = guiasDoWitcher[plataforma];
   const etapasDoRoteiro = guia.etapas.filter((etapa) => etapa.identificador !== etapaDaCartaDeZoltan.identificador);
   const salvo = estado.estado === 'pronto' ? estado.progresso : undefined;
@@ -181,7 +183,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   const etapaAberta = etapasDoRoteiro.find(({ identificador }) => identificador === (etapaSolicitada ?? etapaSalva))
     ?? etapasDoRoteiro[0];
   const indiceDoCapitulo = etapasDoRoteiro.indexOf(etapaAberta);
-  const capitulo = capitulos[etapaAberta.identificador];
+  const capitulo = etapaAberta.identificador === 'pomar-branco'
+    ? capituloDoPomarBranco(pomarBranco) : capitulos[etapaAberta.identificador];
   const colecionaveis = parteExibida === 'roteiro' ? colecionaveisDoCapituloDoWitcher(etapaAberta) : [];
   const trofeus = plataforma === 'playstation';
   const objetivos = trofeus ? 'troféus' : 'conquistas';
@@ -333,50 +336,32 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
 
           {parteExibida === 'preparacao' && <SecaoDoGuia parte="preparacao">
             <AvisoDoGuia titulo="O roteiro contém spoilers">
-              O passo a passo revela acontecimentos da história e escolhas importantes para ajudar você a concluir os objetivos da plataforma com menos retrabalho.
-              Use o roteiro se quiser buscar a platina ou o 100% já na primeira campanha, ou se já tiver terminado o jogo pelo menos uma vez.
-              Seguir o roteiro pode prejudicar a experiência de descobrir a história por conta própria. Use por sua conta e risco.
+              {preparacao.aviso}
             </AvisoDoGuia>
             <ul className="avisos-de-preparacao">
               <li>
                 <h4>{trofeus ? 'Platina e 100%' : 'Meta de 100%'}</h4>
-                <p>{trofeus
-                  ? 'Em The Witcher 3: Wild Hunt, a PSN concede a platina O limite das possibilidades quando você obtém os outros 52 troféus do jogo base na mesma edição.'
-                  : plataforma === 'xbox'
-                    ? 'Para completar The Witcher 3: Wild Hunt no Xbox, obtenha as 78 conquistas e 2.000 G na mesma edição.'
-                    : 'Para completar The Witcher 3: Wild Hunt na Steam, obtenha as 78 conquistas do jogo base e das duas expansões.'}</p>
-                <p>{trofeus
-                  ? 'Para chegar a 100%, são 79 troféus ao todo. O jogo base tem 53, contando a platina, e cada expansão tem 13.'
-                  : plataforma === 'xbox'
-                    ? 'O jogo base vale 52 conquistas e 1.000 G. Hearts of Stone e Blood and Wine valem 13 conquistas e 500 G cada. A conquista Mandou ver vale 50 G e está em Hearts of Stone no roteiro.'
-                    : 'O jogo base tem 52 conquistas. Hearts of Stone e Blood and Wine têm 13 cada.'}</p>
+                {preparacao.metas[plataforma].map((texto, indice) => <p key={indice}>{texto}</p>)}
               </li>
               <li>
                 <h4>Progresso neste guia</h4>
-                <p>Use os checklists para registrar o que você já fez. Cada {trofeus ? 'troféu é concedido pela PSN' : 'conquista é desbloqueada na plataforma'} quando você cumpre os requisitos dentro do jogo.</p>
-                <p>Use Iniciar platina na plataforma e edição em que vai jogar. A jornada fica salva mesmo sem integração de conquistas. Desistir encerra essa jornada e mantém as etapas e os checklists para retomar depois.</p>
-                <p>{plataforma === 'steam'
-                  ? 'Na Steam, Iniciar platina também acompanha os desbloqueios locais da conta em uso.'
-                  : trofeus
-                    ? 'Confira os desbloqueios dos troféus na PSN. Cada edição tem seu próprio progresso no guia. Se jogar a versão PS4 por retrocompatibilidade, use a edição PS4. A Remastered mantém os troféus da lista PS5.'
-                    : 'Confira os desbloqueios das conquistas no Xbox. Use a lista Complete Edition / GOTY ou sua atualização Remastered. A edição original tem outra lista e pode mostrar Mandou ver em Atualização de título.'}</p>
+                <p>{trofeus ? preparacao.progresso.trofeus : preparacao.progresso.conquistas}</p>
+                <p>{preparacao.progresso.jornada}</p>
+                <p>{preparacao.progresso.plataformas[plataforma]}</p>
               </li>
               <li>
                 <h4>Explore com o mapa interativo</h4>
-                <p>A aba Mapa interativo reúne Pomar Branco, Velen e Novigrad, Skellige, Kaer Morhen e Toussaint. Hearts of Stone aparece junto de Velen e Novigrad. No roteiro, abra Ver locais deste passo no mapa e escolha um local para ir direto ao seu cartão.</p>
-                <p>No mapa, use a busca, selecione categorias ou amplie para tela cheia. O cartão explica o acesso e oferece os vínculos disponíveis para voltar ao passo ou ao item do checklist. Antes de agir, leia os avisos de perdíveis do roteiro. Os pontos podem revelar missões e personagens.</p>
-                <p>Marque um local depois de conferir o resultado no jogo. O mapa compartilha suas marcações entre plataformas no mesmo perfil, com separação para contas identificadas. Os checklists continuam separados por plataforma, edição e conta. Visitas, cartas, receitas e conquistas têm confirmações próprias.</p>
-                <p>O terreno e os ícones exigem internet. Os textos, pontos cadastrados e progresso ficam no aplicativo. Há locais condicionados à campanha e áreas ainda sem cobertura, como interiores e outros mundos.</p>
+                {preparacao.mapa.map((texto, indice) => <p key={indice}>{texto}</p>)}
                 <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa' }, origem)}>Abrir mapa interativo</a>
               </li>
               <li>
                 <h4>Dificuldade e ordem de jogo</h4>
-                <p>Comece uma campanha nova em <strong>Marcha da Morte!</strong> e mantenha a dificuldade até confirmar Passou no Teste, Superou o Desafio e Seguiu o Caminho. Sangue e Glória! também atende a Superou o Desafio.</p>
-                <p>Depois da campanha, você pode baixar a dificuldade para concluir o que ficou pendente. Jogue Hearts of Stone primeiro e deixe Blood and Wine para o fim.</p>
+                <p>{preparacao.campanha.inicio} <strong>{preparacao.campanha.dificuldade}</strong> {preparacao.campanha.conclusao}</p>
+                <p>{preparacao.campanha.expansoes}</p>
               </li>
               <li>
                 <h4>Saves manuais</h4>
-                <p>Alterne arquivos e guarde cópias antes dos avisos do roteiro. Uma campanha é suficiente se você conservar o save para os dois desfechos de Blood and Wine. Use um save limpo para os desbloqueios, especialmente em consoles com mods.</p>
+                <p>{preparacao.saves}</p>
               </li>
             </ul>
             <LinkDoGuia parte="roteiro" origem={origem} classe="botao botao-secundario abrir-roteiro-da-preparacao">
@@ -428,7 +413,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
 
               <ol className="passos-do-capitulo">
                 {capitulo.passos.map(({ titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, video }, indice) => (
-                  <PassoDoGuia key={titulo} titulo={titulo} onde={onde} antes={antes} como={como} conferir={conferir}
+                  <PassoDoGuia key={indice} titulo={titulo} onde={onde} antes={antes} como={como} conferir={conferir}
                     id={alvoDoPassoDoMapa(indice + 1, etapaAberta.identificador)}
                     video={video && <VideoDoPasso {...video} />}
                     midia={captura ? <CapturaDoPasso captura={capturasDosPassos[captura]} esquema={imagem} />

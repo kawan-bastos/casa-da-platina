@@ -1,0 +1,122 @@
+{
+  "preparacao": {
+    "aviso": "O passo a passo revela acontecimentos da história e escolhas importantes para ajudar você a concluir os objetivos da plataforma com menos retrabalho. Use o roteiro se quiser buscar a platina ou o 100% já na primeira campanha, ou se já tiver terminado o jogo pelo menos uma vez. Seguir o roteiro pode prejudicar a experiência de descobrir a história por conta própria. Use por sua conta e risco.",
+    "metas": {
+      "steam": [
+        "Para completar The Witcher 3: Wild Hunt na Steam, obtenha as 78 conquistas do jogo base e das duas expansões.",
+        "O jogo base tem 52 conquistas. Hearts of Stone e Blood and Wine têm 13 cada."
+      ],
+      "xbox": [
+        "Para completar The Witcher 3: Wild Hunt no Xbox, obtenha as 78 conquistas e 2.000 G na mesma edição.",
+        "O jogo base vale 52 conquistas e 1.000 G. Hearts of Stone e Blood and Wine valem 13 conquistas e 500 G cada. A conquista Mandou ver vale 50 G e está em Hearts of Stone no roteiro."
+      ],
+      "playstation": [
+        "Em The Witcher 3: Wild Hunt, a PSN concede a platina O limite das possibilidades quando você obtém os outros 52 troféus do jogo base na mesma edição.",
+        "Para chegar a 100%, são 79 troféus ao todo. O jogo base tem 53, contando a platina, e cada expansão tem 13."
+      ]
+    },
+    "progresso": {
+      "conquistas": "Use os checklists para registrar o que você já fez. Cada conquista é desbloqueada na plataforma quando você cumpre os requisitos dentro do jogo.",
+      "trofeus": "Use os checklists para registrar o que você já fez. Cada troféu é concedido pela PSN quando você cumpre os requisitos dentro do jogo.",
+      "jornada": "Use Iniciar platina na plataforma e edição em que vai jogar. A jornada fica salva mesmo sem integração de conquistas. Desistir encerra essa jornada e mantém as etapas e os checklists para retomar depois.",
+      "plataformas": {
+        "steam": "Na Steam, Iniciar platina também acompanha os desbloqueios locais da conta em uso.",
+        "xbox": "Confira os desbloqueios das conquistas no Xbox. Use a lista Complete Edition / GOTY ou sua atualização Remastered. A edição original tem outra lista e pode mostrar Mandou ver em Atualização de título.",
+        "playstation": "Confira os desbloqueios dos troféus na PSN. Cada edição tem seu próprio progresso no guia. Se jogar a versão PS4 por retrocompatibilidade, use a edição PS4. A Remastered mantém os troféus da lista PS5."
+      }
+    },
+    "mapa": [
+      "A aba Mapa interativo reúne Pomar Branco, Velen e Novigrad, Skellige, Kaer Morhen e Toussaint. Hearts of Stone aparece junto de Velen e Novigrad. No roteiro, abra Ver locais deste passo no mapa e escolha um local para ir direto ao seu cartão.",
+      "No mapa, use a busca, selecione categorias ou amplie para tela cheia. O cartão explica o acesso e oferece os vínculos disponíveis para voltar ao passo ou ao item do checklist. Antes de agir, leia os avisos de perdíveis do roteiro. Os pontos podem revelar missões e personagens.",
+      "Marque um local depois de conferir o resultado no jogo. O mapa compartilha suas marcações entre plataformas no mesmo perfil, com separação para contas identificadas. Os checklists continuam separados por plataforma, edição e conta. Visitas, cartas, receitas e conquistas têm confirmações próprias.",
+      "O terreno e os ícones exigem internet. Os textos dos cartões, os pontos cadastrados e o progresso ficam no aplicativo. Há locais condicionados à campanha e áreas ainda sem cobertura, como interiores e outros mundos."
+    ],
+    "campanha": {
+      "inicio": "Comece uma campanha nova em",
+      "dificuldade": "Marcha da Morte!",
+      "conclusao": "e mantenha a dificuldade até confirmar Passou no Teste, Superou o Desafio e Seguiu o Caminho. Sangue e Glória! também atende a Superou o Desafio.",
+      "expansoes": "Depois da campanha, você pode baixar a dificuldade para concluir o que ficou pendente. Jogue Hearts of Stone primeiro e deixe Blood and Wine para o fim."
+    },
+    "saves": "Alterne arquivos e guarde cópias antes dos avisos do roteiro. Uma campanha é suficiente se você conservar o save para os dois desfechos de Blood and Wine. Use um save limpo para os desbloqueios, especialmente em consoles com mods."
+  },
+  "pomarBranco": {
+    "percurso": [
+      "Chegada à taverna",
+      "Elsa no balcão",
+      "Aldert em uma mesa",
+      "Nobre no pátio de Vizíma"
+    ],
+    "mapa": "Abra os locais deste capítulo para encontrar a taverna de Elsa e Aldert, Bram, o quadro do Demônio do Poço e as seis pedras de Poder. Comece pelas compras e pela partida, antes da conversa com Vesemir que encerra a visita. Os pontos são da região de Pomar Branco; o nobre de Vizíma fica no pátio descrito no último passo e ainda não tem posição neste mapa.",
+    "passos": {
+      "taverna": {
+        "titulo": "Encontre a taverna e faça um save manual",
+        "onde": "Missão Lilás e Groselha, primeira parada com Vesemir",
+        "antes": "Faça as compras, vença Aldert e confira Zoltan antes de falar com Vesemir na taverna depois de matar o grifo. Essa conversa inicia O Incidente em Pomar Branco. Quando a história avançar, Elsa e Aldert saem da taverna.",
+        "como": [
+          "No Diário, acompanhe Lilás e Groselha. Depois do encontro com o grifo na estrada, siga Vesemir até a taverna da aldeia, perto da placa de viagem rápida da Ponte da Canção do Desalento.",
+          "Quando terminar a conversa inicial e voltar a controlar Geralt, pause e escolha Salvar jogo. Se a opção estiver bloqueada, espere a conversa ou o combate acabar.",
+          "Escolha um espaço manual novo. Guarde esse arquivo até confirmar as compras e a carta de Zoltan."
+        ]
+      },
+      "cartas-de-elsa": {
+        "titulo": "Compre as cinco cartas de Elsa",
+        "onde": "Elsa, atrás do balcão da taverna",
+        "como": [
+          "Dentro da taverna, vá ao balcão e fale com Elsa. Escolha a opção de ver o que ela tem à venda e destaque cada carta na loja para ler seu nome.",
+          "Compre Isca, Catapulta, Comando dos Listras Azuis, Caçador de Dragões Saqueadores de Crinfrid e a carta de líder Foltest — Comandante do Norte.",
+          "Se faltarem coroas, volte antes de entregar a caçada ao grifo. Se Elsa já tiver saído, procure Bram, o mercador que você salvou do grifo, na entrada da aldeia perto da ponte. Confira o estoque dele antes de viajar para outra região."
+        ],
+        "conferir": "Revise as cinco compras antes de sair da região. Zoltan vem da partida contra Aldert."
+      },
+      "partida-com-aldert": {
+        "titulo": "Vença Aldert Geert na partida de Gwent",
+        "onde": "Aldert é o estudioso sentado a uma mesa no salão da taverna",
+        "antes": "Faça outro save manual antes de falar com Aldert, especialmente se já fez as compras. Se perder, fale com ele de novo enquanto ainda estiver na taverna ou carregue esse save.",
+        "como": [
+          "Procure as mesas do salão. Fale com Aldert Geert, o estudioso de Oxenfurt, e aceite aprender ou jogar Gwent quando a opção aparecer.",
+          "Use o baralho inicial de Reinos do Norte. Em cada turno, jogue uma carta ou passe. Quando os dois passarem, vence a rodada quem tiver mais pontos na mesa. Você precisa vencer duas rodadas.",
+          "Se Aldert passar primeiro e você estiver atrás por pouco, jogue só o suficiente para ultrapassar a pontuação dele e passe. Como a mão precisa durar até o fim da partida, guarde algumas cartas fortes para a próxima rodada."
+        ],
+        "conferir": "Ao vencer a partida, procure Zoltan Chivay na recompensa. Confirme no baralho no próximo passo."
+      },
+      "carta-de-zoltan": {
+        "titulo": "Confirme que Zoltan Chivay entrou na coleção",
+        "onde": "Menu de pausa → Baralho de Gwent → Reinos do Norte",
+        "como": [
+          "Depois da vitória, feche o resultado e abra Baralho de Gwent pelo menu de pausa. Selecione Reinos do Norte.",
+          "Procure Zoltan Chivay entre as cartas disponíveis. É uma unidade neutra de combate corpo a corpo com força 5. Se você já a adicionou ao baralho, procure entre as cartas em uso.",
+          "Selecione a carta para conferir o nome e marque a confirmação no checklist do aplicativo. Faça um save manual com a carta já obtida antes de continuar a história."
+        ],
+        "conferir": "A carta conta para a coleção assim que é obtida. Você pode mantê-la entre as cartas disponíveis."
+      },
+      "locais-de-poder": {
+        "titulo": "Aprenda a usar os Locais de Poder",
+        "onde": "Pedras altas marcadas entre os pontos de interesse de Pomar Branco",
+        "como": [
+          "Abra Ver locais deste passo no mapa. Localize as pedras de Aard, Axii, Igni e Yrden e escolha uma das duas de Quen para planejar o percurso. Pomar Branco tem seis pedras porque Quen se repete.",
+          "Descubra as placas de viagem próximas e reconheça os acessos antes da tentativa. Elimine os inimigos que atrapalharem o caminho, mantendo Marcha da Morte! nas opções.",
+          "No jogo, aproxime-se de uma pedra e segure o botão de interação até Geralt absorver o poder. Repita nas pedras dos outros sinais antes que o primeiro bônus expire.",
+          "Confira os cinco bônus ativos ao mesmo tempo e o desbloqueio de Poder para dar e vender. Se um bônus expirar, absorva aquele sinal novamente e complete o que faltar."
+        ],
+        "conferir": "As marcações dos locais ajudam a lembrar quais pedras você visitou. A conquista depende dos cinco bônus simultâneos no jogo."
+      },
+      "poco-e-grifo": {
+        "titulo": "Resolva o contrato do poço e a caçada ao grifo",
+        "onde": "Quadro de avisos da vila e marcadores da missão principal",
+        "como": [
+          "Leia o aviso do Demônio do Poço e siga a investigação com os sentidos de bruxo. Para o grifo, siga o diário até falar com a herbalista e encontre o caçador que mostra a área de ataque. Conclua a caçada antes de voltar à taverna. Se usar sinais ou óleo no poço, faça O que é justo, é justo mais tarde com outros contratos."
+        ]
+      },
+      "nobre-de-vizima": {
+        "titulo": "Desafie o nobre em Vizíma",
+        "onde": "Pátio do Castelo Real de Vizíma, depois da audiência com Emhyr",
+        "como": [
+          "Depois da audiência, quando o jogo deixar você circular pelo castelo, procure o nobre nilfgaardiano sentado num banco no pátio.",
+          "Fale com ele e escolha jogar Gwent. Se o seu baralho ainda estiver fraco, volte pelo ponto de viagem do castelo depois de reforçá-lo.",
+          "Ao vencer, abra Baralho de Gwent, selecione Reinos do Norte e confira Foltest — Mestre do Cerco entre os líderes."
+        ],
+        "conferir": "A carta dá força dobrada às suas unidades de cerco quando você usa a habilidade do líder."
+      }
+    }
+  }
+}
