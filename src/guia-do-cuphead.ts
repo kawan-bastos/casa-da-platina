@@ -4,7 +4,9 @@ import { capitulosDoCuphead, type CapituloCuphead, type PassoCuphead } from './c
 import type { Conquista, Guia, ListaDeVerificacao, Pacote } from './pacotes';
 
 export { capitulosDoCuphead };
-export const resumoDoCuphead = catalogoDosGuias.guias.find(({ id }) => id === 'cuphead')!;
+export const resumoDoCuphead = catalogoDosGuias.guias
+  .filter((entrada) => entrada.ficha === undefined)
+  .find(({ id }) => id === 'cuphead')!;
 export const idSteamDoCuphead = 268910;
 export const caminhoDoCuphead = '#/jogos/steam/268910';
 export const slugDoCuphead = 'cuphead';
