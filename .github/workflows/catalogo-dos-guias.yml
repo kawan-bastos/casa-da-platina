@@ -8,6 +8,8 @@ on:
       - "scripts/publicar-catalogo-dos-guias.mjs"
       - "conteudo/catalogo-dos-guias.json"
       - "conteudo/guia-*.json"
+      - "conteudo/descricoes-mapa-*.json"
+      - "conteudo/mapa-*.json"
       - "conteudo/midias/**"
       - "conteudo/*silent-hill*.json"
       - "conteudo/*witcher*.json"

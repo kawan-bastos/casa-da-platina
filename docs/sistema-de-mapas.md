@@ -15,6 +15,8 @@ O [procedimento de compilação debug](desenvolvimento.md#compilação-debug-sol
 
 ## Resultado esperado e acesso
 
+O pacote de mapas pelo Pages reúne os 1.976 pontos das cinco regiões do Witcher. A versão do mapa é independente da versão do guia. As projeções, os endereços dos tiles e os arquivos dos ícones continuam nas fontes atuais. A ficha genérica também abre a aba **Mapa interativo** para jogos cadastrados com um pacote de imagem por região. [Publicação dos mapas](publicar-guias-no-github-pages.md#publicar-uma-revisão-do-mapa-de-the-witcher-3)
+
 ### Guia readaptado ao mapa atual · 15 de dezembro de 2026
 
 O commit local `1041f94` aproxima o roteiro das cinco regiões existentes. `CapituloDoWitcher.mapa` contém orientação contextual opcional, exibida junto ao percurso. Os 12 capítulos após a preparação explicam como usar as relações regionais e os prazos, incluindo compras de Gwent, contratos e receitas. O capítulo de preparação continua focado em dificuldade, tutorial e saves, sem atribuir ao tutorial pontos do mapa da campanha.
@@ -31,7 +33,7 @@ Abra a página de **The Witcher 3 → Mapa interativo**, quarta aba depois de **
 
 Pomar Branco deve mostrar o terreno real: estradas, rios, vegetação e assentamentos, com os ícones reconhecíveis da fonte comunitária. Não reconstruir a região como uma grade, um SVG aproximado ou círculos coloridos. Não inventar coordenadas nem deslocar pontos para evitar sobreposição. A captura de referência enviada pelo usuário orienta a composição; ela não serve para extrair novas posições de marcadores.
 
-A implementação atual inclui Pomar Branco, com 58 pontos, Velen e Novigrad, com **700 posições**, incluindo Oxenfurt e Hearts of Stone no mesmo terreno, **Skellige, com 721 posições**, **Kaer Morhen, com 64 posições**, e **Toussaint, com 433 posições de Blood and Wine**. Foram preservados os 599 pontos anteriores do continente (469 iniciais + 130 de contratos, missões e Gwent) e as 101 posições da expansão. Não criar uma divisão geográfica inventada nem outra região só para Hearts of Stone. O conteúdo chega com o aplicativo, sem importação manual de JSON ou instalação de pacote pelo jogador. O terreno e os ícones exigem conexão; os dados, os textos e o progresso são locais. Não afirmar que todos os baús, NPCs ou missões da edição atual estão cobertos. A candidata v0.12.0 inclui as cinco regiões, as 30 receitas individuais de Toussaint e as revisões atuais. Não houve testes, medição ou conferência no aplicativo; o registro do build está em [Verificações](verificacoes-de-versao.md#candidata-v0120-beta-para-windows).
+A implementação inclui Pomar Branco, com 58 pontos, Velen e Novigrad, com **700 posições**, incluindo Oxenfurt e Hearts of Stone no mesmo terreno, **Skellige, com 721 posições**, **Kaer Morhen, com 64 posições**, e **Toussaint, com 433 posições de Blood and Wine**. Foram preservados os 599 pontos anteriores do continente (469 iniciais + 130 de contratos, missões e Gwent) e as 101 posições da expansão. Não criar uma divisão geográfica inventada nem outra região só para Hearts of Stone. O aplicativo inclui uma cópia das cinco regiões. O progresso fica no dispositivo e o pacote atualiza posições, descrições, categorias e referências dos pontos. O terreno e os ícones continuam nas fontes atuais. Não afirmar que todos os baús, NPCs ou missões da edição atual estão cobertos. O build da candidata v0.12.0 pertence à etapa anterior à leitura do Pages. [Verificações](verificacoes-de-versao.md#candidata-v0120-beta-para-windows)
 
 ## Composição visual que deve ser preservada
 
@@ -87,7 +89,8 @@ FichaDoPiloto
 | [mapa-da-regiao.tsx](../src/mapa-da-regiao.tsx) | Ciclo de vida do Leaflet, projeção, limites, redimensionamento, terreno, ícones e seleção. |
 | [cartografia-do-witcher.ts](../src/cartografia-do-witcher.ts) | Revisões fixadas, URLs dos tiles/ícones, limites, posições originais, dimensões dos ícones e cálculo do zoom mínimo. |
 | [mapa-do-witcher.ts](../src/mapa-do-witcher.ts) | Adapta o JSON, aplica descrições atuais, retira spoilers deste mapa e associa pontos aos passos. Também mantém a função das chaves antigas para migração. |
-| [textos-do-mapa-witcher.ts](../src/textos-do-mapa-witcher.ts) | Descrições concisas em português por tipo e por ponto específico. |
+| [mapa-online.ts](../src/mapa-online.ts) e [mapa-witcher-online.ts](../src/mapa-witcher-online.ts) | Validação dos mapas publicados e uso do pacote completo com reserva incluída no Witcher 3. |
+| [mapa-da-ficha-oficial.tsx](../src/mapa-da-ficha-oficial.tsx) | Controles, imagens, ícones e links para o guia na ficha genérica. |
 | [mapa-pomar-branco.json](../conteudo/mapa-pomar-branco.json) | Camadas, 58 IDs estáveis, dados de origem, coordenadas originais e campos antigos de compatibilidade. |
 | [mapa-velen-novigrad.json](../conteudo/mapa-velen-novigrad.json) | 700 posições do continente: 599 anteriores e 101 de Hearts of Stone; coordenadas planas, nomes originais e anteriores pesquisáveis, vínculos aos passos e itens. |
 | [mapa-hearts-of-stone.json](../conteudo/mapa-hearts-of-stone.json), [gerador](../scripts/gerar-mapa-hearts-of-stone.mjs) e [conteúdo editorial](../scripts/conteudo-mapa-hearts-of-stone.mjs) | 101 adições explícitas da expansão, exclusão de mod/Blood and Wine, prefixos estáveis, textos e vínculos. Gerar antes do mapa principal; não duplicar a importação em execução. |

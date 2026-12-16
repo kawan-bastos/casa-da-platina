@@ -7,7 +7,7 @@ import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import './mapas-do-jogo.css';
 import './mapa-integrado.css';
-import type { CartografiaDoMapa } from './cartografia-do-witcher';
+import type { CartografiaDoMapa, IconeDoMapa } from './cartografia-do-witcher';
 import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
 import { ProtecaoDoMapa } from './protecao-do-mapa';
 import { Icone } from './inicio';
@@ -22,6 +22,9 @@ type ContextoDoMapa = {
   imagemIncluida?: string;
   cartografia?: CartografiaDoMapa;
   cartografias?: ReadonlyMap<string, CartografiaDoMapa>;
+  imagensOnline?: boolean;
+  icones?: ReadonlyMap<string, IconeDoMapa>;
+  iconesDasCamadas?: ReadonlyMap<string, string>;
   integrado?: boolean;
   informacaoDoMapa?: ReactNode;
   informacaoDaRegiao?: (regiao: RegiaoDeMapa) => ReactNode;
@@ -179,6 +182,7 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
       )}
       {aviso?.origem === 'mapa' && <p className="aviso aviso-erro" role="alert">{aviso.mensagem}</p>}
       <NavegacaoDaRegiao key={regiao.identificador} {...contexto} mapa={mapa} regiao={regiao}
+        imagemIncluida={contexto.imagensOnline ? regiao.imagem : contexto.imagemIncluida}
         marcadorInicial={regiaoDoMarcador && regiaoDoMarcador !== regiao.identificador ? undefined : contexto.marcadorInicial}
         cartografia={contexto.cartografias?.get(regiao.identificador) ?? contexto.cartografia}
         informacaoDoMapa={contexto.informacaoDaRegiao?.(regiao) ?? contexto.informacaoDoMapa}
@@ -207,7 +211,7 @@ type PropriedadesDaNavegacao = ContextoDoMapa & {
 
 function NavegacaoDaRegiao({
   pacote, mapa, regiao, guia, controle, conquistasSteam, cores, camadasOcultas, alternarCamada, ocultarConcluidos,
-  imagemIncluida, cartografia, integrado, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
+  imagemIncluida, cartografia, icones, iconesDasCamadas, integrado, conclusaoIndividual, renderizarVinculos, marcadorInicial, etapaAtual,
   opcoes, seletorDeRegiao, alternarTodasAsCamadas, informacaoDoMapa, telaCheia, alternarTelaCheia, filtrarMarcador,
 }: PropriedadesDaNavegacao) {
   const [busca, definirBusca] = useState('');
@@ -230,11 +234,11 @@ function NavegacaoDaRegiao({
   const marcacoes = useMemo(() => ({
     conquistas: new Set([...marcacoesManuais.conquistas, ...conquistasSteam]), itens: marcacoesManuais.itens,
   }), [marcacoesManuais, conquistasSteam]);
+  const iconesDaRegiao = cartografia?.icones ?? icones;
   const catalogo = useMemo(() => {
     const consultar = criarConsultaDeSpoilers(guia?.etapas ?? [], { modo_spoilers: modoSpoilers, etapa_atual: etapaSalva });
     return revelarMarcadores(regiao.marcadores, consultar).map((marcador) => ({
-      marcador,
-      indice: normalizarTextoDeBusca(`${marcador.titulo} ${marcador.texto} ${marcador.termos_busca ?? ''} ${marcador.textoDoSpoiler ?? ''}`),
+      marcador, indice: normalizarTextoDeBusca(`${marcador.titulo} ${marcador.texto} ${marcador.termos_busca ?? ''} ${marcador.textoDoSpoiler ?? ''}`),
     }));
   }, [regiao, guia, modoSpoilers, etapaSalva]);
   const camadasDaRegiao = useMemo(() => new Set(catalogo.map(({ marcador }) => marcador.camada)), [catalogo]);
@@ -311,20 +315,23 @@ function NavegacaoDaRegiao({
               definirLimite(tamanhoDaPagina);
               definirSelecionado(null);
             }}><Icone nome="resumo" /> Todos</button>}
-          {camadasDisponiveis.map((camada) => (
-            <label className="camada-mapa" key={camada.identificador}>
-              <input type="checkbox" checked={!camadasOcultas.has(camada.identificador)} onChange={() => {
-                definirLimite(tamanhoDaPagina);
-                definirSelecionado(null);
-                alternarCamada(camada.identificador);
-              }} />
-              {integrado && cartografia ? <img className="icone-da-categoria" alt="" aria-hidden="true"
-                src={cartografia.icones.get(regiao.marcadores.find((ponto) => ponto.camada === camada.identificador)!.identificador)?.endereco}
-                onError={(evento) => { evento.currentTarget.hidden = true; }} />
-                : <span className="cor-de-camada" aria-hidden="true" style={{ backgroundColor: cores.get(camada.identificador) }} />}
-              {camada.titulo}
-            </label>
-          ))}
+          {camadasDisponiveis.map((camada) => {
+            const ponto = regiao.marcadores.find((ponto) => ponto.camada === camada.identificador);
+            const imagem = iconesDasCamadas?.get(camada.identificador) ?? (ponto && iconesDaRegiao?.get(ponto.identificador)?.endereco);
+            return (
+              <label className="camada-mapa" key={camada.identificador}>
+                <input type="checkbox" checked={!camadasOcultas.has(camada.identificador)} onChange={() => {
+                  definirLimite(tamanhoDaPagina);
+                  definirSelecionado(null);
+                  alternarCamada(camada.identificador);
+                }} />
+                {integrado && imagem ? <img key={imagem} className="icone-da-categoria" alt="" aria-hidden="true"
+                  src={imagem} onError={(evento) => { evento.currentTarget.hidden = true; }} />
+                  : <span className="cor-de-camada" aria-hidden="true" style={{ backgroundColor: cores.get(camada.identificador) }} />}
+                {camada.titulo}
+              </label>
+            );
+          })}
         </fieldset>
       )}
       {opcoes}
@@ -332,7 +339,8 @@ function NavegacaoDaRegiao({
       <div className="navegacao-regiao">
         <ProtecaoDoMapa><Suspense fallback={<p className="estado-abertura" role="status">Carregando mapa…</p>}>
           <MapaDaRegiao pacote={pacote} mapa={mapa.identificador} regiao={regiao} marcadores={resultados}
-            imagemIncluida={imagemIncluida} cartografia={cartografia} cores={cores} selecionado={detalhe?.identificador ?? null} aoSelecionar={definirSelecionado} />
+            imagemIncluida={imagemIncluida} cartografia={cartografia} icones={iconesDaRegiao} cores={cores}
+            selecionado={detalhe?.identificador ?? null} aoSelecionar={definirSelecionado} />
         </Suspense></ProtecaoDoMapa>
         <aside className="marcadores-mapa" aria-label="Marcadores da região">
           {!integrado && campoDeBusca}
@@ -344,8 +352,8 @@ function NavegacaoDaRegiao({
               <div className="detalhe-marcador">
                 <div>
                   <div className="identidade-do-local">
-                    {integrado && cartografia?.icones.get(detalhe.identificador) && <img className="icone-do-detalhe" alt=""
-                      src={cartografia.icones.get(detalhe.identificador)!.endereco} onError={(evento) => { evento.currentTarget.hidden = true; }} />}
+                    {integrado && iconesDaRegiao?.get(detalhe.identificador) && <img className="icone-do-detalhe" alt=""
+                      src={iconesDaRegiao.get(detalhe.identificador)!.endereco} onError={(evento) => { evento.currentTarget.hidden = true; }} />}
                     <div><h3>{detalhe.titulo}</h3>
                     {integrado && <span className="regiao-do-detalhe">{regiao.titulo}</span>}</div>
                   </div>
@@ -381,7 +389,7 @@ function NavegacaoDaRegiao({
                 <li key={marcador.identificador}>
                   <button type="button" aria-pressed={marcador.identificador === selecionado}
                     onClick={() => definirSelecionado(marcador.identificador)}>
-                    {cartografia ? <IconeDoLocalNoMapa icone={cartografia.icones.get(marcador.identificador)} />
+                    {iconesDaRegiao?.has(marcador.identificador) ? <IconeDoLocalNoMapa icone={iconesDaRegiao.get(marcador.identificador)} />
                       : <span className="cor-de-camada" aria-hidden="true" style={{ backgroundColor: cores.get(marcador.camada) }} />}
                     <span>{marcador.titulo}{marcador.concluido && <span className="marcador-concluido">Concluído</span>}</span>
                   </button>

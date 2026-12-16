@@ -3,7 +3,7 @@ import { circleMarker, control, CRS, divIcon, icon, imageOverlay, latLngBounds, 
 import type { CircleMarker, Coords, Icon, ImageOverlay, LatLngBounds, LayerGroup, Map as MapaLeaflet, Marker } from 'leaflet';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import { lerImagemDeMapa, type RegiaoDeMapa } from './pacotes';
-import type { CartografiaDoMapa } from './cartografia-do-witcher';
+import type { CartografiaDoMapa, IconeDoMapa } from './cartografia-do-witcher';
 import { zoomMinimoDoTerreno } from './cartografia-do-witcher';
 import 'leaflet/dist/leaflet.css';
 
@@ -17,6 +17,7 @@ type Propriedades = {
   aoSelecionar: (identificador: string) => void;
   imagemIncluida?: string;
   cartografia?: CartografiaDoMapa;
+  icones?: ReadonlyMap<string, IconeDoMapa>;
 };
 
 type InstanciaDeMapa = {
@@ -34,6 +35,7 @@ type PontoDoMapa = ({ tipo: 'circulo'; ponto: CircleMarker } | { tipo: 'icone'; 
   concluido: boolean;
   cor?: string;
   selecionado: boolean;
+  chaveDoIcone?: string;
 };
 
 const margem = { padding: [12, 12] as [number, number], animate: false };
@@ -58,7 +60,7 @@ class CamadaComFormatosMistos extends TileLayer {
   }
 }
 
-export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar, imagemIncluida, cartografia }: Propriedades) {
+export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar, imagemIncluida, cartografia, icones }: Propriedades) {
   const area = useRef<HTMLDivElement>(null);
   const instancia = useRef<InstanciaDeMapa | null>(null);
   const [tentativa, definirTentativa] = useState(0);
@@ -196,13 +198,19 @@ export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, co
         if (cartografia && id !== selecionado && !temFoco && !janela.contains(posicao)) continue;
         presentes.add(id);
         let entrada = entradaAtual;
+        const arte = icones?.get(id);
+        const chaveDoIcone = arte && `${arte.endereco}|${arte.largura}|${arte.altura}`;
+        if (entrada && entrada.chaveDoIcone !== chaveDoIcone) {
+          motor.camada.removeLayer(entrada.ponto);
+          motor.pontos.delete(id);
+          motor.iconesIndisponiveis.delete(id);
+          entrada = undefined;
+        }
         const cor = cores.get(marcador.camada) ?? '#7dd3fc';
         if (!entrada) {
           const rotulo = document.createElement('span');
           rotulo.textContent = marcador.titulo;
-          const arte = cartografia?.icones.get(id);
-          if (coordenada && arte) {
-            const chaveDoIcone = `${arte.endereco}|${arte.largura}|${arte.altura}`;
+          if (arte && chaveDoIcone) {
             let desenho = motor.icones.get(chaveDoIcone);
             if (!desenho) {
               desenho = icon({ iconUrl: arte.endereco, iconSize: [arte.largura, arte.altura],
@@ -226,7 +234,7 @@ export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, co
                 ponto.getElement()?.classList.toggle('icone-local-selecionado', motor.pontos.get(id)?.selecionado ?? false);
               }, { once: true });
             });
-            entrada = { tipo: 'icone', ponto, titulo: marcador.titulo, concluido: marcador.concluido, cor, selecionado: false };
+            entrada = { tipo: 'icone', ponto, titulo: marcador.titulo, concluido: marcador.concluido, cor, selecionado: false, chaveDoIcone };
           } else {
             const ponto = circleMarker(posicao, { radius: 6, weight: 2,
               color: marcador.concluido ? '#dcfce7' : '#12202a', fillColor: cor,
@@ -292,7 +300,7 @@ export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, co
       motor.mapa.off('moveend zoomend resize', agendarSincronizacao);
       if (quadro !== undefined) cancelAnimationFrame(quadro);
     };
-  }, [marcadores, cores, selecionado, altura, largura, cartografia, tentativa]);
+  }, [marcadores, cores, selecionado, altura, largura, cartografia, icones, tentativa]);
 
   useEffect(() => {
     const motor = instancia.current;

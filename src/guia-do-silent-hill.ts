@@ -2,9 +2,10 @@ import catalogo from '../conteudo/conquistas-silent-hill-2.json' with { type: 'j
 import iconesPublicos from '../conteudo/icones-das-conquistas-do-silent-hill.json' with { type: 'json' };
 import roteiroIncluido from '../conteudo/roteiro-silent-hill-2.json' with { type: 'json' };
 import catalogoDosGuias from '../conteudo/catalogo-dos-guias.json' with { type: 'json' };
+import type { ResumoDeGuiaOnline } from './catalogo-dos-guias-online';
 import type { Conquista, Etapa, Guia, ListaDeVerificacao, Pacote } from './pacotes';
 
-export const resumoDoSilentHill = catalogoDosGuias.guias.find(({ id }) => id === 'silent-hill-2-remake')!;
+export const resumoDoSilentHill: ResumoDeGuiaOnline = catalogoDosGuias.guias.find(({ id }) => id === 'silent-hill-2-remake')!;
 export const idSteamDoSilentHill = 2124490;
 export const idDaPlatinaDoSilentHill = 'you-made-me-happy';
 export const caminhoDoSilentHill = '#/jogos/steam/2124490';
