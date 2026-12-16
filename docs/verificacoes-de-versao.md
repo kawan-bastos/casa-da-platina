@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Publicação de A Short Hike pela ficha genérica · 16 de dezembro de 2026
+
+**Entrega concluída.** O autor confirmou que A Short Hike `1.0.0` apareceu no catálogo e abriu em `#/jogos/guia/a-short-hike` no mesmo executável debug usado nos pilotos. A inclusão do jogo foi feita com a publicação do catálogo e do pacote JSON pelo GitHub Pages. A `main` contém o guia, a entrada de catálogo e a ficha genérica. [Pacote publicado](https://kawan-bastos.github.io/casa-da-platina/guias/a-short-hike/1.0.0.json) · [Guia na main](https://github.com/kawan-bastos/casa-da-platina/blob/main/conteudo/guia-a-short-hike.json)
+
+Após a estreia, o autor confirmou a capa vertical republicada pelo catálogo e, em outro debug, a barra de progresso do cartão em 0%. O alinhamento das barras foi compilado em um debug posterior e integrado à `main` no PR #14. A conferência visual do alinhamento permanece pendente. [Registro do guia](indice-dos-guias.md#a-short-hike) · [PR de alinhamento](https://github.com/kawan-bastos/casa-da-platina/pull/14)
+
+A conferência confirma a abertura do primeiro pacote. Uma revisão futura pode verificar o comportamento após atualizar o pacote para uma nova versão, recuperar a etapa e o checklist salvos e trocar de edição. A campanha completa nas edições Steam, Xbox e PlayStation permanece pendente. [Publicação pela ficha genérica](publicar-guias-no-github-pages.md#primeira-publicação-confirmada-com-a-short-hike)
+
 ## Debug com os cartões de Guias em destaque alinhados · 16 de dezembro de 2026
 
 O Vite preparou 180 módulos em 1,97 s. O Tauri concluiu em 8,20 s no perfil `dev`, com saída em `src-tauri/target/debug/casa-da-platina.exe` e perfil de ensaio `com.casadaplatina.ensaio-pomar`. O debug anterior ficou na mesma pasta como `casa-da-platina-antes-do-alinhamento-dos-destaques.exe`.

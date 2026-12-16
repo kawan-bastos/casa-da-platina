@@ -1,6 +1,6 @@
 # Catálogo oficial no GitHub Pages
 
-O piloto distribui os guias de Silent Hill 2 Remake e Cuphead pelo mesmo repositório do aplicativo. O Pages publica um catálogo e um pacote JSON por jogo. O aplicativo abre a ficha existente, monta o guia a partir dos dados e guarda o progresso no armazenamento local.
+O GitHub Pages publica um catálogo e um pacote JSON por jogo a partir do repositório do aplicativo. Silent Hill 2 Remake e Cuphead usam as fichas dos pilotos. A Short Hike foi o primeiro jogo distribuído pela ficha genérica. O aplicativo monta o guia a partir dos dados e guarda o progresso no armazenamento local.
 
 ## Primeira publicação
 
@@ -53,4 +53,10 @@ O exemplo pode ser cadastrado com a seguinte entrada no catálogo.
 - **Mídias.** Use imagens de origem permitida na Steam ou no Exophase ou inclua arquivos raster autorizados em `conteudo/midias/<id>/`. Eles são servidos pelo Pages em `/casa-da-platina/midias/<id>/`. Galeria, capas, ícones e imagens do roteiro usam endereços HTTPS. Para vídeos, indique o ID do YouTube e o intervalo em segundos.
 - **Progresso.** Mantenha fixos o ID do jogo, os IDs das edições e os IDs das etapas, conquistas, listas e itens. O cache do pacote e o progresso local usam armazenamentos separados. A ficha genérica inicia jornadas locais por edição. Os pilotos anteriores continuam em suas rotas e a leitura automática da Steam continua disponível nos jogos que já têm essa integração.
 
-O exemplo fica fora do catálogo publicado. Para a primeira validação após compilar o aplicativo com a ficha genérica, publique um pacote nesse formato e abra sua entrada pelo catálogo. Para verificar a atualização, salve uma etapa, marque um item e incremente a versão depois de alterar uma frase. O mesmo executável deve exibir a nova frase preservando os registros e a edição selecionada.
+O exemplo fica fora do catálogo publicado. Depois que a ficha genérica estiver no executável, publique o pacote do jogo e abra sua entrada pelo catálogo. Para verificar uma atualização do pacote, salve uma etapa, marque um item e incremente a versão depois de alterar uma frase. O mesmo executável deve exibir a nova frase com os registros e a edição selecionada.
+
+### Primeira publicação confirmada com A Short Hike
+
+O pacote `1.0.0` e a entrada `a-short-hike` no catálogo foram publicados pelo GitHub Pages. Em 16 de dezembro de 2026, o autor abriu a ficha pelo mesmo debug usado nos pilotos. Assim ficou confirmada a inclusão de um jogo novo por atualização de conteúdo, sem recompilar um executável que já tenha a ficha genérica. [Catálogo publicado](https://kawan-bastos.github.io/casa-da-platina/catalogo.json) · [Pacote publicado](https://kawan-bastos.github.io/casa-da-platina/guias/a-short-hike/1.0.0.json) · [Registro no índice](indice-dos-guias.md#a-short-hike)
+
+A capa vertical do cartão foi corrigida depois por republicação do catálogo. A barra de progresso e o alinhamento dos cartões foram alterações posteriores na interface e receberam novos debugs. O procedimento de atualizar a versão do pacote e confirmar a persistência da etapa e do checklist continua pendente para A Short Hike. [Verificações de versão](verificacoes-de-versao.md#publicação-de-a-short-hike-pela-ficha-genérica--16-de-dezembro-de-2026)
