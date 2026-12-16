@@ -11,13 +11,15 @@ A candidata local `v0.12.0` foi compilada em 15 de dezembro de 2026 e inclui o e
 | [The Witcher 3: Wild Hunt](#the-witcher-3-wild-hunt) | Steam, Xbox e PlayStation | Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Campanha de validação ainda incompleta. |
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Readaptado à interface compartilhada em 15/12/2026; conferência no app e campanha completa pendentes. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Jogo base e DLC incluídos. Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Ainda incompleta. |
-| [A Short Hike](#a-short-hike) | Steam, Xbox e PlayStation | Entrega concluída. Guia 1.0.0 publicado e aberto pela ficha genérica no mesmo debug. |
+| [A Short Hike](#a-short-hike) | Steam, Xbox e PlayStation | Guia 1.0.1 no catálogo. A estreia da versão 1.0.0 foi conferida na ficha genérica do mesmo debug. |
 
 ## A Short Hike
 
 **Entrega concluída em 16 de dezembro de 2026.** O pacote `1.0.0` cobre a partida do chalé até o Pico do Gavião e as atividades restantes do jogo base. A entrada editorial aparece em **Guias de Platina**, **Catálogo de Jogos → Jogos para descobrir** e nos destaques do **Início** quando o catálogo publicado for carregado. A rota da ficha é `#/jogos/guia/a-short-hike`. [Pacote JSON](../conteudo/guia-a-short-hike.json) · [Catálogo](../conteudo/catalogo-dos-guias.json) · [IGDB](https://www.igdb.com/games/a-short-hike)
 
-O autor confirmou que o jogo apareceu e abriu na ficha genérica do mesmo executável debug usado nos pilotos. A inclusão foi distribuída apenas pelo catálogo e pelo pacote JSON no Pages, sem recompilação do aplicativo. O guia está na `main`. [Pacote publicado](https://kawan-bastos.github.io/casa-da-platina/guias/a-short-hike/1.0.0.json) · [Registro da validação](verificacoes-de-versao.md#publicação-de-a-short-hike-pela-ficha-genérica--16-de-dezembro-de-2026)
+O autor confirmou que o jogo apareceu e abriu na ficha genérica do mesmo executável debug usado nos pilotos. A inclusão foi distribuída apenas pelo catálogo e pelo pacote JSON no Pages, sem recompilação do aplicativo. O guia está na `main`. [Registro da primeira publicação](verificacoes-de-versao.md#publicação-de-a-short-hike-pela-ficha-genérica--16-de-dezembro-de-2026)
+
+A versão `1.0.1` esclarece em **Antes de começar** que o roteiro vai primeiro ao Pico do Gavião e deixa as atividades opcionais para depois. Os IDs usados pelo progresso salvo foram preservados. A conferência desta revisão no aplicativo fica com o autor. [Pacote 1.0.1](https://kawan-bastos.github.io/casa-da-platina/guias/a-short-hike/1.0.1.json)
 
 | Plataforma | Edição coberta | Objetivo |
 | --- | --- | --- |
