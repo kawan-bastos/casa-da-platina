@@ -5,6 +5,8 @@ use tauri::AppHandle;
 pub struct ConfiguracaoDasAtualizacoes {
     versao_instalada: String,
     disponivel: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    versao_de_previa: Option<String>,
 }
 
 #[tauri::command]
@@ -24,9 +26,26 @@ pub fn ler_configuracao_das_atualizacoes(aplicativo: AppHandle) -> ConfiguracaoD
     #[cfg(not(windows))]
     let disponivel = false;
 
+    let versao = &aplicativo.package_info().version;
+    #[cfg(all(windows, debug_assertions))]
+    let versao_de_previa = if matches!(
+        std::env::var("CASA_DA_PLATINA_PREVIA_ATUALIZACAO").as_deref(),
+        Ok("1")
+    ) {
+        versao
+            .patch
+            .checked_add(1)
+            .map(|patch| format!("{}.{}.{patch}", versao.major, versao.minor))
+    } else {
+        None
+    };
+    #[cfg(not(all(windows, debug_assertions)))]
+    let versao_de_previa = None;
+
     ConfiguracaoDasAtualizacoes {
-        versao_instalada: aplicativo.package_info().version.to_string(),
+        versao_instalada: versao.to_string(),
         disponivel,
+        versao_de_previa,
     }
 }
 

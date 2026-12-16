@@ -2,7 +2,7 @@ import { Channel, invoke, isTauri } from '@tauri-apps/api/core';
 import { caminhoDasConfiguracoes } from './destinos-do-inicio';
 import { marcarNotificacoesComoLidas, registrarNotificacao } from './historico-de-notificacoes';
 
-type Configuracao = { versao_instalada: string; disponivel: boolean };
+type Configuracao = { versao_instalada: string; disponivel: boolean; versao_de_previa?: string };
 type Progresso = { etapa: 'download'; recebidos: number; total: number | null } | { etapa: 'instalacao' };
 type Situacao =
   | { etapa: 'inicial' | 'sem-canal' | 'verificando' | 'em-dia' }
@@ -18,6 +18,7 @@ type EstadoDasAtualizacoes = {
   ultimaVerificacao?: number;
   versaoAdiada?: string;
   avisoNaAbertura: boolean;
+  versaoDaPrevia?: string;
 };
 
 export const caminhoDasAtualizacoes = `${caminhoDasConfiguracoes}?categoria=atualizacoes`;
@@ -99,6 +100,14 @@ export async function verificarAtualizacoes({ naAbertura = false } = {}) {
   try {
     if (!estado.versaoInstalada) {
       const configuracao = await invoke<Configuracao>('ler_configuracao_das_atualizacoes');
+      if (configuracao.versao_de_previa) {
+        publicar({
+          versaoInstalada: configuracao.versao_instalada,
+          situacao: { etapa: 'sem-canal' },
+          versaoDaPrevia: naAbertura ? configuracao.versao_de_previa : undefined,
+        });
+        return;
+      }
       publicar({ versaoInstalada: configuracao.versao_instalada });
       lerAviso(configuracao.versao_instalada);
       if (!configuracao.disponivel) {
@@ -125,6 +134,10 @@ export function iniciarVerificacaoDeAtualizacoes() {
   if (iniciou) return;
   iniciou = true;
   void verificarAtualizacoes({ naAbertura: true });
+}
+
+export function fecharPreviaDaAtualizacao() {
+  publicar({ versaoDaPrevia: undefined });
 }
 
 export function adiarAtualizacao() {

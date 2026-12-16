@@ -1,7 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import {
   acompanharAtualizacoes, adiarAtualizacao, baixarEInstalarAtualizacao, caminhoDasAtualizacoes,
-  iniciarVerificacaoDeAtualizacoes, lerEstadoDasAtualizacoes, verificarAtualizacoes,
+  fecharPreviaDaAtualizacao, iniciarVerificacaoDeAtualizacoes, lerEstadoDasAtualizacoes, verificarAtualizacoes,
 } from './atualizacoes-do-aplicativo';
 import { Confirmacao } from './confirmacao';
 import { Icone } from './inicio';
@@ -29,20 +29,23 @@ function horarioDaVerificacao(instante: number) {
 
 export function AvisoDeAtualizacaoNaAbertura() {
   useEffect(iniciarVerificacaoDeAtualizacoes, []);
-  const { avisoNaAbertura, situacao, versaoAdiada } =
+  const { avisoNaAbertura, situacao, versaoAdiada, versaoDaPrevia } =
     useSyncExternalStore(acompanharAtualizacoes, lerEstadoDasAtualizacoes);
-  if (!avisoNaAbertura || situacao.etapa !== 'disponivel' || situacao.versao === versaoAdiada) return null;
+  const versaoDisponivel = avisoNaAbertura && situacao.etapa === 'disponivel' && situacao.versao !== versaoAdiada
+    ? situacao.versao : undefined;
+  const versao = versaoDaPrevia ?? versaoDisponivel;
+  if (!versao) return null;
 
   return (
     <Confirmacao
       titulo={textos.disponivel[0]}
-      descricao={<>A versão <strong>{situacao.versao}</strong> da Casa da Platina está disponível. {textos.disponivel[1]}</>}
+      descricao={<>A versão <strong>{versao}</strong> da Casa da Platina está disponível. {textos.disponivel[1]}</>}
       textoAcao="Baixar e instalar"
       textoCancelar="Agora não"
       estiloAcao="principal"
       ocupado={false}
-      aoCancelar={adiarAtualizacao}
-      aoConfirmar={() => {
+      aoCancelar={versaoDaPrevia ? fecharPreviaDaAtualizacao : adiarAtualizacao}
+      aoConfirmar={versaoDaPrevia ? fecharPreviaDaAtualizacao : () => {
         window.location.hash = caminhoDasAtualizacoes;
         void baixarEInstalarAtualizacao();
       }}

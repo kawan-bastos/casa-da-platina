@@ -6,6 +6,21 @@ Se a verificação de abertura encontrar uma versão superior, o aplicativo most
 
 Quem instalou a v0.11.0 ou o setup local anterior da v0.12.0 precisa instalar uma vez o novo setup da release. O canal vem embutido nessa compilação, que usa o mesmo identificador `com.casadaplatina.app` e o NSIS por usuário. Em uma atualização sobre a instalação atual, o assistente usa a mesma pasta do aplicativo e o perfil continua com seus dados locais.
 
+## Conferir o pop-up no debug
+
+Depois de recompilar o debug do Windows com essa mudança, abra o executável pela sessão abaixo. O Tauri também recebe a variável se `pnpm.cmd tauri dev` for iniciado pela mesma sessão.
+
+```powershell
+$env:CASA_DA_PLATINA_PREVIA_ATUALIZACAO = '1'
+try {
+    & .\src-tauri\target\debug\casa-da-platina.exe
+} finally {
+    Remove-Item -LiteralPath Env:CASA_DA_PLATINA_PREVIA_ATUALIZACAO
+}
+```
+
+A prévia abre o pop-up real com uma versão fictícia um número de correção acima da instalada. Nessa sessão, os dois botões e `Esc` fecham o pop-up. A prévia é local e temporária, sem consulta ao canal, download ou gravação no histórico do sino. O executável de release ignora a variável.
+
 ## Configurar a assinatura de produção
 
 Use o mesmo par de assinatura do Tauri em todas as versões deste canal. Na primeira publicação, se o projeto ainda precisar de um par, crie-o no Windows em um local protegido fora do repositório. O comando pede uma senha e grava o arquivo privado e seu correspondente `.pub`. Guarde uma cópia protegida da chave privada e da senha.

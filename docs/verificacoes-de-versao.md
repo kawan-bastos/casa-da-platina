@@ -6,6 +6,8 @@ O empacotamento foi preparado para gerar o instalador NSIS com o canal configura
 
 A verificação de abertura ganhou um pop-up para quando o Tauri encontrar uma versão superior. O sino continua registrando o aviso por versão. O usuário pode adiar naquela sessão ou iniciar o download e acompanhar o andamento nas configurações. A alteração de interface foi registrada sem compilação ou testes e aguarda conferência com duas versões assinadas. [Fluxo da notificação ao abrir](atualizacoes-do-aplicativo.md)
 
+A prévia optativa do pop-up foi acrescentada ao debug do Windows. Ela mostra uma versão fictícia pela interface real, com ações limitadas a fechar o aviso. A prévia foi preparada sem compilação, testes ou publicação e aguarda conferência após o próximo build debug. [Conferir o pop-up no debug](atualizacoes-do-aplicativo.md#conferir-o-pop-up-no-debug)
+
 ## Notificações de atualização de guia e mapa
 
 O autor abriu o debug com o perfil de ensaio `com.casadaplatina.ensaio-pomar` antes de publicar as revisões no GitHub Pages. Depois da publicação, confirmou os dois avisos no sino no mesmo executável.
