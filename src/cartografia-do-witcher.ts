@@ -6,6 +6,7 @@ import dadosDeToussaint from '../conteudo/mapa-toussaint.json' with { type: 'jso
 import terrenoExpandido from '../conteudo/cartografia-velen-expandida.json' with { type: 'json' };
 import terrenoDeKaerMorhen from '../conteudo/cartografia-kaer-morhen.json' with { type: 'json' };
 import terrenoDeToussaint from '../conteudo/cartografia-toussaint.json' with { type: 'json' };
+import type { MapaPublicado } from './mapa-online';
 
 export type IconeDoMapa = { endereco: string; largura: number; altura: number };
 export type CartografiaDoMapa = {
@@ -120,6 +121,23 @@ export const cartografiasDoWitcher: ReadonlyMap<string, CartografiaDoMapa> = new
   ['kaer-morhen', cartografiaDeKaerMorhen],
   ['toussaint', cartografiaDeToussaint],
 ]);
+
+export function cartografiasDoMapaPublicado(mapa: MapaPublicado): ReadonlyMap<string, CartografiaDoMapa> {
+  return new Map<string, CartografiaDoMapa>(mapa.regioes.map(({ identificador, marcadores }) => {
+    const terreno = cartografiasDoWitcher.get(identificador)!;
+    const coordenadas = new Map<string, readonly [number, number]>();
+    const icones = new Map<string, IconeDoMapa>();
+    for (const ponto of marcadores) {
+      if (ponto.coordenada_original) coordenadas.set(ponto.identificador, ponto.coordenada_original);
+      const medidas = ponto.tipo_icone && Object.hasOwn(tamanhos, ponto.tipo_icone) ? tamanhos[ponto.tipo_icone] : undefined;
+      if (medidas) {
+        const [arquivo, largura, altura] = medidas;
+        icones.set(ponto.identificador, { endereco: `${raizDosIcones}${arquivo}.png`, largura, altura });
+      }
+    }
+    return [identificador, { ...terreno, coordenadas, icones }];
+  }));
+}
 
 export function iconeDoPontoDoWitcher(identificador: string) {
   for (const cartografia of cartografiasDoWitcher.values()) {

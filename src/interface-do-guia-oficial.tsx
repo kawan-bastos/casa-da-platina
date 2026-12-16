@@ -8,6 +8,7 @@ import {
 import type { ConquistaDaFicha, DadosDaFichaOficial, EdicaoDaFicha } from './formato-do-guia-oficial';
 import type { ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
+import type { MapaPublicado, PontoPublicado } from './mapa-online';
 import type { Conquista, ListaDeVerificacao } from './pacotes';
 import { ListasDeVerificacao } from './roteiro-de-platina';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
@@ -31,10 +32,11 @@ function FotoDoPasso({ imagem, descricao }: { imagem: string; descricao: string 
   </figure>;
 }
 
-export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, origem, conquistas, listas, marcadas }: {
+export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, origem, conquistas, listas, marcadas, mapa }: {
   id: string; dados: DadosDaFichaOficial; edicao: EdicaoDaFicha; escolher: (id: string) => void;
   progresso: ControleDoProgresso; destino?: DestinoDoJogo; origem?: OrigemDaFicha;
   conquistas: ConquistaDaFicha[]; listas: DadosDaFichaOficial['listas']; marcadas: ReadonlySet<string>;
+  mapa?: MapaPublicado;
 }) {
   const { capitulos } = dados;
   const avancado = progresso.estado.estado === 'pronto' ? progresso.estado.progresso : undefined;
@@ -75,6 +77,17 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   const metasDoCapitulo = conquistas.filter((meta) => meta.capitulo === capitulo.id);
   const rotulo = edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas';
   const icone = (meta: ConquistaDaFicha) => <IconeDaConquista publica arquivo={meta.icone ?? null} />;
+  const pontos = mapa?.regioes.flatMap(({ marcadores }) => marcadores) ?? [];
+  function linksDoMapa(inclui: (ponto: PontoPublicado) => boolean) {
+    const vinculados = pontos.filter(inclui);
+    return vinculados.length > 0 && <ul className="vinculos-guia-publicado" aria-label="Locais no mapa">
+      {vinculados.map((ponto) => <li key={ponto.identificador}>
+        <a href={caminhoDaFichaOficial(id, { secao: 'mapa', marcador: ponto.identificador }, origem)}>
+          Ver no mapa · {ponto.titulo}
+        </a>
+      </li>)}
+    </ul>;
+  }
   function links(ids: string[]) {
     const vinculadas = verificacoes.filter((lista) => ids.includes(lista.identificador));
     return vinculadas.length > 0 && <ul className="vinculos-guia-publicado" aria-label="Checklists relacionados">
@@ -143,6 +156,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           </GrupoRecolhivelDoCapitulo>}
           <ColecionaveisDoCapitulo listas={listasDoCapitulo.filter((lista) => coletas.has(lista.identificador))}
             destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
+          {linksDoMapa((ponto) => ponto.capitulo === capitulo.id)}
           {links(listasDoCapitulo.map(({ identificador }) => identificador).filter((id) => !coletas.has(id)))}
           <nav className="continuar-capitulo" aria-label="Continuar o roteiro">
             {[capitulos[posicao - 1], capitulos[posicao + 1]].map((vizinho, lado) => vizinho && (
@@ -163,11 +177,12 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           || (avancado?.modo_spoilers === 'baseado_no_progresso' && capitulos.findIndex(({ id }) => id === avancado.etapa_atual)
             >= capitulos.findIndex(({ id }) => id === meta.spoiler?.revelar_na_etapa)) ? meta.texto : null}
         detalhes={(meta) => <><a href={caminho('roteiro', `guia-etapa-${porMeta.get(meta.identificador)?.capitulo}`)}>Ver no roteiro</a>
-          {links(meta.listas)}</>} />}
+          {links(meta.listas)}{linksDoMapa((ponto) => ponto.conquistas.includes(meta.identificador))}</>} />}
       {secao.parte === 'checklist' && <div className="capitulos-guia-publicado">
         {verificacoes.map((lista) => <details key={lista.identificador}>
           <summary id={`guia-lista-${lista.identificador}`}>{lista.titulo}</summary>
           <div className="conteudo-capitulo-publicado"><ListasDeVerificacao listas={[lista]}
+            renderizarComplementoDoItem={(item) => linksDoMapa((ponto) => ponto.itens.includes(item.identificador))}
             idDoItem={(id) => `guia-item-${id}`} controles={{ itens: new Set(avancado?.itens_concluidos),
               gravando: !avancado || progresso.gravando, aoSalvar: (alteracao) => progresso.salvar(alteracao, 'roteiro'),
               textoDoSpoiler: () => null }} /></div>

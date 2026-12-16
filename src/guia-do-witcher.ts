@@ -44,15 +44,6 @@ export const conquistaDaPlatina = 'o-limite-das-possibilidades';
 type ConquistaDoWitcher = Conquista & { gamerscore?: number; grau?: string };
 type GuiaDoWitcher = Omit<Guia, 'conquistas'> & { conquistas: ConquistaDoWitcher[] };
 
-const etapas: Etapa[] = roteiro.etapas.map((etapa) => ({
-  ...etapa,
-  alertas: etapa.alertas.map((alerta) => ({
-    ...alerta, tipo: alerta.tipo === 'perdivel' ? 'perdivel' : 'ponto_de_nao_retorno',
-  })),
-}));
-const listasDeCartas = new Map<string, ListaDeVerificacao>();
-const imagensDosColecionaveis = new Map<string, string>();
-const arquivosDasCartas: Readonly<Partial<Record<string, string>>> = imagensDasCartas.cartas;
 const cartasPorCapitulo: Readonly<Partial<Record<string, readonly string[]>>> = {
   'pomar-branco': [
     'Catapult (1 de 2)', 'Blue Stripes Commando (3 de 3)', 'Crinfrid Reavers Dragon Hunter (1 de 3)',
@@ -78,78 +69,119 @@ const cartasPorCapitulo: Readonly<Partial<Record<string, readonly string[]>>> = 
 const normalizarChave = (texto: string) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/u, '');
 
-for (const [chaveAnterior, nome, faccao, grupo, origem] of cartas) {
-  const identificador = `gwent-cartas-${normalizarChave(faccao)}-${normalizarChave(grupo)}`;
-  const lista = listasDeCartas.get(identificador) ?? {
-    identificador, titulo: `${faccao} · ${grupo}`, dlc: grupo === 'Jogo base' || grupo === 'Bônus' ? null : grupo, itens: [],
-  };
-  const idDoItem = `${identificador}-${normalizarChave(chaveAnterior)}`;
-  const arquivoDaImagem = arquivosDasCartas[chaveAnterior];
-  if (arquivoDaImagem) imagensDosColecionaveis.set(idDoItem, `${imagensDasCartas.raiz}${arquivoDaImagem}`);
-  lista.itens.push({
-    identificador: idDoItem,
-    texto: `${nome} · ${origem}`,
-    spoiler: null,
-    ...(origem === 'Baralho inicial' && { automatico: true }),
-  });
-  listasDeCartas.set(identificador, lista);
-}
-
-export function imagemDoColecionavelDoWitcher(identificador: string) {
-  return imagensDosColecionaveis.get(identificador);
-}
-const listaDeReceitasDoLobo: ListaDeVerificacao = {
-  ...receitasDoLobo.lista, dlc: null,
-  itens: receitasDoLobo.pontos.flatMap((ponto) => ponto.receitas.map((receita) => ({
-    identificador: receita.identificador, texto: `${receita.titulo} · ${ponto.local}. Confira a receita na fabricação.`, spoiler: null,
-  }))),
-};
-const listaDeReceitasDeGraoMestre: ListaDeVerificacao = {
-  ...receitasDeGraoMestre.lista,
-  itens: receitasDeGraoMestre.pontos.flatMap((ponto) => ponto.receitas.map((receita) => ({
-    identificador: receita.identificador, texto: `${receita.titulo} · ${ponto.local}. Confira a receita na fabricação.`, spoiler: null,
-  }))),
-};
-const listas = [
-  listaDaCartaDeZoltan, ...roteiro.listas, listaDeReceitasDoLobo, listaDeReceitasDeGraoMestre,
-  ...Array.from(listasDeCartas.values()).sort((primeira, segunda) => primeira.titulo.localeCompare(segunda.titulo, 'pt-BR')),
-];
-
-export function colecionaveisDoCapituloDoWitcher(etapa: Etapa) {
-  const chaves = cartasPorCapitulo[etapa.identificador] ?? [];
-  const idsDasCartas = new Set(cartas.filter(([chave, , , grupo]) => chaves.includes(chave)
-    || (etapa.identificador === 'baw-limpeza' && grupo === 'Blood and Wine'))
-    .map(([chave, , faccao, grupo]) => `gwent-cartas-${normalizarChave(faccao)}-${normalizarChave(grupo)}-${normalizarChave(chave)}`));
-  return listas.flatMap((lista) => {
-    if (etapa.listas.includes(lista.identificador) && ['hos-ofier-lista', 'baw-diagramas', receitasDoLobo.lista.identificador, receitasDeGraoMestre.lista.identificador].includes(lista.identificador)) return [lista];
-    const itens = lista.itens.filter(({ identificador }) => idsDasCartas.has(identificador));
-    return itens.length ? [{ ...lista, itens }] : [];
-  });
-}
-
-const etapasComGwent = etapas.flatMap((etapa) => etapa.identificador === 'velen' ? [etapaDaCartaDeZoltan, etapa] : [etapa]);
-const conquistasDoXbox: Readonly<Record<string, { titulo: string; gamerscore: number }>> = variantes.xbox;
-const trofeusDoPlayStation: Readonly<Record<string, { titulo: string; grau: string }>> = variantes.playstation;
-
-export const guiasDoWitcher: Record<PlataformaDoGuia, GuiaDoWitcher> = {
-  steam: {
-    etapas: etapasComGwent.map((etapa) => ({
-      ...etapa, conquistas: etapa.conquistas.filter((id) => id !== conquistaDaPlatina),
-    })),
-    conquistas: roteiro.conquistas.filter(({ identificador_conquista_steam }) => identificador_conquista_steam),
-    listas,
-  },
-  xbox: prepararGuiaDeConsole(conquistasDoXbox),
-  playstation: prepararGuiaDeConsole(trofeusDoPlayStation),
-};
-
-function prepararGuiaDeConsole(metadados: Readonly<Record<string, Partial<ConquistaDoWitcher>>>): GuiaDoWitcher {
+function receitasDoGuia({ lista, pontos }: {
+  lista: { identificador: string; titulo: string; dlc?: string };
+  pontos: { local: string; receitas: { identificador: string; titulo: string }[] }[];
+}) {
+  const { identificador, titulo, dlc = null } = lista;
   return {
-    etapas: etapasComGwent.map((etapa) => ({
-      ...etapa, conquistas: etapa.conquistas.filter((id) => Object.hasOwn(metadados, id)),
+    lista: { identificador, titulo, dlc },
+    pontos: pontos.map(({ local, receitas }) => ({
+      local, receitas: receitas.map(({ identificador, titulo }) => ({ identificador, titulo })),
     })),
-    conquistas: roteiro.conquistas.flatMap(({ identificador_conquista_steam: _chaveSteam, ...conquista }) =>
-      Object.hasOwn(metadados, conquista.identificador) ? [{ ...conquista, ...metadados[conquista.identificador] }] : []),
-    listas,
   };
 }
+
+export const dadosIncluidosDoRoteiroDoWitcher = {
+  roteiro,
+  variantes,
+  cartas,
+  imagensDasCartas: { raiz: imagensDasCartas.raiz, cartas: imagensDasCartas.cartas },
+  receitasDoLobo: receitasDoGuia(receitasDoLobo),
+  receitasDeGraoMestre: receitasDoGuia(receitasDeGraoMestre),
+  zoltan: { etapa: etapaDaCartaDeZoltan, lista: listaDaCartaDeZoltan },
+};
+
+export type DadosDoRoteiroDoWitcher = typeof dadosIncluidosDoRoteiroDoWitcher;
+
+function listaDasReceitas({ lista, pontos }: ReturnType<typeof receitasDoGuia>): ListaDeVerificacao {
+  return {
+    ...lista,
+    itens: pontos.flatMap(({ local, receitas }) => receitas.map(({ identificador, titulo }) => ({
+      identificador, texto: `${titulo} · ${local}. Confira a receita na fabricação.`, spoiler: null,
+    }))),
+  };
+}
+
+export function prepararRoteiroDoWitcher({ roteiro, variantes, cartas, imagensDasCartas, receitasDoLobo,
+  receitasDeGraoMestre, zoltan }: DadosDoRoteiroDoWitcher) {
+  const etapas: Etapa[] = roteiro.etapas.map((etapa) => ({
+    ...etapa,
+    alertas: etapa.alertas.map((alerta) => ({
+      ...alerta, tipo: alerta.tipo === 'perdivel' ? 'perdivel' : 'ponto_de_nao_retorno',
+    })),
+  }));
+  const listasDeCartas = new Map<string, ListaDeVerificacao>();
+  const imagensDosColecionaveis = new Map<string, string>();
+  const arquivosDasCartas: Readonly<Partial<Record<string, string>>> = imagensDasCartas.cartas;
+
+  for (const [chaveAnterior, nome, faccao, grupo, origem] of cartas) {
+    const identificador = `gwent-cartas-${normalizarChave(faccao)}-${normalizarChave(grupo)}`;
+    const lista = listasDeCartas.get(identificador) ?? {
+      identificador, titulo: `${faccao} · ${grupo}`, dlc: grupo === 'Jogo base' || grupo === 'Bônus' ? null : grupo, itens: [],
+    };
+    const idDoItem = `${identificador}-${normalizarChave(chaveAnterior)}`;
+    const arquivoDaImagem = arquivosDasCartas[chaveAnterior];
+    if (arquivoDaImagem) imagensDosColecionaveis.set(idDoItem, `${imagensDasCartas.raiz}${arquivoDaImagem}`);
+    lista.itens.push({
+      identificador: idDoItem,
+      texto: `${nome} · ${origem}`,
+      spoiler: null,
+      ...(origem === 'Baralho inicial' && { automatico: true }),
+    });
+    listasDeCartas.set(identificador, lista);
+  }
+
+  const listas = [
+    zoltan.lista, ...roteiro.listas, listaDasReceitas(receitasDoLobo), listaDasReceitas(receitasDeGraoMestre),
+    ...Array.from(listasDeCartas.values()).sort((primeira, segunda) => primeira.titulo.localeCompare(segunda.titulo, 'pt-BR')),
+  ];
+
+  function colecionaveisDoCapituloDoWitcher(etapa: Etapa) {
+    const chaves = cartasPorCapitulo[etapa.identificador] ?? [];
+    const idsDasCartas = new Set(cartas.filter(([chave, , , grupo]) => chaves.includes(chave)
+      || (etapa.identificador === 'baw-limpeza' && grupo === 'Blood and Wine'))
+      .map(([chave, , faccao, grupo]) => `gwent-cartas-${normalizarChave(faccao)}-${normalizarChave(grupo)}-${normalizarChave(chave)}`));
+    return listas.flatMap((lista) => {
+      if (etapa.listas.includes(lista.identificador) && ['hos-ofier-lista', 'baw-diagramas', receitasDoLobo.lista.identificador, receitasDeGraoMestre.lista.identificador].includes(lista.identificador)) return [lista];
+      const itens = lista.itens.filter(({ identificador }) => idsDasCartas.has(identificador));
+      return itens.length ? [{ ...lista, itens }] : [];
+    });
+  }
+
+  const etapasComGwent = etapas.flatMap((etapa) => etapa.identificador === 'velen' ? [zoltan.etapa, etapa] : [etapa]);
+  const conquistasDoXbox: Readonly<Record<string, { titulo: string; gamerscore: number }>> = variantes.xbox;
+  const trofeusDoPlayStation: Readonly<Record<string, { titulo: string; grau: string }>> = variantes.playstation;
+
+  const guiasDoWitcher: Record<PlataformaDoGuia, GuiaDoWitcher> = {
+    steam: {
+      etapas: etapasComGwent.map((etapa) => ({
+        ...etapa, conquistas: etapa.conquistas.filter((id) => id !== conquistaDaPlatina),
+      })),
+      conquistas: roteiro.conquistas.filter(({ identificador_conquista_steam }) => identificador_conquista_steam),
+      listas,
+    },
+    xbox: prepararGuiaDeConsole(conquistasDoXbox),
+    playstation: prepararGuiaDeConsole(trofeusDoPlayStation),
+  };
+
+  function prepararGuiaDeConsole(metadados: Readonly<Record<string, Partial<ConquistaDoWitcher>>>): GuiaDoWitcher {
+    return {
+      etapas: etapasComGwent.map((etapa) => ({
+        ...etapa, conquistas: etapa.conquistas.filter((id) => Object.hasOwn(metadados, id)),
+      })),
+      conquistas: roteiro.conquistas.flatMap(({ identificador_conquista_steam: _chaveSteam, ...conquista }) =>
+        Object.hasOwn(metadados, conquista.identificador) ? [{ ...conquista, ...metadados[conquista.identificador] }] : []),
+      listas,
+    };
+  }
+
+  return {
+    guiasDoWitcher,
+    colecionaveisDoCapituloDoWitcher,
+    imagemDoColecionavelDoWitcher: (identificador: string) => imagensDosColecionaveis.get(identificador),
+  };
+}
+
+export const { guiasDoWitcher, imagemDoColecionavelDoWitcher, colecionaveisDoCapituloDoWitcher } =
+  prepararRoteiroDoWitcher(dadosIncluidosDoRoteiroDoWitcher);

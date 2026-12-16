@@ -120,6 +120,8 @@ Pendências: percorrer a campanha no jogo; conferir visualmente a capa no cabeç
 
 ## The Witcher 3: Wild Hunt
 
+**Distribuição do guia pelo GitHub Pages.** O pacote inicial `1.0.0` reúne **Antes de começar**, 13 capítulos com 66 passos, jogo base, **Hearts of Stone**, **Blood and Wine**, objetivos por plataforma, checklists, mídias e fontes. O app inclui uma cópia de reserva. A ficha, a integração Steam, os destinos numerados dos passos e as chaves de etapa, checklist e mapa continuam em uso. A abertura sem conexão ainda aguarda conferência. [Publicação do piloto](publicar-guias-no-github-pages.md#atualizar-o-piloto-de-the-witcher-3)
+
 **Guia e mapa online conferidos pelo autor no debug.** O autor confirmou o carregamento do pacote online do guia completo. Na conferência do mapa completo com o leitor genérico, confirmou que a alteração na descrição do Local de Poder de Igni em Skellige apareceu, que os links entre mapa e roteiro funcionaram e que o progresso continuou salvo. [Publicação de conteúdo pelo GitHub Pages](publicar-guias-no-github-pages.md)
 
 **Gameplay em andamento.** Em 15 de dezembro de 2026, o autor informou cerca de **50%** de progresso na validação jogada. O percurso de validação ainda não foi completado. Plataforma, edição, expansões e trechos já percorridos não foram especificados nesta atualização.
@@ -170,7 +172,7 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 
 | Área | Onde encontrar |
 | --- | --- |
-| Roteiro | [Texto dos capítulos e referências](../src/capitulos-do-witcher.ts) e [etapas, objetivos e checklists](../conteudo/roteiro-the-witcher-3.json). |
+| Roteiro | [Texto dos capítulos, mídias e fontes](../conteudo/guia-the-witcher-3.json) e [etapas, objetivos e checklists](../conteudo/roteiro-the-witcher-3.json). |
 | Plataformas | [Seleção das edições e montagem do guia](../src/guia-do-witcher.ts) e [metadados de Xbox e PlayStation](../conteudo/plataformas-the-witcher-3.json). |
 | Steam | [Catálogo de conquistas](../conteudo/conquistas-the-witcher-3.json) e [referências dos ícones](../conteudo/icones-das-conquistas-do-witcher.json). |
 | Gwent | [Coleção em português, com uma entrada por cópia](../conteudo/cartas-de-gwent.json) e [pacote original com o checklist de Zoltan](../conteudo/the-witcher-3-remastered.json). |

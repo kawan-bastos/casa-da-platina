@@ -1,0 +1,90 @@
+import { ehIdentificador, ehObjeto, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
+import { ehMidiaDeGuiaOficial } from './midias-dos-guias-oficiais';
+import type { Mapa, MarcadorDeMapa, RegiaoDeMapa } from './pacotes';
+import { usarPublicacaoOficial } from './publicacao-oficial';
+import { ehTexto } from './validacao-do-guia-online';
+
+export type VinculoDoMapaDoWitcher = { capitulo: string; passo: number; listas: string[]; itens?: string[]; rotulo?: string };
+export type PontoPublicado = MarcadorDeMapa & {
+  icone?: string;
+  capitulo?: string;
+  coordenada_original?: [number, number];
+  guia?: VinculoDoMapaDoWitcher;
+  expansao?: 'Hearts of Stone' | 'Blood and Wine';
+  tipo_icone?: string;
+};
+
+export type MapaPublicado = Omit<Mapa, 'regioes' | 'camadas'> & {
+  credito?: string;
+  regioes: (Omit<RegiaoDeMapa, 'marcadores'> & { marcadores: PontoPublicado[] })[];
+  camadas: (Mapa['camadas'][number] & { icone?: string })[];
+};
+
+const ehNumero = (valor: unknown): valor is number => typeof valor === 'number' && Number.isFinite(valor);
+const idsValidos = (valor: unknown) => Array.isArray(valor) && valor.every(ehIdentificador);
+const dimensaoValida = (valor: unknown): valor is number =>
+  ehNumero(valor) && Number.isSafeInteger(valor) && valor > 0;
+
+function registroValido(valor: unknown): valor is Record<string, unknown> & { identificador: string } {
+  return ehObjeto(valor) && ehIdentificador(valor.identificador) && ehTexto(valor.titulo);
+}
+
+function vinculoValido(valor: unknown) {
+  return ehObjeto(valor) && ehIdentificador(valor.capitulo) && dimensaoValida(valor.passo)
+    && idsValidos(valor.listas) && (valor.itens === undefined || idsValidos(valor.itens))
+    && (valor.rotulo === undefined || ehTexto(valor.rotulo));
+}
+
+function pontoValido(valor: unknown, largura: number, altura: number, ladrilhado: boolean) {
+  if (!registroValido(valor) || !ehTexto(valor.texto) || !ehIdentificador(valor.camada)
+    || !ehNumero(valor.x) || !ehNumero(valor.y) || !idsValidos(valor.conquistas) || !idsValidos(valor.itens)
+    || (valor.termos_busca !== undefined && typeof valor.termos_busca !== 'string')
+    || (valor.spoiler !== null && (!ehObjeto(valor.spoiler)
+      || !ehIdentificador(valor.spoiler.revelar_na_etapa) || !ehTexto(valor.spoiler.texto)))) return false;
+
+  if (ladrilhado) {
+    const { coordenada_original, expansao, guia, tipo_icone } = valor;
+    return Array.isArray(coordenada_original) && coordenada_original.length === 2 && coordenada_original.every(ehNumero)
+      && ehIdentificador(tipo_icone) && (guia === undefined || vinculoValido(guia))
+      && (expansao === undefined || expansao === 'Hearts of Stone' || expansao === 'Blood and Wine');
+  }
+  return valor.x >= 0 && valor.x <= largura && valor.y >= 0 && valor.y <= altura
+    && (valor.icone === undefined || ehMidiaDeGuiaOficial(valor.icone))
+    && (valor.capitulo === undefined || ehIdentificador(valor.capitulo));
+}
+
+export function lerMapaCompleto({ mapa }: Record<string, unknown>, ladrilhado = false): MapaPublicado | undefined {
+  if (!registroValido(mapa) || !Array.isArray(mapa.camadas) || !mapa.camadas.length
+    || !Array.isArray(mapa.regioes) || !mapa.regioes.length
+    || (mapa.credito !== undefined && !ehTexto(mapa.credito))) return;
+
+  const camadas = new Set<string>();
+  const regioes = new Set<string>();
+  const pontos = new Set<string>();
+  for (const camada of mapa.camadas) {
+    if (!registroValido(camada) || camadas.has(camada.identificador)
+      || (camada.icone !== undefined && !ehMidiaDeGuiaOficial(camada.icone))) return;
+    camadas.add(camada.identificador);
+  }
+  for (const regiao of mapa.regioes) {
+    if (!registroValido(regiao) || regioes.has(regiao.identificador)
+      || !dimensaoValida(regiao.largura) || !dimensaoValida(regiao.altura) || !Array.isArray(regiao.marcadores)
+      || (ladrilhado ? regiao.imagem !== '' : !ehMidiaDeGuiaOficial(regiao.imagem))) return;
+    regioes.add(regiao.identificador);
+    for (const ponto of regiao.marcadores) {
+      if (!pontoValido(ponto, regiao.largura, regiao.altura, ladrilhado)
+        || pontos.has(ponto.identificador) || !camadas.has(ponto.camada)) return;
+      pontos.add(ponto.identificador);
+    }
+  }
+  return mapa as MapaPublicado;
+}
+
+const lerMapaComImagem = (valor: Record<string, unknown>) => lerMapaCompleto(valor);
+
+export function usarMapaOficial(id: string, entrada: EntradaDeGuiaOnline['mapa'],
+  ler: (valor: Record<string, unknown>) => MapaPublicado | undefined = lerMapaComImagem) {
+  return usarPublicacaoOficial({
+    tipo: 'mapa', id, esquema: 2, entrada: entrada?.formato === 2 ? entrada : undefined, ler,
+  });
+}

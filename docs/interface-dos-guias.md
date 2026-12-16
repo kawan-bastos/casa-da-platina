@@ -80,7 +80,7 @@ Esta apresentação foi adotada em 15 de dezembro de 2026 para The Witcher 3, Si
 
 ## Referência de profundidade editorial
 
-Leia [o capítulo de Pomar Branco](../src/capitulos-do-witcher.ts) procurando por `pomar-branco`. Ele divide a tarefa em chegar e salvar, comprar de Elsa, vencer Aldert e confirmar a carta de Zoltan. Cada passo explica onde começa, quem é o personagem, o que a pessoa deve fazer e o que ela verá ao concluir. Use a mesma granularidade para cada jogo. Veja [os critérios de escrita, pesquisa, imagens e vídeos](padrao-dos-guias.md).
+Leia [o capítulo de Pomar Branco](../conteudo/guia-the-witcher-3.json) procurando por `pomar-branco`. Ele divide a tarefa em chegar e salvar, comprar de Elsa, vencer Aldert e confirmar a carta de Zoltan. Cada passo explica onde começa, quem é o personagem, o que a pessoa deve fazer e o que ela verá ao concluir. Use a mesma granularidade para cada jogo. Veja [os critérios de escrita, pesquisa, imagens e vídeos](padrao-dos-guias.md).
 
 | Conteúdo | Critério de revisão |
 | --- | --- |

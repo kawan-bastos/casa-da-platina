@@ -1,10 +1,11 @@
 import dadosDoCuphead from '../conteudo/guia-cuphead.json' with { type: 'json' };
 import catalogoDosGuias from '../conteudo/catalogo-dos-guias.json' with { type: 'json' };
+import type { ResumoDeGuiaOnline } from './catalogo-dos-guias-online';
 import { capitulosDoCuphead, type CapituloCuphead, type PassoCuphead } from './capitulos-do-cuphead.ts';
 import type { Conquista, Guia, ListaDeVerificacao, Pacote } from './pacotes';
 
 export { capitulosDoCuphead };
-export const resumoDoCuphead = catalogoDosGuias.guias.find(({ id }) => id === 'cuphead')!;
+export const resumoDoCuphead: ResumoDeGuiaOnline = catalogoDosGuias.guias.find(({ id }) => id === 'cuphead')!;
 export const idSteamDoCuphead = 268910;
 export const caminhoDoCuphead = '#/jogos/steam/268910';
 export const slugDoCuphead = 'cuphead';

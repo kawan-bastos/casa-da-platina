@@ -1,6 +1,6 @@
 # Catálogo oficial no GitHub Pages
 
-O GitHub Pages publica um catálogo e um pacote JSON por jogo a partir do repositório do aplicativo. Silent Hill 2 Remake e Cuphead usam as fichas dos pilotos. A Short Hike foi o primeiro jogo distribuído pela ficha genérica. O aplicativo monta o guia a partir dos dados e guarda o progresso no armazenamento local.
+O GitHub Pages publica um catálogo e um pacote JSON por jogo a partir do repositório do aplicativo. Silent Hill 2 Remake e Cuphead usam as fichas dos pilotos. A Short Hike foi o primeiro jogo distribuído pela ficha genérica. The Witcher 3 usa sua ficha atual para ler o guia completo. O aplicativo monta o guia a partir dos dados e guarda o progresso no armazenamento local.
 
 ## Primeira publicação
 
@@ -29,6 +29,59 @@ O instalador inclui uma cópia de referência. Ao abrir a ficha, uma revisão re
 Edite o [pacote do Cuphead](../conteudo/guia-cuphead.json) e incremente a versão da entrada `cuphead` no [catálogo](../conteudo/catalogo-dos-guias.json) no mesmo commit. O pacote carrega o jogo base e **The Delicious Last Course**. A seção e o resumo de progresso da expansão seguem a cobertura de cada objetivo. Os IDs de capítulos, conquistas, listas e itens são explícitos e devem permanecer ligados aos mesmos objetivos. Os esquemas locais continuam incluídos no aplicativo.
 
 O leitor consulta o catálogo compartilhado, valida e guarda o pacote de cada jogo em uma chave de cache própria. **Guias de Platina** usa o índice remoto nos cartões dos dois pilotos. Uma versão do aplicativo com a integração do Cuphead é necessária para baixar o primeiro pacote desse jogo. As revisões seguintes podem ser publicadas pelo mesmo fluxo de conteúdo.
+
+## Atualizar o piloto de The Witcher 3
+
+O pacote `1.0.0` inclui **Antes de começar**, os 13 capítulos do jogo base, de **Hearts of Stone** e de **Blood and Wine**, os checklists de Gwent e de receitas, os objetivos por plataforma, as referências de mídia e as fontes. Edite a fonte correspondente e incremente a versão da entrada `the-witcher-3` no [catálogo](../conteudo/catalogo-dos-guias.json) no mesmo commit. O [script de publicação](../scripts/publicar-catalogo-dos-guias.mjs) reúne os arquivos, acrescenta `versao_esquema: 1` e publica em `guias/the-witcher-3/<versao>.json`.
+
+- A [preparação, os capítulos, as mídias e as fontes](../conteudo/guia-the-witcher-3.json) ficam no JSON do guia.
+- A [ordem dos capítulos, as metas e os checklists](../conteudo/roteiro-the-witcher-3.json), os [nomes e metadados por plataforma](../conteudo/plataformas-the-witcher-3.json) e a [coleção de Gwent](../conteudo/cartas-de-gwent.json) mantêm suas fontes próprias. As receitas entram no pacote com os textos e IDs dos itens que aparecem no checklist.
+
+A ficha lê o pacote compatível e guarda uma cópia separada do progresso. O guia usa o JSON incluído no aplicativo quando precisa recorrer à cópia local. Preserve a ordem e os IDs dos capítulos e passos e as chaves das conquistas e dos checklists ao revisar o pacote. O leitor confere esses vínculos antes de aceitar a versão. Os pontos, o terreno e o progresso do mapa continuam no aplicativo, assim como a integração que lê os desbloqueios Steam.
+
+Depois de publicar a `1.0.0`, abra o guia num executável que inclua o leitor do Witcher. Confira os avisos, as duas expansões, as listas por plataforma e os vínculos entre os passos e o mapa. Salve uma etapa, marque um item e confirme que os dois permanecem após uma revisão pelo Pages. Confira também a abertura sem conexão. [Registro do piloto](indice-dos-guias.md#the-witcher-3-wild-hunt)
+
+### Publicar uma revisão do mapa de The Witcher 3
+
+O pacote inicial do mapa completo é `2.0.0`. O [script de publicação](../scripts/publicar-catalogo-dos-guias.mjs) reúne as cinco regiões do Witcher e aplica as [descrições de Pomar Branco](../conteudo/descricoes-mapa-the-witcher-3.json). Ao revisar pontos, categorias, textos ou vínculos, edite a fonte correspondente e incremente `mapa.versao` na entrada `the-witcher-3` do [catálogo](../conteudo/catalogo-dos-guias.json). O guia tem uma versão própria. O pacote sai em `mapas/the-witcher-3/<versao>.json` com `versao_esquema: 2`.
+
+Preserve os IDs de região e ponto para manter os vínculos e as marcações. O app mantém a cópia incluída para uso quando precisa recorrer ao conteúdo local. O terreno em tiles e os ícones do Witcher usam as referências atuais. [Escopo e conferência](mapa-de-pomar-branco.md#piloto-de-descrições-pelo-github-pages)
+
+### Adicionar um mapa à ficha genérica
+
+Acrescente `"mapa": { "formato": 2, "versao": "1.0.0" }` à entrada do jogo no catálogo e crie `conteudo/mapa-<id>.json`. O app abre a aba **Mapa interativo** e usa a mesma versão do pacote para os links do guia. Os arquivos raster podem ficar em `conteudo/midias/<id>/` ou em uma origem de mídias oficiais já suportada pelo aplicativo.
+
+```json
+{
+  "mapa": {
+    "identificador": "ilha",
+    "titulo": "Mapa da ilha",
+    "credito": "Arte e dados de exemplo",
+    "camadas": [{ "identificador": "coletas", "titulo": "Coletas" }],
+    "regioes": [{
+      "identificador": "enseada",
+      "titulo": "Enseada",
+      "imagem": "https://kawan-bastos.github.io/casa-da-platina/midias/exemplo/enseada.webp",
+      "largura": 1024,
+      "altura": 768,
+      "marcadores": [{
+        "identificador": "diario-na-ponte",
+        "titulo": "Diário na ponte",
+        "texto": "Procure o diário no começo da ponte.",
+        "camada": "coletas",
+        "x": 212,
+        "y": 310,
+        "capitulo": "primeiros-passos",
+        "conquistas": [],
+        "itens": ["recolher-diario"],
+        "spoiler": null
+      }]
+    }]
+  }
+}
+```
+
+As coordenadas têm origem no canto superior esquerdo da imagem. O campo opcional `icone` aceita um endereço de mídia oficial na camada ou no ponto. Os campos `capitulo`, `conquistas` e `itens` usam IDs do guia publicado e habilitam links de ida e volta. Use um ID único para cada ponto no jogo e mantenha-o nas revisões. A marcação de ponto fica separada das conquistas e do checklist, por jogo e edição.
 
 ## Adicionar um jogo pela ficha genérica
 

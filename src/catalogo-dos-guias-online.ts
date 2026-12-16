@@ -3,13 +3,17 @@ import { useEffect, useState } from 'react';
 import type { Estimativa } from './comparacoes-de-platina';
 import { ehMidiaDeGuiaOficial } from './midias-dos-guias-oficiais';
 
-export type EntradaDeGuiaOnline = {
+export type ResumoDeGuiaOnline = {
   id: string;
   versao: string;
   titulo: string;
   plataformas: string[];
   estimativas: { dificuldade: Estimativa; tempo: Estimativa };
   semPerdiveis: boolean;
+};
+
+export type EntradaDeGuiaOnline = ResumoDeGuiaOnline & {
+  mapa?: { versao: string; formato: 1 | 2 };
   ficha?: {
     formato: 1; imagem?: string; resumo: string; colecao?: (typeof colecoesOficiais)[number];
     destaque?: true; idIgdb?: number; plataformasIgdb?: number[];
@@ -78,6 +82,9 @@ function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {
       estimativas: { dificuldade: item.estimativas.dificuldade, tempo: item.estimativas.tempo },
       semPerdiveis: item.semPerdiveis,
       ficha: lerResumoDaFicha(item.ficha),
+      mapa: ehObjeto(item.mapa) && ehVersao(item.mapa.versao)
+        && (item.mapa.formato === undefined || item.mapa.formato === 1 || item.mapa.formato === 2)
+        ? { versao: item.mapa.versao, formato: item.mapa.formato ?? 1 } : undefined,
     });
   }
   return [...entradas.values()];
