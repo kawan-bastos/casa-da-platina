@@ -1,6 +1,6 @@
 # Índice dos guias
 
-**Ficha genérica para guias oficiais.** Novos jogos podem usar a entrada de catálogo com `ficha.formato: 1` e um pacote com a ficha, as edições e o roteiro. Os dois pilotos continuam aceitando os pacotes e links que já foram publicados. A publicação de um jogo novo e a conferência no aplicativo estão pendentes. [Formato e exemplo de publicação](publicar-guias-no-github-pages.md#adicionar-um-jogo-pela-ficha-genérica)
+**Ficha genérica para guias oficiais.** A Short Hike é o primeiro jogo cadastrado com `ficha.formato: 1`. A publicação de seu pacote e a conferência no mesmo debug usado nos pilotos estão pendentes. [A Short Hike](#a-short-hike) · [Formato e exemplo de publicação](publicar-guias-no-github-pages.md#adicionar-um-jogo-pela-ficha-genérica)
 
 Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda precisam de validação. Para criar ou revisar um guia, consulte o [padrão editorial](padrao-dos-guias.md).
 
@@ -11,6 +11,22 @@ A candidata local `v0.12.0` foi compilada em 15 de dezembro de 2026 e inclui o e
 | [The Witcher 3: Wild Hunt](#the-witcher-3-wild-hunt) | Steam, Xbox e PlayStation | Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Campanha de validação ainda incompleta. |
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Readaptado à interface compartilhada em 15/12/2026; conferência no app e campanha completa pendentes. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Jogo base e DLC incluídos. Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Ainda incompleta. |
+| [A Short Hike](#a-short-hike) | Steam, Xbox e PlayStation | Ficha genérica com guia 1.0.0. Publicação e conferência no debug pendentes. |
+
+## A Short Hike
+
+**Primeiro guia oficial pela ficha genérica (15 de dezembro de 2026).** O pacote `1.0.0` cobre a partida do chalé até o Pico do Gavião e as atividades restantes do jogo base. A entrada editorial aparece em **Guias de Platina**, **Catálogo de Jogos → Jogos para descobrir** e nos destaques do **Início** quando o catálogo publicado for carregado. A rota da ficha é `#/jogos/guia/a-short-hike`. [Pacote JSON](../conteudo/guia-a-short-hike.json) · [Catálogo](../conteudo/catalogo-dos-guias.json) · [IGDB](https://www.igdb.com/games/a-short-hike)
+
+| Plataforma | Edição coberta | Objetivo |
+| --- | --- | --- |
+| Steam | Windows, macOS e Linux, AppID `1055540` | 12 conquistas. [Steam](https://store.steampowered.com/app/1055540/A_Short_Hike/?l=brazilian) · [Lista completa](https://www.exophase.com/game/a-short-hike-steam/achievements/) |
+| Xbox | Xbox One, Series X\|S e PC via Xbox Play Anywhere | 12 conquistas, 1.000 G. [Xbox](https://www.xbox.com/pt-BR/games/store/a-short-hike/9nk78df207sd) · [Lista completa](https://www.exophase.com/game/a-short-hike-xbox/achievements/) |
+| PlayStation | PS4, também jogável no PS5 por retrocompatibilidade | 12 troféus e a platina Vacation Maximized. [PlayStation](https://store.playstation.com/pt-br/concept/10003019) · [Lista completa](https://www.exophase.com/game/a-short-hike-psn/trophies/) |
+
+- **Escopo.** Estimativa editorial de 3/10 e 4–6 h para o 100% do jogo base ou a platina, em uma partida e sem conquistas perdíveis. A atualização de navegação faz parte do jogo base atualizado. O checklist registra as 20 penas douradas, as duas prateadas, os 27 brotos, as 14 espécies comuns vendidas ao capitão e as atividades dos outros objetivos. [Notas de navegação](https://store.steampowered.com/news/app/1055540/view/2765726722326038264) · [Tempos no Xbox](https://www.trueachievements.com/game/A-Short-Hike/completiontime) · [Tempos no PS4](https://www.truetrophies.com/game/A-Short-Hike/completiontime) · [Coletas no PlatGet](https://platget.com/guides/a-short-hike-collectible-guide/) · [Rota e recuperação de objetivos](https://thewayside.no/guides/trophies/a-short-hike)
+- **Mídias.** A capa, a arte panorâmica e as três capturas da edição PC são de adamgryu e apontam para os arquivos originais da Steam. As capturas da galeria têm 1.080 px de altura. Os cartões compartilhados usam os ícones da Steam, incluindo os ocultos catalogados pelo Exophase. O ícone da platina vem da lista PS4 do Exophase. Os passos incorporam vídeos dos canais originais e mantêm um link para o trecho. Os colecionáveis aparecem em texto. [Capturas na Steam](https://store.steampowered.com/app/1055540/A_Short_Hike/) · [Ícones Steam](https://steamcommunity.com/achievements/1055540) · [Trechos da subida, GameVaultX](https://gamerouteguides.com/guides/a-short-hike-hawk-peak/) · [Demonstração de CharlieBarley](https://www.youtube.com/watch?v=TM1Pcd-0qJg)
+- **Progresso.** A ficha genérica oferece jornada, etapa e checklist locais por edição. A leitura automática dos desbloqueios Steam por conta fica com os jogos já integrados. Neste guia, os desbloqueios devem ser conferidos na plataforma. [Publicação e progresso da ficha genérica](publicar-guias-no-github-pages.md#adicionar-um-jogo-pela-ficha-genérica)
+- **Conferência pendente.** As listas foram comparadas com os catálogos das plataformas e a galeria com as imagens da Steam. Ainda falta publicar, abrir no mesmo debug, conferir as três abas, mídia incorporada, teclado, links dos itens, isolamento por edição e retomada depois de reabrir. Uma campanha completa em cada edição e os nomes exatos das placas em português também ficam pendentes.
 
 ## Validação em gameplay informada pelo autor — 15 de dezembro de 2026
 
