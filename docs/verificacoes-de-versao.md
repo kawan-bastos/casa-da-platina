@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug com os cartões de Guias em destaque alinhados · 16 de dezembro de 2026
+
+O Vite preparou 180 módulos em 1,97 s. O Tauri concluiu em 8,20 s no perfil `dev`, com saída em `src-tauri/target/debug/casa-da-platina.exe` e perfil de ensaio `com.casadaplatina.ensaio-pomar`. O debug anterior ficou na mesma pasta como `casa-da-platina-antes-do-alinhamento-dos-destaques.exe`.
+
+Sem testes, abertura do aplicativo ou push. A conferência visual das barras na última linha de cada cartão fica com o usuário. [Estilos dos cartões](../src/inicio.css)
+
 ## Debug da barra de A Short Hike no Início · 16 de dezembro de 2026
 
 O debug do commit `b975270` foi gerado em `src-tauri/target/debug/casa-da-platina.exe`, com o perfil de ensaio `com.casadaplatina.ensaio-pomar`. O Vite preparou 180 módulos em 2,53 s e o Tauri concluiu no perfil `dev` em 6,47 s. O Windows bloqueou a substituição no caminho original. O executável anterior foi preservado como `casa-da-platina-antes-da-barra-a-short-hike.exe` na mesma pasta antes da repetição.
