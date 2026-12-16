@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Debug da barra de A Short Hike no Início · 16 de dezembro de 2026
+
+O debug do commit `b975270` foi gerado em `src-tauri/target/debug/casa-da-platina.exe`, com o perfil de ensaio `com.casadaplatina.ensaio-pomar`. O Vite preparou 180 módulos em 2,53 s e o Tauri concluiu no perfil `dev` em 6,47 s. O Windows bloqueou a substituição no caminho original. O executável anterior foi preservado como `casa-da-platina-antes-da-barra-a-short-hike.exe` na mesma pasta antes da repetição.
+
+Sem testes, abertura do aplicativo ou push. A conferência da barra de **Guias em destaque** fica com o usuário. [Registro do guia](indice-dos-guias.md#a-short-hike)
+
 ## Uso de CPU observado no debug de desempenho · 15 de dezembro de 2026
 
 Com a janela aberta, o usuário relatou cerca de 0,7% no Início, picos de 6% a 8% no mapa durante o carregamento e o zoom e picos perto de 3% no Guia de Platina. O mapa voltou a cerca de 2% após os picos, sem travamentos relatados, e foi mantido como está. [Observações completas de uso de CPU](desempenho-da-janela.md#uso-de-cpu-observado-no-debug-com-brilho-estático-e-transição-curta)
