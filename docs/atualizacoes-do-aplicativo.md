@@ -43,9 +43,9 @@ O arquivo `.sig` contém a assinatura que o atualizador verifica usando a chave 
 
 ## Preparar os arquivos da release
 
-Quando a v0.13.0 estiver pronta para empacotar, alinhe a versão em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A primeira release do canal usa `0.13.0`, com a tag `v0.13.0`. O manifesto recebe a versão do build.
+A versão `0.13.0` está alinhada em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A primeira release do canal usa a tag `v0.13.0`. O manifesto recebe a versão do build.
 
-Para apresentar as mudanças depois da atualização, escreva um resumo em `docs/notas-da-atualizacao-v0.13.0.txt` antes de empacotar. Use texto simples em UTF-8, com uma mudança por linha ou pequenos parágrafos. Nas versões seguintes, use o mesmo nome com a versão correspondente. O empacotamento inclui o texto no instalador e no campo `notes` do `latest.json`. Se o arquivo estiver ausente ou vazio, o aplicativo abre diretamente após a atualização. [Recursos do Tauri](https://v2.tauri.app/develop/resources/)
+O [resumo da v0.13.0](notas-da-atualizacao-v0.13.0.txt) alimenta a tela **O que mudou**. As [notas em Markdown](notas-v0.13.0.md) são o texto da página de release. Nas versões seguintes, use `docs/notas-da-atualizacao-vX.Y.Z.txt` em UTF-8, com uma mudança por linha ou pequenos parágrafos. O empacotamento inclui o resumo no instalador e no campo `notes` do `latest.json`. Se o arquivo estiver ausente ou vazio, o aplicativo abre diretamente após a atualização. [Recursos do Tauri](https://v2.tauri.app/develop/resources/)
 
 No Windows local, prepare as [dependências de desenvolvimento](desenvolvimento.md#pré-requisitos) e execute o bloco abaixo em uma sessão do PowerShell 7. Feche a sessão que recebeu a senha ao final.
 
@@ -81,4 +81,4 @@ Em cada versão posterior, gere um novo conjunto de arquivos, preserve a chave d
 
 ## Estado da preparação
 
-O fluxo e a documentação foram preparados em 16 de dezembro de 2026, enquanto o projeto ainda declarava a versão `0.12.0`. A estreia do canal foi reservada para a v0.13.0, depois das demais mudanças da versão. Ainda ficam pendentes a configuração do par de produção, a compilação assinada, a geração dos artefatos, os testes e a publicação. [Registro da candidata v0.12.0](verificacoes-de-versao.md#candidata-v0120-beta-para-windows)
+O fluxo começou a ser preparado em 16 de dezembro de 2026, enquanto o projeto ainda declarava a versão `0.12.0`. A versão foi alinhada para `0.13.0` e as notas foram preparadas em 17 de dezembro de 2026. Ficam pendentes a configuração do par de produção, a compilação assinada, a geração dos artefatos, a validação no Windows e a publicação. [Registro da v0.13.0](verificacoes-de-versao.md#preparação-da-release-v0130--17-de-dezembro-de-2026)
