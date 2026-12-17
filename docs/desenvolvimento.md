@@ -146,6 +146,8 @@ O canal público estreia na v0.13.0, prevista como release normal do GitHub. Qua
 
 Antes de distribuir a versão, confira as imagens reais da IGDB, os recursos Steam online com um perfil autorizado e o rastreamento com um cache Steam real, se as origens desses serviços estiverem configuradas. [Resultados da beta](verificacoes-de-versao.md#beta-oficial-para-windows)
 
+As requisições a `/v1/capa` e `/v1/arte` enviam somente `identificador`. O proxy tenta `t_cover_big_2x` para capas e `t_1080p` para artes, com `t_cover_big` e `t_720p` como alternativas. [Remoção da aba Desempenho](verificacoes-de-versao.md#remoção-da-aba-desempenho--17-de-dezembro-de-2026)
+
 ## Progresso e recuperação
 
 O progresso é salvo no computador. Você pode marcar conquistas e itens de checklist, salvar a etapa atual, fechar o aplicativo e retomar de onde parou. Se a conexão cair, o app mantém as marcações e os conteúdos já gravados no dispositivo. Para carregar o catálogo online ou consultar dados atualizados da Steam, é preciso estar conectado. [Testar mapas e progresso](#testar-um-mapa-na-janela-do-windows)
@@ -168,8 +170,6 @@ A escolha em **Configurações → Geral → Página de abertura** é salva no p
 **Minimizar ao fechar** começa desligado e fica salvo no perfil deste dispositivo, fora do backup de progresso. Com a opção ativa, o botão de fechar na barra superior recolhe a janela para a área de notificação do Windows. Clique no ícone da Casa da Platina para reabrir a janela. **Sair do aplicativo** encerra o processo e está disponível em **Configurações → Geral** e no menu do ícone.
 
 **Lembrar filtros** começa desligado. A preferência guarda no dispositivo a plataforma do Catálogo e, separadamente, os filtros, a ordem e os itens por página dos Guias. Ao reiniciar, cada lista abre na primeira página com a busca vazia. Um link com busca explícita continua abrindo o termo do link. Desligar a opção apaga os filtros salvos. Esses dados ficam fora do backup de progresso.
-
-**Qualidade das capas**, em **Configurações → Desempenho**, aplica o modo Econômico aos cartões do Catálogo. O serviço aceita `variante: "economico"` nas requisições de capa e arte, e a ausência desse campo usa a qualidade padrão. Reinicie o serviço local da IGDB após atualizar o código para habilitar a nova variante. As capturas em tela cheia e os mapas usam suas fontes e resoluções habituais.
 
 **Inicializar com o Windows** está disponível após a instalação pelo pacote NSIS. A opção começa desativada e usa a entrada de inicialização do usuário do Windows. Se o Windows desativar a entrada, reative-a em **Aplicativos de Inicialização** ou remova-a pelo aplicativo. O backup de progresso também exclui essa entrada. [Inicialização ao entrar no Windows](https://learn.microsoft.com/pt-br/windows/win32/setupapi/run-and-runonce-registry-keys)
 
