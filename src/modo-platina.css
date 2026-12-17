@@ -96,19 +96,6 @@
   gap: 1rem;
 }
 
-.topo-da-etapa {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem;
-  border-block-end: 1px solid var(--borda);
-  background: #141c23;
-}
-.topo-da-etapa h4 { font-size: clamp(1.375rem, 2.6cqi, 1.625rem); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
-.acoes-da-etapa { display: grid; justify-items: start; gap: 0.25rem; }
-.acoes-da-etapa > button { min-block-size: 2.75rem; }
 .modo-platina :is(#titulo-etapas, #titulo-etapa):focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 3px; }
 
 .orientacao-da-etapa > p { max-inline-size: 70ch; }

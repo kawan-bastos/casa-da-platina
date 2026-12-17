@@ -197,12 +197,12 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
         </div>
 
         <section id="etapa-do-roteiro" className="orientacao-da-etapa" aria-labelledby="titulo-etapa">
-          <header className="topo-da-etapa">
-            <div>
+          <header className="topo-do-capitulo">
+            <div className="identidade-do-capitulo">
               <h4 id="titulo-etapa" ref={tituloEtapa} tabIndex={-1}>{etapa.titulo}</h4>
               <RotuloDlc dlc={etapa.dlc} />
             </div>
-            <div className="acoes-da-etapa">
+            <div className="acoes-do-capitulo">
               {eEtapaAtual ? <span className="etapa-atual">Etapa salva</span> : (
                 <button className="botao botao-secundario" type="button" aria-disabled={gravando || undefined}
                   onClick={async (evento) => {

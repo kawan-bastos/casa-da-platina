@@ -461,16 +461,11 @@
 }
 
 .topo-do-capitulo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: clamp(0.75rem, 2.8cqi, 1.5rem);
-  border-block-end: 1px solid var(--borda-do-roteiro);
-  background: var(--fundo-do-roteiro);
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
 }
-.identidade-do-capitulo { flex: 1 1 16rem; min-inline-size: 0; }
+.identidade-do-capitulo { min-inline-size: 0; }
 .identidade-do-capitulo h4 {
   font-size: clamp(1.375rem, 2.6cqi, 1.625rem);
   font-weight: 600;
@@ -482,9 +477,9 @@
   color: var(--secundario-do-roteiro);
   font-size: 0.9375rem;
 }
-.acoes-do-capitulo { display: grid; justify-items: start; align-items: center; gap: 0.25rem; }
+.acoes-do-capitulo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
 .acoes-do-capitulo :is(button, a) { min-block-size: 2.75rem; }
-.acoes-do-capitulo .etapa-atual { color: var(--ciano-inicio); padding-block: 0.25rem; }
+.acoes-do-capitulo .etapa-atual { color: var(--ciano-inicio, var(--azul-claro)); }
 .acoes-do-capitulo .ligacao-inicio { display: inline-flex; align-items: center; }
 
 .percurso-do-capitulo {
@@ -621,7 +616,7 @@
 .captura-ampliada-do-passo.captura-vertical { width: min(100% - 2rem, 30rem); }
 .captura-ampliada-do-passo img { max-block-size: 67vh; object-fit: contain; }
 .captura-ampliada-do-passo h2 { margin-block-end: 0.75rem; }
-.corpo-do-passo p, .referencia-do-capitulo p, .aviso-do-passo p { margin: 0; line-height: 1.65; }
+.corpo-do-passo p, .aviso-do-passo p { margin: 0; line-height: 1.65; }
 .aviso-do-passo {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -657,19 +652,6 @@
 .cartao-conquista-do-passo > span:last-child { display: grid; gap: 0.25rem; overflow-wrap: anywhere; }
 .cartao-conquista-do-passo strong { font-size: 1.0625rem; }
 .cartao-conquista-do-passo > span:last-child > span { color: var(--texto-inicio); line-height: 1.45; }
-.ajuda-do-capitulo { justify-self: start; display: inline-flex; align-items: center; gap: 0.5rem; }
-.consulta-do-capitulo h2 { font-size: 1.35rem; }
-.referencia-do-capitulo {
-  display: grid;
-  gap: 0.4rem;
-  margin-block: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--borda-do-roteiro);
-  border-radius: 0.5rem;
-  background: #0e1a24;
-}
-.referencia-do-capitulo svg { vertical-align: middle; }
-.consulta-do-capitulo .referencia-do-capitulo p { margin: 0; font-size: 0.875rem; color: var(--secundario-do-roteiro); }
 .cartoes-das-metas { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
 .fecho-do-capitulo { display: grid; gap: 1rem; min-inline-size: 0; }
 .fecho-do-capitulo:empty { display: none; }
@@ -707,21 +689,13 @@
 .objetivo-do-guia-concluido { text-decoration: line-through; }
 .condicao-do-objetivo-guia { display: flex; align-items: center; gap: 0.85rem; }
 .leitura-do-capitulo .instrucoes-do-objetivo { gap: 0.9rem; line-height: 1.7; }
-.video-do-passo, .colecionaveis-do-capitulo {
-  display: grid;
-  gap: 0.65rem;
-  min-width: 0;
-}
 .video-do-passo {
-  gap: 0;
+  display: grid;
+  min-inline-size: 0;
   background: var(--fundo-do-roteiro);
   border: 1px solid var(--borda-do-roteiro);
   border-radius: 0.7rem;
   overflow: hidden;
-}
-.colecionaveis-do-capitulo {
-  padding-block: 0.75rem;
-  border-block: 1px solid var(--borda);
 }
 .cabecalho-do-video {
   display: flex;
@@ -752,27 +726,34 @@
 }
 .rodape-do-video { padding: 0.75rem 1rem; border-top: 1px solid var(--borda-do-roteiro); font-size: 0.85rem; }
 .rodape-do-video a { max-inline-size: 100%; overflow-wrap: anywhere; }
-.colecionaveis-do-capitulo h5, .colecionaveis-do-capitulo h6 { margin: 0; color: var(--texto-do-roteiro); }
-.colecionaveis-do-capitulo h5 { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
-.colecionaveis-do-capitulo h6 { font-size: 0.9rem; margin-block-end: 0.2rem; }
+.listas-de-colecionaveis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+  padding: 1rem 0.75rem 0.25rem;
+}
+.listas-de-colecionaveis > div { min-inline-size: 0; max-inline-size: 100%; }
+.colecionaveis-do-capitulo h5 { margin: 0 0 0.5rem; color: var(--texto-do-roteiro); font-size: 0.9rem; }
 .colecionaveis-do-capitulo ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.25rem; }
 .colecionaveis-do-capitulo li::marker { color: #97b6ca; }
 .colecionaveis-do-capitulo ul.colecionaveis-ilustrados {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
   padding: 0;
   list-style: none;
 }
 .colecionaveis-ilustrados > li:not(.colecionavel-ilustrado) { list-style: disc inside; }
+.colecionavel-ilustrado { max-inline-size: min(100%, 16rem); }
 .colecionaveis-do-capitulo .colecionavel-ilustrado > a {
   display: inline-grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 0.65rem;
-  inline-size: 100%;
-  block-size: 100%;
+  gap: 0.5rem;
 }
-.colecionavel-ilustrado img { display: block; inline-size: 4rem; block-size: 6.25rem; object-fit: contain; border: 1px solid var(--borda-do-roteiro); border-radius: 0.3rem; }
+.colecionavel-ilustrado img { display: block; object-fit: contain; border: 1px solid var(--borda-do-roteiro); border-radius: 0.3rem; }
 
 .guia-publicado details.grupo-recolhivel-do-capitulo {
   margin-block: 0.7rem;

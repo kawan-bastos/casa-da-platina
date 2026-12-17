@@ -325,24 +325,26 @@ export function ColecionaveisDoCapitulo({ listas, destino, imagem }: {
     const endereco = imagem?.(item);
     return endereco && !imagensIndisponiveis.has(endereco) ? endereco : undefined;
   }
-  return <section className="colecionaveis-do-capitulo" aria-label="Colecionáveis deste capítulo">
-    <h5>Colecionáveis deste capítulo</h5>
-    {listas.map((lista) => <div key={lista.identificador}>
-      <h6>{lista.titulo.split(' · ')[0]}</h6>
-      <ul className={lista.itens.some((item) => imagemDoItem(item)) ? 'colecionaveis-ilustrados' : undefined}>
-        {lista.itens.map((item) => {
-          const endereco = imagemDoItem(item);
-          return <li key={item.identificador} className={endereco ? 'colecionavel-ilustrado' : undefined}>
-            <a href={destino(lista, item)}>
-              {endereco && <img src={endereco} alt="" width={64} height={100} loading="lazy" decoding="async"
-                onError={() => definirImagensIndisponiveis((anteriores) => new Set([...anteriores, endereco]))} />}
-              <span>{item.texto.split(' \u00b7 ')[0]}</span>
-            </a>
-          </li>;
-        })}
-      </ul>
-    </div>)}
-  </section>;
+  return <GrupoRecolhivelDoCapitulo titulo="Colecionáveis deste capítulo" classe="colecionaveis-do-capitulo"
+    quantidade={listas.reduce((total, lista) => total + lista.itens.length, 0)}>
+    <div className="listas-de-colecionaveis">
+      {listas.map((lista) => <div key={lista.identificador}>
+        <h5>{lista.titulo.split(' · ')[0]}</h5>
+        <ul className={lista.itens.some((item) => imagemDoItem(item)) ? 'colecionaveis-ilustrados' : undefined}>
+          {lista.itens.map((item) => {
+            const endereco = imagemDoItem(item);
+            return <li key={item.identificador} className={endereco ? 'colecionavel-ilustrado' : undefined}>
+              <a href={destino(lista, item)}>
+                {endereco && <img src={endereco} alt="" width={48} height={75} loading="lazy" decoding="async"
+                  onError={() => definirImagensIndisponiveis((anteriores) => new Set([...anteriores, endereco]))} />}
+                <span>{item.texto.split(' \u00b7 ')[0]}</span>
+              </a>
+            </li>;
+          })}
+        </ul>
+      </div>)}
+    </div>
+  </GrupoRecolhivelDoCapitulo>;
 }
 
 export function VideoDoPasso({ video, inicio, fim, titulo, canal, resumo, publica }: {

@@ -19,6 +19,8 @@ A candidata local `v0.12.0`, compilada em 15 de dezembro de 2026, inclui a apres
 
 O Roteiro ganhou cabeçalho de capítulo, posição mais clara da etapa salva e área de leitura mais ampla. O Checklist passou a oferecer busca local, **Só pendentes**, progresso por grupo e linhas com identificação e instruções em níveis distintos quando o conteúdo permite. A adoção reutiliza os dados e IDs publicados e as chaves atuais de progresso. [Padrão de interface](interface-dos-guias.md#roteiro-e-checklist)
 
+Após a avaliação das capturas de Novigrad e Oxenfurt, o cabeçalho passou a usar a superfície do próprio guia, com as ações juntas abaixo do título. O grupo de colecionáveis começa recolhido e, ao abrir, mantém as miniaturas junto aos nomes. The Witcher 3 perdeu o botão **Consulte se precisar de ajuda** no fecho do capítulo. Fica pendente conferir visualmente o cabeçalho e o grupo de colecionáveis em janela larga e estreita.
+
 | Caminho | Particularidades e conferência pendente |
 | --- | --- |
 | The Witcher 3 | Conferir a retomada da carta de Zoltan, os vínculos entre passo e mapa, a abertura da Coleção de cartas e o foco numa entrada exata de Gwent. Conferir as marcações automáticas do baralho inicial e as diferenças entre as edições PS4 e PS5. |

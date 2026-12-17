@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import type { CapituloDoWitcher, EsquemaDoCapitulo } from './capitulos-do-witcher';
+import type { EsquemaDoCapitulo } from './capitulos-do-witcher';
 import { ChecklistDoGuia, type GrupoDoChecklist } from './checklist-do-guia';
 import { caminhoDasConquistasSteam, CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
@@ -112,27 +112,6 @@ function CapturaDoPasso({ captura, esquema }: {
       {esquema && !remota && <EsquemaDoPasso esquema={esquema} />}
     </>
   );
-}
-
-function AjudaDoCapitulo({ consulta }: { consulta: CapituloDoWitcher['consulta'] }) {
-  const dialogo = useRef<HTMLDialogElement>(null);
-  const titulo = useId();
-  return <>
-    <button className="botao botao-secundario ajuda-do-capitulo" type="button" aria-haspopup="dialog"
-      onClick={() => dialogo.current?.showModal()}>
-      <Icone nome="informacao" /> Consulte se precisar de ajuda
-    </button>
-    <dialog ref={dialogo} className="confirmacao consulta-do-capitulo" aria-labelledby={titulo}>
-      <h2 id={titulo}>Ajuda para este capítulo</h2>
-      <div className="referencia-do-capitulo">
-        <ConsultaExterna publica endereco={consulta.url}>{consulta.rotulo} <Icone nome="linkExterno" /></ConsultaExterna>
-        <p>{consulta.autor} · abre no navegador</p>
-      </div>
-      <form className="acoes-confirmacao" method="dialog">
-        <button className="botao botao-secundario" type="submit" autoFocus>Fechar</button>
-      </form>
-    </dialog>
-  </>;
 }
 
 function SecaoDoGuia({ parte, children }: { parte: ParteDoGuia; children: ReactNode }) {
@@ -425,7 +404,6 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
 
               <div className="fecho-do-capitulo">
                 {locaisNoMapa(marcadoresDoCapituloDoWitcher(etapaAberta.identificador), 'Locais deste capítulo no mapa')}
-                <AjudaDoCapitulo consulta={capitulo.consulta} />
                 <GrupoRecolhivelDoCapitulo key={etapaAberta.identificador} classe="conquistas-do-capitulo"
                   titulo={trofeus ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapaAberta.conquistas.length}>
                   <ul className="cartoes-das-metas" aria-label={`${objetivos} deste capítulo`}>
