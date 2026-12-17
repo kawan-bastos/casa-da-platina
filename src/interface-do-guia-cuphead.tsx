@@ -5,7 +5,7 @@ import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
   AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia, focarAoReabrirGuia,
-  focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
+  focarNoGuia, focoEmSeletorDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
   ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { dlcDoCuphead, edicoesDoCuphead, idDaPlatinaDoCuphead, idSteamDoCuphead, jogoDoCuphead,
@@ -89,7 +89,7 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
   const foco = alvo ?? (secao.parte === 'roteiro' ? idDoCapitulo : parte ? idDaSecao(secao.parte) : tituloDoGuia);
   const marcadas = new Set([...progresso?.conquistas_concluidas ?? [], ...desbloqueios]);
   useEffect(() => {
-    if (document.activeElement?.closest('.plataformas-guia-publicado')) return;
+    if (focoEmSeletorDoGuia()) return;
     focarNoGuia(document.getElementById(foco) ? foco : idDaSecao(secao.parte));
   }, [foco, secao.parte, plataforma]);
   const caminho = (parte: ParteDoGuia, alvo?: string) => caminhoDaFicha(jogoDoCuphead, { secao: 'guia', parte, alvo }, origem);

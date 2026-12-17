@@ -5,7 +5,7 @@ import { caminhoDasConquistasSteam, CartaoDeConquistaDoPasso, IconeDaConquista }
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia, GrupoRecolhivelDoCapitulo,
+  AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia, focoEmSeletorDoGuia, GrupoRecolhivelDoCapitulo,
   NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia, ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia,
   SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
@@ -167,7 +167,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   const objetivos = trofeus ? 'troféus' : 'conquistas';
 
   useEffect(() => {
-    if (carregandoRetomada || document.activeElement?.closest('.plataformas-guia-publicado')) return;
+    if (carregandoRetomada || focoEmSeletorDoGuia()) return;
     const alvoDaEtapa = etapaSalva && etapaSalva !== etapaDaCartaDeZoltan.identificador
       ? `guia-etapa-${etapaSalva}` : etapaSalva ? tituloDaEtapaPublicada : idDaParte('roteiro');
     const alvo = secaoDoDestino === 'checklists' ? tituloDaEtapaPublicada
@@ -365,14 +365,16 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
             <CapituloDoRoteiro key={etapaAberta.identificador} id={`guia-etapa-${etapaAberta.identificador}`} titulo={etapaAberta.titulo}
               salvo={etapaSalva === etapaAberta.identificador} retomada={retomada} gravando={gravando}
               aoSalvar={salvo && (() => salvar({ tipo: 'etapa_atual', identificador: etapaAberta.identificador }, 'roteiro'))}>
+              {capitulo.mapa && <section className="orientacao-de-mapa-do-capitulo" aria-labelledby="orientacao-de-mapa-witcher">
+                <h5 id="orientacao-de-mapa-witcher">Como usar o mapa neste capítulo</h5>
+                <p>{capitulo.mapa}</p>
+              </section>}
               <figure className="percurso-do-capitulo">
                 <figcaption>Por onde você vai passar</figcaption>
                 <ol aria-label="Esquema do percurso">
                   {capitulo.percurso.map((local) => <li key={local}>{local}</li>)}
                 </ol>
               </figure>
-
-              {capitulo.mapa && <p className="confirmacao-do-passo">{capitulo.mapa}</p>}
 
               <ol className="passos-do-capitulo">
                 {capitulo.passos.map(({ id, titulo, onde, como, antes, conferir, conquista, checklist, imagem, captura, video }, indice) => (

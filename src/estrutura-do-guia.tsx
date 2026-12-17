@@ -31,6 +31,10 @@ export function focarAoReabrirGuia(evento: MouseEvent<HTMLAnchorElement>, identi
   focarNoGuia(identificador);
 }
 
+export function focoEmSeletorDoGuia() {
+  return Boolean(document.activeElement?.closest('.plataformas-guia-publicado, .navegacao-capitulos'));
+}
+
 export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, children }: {
   idTitulo: string; plataformas?: ReactNode; progresso?: ReactNode; indice: ReactNode; children: ReactNode;
 }) {
@@ -171,19 +175,12 @@ export function SecaoDaEstruturaDoGuia({ id, titulo, icone, apresentacao, childr
 export function NavegacaoDosCapitulos({ capitulo, caminho, children }: {
   capitulo: string; caminho: (id: string) => string; children: ReactNode;
 }) {
-  return <form className="navegacao-capitulos" aria-label="Capítulos do roteiro" onSubmit={(evento) => {
-    evento.preventDefault();
-    const escolhido = new FormData(evento.currentTarget).get('capitulo');
-    if (typeof escolhido !== 'string' || !escolhido) return;
-    const destino = caminho(escolhido);
-    if (escolhido === capitulo || destino === window.location.hash) focarNoGuia(`guia-etapa-${escolhido}`);
-    else window.location.hash = destino;
-  }}>
-    <label className="campo">Escolher capítulo
-      <select key={capitulo} name="capitulo" defaultValue={capitulo}>{children}</select>
-    </label>
-    <button type="submit" className="botao botao-secundario">Abrir capítulo</button>
-  </form>;
+  return <label className="campo navegacao-capitulos">Escolher capítulo
+    <select value={capitulo} onChange={(evento) => {
+      const destino = caminho(evento.currentTarget.value);
+      if (destino !== window.location.hash) window.location.hash = destino;
+    }}>{children}</select>
+  </label>;
 }
 
 export function CapituloDoRoteiro({ id, titulo, local, salvo, retomada, gravando, aoSalvar, children }: {

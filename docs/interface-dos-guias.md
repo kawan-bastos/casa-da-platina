@@ -58,7 +58,7 @@ A revisão de 17 de dezembro de 2026 corrige duas causas de leitura lenta durant
 
 ### Tipografia, superfícies e interação
 
-- Use `system-ui` e títulos de seção de 30–36 px acima de capítulos de 22–26 px. Títulos de passos e itens ficam na faixa de 16–18 px, com localização e instruções em 14–16 px. Use peso e contraste para dar prioridade ao nome e à ação.
+- Use `system-ui`. No Roteiro, o título da seção varia de 32 a 42 px e o do capítulo de 28 a 36 px, com contraste de texto principal. O Checklist usa título de 30 a 36 px. Títulos de passos e itens ficam na faixa de 16–18 px, com localização e instruções de 14–16 px.
 - Use a escala de 8, 12, 16, 24 e 32 px entre linhas, controles e blocos. Cabeçalhos, caixas com rótulo e ações de navegação usam áreas clicáveis de pelo menos 44 px. Em janela estreita, o índice vai acima da leitura, os controles podem quebrar linha e a prosa usa a largura disponível.
 - Preserve fundo `#080d12`, painel `#111b24` e divisória `#293a48`. Use ciano `#89dcff` em links e seleção, `#9ee4ff` para foco e âmbar `#edc08c` para alertas no guia publicado. Prefira divisórias a painéis aninhados. O realce do grupo aberto vem da diferença de superfície e da seta.
 - Os títulos são tipográficos. Use ícones funcionais em pesquisa, expansão, avisos, navegação e mídia. Guarde os ícones oficiais para os cartões de conquistas e os símbolos de plataformas para o respectivo seletor. Respeite a preferência por movimento reduzido ao aplicar transições de cor ou fundo.
@@ -67,7 +67,9 @@ O acesso rápido a atividades durante o jogo e a organização da consulta por b
 
 ### Roteiro
 
-Use `NavegacaoDosCapitulos`, `CapituloDoRoteiro` e `ContinuarRoteiro` para montar a seção. O aviso geral vem antes do seletor, quando houver. Mostre o título e a localização sobre a própria superfície de leitura. Logo abaixo, agrupe **Salvar como etapa atual** e **Retomar etapa salva** na mesma linha quando houver espaço. O capítulo salvo exibe **Etapa salva** nessa área. Abrir outro capítulo consulta seu conteúdo. A ação de salvar grava a etapa na edição em uso. Preserve as opções paralelas e os vínculos de retomada já publicados.
+Use `NavegacaoDosCapitulos`, `CapituloDoRoteiro` e `ContinuarRoteiro` para montar a seção. O aviso geral vem antes do seletor, quando houver. A seleção abre o capítulo imediatamente e mantém o foco no seletor. Mostre o título e a localização sobre a própria superfície de leitura. Logo abaixo, agrupe **Salvar como etapa atual** e **Retomar etapa salva** na mesma linha quando houver espaço. O capítulo salvo exibe **Etapa salva** nessa área. A ação de salvar grava a etapa na edição em uso. Preserve as opções paralelas e os vínculos de retomada já publicados.
+
+Quando o capítulo tiver orientação de uso do mapa, mostre-a antes do esquema do percurso e dos passos. Use um título curto, texto principal de 17 px e uma linha lateral para identificar a orientação junto ao capítulo.
 
 Monte uma lista de `PassoDoGuia` dentro de `.passos-do-capitulo`. O passo começa recolhido com número, título, local e seta. Ao abrir, mostra primeiro o aviso, seguido das instruções numeradas, da imagem quando houver, da conferência, do vídeo e dos vínculos fornecidos. Limite a largura da prosa a aproximadamente 70 caracteres. Cabeçalhos, controles e mídias podem usar a largura útil do painel. O título da seção recebe o foco ao navegar pelo índice e o capítulo ou passo recebe o foco em um link direto. [Componentes](../src/estrutura-do-guia.tsx) · [Estilos dos guias](../src/guia-do-piloto.css)
 

@@ -23,6 +23,8 @@ Após a avaliação das capturas de Novigrad e Oxenfurt, o cabeçalho passou a u
 
 A revisão seguinte alinhou as colunas dos colecionáveis, adicionou divisórias entre categorias e retirou a fileira de atalhos para listas no fecho dos capítulos dos quatro guias. Os links dos itens continuam apontando para suas entradas. Fica pendente conferir a quebra de linha das cartas de Gwent em capítulos com várias facções e o alinhamento das listas em texto nos demais guias.
 
+O seletor de capítulos dos guias publicados passou a abrir a seleção imediatamente, com foco no próprio controle. Os títulos dos capítulos ganharam tamanho e contraste. A orientação de mapa de The Witcher 3 passou a aparecer em destaque antes do percurso. Fica pendente conferir a seleção por mouse e teclado, o histórico de navegação e a leitura do título e da orientação em janela estreita.
+
 | Caminho | Particularidades e conferência pendente |
 | --- | --- |
 | The Witcher 3 | Conferir a retomada da carta de Zoltan, os vínculos entre passo e mapa, a abertura da Coleção de cartas e o foco numa entrada exata de Gwent. Conferir as marcações automáticas do baralho inicial e as diferenças entre as edições PS4 e PS5. |

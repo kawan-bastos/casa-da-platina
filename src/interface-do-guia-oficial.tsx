@@ -4,7 +4,7 @@ import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
   AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia, focarAoReabrirGuia,
-  focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
+  focarNoGuia, focoEmSeletorDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
   ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import type { ConquistaDaFicha, DadosDaFichaOficial, EdicaoDaFicha } from './formato-do-guia-oficial';
@@ -65,7 +65,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   const foco = alvo ?? (secao.parte === 'roteiro' && destino?.secao === 'roteiro' ? idDoCapitulo : idDaSecao(secao));
   const idDaSecaoAtual = idDaSecao(secao);
   useEffect(() => {
-    if (document.activeElement?.closest('.plataformas-guia-publicado')) return;
+    if (focoEmSeletorDoGuia()) return;
     focarNoGuia(document.getElementById(foco) ? foco : idDaSecaoAtual);
   }, [foco, idDaSecaoAtual]);
 

@@ -47,6 +47,7 @@
   font-weight: 600;
   line-height: 1.15;
 }
+.titulo-do-roteiro-do-pacote { font-size: clamp(2rem, 3.8cqi, 2.625rem); }
 .modo-platina .indice-do-checklist > summary { padding: 0.75rem; }
 
 .corpo-roteiro {

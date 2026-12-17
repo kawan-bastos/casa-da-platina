@@ -5,7 +5,7 @@ import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
   AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia, focarAoReabrirGuia,
-  focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
+  focarNoGuia, focoEmSeletorDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
   ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import {
@@ -114,7 +114,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
   const marcadas = new Set([...progresso?.conquistas_concluidas ?? [], ...desbloqueios]);
 
   useEffect(() => {
-    if (retomando || document.activeElement?.closest('.plataformas-guia-publicado')) return;
+    if (retomando || focoEmSeletorDoGuia()) return;
     focarNoGuia(document.getElementById(foco) ? foco : idDaSecao(secao.parte));
   }, [foco, retomando, secao.parte]);
 
