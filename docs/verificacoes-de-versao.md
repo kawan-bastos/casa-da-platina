@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Compilação debug do pop-up de atualização · 17 de dezembro de 2026
+
+O Vite compilou a interface com 187 módulos em 2,49 s e manteve o aviso de tamanho do JavaScript principal. O Tauri compilou o executável `src-tauri/target/debug/casa-da-platina.exe` no perfil `dev [unoptimized + debuginfo]` em 30,13 s, com a identidade isolada `com.casadaplatina.ensaio-pomar`. A prévia é ativada na abertura do debug. A conferência visual segue pendente. Não houve testes, abertura do aplicativo, geração de instalador ou publicação. [Comando para abrir a prévia](atualizacoes-do-aplicativo.md#conferir-o-pop-up-no-debug)
+
 ## Preparação do canal público de atualização · 16 de dezembro de 2026
 
 O empacotamento foi preparado para gerar o instalador NSIS com o canal configurado, a assinatura e o `latest.json`. A estreia do canal foi reservada para a v0.13.0, prevista como release normal do GitHub após as demais mudanças da versão. O workflow manual prepara os arquivos para publicação posterior. Nesta etapa não houve compilação, testes, assinatura de artefatos ou publicação. A configuração do par de produção e a execução do fluxo seguem pendentes. [Canal de atualizações do aplicativo](atualizacoes-do-aplicativo.md)
