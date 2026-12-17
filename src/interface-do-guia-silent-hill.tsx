@@ -145,7 +145,6 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
 
   const listasDeColeta = guia.listas.filter(({ identificador }) => etapa.listas.includes(identificador)
     && /^(memorandos|fotos|vislumbres|ritual|dog|ufo)-/.test(identificador));
-  const idsDeColeta = new Set(listasDeColeta.map(({ identificador }) => identificador));
   const segundosDoVideo = capitulo.segundos;
 
   return <EstruturaDoGuia idTitulo={tituloDoGuia}
@@ -230,7 +229,6 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
             </GrupoRecolhivelDoCapitulo>
             <ColecionaveisDoCapitulo listas={listasDeColeta}
               destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
-            {linkDeChecklist(etapa.listas.filter((id) => !idsDeColeta.has(id)))}
             {capitulo.referencia && <div className="vinculos-guia-publicado">
               <ConsultaExterna endereco={capitulo.referencia}>Ver imagens e referências de localização · PowerPyx</ConsultaExterna>
             </div>}

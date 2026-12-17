@@ -729,31 +729,54 @@
 .listas-de-colecionaveis {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1rem 1.5rem;
-  padding: 1rem 0.75rem 0.25rem;
+  gap: 1rem 0;
+  padding-block: 1rem 0.25rem;
 }
-.listas-de-colecionaveis > div { min-inline-size: 0; max-inline-size: 100%; }
-.colecionaveis-do-capitulo h5 { margin: 0 0 0.5rem; color: var(--texto-do-roteiro); font-size: 0.9rem; }
+.listas-de-colecionaveis > div {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-inline: 0.75rem;
+  border-inline-start: 1px solid transparent;
+}
+.listas-de-colecionaveis > div + div { border-inline-start-color: var(--borda); }
+.listas-de-colecionaveis > div:not(:has(.colecionaveis-ilustrados)) { inline-size: 18rem; }
+.colecionaveis-do-capitulo h5 {
+  margin: 0 0 0.5rem;
+  color: var(--texto-do-roteiro);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
 .colecionaveis-do-capitulo ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.25rem; }
 .colecionaveis-do-capitulo li::marker { color: #97b6ca; }
 .colecionaveis-do-capitulo ul.colecionaveis-ilustrados {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 0.75rem;
   padding: 0;
   list-style: none;
 }
-.colecionaveis-ilustrados > li:not(.colecionavel-ilustrado) { list-style: disc inside; }
-.colecionavel-ilustrado { max-inline-size: min(100%, 16rem); }
+.colecionaveis-ilustrados > li {
+  flex: none;
+  inline-size: 12rem;
+  max-inline-size: 100%;
+}
+.colecionaveis-ilustrados > li:not(.colecionavel-ilustrado) { align-self: center; list-style: disc inside; }
 .colecionaveis-do-capitulo .colecionavel-ilustrado > a {
-  display: inline-grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
   gap: 0.5rem;
 }
+.colecionavel-ilustrado > a > span { align-self: center; }
 .colecionavel-ilustrado img { display: block; object-fit: contain; border: 1px solid var(--borda-do-roteiro); border-radius: 0.3rem; }
+
+@container (max-width: 28rem) {
+  .listas-de-colecionaveis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .listas-de-colecionaveis > div { border-inline-start: 0; min-inline-size: 100%; }
+  .listas-de-colecionaveis > div + div {
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--borda);
+  }
+}
 
 .guia-publicado details.grupo-recolhivel-do-capitulo {
   margin-block: 0.7rem;

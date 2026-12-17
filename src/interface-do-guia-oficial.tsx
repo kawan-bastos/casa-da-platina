@@ -151,7 +151,6 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
             <ColecionaveisDoCapitulo listas={listasDoCapitulo.filter((lista) => coletas.has(lista.identificador))}
               destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
             {linksDoMapa((ponto) => ponto.capitulo === capitulo.id)}
-            {links(listasDoCapitulo.map(({ identificador }) => identificador).filter((id) => !coletas.has(id)))}
           </div>
           <ContinuarRoteiro anterior={capitulos[posicao - 1]} seguinte={capitulos[posicao + 1]} caminho={caminhoDoCapitulo} />
         </CapituloDoRoteiro>

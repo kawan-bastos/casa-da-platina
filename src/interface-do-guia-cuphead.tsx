@@ -159,7 +159,6 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
             </GrupoRecolhivelDoCapitulo>
             <ColecionaveisDoCapitulo listas={listasDoCapitulo.filter(({ identificador }) => identificador.startsWith('moedas'))}
               destino={(l, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${l.identificador}`)} />
-            {links(etapa.listas.filter((id) => !id.startsWith('moedas')))}
             <div className="vinculos-guia-publicado">
               <ConsultaExterna endereco={fontes.roteiro}>Consultar demonstrações e estratégias por fase · Neoseeker</ConsultaExterna>
             </div>

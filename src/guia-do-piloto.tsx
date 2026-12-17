@@ -414,7 +414,6 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   destino={(lista, item) => caminhoDaFicha(guiaPublicado.jogo, {
                     secao: 'guia', parte: 'checklist', alvo: item ? idDoItem(item.identificador) : `guia-lista-${lista.identificador}`,
                   }, origem)} />
-                {vinculos(etapaAberta.listas.filter((id) => !colecionaveis.some(({ identificador }) => identificador === id)), 'lista')}
               </div>
               <ContinuarRoteiro anterior={capitulosParaNavegar[indiceDoCapitulo - 1]}
                 seguinte={capitulosParaNavegar[indiceDoCapitulo + 1]} caminho={caminhoDoCapitulo} />

@@ -21,6 +21,8 @@ O Roteiro ganhou cabeçalho de capítulo, posição mais clara da etapa salva e 
 
 Após a avaliação das capturas de Novigrad e Oxenfurt, o cabeçalho passou a usar a superfície do próprio guia, com as ações juntas abaixo do título. O grupo de colecionáveis começa recolhido e, ao abrir, mantém as miniaturas junto aos nomes. The Witcher 3 perdeu o botão **Consulte se precisar de ajuda** no fecho do capítulo. Fica pendente conferir visualmente o cabeçalho e o grupo de colecionáveis em janela larga e estreita.
 
+A revisão seguinte alinhou as colunas dos colecionáveis, adicionou divisórias entre categorias e retirou a fileira de atalhos para listas no fecho dos capítulos dos quatro guias. Os links dos itens continuam apontando para suas entradas. Fica pendente conferir a quebra de linha das cartas de Gwent em capítulos com várias facções e o alinhamento das listas em texto nos demais guias.
+
 | Caminho | Particularidades e conferência pendente |
 | --- | --- |
 | The Witcher 3 | Conferir a retomada da carta de Zoltan, os vínculos entre passo e mapa, a abertura da Coleção de cartas e o foco numa entrada exata de Gwent. Conferir as marcações automáticas do baralho inicial e as diferenças entre as edições PS4 e PS5. |
