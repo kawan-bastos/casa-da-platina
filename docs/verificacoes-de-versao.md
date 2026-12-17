@@ -1,9 +1,5 @@
 # Verificações de versão
 
-## Preparação da release v0.13.0 · 17 de dezembro de 2026
-
-A versão `0.13.0` foi alinhada nos metadados do frontend, do Cargo e do Tauri. As notas em Markdown abrangem as mudanças desde a v0.11.0, e o resumo em texto simples alimenta **O que mudou**. A candidata v0.12.0 permanece no histórico de builds locais. Nesta etapa não houve compilação, assinatura, geração de instalador, testes ou publicação. [Notas da v0.13.0](notas-v0.13.0.md) · [Procedimento de empacotamento](atualizacoes-do-aplicativo.md#preparar-os-arquivos-da-release)
-
 ## Remoção da aba Armazenamento · 17 de dezembro de 2026
 
 As Configurações perderam a aba **Armazenamento**, seu ícone e seus estilos exclusivos. Os endereços antigos `#/armazenamento` e `#/configuracoes?categoria=armazenamento` abrem **Pacotes locais** no Catálogo de Jogos.

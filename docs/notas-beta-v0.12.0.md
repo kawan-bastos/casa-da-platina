@@ -26,7 +26,7 @@ O terreno e os ícones são consultados remotamente. As fontes e licenças dos d
 
 ## Instalar ou atualizar
 
-O setup local de 15 de dezembro usa o instalador NSIS para Windows x64. A atualização desta candidata é manual. A v0.13.0 foi preparada para estrear o canal público de atualizações. [Notas da v0.13.0](notas-v0.13.0.md) · [Canal de atualização e distribuição](atualizacoes-do-aplicativo.md)
+**A release v0.12.0 Beta ainda aguarda publicação.** O setup local de 15 de dezembro usa o instalador NSIS para Windows x64. A atualização desta candidata é manual. O canal público está previsto para estrear na v0.13.0. [Canal de atualização e distribuição](atualizacoes-do-aplicativo.md)
 
 ## Validação e limitações conhecidas
 
