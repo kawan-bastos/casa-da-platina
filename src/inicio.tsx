@@ -244,10 +244,10 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   const catalogoOficial = usarCatalogoDeGuiasOnline();
   const destaquesDoInicio = useMemo<DestaqueEditorial[]>(() => [...destaquesIncluidos, ...catalogoOficial.flatMap((entradaOficial) => {
     const { id, titulo, plataformas, ficha } = entradaOficial;
-    if (!ficha?.destaque || !ficha.imagem) return [];
+    if (!ficha?.destaque) return [];
     return [{
       id, plataformas, entradaOficial, descricao: ficha.resumo,
-      imagens: { capa: ficha.imagem, destaque: ficha.arte ?? ficha.imagem },
+      imagens: { capa: ficha.imagem, destaque: ficha.arte },
       jogo: { titulo, plataformas, edicao: null, slug: id, id_aplicativo_steam: null, id_capa: null, id_arte: null },
       pagina: caminhoDaFichaOficial(id), guia: caminhoDaFichaOficial(id, { secao: 'guia' }),
     }];
@@ -291,6 +291,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo e o progresso local continuam disponíveis.</p>}
       <div className="grade-inicio">
         <DestaqueDoJogo jogo={destaqueDoCatalogo ?? destaque.jogo} imagens={destaque.imagens} classe="destaque-inicio" nivel="h2"
+          usarCapaComoFundo={!destaque.entradaOficial}
           controles={destaquesDoInicio.length > 1 && <div className="alternar-destaque-do-inicio" role="group" aria-label="Jogos em destaque">
             <button type="button" aria-label="Destaque anterior" onClick={() => mudarDestaque(-1)}><Icone nome="chevron" /></button>
             <button type="button" aria-label="Próximo destaque" onClick={() => mudarDestaque()}><Icone nome="chevron" /></button>

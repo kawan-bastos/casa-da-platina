@@ -83,17 +83,16 @@ function ListaDoCatalogo({ jogos, oficiais = [], colecao, fileira = false, refer
           </a>
         </li>
       ))}
-      {oficiais.map(({ id, titulo, ficha }) => {
-        const imagem = ficha?.arte ?? ficha?.imagem;
-        return <li key={`oficial-${id}`}>
+      {oficiais.map(({ id, titulo, ficha }) => (
+        <li key={`oficial-${id}`}>
           <a className="cartao-da-descoberta" href={caminhoDaFichaOficial(id, undefined, colecao ? `colecao-${colecao}` : 'colecao-todos')}>
             <span className="imagem-cartao-catalogo" aria-hidden="true">
-              {imagem ? <img src={imagem} alt="" loading="lazy" /> : <Icone nome="imagem" />}
+              {ficha?.arte ? <img src={ficha.arte} alt="" loading="lazy" /> : <Icone nome="imagem" />}
             </span>
             <span>{titulo}</span>
           </a>
-        </li>;
-      })}
+        </li>
+      ))}
     </ul>
   );
   return fileira ? <div className="janela-da-fileira-catalogo">{lista}</div> : lista;

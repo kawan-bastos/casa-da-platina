@@ -103,18 +103,36 @@ O exemplo pode ser cadastrado com a seguinte entrada no catálogo.
   "ficha": {
     "formato": 1,
     "resumo": "Roteiro do jogo base e da expansão A Ilha.",
+    "imagem": "https://kawan-bastos.github.io/casa-da-platina/midias/exemplo-de-ficha/capa.webp",
+    "arte": "https://kawan-bastos.github.io/casa-da-platina/midias/exemplo-de-ficha/panorama.webp",
     "colecao": "descobrir",
     "plataformasIgdb": [6, 167]
   }
 }
 ```
 
-- **Catálogo.** A ficha aparece em **Guias de Platina** e em **Catálogo de Jogos → Todos os jogos**. `colecao` seleciona uma coleção editorial entre `novos`, `atualizados`, `remakes` e `descobrir`. Use `idIgdb` se o mesmo jogo já aparece no catálogo externo e `plataformasIgdb` para o filtro de plataformas do catálogo geral. Com `imagem` e `destaque: true`, a entrada também pode aparecer no Início.
+- **Catálogo.** A ficha aparece em **Guias de Platina** e em **Catálogo de Jogos → Todos os jogos**. `colecao` seleciona uma coleção editorial entre `novos`, `atualizados`, `remakes` e `descobrir`. Use `idIgdb` se o mesmo jogo já aparece no catálogo externo e `plataformasIgdb` para o filtro de plataformas do catálogo geral. `destaque: true` inclui o jogo no carrossel e em **Guias em destaque** no Início.
 - **Pacote.** A preparação, os capítulos, os passos, as conquistas e os checklists são dados. O campo opcional `expansao` vincula capítulos e conquistas a uma expansão. Uma conquista ou lista com `edicoes` aparece apenas nas edições listadas. Cada edição traz seu próprio identificador e pode apontar para o troféu de platina.
-- **Mídias.** Na entrada do catálogo, use `ficha.imagem` para a capa vertical e `ficha.arte` para a imagem panorâmica dos cartões largos e do fundo do carrossel. Quando `arte` estiver ausente ou for inválida, essas áreas recorrem a `imagem`. A ficha dá prioridade à arte do próprio pacote. Use imagens de origem permitida na Steam ou no Exophase ou inclua arquivos raster autorizados em `conteudo/midias/<id>/`. Eles são servidos pelo Pages em `/casa-da-platina/midias/<id>/`. Galeria, capas, ícones e imagens do roteiro usam endereços HTTPS. Para vídeos, indique o ID do YouTube e o intervalo em segundos.
 - **Progresso.** Mantenha fixos o ID do jogo, os IDs das edições e os IDs das etapas, conquistas, listas e itens. O cache do pacote e o progresso local usam armazenamentos separados. A ficha genérica inicia jornadas locais por edição. Os pilotos anteriores continuam em suas rotas e a leitura automática da Steam continua disponível nos jogos que já têm essa integração.
 
 O exemplo fica fora do catálogo publicado. Depois que a ficha genérica estiver no executável, publique o pacote do jogo e abra sua entrada pelo catálogo. Para verificar uma atualização do pacote, salve uma etapa, marque um item e incremente a versão depois de alterar uma frase. O mesmo executável deve exibir a nova frase com os registros e a edição selecionada.
+
+### Publicar a capa e a arte panorâmica
+
+Na entrada de cada jogo em `conteudo/catalogo-dos-guias.json`, indique dois arquivos distintos.
+
+| Campo | Imagem | Onde aparece |
+| --- | --- | --- |
+| `ficha.imagem` | Capa vertical, como `library_600x900.jpg` | Ao lado do texto do carrossel, em **Guias em destaque**, em **Meu progresso** e nos espaços de capa da ficha |
+| `ficha.arte` | Arte panorâmica, como `library_hero.jpg` | Fundo do carrossel e da ficha, cartões largos de **Guias de Platina** e **Catálogo de Jogos** |
+
+Entradas antigas com apenas `ficha.imagem` continuam válidas. As áreas largas usam o fundo padrão ou o ícone da interface enquanto `ficha.arte` estiver ausente. Dentro da ficha, cada campo do catálogo tem prioridade sobre seu equivalente no pacote. Se o campo estiver ausente ou tiver uma URL inválida, a capa pode recorrer à `ficha.capa` do pacote, e o panorama à `ficha.arte` do pacote.
+
+Executáveis anteriores ao suporte a `ficha.arte` precisam de uma atualização do app para exibir o panorama do catálogo. Executáveis que já leem os dois campos nos cartões e no carrossel também precisam desta revisão para dar prioridade às imagens do catálogo dentro da ficha e eliminar o uso da capa como fundo de reserva.
+
+Com esse leitor instalado, altere apenas a URL do campo desejado e publique o catálogo pelo GitHub Pages. O app aplica a alteração na próxima consulta da tela, inclusive ao reabrir o aplicativo. Uma troca só de imagem dispensa nova versão do pacote e novo setup. Ao substituir um arquivo no Pages, use um novo nome no endereço publicado para que o cache da imagem anterior possa expirar independentemente.
+
+Use endereços HTTPS de origens permitidas, como a Steam e o Exophase, ou publique arquivos raster autorizados em `conteudo/midias/<id>/`. O Pages serve essa pasta em `/casa-da-platina/midias/<id>/`. Galeria, ícones e imagens do roteiro também usam endereços HTTPS. Para vídeos, indique o ID do YouTube e o intervalo em segundos.
 
 ### Primeira publicação confirmada com A Short Hike
 

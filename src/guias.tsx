@@ -258,7 +258,7 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
                 href: caminhoDaFicha(cartao.pacote.jogo, undefined, 'guias') }}
               situacao={situacao} arte={cartao.pacote === guiaPublicado ? arte : cartao.pacote === guiaPublicadoDoSilentHill ? arteSilentHill : undefined} />)}
             {oficiaisVisiveis.map((entrada) => <CartaoDoGuia key={`oficial-${entrada.id}`} cartao={{
-              ...entrada, href: caminhoDaFichaOficial(entrada.id), imagem: entrada.ficha?.arte ?? entrada.ficha?.imagem,
+              ...entrada, href: caminhoDaFichaOficial(entrada.id), imagem: entrada.ficha?.arte,
               descricao: entrada.ficha?.resumo ?? '',
             }} />)}
           </ul>

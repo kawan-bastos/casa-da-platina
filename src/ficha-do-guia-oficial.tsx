@@ -92,14 +92,15 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const marcadas = new Set(progresso.estado.estado === 'pronto' ? progresso.estado.progresso.conquistas_concluidas : []);
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
     id_capa: null, id_arte: null, id_aplicativo_steam: null };
-  const arte = dados.arte ?? entrada.ficha?.arte ?? entrada.ficha?.imagem ?? dados.capa;
+  const arte = entrada.ficha?.arte ?? dados.arte;
+  const capa = entrada.ficha?.imagem ?? dados.capa;
   const plataformas = entrada.plataformas.join(' · ');
   const acao = <AcaoDaPlatina fichaOficial={id} plataforma={edicao.id} />;
   return <div className={`ficha-piloto ${guiaOuMapa ? 'ficha-piloto-com-guia' : 'ficha-piloto-com-historico'}${aba === 'mapa' ? ' ficha-piloto-com-mapa' : ''}`}>
     {guiaOuMapa ? <TopoDaFichaDoGuia titulo={entrada.titulo} tituloRef={titulo} arte={arte}
-      capa={dados.capa} plataformas={plataformas}>{acao}</TopoDaFichaDoGuia>
+      capa={capa} plataformas={plataformas}>{acao}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}
-        imagens={{ capa: dados.capa, destaque: arte }}>{acao}</DestaqueDoJogo>}
+        imagens={{ capa, destaque: arte }} usarCapaComoFundo={false}>{acao}</DestaqueDoJogo>}
     <AbasDaFicha abas={paginas} selecionada={aba} />
     <div className={aba === 'mapa' ? 'conteudo-ficha conteudo-ficha-com-mapa-oficial' : 'conteudo-ficha'}>
       {aba !== 'guia' && dados.edicoes.length > 1 && <label className="campo edicao-do-guia-publicado">Plataforma e edição
