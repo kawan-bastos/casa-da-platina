@@ -43,25 +43,31 @@ Cada versão gera um novo `.sig` para seu instalador. Use a mesma chave privada 
 
 ## Preparar os arquivos da release
 
-Quando a v0.13.0 estiver pronta para empacotar, alinhe a versão em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A primeira release do canal usa `0.13.0`, com a tag `v0.13.0`. O manifesto recebe a versão do build.
+Antes de empacotar, alinhe a versão `X.Y.Z` em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A compilação usa a versão já gravada nesses arquivos.
 
-Para apresentar as mudanças depois da atualização, escreva um resumo em `docs/notas-da-atualizacao-v0.13.0.txt` antes de empacotar. Use texto simples em UTF-8, com uma mudança por linha ou pequenos parágrafos. Nas versões seguintes, use o mesmo nome com a versão correspondente. O empacotamento inclui o texto no instalador e no campo `notes` do `latest.json`. Se o arquivo estiver ausente ou vazio, o aplicativo abre diretamente após a atualização. [Recursos do Tauri](https://v2.tauri.app/develop/resources/)
+Para a tela **O que mudou**, prepare `notas-da-atualizacao-vX.Y.Z.txt` em UTF-8, com uma mudança por linha ou pequenos parágrafos. O comando local procura primeiro em `docs`, depois em `.tmp`, e exige um arquivo com conteúdo. Use `.tmp` para manter o resumo local ou informe outro caminho com `-ArquivoDeNotas`. O empacotamento inclui esse texto no instalador e no campo `notes` do `latest.json`. [Recursos do Tauri](https://v2.tauri.app/develop/resources/)
 
-No Windows local, prepare as [dependências de desenvolvimento](desenvolvimento.md#pré-requisitos) e execute o bloco abaixo em uma sessão do PowerShell 7. Feche a sessão que recebeu a senha ao final.
+No Windows, prepare as dependências e execute o comando a seguir no PowerShell 7, na raiz do repositório. [Dependências de desenvolvimento](desenvolvimento.md#pré-requisitos)
 
 ```powershell
-$arquivoDeAssinatura = Read-Host 'Caminho absoluto do arquivo privado do Tauri'
-$env:TAURI_SIGNING_PUBLIC_KEY = (Get-Content -Raw -LiteralPath "$arquivoDeAssinatura.pub").Trim()
-$env:TAURI_SIGNING_PRIVATE_KEY = $arquivoDeAssinatura
-$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = Read-Host 'Senha da chave privada' -MaskInput
-pnpm.cmd preparar-release-windows
+.\scripts\compilar-release.ps1
+```
+
+O script lê `casa-da-platina.key`, `casa-da-platina.key.pub` e `senha-local.clixml` na pasta `%LOCALAPPDATA%\Casa-da-Platina-Distribuicao\assinatura`. O arquivo de senha contém a credencial `PSCredential` protegida pelo Windows, que deve ser aberta pela mesma conta na mesma máquina. Preserve os arquivos já usados para assinar o canal. [Credenciais protegidas no PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-clixml#example-3-encrypt-an-exported-credential-object-on-windows)
+
+O comando confere as quatro versões e as notas, chama `pnpm.cmd preparar-release-windows` e mostra a pasta dos artefatos após validar o instalador, o `.sig` e o `latest.json`. As credenciais são enviadas apenas ao processo de compilação, e a saída bruta desse processo é descartada. O processo mantém os arquivos de versão e prepara a distribuição localmente.
+
+Para usar um arquivo específico, passe o caminho com `-ArquivoDeNotas`.
+
+```powershell
+.\scripts\compilar-release.ps1 -ArquivoDeNotas '.tmp\notas-da-atualizacao-v0.13.1.txt'
 ```
 
 No GitHub Actions, quando o workflow estiver na `main` e a assinatura estiver configurada, acione manualmente **Preparar release Windows** nessa branch. O workflow tem acesso de leitura ao repositório. A saída fica em **Artifacts → release-windows-x64** na página da execução. A publicação em GitHub Releases é uma etapa manual.
 
 Para incluir os serviços online no mesmo build, defina as origens HTTPS em `CASA_DA_PLATINA_CATALOGO_URL` e `CASA_DA_PLATINA_STEAM_URL_PROXY` na sessão do PowerShell ou nas variáveis do repositório no Actions. [Empacotar a beta](desenvolvimento.md#empacotar-a-beta-para-publicação)
 
-O [script de empacotamento](../scripts/preparar-release-windows.mjs) aplica a chave pública e o endereço do canal em uma configuração complementar do Tauri, ativa `createUpdaterArtifacts` e empacota para `x86_64-pc-windows-msvc` com `--locked`. A configuração de desenvolvimento continua com o canal indisponível. Cada execução usa uma pasta nova em `.tmp/release-windows/v<versão>-<sufixo>/`. O script confere a versão e o identificador da chave na assinatura gerada antes de montar o manifesto.
+O [script de empacotamento](../scripts/preparar-release-windows.mjs) aplica a chave pública e o endereço do canal em uma configuração complementar do Tauri, ativa `createUpdaterArtifacts` e empacota para `x86_64-pc-windows-msvc` com `--locked`. A configuração de desenvolvimento continua com o canal indisponível. Cada execução usa uma pasta nova em `.tmp/release-windows/v<versão>-<sufixo>/`. Antes de montar o manifesto, o script verifica a assinatura do instalador e a versão assinada com a chave pública.
 
 Na subpasta `artefatos`, reúna os três arquivos da mesma execução.
 

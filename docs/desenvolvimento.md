@@ -142,7 +142,7 @@ Configure as origens públicas HTTPS a seguir no processo de compilação. Use a
 
 **Iniciar platina** usa o esquema e os desbloqueios que o cliente Steam gravou no computador para o AppID 292030. A tela de **Integração Steam** usa o serviço online para vincular um perfil, importar a biblioteca e sincronizar conquistas do perfil. As definições da aba **Conquistas** tentam primeiro o esquema local, depois o serviço online e por fim a lista incluída para The Witcher 3. O histórico de versões consulta pelo serviço o feed público da Steam e tem notas incluídas para quando ele estiver indisponível. [Rotas do proxy Steam](../proxy-steam/README.md#contrato-http)
 
-O canal público estreia na v0.13.0, prevista como release normal do GitHub. Quando a versão estiver pronta, use `pnpm.cmd preparar-release-windows` ou o workflow manual **Preparar release Windows** para gerar o instalador NSIS, a assinatura e o `latest.json` como um conjunto. [Configuração, empacotamento e publicação](atualizacoes-do-aplicativo.md)
+Para gerar o instalador NSIS assinado e o `latest.json` no Windows, execute `.\scripts\compilar-release.ps1` no PowerShell 7. O workflow manual **Preparar release Windows** oferece o empacotamento pelo GitHub Actions. [Configuração, empacotamento e publicação](atualizacoes-do-aplicativo.md#preparar-os-arquivos-da-release)
 
 Antes de distribuir a versão, confira as imagens reais da IGDB, os recursos Steam online com um perfil autorizado e o rastreamento com um cache Steam real, se as origens desses serviços estiverem configuradas. [Resultados da beta](verificacoes-de-versao.md#beta-oficial-para-windows)
 
