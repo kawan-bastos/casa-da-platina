@@ -122,6 +122,7 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
     textoDoSpoiler: criarConsultaDeSpoilers(guia.etapas, progresso),
   };
   const indiceEtapaSalva = guia.etapas.findIndex((entrada) => entrada.identificador === progresso.etapa_atual);
+  const etapaSalva = guia.etapas[indiceEtapaSalva];
   const eEtapaAtual = etapa.identificador === progresso.etapa_atual;
   const conquistas = guia.conquistas.filter((conquista) => etapa.conquistas.includes(conquista.identificador));
   const listas = guia.listas.filter((lista) => etapa.listas.includes(lista.identificador));
@@ -150,27 +151,33 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
     tituloEtapa.current?.focus();
   }, [etapa.identificador]);
 
+  function abrirEtapa(identificador: string) {
+    if (identificador === etapa.identificador) {
+      tituloEtapa.current?.focus();
+      return;
+    }
+    transferirFoco.current = true;
+    aoConsultar(identificador);
+  }
+
   function ligarAoRoteiro(identificador: string) {
     const alvo = guia.etapas.find((etapa) => etapa.conquistas.includes(identificador));
     if (!alvo) return;
-    return <button className="ligacao-inicio" type="button" onClick={() => {
-      if (alvo === etapa) tituloEtapa.current?.focus();
-      else {
-        transferirFoco.current = true;
-        aoConsultar(alvo.identificador);
-      }
-    }}>Abrir etapa relacionada</button>;
+    return <button className="ligacao-inicio" type="button" onClick={() => abrirEtapa(alvo.identificador)}>
+      Abrir etapa relacionada
+    </button>;
   }
 
   return (
-    <div id="roteiro-de-platina" className="roteiro-de-platina">
-      <div className="corpo-roteiro" ref={corpoRoteiro}>
+    <div id="roteiro-de-platina" className="roteiro-de-platina" ref={corpoRoteiro}>
+      <h3 className="titulo-do-roteiro-do-pacote">Roteiro</h3>
+      <div className="corpo-roteiro">
         <div className="navegacao-do-roteiro">
           <SeletorDeSpoilers modo={progresso.modo_spoilers} gravando={gravando}
             aoAlterar={(modo) => void aoSalvar({ tipo: 'modo_spoilers', modo })} />
           {aviso && <p className="aviso aviso-erro" role="alert">{aviso}</p>}
           <nav aria-labelledby="titulo-etapas">
-            <h3 id="titulo-etapas" ref={tituloEtapas} tabIndex={-1}>Etapas</h3>
+            <h4 id="titulo-etapas" ref={tituloEtapas} tabIndex={-1}>Etapas</h4>
             <ol className="etapas-do-guia">
               {guia.etapas.map((entrada) => (
                 <li key={entrada.identificador}>
@@ -178,7 +185,7 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
                     className="etapa-do-guia" type="button"
                     aria-pressed={entrada.identificador === etapa.identificador}
                     aria-current={entrada.identificador === progresso.etapa_atual ? 'step' : undefined}
-                    aria-controls="etapa-do-roteiro" onClick={() => aoConsultar(entrada.identificador)}
+                    aria-controls="etapa-do-roteiro" onClick={() => abrirEtapa(entrada.identificador)}
                   >
                     {entrada.titulo}
                     <RotuloDlc dlc={entrada.dlc} />
@@ -190,23 +197,32 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
         </div>
 
         <section id="etapa-do-roteiro" className="orientacao-da-etapa" aria-labelledby="titulo-etapa">
-          <header className="acoes-roteiro">
+          <header className="topo-da-etapa">
             <div>
-              <h3 id="titulo-etapa" ref={tituloEtapa} tabIndex={apresentacao ? -1 : undefined}>{etapa.titulo}</h3>
+              <h4 id="titulo-etapa" ref={tituloEtapa} tabIndex={-1}>{etapa.titulo}</h4>
               <RotuloDlc dlc={etapa.dlc} />
             </div>
-            {eEtapaAtual ? <span className="etapa-atual">Etapa atual</span> : (
-              <button className="botao botao-secundario" type="button" disabled={gravando}
-                onClick={() => void aoSalvar({ tipo: 'etapa_atual', identificador: etapa.identificador })}>
-                Salvar como etapa atual
-              </button>
-            )}
+            <div className="acoes-da-etapa">
+              {eEtapaAtual ? <span className="etapa-atual">Etapa salva</span> : (
+                <button className="botao botao-secundario" type="button" aria-disabled={gravando || undefined}
+                  onClick={async (evento) => {
+                    if (gravando) return;
+                    const botao = evento.currentTarget;
+                    const gravou = await aoSalvar({ tipo: 'etapa_atual', identificador: etapa.identificador });
+                    if (gravou && (document.activeElement === botao || document.activeElement === document.body)) {
+                      tituloEtapa.current?.focus();
+                    }
+                  }}>
+                  Salvar como etapa atual
+                </button>
+              )}
+              {etapaSalva && !eEtapaAtual && <button className="ligacao-inicio" type="button"
+                onClick={() => abrirEtapa(etapaSalva.identificador)}>Retomar etapa salva</button>}
+            </div>
           </header>
-          {!apresentacao && <p className="texto-do-guia">{etapa.texto}</p>}
-          <DetalheComSpoiler texto={controles.textoDoSpoiler(etapa.spoiler)} />
           {etapa.alertas.length > 0 && (
             <section className="bloco-da-etapa" aria-labelledby="titulo-alertas">
-              <h4 id="titulo-alertas">Alertas desta etapa</h4>
+              <h5 id="titulo-alertas">Alertas desta etapa</h5>
               <ul className="alertas-da-etapa">
                 {etapa.alertas.map((alerta) => (
                   <li className="alerta-do-guia" key={alerta.identificador}>
@@ -218,10 +234,9 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
               </ul>
             </section>
           )}
-          {apresentacao?.renderizarEtapa(etapa, controles.textoDoSpoiler)}
           {etapa.pre_requisitos.length > 0 && (
             <section className="bloco-da-etapa">
-              <h4>Pré-requisitos</h4>
+              <h5>Pré-requisitos</h5>
               <ul className="requisitos-da-etapa">
                 {etapa.pre_requisitos.map((requisito) => {
                   const { texto, cumprido } = dadosDoPreRequisito(requisito, guia, indiceEtapaSalva, controles);
@@ -230,15 +245,18 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
               </ul>
             </section>
           )}
+          {!apresentacao && <p className="texto-do-guia">{etapa.texto}</p>}
+          <DetalheComSpoiler texto={controles.textoDoSpoiler(etapa.spoiler)} />
+          {apresentacao?.renderizarEtapa(etapa, controles.textoDoSpoiler)}
           {listas.length > 0 && (
             <section className="bloco-da-etapa">
-              <h4>Checklists desta etapa</h4>
+              <h5>Checklists desta etapa</h5>
               <ListasDeVerificacao listas={listas} controles={controles} />
             </section>
           )}
           {conquistas.length > 0 && (
             <section className="bloco-da-etapa">
-              <h4>{apresentacao?.rotuloDosObjetivos ?? 'Conquistas'} desta etapa</h4>
+              <h5>{apresentacao?.rotuloDosObjetivos ?? 'Conquistas'} desta etapa</h5>
               <ConquistasDoGuia conquistas={conquistas} listas={guia.listas} controles={controles} />
             </section>
           )}
