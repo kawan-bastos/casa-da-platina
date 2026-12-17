@@ -1,4 +1,5 @@
 import { useMemo, useState, type Ref } from 'react';
+import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
@@ -9,14 +10,14 @@ import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha }
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import {
   arteDoCuphead, capaDoCuphead, capturasDoCuphead,
-  chaveDaPlataformaDoCuphead, dadosIncluidosDoCuphead, edicoesDoCuphead, estimativasDoCuphead, fontesDoCuphead,
+  chaveDaPlataformaDoCuphead, dadosIncluidosDoCuphead, estimativasDoCuphead, fontesDoCuphead,
   iconesDoCuphead, iconesDoGuiaDoCuphead, idSteamDoCuphead, idsDeProgressoDoCuphead, jogoDoCuphead, montarGuiasDoCuphead,
   plataformaDoCupheadSalva, slugDoCuphead, type DadosDoCuphead, type PlataformaDoCuphead,
 } from './guia-do-cuphead';
 import { Icone } from './inicio';
 import { GuiaDoCuphead } from './interface-do-guia-cuphead';
 import type { Guia } from './pacotes';
-import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam } from './rastreamento-steam';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { GaleriaDoJogo } from './visao-geral-do-piloto';
@@ -176,6 +177,10 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
   const mostrarSteam = plataforma === 'steam';
   const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoCuphead} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
+  const platinaAtiva = usePlatinaAtivaDoGuiaIncluido(idSteamDoCuphead, plataforma);
+  const etapa = guias[plataforma].etapas.find(({ identificador }) => identificador === progresso?.etapa_atual)?.identificador;
+  const retomada = etapa || platinaAtiva
+    ? caminhoDaFicha(jogoDoCuphead, { secao: 'roteiro', etapa, edicao: plataforma }, origem) : undefined;
   const dadosSteam = useMemo(() => dadosDasConquistas(guias.steam, 'steam', sincronizacao), [guias, sincronizacao]);
   const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam
     : dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [dadosSteam, guias, plataforma, sincronizacao]);
@@ -190,6 +195,7 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
       plataformas={plataformas} arte={arteDoCuphead} capa={capaDoCuphead}>{acoesSteam}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
         {acoesSteam}
+        {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
       </DestaqueDoJogo>}
     <AbasDaFicha abas={abas} selecionada={secao} />
     <div className="conteudo-ficha">
@@ -199,19 +205,12 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
         <ConquistasSteam jogo={dadosDaFicha} dadosIncluidos={dadosSteam} resumida conquistaSelecionada={null}
           caminhoParaConquistas={caminhoDasConquistas} aoAbrirLista={() => escolher('steam')} />
       </div>}
-      {secao === 'conquistas' && <>
-        <label className="campo edicao-do-guia-publicado">Plataforma das conquistas
-          <select value={plataforma} onChange={(evento) => escolher(evento.currentTarget.value as PlataformaDoCuphead)}>
-            {Object.entries(edicoesDoCuphead).map(([id, rotulo]) => <option key={id} value={id}>{rotulo}</option>)}
-          </select>
-        </label>
-        <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
-          tituloDaSecao={tituloDasConquistas} resumida={false}
-          conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
-            : chaveDaConquista(sincronizacao.porObjetivo.get(alvo)?.identificador ?? alvo) : null}
-          progressoDeConsole={plataforma === 'steam' ? undefined : new Set(progresso?.conquistas_concluidas)}
-          caminhoParaConquistas={caminhoDasConquistas} />
-      </>}
+      {secao === 'conquistas' && <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
+        tituloDaSecao={tituloDasConquistas} resumida={false}
+        conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
+          : chaveDaConquista(sincronizacao.porObjetivo.get(alvo)?.identificador ?? alvo) : null}
+        progressoDeConsole={plataforma === 'steam' ? undefined : new Set(progresso?.conquistas_concluidas)}
+        caminhoParaConquistas={caminhoDasConquistas} />}
       {secao === 'guia' && <GuiaDoCuphead destino={destino} origem={origem} plataforma={plataforma} controle={controle}
         dados={dados} guia={guias[plataforma]} ocultas={sincronizacao.ocultas}
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}

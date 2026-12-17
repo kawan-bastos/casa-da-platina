@@ -1,4 +1,5 @@
 import { useMemo, useState, type Ref } from 'react';
+import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
@@ -8,14 +9,14 @@ import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha }
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import {
   arteDoSilentHill, atualizacoesDoSilentHill, capaDoSilentHill, capturasDoSilentHill,
-  chaveDaPlataformaDoSilentHill, dadosIncluidosDoSilentHill, edicoesDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill,
+  chaveDaPlataformaDoSilentHill, dadosIncluidosDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill,
   idSteamDoSilentHill, idsDeProgressoDoSilentHill, jogoDoSilentHill, montarGuiasDoSilentHill,
   plataformaDoSilentHillSalva, podeOcultarConquistaDoSilentHill, slugDoSilentHill,
   type DadosDoSilentHill, type PlataformaDoSilentHill,
 } from './guia-do-silent-hill';
 import { Icone } from './inicio';
 import { GuiaDoSilentHill } from './interface-do-guia-silent-hill';
-import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam } from './rastreamento-steam';
 import { usarDadosDoSilentHill } from './silent-hill-online';
 import type { Guia } from './pacotes';
 import type { DefinicaoConquistaSteam } from './steam';
@@ -182,6 +183,10 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
   const mostrarSteam = plataforma === 'steam';
   const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoSilentHill} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
+  const platinaAtiva = usePlatinaAtivaDoGuiaIncluido(idSteamDoSilentHill, plataforma);
+  const etapa = guias[plataforma].etapas.find(({ identificador }) => identificador === progresso?.etapa_atual)?.identificador;
+  const retomada = etapa || platinaAtiva
+    ? caminhoDaFicha(jogoDoSilentHill, { secao: 'roteiro', etapa, edicao: plataforma }, origem) : undefined;
   const dadosSteam = useMemo(() => dadosDasConquistas(guias.steam, 'steam', sincronizacao), [guias, sincronizacao]);
   const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam
     : dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [dadosSteam, guias, plataforma, sincronizacao]);
@@ -196,6 +201,7 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
       plataformas={plataformas} arte={arteDoSilentHill} capa={capaDoSilentHill}>{acoesSteam}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
         {acoesSteam}
+        {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
       </DestaqueDoJogo>}
     <AbasDaFicha abas={abas} selecionada={secao} />
     <div className="conteudo-ficha">
@@ -205,19 +211,12 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
         <ConquistasSteam jogo={dadosDaFicha} dadosIncluidos={dadosSteam} resumida conquistaSelecionada={null}
           caminhoParaConquistas={caminhoDasConquistas} aoAbrirLista={() => escolher('steam')} />
       </div>}
-      {secao === 'conquistas' && <>
-        <label className="campo edicao-do-guia-publicado">Plataforma das conquistas
-          <select value={plataforma} onChange={(evento) => escolher(evento.currentTarget.value as PlataformaDoSilentHill)}>
-            {Object.entries(edicoesDoSilentHill).map(([id, rotulo]) => <option key={id} value={id}>{rotulo}</option>)}
-          </select>
-        </label>
-        <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
-          tituloDaSecao={tituloDasConquistas} resumida={false}
-          conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
-            : chaveDaConquista(sincronizacao.porObjetivo.get(alvo)?.identificador ?? alvo) : null}
-          progressoDeConsole={plataforma === 'steam' ? undefined : new Set(progresso?.conquistas_concluidas)}
-          caminhoParaConquistas={caminhoDasConquistas} />
-      </>}
+      {secao === 'conquistas' && <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
+        tituloDaSecao={tituloDasConquistas} resumida={false}
+        conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
+          : chaveDaConquista(sincronizacao.porObjetivo.get(alvo)?.identificador ?? alvo) : null}
+        progressoDeConsole={plataforma === 'steam' ? undefined : new Set(progresso?.conquistas_concluidas)}
+        caminhoParaConquistas={caminhoDasConquistas} />}
       {secao === 'guia' && <GuiaDoSilentHill destino={destino} origem={origem} plataforma={plataforma} controle={controle}
         roteiro={dados.roteiro} guia={guias[plataforma]}
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}

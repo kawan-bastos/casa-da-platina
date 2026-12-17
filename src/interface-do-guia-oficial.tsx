@@ -78,7 +78,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   const coletas = new Set(listas.filter((lista) => lista.colecionaveis).map((lista) => lista.id));
   const metasDoCapitulo = conquistas.filter((meta) => meta.capitulo === capitulo.id);
   const rotulo = edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas';
-  const icone = (meta: ConquistaDaFicha) => <IconeDaConquista publica arquivo={meta.icone ?? null} />;
+  const icone = (meta: ConquistaDaFicha) => <IconeDaConquista publica arquivo={meta.icone ?? null} pendente={!marcadas.has(meta.id)} />;
   const pontos = mapa?.regioes.flatMap(({ marcadores }) => marcadores) ?? [];
   function linksDoMapa(inclui: (ponto: PontoPublicado) => boolean) {
     const vinculados = pontos.filter(inclui);
