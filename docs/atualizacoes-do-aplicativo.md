@@ -2,7 +2,9 @@
 
 A v0.13.0 é a primeira versão prevista para o canal público do atualizador e será uma release normal do GitHub. O aplicativo consulta `https://github.com/kawan-bastos/casa-da-platina/releases/latest/download/latest.json` ao abrir e quando a pessoa escolhe **Configurações → Atualizações → Verificar atualizações**. Quando encontra uma versão superior, registra uma notificação no sino. [Atualizador do Tauri](https://v2.tauri.app/plugin/updater/) · [Última release no GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)
 
-Se a verificação de abertura encontrar uma versão superior, o aplicativo mostra um pop-up com a nova versão. Quando o manifesto inclui notas, elas aparecem na seção **O que mudou**, com rolagem para textos maiores. **Baixar e instalar** inicia o download e abre **Configurações → Atualizações** para acompanhar o progresso. **Agora não** e `Esc` fecham o aviso naquela sessão e a versão segue disponível pela tela de atualizações e pelo histórico do sino. Na próxima abertura, o aviso volta a aparecer se ainda houver uma versão superior. Na verificação manual, o resultado aparece na própria tela de atualizações.
+Se a verificação de abertura encontrar uma versão superior, o aplicativo mostra um pop-up com a nova versão. **Baixar e instalar** inicia o download e abre **Configurações → Atualizações** para acompanhar o progresso. **Agora não** e `Esc` fecham o aviso naquela sessão e a versão segue disponível pela tela de atualizações e pelo histórico do sino. Na próxima abertura, o aviso volta a aparecer se ainda houver uma versão superior. Na verificação manual, o resultado aparece na própria tela de atualizações.
+
+Depois que uma versão superior substituir a instalação existente, o app mostra **O que mudou** na primeira abertura dessa versão. Isso vale tanto para a instalação iniciada no app quanto para o setup executado manualmente sobre a versão anterior. O NSIS registra a troca ao concluir a instalação. Ao abrir, o app compara a versão registrada com a do executável e lê as notas incluídas no pacote, mesmo sem internet. Uma instalação nova ou uma reinstalação da mesma versão abre normalmente. O usuário fecha as notas com **Continuar** ou `Esc`.
 
 Quem instalou a v0.11.0 ou o setup local anterior da v0.12.0 precisa instalar uma vez o novo setup da release. O canal vem embutido nessa compilação, que usa o mesmo identificador `com.casadaplatina.app` e o NSIS por usuário. Em uma atualização sobre a instalação atual, o assistente usa a mesma pasta do aplicativo e o perfil continua com seus dados locais.
 
@@ -19,7 +21,7 @@ try {
 }
 ```
 
-A prévia abre o pop-up real com notas de exemplo e uma versão fictícia um número de correção acima da instalada. Nessa sessão, os dois botões e `Esc` fecham o pop-up. A prévia é local e temporária, sem consulta ao canal, download ou gravação no histórico do sino. O executável de release ignora a variável.
+A prévia abre o aviso com uma versão fictícia um número de correção acima da instalada. **Baixar e instalar** simula a conclusão e abre **O que mudou** com notas de exemplo. **Agora não** e `Esc` fecham o aviso inicial. A prévia é local e temporária, sem consulta ao canal, download ou gravação no histórico do sino. O executável de release ignora a variável.
 
 ## Configurar a assinatura de produção
 
@@ -41,7 +43,7 @@ O arquivo `.sig` contém a assinatura que o atualizador verifica usando a chave 
 
 Quando a v0.13.0 estiver pronta para empacotar, alinhe a versão em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A primeira release do canal usa `0.13.0`, com a tag `v0.13.0`. O manifesto recebe a versão do build.
 
-Para incluir as mudanças no pop-up, escreva um resumo em `docs/notas-da-atualizacao-v0.13.0.txt` antes de empacotar. Use texto simples em UTF-8, com uma mudança por linha ou pequenos parágrafos. Nas versões seguintes, use o mesmo nome com a versão correspondente. O empacotamento copia o texto para o campo `notes` do `latest.json`. Um arquivo ausente ou vazio deixa o aviso apenas com a versão e as ações.
+Para apresentar as mudanças depois da atualização, escreva um resumo em `docs/notas-da-atualizacao-v0.13.0.txt` antes de empacotar. Use texto simples em UTF-8, com uma mudança por linha ou pequenos parágrafos. Nas versões seguintes, use o mesmo nome com a versão correspondente. O empacotamento inclui o texto no instalador e no campo `notes` do `latest.json`. Se o arquivo estiver ausente ou vazio, o aplicativo abre diretamente após a atualização. [Recursos do Tauri](https://v2.tauri.app/develop/resources/)
 
 No Windows local, prepare as [dependências de desenvolvimento](desenvolvimento.md#pré-requisitos) e execute o bloco abaixo em uma sessão do PowerShell 7. Feche a sessão que recebeu a senha ao final.
 
@@ -71,7 +73,7 @@ Na subpasta `artefatos`, reúna os três arquivos da mesma execução.
 
 1. Prepare uma release em rascunho para a tag exata do build, `v0.13.0` na primeira vez. Anexe os três arquivos gerados, com os nomes originais. O manifesto aponta para `releases/download/v0.13.0/Casa-da-Platina_0.13.0_x64-setup.exe`.
 2. Publique como release normal e marque-a como a mais recente. A opção **Pre-release** fica desmarcada para que `releases/latest` passe a servir o manifesto dessa versão. [Como o GitHub escolhe a última release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
-3. Confira o download público de `latest.json` e do instalador. Na primeira instalação com o canal, **Verificar atualizações** deve responder **Você está em dia**. Na próxima release assinada, abra a versão anterior em um perfil Windows de ensaio e confira o aviso no sino, o número da versão e as notas no pop-up. Adie o aviso, reabra o app e aceite o download. Confira o progresso na tela, a reabertura e a preservação do progresso e das preferências.
+3. Confira o download público de `latest.json` e do instalador. Na primeira instalação com o canal, **Verificar atualizações** deve responder **Você está em dia**. Se a primeira versão atualizar um setup existente, confira **O que mudou** na primeira abertura. Na próxima release assinada, confira o aviso no sino e a oferta de atualização na versão anterior. Aceite o download e confira se as notas aparecem ao abrir a nova versão e se o progresso e as preferências foram preservados.
 
 Em cada versão posterior, gere um novo conjunto de arquivos, preserve a chave de produção e associe o manifesto à tag correspondente. Se o canal falhar, confira primeiro qual release está marcada como a mais recente e se a versão, a URL do instalador e a assinatura em `latest.json` correspondem aos arquivos daquela release.
 

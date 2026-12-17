@@ -1,16 +1,11 @@
-.notas-da-atualizacao {
+.texto-das-notas-da-atualizacao {
+  max-height: min(14rem, 32vh);
+  overflow-y: auto;
   margin-bottom: 1rem;
   padding: 0.85rem;
   border: 1px solid var(--borda);
   border-radius: 0.65rem;
   background: #182531;
-}
-
-.notas-da-atualizacao h3 { margin-bottom: 0.4rem; font-size: 1rem; }
-
-.texto-das-notas-da-atualizacao {
-  max-height: min(14rem, 32vh);
-  overflow-y: auto;
   color: var(--texto-secundario);
   line-height: 1.5;
   white-space: pre-wrap;

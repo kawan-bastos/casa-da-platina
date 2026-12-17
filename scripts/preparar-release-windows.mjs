@@ -51,9 +51,12 @@ function prepararRelease() {
   mkdirSync(pastaReleases, { recursive: true });
   const pastaBuild = mkdtempSync(join(pastaReleases, `v${versao}-`));
   const pastaCargo = join(pastaBuild, 'cargo');
+  const nomeDasNotas = `notas-da-atualizacao-v${versao}.txt`;
+  const caminhoDasNotas = join(pastaBuild, nomeDasNotas);
+  writeFileSync(caminhoDasNotas, notas ?? '', 'utf8');
   const caminhoConfig = join(pastaBuild, 'tauri.release.json');
   writeFileSync(caminhoConfig, JSON.stringify({
-    bundle: { createUpdaterArtifacts: true },
+    bundle: { createUpdaterArtifacts: true, resources: { [caminhoDasNotas]: nomeDasNotas } },
     plugins: {
       updater: {
         pubkey: chavePublica,

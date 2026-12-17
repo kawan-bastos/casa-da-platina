@@ -1,8 +1,8 @@
 # Verificações de versão
 
-## Notas da versão no pop-up de atualização · 17 de dezembro de 2026
+## Notas da versão após atualizar · 17 de dezembro de 2026
 
-O pop-up passou a mostrar o campo `notes` do manifesto em **O que mudou**, com espaço rolável para ler notas longas. O empacotamento lê `docs/notas-da-atualizacao-vX.Y.Z.txt` quando o arquivo da versão existe, e a prévia do debug usa notas de exemplo. A alteração aguarda compilação e conferência no aplicativo. [Como preparar as notas](atualizacoes-do-aplicativo.md#preparar-os-arquivos-da-release)
+O aviso inicial oferece a atualização. Depois que o instalador NSIS substitui uma versão anterior, a nova instalação exibe **O que mudou** na primeira abertura. O empacotamento inclui `docs/notas-da-atualizacao-vX.Y.Z.txt`, e no debug **Baixar e instalar** simula a conclusão com notas de exemplo. A alteração aguarda compilação e conferência no aplicativo, inclusive na atualização manual sobre a versão anterior. [Como preparar as notas](atualizacoes-do-aplicativo.md#preparar-os-arquivos-da-release)
 
 ## Compilação debug do pop-up de atualização · 17 de dezembro de 2026
 

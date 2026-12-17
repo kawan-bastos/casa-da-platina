@@ -4,7 +4,7 @@ type Propriedades = {
   titulo: string;
   descricao: ReactNode;
   textoAcao: string;
-  textoCancelar?: string;
+  textoCancelar?: string | null;
   estiloAcao?: 'principal' | 'perigo';
   children?: ReactNode;
   ocupado: boolean;
@@ -39,10 +39,13 @@ export function Confirmacao({ titulo, descricao, textoAcao, textoCancelar = 'Can
       <p id={idDescricao}>{descricao}</p>
       {children}
       <div className="acoes-confirmacao">
-        <button className="botao botao-secundario" type="button" autoFocus disabled={ocupado} onClick={aoCancelar}>
-          {textoCancelar}
-        </button>
-        <button className={`botao botao-${estiloAcao}`} type="button" disabled={ocupado} onClick={aoConfirmar}>
+        {textoCancelar !== null && (
+          <button className="botao botao-secundario" type="button" autoFocus disabled={ocupado} onClick={aoCancelar}>
+            {textoCancelar}
+          </button>
+        )}
+        <button className={`botao botao-${estiloAcao}`} type="button" autoFocus={textoCancelar === null}
+          disabled={ocupado} onClick={aoConfirmar}>
           {textoAcao}
         </button>
       </div>

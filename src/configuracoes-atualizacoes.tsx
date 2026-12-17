@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import {
   acompanharAtualizacoes, adiarAtualizacao, baixarEInstalarAtualizacao, caminhoDasAtualizacoes,
-  fecharPreviaDaAtualizacao, iniciarVerificacaoDeAtualizacoes, lerEstadoDasAtualizacoes, verificarAtualizacoes,
+  concluirPreviaDaAtualizacao, fecharNotasDaAtualizacao, fecharPreviaDaAtualizacao,
+  iniciarVerificacaoDeAtualizacoes, lerEstadoDasAtualizacoes, verificarAtualizacoes,
 } from './atualizacoes-do-aplicativo';
 import { Confirmacao } from './confirmacao';
 import { Icone } from './inicio';
@@ -22,11 +23,6 @@ const textos = {
 const dataEHora = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 const data = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' });
 const hora = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short' });
-const notasDaPrevia = [
-  '• Novos atalhos para objetivos nos roteiros.',
-  '• Melhorias na navegação dos mapas.',
-  '• Correções na navegação por teclado.',
-].join('\n');
 
 function horarioDaVerificacao(instante: number) {
   return data.format(instante) === data.format(Date.now()) ? `Hoje, ${hora.format(instante)}` : dataEHora.format(instante);
@@ -34,17 +30,37 @@ function horarioDaVerificacao(instante: number) {
 
 export function AvisoDeAtualizacaoNaAbertura() {
   useEffect(iniciarVerificacaoDeAtualizacoes, []);
-  const idNotas = useId();
-  const { avisoNaAbertura, situacao, versaoAdiada, versaoDaPrevia } =
+  const { avisoNaAbertura, situacao, versaoAdiada, versaoDaPrevia, notasDaAtualizacaoInstalada } =
     useSyncExternalStore(acompanharAtualizacoes, lerEstadoDasAtualizacoes);
-  const atualizacao = avisoNaAbertura && situacao.etapa === 'disponivel' && situacao.versao !== versaoAdiada
-    ? situacao : undefined;
-  const versao = versaoDaPrevia ?? atualizacao?.versao;
-  const notas = versaoDaPrevia ? notasDaPrevia : atualizacao?.notas?.trim();
+
+  if (notasDaAtualizacaoInstalada) {
+    return (
+      <Confirmacao
+        key="notas-da-versao"
+        titulo="O que mudou"
+        descricao={<>A Casa da Platina foi atualizada para a versão <strong>{notasDaAtualizacaoInstalada.versao}</strong>.</>}
+        textoAcao="Continuar"
+        textoCancelar={null}
+        estiloAcao="principal"
+        ocupado={false}
+        aoCancelar={fecharNotasDaAtualizacao}
+        aoConfirmar={fecharNotasDaAtualizacao}
+      >
+        <div className="texto-das-notas-da-atualizacao" role="region" aria-label="Notas da versão" tabIndex={0}>
+          {notasDaAtualizacaoInstalada.texto}
+        </div>
+      </Confirmacao>
+    );
+  }
+
+  const versaoDisponivel = avisoNaAbertura && situacao.etapa === 'disponivel' && situacao.versao !== versaoAdiada
+    ? situacao.versao : undefined;
+  const versao = versaoDaPrevia ?? versaoDisponivel;
   if (!versao) return null;
 
   return (
     <Confirmacao
+      key="versao-disponivel"
       titulo={textos.disponivel[0]}
       descricao={<>A versão <strong>{versao}</strong> da Casa da Platina está disponível. {textos.disponivel[1]}</>}
       textoAcao="Baixar e instalar"
@@ -52,20 +68,11 @@ export function AvisoDeAtualizacaoNaAbertura() {
       estiloAcao="principal"
       ocupado={false}
       aoCancelar={versaoDaPrevia ? fecharPreviaDaAtualizacao : adiarAtualizacao}
-      aoConfirmar={versaoDaPrevia ? fecharPreviaDaAtualizacao : () => {
+      aoConfirmar={versaoDaPrevia ? concluirPreviaDaAtualizacao : () => {
         window.location.hash = caminhoDasAtualizacoes;
         void baixarEInstalarAtualizacao();
       }}
-    >
-      {notas && (
-        <div className="notas-da-atualizacao">
-          <h3 id={idNotas}>O que mudou</h3>
-          <div className="texto-das-notas-da-atualizacao" role="region" aria-labelledby={idNotas} tabIndex={0}>
-            {notas}
-          </div>
-        </div>
-      )}
-    </Confirmacao>
+    />
   );
 }
 
