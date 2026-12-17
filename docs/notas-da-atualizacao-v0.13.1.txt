@@ -1,0 +1,3 @@
+- Corrigida a exibição da arte panorâmica de A Short Hike.
+- Corrigida a distinção entre capas verticais e artes panorâmicas nas páginas dos jogos.
+- Melhorias internas na documentação do processo de assinatura e publicação de atualizações.
