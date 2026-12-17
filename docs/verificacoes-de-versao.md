@@ -6,7 +6,9 @@ As Configurações perderam a aba **Armazenamento**, seu ícone e seus estilos e
 
 O caminho para instalar ou reinstalar um JSON é **Catálogo de Jogos → Todos os jogos → Pacotes locais → Instalar pacote**. A página reaproveita a lista de jogos instalados e seus filtros. **Atualizar pacote** e **Remover pacote** ficam na página do jogo. A instalação usa o catálogo SQLite e a reinstalação recupera as marcações quando os identificadores coincidem. [Instalação e recuperação de pacotes](desenvolvimento.md#instalar-remover-e-reinstalar-pacotes)
 
-Alteração registrada em commits locais, sem publicação, testes, compilação ou abertura do aplicativo.
+A alteração foi registrada inicialmente nos commits locais `7f9610b` e `5c74fad`. Na compilação debug solicitada em seguida, o Vite preparou 184 módulos em 2,15 s e emitiu o aviso de tamanho do JavaScript principal. O Tauri concluiu em 5,64 s no perfil `dev [unoptimized + debuginfo]` e gerou `src-tauri/target/debug/casa-da-platina.exe` com a identidade isolada `com.casadaplatina.ensaio-pomar`.
+
+A sandbox bloqueou o acesso a `../dist` na primeira tentativa. Com acesso local, o Windows negou a substituição do executável anterior. A compilação foi concluída após preservá-lo como `src-tauri/target/debug/casa-da-platina-antes-da-remocao-do-armazenamento.exe`. Sem testes, abertura do aplicativo, instalador ou push. [Procedimento de compilação debug](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário)
 
 ## Remoção da aba Desempenho · 17 de dezembro de 2026
 
