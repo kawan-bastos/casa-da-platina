@@ -1,4 +1,5 @@
 import { useMemo, useState, type Ref } from 'react';
+import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
@@ -16,7 +17,7 @@ import {
 import { Icone } from './inicio';
 import { GuiaDoCuphead } from './interface-do-guia-cuphead';
 import type { Guia } from './pacotes';
-import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam } from './rastreamento-steam';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { GaleriaDoJogo } from './visao-geral-do-piloto';
@@ -176,6 +177,10 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
   const mostrarSteam = plataforma === 'steam';
   const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoCuphead} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
+  const platinaAtiva = usePlatinaAtivaDoGuiaIncluido(idSteamDoCuphead, plataforma);
+  const etapa = guias[plataforma].etapas.find(({ identificador }) => identificador === progresso?.etapa_atual)?.identificador;
+  const retomada = etapa || platinaAtiva
+    ? caminhoDaFicha(jogoDoCuphead, { secao: 'roteiro', etapa, edicao: plataforma }, origem) : undefined;
   const dadosSteam = useMemo(() => dadosDasConquistas(guias.steam, 'steam', sincronizacao), [guias, sincronizacao]);
   const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam
     : dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [dadosSteam, guias, plataforma, sincronizacao]);
@@ -190,6 +195,7 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
       plataformas={plataformas} arte={arteDoCuphead} capa={capaDoCuphead}>{acoesSteam}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
         {acoesSteam}
+        {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
       </DestaqueDoJogo>}
     <AbasDaFicha abas={abas} selecionada={secao} />
     <div className="conteudo-ficha">

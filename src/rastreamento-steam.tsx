@@ -229,6 +229,12 @@ export function useEdicoesAtivasDosGuiasIncluidos() {
   return useContext(ContextoDasPlatinasLocais)?.plataformas;
 }
 
+export function usePlatinaAtivaDoGuiaIncluido(idAplicativo: number, plataforma: string) {
+  const { ativo } = useRastreamentoSteam(idAplicativo);
+  const edicoes = useEdicoesAtivasDosGuiasIncluidos();
+  return plataforma === 'steam' ? ativo : edicoes?.[idAplicativo]?.includes(plataforma) ?? false;
+}
+
 export function usePlatinasSteam() {
   const witcher = useRastreamentoSteam(idDoPilotoSteam);
   const silentHill = useRastreamentoSteam(idSteamDoSilentHill);

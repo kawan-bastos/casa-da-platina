@@ -1,4 +1,5 @@
 import { useMemo, useState, type Ref } from 'react';
+import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
@@ -15,7 +16,7 @@ import {
 } from './guia-do-silent-hill';
 import { Icone } from './inicio';
 import { GuiaDoSilentHill } from './interface-do-guia-silent-hill';
-import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam } from './rastreamento-steam';
 import { usarDadosDoSilentHill } from './silent-hill-online';
 import type { Guia } from './pacotes';
 import type { DefinicaoConquistaSteam } from './steam';
@@ -182,6 +183,10 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
   const mostrarSteam = plataforma === 'steam';
   const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoSilentHill} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
+  const platinaAtiva = usePlatinaAtivaDoGuiaIncluido(idSteamDoSilentHill, plataforma);
+  const etapa = guias[plataforma].etapas.find(({ identificador }) => identificador === progresso?.etapa_atual)?.identificador;
+  const retomada = etapa || platinaAtiva
+    ? caminhoDaFicha(jogoDoSilentHill, { secao: 'roteiro', etapa, edicao: plataforma }, origem) : undefined;
   const dadosSteam = useMemo(() => dadosDasConquistas(guias.steam, 'steam', sincronizacao), [guias, sincronizacao]);
   const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam
     : dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [dadosSteam, guias, plataforma, sincronizacao]);
@@ -196,6 +201,7 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
       plataformas={plataformas} arte={arteDoSilentHill} capa={capaDoSilentHill}>{acoesSteam}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
         {acoesSteam}
+        {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
       </DestaqueDoJogo>}
     <AbasDaFicha abas={abas} selecionada={secao} />
     <div className="conteudo-ficha">

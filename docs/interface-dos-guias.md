@@ -31,7 +31,7 @@ Use o componente compartilhado **AcaoDaPlatina** de [Iniciar platina](../src/ras
 
 A aba **Conquistas** da ficha genérica usa a mesma busca e os mesmos controles do Witcher 3. **Todas**, **Alcançadas** e **Pendentes** filtram pelo progresso da edição. **Sem spoilers** reúne a caixa e o rótulo no mesmo controle. Revelar uma conquista oculta mantém seu ícone em tons de cinza enquanto ela estiver pendente. Quando o progresso confirma o desbloqueio, a ficha e os cartões do roteiro exibem o ícone original. [Controles e ícones das conquistas](../src/conquistas-steam.tsx)
 
-O seletor de plataforma e edição fica na aba **Guia de Platina**. As demais abas usam a edição selecionada no guia. A ficha genérica apresenta **Retomar roteiro** no cabeçalho de **Visão geral** e **Conquistas** quando a platina da edição está ativa ou existe uma etapa salva. O atalho abre o capítulo salvo ou o primeiro capítulo do roteiro. [Ficha genérica](../src/ficha-do-guia-oficial.tsx)
+O seletor de plataforma e edição fica na aba **Guia de Platina**. As demais abas usam a edição selecionada no guia. A ficha genérica, Cuphead e Silent Hill 2 Remake apresentam **Retomar roteiro** no cabeçalho de **Visão geral** e **Conquistas** quando a platina da edição está ativa ou existe uma etapa salva. O atalho abre o capítulo salvo ou o primeiro capítulo do roteiro. Em The Witcher 3, o atalho aparece quando existe uma etapa salva, que pode levar ao checklist da carta de Zoltan. [Componente do botão](../src/botao-de-retomada.tsx)
 
 ### Progresso no guia
 

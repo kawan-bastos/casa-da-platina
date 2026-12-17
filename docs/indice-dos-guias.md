@@ -99,6 +99,8 @@ Sem testes, compilação ou abertura do aplicativo, conforme solicitado. Pendem 
 
 ## Cuphead
 
+**Retomar roteiro na ficha.** O botão aparece em **Visão geral** e **Conquistas** se houver uma platina ativa ou uma etapa salva na plataforma selecionada. Abre o capítulo salvo ou o primeiro capítulo. Fica pendente conferir no aplicativo após iniciar a platina, salvar outro capítulo e alternar a plataforma. [Ficha do Cuphead](../src/ficha-do-cuphead.tsx)
+
 **Painel de progresso.** O guia abre com a porcentagem dos 28 objetivos do jogo base. Ao expandir, mostra a lista completa e as barras de **Jogo base** e **The Delicious Last Course**. No PlayStation, o detalhamento do jogo base inclui a platina e a lista chega a 43 troféus. Steam e Xbox têm 42 conquistas. [Registro da revisão](verificacoes-de-versao.md#painel-de-progresso-em-cuphead-e-silent-hill-2).
 
 **Piloto de distribuição pelo GitHub Pages.** O pacote reúne a preparação, os capítulos, as conquistas, os checklists e as referências de mídia do jogo base e de **The Delicious Last Course**. O Cuphead usa o leitor e o cache por jogo compartilhados com Silent Hill 2. A ficha mantém as chaves Steam, Xbox e PlayStation e os IDs existentes de capítulos, conquistas e itens. O usuário confirmou o download da versão `1.0.0` no debug. A versão `1.0.1` foi publicada com uma revisão da primeira frase sobre a campanha no Regular, e o usuário confirmou que a atualização funcionou no mesmo executável. [Publicação e atualização dos guias](publicar-guias-no-github-pages.md)
@@ -205,6 +207,8 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 - **Imagens e vídeos.** O roteiro oferece esquemas, capturas ampliáveis, quatro vídeos incorporados e links para consulta. Em Pomar Branco, as imagens de Elsa, Aldert e Zoltan carregam junto aos passos quando há conexão, com esquemas locais em caso de falha. Pendem imagens da rota de Dijkstra, da bifurcação de Blood and Wine e dos pontos de coleta em Toussaint. [Fontes das capturas](conteudo-de-terceiros.md#capturas-nos-passos-do-roteiro-de-the-witcher-3) · [Fontes dos vídeos](conteudo-de-terceiros.md#ícones-e-vídeos-no-guia-de-the-witcher-3)
 
 ## Silent Hill 2 Remake
+
+**Retomar roteiro na ficha.** O cabeçalho de **Visão geral** e **Conquistas** oferece o botão quando a plataforma selecionada tem uma platina ativa ou uma etapa salva. Abre o capítulo salvo ou o primeiro capítulo. Fica pendente conferir no aplicativo a retomada de um capítulo salvo e o retorno após alternar a plataforma. [Ficha de Silent Hill 2](../src/ficha-do-silent-hill.tsx)
 
 **Piloto de distribuição pelo GitHub Pages.** A ficha lê o roteiro, os checklists, as conquistas e os vínculos de mídia de um pacote versionado. Preserva as chaves de progresso e usa a cópia incluída ou o último pacote guardado quando o Pages está indisponível. Os passos e os IDs de itens ficam no JSON editorial. O usuário confirmou o download da versão `1.0.0` e a atualização do aviso de spoilers na `1.0.1` no mesmo debug. Após a publicação da `1.0.2`, a nova frase sobre dificuldade na primeira campanha apareceu no mesmo executável, e a etapa salva e o item marcado no checklist continuaram registrados. [Publicação e atualização do piloto](publicar-guias-no-github-pages.md)
 
