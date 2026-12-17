@@ -4,7 +4,8 @@ import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, focarAoReabrirGuia, focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, ObjetivosDoGuia, PassoDoGuia,
+  AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia, focarAoReabrirGuia,
+  focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
   ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import {
@@ -120,6 +121,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
   function caminho(parte: ParteDoGuia, alvo?: string) {
     return caminhoDaFicha(jogoDoSilentHill, { secao: 'guia', parte, alvo }, origem);
   }
+  const caminhoDoCapitulo = (id: string) => caminho('roteiro', `guia-etapa-${id}`);
 
   function linkDeChecklist(identificadores: string[]) {
     if (!identificadores.length) return null;
@@ -162,7 +164,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
     {aviso?.origem === 'roteiro' && <p role="alert">{aviso.mensagem}</p>}
 
     <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}
-      apresentacao={secao.parte === 'checklist' ? 'checklist' : undefined}>
+      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' ? secao.parte : undefined}>
       {secao.parte === 'preparacao' && <>
         <AvisoDoGuia titulo="O roteiro contém spoilers">{preparacao.aviso}</AvisoDoGuia>
         <ul className="avisos-de-preparacao">
@@ -188,33 +190,18 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
 
       {secao.parte === 'roteiro' && <>
         <AvisoDoGuia titulo="Perdíveis na campanha">{preparacao.avisoDoRoteiro}</AvisoDoGuia>
-        <form className="navegacao-capitulos" aria-label="Capítulos do roteiro" onSubmit={(evento) => {
-          evento.preventDefault();
-          const id = new FormData(evento.currentTarget).get('capitulo');
-          const destino = caminho('roteiro', `guia-etapa-${id}`);
-          if (destino === window.location.hash) focarNoGuia(`guia-etapa-${id}`);
-          else window.location.hash = destino;
-        }}>
-          <label className="campo">Escolher capítulo <select key={capitulo.id} name="capitulo" defaultValue={capitulo.id}>
-            <optgroup label="Capítulos na ordem de jogo">
-              {roteiroPrincipal.map(({ id, titulo }, indice) => <option value={id} key={id}>{indice + 1}. {titulo}</option>)}
-            </optgroup>
-            <optgroup label="Objetivos ao longo da primeira campanha">
-              {objetivosParalelos.map(({ id, titulo }) => <option value={id} key={id}>{titulo}</option>)}
-            </optgroup>
-          </select></label>
-          <button type="submit" className="botao botao-secundario">Abrir capítulo</button>
-        </form>
-        <article className="leitura-do-capitulo" key={capitulo.id} aria-labelledby={idDoCapitulo}>
-          <header className="topo-do-capitulo">
-            <h4 id={idDoCapitulo} tabIndex={-1}>{capitulo.titulo}</h4>
-            {progresso && (idDaEtapaSalva === capitulo.id
-              ? <p className="etapa-atual">Etapa salva</p>
-              : <button className="botao botao-secundario" type="button" disabled={gravando} onClick={async () => {
-                if (await salvar({ tipo: 'etapa_atual', identificador: capitulo.id }, 'roteiro')) focarNoGuia(idDoCapitulo);
-              }}>Salvar como etapa atual</button>)}
-          </header>
-          <p>{capitulo.local}</p>
+        <NavegacaoDosCapitulos capitulo={capitulo.id} caminho={caminhoDoCapitulo}>
+          <optgroup label="Capítulos na ordem de jogo">
+            {roteiroPrincipal.map(({ id, titulo }, indice) => <option value={id} key={id}>{indice + 1}. {titulo}</option>)}
+          </optgroup>
+          {objetivosParalelos.length > 0 && <optgroup label="Objetivos ao longo da primeira campanha">
+            {objetivosParalelos.map(({ id, titulo }) => <option value={id} key={id}>{titulo}</option>)}
+          </optgroup>}
+        </NavegacaoDosCapitulos>
+        <CapituloDoRoteiro key={capitulo.id} id={idDoCapitulo} titulo={capitulo.titulo} local={capitulo.local}
+          salvo={idDaEtapaSalva === capitulo.id} gravando={gravando}
+          retomada={idDaEtapaSalva && idDaEtapaSalva !== capitulo.id ? caminhoDoCapitulo(idDaEtapaSalva) : undefined}
+          aoSalvar={progresso && (() => salvar({ tipo: 'etapa_atual', identificador: capitulo.id }, 'roteiro'))}>
           <AvisoDoGuia titulo="Antes de avançar">{capitulo.alerta}</AvisoDoGuia>
           <ol className="passos-do-capitulo">
             {capitulo.passos.map(({ titulo, onde, conferir, imagem, video: videoDoPasso }, indice, passos) => {
@@ -232,25 +219,25 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
               </PassoDoGuia>;
             })}
           </ol>
-          {capitulo.referencia && <ConsultaExterna endereco={capitulo.referencia}>Ver imagens e referências de localização · PowerPyx</ConsultaExterna>}
-          <p className="confirmacao-do-passo"><strong>Ao encerrar o capítulo</strong> {capitulo.conferencia}</p>
-          <GrupoRecolhivelDoCapitulo key={etapa.identificador} classe="conquistas-do-capitulo"
-            titulo={plataforma === 'playstation' ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapa.conquistas.length}>
-            <ul className="cartoes-das-metas" aria-label="Objetivos deste capítulo">
-              {guia.conquistas.filter(({ identificador }) => etapa.conquistas.includes(identificador)).map((conquista) =>
-                <li key={conquista.identificador}>{cartao(conquista)}</li>)}
-            </ul>
-          </GrupoRecolhivelDoCapitulo>
-          <ColecionaveisDoCapitulo listas={listasDeColeta}
-            destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
-          {linkDeChecklist(etapa.listas.filter((id) => !idsDeColeta.has(id)))}
-          {indiceDoCapitulo >= 0 && <nav className="continuar-capitulo" aria-label="Continuar o roteiro">
-            {[roteiroPrincipal[indiceDoCapitulo - 1], roteiroPrincipal[indiceDoCapitulo + 1]].map((vizinho, lado) => vizinho &&
-              <a key={vizinho.id} href={caminho('roteiro', `guia-etapa-${vizinho.id}`)} className={lado ? 'capitulo-seguinte' : 'capitulo-anterior'}>
-                <span><small>{lado ? 'Próximo capítulo' : 'Capítulo anterior'}</small><strong>{vizinho.titulo}</strong></span><Icone nome="avancar" />
-              </a>)}
-          </nav>}
-        </article>
+          <div className="fecho-do-capitulo">
+            <p className="confirmacao-do-passo"><strong>Ao encerrar o capítulo</strong> {capitulo.conferencia}</p>
+            <GrupoRecolhivelDoCapitulo key={etapa.identificador} classe="conquistas-do-capitulo"
+              titulo={plataforma === 'playstation' ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapa.conquistas.length}>
+              <ul className="cartoes-das-metas" aria-label="Objetivos deste capítulo">
+                {guia.conquistas.filter(({ identificador }) => etapa.conquistas.includes(identificador)).map((conquista) =>
+                  <li key={conquista.identificador}>{cartao(conquista)}</li>)}
+              </ul>
+            </GrupoRecolhivelDoCapitulo>
+            <ColecionaveisDoCapitulo listas={listasDeColeta}
+              destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
+            {linkDeChecklist(etapa.listas.filter((id) => !idsDeColeta.has(id)))}
+            {capitulo.referencia && <div className="vinculos-guia-publicado">
+              <ConsultaExterna endereco={capitulo.referencia}>Ver imagens e referências de localização · PowerPyx</ConsultaExterna>
+            </div>}
+          </div>
+          {indiceDoCapitulo >= 0 && <ContinuarRoteiro anterior={roteiroPrincipal[indiceDoCapitulo - 1]}
+            seguinte={roteiroPrincipal[indiceDoCapitulo + 1]} caminho={caminhoDoCapitulo} />}
+        </CapituloDoRoteiro>
       </>}
 
       {secao.parte === 'jogo-base' && <ObjetivosDoGuia key={plataforma} objetivos={guia.conquistas}
@@ -273,7 +260,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
         }} />}
 
       {secao.parte === 'checklist' && <ChecklistDoGuia key={plataforma}
-        grupos={gruposDoChecklist(guia, (id) => caminho('roteiro', `guia-etapa-${id}`))}
+        grupos={gruposDoChecklist(guia, caminhoDoCapitulo)}
         idDoItem={(id) => `guia-item-${id}`} controles={{
           itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
           aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),

@@ -410,6 +410,15 @@
 .leitura-guia-publicado { min-inline-size: 0; padding: clamp(0.75rem, 2cqi, 1.5rem); }
 .guia-publicado .secao-guia-publicado { padding-block: 1rem; }
 .guia-publicado .secao-guia-publicado > h3 { font-size: clamp(1.25rem, 2.6cqi, 1.75rem); font-weight: 600; margin: 0 0 1rem; }
+.guia-publicado .secao-guia-publicado[data-apresentacao] {
+  container-type: inline-size;
+}
+.guia-publicado .secao-guia-publicado[data-apresentacao] > h3 {
+  margin-block-end: 1.5rem;
+  color: var(--texto-do-roteiro);
+  font-size: clamp(1.875rem, 3.4cqi, 2.25rem);
+  line-height: 1.15;
+}
 .secao-guia-publicado > .aviso-do-passo { margin-block-end: 1rem; }
 .rodape-guia-publicado { display: grid; gap: 0.75rem; padding-block-start: 1rem; border-block-start: 1px solid var(--borda); }
 .resumo-do-progresso-guia { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
@@ -436,24 +445,51 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 0.75rem;
-  margin: 0 0 1.5rem;
+  margin: 1rem 0 1.5rem;
 }
 .navegacao-capitulos .campo { flex: 1 1 18rem; min-inline-size: 0; }
 .navegacao-capitulos select { inline-size: 100%; }
-.navegacao-capitulos button { min-block-size: 2.5rem; }
+.navegacao-capitulos :is(select, button) { min-block-size: 2.75rem; }
 
-.leitura-do-capitulo { display: grid; gap: 2rem; max-inline-size: 75ch; }
-.topo-do-capitulo { display: grid; gap: 0.5rem; }
-.topo-do-capitulo h4 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.2; }
-.topo-do-capitulo p { margin: 0; }
-.topo-do-capitulo button { justify-self: start; margin-block-start: 0.5rem; }
+.leitura-do-capitulo {
+  --recuo-do-passo: 0.75rem;
+  --espaco-do-passo: 0.75rem;
+  --numero-do-passo: 2rem;
+  display: grid;
+  gap: 1.5rem;
+  min-inline-size: 0;
+}
+
+.topo-do-capitulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.75rem, 2.8cqi, 1.5rem);
+  border-block-end: 1px solid var(--borda-do-roteiro);
+  background: var(--fundo-do-roteiro);
+}
+.identidade-do-capitulo { flex: 1 1 16rem; min-inline-size: 0; }
+.identidade-do-capitulo h4 {
+  font-size: clamp(1.375rem, 2.6cqi, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.topo-do-capitulo .local-do-capitulo {
+  margin-block-start: 0.5rem;
+  color: var(--secundario-do-roteiro);
+  font-size: 0.9375rem;
+}
+.acoes-do-capitulo { display: grid; justify-items: start; align-items: center; gap: 0.25rem; }
+.acoes-do-capitulo :is(button, a) { min-block-size: 2.75rem; }
+.acoes-do-capitulo .etapa-atual { color: var(--ciano-inicio); padding-block: 0.25rem; }
+.acoes-do-capitulo .ligacao-inicio { display: inline-flex; align-items: center; }
 
 .percurso-do-capitulo {
   margin: 0;
-  padding: 1rem;
-  border: 1px solid var(--borda-do-roteiro);
-  border-radius: 0.5rem;
-  background: var(--fundo-do-roteiro);
+  padding: 0 0.75rem 0.75rem;
 }
 .percurso-do-capitulo figcaption { font-size: 0.875rem; color: var(--secundario-do-roteiro); }
 .percurso-do-capitulo ol {
@@ -504,32 +540,55 @@
 }
 .passo-do-capitulo > summary {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  grid-template-columns: var(--numero-do-passo) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0.5rem;
+  gap: var(--espaco-do-passo);
+  min-block-size: 2.75rem;
+  padding: 0.75rem var(--recuo-do-passo);
+  list-style: none;
   cursor: pointer;
 }
 .passo-do-capitulo > summary::-webkit-details-marker { display: none; }
 .passo-do-capitulo > summary:hover,
 .passo-do-capitulo[open] > summary { background: #192a36; }
+.passo-do-capitulo[open] > summary { box-shadow: inset 2px 0 var(--ciano-inicio); }
 .passo-do-capitulo > summary svg { transform: rotate(90deg); }
 .passo-do-capitulo[open] > summary svg { transform: rotate(-90deg); }
 .passo-do-capitulo > summary::before {
   content: counter(passo-do-guia);
   display: grid;
   place-items: center;
-  block-size: 2rem;
+  block-size: var(--numero-do-passo);
   background: #233e4e;
   border-radius: 50%;
   color: var(--texto-do-roteiro);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
-.rotulo-do-passo { display: grid; gap: 0.2rem; line-height: 1.4; }
-.rotulo-do-passo strong { font-size: 1.0625rem; }
-.rotulo-do-passo .local-do-passo { color: var(--secundario-do-roteiro); font-size: 0.875rem; }
-.corpo-do-passo { display: grid; gap: 0.75rem; padding: 0.75rem clamp(0.5rem, 4cqi, 3.25rem) 1.25rem; }
+.rotulo-do-passo { display: grid; gap: 0.25rem; line-height: 1.4; overflow-wrap: anywhere; }
+.rotulo-do-passo strong { font-size: 1.0625rem; font-weight: 600; }
+.rotulo-do-passo .local-do-passo { color: var(--secundario-do-roteiro); font-size: 0.9375rem; }
+.corpo-do-passo {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: 1rem var(--recuo-do-passo) 1.25rem;
+  padding-inline-start: calc(var(--recuo-do-passo) + var(--numero-do-passo) + var(--espaco-do-passo));
+}
+.corpo-do-passo > :is(p, .instrucoes-do-objetivo) { max-inline-size: 70ch; }
+
+@container (max-width: 29rem) {
+  .leitura-do-capitulo {
+    --recuo-do-passo: 0.5rem;
+    --espaco-do-passo: 0.5rem;
+    --numero-do-passo: 1.5rem;
+  }
+  .corpo-do-passo { padding-inline-start: var(--recuo-do-passo); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .passo-do-capitulo > summary { transition: background-color 120ms ease-out; }
+}
 .imagem-do-passo { margin: 0; max-inline-size: 36rem; }
 .imagem-do-passo img { display: block; inline-size: 100%; block-size: auto; border-radius: 0.5rem; }
 .imagem-do-passo figcaption { margin-block-start: 0.35rem; color: var(--secundario-do-roteiro); font-size: 0.875rem; }
@@ -612,18 +671,27 @@
 .referencia-do-capitulo svg { vertical-align: middle; }
 .consulta-do-capitulo .referencia-do-capitulo p { margin: 0; font-size: 0.875rem; color: var(--secundario-do-roteiro); }
 .cartoes-das-metas { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
+.fecho-do-capitulo { display: grid; gap: 1rem; min-inline-size: 0; }
+.fecho-do-capitulo:empty { display: none; }
+.fecho-do-capitulo > .confirmacao-do-passo {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid var(--borda-do-roteiro);
+}
+.guia-publicado .fecho-do-capitulo > .grupo-recolhivel-do-capitulo { margin-block: 0; }
 .continuar-capitulo { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .continuar-capitulo a {
   display: flex;
-  flex: 1 1 15rem;
+  flex: 1 1 min(100%, 15rem);
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  min-block-size: 2.75rem;
   padding: 0.75rem 1rem;
-  border: 1px solid #456479;
+  border: 1px solid var(--borda-do-roteiro);
   border-radius: 0.5rem;
   color: var(--texto-do-roteiro);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 .continuar-capitulo a:hover { border-color: var(--ciano-inicio); background: #153649; }
 .continuar-capitulo small { display: block; margin-block-end: 0.25rem; font-size: 0.875rem; }
@@ -638,22 +706,23 @@
 .guia-publicado .capitulos-guia-publicado details[open] > summary { background: #1e2934; }
 .objetivo-do-guia-concluido { text-decoration: line-through; }
 .condicao-do-objetivo-guia { display: flex; align-items: center; gap: 0.85rem; }
-.leitura-do-capitulo .corpo-do-passo {
-  gap: 0.95rem;
-  padding: 0.9rem clamp(0.75rem, 5cqi, 3.25rem) 1.5rem;
-  font-size: 1rem;
-}
 .leitura-do-capitulo .instrucoes-do-objetivo { gap: 0.9rem; line-height: 1.7; }
 .video-do-passo, .colecionaveis-do-capitulo {
   display: grid;
   gap: 0.65rem;
-  padding: 0.95rem 1rem;
+  min-width: 0;
+}
+.video-do-passo {
+  gap: 0;
   background: var(--fundo-do-roteiro);
   border: 1px solid var(--borda-do-roteiro);
   border-radius: 0.7rem;
-  min-width: 0;
+  overflow: hidden;
 }
-.video-do-passo { gap: 0; padding: 0; overflow: hidden; }
+.colecionaveis-do-capitulo {
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--borda);
+}
 .cabecalho-do-video {
   display: flex;
   flex-wrap: wrap;

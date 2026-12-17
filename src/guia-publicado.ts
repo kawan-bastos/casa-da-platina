@@ -22,7 +22,7 @@ export const estimativasDoGuiaPublicado = {
 };
 
 export const partesDoGuia = [
-  { identificador: 'roteiro', rotulo: 'Roteiro recomendado', icone: 'resumo' },
+  { identificador: 'roteiro', rotulo: 'Roteiro', icone: 'resumo' },
   { identificador: 'checklist', rotulo: 'Checklist', icone: 'lista' },
   { identificador: 'gwent', rotulo: 'Checklist de Gwent', icone: 'lista' },
   { identificador: 'preparacao', rotulo: 'Antes de começar', icone: 'informacao' },

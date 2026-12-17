@@ -168,6 +168,73 @@ export function SecaoDaEstruturaDoGuia({ id, titulo, icone, apresentacao, childr
   );
 }
 
+export function NavegacaoDosCapitulos({ capitulo, caminho, children }: {
+  capitulo: string; caminho: (id: string) => string; children: ReactNode;
+}) {
+  return <form className="navegacao-capitulos" aria-label="Capítulos do roteiro" onSubmit={(evento) => {
+    evento.preventDefault();
+    const escolhido = new FormData(evento.currentTarget).get('capitulo');
+    if (typeof escolhido !== 'string' || !escolhido) return;
+    const destino = caminho(escolhido);
+    if (escolhido === capitulo || destino === window.location.hash) focarNoGuia(`guia-etapa-${escolhido}`);
+    else window.location.hash = destino;
+  }}>
+    <label className="campo">Escolher capítulo
+      <select key={capitulo} name="capitulo" defaultValue={capitulo}>{children}</select>
+    </label>
+    <button type="submit" className="botao botao-secundario">Abrir capítulo</button>
+  </form>;
+}
+
+export function CapituloDoRoteiro({ id, titulo, local, salvo, retomada, gravando, aoSalvar, children }: {
+  id: string; titulo: string; local?: string; salvo: boolean; retomada?: string;
+  gravando: boolean; aoSalvar?: () => Promise<boolean>; children: ReactNode;
+}) {
+  return <article className="leitura-do-capitulo" aria-labelledby={id}>
+    <header className="topo-do-capitulo">
+      <div className="identidade-do-capitulo">
+        <h4 id={id} tabIndex={-1}>{titulo}</h4>
+        {local && <p className="local-do-capitulo">{local}</p>}
+      </div>
+      {(salvo || aoSalvar || retomada) && <div className="acoes-do-capitulo">
+        {salvo ? <p className="etapa-atual">Etapa salva</p> : aoSalvar && (
+          <button type="button" className="botao botao-secundario" aria-disabled={gravando || undefined}
+            onClick={async (evento) => {
+              if (gravando) return;
+              const botao = evento.currentTarget;
+              const tituloDaEtapa = document.getElementById(id);
+              const gravou = await aoSalvar();
+              if (gravou && tituloDaEtapa?.isConnected && (document.activeElement === botao || document.activeElement === document.body)) {
+                focarNoGuia(id);
+              }
+            }}>Salvar como etapa atual</button>
+        )}
+        {retomada && <a className="ligacao-inicio" href={retomada}>Retomar etapa salva</a>}
+      </div>}
+    </header>
+    {children}
+  </article>;
+}
+
+type ReferenciaDeCapitulo = { id: string; titulo: string };
+
+export function ContinuarRoteiro({ anterior, seguinte, caminho }: {
+  anterior?: ReferenciaDeCapitulo; seguinte?: ReferenciaDeCapitulo; caminho: (id: string) => string;
+}) {
+  if (!anterior && !seguinte) return null;
+  return <nav className="continuar-capitulo" aria-label="Continuar o roteiro">
+    {[anterior, seguinte].map((capitulo, lado) => capitulo && (
+      <a key={capitulo.id} href={caminho(capitulo.id)} className={lado ? 'capitulo-seguinte' : 'capitulo-anterior'}>
+        <span>
+          <small>{lado ? 'Próximo capítulo' : 'Capítulo anterior'}</small>
+          <strong>{capitulo.titulo}</strong>
+        </span>
+        <Icone nome="avancar" />
+      </a>
+    ))}
+  </nav>;
+}
+
 export function AvisoDoGuia({ titulo, children }: { titulo: string; children: ReactNode }) {
   return <div className="aviso-do-passo">
     <Icone nome="alerta" />
@@ -259,7 +326,7 @@ export function ColecionaveisDoCapitulo({ listas, destino, imagem }: {
     return endereco && !imagensIndisponiveis.has(endereco) ? endereco : undefined;
   }
   return <section className="colecionaveis-do-capitulo" aria-label="Colecionáveis deste capítulo">
-    <h5><Icone nome="lista" /> Colecionáveis deste capítulo</h5>
+    <h5>Colecionáveis deste capítulo</h5>
     {listas.map((lista) => <div key={lista.identificador}>
       <h6>{lista.titulo.split(' · ')[0]}</h6>
       <ul className={lista.itens.some((item) => imagemDoItem(item)) ? 'colecionaveis-ilustrados' : undefined}>
@@ -320,8 +387,8 @@ export function PassoDoGuia({ titulo, onde, antes, midia, como, conferir, video,
         </summary>
         <div className="corpo-do-passo">
           {antes && <AvisoDoGuia titulo="Antes de avançar">{antes}</AvisoDoGuia>}
-          {midia}
           <InstrucoesDoGuia texto={como} />
+          {midia}
           {conferir && <p className="confirmacao-do-passo"><strong>Confira antes de seguir</strong> {conferir}</p>}
           {aberto && video}
           {children}
