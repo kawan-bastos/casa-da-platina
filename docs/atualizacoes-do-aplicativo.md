@@ -39,7 +39,7 @@ pnpm.cmd tauri signer generate -w 'CAMINHO_PROTEGIDO\casa-da-platina.key'
 | `TAURI_SIGNING_PRIVATE_KEY` | Chave privada. No Windows local, pode ser o caminho absoluto para o arquivo protegido. | Segredo com o conteúdo do arquivo privado |
 | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Senha da chave privada. | Segredo do repositório |
 
-O arquivo `.sig` contém a assinatura que o atualizador verifica usando a chave pública embutida. O Tauri vincula a assinatura ao instalador e à sua versão. Para continuar atendendo instalações existentes, preserve o par de chaves e o endereço do canal. [Assinatura e configuração do Tauri](https://v2.tauri.app/plugin/updater/#signing-updates)
+Cada versão gera um novo `.sig` para seu instalador. Use a mesma chave privada de produção nas próximas releases, pois os aplicativos já instalados conferem a assinatura com a chave pública embutida. O Tauri vincula a assinatura ao instalador e à versão, e o empacotamento copia o conteúdo do `.sig` para o campo `signature` do `latest.json` daquela release. [Assinatura do Tauri](https://v2.tauri.app/plugin/updater/#signing-updates) · [Manifesto estático](https://v2.tauri.app/plugin/updater/#static-json-file)
 
 ## Preparar os arquivos da release
 
@@ -73,7 +73,7 @@ Na subpasta `artefatos`, reúna os três arquivos da mesma execução.
 
 ## Publicar quando autorizado
 
-1. Prepare uma release em rascunho para a tag exata do build, `v0.13.0` na primeira vez. Anexe os três arquivos gerados, com os nomes originais. O manifesto aponta para `releases/download/v0.13.0/Casa-da-Platina_0.13.0_x64-setup.exe`.
+1. Prepare uma release em rascunho para a tag exata do build, `v0.13.0` na primeira vez. Anexe o instalador `.exe` e o `latest.json` com os nomes originais. Anexar o `.sig` separadamente é opcional e facilita a conferência posterior. Quem for instalar manualmente baixa apenas o `.exe`. O manifesto aponta para `releases/download/v0.13.0/Casa-da-Platina_0.13.0_x64-setup.exe`. [Arquivos do manifesto do Tauri](https://v2.tauri.app/plugin/updater/#static-json-file)
 2. Publique como release normal e marque-a como a mais recente. A opção **Pre-release** fica desmarcada para que `releases/latest` passe a servir o manifesto dessa versão. [Como o GitHub escolhe a última release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
 3. Confira o download público de `latest.json` e do instalador. Na primeira instalação com o canal, **Verificar atualizações** deve responder **Você está em dia**. Se a primeira versão atualizar um setup existente, confira **O que mudou** na primeira abertura. Na próxima release assinada, confira o aviso no sino e a oferta de atualização na versão anterior. Aceite o download e confira se as notas aparecem ao abrir a nova versão e se o progresso e as preferências foram preservados.
 
@@ -81,4 +81,4 @@ Em cada versão posterior, gere um novo conjunto de arquivos, preserve a chave d
 
 ## Estado da preparação
 
-O fluxo e a documentação foram preparados em 16 de dezembro de 2026, enquanto o projeto ainda declarava a versão `0.12.0`. A estreia do canal foi reservada para a v0.13.0, depois das demais mudanças da versão. Ainda ficam pendentes a configuração do par de produção, a compilação assinada, a geração dos artefatos, os testes e a publicação. [Registro da candidata v0.12.0](verificacoes-de-versao.md#candidata-v0120-beta-para-windows)
+Em 17 de dezembro de 2026, o instalador da v0.13.0, sua assinatura e o `latest.json` foram gerados localmente a partir do commit `8dc93ad`. A conferência verificou a assinatura do instalador, a chave pública e as notas incluídas no pacote. O resumo usado no build ficou fora de `docs`. A instalação no Windows e a publicação seguem pendentes.
