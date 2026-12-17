@@ -5,6 +5,10 @@ use tauri::AppHandle;
 pub struct ConfiguracaoDasAtualizacoes {
     versao_instalada: String,
     disponivel: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    versao_de_previa: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    notas_da_versao_instalada: Option<String>,
 }
 
 #[tauri::command]
@@ -24,10 +28,71 @@ pub fn ler_configuracao_das_atualizacoes(aplicativo: AppHandle) -> ConfiguracaoD
     #[cfg(not(windows))]
     let disponivel = false;
 
+    let versao = &aplicativo.package_info().version;
+    #[cfg(all(windows, debug_assertions))]
+    let versao_de_previa = if matches!(
+        std::env::var("CASA_DA_PLATINA_PREVIA_ATUALIZACAO").as_deref(),
+        Ok("1")
+    ) {
+        versao
+            .patch
+            .checked_add(1)
+            .map(|patch| format!("{}.{}.{patch}", versao.major, versao.minor))
+    } else {
+        None
+    };
+    #[cfg(not(all(windows, debug_assertions)))]
+    let versao_de_previa = None;
+
+    let versao_instalada = versao.to_string();
+    #[cfg(windows)]
+    let notas_da_versao_instalada = consumir_notas_da_versao(&aplicativo, &versao_instalada);
+    #[cfg(not(windows))]
+    let notas_da_versao_instalada = None;
+
     ConfiguracaoDasAtualizacoes {
-        versao_instalada: aplicativo.package_info().version.to_string(),
+        versao_instalada,
         disponivel,
+        versao_de_previa,
+        notas_da_versao_instalada,
     }
+}
+
+#[cfg(windows)]
+fn consumir_notas_da_versao(aplicativo: &AppHandle, versao_instalada: &str) -> Option<String> {
+    use tauri::{
+        utils::{config::BundleType, platform::bundle_type},
+        Manager,
+    };
+    use winreg::{
+        enums::{HKEY_CURRENT_USER, KEY_QUERY_VALUE, KEY_SET_VALUE},
+        RegKey,
+    };
+
+    if cfg!(debug_assertions) || bundle_type() != Some(BundleType::Nsis) {
+        return None;
+    }
+
+    const MARCADOR: &str = "CasaDaPlatinaNotasDaVersao";
+    let produto = aplicativo.config().product_name.as_deref()?;
+    let caminho = format!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{produto}");
+    let chave = RegKey::predef(HKEY_CURRENT_USER)
+        .open_subkey_with_flags(caminho, KEY_QUERY_VALUE | KEY_SET_VALUE)
+        .ok()?;
+    let versao_marcada: String = chave.get_value(MARCADOR).ok()?;
+    if versao_marcada != versao_instalada {
+        return None;
+    }
+
+    let arquivo = aplicativo
+        .path()
+        .resource_dir()
+        .ok()?
+        .join(format!("notas-da-atualizacao-v{versao_instalada}.txt"));
+    let notas = std::fs::read_to_string(arquivo).ok()?;
+    chave.delete_value(MARCADOR).ok()?;
+    let notas = notas.trim();
+    (!notas.is_empty()).then(|| notas.to_owned())
 }
 
 #[cfg(windows)]

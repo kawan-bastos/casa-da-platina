@@ -8,6 +8,7 @@
   "scripts": {
     "desenvolvimento": "vite",
     "compilar": "tsc --noEmit && vite build",
+    "preparar-release-windows": "node scripts/preparar-release-windows.mjs",
     "tauri": "tauri"
   },
   "dependencies": {

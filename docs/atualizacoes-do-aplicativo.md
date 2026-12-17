@@ -1,0 +1,84 @@
+# Atualizações do aplicativo no Windows
+
+A v0.13.0 é a primeira versão prevista para o canal público do atualizador e será uma release normal do GitHub. O aplicativo consulta `https://github.com/kawan-bastos/casa-da-platina/releases/latest/download/latest.json` ao abrir e quando a pessoa escolhe **Configurações → Atualizações → Verificar atualizações**. Quando encontra uma versão superior, registra uma notificação no sino. [Atualizador do Tauri](https://v2.tauri.app/plugin/updater/) · [Última release no GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)
+
+Se a verificação de abertura encontrar uma versão superior, o aplicativo mostra um pop-up com a nova versão. **Baixar e instalar** inicia o download e abre **Configurações → Atualizações** para acompanhar o progresso. **Agora não** e `Esc` fecham o aviso naquela sessão e a versão segue disponível pela tela de atualizações e pelo histórico do sino. Na próxima abertura, o aviso volta a aparecer se ainda houver uma versão superior. Na verificação manual, o resultado aparece na própria tela de atualizações.
+
+Depois que uma versão superior substituir a instalação existente, o app mostra **O que mudou** na primeira abertura dessa versão. Isso vale tanto para a instalação iniciada no app quanto para o setup executado manualmente sobre a versão anterior. O NSIS registra a troca ao concluir a instalação. Ao abrir, o app compara a versão registrada com a do executável e lê as notas incluídas no pacote, mesmo sem internet. Uma instalação nova ou uma reinstalação da mesma versão abre normalmente. O usuário fecha as notas com **Continuar** ou `Esc`.
+
+Quando as notas excedem a altura do quadro, o texto tem rolagem vertical própria. O título, a versão instalada e o botão **Continuar** ficam fora da área de rolagem. Use o mouse ou o touchpad sobre o texto. Pelo teclado, use `Tab` para dar foco ao quadro **Notas da versão** e role com as setas.
+
+Quem instalou a v0.11.0 ou o setup local anterior da v0.12.0 precisa instalar uma vez o novo setup da release. O canal vem embutido nessa compilação, que usa o mesmo identificador `com.casadaplatina.app` e o NSIS por usuário. Em uma atualização sobre a instalação atual, o assistente usa a mesma pasta do aplicativo e o perfil continua com seus dados locais.
+
+## Conferir o pop-up no debug
+
+Depois de recompilar o debug do Windows com essa mudança, abra o executável pela sessão abaixo. O Tauri também recebe a variável se `pnpm.cmd tauri dev` for iniciado pela mesma sessão.
+
+```powershell
+$env:CASA_DA_PLATINA_PREVIA_ATUALIZACAO = '1'
+try {
+    & .\src-tauri\target\debug\casa-da-platina.exe
+} finally {
+    Remove-Item -LiteralPath Env:CASA_DA_PLATINA_PREVIA_ATUALIZACAO
+}
+```
+
+A prévia abre o aviso com uma versão fictícia um número de correção acima da instalada. **Baixar e instalar** simula a conclusão e abre **O que mudou** com notas de exemplo. **Agora não** e `Esc` fecham o aviso inicial. A prévia é local e temporária, sem consulta ao canal, download ou gravação no histórico do sino. O executável de release ignora a variável.
+
+## Configurar a assinatura de produção
+
+Use o mesmo par de assinatura do Tauri em todas as versões deste canal. Na primeira publicação, se o projeto ainda precisar de um par, crie-o no Windows em um local protegido fora do repositório. O comando pede uma senha e grava o arquivo privado e seu correspondente `.pub`. Guarde uma cópia protegida da chave privada e da senha.
+
+```powershell
+pnpm.cmd tauri signer generate -w 'CAMINHO_PROTEGIDO\casa-da-platina.key'
+```
+
+| Entrada | Conteúdo | Onde configurar no GitHub Actions |
+| --- | --- | --- |
+| `TAURI_SIGNING_PUBLIC_KEY` | Texto completo do arquivo `.pub`. O script inclui esse valor no aplicativo. | Variável do repositório |
+| `TAURI_SIGNING_PRIVATE_KEY` | Chave privada. No Windows local, pode ser o caminho absoluto para o arquivo protegido. | Segredo com o conteúdo do arquivo privado |
+| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Senha da chave privada. | Segredo do repositório |
+
+O arquivo `.sig` contém a assinatura que o atualizador verifica usando a chave pública embutida. O Tauri vincula a assinatura ao instalador e à sua versão. Para continuar atendendo instalações existentes, preserve o par de chaves e o endereço do canal. [Assinatura e configuração do Tauri](https://v2.tauri.app/plugin/updater/#signing-updates)
+
+## Preparar os arquivos da release
+
+Quando a v0.13.0 estiver pronta para empacotar, alinhe a versão em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A primeira release do canal usa `0.13.0`, com a tag `v0.13.0`. O manifesto recebe a versão do build.
+
+Para apresentar as mudanças depois da atualização, escreva um resumo em `docs/notas-da-atualizacao-v0.13.0.txt` antes de empacotar. Use texto simples em UTF-8, com uma mudança por linha ou pequenos parágrafos. Nas versões seguintes, use o mesmo nome com a versão correspondente. O empacotamento inclui o texto no instalador e no campo `notes` do `latest.json`. Se o arquivo estiver ausente ou vazio, o aplicativo abre diretamente após a atualização. [Recursos do Tauri](https://v2.tauri.app/develop/resources/)
+
+No Windows local, prepare as [dependências de desenvolvimento](desenvolvimento.md#pré-requisitos) e execute o bloco abaixo em uma sessão do PowerShell 7. Feche a sessão que recebeu a senha ao final.
+
+```powershell
+$arquivoDeAssinatura = Read-Host 'Caminho absoluto do arquivo privado do Tauri'
+$env:TAURI_SIGNING_PUBLIC_KEY = (Get-Content -Raw -LiteralPath "$arquivoDeAssinatura.pub").Trim()
+$env:TAURI_SIGNING_PRIVATE_KEY = $arquivoDeAssinatura
+$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = Read-Host 'Senha da chave privada' -MaskInput
+pnpm.cmd preparar-release-windows
+```
+
+No GitHub Actions, quando o workflow estiver na `main` e a assinatura estiver configurada, acione manualmente **Preparar release Windows** nessa branch. O workflow tem acesso de leitura ao repositório. A saída fica em **Artifacts → release-windows-x64** na página da execução. A publicação em GitHub Releases é uma etapa manual.
+
+Para incluir os serviços online no mesmo build, defina as origens HTTPS em `CASA_DA_PLATINA_CATALOGO_URL` e `CASA_DA_PLATINA_STEAM_URL_PROXY` na sessão do PowerShell ou nas variáveis do repositório no Actions. [Empacotar a beta](desenvolvimento.md#empacotar-a-beta-para-publicação)
+
+O [script de empacotamento](../scripts/preparar-release-windows.mjs) aplica a chave pública e o endereço do canal em uma configuração complementar do Tauri, ativa `createUpdaterArtifacts` e empacota para `x86_64-pc-windows-msvc` com `--locked`. A configuração de desenvolvimento continua com o canal indisponível. Cada execução usa uma pasta nova em `.tmp/release-windows/v<versão>-<sufixo>/`. O script confere a versão e o identificador da chave na assinatura gerada antes de montar o manifesto.
+
+Na subpasta `artefatos`, reúna os três arquivos da mesma execução.
+
+| Arquivo da v0.13.0 | Uso |
+| --- | --- |
+| `Casa-da-Platina_0.13.0_x64-setup.exe` | Instalação inicial, atualização manual e download pelo aplicativo. |
+| `Casa-da-Platina_0.13.0_x64-setup.exe.sig` | Assinatura do instalador gerada pelo Tauri. |
+| `latest.json` | Versão, notas quando fornecidas, URL HTTPS do instalador daquela tag e conteúdo da assinatura para `windows-x86_64`. |
+
+## Publicar quando autorizado
+
+1. Prepare uma release em rascunho para a tag exata do build, `v0.13.0` na primeira vez. Anexe os três arquivos gerados, com os nomes originais. O manifesto aponta para `releases/download/v0.13.0/Casa-da-Platina_0.13.0_x64-setup.exe`.
+2. Publique como release normal e marque-a como a mais recente. A opção **Pre-release** fica desmarcada para que `releases/latest` passe a servir o manifesto dessa versão. [Como o GitHub escolhe a última release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
+3. Confira o download público de `latest.json` e do instalador. Na primeira instalação com o canal, **Verificar atualizações** deve responder **Você está em dia**. Se a primeira versão atualizar um setup existente, confira **O que mudou** na primeira abertura. Na próxima release assinada, confira o aviso no sino e a oferta de atualização na versão anterior. Aceite o download e confira se as notas aparecem ao abrir a nova versão e se o progresso e as preferências foram preservados.
+
+Em cada versão posterior, gere um novo conjunto de arquivos, preserve a chave de produção e associe o manifesto à tag correspondente. Se o canal falhar, confira primeiro qual release está marcada como a mais recente e se a versão, a URL do instalador e a assinatura em `latest.json` correspondem aos arquivos daquela release.
+
+## Estado da preparação
+
+O fluxo e a documentação foram preparados em 16 de dezembro de 2026, enquanto o projeto ainda declarava a versão `0.12.0`. A estreia do canal foi reservada para a v0.13.0, depois das demais mudanças da versão. Ainda ficam pendentes a configuração do par de produção, a compilação assinada, a geração dos artefatos, os testes e a publicação. [Registro da candidata v0.12.0](verificacoes-de-versao.md#candidata-v0120-beta-para-windows)

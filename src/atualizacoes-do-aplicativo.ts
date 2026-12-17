@@ -2,7 +2,12 @@ import { Channel, invoke, isTauri } from '@tauri-apps/api/core';
 import { caminhoDasConfiguracoes } from './destinos-do-inicio';
 import { marcarNotificacoesComoLidas, registrarNotificacao } from './historico-de-notificacoes';
 
-type Configuracao = { versao_instalada: string; disponivel: boolean };
+type Configuracao = {
+  versao_instalada: string;
+  disponivel: boolean;
+  versao_de_previa?: string;
+  notas_da_versao_instalada?: string;
+};
 type Progresso = { etapa: 'download'; recebidos: number; total: number | null } | { etapa: 'instalacao' };
 type Situacao =
   | { etapa: 'inicial' | 'sem-canal' | 'verificando' | 'em-dia' }
@@ -17,11 +22,22 @@ type EstadoDasAtualizacoes = {
   versaoInstalada?: string;
   ultimaVerificacao?: number;
   versaoAdiada?: string;
+  avisoNaAbertura: boolean;
+  versaoDaPrevia?: string;
+  notasDaAtualizacaoInstalada?: { versao: string; texto: string };
 };
 
+export const caminhoDasAtualizacoes = `${caminhoDasConfiguracoes}?categoria=atualizacoes`;
 const chaveDaVerificacao = 'casa-da-platina:ultima-verificacao-de-atualizacoes';
+const notasDaPrevia = [
+  '• Novos atalhos para objetivos nos roteiros.',
+  '• Melhorias na navegação dos mapas.',
+  '• Correções na navegação por teclado.',
+].join('\n');
 const assinantes = new Set<() => void>();
-let estado: EstadoDasAtualizacoes = { situacao: { etapa: 'inicial' }, ultimaVerificacao: lerUltimaVerificacao() };
+let estado: EstadoDasAtualizacoes = {
+  situacao: { etapa: 'inicial' }, ultimaVerificacao: lerUltimaVerificacao(), avisoNaAbertura: false,
+};
 let iniciou = false;
 
 function lerUltimaVerificacao() {
@@ -78,14 +94,14 @@ function guardarVerificacao(instante: number, versao: string | null) {
       detalhes: `A versão ${versao} está disponível para baixar e instalar.`,
       criadaEm: instante,
       lida: false,
-      destino: `${caminhoDasConfiguracoes}?categoria=atualizacoes`,
+      destino: caminhoDasAtualizacoes,
     });
   } catch {
     // A atualização continua disponível em Configurações.
   }
 }
 
-export async function verificarAtualizacoes() {
+export async function verificarAtualizacoes({ naAbertura = false } = {}) {
   if (operacaoEmAndamento() || estado.situacao.etapa === 'sem-canal') return;
   if (!isTauri()) {
     publicar({ situacao: { etapa: 'sem-canal' } });
@@ -95,7 +111,20 @@ export async function verificarAtualizacoes() {
   try {
     if (!estado.versaoInstalada) {
       const configuracao = await invoke<Configuracao>('ler_configuracao_das_atualizacoes');
-      publicar({ versaoInstalada: configuracao.versao_instalada });
+      if (configuracao.versao_de_previa) {
+        publicar({
+          versaoInstalada: configuracao.versao_instalada,
+          situacao: { etapa: 'sem-canal' },
+          versaoDaPrevia: naAbertura ? configuracao.versao_de_previa : undefined,
+        });
+        return;
+      }
+      publicar({
+        versaoInstalada: configuracao.versao_instalada,
+        notasDaAtualizacaoInstalada: configuracao.notas_da_versao_instalada
+          ? { versao: configuracao.versao_instalada, texto: configuracao.notas_da_versao_instalada }
+          : undefined,
+      });
       lerAviso(configuracao.versao_instalada);
       if (!configuracao.disponivel) {
         publicar({ situacao: { etapa: 'sem-canal' } });
@@ -109,6 +138,7 @@ export async function verificarAtualizacoes() {
       ultimaVerificacao: instante,
       situacao: versao ? { etapa: 'disponivel', versao } : { etapa: 'em-dia' },
       versaoAdiada: versao === estado.versaoAdiada ? estado.versaoAdiada : undefined,
+      avisoNaAbertura: naAbertura && Boolean(versao),
     });
   } catch {
     publicar({ situacao: { etapa: 'falha-na-verificacao',
@@ -119,7 +149,21 @@ export async function verificarAtualizacoes() {
 export function iniciarVerificacaoDeAtualizacoes() {
   if (iniciou) return;
   iniciou = true;
-  void verificarAtualizacoes();
+  void verificarAtualizacoes({ naAbertura: true });
+}
+
+export function fecharPreviaDaAtualizacao() {
+  publicar({ versaoDaPrevia: undefined });
+}
+
+export function concluirPreviaDaAtualizacao() {
+  const versao = estado.versaoDaPrevia;
+  if (!versao) return;
+  publicar({ versaoDaPrevia: undefined, notasDaAtualizacaoInstalada: { versao, texto: notasDaPrevia } });
+}
+
+export function fecharNotasDaAtualizacao() {
+  publicar({ notasDaAtualizacaoInstalada: undefined });
 }
 
 export function adiarAtualizacao() {

@@ -1,8 +1,10 @@
-import { useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import {
-  acompanharAtualizacoes, adiarAtualizacao, baixarEInstalarAtualizacao, lerEstadoDasAtualizacoes,
-  verificarAtualizacoes,
+  acompanharAtualizacoes, adiarAtualizacao, baixarEInstalarAtualizacao, caminhoDasAtualizacoes,
+  concluirPreviaDaAtualizacao, fecharNotasDaAtualizacao, fecharPreviaDaAtualizacao,
+  iniciarVerificacaoDeAtualizacoes, lerEstadoDasAtualizacoes, verificarAtualizacoes,
 } from './atualizacoes-do-aplicativo';
+import { Confirmacao } from './confirmacao';
 import { Icone } from './inicio';
 import './configuracoes-atualizacoes.css';
 
@@ -24,6 +26,54 @@ const hora = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short' });
 
 function horarioDaVerificacao(instante: number) {
   return data.format(instante) === data.format(Date.now()) ? `Hoje, ${hora.format(instante)}` : dataEHora.format(instante);
+}
+
+export function AvisoDeAtualizacaoNaAbertura() {
+  useEffect(iniciarVerificacaoDeAtualizacoes, []);
+  const { avisoNaAbertura, situacao, versaoAdiada, versaoDaPrevia, notasDaAtualizacaoInstalada } =
+    useSyncExternalStore(acompanharAtualizacoes, lerEstadoDasAtualizacoes);
+
+  if (notasDaAtualizacaoInstalada) {
+    return (
+      <Confirmacao
+        key="notas-da-versao"
+        titulo="O que mudou"
+        descricao={<>A Casa da Platina foi atualizada para a versão <strong>{notasDaAtualizacaoInstalada.versao}</strong>.</>}
+        textoAcao="Continuar"
+        textoCancelar={null}
+        estiloAcao="principal"
+        ocupado={false}
+        aoCancelar={fecharNotasDaAtualizacao}
+        aoConfirmar={fecharNotasDaAtualizacao}
+      >
+        <div className="texto-das-notas-da-atualizacao" role="region" aria-label="Notas da versão" tabIndex={0}>
+          {notasDaAtualizacaoInstalada.texto}
+        </div>
+      </Confirmacao>
+    );
+  }
+
+  const versaoDisponivel = avisoNaAbertura && situacao.etapa === 'disponivel' && situacao.versao !== versaoAdiada
+    ? situacao.versao : undefined;
+  const versao = versaoDaPrevia ?? versaoDisponivel;
+  if (!versao) return null;
+
+  return (
+    <Confirmacao
+      key="versao-disponivel"
+      titulo={textos.disponivel[0]}
+      descricao={<>A versão <strong>{versao}</strong> da Casa da Platina está disponível. {textos.disponivel[1]}</>}
+      textoAcao="Baixar e instalar"
+      textoCancelar="Agora não"
+      estiloAcao="principal"
+      ocupado={false}
+      aoCancelar={versaoDaPrevia ? fecharPreviaDaAtualizacao : adiarAtualizacao}
+      aoConfirmar={versaoDaPrevia ? concluirPreviaDaAtualizacao : () => {
+        window.location.hash = caminhoDasAtualizacoes;
+        void baixarEInstalarAtualizacao();
+      }}
+    />
+  );
 }
 
 export function Atualizacoes() {
