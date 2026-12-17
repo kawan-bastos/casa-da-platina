@@ -20,7 +20,7 @@ const filtros = [
   { valor: 'alcancadas', rotulo: 'Alcançadas' },
   { valor: 'pendentes', rotulo: 'Pendentes' },
 ] as const;
-type Filtro = (typeof filtros)[number]['valor'];
+export type FiltroDeConquistas = (typeof filtros)[number]['valor'];
 
 type EstadoDasDefinicoes =
   | { tipo: 'carregando'; jogo: DadosDoJogoOnline }
@@ -75,14 +75,40 @@ type Propriedades = {
   origem?: OrigemDaFicha;
 };
 
-export function IconeDaConquista({ arquivo, idAplicativo = 0, publica = false }: {
-  arquivo: string | null; idAplicativo?: number; publica?: boolean;
+export function BuscaDeConquistasDaFicha({ rotulo, valor, aoBuscar }: {
+  rotulo: string; valor: string; aoBuscar: (valor: string) => void;
+}) {
+  return <div className="busca-conquistas-steam">
+    <Icone nome="busca" />
+    <input type="search" aria-label={rotulo} value={valor} maxLength={120} placeholder="Buscar conquistas…"
+      onChange={(evento) => aoBuscar(evento.currentTarget.value)} />
+  </div>;
+}
+
+export function ControlesDeConquistasDaFicha({ filtro, aoFiltrar, podeFiltrar = true, spoilers }: {
+  filtro: FiltroDeConquistas; aoFiltrar: (valor: FiltroDeConquistas) => void; podeFiltrar?: boolean;
+  spoilers?: { ocultar: boolean; aoAlternar: (ocultar: boolean) => void };
+}) {
+  return <div className="controles-conquistas-steam">
+    <div className="filtros-conquistas-steam" role="group" aria-label="Situação das conquistas">
+      {filtros.map(({ valor, rotulo }) => <button type="button" key={valor} aria-pressed={filtro === valor}
+        onClick={() => aoFiltrar(valor)} disabled={valor !== 'todas' && !podeFiltrar}>{rotulo}</button>)}
+    </div>
+    {spoilers && <label>
+      <input type="checkbox" checked={spoilers.ocultar} onChange={(evento) => spoilers.aoAlternar(evento.currentTarget.checked)} />
+      Sem spoilers
+    </label>}
+  </div>;
+}
+
+export function IconeDaConquista({ arquivo, idAplicativo = 0, publica = false, pendente = false }: {
+  arquivo: string | null; idAplicativo?: number; publica?: boolean; pendente?: boolean;
 }) {
   const [falhou, definirFalha] = useState(false);
   const url = publica ? arquivo : urlDoIconeDaConquista(arquivo, idAplicativo);
   useEffect(() => definirFalha(false), [url]);
   return (
-    <span className="icone-ficha-atalho icone-conquista-steam">
+    <span className={`icone-ficha-atalho icone-conquista-steam${pendente ? ' icone-conquista-pendente' : ''}`}>
       {url && !falhou ? (
         <img src={url}
           alt="" width={56} height={56} loading="lazy" decoding="async" referrerPolicy="no-referrer"
@@ -127,7 +153,7 @@ export function ConquistasSteam({ jogo, definicoes, dadosIncluidos, conquistaSel
   const caminho = caminhoParaConquistas ?? ((conquista?: DefinicaoConquistaSteam) => caminhoDasConquistasSteam({ conquista, origem }));
   const titulo = useRef<HTMLHeadingElement>(null);
   const [semSpoilers, definirSemSpoilers] = useState(true);
-  const [filtro, definirFiltro] = useState<Filtro>('todas');
+  const [filtro, definirFiltro] = useState<FiltroDeConquistas>('todas');
   const [busca, definirBusca] = useState('');
   const dados = dadosIncluidos ?? (rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes : estado?.tipo === 'pronto' ? estado.dados : undefined);
   const desbloqueios = progressoDeConsole ? undefined : rastreamento.estado?.desbloqueios;
@@ -167,13 +193,7 @@ export function ConquistasSteam({ jogo, definicoes, dadosIncluidos, conquistaSel
       aria-labelledby={idTituloConquistasSteam}>
       <header className="cabecalho-conquistas-steam">
         <h2 id={idTituloConquistasSteam} ref={titulo} tabIndex={-1}><Icone nome="trofeu" /> {tituloDaSecao}</h2>
-        {Boolean(dados?.length) && (
-          <div className="busca-conquistas-steam">
-            <Icone nome="busca" />
-            <input type="search" aria-label={`Buscar em ${tituloDaSecao}`} value={busca} maxLength={120} placeholder="Buscar conquistas…"
-              onChange={(evento) => definirBusca(evento.currentTarget.value)} />
-          </div>
-        )}
+        {Boolean(dados?.length) && <BuscaDeConquistasDaFicha rotulo={`Buscar em ${tituloDaSecao}`} valor={busca} aoBuscar={definirBusca} />}
       </header>
       {!progressoDeConsole && rastreamento.ativo && rastreamento.progresso && (
         <p role="status">{rastreamento.progresso.marcados} de {rastreamento.progresso.total} desbloqueadas</p>
@@ -208,21 +228,8 @@ export function ConquistasSteam({ jogo, definicoes, dadosIncluidos, conquistaSel
               )}
             </>
           ) : <>
-            <div className="controles-conquistas-steam">
-              <div className="filtros-conquistas-steam" role="group" aria-label="Situação das conquistas">
-                {filtros.map(({ valor, rotulo }) => (
-                  <button type="button" key={valor} aria-pressed={filtroAplicado === valor} onClick={() => definirFiltro(valor)}
-                    disabled={valor !== 'todas' && !podeFiltrar}>{rotulo}
-                  </button>
-                ))}
-              </div>
-              {temOcultas && (
-                <label>
-                  <input type="checkbox" checked={semSpoilers} onChange={(evento) => definirSemSpoilers(evento.currentTarget.checked)} />
-                  Sem spoilers
-                </label>
-              )}
-            </div>
+            <ControlesDeConquistasDaFicha filtro={filtroAplicado} aoFiltrar={definirFiltro} podeFiltrar={podeFiltrar}
+              spoilers={temOcultas ? { ocultar: semSpoilers, aoAlternar: definirSemSpoilers } : undefined} />
             {Boolean(ordenadas?.length || protegidas) ? (
               <ListaDeConquistasDaFicha>
                 {ordenadas?.map(({ identificador, titulo, descricao, icone }) => {

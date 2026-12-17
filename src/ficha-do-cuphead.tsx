@@ -9,7 +9,7 @@ import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha }
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import {
   arteDoCuphead, capaDoCuphead, capturasDoCuphead,
-  chaveDaPlataformaDoCuphead, dadosIncluidosDoCuphead, edicoesDoCuphead, estimativasDoCuphead, fontesDoCuphead,
+  chaveDaPlataformaDoCuphead, dadosIncluidosDoCuphead, estimativasDoCuphead, fontesDoCuphead,
   iconesDoCuphead, iconesDoGuiaDoCuphead, idSteamDoCuphead, idsDeProgressoDoCuphead, jogoDoCuphead, montarGuiasDoCuphead,
   plataformaDoCupheadSalva, slugDoCuphead, type DadosDoCuphead, type PlataformaDoCuphead,
 } from './guia-do-cuphead';
@@ -199,19 +199,12 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
         <ConquistasSteam jogo={dadosDaFicha} dadosIncluidos={dadosSteam} resumida conquistaSelecionada={null}
           caminhoParaConquistas={caminhoDasConquistas} aoAbrirLista={() => escolher('steam')} />
       </div>}
-      {secao === 'conquistas' && <>
-        <label className="campo edicao-do-guia-publicado">Plataforma das conquistas
-          <select value={plataforma} onChange={(evento) => escolher(evento.currentTarget.value as PlataformaDoCuphead)}>
-            {Object.entries(edicoesDoCuphead).map(([id, rotulo]) => <option key={id} value={id}>{rotulo}</option>)}
-          </select>
-        </label>
-        <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
-          tituloDaSecao={tituloDasConquistas} resumida={false}
-          conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
-            : chaveDaConquista(sincronizacao.porObjetivo.get(alvo)?.identificador ?? alvo) : null}
-          progressoDeConsole={plataforma === 'steam' ? undefined : new Set(progresso?.conquistas_concluidas)}
-          caminhoParaConquistas={caminhoDasConquistas} />
-      </>}
+      {secao === 'conquistas' && <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
+        tituloDaSecao={tituloDasConquistas} resumida={false}
+        conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
+          : chaveDaConquista(sincronizacao.porObjetivo.get(alvo)?.identificador ?? alvo) : null}
+        progressoDeConsole={plataforma === 'steam' ? undefined : new Set(progresso?.conquistas_concluidas)}
+        caminhoParaConquistas={caminhoDasConquistas} />}
       {secao === 'guia' && <GuiaDoCuphead destino={destino} origem={origem} plataforma={plataforma} controle={controle}
         dados={dados} guia={guias[plataforma]} ocultas={sincronizacao.ocultas}
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}

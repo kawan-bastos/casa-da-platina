@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type Ref } from 'react';
+import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { usarEstadoDoCatalogoDeGuias, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
-import { CartaoDeConquistaDaFicha, IconeDaConquista, ListaDeConquistasDaFicha } from './conquistas-steam';
+import { BuscaDeConquistasDaFicha, CartaoDeConquistaDaFicha, ControlesDeConquistasDaFicha, IconeDaConquista,
+  ListaDeConquistasDaFicha, type FiltroDeConquistas } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFichaOficial, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
@@ -17,7 +19,7 @@ import { usarMapaOficial } from './mapa-online';
 import { appSteamDoGuiaOficial, chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial,
   edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, idSteamDoAShortHike, lerEdicaoDoGuiaOficial,
   listasDaEdicaoOficial } from './progresso-do-guia-oficial';
-import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useEdicoesAtivasDosGuiasOficiais, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { GaleriaDoJogo } from './visao-geral-do-piloto';
 import './guia-do-piloto.css';
@@ -60,15 +62,14 @@ function FichaComEdicao(propriedades: PropriedadesDaEdicao) {
     return edicao && dados.edicoes.some(({ id }) => id === edicao) ? edicao : lerEdicaoDoGuiaOficial(id);
   });
   const edicao = edicaoDoGuiaOficial(dados, escolha);
-  const seletorEmFoco = useRef<string | null>(null);
+  const seletorEmFoco = useRef(false);
   useLayoutEffect(() => {
-    if (seletorEmFoco.current) document.querySelector<HTMLElement>(seletorEmFoco.current)?.focus();
-    seletorEmFoco.current = null;
+    if (seletorEmFoco.current) document.querySelector<HTMLInputElement>('input[name="edicao-guia-oficial"]:checked')?.focus();
+    seletorEmFoco.current = false;
   }, [edicao.id]);
   function escolher(novaEdicao: string) {
     if (novaEdicao === edicao.id) return;
-    seletorEmFoco.current = document.activeElement?.closest('.plataformas-guia-publicado')
-      ? 'input[name="edicao-guia-oficial"]:checked' : '#edicao-ficha-oficial';
+    seletorEmFoco.current = Boolean(document.activeElement?.closest('.plataformas-guia-publicado'));
     definirEdicao(novaEdicao);
     try { localStorage.setItem(chaveDaEdicaoDoGuiaOficial(id), novaEdicao); } catch { /* A escolha continua nesta sessão. */ }
   }
@@ -94,9 +95,13 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const listas = listasDaEdicaoOficial(dados, edicao.id);
   const progresso = useProgressoDoJogo(identificadorDoProgressoDoGuiaOficial(id, edicao.id), true);
   const appSteam = appSteamDoGuiaOficial(id, edicao.id);
-  const { estado: rastreamento } = useRastreamentoSteam(idSteamDoAShortHike);
+  const { estado: rastreamento, ativo: platinaSteamAtiva } = useRastreamentoSteam(idSteamDoAShortHike);
+  const edicoesAtivas = useEdicoesAtivasDosGuiasOficiais();
+  const platinaAtiva = appSteam ? platinaSteamAtiva : edicoesAtivas.get(id)?.includes(edicao.id);
   const sincronizadas = appSteam ? conquistasSteamDaFichaOficial(conquistas, rastreamento?.desbloqueios) : undefined;
   const marcadas = sincronizadas ?? new Set(progresso.estado.estado === 'pronto' ? progresso.estado.progresso.conquistas_concluidas : []);
+  const mostrarContagem = appSteam ? Boolean(rastreamento?.desbloqueios) : progresso.estado.estado === 'pronto';
+  const conquistaSelecionada = destino?.secao === 'conquistas' ? destino.conquista : undefined;
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
     id_capa: null, id_arte: null, id_aplicativo_steam: null };
   const arte = entrada.ficha?.arte ?? dados.arte;
@@ -104,19 +109,20 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const plataformas = entrada.plataformas.join(' · ');
   const acao = appSteam ? <AcaoDaPlatina idAplicativo={appSteam} plataforma="steam" />
     : <AcaoDaPlatina fichaOficial={id} plataforma={edicao.id} />;
+  const etapaSalva = progresso.estado.estado === 'pronto' ? progresso.estado.progresso.etapa_atual : null;
+  const etapa = dados.capitulos.find((capitulo) => capitulo.id === etapaSalva)?.id;
+  const retomada = etapa || platinaAtiva ? caminhoDaFichaOficial(id, { secao: 'roteiro', edicao: edicao.id, etapa }, origem) : undefined;
   return <div className={`ficha-piloto ${guiaOuMapa ? 'ficha-piloto-com-guia' : 'ficha-piloto-com-historico'}${aba === 'mapa' ? ' ficha-piloto-com-mapa' : ''}`}>
     {guiaOuMapa ? <TopoDaFichaDoGuia titulo={entrada.titulo} tituloRef={titulo} arte={arte}
       capa={capa} plataformas={plataformas}>{acao}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}
-        imagens={{ capa, destaque: arte }} usarCapaComoFundo={false}>{acao}</DestaqueDoJogo>}
+        imagens={{ capa, destaque: arte }} usarCapaComoFundo={false}>
+        {acao}
+        {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
+      </DestaqueDoJogo>}
     <AbasDaFicha abas={paginas} selecionada={aba} />
     <div className={aba === 'mapa' ? 'conteudo-ficha conteudo-ficha-com-mapa-oficial' : 'conteudo-ficha'}>
       {appSteam && aba !== 'mapa' && <SituacaoDaPlatinaSteam idAplicativo={appSteam} />}
-      {aba !== 'guia' && dados.edicoes.length > 1 && <label className="campo edicao-do-guia-publicado">Plataforma e edição
-        <select id="edicao-ficha-oficial" value={edicao.id} onChange={(evento) => escolher(evento.currentTarget.value)}>
-          {dados.edicoes.map(({ id, rotulo }) => <option key={id} value={id}>{rotulo}</option>)}
-        </select>
-      </label>}
       {aba === 'geral' && <div className="blocos-visao-jogo">
         {Boolean(dados.capturas?.length) && <section className="painel galeria-visao-jogo">
           <h2><Icone nome="imagem" /> Capturas do jogo</h2>
@@ -133,15 +139,15 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
         </section>
         <ConquistasOficiais conquistas={conquistas} marcadas={marcadas} resumida href={paginas[1].href} />
       </div>}
-      {aba === 'conquistas' && <ConquistasOficiais conquistas={conquistas} marcadas={marcadas}
-        alvo={destino?.secao === 'conquistas' ? destino.conquista : undefined} />}
+      {aba === 'conquistas' && <ConquistasOficiais key={conquistaSelecionada} conquistas={conquistas} marcadas={marcadas}
+        alvo={conquistaSelecionada} mostrarContagem={mostrarContagem} />}
       {aba === 'guia' && <GuiaOficial id={id} dados={dados} edicao={edicao} escolher={escolher} progresso={progresso}
         destino={destino} origem={origem} conquistas={conquistas} listas={listas} marcadas={marcadas} sincronizadas={sincronizadas}
-        mostrarContagem={!appSteam || Boolean(rastreamento?.desbloqueios)} mapa={mapa} />}
+        mostrarContagem={mostrarContagem} mapa={mapa} />}
       {aba === 'mapa' && (mapa
         ? <MapaDaFichaOficial id={id} edicao={edicao.id} mapa={mapa} dados={dados} listas={listas} conquistas={conquistas}
           origem={origem} marcador={destino?.secao === 'mapa' ? destino.marcador : undefined}
-          etapaAtual={progresso.estado.estado === 'pronto' ? progresso.estado.progresso.etapa_atual : null} />
+          etapaAtual={etapaSalva} />
         : erroDoMapa ? <div className="aviso aviso-erro" role="alert">
           <p>Não foi possível abrir o pacote do mapa.</p>
           <button className="botao botao-secundario" type="button" onClick={recarregarMapa}>Tentar novamente</button>
@@ -166,30 +172,38 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   </div>;
 }
 
-function ConquistasOficiais({ conquistas, marcadas, alvo, resumida = false, href }: {
-  conquistas: ConquistaDaFicha[]; marcadas: ReadonlySet<string>; alvo?: string; resumida?: boolean; href?: string;
+function ConquistasOficiais({ conquistas, marcadas, alvo, resumida = false, href, mostrarContagem = false }: {
+  conquistas: ConquistaDaFicha[]; marcadas: ReadonlySet<string>; alvo?: string; resumida?: boolean; href?: string; mostrarContagem?: boolean;
 }) {
   const [busca, definirBusca] = useState('');
+  const [filtro, definirFiltro] = useState<FiltroDeConquistas>('todas');
   const [semSpoilers, definirSemSpoilers] = useState(true);
   const termo = normalizarTextoDeBusca(busca);
-  const filtradas = conquistas.filter((meta) => (!meta.oculta || (!resumida && (!semSpoilers || meta.id === alvo)))
-    && normalizarTextoDeBusca(meta.titulo).includes(termo));
+  const temOcultas = conquistas.some(({ oculta }) => oculta);
+  const filtradas = conquistas.filter((meta) => {
+    if (meta.oculta && (resumida || (semSpoilers && meta.id !== alvo))) return false;
+    if (filtro !== 'todas' && marcadas.has(meta.id) !== (filtro === 'alcancadas')) return false;
+    return !termo || normalizarTextoDeBusca(`${meta.titulo} ${meta.descricao}`).includes(termo);
+  });
   const visiveis = resumida ? filtradas.slice(0, 2) : filtradas;
   useEffect(() => { if (alvo) focarNoGuia(`ficha-conquista-${alvo}`); }, [alvo]);
   return <section className="definicoes-conquistas-steam conquistas-steam-completas" aria-labelledby="titulo-conquistas-oficiais">
     <header className="cabecalho-conquistas-steam">
       <h2 id="titulo-conquistas-oficiais"><Icone nome="trofeu" /> Conquistas</h2>
-      {!resumida && <input type="search" aria-label="Buscar conquistas" placeholder="Buscar conquistas…" value={busca}
-        onChange={(evento) => definirBusca(evento.currentTarget.value)} />}
+      {!resumida && conquistas.length > 0 && <BuscaDeConquistasDaFicha rotulo="Buscar conquistas" valor={busca} aoBuscar={definirBusca} />}
     </header>
-    {!resumida && conquistas.some(({ oculta }) => oculta) && <label className="controles-conquistas-steam">
-      <input type="checkbox" checked={semSpoilers} onChange={(evento) => definirSemSpoilers(evento.currentTarget.checked)} /> Sem spoilers
-    </label>}
+    {!resumida && conquistas.length > 0 && <>
+      {mostrarContagem && <p role="status">{conquistas.filter(({ id }) => marcadas.has(id)).length} de {conquistas.length} desbloqueadas</p>}
+      <ControlesDeConquistasDaFicha filtro={filtro} aoFiltrar={definirFiltro}
+        spoilers={temOcultas ? { ocultar: semSpoilers, aoAlternar: definirSemSpoilers } : undefined} />
+    </>}
     {visiveis.length ? <ListaDeConquistasDaFicha>{visiveis.map((meta) => <CartaoDeConquistaDaFicha key={meta.id}
       id={`ficha-conquista-${meta.id}`} titulo={meta.titulo} descricao={meta.descricao}
-      icone={<IconeDaConquista publica arquivo={meta.icone ?? null} />}>
+      icone={<IconeDaConquista publica arquivo={meta.icone ?? null} pendente={!marcadas.has(meta.id)} />}>
       {marcadas.has(meta.id) && <small>Concluída</small>}
-    </CartaoDeConquistaDaFicha>)}</ListaDeConquistasDaFicha> : <p>Nenhuma conquista visível nesta edição.</p>}
+    </CartaoDeConquistaDaFicha>)}</ListaDeConquistasDaFicha> : <p role="status">{termo ? 'Nenhuma conquista encontrada.'
+      : filtro === 'alcancadas' ? 'Nenhuma conquista alcançada para exibir.'
+        : filtro === 'pendentes' ? 'Nenhuma conquista pendente para exibir.' : 'Nenhuma conquista visível nesta edição.'}</p>}
     {resumida && href && conquistas.length > 0 && <a className="ligacao-inicio" href={href}>Ver todas as conquistas</a>}
   </section>;
 }

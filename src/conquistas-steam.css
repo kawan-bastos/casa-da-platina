@@ -156,6 +156,7 @@
   height: 100%;
   object-fit: contain;
 }
+.icone-conquista-pendente img { filter: grayscale(1); }
 
 #titulo-conquistas-steam:focus,
 .lista-conquistas-steam li:focus {
