@@ -1,6 +1,7 @@
 import { useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { ConsultaExterna } from './consulta-externa';
+import { percentualDoProgresso } from './dados-do-inicio';
 import { Icone } from './inicio';
 import type { Conquista, ListaDeVerificacao } from './pacotes';
 import { SimboloDaPlataforma } from './simbolo-da-plataforma';
@@ -44,8 +45,8 @@ export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, chil
 
 type ContagemDoProgresso = { marcadas: number; total: number };
 
-function percentualDoProgresso({ marcadas, total }: ContagemDoProgresso) {
-  return total > 0 ? Math.round(marcadas / total * 100) : 0;
+function percentualDaContagem({ marcadas, total }: ContagemDoProgresso) {
+  return percentualDoProgresso({ marcados: marcadas, total }) ?? 0;
 }
 
 export function ProgressoDaPlatinaNoGuia({ conquistas, concluidas, idDaPlatina }: {
@@ -81,7 +82,7 @@ export function ProgressoDaPlatinaNoGuia({ conquistas, concluidas, idDaPlatina }
               <b>{progressoDaPlatina.marcadas} de {progressoDaPlatina.total}</b> {rotulo} do jogo base
             </span>
           </span>
-          <span className="percentual-do-progresso-da-platina">{percentualDoProgresso(progressoDaPlatina)}%</span>
+          <span className="percentual-do-progresso-da-platina">{percentualDaContagem(progressoDaPlatina)}%</span>
         </span>
         <span className="seta-do-progresso-da-platina">
           <Icone nome="chevron" />
@@ -96,7 +97,7 @@ export function ProgressoDaPlatinaNoGuia({ conquistas, concluidas, idDaPlatina }
               <strong>Lista completa</strong>
               <span>{progressoCompleto.marcadas} de {progressoCompleto.total} {rotulo}</span>
             </div>
-            <b>{percentualDoProgresso(progressoCompleto)}%</b>
+            <b>{percentualDaContagem(progressoCompleto)}%</b>
           </div>
           <progress max={progressoCompleto.total} value={progressoCompleto.marcadas}
             aria-label="Lista completa" />

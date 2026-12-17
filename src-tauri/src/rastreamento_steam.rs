@@ -5,7 +5,7 @@ use std::{
     io::ErrorKind,
     path::{Path, PathBuf},
     thread,
-    time::Duration,
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
 use rusqlite::{params, Connection, OptionalExtension};
@@ -20,9 +20,10 @@ pub(crate) use cache::identificador_de_conquista_valido;
 pub const ID_APLICATIVO: u32 = 292030;
 pub const ID_SILENT_HILL: u32 = 2124490;
 pub const ID_CUPHEAD: u32 = 268910;
+pub const ID_A_SHORT_HIKE: u32 = 1055540;
 
 pub fn ler_definicoes_locais(id_aplicativo: u32) -> Option<Vec<DefinicaoConquistaSteam>> {
-    if !matches!(id_aplicativo, ID_APLICATIVO | ID_SILENT_HILL | ID_CUPHEAD) {
+    if !matches!(id_aplicativo, ID_APLICATIVO | ID_SILENT_HILL | ID_CUPHEAD | ID_A_SHORT_HIKE) {
         return None;
     }
     let pasta = detectar_instalacao(None)?.pasta;
@@ -55,6 +56,7 @@ pub struct EstadoDoRastreamento {
     pub opcoes_de_conta: Vec<ContaSteam>,
     pub definicoes: Vec<DefinicaoConquistaSteam>,
     pub desbloqueios: Option<Desbloqueios>,
+    pub atividade_sem_data_em: Option<u64>,
 }
 
 impl EstadoDoRastreamento {
@@ -65,6 +67,7 @@ impl EstadoDoRastreamento {
             opcoes_de_conta: Vec::new(),
             definicoes: Vec::new(),
             desbloqueios: None,
+            atividade_sem_data_em: None,
         }
     }
 }
@@ -73,6 +76,8 @@ impl EstadoDoRastreamento {
 struct DadosConfirmados {
     definicoes: Vec<DefinicaoConquistaSteam>,
     desbloqueios: Desbloqueios,
+    #[serde(default)]
+    atividade_sem_data_em: Option<u64>,
 }
 
 #[derive(Default)]
@@ -286,6 +291,7 @@ impl RastreadorSteam {
             if let Some(dados) = self.ler_confirmados(conta.identificador)? {
                 self.estado.definicoes = dados.definicoes;
                 self.estado.desbloqueios = Some(dados.desbloqueios);
+                self.estado.atividade_sem_data_em = dados.atividade_sem_data_em;
             }
         }
         let identificador = conta.identificador;
@@ -334,13 +340,25 @@ impl RastreadorSteam {
                 if self.estado.definicoes != definicoes
                     || self.estado.desbloqueios.as_ref() != Some(&desbloqueios)
                 {
+                    let atividade_sem_data_em = if self.estado.desbloqueios.as_ref().is_some_and(|anteriores|
+                        desbloqueios.iter().any(|(id, data)| data.is_none() && !anteriores.contains_key(id)))
+                    {
+                        SystemTime::now().duration_since(UNIX_EPOCH).ok()
+                            .and_then(|tempo| u64::try_from(tempo.as_millis()).ok())
+                    } else if desbloqueios.values().any(Option::is_none) {
+                        self.estado.atividade_sem_data_em
+                    } else {
+                        None
+                    };
                     let dados = DadosConfirmados {
                         definicoes,
                         desbloqueios,
+                        atividade_sem_data_em,
                     };
                     self.salvar_confirmados(conta, &dados)?;
                     self.estado.definicoes = dados.definicoes;
                     self.estado.desbloqueios = Some(dados.desbloqueios);
+                    self.estado.atividade_sem_data_em = dados.atividade_sem_data_em;
                 }
                 self.estado.situacao = Acompanhando;
             }
@@ -491,6 +509,7 @@ mod testes {
         silent_hill.iniciar().unwrap();
         cuphead.iniciar().unwrap();
         let confirmado = DadosConfirmados {
+            atividade_sem_data_em: None,
             definicoes: vec![],
             desbloqueios: [("EXEMPLO".into(), Some(1))].into(),
         };

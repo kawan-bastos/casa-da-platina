@@ -7,6 +7,7 @@ export type ProgressoDoJogo = {
   modo_spoilers: ModoSpoilers;
   conquistas_concluidas: string[];
   itens_concluidos: string[];
+  atividade_em?: number | null;
 };
 
 export type AlteracaoProgresso =

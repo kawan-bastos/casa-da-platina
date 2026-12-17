@@ -14,9 +14,10 @@ import { usarPublicacaoDoGuia } from './guia-online';
 import { Icone } from './inicio';
 import { MapaDaFichaOficial } from './mapa-da-ficha-oficial';
 import { usarMapaOficial } from './mapa-online';
-import { chaveDaEdicaoDoGuiaOficial, edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial,
-  lerEdicaoDoGuiaOficial, listasDaEdicaoOficial } from './progresso-do-guia-oficial';
-import { AcaoDaPlatina } from './rastreamento-steam';
+import { appSteamDoGuiaOficial, chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial,
+  edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, idSteamDoAShortHike, lerEdicaoDoGuiaOficial,
+  listasDaEdicaoOficial } from './progresso-do-guia-oficial';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { GaleriaDoJogo } from './visao-geral-do-piloto';
 import './guia-do-piloto.css';
@@ -53,8 +54,11 @@ function FichaComPacote({ entrada, ...propriedades }: PropriedadesDaFicha & { en
 type PropriedadesDaEdicao = PropriedadesDaFicha & { entrada: EntradaDeGuiaOnline; dados: DadosDaFichaOficial };
 
 function FichaComEdicao(propriedades: PropriedadesDaEdicao) {
-  const { id, dados } = propriedades;
-  const [escolha, definirEdicao] = useState(() => lerEdicaoDoGuiaOficial(id));
+  const { id, dados, destino } = propriedades;
+  const [escolha, definirEdicao] = useState(() => {
+    const edicao = destino?.secao === 'roteiro' ? destino.edicao : undefined;
+    return edicao && dados.edicoes.some(({ id }) => id === edicao) ? edicao : lerEdicaoDoGuiaOficial(id);
+  });
   const edicao = edicaoDoGuiaOficial(dados, escolha);
   const seletorEmFoco = useRef<string | null>(null);
   useLayoutEffect(() => {
@@ -86,16 +90,20 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
     : destino.secao === 'mapa' && entradaDoMapa ? 'mapa' : 'guia';
   const guiaOuMapa = aba === 'guia' || aba === 'mapa';
   const { dados: mapa, erro: erroDoMapa, recarregar: recarregarMapa } = usarMapaOficial(id, guiaOuMapa ? entradaDoMapa : undefined);
-  const conquistas = dados.conquistas.filter((meta) => !meta.edicoes || meta.edicoes.includes(edicao.id));
+  const conquistas = conquistasDaEdicaoOficial(dados, edicao.id);
   const listas = listasDaEdicaoOficial(dados, edicao.id);
   const progresso = useProgressoDoJogo(identificadorDoProgressoDoGuiaOficial(id, edicao.id), true);
-  const marcadas = new Set(progresso.estado.estado === 'pronto' ? progresso.estado.progresso.conquistas_concluidas : []);
+  const appSteam = appSteamDoGuiaOficial(id, edicao.id);
+  const { estado: rastreamento } = useRastreamentoSteam(idSteamDoAShortHike);
+  const sincronizadas = appSteam ? conquistasSteamDaFichaOficial(conquistas, rastreamento?.desbloqueios) : undefined;
+  const marcadas = sincronizadas ?? new Set(progresso.estado.estado === 'pronto' ? progresso.estado.progresso.conquistas_concluidas : []);
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
     id_capa: null, id_arte: null, id_aplicativo_steam: null };
   const arte = entrada.ficha?.arte ?? dados.arte;
   const capa = entrada.ficha?.imagem ?? dados.capa;
   const plataformas = entrada.plataformas.join(' · ');
-  const acao = <AcaoDaPlatina fichaOficial={id} plataforma={edicao.id} />;
+  const acao = appSteam ? <AcaoDaPlatina idAplicativo={appSteam} plataforma="steam" />
+    : <AcaoDaPlatina fichaOficial={id} plataforma={edicao.id} />;
   return <div className={`ficha-piloto ${guiaOuMapa ? 'ficha-piloto-com-guia' : 'ficha-piloto-com-historico'}${aba === 'mapa' ? ' ficha-piloto-com-mapa' : ''}`}>
     {guiaOuMapa ? <TopoDaFichaDoGuia titulo={entrada.titulo} tituloRef={titulo} arte={arte}
       capa={capa} plataformas={plataformas}>{acao}</TopoDaFichaDoGuia>
@@ -103,6 +111,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
         imagens={{ capa, destaque: arte }} usarCapaComoFundo={false}>{acao}</DestaqueDoJogo>}
     <AbasDaFicha abas={paginas} selecionada={aba} />
     <div className={aba === 'mapa' ? 'conteudo-ficha conteudo-ficha-com-mapa-oficial' : 'conteudo-ficha'}>
+      {appSteam && aba !== 'mapa' && <SituacaoDaPlatinaSteam idAplicativo={appSteam} />}
       {aba !== 'guia' && dados.edicoes.length > 1 && <label className="campo edicao-do-guia-publicado">Plataforma e edição
         <select id="edicao-ficha-oficial" value={edicao.id} onChange={(evento) => escolher(evento.currentTarget.value)}>
           {dados.edicoes.map(({ id, rotulo }) => <option key={id} value={id}>{rotulo}</option>)}
@@ -127,7 +136,8 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       {aba === 'conquistas' && <ConquistasOficiais conquistas={conquistas} marcadas={marcadas}
         alvo={destino?.secao === 'conquistas' ? destino.conquista : undefined} />}
       {aba === 'guia' && <GuiaOficial id={id} dados={dados} edicao={edicao} escolher={escolher} progresso={progresso}
-        destino={destino} origem={origem} conquistas={conquistas} listas={listas} marcadas={marcadas} mapa={mapa} />}
+        destino={destino} origem={origem} conquistas={conquistas} listas={listas} marcadas={marcadas} sincronizadas={sincronizadas}
+        mostrarContagem={!appSteam || Boolean(rastreamento?.desbloqueios)} mapa={mapa} />}
       {aba === 'mapa' && (mapa
         ? <MapaDaFichaOficial id={id} edicao={edicao.id} mapa={mapa} dados={dados} listas={listas} conquistas={conquistas}
           origem={origem} marcador={destino?.secao === 'mapa' ? destino.marcador : undefined}

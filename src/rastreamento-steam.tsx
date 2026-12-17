@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useId, useMemo, useRef, useState,
 import { Confirmacao } from './confirmacao';
 import type { PlatinaSteamAtiva } from './dados-do-inicio';
 import { mensagemDeErro } from './mensagem-de-erro';
+import { idDoGuiaDeAShortHike, idSteamDoAShortHike } from './progresso-do-guia-oficial';
 import type { DefinicaoConquistaSteam } from './steam';
 import { idSteamDoSilentHill } from './guia-do-silent-hill';
 import { idDoPilotoSteam, type DesbloqueiosSteam } from './vinculos-com-a-steam';
@@ -20,6 +21,7 @@ type EstadoDoRastreamento = {
   opcoes_de_conta: ContaSteam[];
   definicoes: DefinicaoConquistaSteam[];
   desbloqueios: DesbloqueiosSteam | null;
+  atividade_sem_data_em: number | null;
 };
 type Leitura = { id_aplicativo: number; revisao: number; estado: EstadoDoRastreamento };
 
@@ -79,7 +81,9 @@ function usarControleDoRastreamento(idAplicativo: number) {
   const progresso = estado?.desbloqueios && estado.definicoes.length > 0
     ? { marcados: Object.keys(estado.desbloqueios).length, total: estado.definicoes.length }
     : undefined;
-  return { estado, ativo, progresso, ocupado, erro, executar };
+  const atividadeEm = Object.values(estado?.desbloqueios ?? {}).reduce<number>(
+    (ultima, data) => Math.max(ultima, (data ?? 0) * 1000), estado?.atividade_sem_data_em ?? 0);
+  return { estado, ativo, progresso, atividadeEm, ocupado, erro, executar };
 }
 
 const ContextoDoRastreamento = createContext<Readonly<Record<number, ReturnType<typeof usarControleDoRastreamento>>> | null>(null);
@@ -101,21 +105,32 @@ function ProvedorDosGuiasOficiais({ children }: { children: ReactNode }) {
 
 const chaveDaJornadaOficial = (guia: string, edicao: string) => `${guia.length}-${guia}-${edicao}`;
 
-export function usePlatinasDosGuiasOficiais() {
+export function useEdicoesAtivasDosGuiasOficiais() {
   const estado = useContext(ContextoDosGuiasOficiais)?.estado;
   const itens = estado?.estado === 'pronto' ? estado.progresso.itens_concluidos : undefined;
   return useMemo(() => {
-    const guias = new Set<string>();
+    const guias = new Map<string, string[]>();
     for (const item of itens ?? []) {
       const separador = item.indexOf('-');
       const tamanho = Number(item.slice(0, separador));
       const fim = separador + 1 + tamanho;
       if (separador > 0 && Number.isInteger(tamanho) && tamanho > 0 && item[fim] === '-') {
-        guias.add(item.slice(separador + 1, fim));
+        const id = item.slice(separador + 1, fim);
+        guias.set(id, [...(guias.get(id) ?? []), item.slice(fim + 1)]);
       }
     }
     return guias;
   }, [itens]);
+}
+
+export function usePlatinasDosGuiasOficiais() {
+  const edicoes = useEdicoesAtivasDosGuiasOficiais();
+  const { ativo, progresso } = useRastreamentoSteam(idSteamDoAShortHike);
+  return useMemo(() => {
+    const guias = new Set(edicoes.keys());
+    if (ativo && (!progresso || progresso.marcados < progresso.total)) guias.add(idDoGuiaDeAShortHike);
+    return guias;
+  }, [edicoes, ativo, progresso]);
 }
 
 function ProvedorDasPlatinasLocais({ children }: { children: ReactNode }) {
@@ -197,7 +212,9 @@ export function ProvedorDoRastreamentoSteam({ children }: { children: ReactNode 
   const witcher = usarControleDoRastreamento(idDoPilotoSteam);
   const silentHill = usarControleDoRastreamento(idSteamDoSilentHill);
   const cuphead = usarControleDoRastreamento(idSteamDoCuphead);
-  return <ContextoDoRastreamento.Provider value={{ [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill, [idSteamDoCuphead]: cuphead }}>
+  const shortHike = usarControleDoRastreamento(idSteamDoAShortHike);
+  return <ContextoDoRastreamento.Provider value={{ [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill,
+    [idSteamDoCuphead]: cuphead, [idSteamDoAShortHike]: shortHike }}>
     <ProvedorDasPlatinasLocais><ProvedorDosGuiasOficiais>{children}</ProvedorDosGuiasOficiais></ProvedorDasPlatinasLocais>
   </ContextoDoRastreamento.Provider>;
 }
@@ -208,21 +225,26 @@ export function useRastreamentoSteam(idAplicativo = idDoPilotoSteam) {
   return controle;
 }
 
+export function useEdicoesAtivasDosGuiasIncluidos() {
+  return useContext(ContextoDasPlatinasLocais)?.plataformas;
+}
+
 export function usePlatinasSteam() {
   const witcher = useRastreamentoSteam(idDoPilotoSteam);
   const silentHill = useRastreamentoSteam(idSteamDoSilentHill);
   const cuphead = useRastreamentoSteam(idSteamDoCuphead);
   const locais = useContext(ContextoDasPlatinasLocais);
   return useMemo(() => new Map<number, PlatinaSteamAtiva>([
-    [idSteamDoCuphead, { ativa: cuphead.ativo, progresso: cuphead.progresso }],
-    [idDoPilotoSteam, { ativa: witcher.ativo, progresso: witcher.progresso }],
-    [idSteamDoSilentHill, { ativa: silentHill.ativo, progresso: silentHill.progresso }],
+    [idSteamDoCuphead, { ativa: cuphead.ativo, progresso: cuphead.progresso, atividadeEm: cuphead.atividadeEm }],
+    [idDoPilotoSteam, { ativa: witcher.ativo, progresso: witcher.progresso, atividadeEm: witcher.atividadeEm }],
+    [idSteamDoSilentHill, { ativa: silentHill.ativo, progresso: silentHill.progresso, atividadeEm: silentHill.atividadeEm }],
   ].map(([id, estado]) => {
     const jogo = id as number;
     const steam = estado as PlatinaSteamAtiva;
     const localAtiva = Boolean(locais?.plataformas[jogo]?.length);
     return [jogo, { ...steam, progresso: steam.ativa ? steam.progresso : undefined, ativa: steam.ativa || localAtiva, localAtiva }];
-  })), [locais?.plataformas, witcher.ativo, witcher.progresso, silentHill.ativo, silentHill.progresso, cuphead.ativo, cuphead.progresso]);
+  })), [locais?.plataformas, witcher.ativo, witcher.progresso, witcher.atividadeEm, silentHill.ativo, silentHill.progresso,
+    silentHill.atividadeEm, cuphead.ativo, cuphead.progresso, cuphead.atividadeEm]);
 }
 
 type JogoRastreado = { idAplicativo?: number };

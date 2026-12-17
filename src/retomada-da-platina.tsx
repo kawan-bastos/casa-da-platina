@@ -1,30 +1,22 @@
-import { capaDoCuphead, guiaPublicadoDoCuphead } from './guia-do-cuphead';
 import { useId, useState } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
-import type { resumirJornadas } from './dados-do-inicio';
-import { caminhoDaFicha, caminhoDosGuias, type OrigemDaFicha } from './destinos-do-inicio';
-import { capaDoSilentHill, guiaPublicadoDoSilentHill } from './guia-do-silent-hill';
-import { guiaPublicado } from './guia-publicado';
-import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
+import { caminhoDosGuias, type OrigemDaFicha } from './destinos-do-inicio';
 import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
 import { useImagemDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
-import type { Pacote } from './pacotes';
+import type { Retomada } from './usar-retomadas-dos-guias';
 import './retomada-da-platina.css';
 
-type Jornada = ReturnType<typeof resumirJornadas>['emAndamento'][number];
-
-function capaDaPlatina(pacote: Pacote, jogos: readonly JogoOnline[]) {
-  const titulo = normalizarTextoDeBusca(pacote.jogo.titulo).replace(/[^a-z0-9]+/g, ' ').trim();
+function capaDaPlatina(nome: string, jogos: readonly JogoOnline[]) {
+  const titulo = normalizarTextoDeBusca(nome).replace(/[^a-z0-9]+/g, ' ').trim();
   return jogos.find((jogo) => normalizarTextoDeBusca(jogo.titulo).replace(/[^a-z0-9]+/g, ' ').trim() === titulo)?.id_capa;
 }
 
-function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Jornada; capa?: string | null; origem?: OrigemDaFicha }) {
-  const { pacote, etapa, objetivos } = jornada;
-  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: capa,
-    incluida: pacote === guiaPublicado ? imagensIncluidasDoWitcher.capa : pacote === guiaPublicadoDoSilentHill ? capaDoSilentHill : pacote === guiaPublicadoDoCuphead ? capaDoCuphead : undefined });
-  const local = classeDaCapa(pacote.jogo.identificador);
-  const rotulo = pacote === guiaPublicado ? 'Progresso do roteiro Steam' : 'Progresso do guia';
+function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Retomada; capa?: string | null; origem?: OrigemDaFicha }) {
+  const { id, titulo, etapa, progresso, unidade, caminho, destino } = jornada;
+  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: capa, incluida: jornada.capa });
+  const local = classeDaCapa(id);
+  const rotulo = `Progresso de ${unidade}`;
   return (
     <div className={`cartao-da-retomada ${local}`}>
       {(url || local) && <span className="capa-da-retomada" aria-hidden="true">
@@ -34,31 +26,33 @@ function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Jornada; capa?
         {url && <img src={url} alt="" />}
       </div>}
       <div className="texto-da-retomada">
-        <h3 aria-live="polite">{pacote.jogo.titulo}</h3>
+        <h3 aria-live="polite">{titulo}</h3>
         {etapa && <p>{etapa.titulo}</p>}
-        {objetivos.total > 0 && <div className="progresso-da-retomada">
+        {Boolean(progresso?.total) && progresso && <div className="progresso-da-retomada">
           <small>{rotulo}</small>
-          <BarraDoInicio progresso={objetivos} rotulo={`${rotulo} de ${pacote.jogo.titulo}`} />
+          <BarraDoInicio progresso={progresso} rotulo={`${rotulo} de ${titulo}`} />
         </div>}
       </div>
-      <LinkDeRetomada href={caminhoDaFicha(pacote.jogo, { secao: 'roteiro' }, origem)} />
+      <LinkDeRetomada href={caminho(destino, origem)} />
     </div>
   );
 }
 
 export function PainelDeRetomada({ jornadas, jogos, selecionada, aoSelecionar, origem }: {
-  jornadas: readonly Jornada[]; jogos: readonly JogoOnline[]; selecionada?: string;
+  jornadas: readonly Retomada[]; jogos: readonly JogoOnline[]; selecionada?: string;
   aoSelecionar?: (identificador: string) => void; origem?: OrigemDaFicha;
 }) {
   const id = useId();
-  const [escolha, definirEscolha] = useState<string>();
-  const indice = Math.max(0, jornadas.findIndex(({ pacote }) => pacote.jogo.identificador === (selecionada ?? escolha)));
+  const [escolha, definirEscolha] = useState<{ id: string; principal: Retomada }>();
+  const manual = escolha?.principal.id === jornadas[0]?.id && escolha?.principal.atividadeEm === jornadas[0]?.atividadeEm
+    ? escolha?.id : undefined;
+  const indice = Math.max(0, jornadas.findIndex(({ id }) => id === (selecionada ?? manual)));
   const jornada = jornadas[indice];
 
   function alternar(passo: number) {
-    const proxima = jornadas[(indice + passo + jornadas.length) % jornadas.length].pacote.jogo.identificador;
+    const proxima = jornadas[(indice + passo + jornadas.length) % jornadas.length].id;
     if (aoSelecionar) aoSelecionar(proxima);
-    else definirEscolha(proxima);
+    else definirEscolha({ id: proxima, principal: jornadas[0] });
   }
 
   return (
@@ -70,9 +64,9 @@ export function PainelDeRetomada({ jornadas, jogos, selecionada, aoSelecionar, o
           <button type="button" aria-label="Próxima platina" onClick={() => alternar(1)}><Icone nome="chevron" /></button>
         </div>}
       </header>
-      {jornada ? <ConteudoDaRetomada jornada={jornada} capa={capaDaPlatina(jornada.pacote, jogos)} origem={origem} /> : (
+      {jornada ? <ConteudoDaRetomada jornada={jornada} capa={capaDaPlatina(jornada.titulo, jogos)} origem={origem} /> : (
         <div className="retomada-sem-jogo">
-          <p>Salve seu avanço em um guia para retomar a platina aqui.</p>
+          <p>Inicie uma platina ou salve seu avanço em um guia para retomá-lo aqui.</p>
           <a className="ligacao-inicio" href={caminhoDosGuias}>Explorar guias <Icone nome="avancar" /></a>
         </div>
       )}

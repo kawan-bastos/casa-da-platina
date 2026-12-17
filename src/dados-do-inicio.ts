@@ -14,7 +14,7 @@ export type ObjetivoPendente = {
 };
 
 export type ProgressoMedido = { marcados: number; total: number };
-export type PlatinaSteamAtiva = { ativa: boolean; localAtiva?: boolean; progresso?: ProgressoMedido };
+export type PlatinaSteamAtiva = { ativa: boolean; localAtiva?: boolean; progresso?: ProgressoMedido; atividadeEm?: number };
 
 const pacotesDeDemonstracao = new Set([
   'casa-da-platina-arquipelago-do-ambar',
@@ -44,11 +44,10 @@ export function resumirProgressoDoGuia(guia: Guia, progresso: ProgressoDoJogo) {
   const itensMarcados = itens.filter(({ identificador }) => itensSalvos.has(identificador)).length;
   const etapa = guia.etapas.find(({ identificador }) => identificador === progresso.etapa_atual);
   const iniciado = Boolean(etapa) || conquistasMarcadas > 0 || itensMarcados > 0;
-  const temObjetivo = guia.conquistas.length > 0 || itens.length > 0;
-  const terminou = temObjetivo && conquistasPendentes.length === 0 && itensMarcados === itens.length;
+  const terminou = guia.conquistas.length > 0 && conquistasPendentes.length === 0;
   const situacao: 'concluido' | 'em-andamento' | 'nao-iniciado' = terminou ? 'concluido' : iniciado ? 'em-andamento' : 'nao-iniciado';
-  const objetivos = { marcados: conquistasMarcadas + itensMarcados, total: guia.conquistas.length + itens.length };
-  return { etapa, situacao, conquistasPendentes, conquistasMarcadas, itensSalvos, objetivos };
+  const objetivos = { marcados: conquistasMarcadas, total: guia.conquistas.length };
+  return { etapa, situacao, conquistasPendentes, conquistasMarcadas, itensSalvos, objetivos, atividadeEm: progresso.atividade_em ?? 0 };
 }
 
 export function resumirGuiasPorJogo<ComGuia extends Pacote>(guias: readonly ComGuia[], progressos: readonly ProgressoDoJogo[],
@@ -64,15 +63,17 @@ export function resumirGuiasPorJogo<ComGuia extends Pacote>(guias: readonly ComG
     if (steam?.ativa) {
       situacao = steam.progresso && steam.progresso.total > 0 && steam.progresso.marcados === steam.progresso.total
         && !steam.localAtiva ? 'concluido' : 'em-andamento';
-    } else if (steam && situacao === 'em-andamento') {
+    } else if (steam) {
       situacao = 'nao-iniciado';
     }
-    const jornada = { ...resumo, pacote, situacao, objetivos: steam?.progresso ?? resumo.objetivos, steam };
+    const objetivos = steam ? steam.progresso ?? { marcados: 0, total: 0 } : resumo.objetivos;
+    const atividadeEm = Math.max(resumo.atividadeEm, steam?.atividadeEm ?? 0);
+    const jornada = { ...resumo, pacote, situacao, objetivos, atividadeEm, steam };
     const anterior = porJogo.get(chave);
     const prioridade = { 'nao-iniciado': 0, 'em-andamento': 1, concluido: 2 };
     if (!anterior || prioridade[situacao] > prioridade[anterior.situacao]) porJogo.set(chave, jornada);
   }
-  return [...porJogo.values()];
+  return [...porJogo.values()].sort((a, b) => b.atividadeEm - a.atividadeEm);
 }
 
 export function resumirJornadas(guias: Pacote[], progressos: ProgressoDoJogo[], platinasSteam = new Map<number, PlatinaSteamAtiva>()) {

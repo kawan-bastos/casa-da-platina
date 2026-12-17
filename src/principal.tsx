@@ -342,7 +342,7 @@ function Aplicativo() {
     titulo = 'Início';
     conteudoPrincipal = <Inicio catalogo={catalogo} selecao={selecao} aoRecarregar={recarregarCatalogo} />;
   } else if (paginaGuias) {
-    conteudoPrincipal = <GuiasDePlatina opcoes={opcoesDosGuias} aoMudar={alterarOpcoesDosGuias}
+    conteudoPrincipal = <GuiasDePlatina catalogo={catalogo} opcoes={opcoesDosGuias} aoMudar={alterarOpcoesDosGuias}
       selecao={selecao}
       titulo={tituloPagina} />;
   } else if (paginaMapas) {

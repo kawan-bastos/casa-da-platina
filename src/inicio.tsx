@@ -1,30 +1,23 @@
 import { arteDoCuphead, capaDoCuphead, guiaPublicadoDoCuphead, idSteamDoCuphead } from './guia-do-cuphead';
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { BordaDoResumo } from './borda-do-resumo';
-import { jogosLocaisReais, percentualDoProgresso, resumirJornadas, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
+import { percentualDoProgresso, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { buscarNoCatalogoIncluido } from './catalogo-incluido';
 import { usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaComunidade, caminhoDaFicha, caminhoDaFichaOficial, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoInicio,
   caminhoDoMeuProgresso, caminhoDosGuias, caminhoDoSobreMais,
   destinoParaAbrirGuia, textoDeVoltaDoJogo } from './destinos-do-inicio';
-import { lerFichaOficial } from './formato-do-guia-oficial';
 import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
-import { usarPublicacaoDoGuia } from './guia-online';
 import { guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { CapaDoJogoOnline, dadosDoPiloto, type DadosDoJogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
-import type { Pacote } from './pacotes';
 import { PerfilDoJogador } from './perfil-do-jogador';
-import { edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, lerEdicaoDoGuiaOficial,
-  listasDaEdicaoOficial } from './progresso-do-guia-oficial';
 import marcaCasaDaPlatina from './recursos/marca-casa-da-platina.png';
 import trofeuPlatina from './recursos/trofeu-platina.png';
-import { usePlatinasDosGuiasOficiais, usePlatinasSteam } from './rastreamento-steam';
 import { PainelDeRetomada } from './retomada-da-platina';
-import { useProgressoDosGuias } from './usar-progresso-dos-guias';
-import { useProgressoDoJogo } from './usar-progresso-do-jogo';
+import { useRetomadasDosGuias } from './usar-retomadas-dos-guias';
 import './inicio.css';
 
 const desenhos = {
@@ -92,10 +85,6 @@ const abasDoAplicativo = [
   { caminho: caminhoDoSobreMais, icone: 'informacao', titulo: 'Saiba Mais' },
 ] as const;
 
-const pacotesVazios: Pacote[] = [];
-const ordemDeTitulos = new Intl.Collator('pt-BR', { sensitivity: 'base' });
-const resumoVazio = resumirJornadas([], []);
-
 export function classeDaCapa(identificador: string) {
   switch (identificador) {
     case 'arquipelago-do-ambar': return 'arte-arquipelago';
@@ -140,28 +129,6 @@ export function BarraDoInicio({ progresso, rotulo }: { progresso: ProgressoMedid
       <strong aria-hidden="true">{percentual}%</strong>
     </span>
   );
-}
-
-function BarraDoChecklistOficial({ identificador, itens, rotulo }: {
-  identificador: string; itens: readonly { id: string }[]; rotulo: string;
-}) {
-  const { estado } = useProgressoDoJogo(identificador, true);
-  if (estado.estado !== 'pronto') return null;
-  const salvos = new Set(estado.progresso.itens_concluidos);
-  const marcados = itens.filter(({ id }) => salvos.has(id)).length;
-  return <BarraDoInicio progresso={{ marcados, total: itens.length }} rotulo={rotulo} />;
-}
-
-function BarraDoGuiaOficialNoInicio({ entrada }: { entrada: EntradaDeGuiaOnline }) {
-  const { id, titulo } = entrada;
-  const { dados } = usarPublicacaoDoGuia(id, 2, entrada, lerFichaOficial);
-  if (!dados) return null;
-  const edicao = edicaoDoGuiaOficial(dados, lerEdicaoDoGuiaOficial(id));
-  const itens = listasDaEdicaoOficial(dados, edicao.id).flatMap((lista) => lista.itens);
-  if (!itens.length) return null;
-  const identificador = identificadorDoProgressoDoGuiaOficial(id, edicao.id);
-  return <BarraDoChecklistOficial key={identificador} identificador={identificador} itens={itens}
-    rotulo={`Progresso do checklist de ${titulo}, ${edicao.rotulo}`} />;
 }
 
 type HistoricoDaJanela = EventTarget & {
@@ -232,16 +199,10 @@ const destaquesIncluidos: DestaqueEditorial[] = [
 }));
 
 export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
-  const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : pacotesVazios;
-  const ordenados = useMemo(() => jogosLocaisReais(pacotes).sort((primeiro, segundo) => ordemDeTitulos.compare(primeiro.jogo.titulo, segundo.jogo.titulo)), [pacotes]);
-  const guiasLocais = useMemo(() => ordenados.filter(({ guia }) => guia), [ordenados]);
-  const guias = useMemo(() => [guiaPublicado, guiaPublicadoDoSilentHill, guiaPublicadoDoCuphead, ...guiasLocais], [guiasLocais]);
-  const { estado: jornadas, recarregar: recarregarProgresso } = useProgressoDosGuias(guias);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
-
-  const platinasSteam = usePlatinasSteam();
-  const platinasOficiais = usePlatinasDosGuiasOficiais();
   const catalogoOficial = usarCatalogoDeGuiasOnline();
+  const { estado: jornadas, recarregar: recarregarProgresso, porJogo, retomadas, emAndamento, concluidas } =
+    useRetomadasDosGuias(catalogo, catalogoOficial);
   const destaquesDoInicio = useMemo<DestaqueEditorial[]>(() => [...destaquesIncluidos, ...catalogoOficial.flatMap((entradaOficial) => {
     const { id, titulo, plataformas, ficha } = entradaOficial;
     if (!ficha?.destaque) return [];
@@ -254,8 +215,6 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   })], [catalogoOficial]);
   const [indiceDoDestaque, escolherDestaque] = useState(0);
   const destaque = destaquesDoInicio[indiceDoDestaque % destaquesDoInicio.length];
-  const resumo = useMemo(() => guias.length && jornadas?.tipo === 'pronto'
-    ? resumirJornadas(guias, jornadas.progressos, platinasSteam) : resumoVazio, [guias, jornadas, platinasSteam]);
   const destaqueDoCatalogo = destaque.jogo.id_aplicativo_steam
     ? selecao.primeiraPagina.find(({ id_aplicativo_steam }) => id_aplicativo_steam === destaque.jogo.id_aplicativo_steam) : undefined;
   const progressoDisponivel = jornadas?.tipo === 'pronto';
@@ -265,8 +224,8 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
     escolherDestaque((atual) => (atual + passo + destaquesDoInicio.length) % destaquesDoInicio.length);
   }, [destaquesDoInicio.length]);
 
-  function cartaoDeGuia({ id, jogo, imagens, plataformas, guia, entradaOficial }: DestaqueEditorial) {
-    const progresso = resumo.porJogo.get(id);
+  function cartaoDeGuia({ id, jogo, imagens, plataformas, guia }: DestaqueEditorial) {
+    const resumo = porJogo.get(id);
     const capa = jogo.id_aplicativo_steam
       ? selecao.primeiraPagina.find(({ id_aplicativo_steam }) => id_aplicativo_steam === jogo.id_aplicativo_steam)?.id_capa : undefined;
     return (
@@ -278,8 +237,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
           <span className="legenda-do-cartao-inicio">
             <strong>{jogo.titulo}</strong>
             <small>{plataformas.join(' · ')}</small>
-            {entradaOficial ? <BarraDoGuiaOficialNoInicio entrada={entradaOficial} />
-              : progresso && <BarraDoInicio progresso={progresso} rotulo={`Progresso do roteiro de ${jogo.titulo}`} />}
+            {resumo?.progresso && <BarraDoInicio progresso={resumo.progresso} rotulo={`Progresso de ${resumo.unidade} de ${jogo.titulo}`} />}
           </span>
         </a>
       </li>
@@ -327,14 +285,14 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
             <div className="resumo-inicio">
               <TrofeuDaCasa />
               <dl>
-                <div><dt>Platinas concluídas</dt><dd>{progressoDisponivel ? resumo.guiasConcluidos : '—'}</dd></div>
-                <div><dt>Platinas em progresso</dt><dd>{progressoDisponivel ? resumo.emAndamento.length + platinasOficiais.size : '—'}</dd></div>
+                <div><dt>Platinas concluídas</dt><dd>{progressoDisponivel ? concluidas : '—'}</dd></div>
+                <div><dt>Platinas em progresso</dt><dd>{progressoDisponivel ? emAndamento : '—'}</dd></div>
               </dl>
             </div>
           )}
         </section>
         {progressoCarregando ? <p role="status" className="mensagem-inicio">Lendo o progresso local…</p>
-          : progressoDisponivel && <PainelDeRetomada jornadas={resumo.emAndamento} jogos={selecao.primeiraPagina} />}
+          : progressoDisponivel && <PainelDeRetomada jornadas={retomadas} jogos={selecao.primeiraPagina} />}
         <div className="centro-inicio">
 
           <section className="secao-inicio" aria-labelledby="titulo-guias-destaque">

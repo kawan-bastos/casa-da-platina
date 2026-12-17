@@ -51,6 +51,15 @@ struct DadosDoBackup {
     marcacoes: Vec<MarcacaoSalva>,
     atualizacao_automatica_steam: bool,
     pacotes: Vec<ReferenciaDePacote>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    atividade_dos_guias: Vec<AtividadeSalva>,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct AtividadeSalva {
+    identificador_jogo: String,
+    atividade_em: i64,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -242,6 +251,13 @@ impl DadosDoBackup {
                 return Err("O backup contém marcações repetidas.".into());
             }
         }
+        let mut atividades = HashSet::new();
+        for atividade in &self.atividade_dos_guias {
+            validar_identificador("identificador do jogo", &atividade.identificador_jogo)?;
+            if atividade.atividade_em <= 0 || !atividades.insert(&atividade.identificador_jogo) {
+                return Err("O backup contém datas de atividade inválidas ou repetidas.".into());
+            }
+        }
         let mut pacotes = HashSet::new();
         let mut jogos = HashSet::new();
         for pacote in &self.pacotes {
@@ -317,16 +333,25 @@ fn ler_dados(
         "SELECT COALESCE((SELECT atualizacao_automatica FROM preferencias_steam WHERE chave = 1), 0)",
         [], |linha| linha.get(0),
     ).map_err(|_| ERRO_LEITURA)?;
+    let mut consulta = conexao.prepare(
+        "SELECT identificador_jogo, atividade_em FROM atividade_dos_guias ORDER BY identificador_jogo",
+    ).map_err(|_| ERRO_LEITURA)?;
+    let atividade_dos_guias = consulta.query_map([], |linha| Ok(AtividadeSalva {
+        identificador_jogo: linha.get(0)?,
+        atividade_em: linha.get(1)?,
+    })).map_err(|_| ERRO_LEITURA)?
+        .collect::<Result<Vec<_>, _>>().map_err(|_| ERRO_LEITURA)?;
     Ok(DadosDoBackup {
         roteiros,
         marcacoes,
         atualizacao_automatica_steam,
         pacotes,
+        atividade_dos_guias,
     })
 }
 
 fn substituir_dados(transacao: &Transaction<'_>, dados: &DadosDoBackup) -> rusqlite::Result<()> {
-    transacao.execute_batch("DELETE FROM marcacoes; DELETE FROM roteiros;")?;
+    transacao.execute_batch("DELETE FROM marcacoes; DELETE FROM roteiros; DELETE FROM atividade_dos_guias;")?;
     let mut inserir_roteiro = transacao.prepare(
         "INSERT INTO roteiros (identificador_jogo, etapa_atual, modo_spoilers) VALUES (?1, ?2, ?3)",
     )?;
@@ -346,6 +371,12 @@ fn substituir_dados(transacao: &Transaction<'_>, dados: &DadosDoBackup) -> rusql
             marcacao.tipo.codigo(),
             marcacao.identificador
         ])?;
+    }
+    let mut inserir_atividade = transacao.prepare(
+        "INSERT INTO atividade_dos_guias (identificador_jogo, atividade_em) VALUES (?1, ?2)",
+    )?;
+    for atividade in &dados.atividade_dos_guias {
+        inserir_atividade.execute(params![atividade.identificador_jogo, atividade.atividade_em])?;
     }
     transacao.execute(
         "INSERT INTO preferencias_steam (chave, atualizacao_automatica) VALUES (1, ?1)

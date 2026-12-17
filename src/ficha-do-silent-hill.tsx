@@ -150,6 +150,8 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
 }) {
   const origem = origemDaFicha(caminhoDeVolta);
   const [plataforma, definirPlataforma] = useState<PlataformaDoSilentHill>(() => {
+    const edicao = destino?.secao === 'roteiro' ? destino.edicao : undefined;
+    if (edicao === 'steam' || edicao === 'xbox' || edicao === 'playstation') return edicao;
     try { return plataformaDoSilentHillSalva(localStorage); } catch { return 'steam'; }
   });
   const [aviso, definirAviso] = useState(false);

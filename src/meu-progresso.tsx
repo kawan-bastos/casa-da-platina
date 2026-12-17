@@ -15,6 +15,7 @@ import { atualizarProgresso, type AlteracaoProgresso } from './progresso';
 import { SituacaoDaPlatinaSteam, usePlatinasDosGuiasOficiais, usePlatinasSteam } from './rastreamento-steam';
 import { PainelDeRetomada } from './retomada-da-platina';
 import { useProgressoDosGuias } from './usar-progresso-dos-guias';
+import { jogoDaRetomada } from './usar-retomadas-dos-guias';
 import './meu-progresso.css';
 
 type Propriedades = {
@@ -58,7 +59,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
   const etapa = destaque?.etapa ?? destaque?.pacote.guia.etapas[0];
   const itensDaEtapa = destaque?.pacote.guia.listas
     .filter(({ identificador }) => etapa?.listas.includes(identificador)).flatMap(({ itens }) => itens) ?? [];
-  const conquistaDosGuias = resumos.reduce((total, resumo) => total + resumo.conquistasMarcadas, 0);
+  const conquistaDosGuias = resumos.reduce((total, resumo) => total + resumo.objetivos.marcados, 0);
   const totalEmAndamento = emAndamento.length + platinasOficiais.size;
   const oficiaisVisiveis = filtro === 'em-andamento'
     ? catalogoOficial.filter(({ id, ficha }) => ficha?.formato === 1 && platinasOficiais.has(id)) : [];
@@ -104,7 +105,10 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                 </button>
               </div>
             ) : (
-              <PainelDeRetomada jornadas={emAndamento} jogos={jogos} origem="progresso" selecionada={platinaSelecionada}
+              <PainelDeRetomada jornadas={emAndamento.map(({ pacote, etapa, objetivos, atividadeEm, situacao }) => ({
+                ...jogoDaRetomada(pacote), etapa, progresso: objetivos, atividadeEm, situacao, unidade: 'conquistas',
+                destino: { secao: 'roteiro' },
+              }))} jogos={jogos} origem="progresso" selecionada={platinaSelecionada}
                 aoSelecionar={(identificador) => { definirGuiaEmEdicao(undefined); definirPlatinaSelecionada(identificador); definirErroAoSalvar(null); }} />
             )}
         </div>

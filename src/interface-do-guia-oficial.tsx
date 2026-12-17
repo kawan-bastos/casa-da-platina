@@ -32,10 +32,12 @@ function FotoDoPasso({ imagem, descricao }: { imagem: string; descricao: string 
   </figure>;
 }
 
-export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, origem, conquistas, listas, marcadas, mapa }: {
+export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, origem, conquistas, listas, marcadas, sincronizadas,
+  mostrarContagem, mapa }: {
   id: string; dados: DadosDaFichaOficial; edicao: EdicaoDaFicha; escolher: (id: string) => void;
   progresso: ControleDoProgresso; destino?: DestinoDoJogo; origem?: OrigemDaFicha;
   conquistas: ConquistaDaFicha[]; listas: DadosDaFichaOficial['listas']; marcadas: ReadonlySet<string>;
+  sincronizadas?: ReadonlySet<string>; mostrarContagem: boolean;
   mapa?: MapaPublicado;
 }) {
   const { capitulos } = dados;
@@ -100,7 +102,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   return <EstruturaDoGuia idTitulo="titulo-guia-oficial"
     plataformas={<SeletorDePlataformaDoGuia nome="edicao-guia-oficial" selecionada={edicao.id} aoEscolher={escolher}
       opcoes={dados.edicoes.map(({ id, rotulo, plataforma }) => ({ valor: id, rotulo, simbolo: plataforma }))} />}
-    progresso={avancado && objetivos.some(({ dlc }) => dlc === null) && <ProgressoDaPlatinaNoGuia
+    progresso={avancado && mostrarContagem && objetivos.some(({ dlc }) => dlc === null) && <ProgressoDaPlatinaNoGuia
       conquistas={objetivos} concluidas={marcadas} idDaPlatina={edicao.platina ?? ''} />}
     indice={<IndiceDoGuia idTitulo="indice-guia-oficial" entradas={secoes.map((item) => ({
       titulo: item.titulo, destino: caminho(item.parte, undefined, item.expansao), alvo: idDaSecao(item), ativa: item === secao,
@@ -169,7 +171,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
       </>}
       {(secao.parte === 'jogo-base' || secao.parte === 'expansoes') && <ObjetivosDoGuia key={idDaSecao(secao)}
         objetivos={objetivos.filter((meta) => secao.expansao ? porMeta.get(meta.identificador)?.expansao === secao.expansao : meta.dlc === null)}
-        rotulo={rotulo} concluidas={marcadas} sincronizadas={new Set()} alvo={alvo} icone={(meta) => icone(porMeta.get(meta.identificador)!)}
+        rotulo={rotulo} concluidas={marcadas} sincronizadas={sincronizadas ?? new Set()} alvo={alvo} icone={(meta) => icone(porMeta.get(meta.identificador)!)}
         controles={avancado && <SeletorDeSpoilers modo={avancado.modo_spoilers} gravando={progresso.gravando}
           aoAlterar={(modo) => void progresso.salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
         descricao={(meta) => !meta.spoiler || marcadas.has(meta.identificador) || alvo === `guia-conquista-${meta.identificador}`

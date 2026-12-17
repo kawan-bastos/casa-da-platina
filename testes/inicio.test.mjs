@@ -29,7 +29,7 @@ testar('conta uma platina por jogo e exclui pacotes de demonstração do painel'
     [{ ...progressoSalvo, itens_concluidos: ['diario-da-rota'] }, semMarcacoes],
     new Map([[292030, { ativa: false }], [2124490, { ativa: false }]]));
   assert.equal(inativas.emAndamento.length, 0);
-  assert.equal(inativas.porJogo.get('witcher-publicado').marcados, 1);
+  assert.equal(inativas.porJogo.get('witcher-publicado').marcados, 0);
   assert.equal(resumirJornadas([silentHill], [semMarcacoes],
     new Map([[2124490, { ativa: true }]])).emAndamento.length, 1);
 });
@@ -50,7 +50,7 @@ testar('ignora marcações e etapas de versões anteriores ausentes do guia atua
   assert.equal(resumo.guiasConcluidos, 0);
   assert.deepEqual(resumo.emAndamento, []);
   assert.deepEqual(resumo.pendentes, []);
-  assert.deepEqual(resumo.porJogo.get(arquipelago.jogo.identificador), { marcados: 0, total: 3 });
+  assert.deepEqual(resumo.porJogo.get(arquipelago.jogo.identificador), { marcados: 0, total: 1 });
 });
 
 testar('mantém conquistas e checklists independentes e reconhece o fim do guia', () => {
@@ -58,14 +58,14 @@ testar('mantém conquistas e checklists independentes e reconhece o fim do guia'
     ...semMarcacoes, etapa_atual: 'atravessar-o-canal', itens_concluidos: ['diario-da-rota'],
   }]);
   assert.equal(emCurso.guiasConcluidos, 0);
-  assert.equal(percentualDoProgresso(emCurso.emAndamento[0].objetivos), 33);
+  assert.equal(percentualDoProgresso(emCurso.emAndamento[0].objetivos), 0);
   assert.equal(emCurso.emAndamento[0].etapa.titulo, 'Atravessar o canal');
   assert.equal(emCurso.pendentes[0].conquista.titulo, 'Luz da Enseada');
   assert.equal(emCurso.pendentes[0].itensMarcados, 1);
 
   const concluido = resumirJornadas([arquipelago], [{
     ...semMarcacoes, etapa_atual: 'atravessar-o-canal',
-    itens_concluidos: ['diario-da-rota', 'boia-de-sinalizacao'], conquistas_concluidas: ['luz-da-enseada'],
+    itens_concluidos: [], conquistas_concluidas: ['luz-da-enseada'],
   }]);
   assert.equal(concluido.guiasConcluidos, 1);
   assert.deepEqual(concluido.emAndamento, []);

@@ -59,7 +59,7 @@ type FiltroDeAtalho = 'todos' | 'guia' | 'mapas' | 'checklists';
 export type DestinoDoJogo =
   | { secao: 'mapa'; marcador?: string }
   | { secao: 'checklists' }
-  | { secao: 'roteiro'; etapa?: string }
+  | { secao: 'roteiro'; etapa?: string; edicao?: string }
   | { secao: 'guia'; parte?: ParteDoGuia; alvo?: string; expansao?: string }
   | { secao: 'conquistas'; conquista?: string };
 
@@ -117,6 +117,7 @@ function caminhoComDestino(pagina: string, destino?: DestinoDoJogo, origem?: Ori
   if (destino?.secao === 'guia' && destino.alvo) consulta.set('alvo', destino.alvo);
   if (destino?.secao === 'guia' && destino.expansao) consulta.set('expansao', destino.expansao);
   if (destino?.secao === 'roteiro' && destino.etapa) consulta.set('etapa', destino.etapa);
+  if (destino?.secao === 'roteiro' && destino.edicao) consulta.set('edicao', destino.edicao);
   if (destino?.secao === 'conquistas' && destino.conquista) consulta.set('conquista', destino.conquista);
   if (destino?.secao === 'mapa' && destino.marcador) consulta.set('marcador', destino.marcador);
   if (origem) consulta.set('origem', origem);
@@ -138,7 +139,9 @@ export function destinoDoJogo(caminho: string): DestinoDoJogo | undefined {
   }
   if (secao === 'roteiro') {
     const etapa = (fichaOficial || pagina === caminhoDoSilentHill || pagina === caminhoDoCuphead) ? consulta.get('etapa') : null;
-    return { secao, etapa: etapa && /^[a-z0-9-]+$/.test(etapa) ? etapa : undefined };
+    const edicao = consulta.get('edicao');
+    return { secao, etapa: etapa && /^[a-z0-9-]+$/.test(etapa) ? etapa : undefined,
+      edicao: edicao && /^[a-z0-9-]+$/.test(edicao) ? edicao : undefined };
   }
   if (secao === 'mapa') {
     const marcador = consulta.get('marcador');

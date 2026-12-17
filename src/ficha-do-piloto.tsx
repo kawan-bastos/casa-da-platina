@@ -73,6 +73,9 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const dados = rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes
     : definicoes.estado?.tipo === 'pronto' ? definicoes.estado.dados : undefined;
   const [escolha, definirEscolha] = useState<{ plataforma: PlataformaDoGuia; edicao: EdicaoPlayStation }>(() => {
+    const edicao = destino?.secao === 'roteiro' ? destino.edicao : undefined;
+    if (edicao === 'ps4' || edicao === 'ps5') return { plataforma: 'playstation', edicao };
+    if (edicao === 'steam' || edicao === 'xbox') return { plataforma: edicao, edicao: 'ps5' };
     try {
       return lerEscolhaDoGuia(localStorage);
     } catch {

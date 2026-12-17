@@ -144,6 +144,8 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
 }) {
   const origem = origemDaFicha(caminhoDeVolta);
   const [plataforma, definirPlataforma] = useState<PlataformaDoCuphead>(() => {
+    const edicao = destino?.secao === 'roteiro' ? destino.edicao : undefined;
+    if (edicao === 'steam' || edicao === 'xbox' || edicao === 'playstation') return edicao;
     try { return plataformaDoCupheadSalva(localStorage); } catch { return 'steam'; }
   });
   const [aviso, definirAviso] = useState(false);

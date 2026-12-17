@@ -1,13 +1,13 @@
 import { arteDoCuphead, estimativasDoCuphead, fontesDoCuphead, guiaPublicadoDoCuphead, resumoDoCuphead } from './guia-do-cuphead';
 import { invoke, isTauri } from '@tauri-apps/api/core';
-import { useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from 'react';
+import { useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { encontrarEntradaDeGuiaOnline, usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { dificuldadesDosGuias, situacoesDosGuias, temposDosGuias,
   type OpcoesDosGuias } from './filtros-de-navegacao';
 import { valorDaDificuldade, valorDoTempo, type Estimativa } from './comparacoes-de-platina';
-import { resumirJornadas, resumirProgressoDoGuia } from './dados-do-inicio';
+import { percentualDoProgresso, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDaFichaOficial } from './destinos-do-inicio';
 import { estimativasDoGuiaPublicado, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { arteDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill, guiaPublicadoDoSilentHill,
@@ -17,12 +17,10 @@ import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
 import { temConquistasSteam, useImagemDoJogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Guia, Pacote } from './pacotes';
-import { usePlatinasDosGuiasOficiais } from './rastreamento-steam';
-import { useProgressoDosGuias } from './usar-progresso-dos-guias';
+import { useRetomadasDosGuias, type Retomada } from './usar-retomadas-dos-guias';
 import './guias.css';
 
-type Situacao = ReturnType<typeof resumirProgressoDoGuia>['situacao'];
-type Jornada = ReturnType<typeof resumirJornadas>['emAndamento'][number];
+type Situacao = Retomada['situacao'];
 type Faixa = (typeof dificuldadesDosGuias)[number];
 type Cartao = {
   pacote: Pacote & { guia: Guia };
@@ -62,7 +60,6 @@ const cartoes: Cartao[] = [
     descricao: 'Tempo para a platina no PS5 ou 100% do jogo base na Steam e no Xbox.',
   },
 ];
-const guiasPublicados = cartoes.map(({ pacote }) => pacote);
 
 function naFaixa(estimativa: Estimativa, faixa: Faixa | undefined) {
   if (!faixa) return true;
@@ -105,7 +102,7 @@ function CartaoDoGuia({ cartao, arte, situacao }: { cartao: CartaoVisivel; arte?
             <h3 id={`guia-${identificador}`}>{titulo}</h3>
             <p className="plataformas-do-guia">
               <span className="plataforma-do-cartao-guia">{plataformas.join(' · ')}</span>
-              {situacao === 'concluido' && <span>Roteiro Steam concluído</span>}
+              {situacao === 'concluido' && <span>Platina concluída</span>}
             </p>
           </header>
           <dl className="dados-do-guia">
@@ -128,51 +125,48 @@ function CartaoDoGuia({ cartao, arte, situacao }: { cartao: CartaoVisivel; arte?
   );
 }
 
-function FaixaDeRetomada({ jornada, arte, imagem }: { jornada: Jornada; arte?: string | null; imagem?: string }) {
-  const { pacote, etapa, objetivos } = jornada;
-  const checklist = pacote.guia?.conquistas.length === 0 ? 'itens' : 'objetivos';
-  const contagem = `${objetivos.marcados} de ${objetivos.total} ${checklist}`;
+function FaixaDeRetomada({ jornada }: { jornada: Retomada }) {
+  const { titulo, etapa, progresso, unidade, caminho, destino, arte } = jornada;
+  const percentual = progresso ? percentualDoProgresso(progresso) : null;
   return (
     <section className="faixa-de-retomada-guia" aria-labelledby="titulo-retomada-guias">
-      <ArteDoGuia arte={arte} imagem={imagem} />
+      <ArteDoGuia imagem={arte} />
       <div className="texto-da-faixa-guia">
         <h2 id="titulo-retomada-guias">Continue de onde parou</h2>
-        <p className="jogo-da-faixa-guia">{pacote.jogo.titulo}</p>
+        <p className="jogo-da-faixa-guia" aria-live="polite">{titulo}</p>
         {etapa && <p className="etapa-da-faixa-guia">{etapa.titulo}</p>}
       </div>
-      {objetivos.total > 0 && <div className="progresso-da-faixa-guia">
-        <progress value={objetivos.marcados} max={objetivos.total} aria-label={`Progresso de ${pacote.jogo.titulo}`}
-          aria-valuetext={contagem} />
-        <span>{contagem}</span>
+      {progresso && percentual !== null && <div className="progresso-da-faixa-guia">
+        <progress value={progresso.marcados} max={progresso.total} aria-label={`Progresso de ${unidade} de ${titulo}`}
+          aria-valuetext={`${percentual}%, ${progresso.marcados} de ${progresso.total}`} />
+        <span>{percentual}% · {progresso.marcados} de {progresso.total} {unidade}</span>
       </div>}
-      <LinkDeRetomada href={caminhoDaFicha(pacote.jogo, { secao: 'roteiro' }, 'guias')} />
+      <LinkDeRetomada href={caminho(destino, 'guias')} />
     </section>
   );
 }
 
 type Propriedades = {
+  catalogo: EstadoCatalogo;
   opcoes: OpcoesDosGuias;
   aoMudar: (opcoes: OpcoesDosGuias) => void;
   titulo: RefObject<HTMLHeadingElement | null>;
   selecao: ReturnType<typeof usePaginaDoCatalogo>;
 };
 
-export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedades) {
+export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo, selecao }: Propriedades) {
   const catalogoOnline = usarCatalogoDeGuiasOnline();
-  const jornadasOficiais = usePlatinasDosGuiasOficiais();
   const fichasOficiais = catalogoOnline.filter(({ id, ficha }) => ficha?.formato === 1 && !cartoes.some(({ resumo }) => resumo?.id === id));
   const plataformas = [...new Set([...plataformasParaBusca, ...fichasOficiais.flatMap((entrada) => entrada.plataformas)])]
     .map((nome) => [normalizarTextoDeBusca(nome), nome] as const).sort(([, a], [, b]) => classificador.compare(a, b));
   const arte = selecao.jogos.find(temConquistasSteam)?.id_arte;
   const arteSilentHill = selecao.jogos.find((jogo) => jogo.id_aplicativo_steam === idSteamDoSilentHill)?.id_arte;
-  const { estado: progresso, recarregar: recarregarProgresso } = useProgressoDosGuias(guiasPublicados);
+  const { estado: progresso, recarregar: recarregarProgresso, porJogo, retomadas } = useRetomadasDosGuias(catalogo, catalogoOnline);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const campoDaBusca = useRef<HTMLInputElement>(null);
-  const salvos = progresso?.tipo === 'pronto' ? progresso.progressos : undefined;
-  const jornada = useMemo(() => salvos && resumirJornadas(guiasPublicados, salvos).emAndamento[0], [salvos]);
-  const cartaoDaJornada = cartoes.find(({ pacote }) => pacote === jornada?.pacote);
+  const jornada = retomadas[0];
   const plataformaSelecionada = plataformas.some(([chave]) => chave === opcoes.plataforma) ? opcoes.plataforma : '';
-  const situacaoSelecionada = salvos ? opcoes.situacao : '';
+  const situacaoSelecionada = progresso?.tipo === 'pronto' ? opcoes.situacao : '';
   const termos = normalizarTextoDeBusca(opcoes.busca).split(/\s+/).filter(Boolean);
   const dificuldade = dificuldadesDosGuias.find(({ valor }) => valor === opcoes.dificuldade);
   const tempo = temposDosGuias.find(({ valor }) => valor === opcoes.tempo);
@@ -183,21 +177,20 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
       && naFaixa(estimativas.dificuldade, dificuldade) && naFaixa(estimativas.tempo, tempo)
       && termos.every((termo) => indiceDeBusca.includes(termo));
   }
-  const visiveis = cartoes.flatMap((incluido, indice) => {
+  const visiveis = cartoes.flatMap((incluido) => {
     const entrada = incluido.resumo && encontrarEntradaDeGuiaOnline(catalogoOnline, incluido.resumo);
     const cartao: Cartao = entrada
       ? { ...incluido, titulo: entrada.titulo, plataformas: entrada.plataformas, estimativas: entrada.estimativas,
         filtros: [...entrada.plataformas, ...incluido.filtros], semPerdiveis: entrada.semPerdiveis }
       : incluido;
     const { pacote, filtros, busca } = cartao;
-    const salvo = salvos?.[indice];
-    const situacao = salvo && resumirProgressoDoGuia(pacote.guia, salvo).situacao;
+    const situacao = porJogo.get(pacote.jogo.identificador)?.situacao;
     const exibir = (!situacaoSelecionada || situacao === situacaoSelecionada)
       && corresponde(cartao, cartao.titulo ?? pacote.jogo.titulo, filtros, busca);
     return exibir ? [{ cartao, situacao }] : [];
   });
   const oficiaisVisiveis = fichasOficiais.filter((entrada) =>
-    (!situacaoSelecionada || (situacaoSelecionada === 'em-andamento' && jornadasOficiais.has(entrada.id)))
+    (!situacaoSelecionada || (porJogo.get(entrada.id)?.situacao ?? 'nao-iniciado') === situacaoSelecionada)
     && corresponde(entrada, entrada.titulo, entrada.plataformas));
 
   function filtrar(alteracoes: Partial<OpcoesDosGuias>) {
@@ -213,8 +206,7 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
     <>
       <h1 className="titulo-dos-guias" ref={titulo} tabIndex={-1}><Icone nome="trofeu" />Guias de Platina</h1>
       {!conectado && <p className="aviso-offline-inicio" role="status">Você está offline. Os guias incluídos e os já baixados continuam disponíveis.</p>}
-      {jornada && <FaixaDeRetomada jornada={jornada} imagem={cartaoDaJornada?.imagem}
-        arte={jornada.pacote === guiaPublicado ? arte : jornada.pacote === guiaPublicadoDoSilentHill ? arteSilentHill : undefined} />}
+      {jornada && <FaixaDeRetomada jornada={jornada} />}
       {progresso?.tipo === 'erro' && (
         <p className="aviso aviso-erro" role="alert">{progresso.mensagem}{' '}
           <button type="button" className="ligacao-inicio" onClick={recarregarProgresso}>Tentar carregar progresso</button>
@@ -257,7 +249,7 @@ export function GuiasDePlatina({ opcoes, aoMudar, titulo, selecao }: Propriedade
               cartao={{ ...cartao, id: cartao.pacote.jogo.identificador, titulo: cartao.titulo ?? cartao.pacote.jogo.titulo,
                 href: caminhoDaFicha(cartao.pacote.jogo, undefined, 'guias') }}
               situacao={situacao} arte={cartao.pacote === guiaPublicado ? arte : cartao.pacote === guiaPublicadoDoSilentHill ? arteSilentHill : undefined} />)}
-            {oficiaisVisiveis.map((entrada) => <CartaoDoGuia key={`oficial-${entrada.id}`} cartao={{
+            {oficiaisVisiveis.map((entrada) => <CartaoDoGuia key={`oficial-${entrada.id}`} situacao={porJogo.get(entrada.id)?.situacao} cartao={{
               ...entrada, href: caminhoDaFichaOficial(entrada.id), imagem: entrada.ficha?.arte,
               descricao: entrada.ficha?.resumo ?? '',
             }} />)}

@@ -8,7 +8,7 @@ use crate::pacotes::validar_identificador;
 const ERRO_LEITURA: &str = "Não foi possível ler o progresso do jogo.";
 const ERRO_GRAVACAO: &str = "Não foi possível salvar o progresso do jogo.";
 const ERRO_PREPARACAO: &str = "Não foi possível preparar o banco de dados do progresso.";
-const VERSAO_ESQUEMA: i64 = 3;
+const VERSAO_ESQUEMA: i64 = 4;
 
 #[derive(Debug, Default, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -44,6 +44,7 @@ pub struct ProgressoDoJogo {
     pub modo_spoilers: ModoSpoilers,
     pub conquistas_concluidas: Vec<String>,
     pub itens_concluidos: Vec<String>,
+    pub atividade_em: Option<i64>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -120,12 +121,19 @@ impl ProgressoLocal {
         };
         let conquistas_concluidas = ler_marcacoes(transacao, identificador_jogo, "conquista")?;
         let itens_concluidos = ler_marcacoes(transacao, identificador_jogo, "item_de_lista")?;
+        let atividade_em = transacao
+            .prepare_cached("SELECT atividade_em FROM atividade_dos_guias WHERE identificador_jogo = ?1")
+            .map_err(|_| ERRO_LEITURA)?
+            .query_row([identificador_jogo], |linha| linha.get(0))
+            .optional()
+            .map_err(|_| ERRO_LEITURA)?;
 
         Ok(ProgressoDoJogo {
             etapa_atual,
             modo_spoilers,
             conquistas_concluidas,
             itens_concluidos,
+            atividade_em,
         })
     }
 
@@ -136,26 +144,31 @@ impl ProgressoLocal {
     ) -> Result<(), String> {
         validar_identificador("identificador do jogo", identificador_jogo)?;
 
-        match alteracao {
+        let registra_atividade = !matches!(&alteracao, AlteracaoProgresso::ModoSpoilers { .. });
+        let transacao = Transaction::new_unchecked(&self.conexao, TransactionBehavior::Immediate)
+            .map_err(|_| ERRO_GRAVACAO)?;
+        let alterou = match alteracao {
             AlteracaoProgresso::Conquista { identificador, concluida } => {
                 validar_identificador("identificador da conquista", &identificador)?;
-                self.definir_marcacao(identificador_jogo, "conquista", &identificador, concluida)
+                Self::definir_marcacao(&transacao, identificador_jogo, "conquista", &identificador, concluida)
             }
             AlteracaoProgresso::ItemDeLista { identificador, concluido } => {
                 validar_identificador("identificador do item de lista", &identificador)?;
-                self.definir_marcacao(identificador_jogo, "item_de_lista", &identificador, concluido)
+                Self::definir_marcacao(&transacao, identificador_jogo, "item_de_lista", &identificador, concluido)
             }
             AlteracaoProgresso::EtapaAtual { identificador } => {
                 if let Some(etapa) = &identificador {
                     validar_identificador("identificador da etapa", etapa)?;
                 }
-                self.conexao.execute(
-                    "INSERT INTO roteiros (identificador_jogo, etapa_atual) VALUES (?1, ?2)
-                     ON CONFLICT (identificador_jogo) DO UPDATE SET etapa_atual = excluded.etapa_atual",
+                transacao.execute(
+                    "INSERT INTO roteiros (identificador_jogo, etapa_atual)
+                     SELECT ?1, ?2 WHERE ?2 IS NOT NULL OR EXISTS (SELECT 1 FROM roteiros WHERE identificador_jogo = ?1)
+                     ON CONFLICT (identificador_jogo) DO UPDATE SET etapa_atual = excluded.etapa_atual
+                     WHERE roteiros.etapa_atual IS NOT excluded.etapa_atual",
                     params![identificador_jogo, identificador],
                 )
             }
-            AlteracaoProgresso::ModoSpoilers { modo } => self.conexao.execute(
+            AlteracaoProgresso::ModoSpoilers { modo } => transacao.execute(
                 "INSERT INTO roteiros (identificador_jogo, modo_spoilers) VALUES (?1, ?2)
                  ON CONFLICT (identificador_jogo) DO UPDATE SET modo_spoilers = excluded.modo_spoilers",
                 params![identificador_jogo, modo.codigo()],
@@ -163,11 +176,19 @@ impl ProgressoLocal {
         }
         .map_err(|_| ERRO_GRAVACAO)?;
 
-        Ok(())
+        if registra_atividade && alterou > 0 {
+            transacao.execute(
+                "INSERT INTO atividade_dos_guias (identificador_jogo, atividade_em)
+                 VALUES (?1, CAST(unixepoch('subsec') * 1000 AS INTEGER))
+                 ON CONFLICT (identificador_jogo) DO UPDATE SET atividade_em = excluded.atividade_em",
+                [identificador_jogo],
+            ).map_err(|_| ERRO_GRAVACAO)?;
+        }
+        transacao.commit().map_err(|_| ERRO_GRAVACAO.into())
     }
 
     fn definir_marcacao(
-        &self,
+        conexao: &Connection,
         identificador_jogo: &str,
         tipo: &str,
         identificador: &str,
@@ -179,8 +200,7 @@ impl ProgressoLocal {
         } else {
             "DELETE FROM marcacoes WHERE identificador_jogo = ?1 AND tipo = ?2 AND identificador = ?3"
         };
-        self.conexao
-            .execute(comando, params![identificador_jogo, tipo, identificador])
+        conexao.execute(comando, params![identificador_jogo, tipo, identificador])
     }
 }
 
@@ -262,6 +282,21 @@ fn migrar(conexao: &mut Connection) -> Result<(), String> {
                 PRAGMA user_version = 3;",
             )
             .map_err(|_| ERRO_PREPARACAO)?;
+    }
+    if versao < 4 {
+        transacao.execute_batch(
+            "CREATE TABLE atividade_dos_guias (
+                identificador_jogo TEXT PRIMARY KEY NOT NULL,
+                atividade_em INTEGER NOT NULL
+            );
+            INSERT OR IGNORE INTO jogos_rastreados_steam (id_aplicativo)
+                SELECT 1055540 FROM marcacoes
+                WHERE identificador_jogo = 'platinas-locais-fichas-oficiais'
+                AND tipo = 'item_de_lista' AND identificador = '12-a-short-hike-steam-pc';
+            DELETE FROM marcacoes WHERE identificador_jogo = 'platinas-locais-fichas-oficiais'
+                AND tipo = 'item_de_lista' AND identificador = '12-a-short-hike-steam-pc';
+            PRAGMA user_version = 4;",
+        ).map_err(|_| ERRO_PREPARACAO)?;
     }
     transacao.commit().map_err(|_| ERRO_PREPARACAO.into())
 }
