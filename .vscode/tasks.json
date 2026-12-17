@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar interface",
+      "type": "shell",
+      "command": "pnpm.cmd exec vite build --config .tmp/vite-debug.config.ts",
+      "problemMatcher": []
+    },
+    {
+      "label": "Gerar executável Debug",
+      "type": "shell",
+      "command": "node node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle --config .tmp/pomar-branco/tauri-ensaio.json -- --locked --offline",
+      "dependsOn": "Compilar interface",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
