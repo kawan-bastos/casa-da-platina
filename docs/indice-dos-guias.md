@@ -6,7 +6,7 @@ Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda p
 
 **Progresso e retomada (17 de dezembro de 2026).** Início e Guias de Platina usam a mesma seleção por atividade recente. A barra usa conquistas ou troféus e A Short Hike passa a ler os desbloqueios Steam da conta ativa. A conferência no aplicativo está pendente. [Regras, migração e verificações pendentes](progresso-da-platina-e-retomada.md)
 
-A candidata local `v0.12.0` foi compilada em 15 de dezembro de 2026 e inclui o estado atual dos três guias. A compilação TypeScript, o frontend e o instalador passaram; não foram executados testes nem aberta a janela. Isso não conclui a conferência visual ou a validação em gameplay. Os registros datados abaixo descrevem as verificações disponíveis em cada etapa. [Build da candidata](verificacoes-de-versao.md#candidata-v0120-beta-para-windows) · [Notas da beta](notas-beta-v0.12.0.md).
+A candidata local `v0.12.0`, compilada em 15 de dezembro de 2026, inclui a apresentação dos três guias daquela data. A compilação TypeScript, o frontend e o instalador passaram. A conferência visual e a validação em gameplay permaneciam pendentes. Os registros datados abaixo descrevem as verificações disponíveis em cada etapa. [Build da candidata](verificacoes-de-versao.md#candidata-v0120-beta-para-windows) · [Notas da beta](notas-beta-v0.12.0.md)
 
 | Jogo | Plataformas | Situação |
 | --- | --- | --- |
@@ -14,6 +14,20 @@ A candidata local `v0.12.0` foi compilada em 15 de dezembro de 2026 e inclui o e
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Readaptado à interface compartilhada em 15/12/2026; conferência no app e campanha completa pendentes. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Jogo base e DLC incluídos. Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Ainda incompleta. |
 | [A Short Hike](#a-short-hike) | Steam, Xbox e PlayStation | Guia 1.0.2 no catálogo. A estreia da versão 1.0.0 foi conferida na ficha genérica do mesmo debug. |
+
+## Reformulação do Roteiro e do Checklist — 17 de dezembro de 2026
+
+O Roteiro ganhou cabeçalho de capítulo, posição mais clara da etapa salva e área de leitura mais ampla. O Checklist passou a oferecer busca local, **Só pendentes**, progresso por grupo e linhas com identificação e instruções em níveis distintos quando o conteúdo permite. A adoção reutiliza os dados e IDs publicados e as chaves atuais de progresso. [Padrão de interface](interface-dos-guias.md#roteiro-e-checklist)
+
+| Caminho | Particularidades e conferência pendente |
+| --- | --- |
+| The Witcher 3 | Conferir a retomada da carta de Zoltan, os vínculos entre passo e mapa, a abertura da Coleção de cartas e o foco numa entrada exata de Gwent. Conferir as marcações automáticas do baralho inicial e as diferenças entre as edições PS4 e PS5. |
+| Silent Hill 2 Remake | Conferir as categorias de coleta por área, por exemplo uma busca por Brookhaven, os links de volta ao capítulo e as opções paralelas do Roteiro. Conferir a posição dos avisos em pontos sem retorno. |
+| Cuphead | Conferir os grupos de jogo base e DLC, os vínculos para moedas e a instrução de marcação depois de concluir a fase. Confirmar que consultar ou retomar um capítulo usa a etapa da plataforma correspondente. |
+| A Short Hike e ficha genérica | Conferir as listas com texto integral e as relações entre listas, capítulos e mapas quando cadastradas. Conferir uma ficha sem checklist e outra com expansão. |
+| Pacotes instaláveis | Conferir a troca entre etapas, a retomada, as listas dentro da etapa e o acesso ao Checklist geral. Confirmar a leitura de um pacote já instalado e do progresso recuperado. |
+
+Em todas as fichas, ficam pendentes a comparação visual em janela normal e estreita, a navegação por teclado, alvos de links com filtros ativos, o foco após marcar um pendente, a mídia no trecho cadastrado, a leitura Steam e a restauração de progresso por jogo, plataforma e edição. Esta revisão foi exclusivamente estática. Nenhuma compilação, execução de testes ou verificação visual no aplicativo foi realizada. Não houve publicação ou push.
 
 ## A Short Hike
 
