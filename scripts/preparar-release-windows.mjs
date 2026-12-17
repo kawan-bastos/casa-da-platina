@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { createHash, createPublicKey, verify } from 'node:crypto';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,12 +13,38 @@ function lerJson(...caminho) {
 }
 
 function lerNotasDaAtualizacao(versao) {
-  const arquivo = join(raiz, 'docs', `notas-da-atualizacao-v${versao}.txt`);
+  const arquivoIndicado = process.env.CASA_DA_PLATINA_ARQUIVO_DE_NOTAS;
+  const arquivo = arquivoIndicado || join(raiz, 'docs', `notas-da-atualizacao-v${versao}.txt`);
   try {
-    return readFileSync(arquivo, 'utf8').trim() || undefined;
+    const notas = readFileSync(arquivo, 'utf8').trim();
+    if (!notas && arquivoIndicado) throw new Error('O arquivo indicado para as notas da atualização está vazio.');
+    return notas || undefined;
   } catch (erro) {
-    if (erro.code === 'ENOENT') return undefined;
+    if (erro.code === 'ENOENT' && !arquivoIndicado) return undefined;
     throw erro;
+  }
+}
+
+function conferirAssinatura(instalador, assinatura, chave, versao) {
+  const [, assinaturaCodificada = '', comentario = '', assinaturaDoComentario = ''] = Buffer.from(assinatura, 'base64')
+    .toString('utf8').split(/\r?\n/);
+  const envelope = Buffer.from(assinaturaCodificada, 'base64');
+  const prefixoDoComentario = 'trusted comment: ';
+  // Minisign guarda o algoritmo, oito bytes de identificação da chave e a assinatura Ed25519.
+  if (envelope.length !== 74 || envelope.subarray(0, 2).toString('ascii') !== 'ED' ||
+      !envelope.subarray(2, 10).equals(chave.subarray(2, 10)) ||
+      !comentario.startsWith(prefixoDoComentario) || !comentario.endsWith(`\tversion:${versao}`)) {
+    throw new Error('A assinatura do instalador precisa corresponder à chave pública e à versão da release.');
+  }
+
+  const chaveDer = Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), chave.subarray(10)]);
+  const chaveEd25519 = createPublicKey({ key: chaveDer, format: 'der', type: 'spki' });
+  const assinaturaDosBytes = envelope.subarray(10);
+  const resumo = createHash('blake2b512').update(readFileSync(instalador)).digest();
+  const comentarioAssinado = Buffer.concat([assinaturaDosBytes, Buffer.from(comentario.slice(prefixoDoComentario.length))]);
+  if (!verify(null, resumo, chaveEd25519, assinaturaDosBytes) ||
+      !verify(null, comentarioAssinado, chaveEd25519, Buffer.from(assinaturaDoComentario, 'base64'))) {
+    throw new Error('O instalador ou a versão anunciada não confere com a assinatura do Tauri.');
   }
 }
 
@@ -79,14 +106,7 @@ function prepararRelease() {
 
   const instalador = join(pastaNsis, instaladores[0]);
   const assinatura = readFileSync(`${instalador}.sig`, 'utf8').trim();
-  const [, assinaturaCodificada = '', comentario = ''] = Buffer.from(assinatura, 'base64')
-    .toString('utf8').split(/\r?\n/);
-  const assinaturaMinisign = Buffer.from(assinaturaCodificada, 'base64');
-  // Depois dos dois bytes do algoritmo, Minisign guarda o ID da chave em oito bytes.
-  if (!assinaturaMinisign.subarray(2, 10).equals(chave.subarray(2, 10)) ||
-      !comentario.startsWith('trusted comment: ') || !comentario.endsWith(`\tversion:${versao}`)) {
-    throw new Error('A assinatura do instalador precisa corresponder à chave pública e à versão da release.');
-  }
+  conferirAssinatura(instalador, assinatura, chave, versao);
 
   const nomeInstalador = `Casa-da-Platina_${versao}_x64-setup.exe`;
   const manifesto = {
@@ -105,6 +125,8 @@ function prepararRelease() {
   copyFileSync(instalador, join(artefatos, nomeInstalador));
   copyFileSync(`${instalador}.sig`, join(artefatos, `${nomeInstalador}.sig`));
   writeFileSync(join(artefatos, 'latest.json'), `${JSON.stringify(manifesto, null, 2)}\n`);
+  const arquivoResultado = process.env.CASA_DA_PLATINA_RESULTADO_RELEASE;
+  if (arquivoResultado) writeFileSync(arquivoResultado, artefatos, 'utf8');
   console.log(`Arquivos da release v${versao} preparados em ${artefatos}`);
 }
 
