@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Remoção da aba Desempenho · 17 de dezembro de 2026
+
+A aba **Desempenho** saiu das configurações junto com seu ícone, seus controles e os estilos exclusivos do modo reduzido. Um endereço antigo com `?categoria=desempenho` abre **Geral** pelo tratamento existente de categorias desconhecidas. Os três valores antigos do `localStorage` deixaram de ser lidos ou gravados. Podem permanecer no perfil de quem usou uma versão anterior, sem efeito na interface e sem migração do progresso.
+
+- **Efeitos visuais.** O carrossel do Início continua automático com setas e respeita a preferência de movimento do sistema, assim como o brilho do perfil, a arte da retomada e a borda de **Meu progresso**. A pausa do WebView2 ao minimizar continua no fluxo nativo. [Comportamento da janela](desempenho-da-janela.md)
+- **Rolagem do Catálogo.** A fileira **Jogos para descobrir** usa rolagem horizontal manual e exibe a barra quando os cartões excedem a largura da área. A animação que percorria a fileira e os eventos usados para pausá-la foram removidos.
+- **Capas e artes.** Os cartões usam a qualidade padrão. O cliente, o comando Tauri e o proxy IGDB deixaram de oferecer a variante econômica. As rotas de imagem do proxy atualizado passam a rejeitar pedidos antigos que enviem `variante`. As rotas e os tamanhos padrão e alternativos continuam disponíveis. O caso de teste exclusivo das variantes econômicas foi removido. [Contrato de imagens](desenvolvimento.md#empacotar-a-beta-para-publicação)
+
+A remoção inicial foi registrada sem testes ou compilação. Em seguida, a pedido do usuário, o Vite compilou 184 módulos em 2,14 s e emitiu o aviso de tamanho do JavaScript principal. O Tauri concluiu em 30,79 s no perfil `dev [unoptimized + debuginfo]` e gerou `src-tauri/target/debug/casa-da-platina.exe` com o perfil isolado `com.casadaplatina.ensaio-pomar`. O sandbox bloqueou o acesso do Tauri a `../dist` na primeira tentativa. A compilação foi concluída ao repetir com acesso local. Sem testes, abertura do aplicativo ou instalador. [Procedimento de compilação debug](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário)
+
 ## Notas da versão após atualizar · 17 de dezembro de 2026
 
 O aviso inicial oferece a atualização. Depois que o instalador NSIS substitui uma versão anterior, a nova instalação exibe **O que mudou** na primeira abertura. O empacotamento inclui `docs/notas-da-atualizacao-vX.Y.Z.txt`, e no debug **Baixar e instalar** simula a conclusão com notas de exemplo. A alteração aguarda compilação e conferência no aplicativo, inclusive na atualização manual sobre a versão anterior. [Como preparar as notas](atualizacoes-do-aplicativo.md#preparar-os-arquivos-da-release)
@@ -559,11 +569,13 @@ Ficam pendentes uma jogada integral em cada edição e a conferência de desbloq
 
 ## Verificação da v0.10.0
 
+O diagnóstico e a reprodução abaixo se referem às versões v0.9.0 e v0.10.0, que ainda tinham os modos **Padrão** e **Reduzido** e a rolagem automática do Catálogo. [Comportamento atual](#remoção-da-aba-desempenho--17-de-dezembro-de-2026)
+
 ### Diagnóstico e correção
 
 Na v0.9.0, **Minimizar ao fechar** ocultava a janela nativa. O WebView2 mantinha `document.visibilityState === 'visible'`. Em **Padrão**, a borda de **Meu progresso** no Início continuava chamando `requestAnimationFrame` e desenhando com WebGL. O brilho do perfil e o zoom do destaque também seguiam ativos. Com o catálogo online disponível, o fim do zoom troca o destaque e carrega as mídias do próximo jogo. Em **Reduzido**, a borda, o brilho e a rotação automática dos destaques ficavam desativados, e o CPU do WebView2 caía com a platina ainda em acompanhamento.
 
-A rolagem automática do Catálogo usa a Web Animations API e cancela a animação ao receber `visibilitychange`. Na v0.9.0 recolhida, a fileira carregada avançou em **Padrão** e ficou parada em **Reduzido**. A borda do Início também usa esse evento para cancelar o próximo quadro. A consulta periódica de notas Steam fica na ficha do jogo, com intervalo de 15 minutos. O acompanhamento local lê o cache em uma thread nativa a cada dois segundos e emite atualizações quando o estado muda.
+A rolagem automática do Catálogo usava a Web Animations API e cancelava a animação ao receber `visibilitychange`. Na v0.9.0 recolhida, a fileira carregada avançou em **Padrão** e ficou parada em **Reduzido**. A borda do Início usava esse evento para cancelar o próximo quadro. A consulta periódica de notas Steam ficava na ficha do jogo, com intervalo de 15 minutos. O acompanhamento local lia o cache em uma thread nativa a cada dois segundos e emitia atualizações quando o estado mudava.
 
 Ao recolher, a v0.10.0 oculta o WebView2 pelo Tauri junto com a janela nativa. Ao restaurar, exibe os dois antes de devolver o foco. O controle nativo de visibilidade do WebView2 passou a produzir `hidden` e `visible` na página nos momentos correspondentes. A interface usa as pausas e retomadas que já existiam, enquanto o monitor nativo continua lendo o cache. [Visibilidade do controlador WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller?view=webview2-1.0.2849.39#put_isvisible)
 
