@@ -186,7 +186,7 @@ Se você instalou pacotes complementares ou de teste, guarde os arquivos separad
 3. Selecione **Restaurar estes dados** e confira a confirmação. **Restaurar e substituir** aplica as marcações, etapas e preferências da prévia no lugar das atuais. **Cancelar** volta à prévia.
 4. Antes da troca, o aplicativo grava a cópia de recuperação. Se a gravação da cópia falhar, o progresso atual é preservado. Se a restauração for interrompida antes de confirmar a transação SQLite, reabra o aplicativo para usar os dados anteriores.
 5. Para recuperar o estado anterior a uma restauração já aplicada, acesse **Configurações → Backup e recuperação → Abrir cópia de recuperação**, confira a prévia e confirme. O arquivo de recuperação passa a guardar o estado que estava ativo antes dessa nova restauração.
-6. Para recuperar o conteúdo de um pacote que você instalou manualmente, escolha o arquivo correspondente em **Configurações → Armazenamento → Instalar pacote**. Quando a prévia tiver apenas o identificador do jogo, procure um pacote com aquele `jogo.identificador`. As marcações reaparecem nos itens com os mesmos identificadores.
+6. Para recuperar o conteúdo de um pacote que você instalou manualmente, abra **Catálogo de Jogos → Todos os jogos → Pacotes locais** e escolha o arquivo em **Instalar pacote**. Quando a prévia tiver apenas o identificador do jogo, procure um pacote com aquele `jogo.identificador`. As marcações reaparecem nos itens com os mesmos identificadores.
 
 ### Testar backup em um perfil isolado
 
@@ -231,8 +231,8 @@ Os pacotes em JSON servem para preparar e testar guias e mapas, manter conteúdo
 
 ### Instalar, remover e reinstalar pacotes
 
-1. Na janela **Casa da Platina**, abra **Configurações → Armazenamento → Instalar pacote** e escolha um arquivo `.json` no computador.
-2. Aguarde a confirmação. O jogo aparece na seção **Disponíveis neste dispositivo** do Catálogo. O cartão abre a página com a descrição, as plataformas e o conteúdo do pacote.
+1. Na janela **Casa da Platina**, abra **Catálogo de Jogos → Todos os jogos → Pacotes locais**. Clique em **Instalar pacote** e escolha um arquivo `.json` no computador.
+2. Aguarde a confirmação. O jogo aparece na lista de **Pacotes locais**, inclusive quando é um dos exemplos fictícios. Abra o cartão para ver a descrição, as plataformas e o conteúdo do pacote.
 3. Use **Remover pacote** na página do jogo e confirme. O aplicativo libera o conteúdo do pacote e compacta o catálogo quando possível. Se a compactação falhar, o espaço interno pode ser reutilizado em novas instalações.
 4. Para conferir a reinstalação, marque o diário no mapa do Arquipélago do Âmbar, remova o pacote e confira que ele saiu da lista. Instale-o novamente. O diário deve voltar marcado no mapa e no checklist.
 
@@ -240,7 +240,7 @@ Para testar os filtros com os exemplos instalados, digite `metro`. Após limpar 
 
 O aplicativo valida o pacote antes de gravá-lo. Arquivos inválidos e colisões de identificadores geram um aviso e preservam os jogos já instalados.
 
-No Windows, os pacotes instalados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\catalogo.sqlite`. A seção **Disponíveis neste dispositivo** é lida desse banco ao abrir o aplicativo. A listagem geral de jogos é carregada pela internet.
+No Windows, os pacotes instalados ficam em `%LOCALAPPDATA%\com.casadaplatina.app\catalogo.sqlite`. A página **Pacotes locais** e a seção **Disponíveis neste dispositivo** usam esse banco. A listagem geral de jogos é carregada pela internet. [Remoção da aba Armazenamento](verificacoes-de-versao.md#remoção-da-aba-armazenamento--17-de-dezembro-de-2026)
 
 ### Atualizar um pacote
 

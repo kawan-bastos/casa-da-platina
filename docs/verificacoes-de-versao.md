@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Remoção da aba Armazenamento · 17 de dezembro de 2026
+
+As Configurações perderam a aba **Armazenamento**, seu ícone e seus estilos exclusivos. Os endereços antigos `#/armazenamento` e `#/configuracoes?categoria=armazenamento` abrem **Pacotes locais** no Catálogo de Jogos.
+
+O caminho para instalar ou reinstalar um JSON é **Catálogo de Jogos → Todos os jogos → Pacotes locais → Instalar pacote**. A página reaproveita a lista de jogos instalados e seus filtros. **Atualizar pacote** e **Remover pacote** ficam na página do jogo. A instalação usa o catálogo SQLite e a reinstalação recupera as marcações quando os identificadores coincidem. [Instalação e recuperação de pacotes](desenvolvimento.md#instalar-remover-e-reinstalar-pacotes)
+
+Alteração registrada em commits locais, sem publicação, testes, compilação ou abertura do aplicativo.
+
 ## Remoção da aba Desempenho · 17 de dezembro de 2026
 
 A aba **Desempenho** saiu das configurações junto com seu ícone, seus controles e os estilos exclusivos do modo reduzido. Um endereço antigo com `?categoria=desempenho` abre **Geral** pelo tratamento existente de categorias desconhecidas. Os três valores antigos do `localStorage` deixaram de ser lidos ou gravados. Podem permanecer no perfil de quem usou uma versão anterior, sem efeito na interface e sem migração do progresso.
