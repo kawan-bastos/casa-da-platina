@@ -38,21 +38,25 @@ function itemMarcado(item: ItemDeLista, itens: ReadonlySet<string>) {
   return item.automatico === true || itens.has(item.identificador);
 }
 
-function ItensDoChecklist({ itens, visiveis, controles, idDoItem, renderizarComplementoDoItem }: ApresentacaoDosItens & {
+function ItensDoChecklist({ itens, visiveis, encontradosNaBusca, controles, idDoItem, renderizarComplementoDoItem }: ApresentacaoDosItens & {
   itens: readonly ItemDeLista[];
   visiveis?: ReadonlySet<string>;
+  encontradosNaBusca?: ReadonlySet<string>;
   controles: ControlesDoChecklist;
 }) {
   return <ul className="itens-do-checklist">
     {itens.map((item) => {
       const id = idDoItem?.(item.identificador);
       const marcado = itemMarcado(item, controles.itens);
-      const separador = item.texto.indexOf(' · ');
-      const titulo = separador > 0 ? item.texto.slice(0, separador) : item.texto;
-      const complemento = separador > 0 ? item.texto.slice(separador + 3) : '';
+      const indiceDoSeparador = item.texto.indexOf(' · ');
+      const temComplemento = indiceDoSeparador > 0 && indiceDoSeparador + 3 < item.texto.length;
+      const titulo = temComplemento ? item.texto.slice(0, indiceDoSeparador) : item.texto;
+      const complemento = temComplemento ? item.texto.slice(indiceDoSeparador + 3) : '';
       const oculto = visiveis ? !visiveis.has(item.identificador) : false;
       return <li className="item-do-checklist" key={item.identificador} hidden={oculto}
-        data-oculto-pelo-checklist={oculto || undefined} data-marcado={marcado || undefined}
+        data-oculto-pelo-checklist={oculto || undefined}
+        data-fora-da-busca={(encontradosNaBusca && !encontradosNaBusca.has(item.identificador)) || undefined}
+        data-sem-itens-pendentes={marcado || undefined}
         id={item.automatico ? id : undefined} tabIndex={item.automatico && id ? -1 : undefined}>
         <label className="marcacao-do-checklist">
           <input id={item.automatico ? undefined : id} data-item-do-checklist={item.identificador} type="checkbox" checked={marcado}
@@ -93,13 +97,15 @@ type GrupoPreparado = {
   total: number;
   marcados: number;
   resultados: number;
+  totalDaBusca: number;
   visiveis?: Set<string>;
+  encontradosNaBusca?: Set<string>;
   filhos?: GrupoPreparado[];
 };
 
 function prepararGrupo(grupo: GrupoDoChecklist, itens: ReadonlySet<string>, termos: readonly string[],
   soPendentes: boolean, contexto = ''): GrupoPreparado {
-  const titulo = grupo.titulo ?? ('lista' in grupo ? grupo.lista.titulo : '');
+  const titulo = 'lista' in grupo ? grupo.titulo ?? grupo.lista.titulo : grupo.titulo;
   const textoDoGrupo = normalizarTextoDeBusca([contexto, titulo, 'lista' in grupo ? grupo.lista.titulo : '',
     ...(grupo.referencias ?? [])].join(' '));
   if ('grupos' in grupo) {
@@ -109,19 +115,25 @@ function prepararGrupo(grupo: GrupoDoChecklist, itens: ReadonlySet<string>, term
       total: filhos.reduce((soma, filho) => soma + filho.total, 0),
       marcados: filhos.reduce((soma, filho) => soma + filho.marcados, 0),
       resultados: filhos.reduce((soma, filho) => soma + filho.resultados, 0),
+      totalDaBusca: filhos.reduce((soma, filho) => soma + filho.totalDaBusca, 0),
     };
   }
 
   let marcados = 0;
   const visiveis = new Set<string>();
+  const encontradosNaBusca = new Set<string>();
   for (const item of grupo.lista.itens) {
     const marcado = itemMarcado(item, itens);
     if (marcado) marcados += 1;
-    if (soPendentes && marcado) continue;
     const texto = termos.length ? `${textoDoGrupo} ${normalizarTextoDeBusca(item.texto)}` : '';
-    if (termos.every((termo) => texto.includes(termo))) visiveis.add(item.identificador);
+    if (!termos.every((termo) => texto.includes(termo))) continue;
+    encontradosNaBusca.add(item.identificador);
+    if (!soPendentes || !marcado) visiveis.add(item.identificador);
   }
-  return { grupo, titulo, total: grupo.lista.itens.length, marcados, resultados: visiveis.size, visiveis };
+  return {
+    grupo, titulo, total: grupo.lista.itens.length, marcados, resultados: visiveis.size,
+    totalDaBusca: encontradosNaBusca.size, visiveis, encontradosNaBusca,
+  };
 }
 
 function GruposDoChecklist({ grupos, controles, buscaAtiva, filtrando, ...apresentacao }: ApresentacaoDosItens & {
@@ -131,18 +143,20 @@ function GruposDoChecklist({ grupos, controles, buscaAtiva, filtrando, ...aprese
   filtrando: boolean;
 }) {
   return <div className="grupos-do-checklist">
-    {grupos.map(({ grupo, titulo, total, marcados, resultados, visiveis, filhos }) => {
+    {grupos.map(({ grupo, titulo, total, marcados, resultados, totalDaBusca, visiveis, encontradosNaBusca, filhos }) => {
       const oculto = filtrando && !resultados;
       return <details className="grupo-do-checklist" key={grupo.id ?? ('lista' in grupo ? grupo.lista.identificador : titulo)}
-        open={buscaAtiva || undefined} hidden={oculto} data-oculto-pelo-checklist={oculto || undefined}>
-        <summary id={grupo.id}>
+        open={buscaAtiva || undefined} hidden={oculto} data-oculto-pelo-checklist={oculto || undefined}
+        data-fora-da-busca={(buscaAtiva && !totalDaBusca) || undefined}
+        data-sem-itens-pendentes={total === marcados || undefined}>
+        <summary id={grupo.id} aria-label={`${titulo}, ${marcados} de ${total} marcados`}>
           <span>{titulo}</span>
-          <span className="contagem-do-checklist" title={`${marcados} de ${total} marcados`}>{marcados} / {total}</span>
+          <span className="contagem-do-checklist">{marcados} / {total}</span>
           <Icone nome="chevron" />
         </summary>
         <div className="conteudo-do-grupo-do-checklist">
           {grupo.introducao}
-          {'lista' in grupo && <ItensDoChecklist itens={grupo.lista.itens} visiveis={visiveis}
+          {'lista' in grupo && <ItensDoChecklist itens={grupo.lista.itens} visiveis={visiveis} encontradosNaBusca={encontradosNaBusca}
             controles={controles} {...apresentacao} />}
           {filhos && <GruposDoChecklist grupos={filhos} controles={controles} buscaAtiva={buscaAtiva}
             filtrando={filtrando} {...apresentacao} />}
@@ -173,8 +187,10 @@ export function ChecklistDoGuia({ grupos, controles, ...apresentacao }: Apresent
     const elemento = raiz.current;
     function revelar(evento: Event) {
       const { detail: id } = evento as CustomEvent<string>;
-      definirBusca('');
-      definirSoPendentes(false);
+      const alvo = evento.target as HTMLElement;
+      const foraDaBusca = alvo.closest('[data-fora-da-busca]');
+      if (foraDaBusca) definirBusca('');
+      if (!foraDaBusca || alvo.closest('[data-sem-itens-pendentes]')) definirSoPendentes(false);
       definirAlvoOculto(id);
     }
     elemento?.addEventListener(eventoDeAlvoOcultoNoChecklist, revelar);

@@ -111,7 +111,7 @@
 .itens-do-checklist { margin: 0; padding: 0; list-style: none; }
 .item-do-checklist { min-inline-size: 0; padding-block: 0.25rem; }
 .item-do-checklist:not([hidden]) ~ .item-do-checklist { border-block-start: 1px solid var(--divisoria-do-checklist); }
-.item-do-checklist[data-marcado] { background: #101e28; }
+.item-do-checklist[data-sem-itens-pendentes] { background: #101e28; }
 .item-do-checklist:focus-within { background: var(--realce-do-checklist); }
 .marcacao-do-checklist {
   display: grid;

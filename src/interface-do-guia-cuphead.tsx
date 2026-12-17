@@ -40,7 +40,8 @@ function gruposDoChecklist(guia: Guia, caminhoDoCapitulo: (id: string) => string
       const etapas = guia.etapas.filter(({ listas }) => listas.includes(lista.identificador));
       const etapa = etapas[0];
       return {
-        lista, id: `guia-lista-${lista.identificador}`, referencias: etapas.map(({ titulo }) => titulo),
+        lista, id: `guia-lista-${lista.identificador}`,
+        referencias: etapas.map(({ titulo, texto }) => `${titulo} ${texto}`),
         introducao: lista.identificador.startsWith('moedas') && (
           <p className="nota-do-checklist">Marque as moedas da fase depois de concluí-la.</p>
         ),
