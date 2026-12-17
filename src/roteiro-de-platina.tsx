@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { ChecklistDoGuia, DetalheComSpoiler, ListasDeVerificacao } from './checklist-do-guia';
 import type { DestinoDoJogo } from './destinos-do-inicio';
 import type { Conquista, Etapa, Guia, ListaDeVerificacao, PreRequisito, TipoAlerta } from './pacotes';
 import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
@@ -39,45 +40,6 @@ export type ApresentacaoDoRoteiro = {
 
 function RotuloDlc({ dlc }: { dlc: string | null }) {
   return dlc && <span className="rotulo-dlc">DLC · {dlc.trim()}</span>;
-}
-
-function DetalheComSpoiler({ texto }: { texto: string | null }) {
-  if (texto === null) return null;
-  return <p className="detalhe-com-spoiler"><strong>Spoiler</strong>{texto}</p>;
-}
-
-export function ListasDeVerificacao({ listas, controles, idDoItem, renderizarComplementoDoItem }: {
-  listas: ListaDeVerificacao[];
-  controles: Pick<ControlesDoRoteiro, 'itens' | 'gravando' | 'aoSalvar' | 'textoDoSpoiler'>;
-  idDoItem?: (identificador: string) => string;
-  renderizarComplementoDoItem?: (item: ListaDeVerificacao['itens'][number]) => ReactNode;
-}) {
-  return (
-    <div className="listas-do-guia">
-      {listas.map((lista) => (
-        <fieldset className="lista-do-guia" key={lista.identificador}>
-          <legend>{lista.titulo} <RotuloDlc dlc={lista.dlc} /></legend>
-          {lista.itens.map((item) => (
-            <div key={item.identificador}>
-              <label className="marcacao-guia">
-                <input
-                  id={idDoItem?.(item.identificador)}
-                  type="checkbox" checked={item.automatico || controles.itens.has(item.identificador)}
-                  disabled={item.automatico} aria-disabled={controles.gravando || undefined}
-                  onChange={(evento) => void controles.aoSalvar({
-                    tipo: 'item_de_lista', identificador: item.identificador, concluido: evento.currentTarget.checked,
-                  })}
-                />
-                {item.texto}
-              </label>
-              <DetalheComSpoiler texto={controles.textoDoSpoiler(item.spoiler)} />
-              {renderizarComplementoDoItem?.(item)}
-            </div>
-          ))}
-        </fieldset>
-      ))}
-    </div>
-  );
 }
 
 export function ConquistasDoGuia({ conquistas, listas, controles, conquistaEmFoco, ligarAoRoteiro }: {
@@ -292,9 +254,11 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
         </details>
       )}
       {guia.listas.length > 0 && (
-        <details className="indice-do-guia" ref={indiceChecklists} open={destino?.secao === 'checklists' || undefined}>
-          <summary>Todos os checklists do guia</summary>
-          <ListasDeVerificacao listas={guia.listas} controles={controles} />
+        <details className="indice-do-guia indice-do-checklist" ref={indiceChecklists} open={destino?.secao === 'checklists' || undefined}>
+          <summary>Checklist</summary>
+          <ChecklistDoGuia controles={controles} grupos={guia.listas.map((lista) => ({
+            lista, referencias: guia.etapas.filter((etapa) => etapa.listas.includes(lista.identificador)).map(({ titulo }) => titulo),
+          }))} />
         </details>
       )}
     </div>

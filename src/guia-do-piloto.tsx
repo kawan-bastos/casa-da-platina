@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { CapituloDoWitcher, EsquemaDoCapitulo } from './capitulos-do-witcher';
+import { ChecklistDoGuia, type GrupoDoChecklist } from './checklist-do-guia';
 import { caminhoDasConquistasSteam, CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
@@ -18,7 +19,6 @@ import { enderecoDaCapturaDoWitcher } from './imagens-do-witcher';
 import { focarAoReabrirGuia, focarNoGuia, idDaParte, IndiceDoGuiaDoWitcher, LinkDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import type { ListaDeVerificacao } from './pacotes';
 import { SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
-import { ListasDeVerificacao } from './roteiro-de-platina';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { criarConsultaDeSpoilers } from './spoilers';
@@ -138,7 +138,8 @@ function AjudaDoCapitulo({ consulta }: { consulta: CapituloDoWitcher['consulta']
 function SecaoDoGuia({ parte, children }: { parte: ParteDoGuia; children: ReactNode }) {
   const definicao = partesDoGuia.find(({ identificador }) => identificador === parte)!;
   return (
-    <SecaoDaEstruturaDoGuia id={idDaParte(parte)} titulo={definicao.rotulo} icone={definicao.icone}>
+    <SecaoDaEstruturaDoGuia id={idDaParte(parte)} titulo={definicao.rotulo} icone={definicao.icone}
+      apresentacao={parte === 'checklist' ? 'checklist' : undefined}>
       {children}
     </SecaoDaEstruturaDoGuia>
   );
@@ -247,52 +248,50 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     </GrupoRecolhivelDoCapitulo>;
   }
 
-  function verChecklists(listas: ListaDeVerificacao[]) {
-    return (
-      <div className="capitulos-guia-publicado">
-        {listas.map((lista) => {
-          const cartaDeZoltan = lista.identificador === listaDaCartaDeZoltan.identificador;
-          const localizacao = etapaDaCartaDeZoltan.spoiler?.texto;
-          const passoNoPomarBranco = passosDoPomarBrancoPorLista[lista.identificador];
-          return (
-            <details key={lista.identificador}>
-              <summary id={`guia-lista-${lista.identificador}`}>
-                {cartaDeZoltan ? etapaDaCartaDeZoltan.titulo : lista.titulo}
-              </summary>
-              <div className="conteudo-capitulo-publicado">
-                {cartaDeZoltan && <>
-                  <p>{etapaDaCartaDeZoltan.texto}</p>
-                  {localizacao && <p className="detalhe-com-spoiler">
-                    {trofeus && edicao === 'ps4'
-                      ? orientacoes.zoltanNoChecklist.ps4
-                      : plataforma === 'xbox'
-                        ? orientacoes.zoltanNoChecklist.xbox
-                        : localizacao.replace(' para PC', '')}
-                  </p>}
-                  {gravarEtapa(etapaDaCartaDeZoltan.identificador)}
-                </>}
-                <ListasDeVerificacao listas={[lista]} idDoItem={idDoItem} renderizarComplementoDoItem={(item) => {
-                  const pontos = marcadoresDoItemDoWitcher(item.identificador);
-                  return pontos.length > 0 && <nav className="locais-do-item-no-mapa" aria-label={`Mapa: ${item.texto.split(' · ')[0]}`}>
-                    {pontos.map((ponto) => <a className="ligacao-inicio" key={ponto.identificador} href={caminhoDaFicha(guiaPublicado.jogo, {
-                      secao: 'mapa', marcador: ponto.identificador,
-                    }, origem)}>Ver no mapa · {ponto.titulo}</a>)}
-                  </nav>;
-                }} controles={{
-                  itens: itensMarcados, gravando: !salvo || gravando,
-                  aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: (spoiler) => spoiler?.texto ?? null,
-                }} />
-                {passoNoPomarBranco !== undefined && locaisNoMapa(marcadoresDoPassoDoWitcher(passoNoPomarBranco, 'pomar-branco'),
-                  'Ver locais em Pomar Branco no mapa')}
-                {locaisNoMapa(marcadoresDaListaDoWitcher(lista.identificador), 'Abrir locais relacionados no mapa')}
-                {vinculos(guia.conquistas.filter((conquista) => conquista.listas.includes(lista.identificador))
-                  .map(({ identificador }) => identificador), 'conquista')}
-              </div>
-            </details>
-          );
-        })}
-      </div>
-    );
+  function gruposParaListas(listas: ListaDeVerificacao[]): GrupoDoChecklist[] {
+    return listas.map((lista) => {
+      const identificador = lista.identificador;
+      const cartaDeZoltan = identificador === listaDaCartaDeZoltan.identificador;
+      const localizacao = etapaDaCartaDeZoltan.spoiler?.texto;
+      const passoNoPomarBranco = passosDoPomarBrancoPorLista[identificador];
+      return {
+        lista, id: `guia-lista-${identificador}`, titulo: cartaDeZoltan ? etapaDaCartaDeZoltan.titulo : lista.titulo,
+        referencias: guia.etapas.filter((etapa) => etapa.listas.includes(identificador)).map(({ titulo }) => titulo),
+        introducao: cartaDeZoltan && <>
+          <p>{etapaDaCartaDeZoltan.texto}</p>
+          {localizacao && <p className="detalhe-com-spoiler">
+            {trofeus && edicao === 'ps4'
+              ? orientacoes.zoltanNoChecklist.ps4
+              : plataforma === 'xbox' ? orientacoes.zoltanNoChecklist.xbox : localizacao.replace(' para PC', '')}
+          </p>}
+          <div>{gravarEtapa(etapaDaCartaDeZoltan.identificador)}</div>
+        </>,
+        rodape: <>
+          {passoNoPomarBranco !== undefined && locaisNoMapa(marcadoresDoPassoDoWitcher(passoNoPomarBranco, 'pomar-branco'),
+            'Ver locais em Pomar Branco no mapa')}
+          {locaisNoMapa(marcadoresDaListaDoWitcher(identificador), 'Abrir locais relacionados no mapa')}
+          {vinculos(guia.conquistas.filter((conquista) => conquista.listas.includes(identificador))
+            .map((conquista) => conquista.identificador), 'conquista')}
+        </>,
+      };
+    });
+  }
+
+  function montarGruposDoChecklist(): GrupoDoChecklist[] {
+    return gruposDoChecklist.map(({ id, titulo, inclui }) => {
+      const listas = guia.listas.filter(inclui);
+      const grupos = gruposParaListas(listas.filter(({ identificador }) => !identificador.startsWith('gwent-cartas-')));
+      if (id === idDaParte('gwent')) {
+        grupos.unshift({
+          id: idDaColecaoDeGwent, titulo: 'Coleção de cartas',
+          grupos: gruposParaListas(listas.filter(({ identificador }) => identificador.startsWith('gwent-cartas-'))),
+          introducao: <div className="nota-do-checklist">
+            {orientacoes.gwent.map((texto, indice) => <p key={indice}>{texto}</p>)}
+          </div>,
+        });
+      }
+      return { id, titulo, grupos };
+    });
   }
 
   function gravarEtapa(identificador: string) {
@@ -463,25 +462,19 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
             </article>
           </SecaoDoGuia>}
           {parteExibida === 'checklist' && <SecaoDoGuia parte="checklist">
-            <div className="capitulos-guia-publicado">
-              {gruposDoChecklist.map(({ id, titulo, inclui }) => (
-                <details key={titulo}>
-                  <summary id={id}>{titulo}</summary>
-                  <div className="conteudo-capitulo-publicado">
-                    {id === idDaParte('gwent') && <div className="capitulos-guia-publicado">
-                      <details>
-                        <summary id={idDaColecaoDeGwent}>Coleção de cartas</summary>
-                        <div className="conteudo-capitulo-publicado">
-                          {orientacoes.gwent.map((texto, indice) => <p key={indice}>{texto}</p>)}
-                          {verChecklists(guia.listas.filter(({ identificador }) => identificador.startsWith('gwent-cartas-')))}
-                        </div>
-                      </details>
-                    </div>}
-                    {verChecklists(guia.listas.filter((lista) => inclui(lista) && !lista.identificador.startsWith('gwent-cartas-')))}
-                  </div>
-                </details>
-              ))}
-            </div>
+            <ChecklistDoGuia key={`${plataforma}-${edicao}`} grupos={montarGruposDoChecklist()} idDoItem={idDoItem}
+              renderizarComplementoDoItem={(item) => {
+                const pontos = marcadoresDoItemDoWitcher(item.identificador);
+                return pontos.length > 0 && <nav className="locais-do-item-no-mapa" aria-label={`Mapa: ${item.texto.split(' · ')[0]}`}>
+                  {pontos.map((ponto) => <a className="ligacao-inicio" key={ponto.identificador} href={caminhoDaFicha(guiaPublicado.jogo, {
+                    secao: 'mapa', marcador: ponto.identificador,
+                  }, origem)}>Ver no mapa · {ponto.titulo}</a>)}
+                </nav>;
+              }}
+              controles={{
+                itens: itensMarcados, gravando: !salvo || gravando,
+                aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: (spoiler) => spoiler?.texto ?? null,
+              }} />
           </SecaoDoGuia>}
 
           {grupos.filter(({ parte }) => parte === parteExibida).map((grupo) => {

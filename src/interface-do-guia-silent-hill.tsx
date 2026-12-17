@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { ChecklistDoGuia, type GrupoDoChecklist } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
@@ -14,7 +15,6 @@ import type { ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { Conquista, Guia } from './pacotes';
 import { SituacaoDaPlatinaSteam } from './rastreamento-steam';
-import { ListasDeVerificacao } from './roteiro-de-platina';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
@@ -34,6 +34,31 @@ const idDaSecao = (parte: ParteDoGuia) => `silent-hill-${parte}`;
 const tituloDoGuia = 'titulo-guia-silent-hill';
 const eObjetivoParalelo = (id: string) => id === 'combate' || id === 'armas';
 const idDoVideo = '2SJtURpWQ68';
+const categoriasDeColeta = [
+  ['memorandos', 'Memorandos'], ['fotos', 'Fotos estranhas'], ['vislumbres', 'Vislumbres do passado'],
+] as const;
+
+function gruposDoChecklist(guia: Guia, caminhoDoCapitulo: (id: string) => string): GrupoDoChecklist[] {
+  const listas = guia.listas.map((lista) => {
+    const id = lista.identificador;
+    const etapa = guia.etapas.find((entrada) => entrada.listas.includes(id));
+    const categoria = categoriasDeColeta.find(([tipo]) => id.startsWith(`${tipo}-`));
+    return {
+      categoria: categoria?.[0],
+      grupo: {
+        lista, id: `guia-lista-${id}`,
+        titulo: categoria ? lista.titulo.slice(categoria[1].length + ' · '.length) : lista.titulo,
+        referencias: etapa ? [etapa.titulo] : undefined,
+        rodape: etapa && <div className="vinculos-guia-publicado"><a href={caminhoDoCapitulo(etapa.identificador)}>Voltar ao capítulo</a></div>,
+      },
+    };
+  });
+  const coletas = categoriasDeColeta.flatMap(([tipo, titulo]) => {
+    const grupos = listas.filter(({ categoria }) => categoria === tipo).map(({ grupo }) => grupo);
+    return grupos.length ? [{ titulo, grupos }] : [];
+  });
+  return [...coletas, ...listas.filter(({ categoria }) => !categoria).map(({ grupo }) => grupo)];
+}
 
 function ImagemDoPasso({ imagem }: { imagem: MidiaDoPasso }) {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -136,7 +161,8 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
     </div>}
     {aviso?.origem === 'roteiro' && <p role="alert">{aviso.mensagem}</p>}
 
-    <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}>
+    <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}
+      apresentacao={secao.parte === 'checklist' ? 'checklist' : undefined}>
       {secao.parte === 'preparacao' && <>
         <AvisoDoGuia titulo="O roteiro contém spoilers">{preparacao.aviso}</AvisoDoGuia>
         <ul className="avisos-de-preparacao">
@@ -246,25 +272,12 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
           </>;
         }} />}
 
-      {secao.parte === 'checklist' && <>
-        <p>As marcações valem para {edicoesDoSilentHill[plataforma]}. Conte apenas os itens da campanha que você está acompanhando.</p>
-        <div className="capitulos-guia-publicado">
-          {guia.listas.map((lista) => {
-            const id = `guia-lista-${lista.identificador}`;
-            const etapa = guia.etapas.find(({ listas }) => listas.includes(lista.identificador));
-            return <details key={lista.identificador}>
-              <summary id={id} tabIndex={0}>{lista.titulo}</summary>
-              <div className="conteudo-capitulo-publicado">
-                <ListasDeVerificacao listas={[lista]} idDoItem={(id) => `guia-item-${id}`} controles={{
-                  itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
-                  aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: () => null,
-                }} />
-                {etapa && <a href={caminho('roteiro', `guia-etapa-${etapa.identificador}`)}>Voltar ao capítulo</a>}
-              </div>
-            </details>;
-          })}
-        </div>
-      </>}
+      {secao.parte === 'checklist' && <ChecklistDoGuia key={plataforma}
+        grupos={gruposDoChecklist(guia, (id) => caminho('roteiro', `guia-etapa-${id}`))}
+        idDoItem={(id) => `guia-item-${id}`} controles={{
+          itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
+          aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),
+        }} />}
     </SecaoDaEstruturaDoGuia>
     <footer className="rodape-guia-publicado">
       {plataforma === 'steam' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />}

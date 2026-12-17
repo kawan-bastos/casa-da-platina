@@ -9,8 +9,14 @@ import './guia-do-piloto.css';
 
 type EntradaDoIndice = { titulo: string; destino: string; alvo: string; ativa: boolean };
 
+export const eventoDeAlvoOcultoNoChecklist = 'revelar-alvo-no-checklist';
+
 export function focarNoGuia(identificador: string) {
   const alvo = document.getElementById(identificador);
+  if (alvo?.closest('[data-oculto-pelo-checklist]')) {
+    alvo.dispatchEvent(new CustomEvent(eventoDeAlvoOcultoNoChecklist, { bubbles: true, detail: identificador }));
+    return;
+  }
   let grupo = alvo?.closest('details');
   while (grupo) {
     grupo.open = true;
@@ -151,12 +157,12 @@ export function SeletorDePlataformaDoGuia<Plataforma extends string>({ nome, opc
   );
 }
 
-export function SecaoDaEstruturaDoGuia({ id, titulo, icone, children }: {
-  id: string; titulo: string; icone: ComponentProps<typeof Icone>['nome']; children: ReactNode;
+export function SecaoDaEstruturaDoGuia({ id, titulo, icone, apresentacao, children }: {
+  id: string; titulo: string; icone: ComponentProps<typeof Icone>['nome']; apresentacao?: 'checklist' | 'roteiro'; children: ReactNode;
 }) {
   return (
-    <section className="secao-guia-publicado" aria-labelledby={id}>
-      <h3 id={id} tabIndex={-1}><Icone nome={icone} /> {titulo}</h3>
+    <section className="secao-guia-publicado" data-apresentacao={apresentacao} aria-labelledby={id}>
+      <h3 id={id} tabIndex={-1}>{!apresentacao && <Icone nome={icone} />}{titulo}</h3>
       {children}
     </section>
   );

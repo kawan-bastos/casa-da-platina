@@ -116,16 +116,18 @@
 .conquistas-do-guia { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .conquista-do-guia, .indice-do-guia { border: 1px solid var(--borda); border-radius: 0.45rem; }
 .indice-do-guia { margin: 0; }
-.modo-platina summary { padding: 0.6rem 0.7rem; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
-.modo-platina summary:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
-.modo-platina summary:hover { color: var(--azul-claro); }
+.modo-platina :is(.conquista-do-guia, .indice-do-guia) > summary {
+  padding: 0.6rem 0.7rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.modo-platina :is(.conquista-do-guia, .indice-do-guia) > summary:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
+.modo-platina :is(.conquista-do-guia, .indice-do-guia) > summary:hover { color: var(--azul-claro); }
 .conquista-concluida { margin-inline-start: 0.55rem; color: #b5edd3; font-size: 0.8rem; font-weight: 500; }
 .corpo-conquista, .indice-do-guia > :not(summary) { padding: 0 0.7rem 0.7rem; }
 .corpo-conquista > .marcacao-guia { margin: 0.4rem 0; }
 
-.listas-do-guia { display: grid; gap: 0.55rem; }
-.lista-do-guia { min-width: 0; margin: 0; padding: 0.25rem 0.65rem 0.45rem; border: 1px solid var(--borda); border-radius: 0.45rem; }
-.lista-do-guia legend { padding-inline: 0.3rem; color: #d8e4ee; font-size: 0.85rem; }
 .marcacao-guia { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.25rem 0; cursor: pointer; font-size: 0.88rem; }
 .marcacao-guia input { flex: 0 0 auto; margin: 0; accent-color: #65c7f1; }
 .marcacao-guia:has(input[aria-disabled="true"]) { cursor: wait; }

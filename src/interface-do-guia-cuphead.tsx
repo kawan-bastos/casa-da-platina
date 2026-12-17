@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { ChecklistDoGuia, type GrupoDoChecklist } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
@@ -12,7 +13,6 @@ import type { ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { Conquista, Guia } from './pacotes';
 import { SituacaoDaPlatinaSteam } from './rastreamento-steam';
-import { ListasDeVerificacao } from './roteiro-de-platina';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
@@ -31,6 +31,23 @@ const opcoes = [
 ] as const;
 const idDaSecao = (parte: ParteDoGuia) => `cuphead-${parte}`;
 const tituloDoGuia = 'titulo-guia-cuphead';
+
+function gruposDoChecklist(guia: Guia, caminhoDoCapitulo: (id: string) => string): GrupoDoChecklist[] {
+  return [null, dlcDoCuphead].map((dlc) => ({
+    titulo: dlc ?? 'Jogo base',
+    grupos: guia.listas.filter((lista) => lista.dlc === dlc).map((lista) => {
+      const etapas = guia.etapas.filter(({ listas }) => listas.includes(lista.identificador));
+      const etapa = etapas[0];
+      return {
+        lista, id: `guia-lista-${lista.identificador}`, referencias: etapas.map(({ titulo }) => titulo),
+        introducao: lista.identificador.startsWith('moedas') && (
+          <p className="nota-do-checklist">Marque as moedas da fase depois de concluí-la.</p>
+        ),
+        rodape: etapa && <div className="vinculos-guia-publicado"><a href={caminhoDoCapitulo(etapa.identificador)}>Voltar ao capítulo</a></div>,
+      };
+    }),
+  })).filter(({ grupos }) => grupos.length > 0);
+}
 function ImagemInstrutiva({ arquivo, descricao }: { arquivo: string; descricao: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -94,7 +111,8 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
     {estado.estado === 'erro' && <div className="aviso aviso-erro" role="alert"><p>{estado.mensagem}</p>
       <button className="botao botao-secundario" onClick={recarregar}>Tentar novamente</button></div>}
     {aviso?.origem === 'roteiro' && <p role="alert">{aviso.mensagem}</p>}
-    <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}>
+    <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}
+      apresentacao={secao.parte === 'checklist' ? 'checklist' : undefined}>
       {secao.parte === 'preparacao' && <>
         <AvisoDoGuia titulo="O roteiro contém spoilers">{preparacao.aviso}</AvisoDoGuia>
         <ul className="avisos-de-preparacao">
@@ -169,17 +187,12 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
           const etapa = guia.etapas.find(({ conquistas }) => conquistas.includes(meta.identificador));
           return <>{etapa && <a href={caminho('roteiro', `guia-etapa-${etapa.identificador}`)}>Ver no roteiro</a>}{links(meta.listas)}</>;
         }} />}
-      {secao.parte === 'checklist' && <>
-        <p>Progresso de {edicoesDoCuphead[plataforma]}. Só marque moedas depois de concluir a fase. Notas e vitórias Expert são confirmações diferentes.</p>
-        <div className="capitulos-guia-publicado">{guia.listas.map((l) => <details key={l.identificador}>
-          <summary id={`guia-lista-${l.identificador}`} tabIndex={0}>{l.titulo}</summary>
-          <div className="conteudo-capitulo-publicado"><ListasDeVerificacao listas={[l]} idDoItem={(id) => `guia-item-${id}`} controles={{
-            itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
-            aoSalvar: (a) => salvar(a, 'roteiro'), textoDoSpoiler: () => null,
-          }} />
-            <a href={caminho('roteiro', `guia-etapa-${guia.etapas.find(({ listas }) => listas.includes(l.identificador))!.identificador}`)}>Voltar ao capítulo</a>
-          </div></details>)}</div>
-      </>}
+      {secao.parte === 'checklist' && <ChecklistDoGuia key={plataforma}
+        grupos={gruposDoChecklist(guia, (id) => caminho('roteiro', `guia-etapa-${id}`))}
+        idDoItem={(id) => `guia-item-${id}`} controles={{
+          itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
+          aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),
+        }} />}
       {secao.parte === 'fontes' && <>
         <p>{dados.notasDasFontes[0]}</p>
         <ul>{Object.entries(fontes).map(([nome, endereco]) => <li key={nome}><ConsultaExterna endereco={endereco}>{nome}</ConsultaExterna></li>)}</ul>

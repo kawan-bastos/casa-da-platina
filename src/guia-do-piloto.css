@@ -127,56 +127,6 @@
   border-left: 2px solid #4c98bc;
   background: #12232f;
 }
-.guia-publicado .lista-do-guia {
-  padding: 0.15rem 0.8rem 0.2rem;
-  border-color: #355568;
-  border-radius: 0.55rem;
-  background: #0b1822;
-}
-.guia-publicado .lista-do-guia legend { font-weight: 600; }
-.guia-publicado .lista-do-guia > div + div { border-top: 1px solid var(--borda); }
-.guia-publicado .marcacao-guia {
-  align-items: center;
-  gap: 0.8rem;
-  min-block-size: 2.85rem;
-  padding: 0.55rem 0.25rem;
-  color: #eff7fc;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-.guia-publicado .marcacao-guia:hover { background: #152a38; }
-.guia-publicado .marcacao-guia:has(input:disabled) { cursor: default; }
-.guia-publicado .marcacao-guia input {
-  appearance: none;
-  display: grid;
-  place-items: center;
-  inline-size: 1.3rem;
-  block-size: 1.3rem;
-  border: 1.5px solid #a8bdcc;
-  border-radius: 0.27rem;
-  background: #0b1923;
-  color: var(--ciano-inicio);
-  cursor: inherit;
-}
-.guia-publicado .marcacao-guia input:checked {
-  border-color: currentColor;
-  background: #0c2b3b;
-}
-.guia-publicado .marcacao-guia input:checked::before {
-  width: 0.4rem;
-  height: 0.64rem;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: translateY(-0.07rem) rotate(45deg);
-  content: '';
-}
-
-@media (forced-colors: active) {
-  .guia-publicado .marcacao-guia input { appearance: auto; display: block; }
-  .guia-publicado .marcacao-guia input:checked::before { content: none; }
-}
-
 .fontes-guia-publicado { display: grid; gap: 0.8rem; margin-block: 0.75rem 0; padding: 0; list-style: none; }
 .fontes-guia-publicado p { font-size: 0.875rem; }
 

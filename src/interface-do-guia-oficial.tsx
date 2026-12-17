@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ChecklistDoGuia } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
@@ -10,7 +11,6 @@ import type { ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { MapaPublicado, PontoPublicado } from './mapa-online';
 import type { Conquista, ListaDeVerificacao } from './pacotes';
-import { ListasDeVerificacao } from './roteiro-de-platina';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 
@@ -112,7 +112,8 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
       <p>{progresso.estado.mensagem}</p><button className="botao botao-secundario" type="button" onClick={progresso.recarregar}>Tentar novamente</button>
     </div>}
     {progresso.aviso && <p role="alert">{progresso.aviso.mensagem}</p>}
-    <SecaoDaEstruturaDoGuia id={idDaSecao(secao)} titulo={secao.titulo} icone={secao.icone}>
+    <SecaoDaEstruturaDoGuia id={idDaSecao(secao)} titulo={secao.titulo} icone={secao.icone}
+      apresentacao={secao.parte === 'checklist' ? 'checklist' : undefined}>
       {secao.parte === 'preparacao' && <>
         <AvisoDoGuia titulo="O roteiro contém spoilers">{dados.preparacao.aviso}</AvisoDoGuia>
         <ul className="avisos-de-preparacao">{dados.preparacao.blocos.map(({ titulo, paragrafos }) => <li key={titulo}>
@@ -180,16 +181,16 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
             >= capitulos.findIndex(({ id }) => id === meta.spoiler?.revelar_na_etapa)) ? meta.texto : null}
         detalhes={(meta) => <><a href={caminho('roteiro', `guia-etapa-${porMeta.get(meta.identificador)?.capitulo}`)}>Ver no roteiro</a>
           {links(meta.listas)}{linksDoMapa((ponto) => ponto.conquistas.includes(meta.identificador))}</>} />}
-      {secao.parte === 'checklist' && <div className="capitulos-guia-publicado">
-        {verificacoes.map((lista) => <details key={lista.identificador}>
-          <summary id={`guia-lista-${lista.identificador}`}>{lista.titulo}</summary>
-          <div className="conteudo-capitulo-publicado"><ListasDeVerificacao listas={[lista]}
-            renderizarComplementoDoItem={(item) => linksDoMapa((ponto) => ponto.itens.includes(item.identificador))}
-            idDoItem={(id) => `guia-item-${id}`} controles={{ itens: new Set(avancado?.itens_concluidos),
-              gravando: !avancado || progresso.gravando, aoSalvar: (alteracao) => progresso.salvar(alteracao, 'roteiro'),
-              textoDoSpoiler: () => null }} /></div>
-        </details>)}
-      </div>}
+      {secao.parte === 'checklist' && <ChecklistDoGuia key={edicao.id}
+        grupos={verificacoes.map((lista) => ({
+          lista, id: `guia-lista-${lista.identificador}`,
+          referencias: capitulos.filter((entrada) => entrada.listas?.includes(lista.identificador)).map(({ titulo, local }) => `${titulo} ${local}`),
+        }))}
+        renderizarComplementoDoItem={(item) => linksDoMapa((ponto) => ponto.itens.includes(item.identificador))}
+        idDoItem={(id) => `guia-item-${id}`} controles={{
+          itens: new Set(avancado?.itens_concluidos), gravando: !avancado || progresso.gravando,
+          aoSalvar: (alteracao) => progresso.salvar(alteracao, 'roteiro'),
+        }} />}
     </SecaoDaEstruturaDoGuia>
     {listas.length > 0 && <footer className="rodape-guia-publicado">
       <a className="ligacao-inicio" href={caminho('checklist')}

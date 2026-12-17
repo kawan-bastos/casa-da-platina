@@ -1,0 +1,231 @@
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { normalizarTextoDeBusca } from './busca';
+import { eventoDeAlvoOcultoNoChecklist, focarNoGuia } from './estrutura-do-guia';
+import { Icone } from './inicio';
+import type { ItemDeLista, ListaDeVerificacao } from './pacotes';
+import type { AlteracaoProgresso } from './progresso';
+import type { ConsultaDeSpoilers } from './spoilers';
+import './checklist-do-guia.css';
+
+type ControlesDoChecklist = {
+  itens: ReadonlySet<string>;
+  gravando: boolean;
+  aoSalvar: (alteracao: AlteracaoProgresso) => Promise<boolean>;
+  textoDoSpoiler?: ConsultaDeSpoilers;
+};
+
+type ApresentacaoDosItens = {
+  idDoItem?: (identificador: string) => string;
+  renderizarComplementoDoItem?: (item: ItemDeLista) => ReactNode;
+};
+
+export type GrupoDoChecklist = {
+  id?: string;
+  referencias?: readonly string[];
+  introducao?: ReactNode;
+  rodape?: ReactNode;
+} & (
+  { lista: ListaDeVerificacao; titulo?: string } |
+  { grupos: readonly GrupoDoChecklist[]; titulo: string }
+);
+
+export function DetalheComSpoiler({ texto }: { texto: string | null }) {
+  if (texto === null) return null;
+  return <p className="detalhe-com-spoiler"><strong>Spoiler</strong>{texto}</p>;
+}
+
+function itemMarcado(item: ItemDeLista, itens: ReadonlySet<string>) {
+  return item.automatico === true || itens.has(item.identificador);
+}
+
+function ItensDoChecklist({ itens, visiveis, controles, idDoItem, renderizarComplementoDoItem }: ApresentacaoDosItens & {
+  itens: readonly ItemDeLista[];
+  visiveis?: ReadonlySet<string>;
+  controles: ControlesDoChecklist;
+}) {
+  return <ul className="itens-do-checklist">
+    {itens.map((item) => {
+      const id = idDoItem?.(item.identificador);
+      const marcado = itemMarcado(item, controles.itens);
+      const separador = item.texto.indexOf(' · ');
+      const titulo = separador > 0 ? item.texto.slice(0, separador) : item.texto;
+      const complemento = separador > 0 ? item.texto.slice(separador + 3) : '';
+      const oculto = visiveis ? !visiveis.has(item.identificador) : false;
+      return <li className="item-do-checklist" key={item.identificador} hidden={oculto}
+        data-oculto-pelo-checklist={oculto || undefined} data-marcado={marcado || undefined}
+        id={item.automatico ? id : undefined} tabIndex={item.automatico && id ? -1 : undefined}>
+        <label className="marcacao-do-checklist">
+          <input id={item.automatico ? undefined : id} data-item-do-checklist={item.identificador} type="checkbox" checked={marcado}
+            disabled={item.automatico} aria-disabled={controles.gravando || undefined}
+            onChange={(evento) => {
+              if (!controles.gravando) void controles.aoSalvar({
+                tipo: 'item_de_lista', identificador: item.identificador, concluido: evento.currentTarget.checked,
+              });
+            }} />
+          <span className="texto-do-item-do-checklist">
+            <span>{titulo}</span>
+            {complemento && <span className="complemento-do-item-do-checklist">{complemento}</span>}
+            {item.automatico && <span className="complemento-do-item-do-checklist">Marcação automática</span>}
+          </span>
+        </label>
+        <DetalheComSpoiler texto={controles.textoDoSpoiler?.(item.spoiler) ?? null} />
+        {renderizarComplementoDoItem?.(item)}
+      </li>;
+    })}
+  </ul>;
+}
+
+export function ListasDeVerificacao({ listas, controles }: {
+  listas: readonly ListaDeVerificacao[];
+  controles: ControlesDoChecklist;
+}) {
+  return <div className="listas-da-etapa">
+    {listas.map((lista) => <fieldset className="lista-da-etapa" key={lista.identificador}>
+      <legend>{lista.titulo}{lista.dlc && <span className="rotulo-dlc"> · {lista.dlc}</span>}</legend>
+      <ItensDoChecklist itens={lista.itens} controles={controles} />
+    </fieldset>)}
+  </div>;
+}
+
+type GrupoPreparado = {
+  grupo: GrupoDoChecklist;
+  titulo: string;
+  total: number;
+  marcados: number;
+  resultados: number;
+  visiveis?: Set<string>;
+  filhos?: GrupoPreparado[];
+};
+
+function prepararGrupo(grupo: GrupoDoChecklist, itens: ReadonlySet<string>, termos: readonly string[],
+  soPendentes: boolean, contexto = ''): GrupoPreparado {
+  const titulo = grupo.titulo ?? ('lista' in grupo ? grupo.lista.titulo : '');
+  const textoDoGrupo = normalizarTextoDeBusca([contexto, titulo, 'lista' in grupo ? grupo.lista.titulo : '',
+    ...(grupo.referencias ?? [])].join(' '));
+  if ('grupos' in grupo) {
+    const filhos = grupo.grupos.map((filho) => prepararGrupo(filho, itens, termos, soPendentes, textoDoGrupo));
+    return {
+      grupo, titulo, filhos,
+      total: filhos.reduce((soma, filho) => soma + filho.total, 0),
+      marcados: filhos.reduce((soma, filho) => soma + filho.marcados, 0),
+      resultados: filhos.reduce((soma, filho) => soma + filho.resultados, 0),
+    };
+  }
+
+  let marcados = 0;
+  const visiveis = new Set<string>();
+  for (const item of grupo.lista.itens) {
+    const marcado = itemMarcado(item, itens);
+    if (marcado) marcados += 1;
+    if (soPendentes && marcado) continue;
+    const texto = termos.length ? `${textoDoGrupo} ${normalizarTextoDeBusca(item.texto)}` : '';
+    if (termos.every((termo) => texto.includes(termo))) visiveis.add(item.identificador);
+  }
+  return { grupo, titulo, total: grupo.lista.itens.length, marcados, resultados: visiveis.size, visiveis };
+}
+
+function GruposDoChecklist({ grupos, controles, buscaAtiva, filtrando, ...apresentacao }: ApresentacaoDosItens & {
+  grupos: readonly GrupoPreparado[];
+  controles: ControlesDoChecklist;
+  buscaAtiva: boolean;
+  filtrando: boolean;
+}) {
+  return <div className="grupos-do-checklist">
+    {grupos.map(({ grupo, titulo, total, marcados, resultados, visiveis, filhos }) => {
+      const oculto = filtrando && !resultados;
+      return <details className="grupo-do-checklist" key={grupo.id ?? ('lista' in grupo ? grupo.lista.identificador : titulo)}
+        open={buscaAtiva || undefined} hidden={oculto} data-oculto-pelo-checklist={oculto || undefined}>
+        <summary id={grupo.id}>
+          <span>{titulo}</span>
+          <span className="contagem-do-checklist" title={`${marcados} de ${total} marcados`}>{marcados} / {total}</span>
+          <Icone nome="chevron" />
+        </summary>
+        <div className="conteudo-do-grupo-do-checklist">
+          {grupo.introducao}
+          {'lista' in grupo && <ItensDoChecklist itens={grupo.lista.itens} visiveis={visiveis}
+            controles={controles} {...apresentacao} />}
+          {filhos && <GruposDoChecklist grupos={filhos} controles={controles} buscaAtiva={buscaAtiva}
+            filtrando={filtrando} {...apresentacao} />}
+          {grupo.rodape}
+        </div>
+      </details>;
+    })}
+  </div>;
+}
+
+export function ChecklistDoGuia({ grupos, controles, ...apresentacao }: ApresentacaoDosItens & {
+  grupos: readonly GrupoDoChecklist[];
+  controles: ControlesDoChecklist;
+}) {
+  const raiz = useRef<HTMLDivElement>(null);
+  const pendentes = useRef<HTMLInputElement>(null);
+  const reposicionarAposMarcar = useRef<{ caixa: HTMLInputElement; identificador: string } | null>(null);
+  const [busca, definirBusca] = useState('');
+  const [soPendentes, definirSoPendentes] = useState(false);
+  const [alvoOculto, definirAlvoOculto] = useState<string>();
+  const consulta = normalizarTextoDeBusca(busca);
+  const termos = consulta ? consulta.split(/\s+/) : [];
+  const filtrando = termos.length > 0 || soPendentes;
+  const preparados = grupos.map((grupo) => prepararGrupo(grupo, controles.itens, termos, soPendentes));
+  const resultados = preparados.reduce((soma, grupo) => soma + grupo.resultados, 0);
+
+  useLayoutEffect(() => {
+    const elemento = raiz.current;
+    function revelar(evento: Event) {
+      const { detail: id } = evento as CustomEvent<string>;
+      definirBusca('');
+      definirSoPendentes(false);
+      definirAlvoOculto(id);
+    }
+    elemento?.addEventListener(eventoDeAlvoOcultoNoChecklist, revelar);
+    return () => elemento?.removeEventListener(eventoDeAlvoOcultoNoChecklist, revelar);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!alvoOculto) return;
+    focarNoGuia(alvoOculto);
+    definirAlvoOculto(undefined);
+  }, [alvoOculto]);
+
+  useLayoutEffect(() => {
+    const solicitacao = reposicionarAposMarcar.current;
+    if (!solicitacao || !controles.itens.has(solicitacao.identificador)) return;
+    reposicionarAposMarcar.current = null;
+    const { caixa } = solicitacao;
+    if (!caixa.closest('[hidden]') || (document.activeElement !== caixa && document.activeElement !== document.body)) return;
+    const caixas = Array.from(raiz.current?.querySelectorAll<HTMLInputElement>('.marcacao-do-checklist input') ?? []);
+    const proxima = caixas.slice(caixas.indexOf(caixa) + 1).find((item) =>
+      !item.disabled && !item.closest('[hidden], details:not([open])'));
+    (proxima ?? pendentes.current)?.focus();
+  }, [controles.itens]);
+
+  async function salvar(alteracao: AlteracaoProgresso) {
+    const ativa = document.activeElement;
+    if (soPendentes && alteracao.tipo === 'item_de_lista' && alteracao.concluido &&
+      ativa instanceof HTMLInputElement && ativa.dataset.itemDoChecklist === alteracao.identificador && raiz.current?.contains(ativa)) {
+      reposicionarAposMarcar.current = { caixa: ativa, identificador: alteracao.identificador };
+    }
+    const confirmou = await controles.aoSalvar(alteracao);
+    if (!confirmou) reposicionarAposMarcar.current = null;
+    return confirmou;
+  }
+
+  return <div className="checklist-do-guia" ref={raiz}>
+    <div className="controles-do-checklist">
+      <label className="campo busca-do-checklist">Buscar item ou local
+        <span><Icone nome="busca" /><input type="search" value={busca}
+          onChange={(evento) => definirBusca(evento.currentTarget.value)} /></span>
+      </label>
+      <label className="so-pendentes-do-checklist">
+        <input type="checkbox" ref={pendentes} checked={soPendentes}
+          onChange={(evento) => definirSoPendentes(evento.currentTarget.checked)} />
+        Só pendentes
+      </label>
+    </div>
+    <div className="resultado-do-checklist" role="status">
+      {filtrando && (resultados === 0 ? 'Nenhum item encontrado.' : resultados === 1 ? '1 item encontrado' : `${resultados} itens encontrados`)}
+    </div>
+    <GruposDoChecklist grupos={preparados} controles={{ ...controles, aoSalvar: salvar }}
+      filtrando={filtrando} buscaAtiva={termos.length > 0} {...apresentacao} />
+  </div>;
+}
