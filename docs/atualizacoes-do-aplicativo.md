@@ -6,6 +6,8 @@ Se a verificação de abertura encontrar uma versão superior, o aplicativo most
 
 Depois que uma versão superior substituir a instalação existente, o app mostra **O que mudou** na primeira abertura dessa versão. Isso vale tanto para a instalação iniciada no app quanto para o setup executado manualmente sobre a versão anterior. O NSIS registra a troca ao concluir a instalação. Ao abrir, o app compara a versão registrada com a do executável e lê as notas incluídas no pacote, mesmo sem internet. Uma instalação nova ou uma reinstalação da mesma versão abre normalmente. O usuário fecha as notas com **Continuar** ou `Esc`.
 
+Quando as notas excedem a altura do quadro, o texto tem rolagem vertical própria. O título, a versão instalada e o botão **Continuar** ficam fora da área de rolagem. Use o mouse ou o touchpad sobre o texto. Pelo teclado, use `Tab` para dar foco ao quadro **Notas da versão** e role com as setas.
+
 Quem instalou a v0.11.0 ou o setup local anterior da v0.12.0 precisa instalar uma vez o novo setup da release. O canal vem embutido nessa compilação, que usa o mesmo identificador `com.casadaplatina.app` e o NSIS por usuário. Em uma atualização sobre a instalação atual, o assistente usa a mesma pasta do aplicativo e o perfil continua com seus dados locais.
 
 ## Conferir o pop-up no debug
