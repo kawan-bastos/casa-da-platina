@@ -8,7 +8,6 @@ import './configuracoes.css';
 const categorias = [
   { identificador: 'geral', titulo: 'Geral', icone: 'configuracoes' },
   { identificador: 'aparencia', titulo: 'Aparência', icone: 'aparencia' },
-  { identificador: 'desempenho', titulo: 'Desempenho', icone: 'desempenho' },
   { identificador: 'acessibilidade', titulo: 'Acessibilidade', icone: 'acessibilidade' },
   { identificador: 'atualizacoes', titulo: 'Atualizações', icone: 'atualizacoes' },
   { identificador: 'backup', titulo: 'Backup e recuperação', icone: 'recuperacao' },
@@ -35,11 +34,10 @@ const descricoesEmPreparacao = {
   acessibilidade: 'As opções de tamanho do texto e movimento da interface estão em preparação.',
 };
 
-export function Configuracoes({ categoria, titulo, geral, desempenho, armazenamento, aoRestaurar }: {
+export function Configuracoes({ categoria, titulo, geral, armazenamento, aoRestaurar }: {
   categoria: Categoria;
   titulo: RefObject<HTMLHeadingElement | null>;
   geral: ReactNode;
-  desempenho: ReactNode;
   armazenamento: ReactNode;
   aoRestaurar: () => void;
 }) {
@@ -66,7 +64,6 @@ export function Configuracoes({ categoria, titulo, geral, desempenho, armazename
           <h2 id="titulo-da-categoria" ref={titulo} tabIndex={-1}>{selecionada.titulo}</h2>
           {categoria === 'backup' ? <BackupERecuperacao aoRestaurar={aoRestaurar} />
             : categoria === 'geral' ? geral
-            : categoria === 'desempenho' ? desempenho
             : categoria === 'armazenamento' ? armazenamento
             : categoria === 'atualizacoes' ? <Atualizacoes />
             : <p>{descricoesEmPreparacao[categoria]}</p>}

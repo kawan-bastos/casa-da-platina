@@ -16,8 +16,6 @@ import { acompanharConexao, lerConexao } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, useImagemDoJogoOnline,
   temConquistasSteam, type DadosDoJogoOnline, type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
-import type { QualidadeDasCapas } from './preferencias-de-desempenho';
-import { useRolagemDaFileira } from './rolagem-do-catalogo';
 import './catalogo-online.css';
 
 type Consulta<Dados> =
@@ -35,8 +33,6 @@ type PropriedadesDaBusca = {
   lista: ReturnType<typeof usePaginaDoCatalogo>;
   pacotes: Pacote[];
   colecao?: ColecaoDoCatalogo;
-  rolagemAutomatica: boolean;
-  qualidadeDasCapas: QualidadeDasCapas;
 };
 
 const secoesDoCatalogo = [
@@ -46,11 +42,11 @@ const secoesDoCatalogo = [
   { colecao: 'descobrir', titulo: 'Jogos para descobrir' },
 ] as const;
 
-function ImagemDoCartao({ jogo, variante }: { jogo: DadosDoJogoOnline; variante: QualidadeDasCapas }) {
-  const arte = useImagemDoJogoOnline({ identificador: jogo.id_arte, panoramica: true, variante,
+function ImagemDoCartao({ jogo }: { jogo: DadosDoJogoOnline }) {
+  const arte = useImagemDoJogoOnline({ identificador: jogo.id_arte, panoramica: true,
     incluida: temConquistasSteam(jogo) ? imagensIncluidasDoWitcher.destaque
       : jogo.id_aplicativo_steam === idSteamDoSilentHill ? arteDoSilentHill : jogo.id_aplicativo_steam === idSteamDoCuphead ? arteDoCuphead : undefined });
-  const capa = useImagemDoJogoOnline({ identificador: !jogo.id_arte || arte.url === null ? jogo.id_capa : null, variante });
+  const capa = useImagemDoJogoOnline({ identificador: !jogo.id_arte || arte.url === null ? jogo.id_capa : null });
   const imagem = arte.url ? arte : capa;
 
   return (
@@ -67,13 +63,12 @@ function caminhoDoCartao(caminho: string, colecao?: ColecaoDoCatalogo) {
   return colecao ? `${caminho}?origem=colecao-${colecao}` : caminho;
 }
 
-function ListaDoCatalogo({ jogos, oficiais = [], colecao, fileira, referencia, qualidadeDasCapas }: {
+function ListaDoCatalogo({ jogos, oficiais = [], colecao, fileira = false, referencia }: {
   jogos: JogoOnline[];
   oficiais?: EntradaDeGuiaOnline[];
   colecao?: ColecaoDoCatalogo;
-  fileira?: Ref<HTMLDivElement>;
+  fileira?: boolean;
   referencia?: Ref<HTMLUListElement>;
-  qualidadeDasCapas: QualidadeDasCapas;
 }) {
   if (!jogos.length && !oficiais.length) return null;
 
@@ -82,7 +77,7 @@ function ListaDoCatalogo({ jogos, oficiais = [], colecao, fileira, referencia, q
       {jogos.map((jogo) => (
         <li key={jogo.identificador}>
           <a className="cartao-da-descoberta" href={caminhoDoCartao(caminhoDoJogoOnline(jogo), colecao)}>
-            <ImagemDoCartao jogo={jogo} variante={qualidadeDasCapas} />
+            <ImagemDoCartao jogo={jogo} />
             <span>{jogo.titulo}</span>
           </a>
         </li>
@@ -97,11 +92,10 @@ function ListaDoCatalogo({ jogos, oficiais = [], colecao, fileira, referencia, q
       </li>)}
     </ul>
   );
-  return fileira ? <div ref={fileira} className="janela-da-fileira-catalogo">{lista}</div> : lista;
+  return fileira ? <div className="janela-da-fileira-catalogo">{lista}</div> : lista;
 }
 
-export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes, colecao,
-  rolagemAutomatica, qualidadeDasCapas }: PropriedadesDaBusca) {
+export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, plataforma, aoBuscar, lista, pacotes, colecao }: PropriedadesDaBusca) {
   const resultados = useRef<HTMLUListElement>(null);
   const novoCartao = useRef<number | null>(null);
   const { jogos: jogosOnline, primeiraPagina, carregando, conectado, erro, temMais, tentarNovamente, carregarMais,
@@ -119,8 +113,6 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
   const jogos = combinarComOIncluido(jogosOnline, buscarNoCatalogoIncluido(termoAplicado, plataforma))
     .filter(({ identificador }) => !idsOficiais.has(identificador));
   const jogosParaDescobrir = combinarComOIncluido(primeiraPagina.filter(temConquistasSteam), jogosNaColecaoEditorial('descobrir'));
-  const fileira = useRolagemDaFileira(mostrarDescoberta
-    ? jogosParaDescobrir.length + oficiais.filter(({ ficha }) => ficha?.colecao === 'descobrir').length : 0, rolagemAutomatica);
   const filtroLocal = plataformasDoFiltro.find(({ identificador }) => identificador === plataforma)?.nomesLocais;
   const associados = new Set(jogos.map((jogo) => pacoteDaEdicao(jogo, pacotes)?.jogo.identificador));
   const pacoteDoPiloto = pacoteDaEdicao(dadosDoPiloto, pacotes);
@@ -230,7 +222,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
                 )}
               </header>
               {jogosDaSecao.length || fichas.length ? <ListaDoCatalogo jogos={jogosDaSecao} oficiais={fichas} colecao={secao.colecao}
-                qualidadeDasCapas={qualidadeDasCapas} fileira={mostrarDescoberta && secao.colecao === 'descobrir' ? fileira : undefined} />
+                fileira={mostrarDescoberta && secao.colecao === 'descobrir'} />
                 : <p className="aviso-da-colecao-catalogo">Nenhum jogo nesta coleção por enquanto.</p>}
             </section>
             );
@@ -257,7 +249,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
               }}>Limpar filtros</button>
             )}
           </header>
-          <ListaDoCatalogo jogos={jogos} oficiais={oficiais} colecao={colecao} referencia={resultados} qualidadeDasCapas={qualidadeDasCapas} />
+          <ListaDoCatalogo jogos={jogos} oficiais={oficiais} colecao={colecao} referencia={resultados} />
           {conectado && temMais && erro == null && (
             <button className="botao botao-secundario carregar-mais-catalogo" type="button"
               aria-disabled={carregando} onClick={() => { if (!carregando) verMais(); }}>Carregar mais jogos</button>
@@ -272,7 +264,7 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
             {mostrarGuiaLocal && (
               <li>
                 <a className="cartao-da-descoberta" href={caminhoDoCartao(caminhoDoPiloto, colecao)}>
-                  <ImagemDoCartao jogo={dadosDoPiloto} variante={qualidadeDasCapas} />
+                  <ImagemDoCartao jogo={dadosDoPiloto} />
                   <span>{guiaPublicado.jogo.titulo}</span>
                 </a>
               </li>

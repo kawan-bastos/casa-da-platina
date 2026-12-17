@@ -40,7 +40,6 @@ const desenhos = {
   configuracoes: 'M9.5 3h5l.6 2.8 2 .9 2.5-.9 2.5 4.3-2 1.9v2l2 1.9-2.5 4.3-2.5-.9-2 .9-.6 2.8h-5l-.6-2.8-2-.9-2.5.9-2.5-4.3 2-1.9v-2l-2-1.9 2.5-4.3 2.5.9 2-.9L9.5 3ZM15 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   busca: 'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-2 5 5',
   aparencia: 'M14.5 6.5 18 3a2.1 2.1 0 1 1 3 3l-7.5 7.5-3-3 4-4ZM10.5 10.5 8 13m5.5.5L11 16m0 0c0 2.8-2.2 5-5 5H3c1.5-1.2 1.2-2.8 1.8-4.5A4 4 0 0 1 8 13l3 3Z',
-  desempenho: 'M4.5 19a9 9 0 1 1 15 0M12 7v1m-5 2 1 1m8 0 1-1m-5 5 3-3m-3 3h.01',
   acessibilidade: 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 10l7 1 7-1m-7 1v4m0 0-4 6m4-6 4 6',
   atualizacoes: 'M20 7a9 9 0 0 0-15 3m15-7v4h-4M4 17a9 9 0 0 0 15-3M4 21v-4h4',
   recuperacao: 'M3 12a9 9 0 1 1 2.6 6.4M3 8v4h4m5-5v5l3 2',
@@ -213,7 +212,6 @@ type Propriedades = {
   catalogo: EstadoCatalogo;
   selecao: ReturnType<typeof usePaginaDoCatalogo>;
   aoRecarregar: () => void;
-  efeitosReduzidos: boolean;
 };
 
 type DestaqueEditorial = {
@@ -234,7 +232,7 @@ const destaquesIncluidos: DestaqueEditorial[] = [
   pagina: caminhoDaFicha(pacote.jogo), guia: caminhoDaFicha(pacote.jogo, destinoParaAbrirGuia(pacote.jogo)),
 }));
 
-export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Propriedades) {
+export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : pacotesVazios;
   const ordenados = useMemo(() => jogosLocaisReais(pacotes).sort((primeiro, segundo) => ordemDeTitulos.compare(primeiro.jogo.titulo, segundo.jogo.titulo)), [pacotes]);
   const guiasLocais = useMemo(() => ordenados.filter(({ guia }) => guia), [ordenados]);
@@ -298,7 +296,6 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
             <button type="button" aria-label="Próximo destaque" onClick={() => mudarDestaque()}><Icone nome="chevron" /></button>
           </div>}
           aoAvancarAutomaticamente={mudarDestaque}
-          efeitosReduzidos={efeitosReduzidos}
           contexto={destaque.plataformas.join(' · ')}
           subtitulo={destaque.descricao}>
           <a className="botao ver-jogo-destaque" href={destaque.pagina}>
@@ -306,7 +303,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar, efeitosReduzidos }: Pr
           </a>
         </DestaqueDoJogo>
         <section className="painel-inicio painel-progresso-do-inicio" aria-labelledby="meu-progresso">
-          {!efeitosReduzidos && <BordaDoResumo />}
+          <BordaDoResumo />
           <header className="titulo-secao-inicio">
             <h2 id="meu-progresso" tabIndex={-1}>Meu progresso</h2>
             <a className="ligacao-inicio" href={caminhoDoMeuProgresso}>Ver detalhes <Icone nome="avancar" /></a>

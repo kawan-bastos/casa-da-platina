@@ -66,16 +66,16 @@ function MidiaDoDestaque({ atual, animarTroca }: { atual: Midia; animarTroca: bo
 }
 
 export function DestaqueDoJogo({ jogo, classe, contexto, subtitulo, nivel: Titulo = 'h1', tituloRef, controles,
-  efeitosReduzidos = false, aoAvancarAutomaticamente, imagens, children }: {
+  aoAvancarAutomaticamente, imagens, children }: {
   jogo: DadosDoJogoOnline & { identificador?: number }; classe: string; contexto?: string; subtitulo?: string;
   nivel?: 'h1' | 'h2'; tituloRef?: Ref<HTMLHeadingElement>; controles?: ReactNode;
-  efeitosReduzidos?: boolean; aoAvancarAutomaticamente?: () => void; imagens?: ImagensDoJogo; children?: ReactNode;
+  aoAvancarAutomaticamente?: () => void; imagens?: ImagensDoJogo; children?: ReactNode;
 }) {
   const id = useId();
   const [comFoco, definirComFoco] = useState(false);
   const [comPonteiro, definirComPonteiro] = useState(false);
   const texto = useRef<HTMLDivElement>(null);
-  const animarTroca = Boolean(controles) && !efeitosReduzidos;
+  const animarTroca = Boolean(controles);
   const chave = `${jogo.identificador ?? jogo.titulo}:${jogo.id_arte}:${jogo.id_capa}`;
   const edicao = jogo.edicao && jogo.titulo.endsWith(jogo.edicao) ? jogo.edicao : null;
   const nome = edicao ? jogo.titulo.slice(0, -edicao.length).trimEnd().replace(/\s+[—–-]$/, '') : jogo.titulo;
