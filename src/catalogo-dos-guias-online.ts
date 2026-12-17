@@ -15,7 +15,7 @@ export type ResumoDeGuiaOnline = {
 export type EntradaDeGuiaOnline = ResumoDeGuiaOnline & {
   mapa?: { versao: string; formato: 1 | 2 };
   ficha?: {
-    formato: 1; imagem?: string; resumo: string; colecao?: (typeof colecoesOficiais)[number];
+    formato: 1; imagem?: string; arte?: string; resumo: string; colecao?: (typeof colecoesOficiais)[number];
     destaque?: true; idIgdb?: number; plataformasIgdb?: number[];
   };
 };
@@ -58,6 +58,7 @@ function lerResumoDaFicha(valor: unknown): EntradaDeGuiaOnline['ficha'] {
   if (!ehObjeto(valor) || valor.formato !== 1 || typeof valor.resumo !== 'string' || !valor.resumo.trim()) return;
   return {
     formato: 1, resumo: valor.resumo, imagem: ehMidiaDeGuiaOficial(valor.imagem) ? valor.imagem : undefined,
+    arte: ehMidiaDeGuiaOficial(valor.arte) ? valor.arte : undefined,
     colecao: colecoesOficiais.find((colecao) => colecao === valor.colecao), destaque: valor.destaque === true ? true : undefined,
     idIgdb: ehIdIgdb(valor.idIgdb) ? valor.idIgdb : undefined,
     plataformasIgdb: Array.isArray(valor.plataformasIgdb) ? valor.plataformasIgdb.filter(ehIdIgdb) : undefined,

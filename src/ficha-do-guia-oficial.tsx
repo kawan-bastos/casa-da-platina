@@ -92,7 +92,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const marcadas = new Set(progresso.estado.estado === 'pronto' ? progresso.estado.progresso.conquistas_concluidas : []);
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
     id_capa: null, id_arte: null, id_aplicativo_steam: null };
-  const arte = dados.arte ?? entrada.ficha?.imagem ?? dados.capa;
+  const arte = dados.arte ?? entrada.ficha?.arte ?? entrada.ficha?.imagem ?? dados.capa;
   const plataformas = entrada.plataformas.join(' · ');
   const acao = <AcaoDaPlatina fichaOficial={id} plataforma={edicao.id} />;
   return <div className={`ficha-piloto ${guiaOuMapa ? 'ficha-piloto-com-guia' : 'ficha-piloto-com-historico'}${aba === 'mapa' ? ' ficha-piloto-com-mapa' : ''}`}>

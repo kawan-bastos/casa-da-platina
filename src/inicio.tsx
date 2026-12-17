@@ -246,7 +246,8 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
     const { id, titulo, plataformas, ficha } = entradaOficial;
     if (!ficha?.destaque || !ficha.imagem) return [];
     return [{
-      id, plataformas, entradaOficial, descricao: ficha.resumo, imagens: { capa: ficha.imagem, destaque: ficha.imagem },
+      id, plataformas, entradaOficial, descricao: ficha.resumo,
+      imagens: { capa: ficha.imagem, destaque: ficha.arte ?? ficha.imagem },
       jogo: { titulo, plataformas, edicao: null, slug: id, id_aplicativo_steam: null, id_capa: null, id_arte: null },
       pagina: caminhoDaFichaOficial(id), guia: caminhoDaFichaOficial(id, { secao: 'guia' }),
     }];
