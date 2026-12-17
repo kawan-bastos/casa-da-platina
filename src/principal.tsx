@@ -12,7 +12,7 @@ import { ProvedorDoRastreamentoSteam } from './rastreamento-steam';
 import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoFiltrado,
-  caminhoDoInicio, caminhoDoMeuProgresso, caminhoDoProgressoInicial, caminhoDosGuias, caminhoDosMapas, caminhoDoSobreMais,
+  caminhoDoInicio, caminhoDoMeuProgresso, caminhoDoProgressoInicial, caminhoDosGuias, caminhoDosMapas, caminhoDosPacotesLocais, caminhoDoSobreMais,
   colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, idDaFichaOficial, linkDeVoltaDoJogo, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
@@ -66,6 +66,9 @@ function Aplicativo() {
   const rotaOnline = lerRotaDoJogoOnline(caminho);
   const identificadorOnline = rotaOnline?.identificador;
   const [pagina, parametros] = caminho.split('?');
+  const paginaPacotesLocais = caminho === caminhoDosPacotesLocais;
+  const paginaAntigaDeArmazenamento = pagina === '#/armazenamento'
+    || (pagina === caminhoDasConfiguracoes && new URLSearchParams(parametros).get('categoria') === 'armazenamento');
   const paginaPiloto = pagina === caminhoDoPiloto;
   const paginaSilentHill = pagina === caminhoDoSilentHill;
   const paginaCuphead = pagina === caminhoDoCuphead;
@@ -171,13 +174,13 @@ function Aplicativo() {
   const destinoCanonico = abrirPacoteNaPaginaCanonica ? caminhoDoPiloto
     : rotaOnline?.antiga ? caminhoDoJogoOnline(rotaOnline.identificador)
       : caminho === '#/backup' ? caminhoDaCategoria('backup')
-        : caminho === '#/armazenamento' ? caminhoDaCategoria('armazenamento') : undefined;
+        : paginaAntigaDeArmazenamento ? caminhoDosPacotesLocais : undefined;
   useEffect(() => {
     if (!destinoCanonico || window.location.hash !== caminho) return;
-    const consulta = new URLSearchParams(caminho.split('?')[1]);
+    const consulta = new URLSearchParams(paginaAntigaDeArmazenamento ? undefined : parametros);
     if (abrirPacoteNaPaginaCanonica) consulta.set('conteudo', 'instalado');
     window.location.replace(destinoCanonico + (consulta.size ? '?' + consulta : ''));
-  }, [abrirPacoteNaPaginaCanonica, caminho, destinoCanonico]);
+  }, [abrirPacoteNaPaginaCanonica, caminho, destinoCanonico, paginaAntigaDeArmazenamento, parametros]);
 
   useEffect(() => {
     if (abriuSecao || paginaConfiguracoes || paginaSaibaMais) return;
@@ -333,7 +336,7 @@ function Aplicativo() {
       })} />;
   }
 
-  let titulo = 'Catálogo de Jogos';
+  let titulo = paginaPacotesLocais ? 'Pacotes locais' : 'Catálogo de Jogos';
   let conteudoPrincipal: ReactNode;
   if (paginaInicio) {
     titulo = 'Início';
@@ -365,25 +368,7 @@ function Aplicativo() {
             salvarMinimizarAoFechar(minimizar);
             definirMinimizarAoFechar(minimizar);
           }} />}
-        aoRestaurar={() => definirGeracaoDoProgresso((atual) => atual + 1)}
-        armazenamento={(
-          <section className="painel pacotes-locais-configuracoes" aria-labelledby="titulo-pacotes-locais">
-            <h3 id="titulo-pacotes-locais">Pacotes locais</h3>
-            <p>Instale pacotes opcionais para adicionar guias, mapas e checklists ao dispositivo.</p>
-            {catalogo.estado === 'carregando' && <p role="status">Carregando pacotes…</p>}
-            {catalogo.estado === 'erro' && (
-              <>
-                <p role="alert">{catalogo.mensagem}</p>
-                <button className="botao botao-secundario" type="button" onClick={recarregarCatalogo}>Tentar novamente</button>
-              </>
-            )}
-            {catalogo.estado === 'pronto' && (
-              <button className="botao botao-secundario" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
-                {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
-              </button>
-            )}
-          </section>
-        )} />
+        aoRestaurar={() => definirGeracaoDoProgresso((atual) => atual + 1)} />
     );
   } else if (paginaSaibaMais) {
     conteudoPrincipal = <SaibaMais secao={new URLSearchParams(parametros).get('secao')} titulo={tituloPagina} />;
@@ -486,7 +471,7 @@ function Aplicativo() {
         <main ref={areaPrincipal} tabIndex={-1}
           className={paginaCatalogo ? 'pagina-inicio pagina-descoberta' : paginaPiloto || paginaSilentHill || paginaCuphead || guiaOficial ? 'pagina-inicio pagina-ficha' : paginaDoCatalogo ? 'pagina-inicio pagina-catalogo-online'
           : paginaGuias ? 'pagina-inicio pagina-guias' : comNavegacaoLateral ? 'pagina-inicio' : 'largura pagina'}>
-          {(paginaDeJogo || paginaSteam) && (
+          {(paginaDeJogo || paginaSteam || paginaPacotesLocais) && (
             <a className="voltar-catalogo" href={caminhoDeVolta}>
               <span aria-hidden="true">← </span>{textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
