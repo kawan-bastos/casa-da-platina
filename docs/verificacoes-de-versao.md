@@ -8,7 +8,7 @@ A aba **Desempenho** saiu das configurações junto com seu ícone, seus control
 - **Rolagem do Catálogo.** A fileira **Jogos para descobrir** usa rolagem horizontal manual e exibe a barra quando os cartões excedem a largura da área. A animação que percorria a fileira e os eventos usados para pausá-la foram removidos.
 - **Capas e artes.** Os cartões usam a qualidade padrão. O cliente, o comando Tauri e o proxy IGDB deixaram de oferecer a variante econômica. As rotas de imagem do proxy atualizado passam a rejeitar pedidos antigos que enviem `variante`. As rotas e os tamanhos padrão e alternativos continuam disponíveis. O caso de teste exclusivo das variantes econômicas foi removido. [Contrato de imagens](desenvolvimento.md#empacotar-a-beta-para-publicação)
 
-Sem execução de testes, compilação ou abertura do aplicativo nesta entrega.
+A remoção inicial foi registrada sem testes ou compilação. Em seguida, a pedido do usuário, o Vite compilou 184 módulos em 2,14 s e emitiu o aviso de tamanho do JavaScript principal. O Tauri concluiu em 30,79 s no perfil `dev [unoptimized + debuginfo]` e gerou `src-tauri/target/debug/casa-da-platina.exe` com o perfil isolado `com.casadaplatina.ensaio-pomar`. O sandbox bloqueou o acesso do Tauri a `../dist` na primeira tentativa. A compilação foi concluída ao repetir com acesso local. Sem testes, abertura do aplicativo ou instalador. [Procedimento de compilação debug](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário)
 
 ## Notas da versão após atualizar · 17 de dezembro de 2026
 
