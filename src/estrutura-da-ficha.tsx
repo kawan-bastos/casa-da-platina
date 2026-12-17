@@ -6,7 +6,7 @@ export function TopoDaFichaDoGuia({ titulo, tituloRef, plataformas, arte, capa, 
 }) {
   return <header className="topo-ficha-do-guia">
     {arte && <div className="arte-do-topo-do-guia" aria-hidden="true"><img src={arte} alt="" /></div>}
-    {capa && <img className="capa-no-topo-da-ficha" src={capa} alt={`Capa de ${titulo}`} onError={(evento) => { evento.currentTarget.hidden = true; }} />}
+    {capa && <img key={capa} className="capa-no-topo-da-ficha" src={capa} alt={`Capa de ${titulo}`} onError={(evento) => { evento.currentTarget.hidden = true; }} />}
     <div className="identidade-do-topo-do-guia">
       <h1 ref={tituloRef} tabIndex={-1}>{titulo}</h1>
       <p className="contexto-destaque-de-jogo">{plataformas}</p>

@@ -4,7 +4,11 @@ import { temConquistasSteam, useImagemDoJogoOnline, type DadosDoJogoOnline } fro
 import './destaque-do-jogo.css';
 
 type ImagensDoJogo = { capa?: string; destaque?: string };
-type Midia = Pick<DadosDoJogoOnline, 'id_arte' | 'id_capa'> & { chave: string; imagens?: ImagensDoJogo };
+type Midia = Pick<DadosDoJogoOnline, 'id_arte' | 'id_capa'> & {
+  chave: string;
+  imagens?: ImagensDoJogo;
+  usarCapaComoFundo: boolean;
+};
 const intervaloDaRotacao = 4600;
 
 function ImagensDoDestaque({ midia, anterior, entrando, pronta, aoCarregar, aoTerminarTransicao }: {
@@ -22,7 +26,7 @@ function ImagensDoDestaque({ midia, anterior, entrando, pronta, aoCarregar, aoTe
         onTransitionEnd={(evento) => {
           if (evento.target === evento.currentTarget && evento.propertyName === 'opacity') aoTerminarTransicao?.();
         }}>
-        {!panoramica.url && original.url && <img className="fundo-destaque-de-jogo" src={original.url} alt=""
+        {midia.usarCapaComoFundo && !panoramica.url && original.url && <img className="fundo-destaque-de-jogo" src={original.url} alt=""
           onLoad={!midia.id_arte || panoramica.url === null ? aoCarregar : undefined} />}
         {panoramica.url && <img className="paisagem-destaque-de-jogo" src={panoramica.url} alt=""
           onLoad={aoCarregar} onError={panoramica.indicarFalha} />}
@@ -66,10 +70,10 @@ function MidiaDoDestaque({ atual, animarTroca }: { atual: Midia; animarTroca: bo
 }
 
 export function DestaqueDoJogo({ jogo, classe, contexto, subtitulo, nivel: Titulo = 'h1', tituloRef, controles,
-  aoAvancarAutomaticamente, imagens, children }: {
+  aoAvancarAutomaticamente, imagens, usarCapaComoFundo = true, children }: {
   jogo: DadosDoJogoOnline & { identificador?: number }; classe: string; contexto?: string; subtitulo?: string;
   nivel?: 'h1' | 'h2'; tituloRef?: Ref<HTMLHeadingElement>; controles?: ReactNode;
-  aoAvancarAutomaticamente?: () => void; imagens?: ImagensDoJogo; children?: ReactNode;
+  aoAvancarAutomaticamente?: () => void; imagens?: ImagensDoJogo; usarCapaComoFundo?: boolean; children?: ReactNode;
 }) {
   const id = useId();
   const [comFoco, definirComFoco] = useState(false);
@@ -121,7 +125,7 @@ export function DestaqueDoJogo({ jogo, classe, contexto, subtitulo, nivel: Titul
       onBlur={controles ? (evento) => {
         if (!evento.currentTarget.contains(evento.relatedTarget)) definirComFoco(false);
       } : undefined}>
-      <MidiaDoDestaque atual={{ chave, id_arte: jogo.id_arte, id_capa: jogo.id_capa,
+      <MidiaDoDestaque atual={{ chave, id_arte: jogo.id_arte, id_capa: jogo.id_capa, usarCapaComoFundo,
         imagens: imagens ?? (temConquistasSteam(jogo) ? imagensIncluidasDoWitcher : undefined) }}
         animarTroca={animarTroca} />
       {controles}
