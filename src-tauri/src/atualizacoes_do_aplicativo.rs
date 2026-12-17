@@ -70,11 +70,18 @@ const FALHA_NA_INSTALACAO: &str =
     "Não foi possível iniciar o instalador. Você pode continuar usando esta versão.";
 
 #[cfg(windows)]
+#[derive(Serialize)]
+pub struct AtualizacaoDisponivel {
+    versao: String,
+    notas: Option<String>,
+}
+
+#[cfg(windows)]
 #[tauri::command]
 pub async fn verificar_atualizacao_do_aplicativo(
     aplicativo: AppHandle,
     pendente: State<'_, AtualizacaoPendente>,
-) -> Result<Option<String>, &'static str> {
+) -> Result<Option<AtualizacaoDisponivel>, &'static str> {
     let mut pendente = pendente.0.try_lock().map_err(|_| OPERACAO_EM_ANDAMENTO)?;
     let atualizacao = aplicativo
         .updater_builder()
@@ -89,11 +96,14 @@ pub async fn verificar_atualizacao_do_aplicativo(
         .check()
         .await
         .map_err(|_| FALHA_NA_VERIFICACAO)?;
-    let versao = atualizacao
+    let disponivel = atualizacao
         .as_ref()
-        .map(|atualizacao| atualizacao.version.clone());
+        .map(|atualizacao| AtualizacaoDisponivel {
+            versao: atualizacao.version.clone(),
+            notas: atualizacao.body.clone(),
+        });
     *pendente = atualizacao;
-    Ok(versao)
+    Ok(disponivel)
 }
 
 #[cfg(windows)]

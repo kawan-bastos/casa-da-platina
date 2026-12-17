@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useId, useRef, useSyncExternalStore } from 'react';
 import {
   acompanharAtualizacoes, adiarAtualizacao, baixarEInstalarAtualizacao, caminhoDasAtualizacoes,
   fecharPreviaDaAtualizacao, iniciarVerificacaoDeAtualizacoes, lerEstadoDasAtualizacoes, verificarAtualizacoes,
@@ -22,6 +22,11 @@ const textos = {
 const dataEHora = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 const data = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' });
 const hora = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short' });
+const notasDaPrevia = [
+  '• Novos atalhos para objetivos nos roteiros.',
+  '• Melhorias na navegação dos mapas.',
+  '• Correções na navegação por teclado.',
+].join('\n');
 
 function horarioDaVerificacao(instante: number) {
   return data.format(instante) === data.format(Date.now()) ? `Hoje, ${hora.format(instante)}` : dataEHora.format(instante);
@@ -29,11 +34,13 @@ function horarioDaVerificacao(instante: number) {
 
 export function AvisoDeAtualizacaoNaAbertura() {
   useEffect(iniciarVerificacaoDeAtualizacoes, []);
+  const idNotas = useId();
   const { avisoNaAbertura, situacao, versaoAdiada, versaoDaPrevia } =
     useSyncExternalStore(acompanharAtualizacoes, lerEstadoDasAtualizacoes);
-  const versaoDisponivel = avisoNaAbertura && situacao.etapa === 'disponivel' && situacao.versao !== versaoAdiada
-    ? situacao.versao : undefined;
-  const versao = versaoDaPrevia ?? versaoDisponivel;
+  const atualizacao = avisoNaAbertura && situacao.etapa === 'disponivel' && situacao.versao !== versaoAdiada
+    ? situacao : undefined;
+  const versao = versaoDaPrevia ?? atualizacao?.versao;
+  const notas = versaoDaPrevia ? notasDaPrevia : atualizacao?.notas?.trim();
   if (!versao) return null;
 
   return (
@@ -49,7 +56,16 @@ export function AvisoDeAtualizacaoNaAbertura() {
         window.location.hash = caminhoDasAtualizacoes;
         void baixarEInstalarAtualizacao();
       }}
-    />
+    >
+      {notas && (
+        <div className="notas-da-atualizacao">
+          <h3 id={idNotas}>O que mudou</h3>
+          <div className="texto-das-notas-da-atualizacao" role="region" aria-labelledby={idNotas} tabIndex={0}>
+            {notas}
+          </div>
+        </div>
+      )}
+    </Confirmacao>
   );
 }
 

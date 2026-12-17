@@ -11,6 +11,16 @@ function lerJson(...caminho) {
   return JSON.parse(readFileSync(join(raiz, ...caminho), 'utf8'));
 }
 
+function lerNotasDaAtualizacao(versao) {
+  const arquivo = join(raiz, 'docs', `notas-da-atualizacao-v${versao}.txt`);
+  try {
+    return readFileSync(arquivo, 'utf8').trim() || undefined;
+  } catch (erro) {
+    if (erro.code === 'ENOENT') return undefined;
+    throw erro;
+  }
+}
+
 function prepararRelease() {
   if (process.platform !== 'win32') {
     throw new Error('Execute o empacotamento da release no Windows.');
@@ -36,6 +46,7 @@ function prepararRelease() {
     throw new Error('TAURI_SIGNING_PUBLIC_KEY deve conter o texto completo do arquivo .pub do Tauri.');
   }
 
+  const notas = lerNotasDaAtualizacao(versao);
   const pastaReleases = join(raiz, '.tmp', 'release-windows');
   mkdirSync(pastaReleases, { recursive: true });
   const pastaBuild = mkdtempSync(join(pastaReleases, `v${versao}-`));
@@ -77,6 +88,7 @@ function prepararRelease() {
   const nomeInstalador = `Casa-da-Platina_${versao}_x64-setup.exe`;
   const manifesto = {
     version: versao,
+    notes: notas,
     platforms: {
       'windows-x86_64': {
         url: `${releases}/download/v${versao}/${nomeInstalador}`,

@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Notas da versão no pop-up de atualização · 17 de dezembro de 2026
+
+O pop-up passou a mostrar o campo `notes` do manifesto em **O que mudou**, com espaço rolável para ler notas longas. O empacotamento lê `docs/notas-da-atualizacao-vX.Y.Z.txt` quando o arquivo da versão existe, e a prévia do debug usa notas de exemplo. A alteração aguarda compilação e conferência no aplicativo. [Como preparar as notas](atualizacoes-do-aplicativo.md#preparar-os-arquivos-da-release)
+
 ## Compilação debug do pop-up de atualização · 17 de dezembro de 2026
 
 O Vite compilou a interface com 187 módulos em 2,49 s e manteve o aviso de tamanho do JavaScript principal. O Tauri compilou o executável `src-tauri/target/debug/casa-da-platina.exe` no perfil `dev [unoptimized + debuginfo]` em 30,13 s, com a identidade isolada `com.casadaplatina.ensaio-pomar`. A prévia é ativada na abertura do debug. A conferência visual segue pendente. Não houve testes, abertura do aplicativo, geração de instalador ou publicação. [Comando para abrir a prévia](atualizacoes-do-aplicativo.md#conferir-o-pop-up-no-debug)

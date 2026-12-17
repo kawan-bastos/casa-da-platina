@@ -6,13 +6,14 @@ type Propriedades = {
   textoAcao: string;
   textoCancelar?: string;
   estiloAcao?: 'principal' | 'perigo';
+  children?: ReactNode;
   ocupado: boolean;
   aoCancelar: () => void;
   aoConfirmar: () => void;
 };
 
 export function Confirmacao({ titulo, descricao, textoAcao, textoCancelar = 'Cancelar', estiloAcao = 'perigo',
-  ocupado, aoCancelar, aoConfirmar }: Propriedades) {
+  children, ocupado, aoCancelar, aoConfirmar }: Propriedades) {
   const referencia = useRef<HTMLDialogElement>(null);
   const idTitulo = useId();
   const idDescricao = useId();
@@ -36,6 +37,7 @@ export function Confirmacao({ titulo, descricao, textoAcao, textoCancelar = 'Can
     >
       <h2 id={idTitulo}>{titulo}</h2>
       <p id={idDescricao}>{descricao}</p>
+      {children}
       <div className="acoes-confirmacao">
         <button className="botao botao-secundario" type="button" autoFocus disabled={ocupado} onClick={aoCancelar}>
           {textoCancelar}

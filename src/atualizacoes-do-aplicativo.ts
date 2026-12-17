@@ -3,10 +3,11 @@ import { caminhoDasConfiguracoes } from './destinos-do-inicio';
 import { marcarNotificacoesComoLidas, registrarNotificacao } from './historico-de-notificacoes';
 
 type Configuracao = { versao_instalada: string; disponivel: boolean; versao_de_previa?: string };
+type AtualizacaoDisponivel = { versao: string; notas: string | null };
 type Progresso = { etapa: 'download'; recebidos: number; total: number | null } | { etapa: 'instalacao' };
 type Situacao =
   | { etapa: 'inicial' | 'sem-canal' | 'verificando' | 'em-dia' }
-  | { etapa: 'disponivel'; versao: string }
+  | ({ etapa: 'disponivel' } & AtualizacaoDisponivel)
   | { etapa: 'download'; versao: string; percentual?: number }
   | { etapa: 'instalacao'; versao: string }
   | { etapa: 'falha-na-verificacao'; mensagem: string }
@@ -115,14 +116,15 @@ export async function verificarAtualizacoes({ naAbertura = false } = {}) {
         return;
       }
     }
-    const versao = await invoke<string | null>('verificar_atualizacao_do_aplicativo');
+    const atualizacao = await invoke<AtualizacaoDisponivel | null>('verificar_atualizacao_do_aplicativo');
+    const versao = atualizacao?.versao;
     const instante = Date.now();
-    guardarVerificacao(instante, versao);
+    guardarVerificacao(instante, versao ?? null);
     publicar({
       ultimaVerificacao: instante,
-      situacao: versao ? { etapa: 'disponivel', versao } : { etapa: 'em-dia' },
+      situacao: atualizacao ? { etapa: 'disponivel', ...atualizacao } : { etapa: 'em-dia' },
       versaoAdiada: versao === estado.versaoAdiada ? estado.versaoAdiada : undefined,
-      avisoNaAbertura: naAbertura && Boolean(versao),
+      avisoNaAbertura: naAbertura && atualizacao !== null,
     });
   } catch {
     publicar({ situacao: { etapa: 'falha-na-verificacao',
