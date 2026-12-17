@@ -1,5 +1,15 @@
 # Verificações de versão
 
+## Remoção da aba Armazenamento · 17 de dezembro de 2026
+
+As Configurações perderam a aba **Armazenamento**, seu ícone e seus estilos exclusivos. Os endereços antigos `#/armazenamento` e `#/configuracoes?categoria=armazenamento` abrem **Pacotes locais** no Catálogo de Jogos.
+
+O caminho para instalar ou reinstalar um JSON é **Catálogo de Jogos → Todos os jogos → Pacotes locais → Instalar pacote**. A página reaproveita a lista de jogos instalados e seus filtros. **Atualizar pacote** e **Remover pacote** ficam na página do jogo. A instalação usa o catálogo SQLite e a reinstalação recupera as marcações quando os identificadores coincidem. [Instalação e recuperação de pacotes](desenvolvimento.md#instalar-remover-e-reinstalar-pacotes)
+
+A alteração foi registrada inicialmente nos commits locais `7f9610b` e `5c74fad`. Na compilação debug solicitada em seguida, o Vite preparou 184 módulos em 2,15 s e emitiu o aviso de tamanho do JavaScript principal. O Tauri concluiu em 5,64 s no perfil `dev [unoptimized + debuginfo]` e gerou `src-tauri/target/debug/casa-da-platina.exe` com a identidade isolada `com.casadaplatina.ensaio-pomar`.
+
+A sandbox bloqueou o acesso a `../dist` na primeira tentativa. Com acesso local, o Windows negou a substituição do executável anterior. A compilação foi concluída após preservá-lo como `src-tauri/target/debug/casa-da-platina-antes-da-remocao-do-armazenamento.exe`. Sem testes, abertura do aplicativo, instalador ou push. [Procedimento de compilação debug](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário)
+
 ## Remoção da aba Desempenho · 17 de dezembro de 2026
 
 A aba **Desempenho** saiu das configurações junto com seu ícone, seus controles e os estilos exclusivos do modo reduzido. Um endereço antigo com `?categoria=desempenho` abre **Geral** pelo tratamento existente de categorias desconhecidas. Os três valores antigos do `localStorage` deixaram de ser lidos ou gravados. Podem permanecer no perfil de quem usou uma versão anterior, sem efeito na interface e sem migração do progresso.

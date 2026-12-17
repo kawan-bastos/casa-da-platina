@@ -137,7 +137,7 @@ export function Catalogo({ pacotes, filtros, aoFiltrar, aoSelecionarArquivo, ins
               <li key={jogo.identificador}>
                 <a
                   className="cartao-jogo"
-                  href={`${caminhoDosJogos}${jogo.identificador}`}
+                  href={`${caminhoDosJogos}${jogo.identificador}?origem=pacotes-locais`}
                   aria-labelledby={`cartao-${jogo.identificador}`}
                 >
                   <h2 id={`cartao-${jogo.identificador}`}>{jogo.titulo}<span aria-hidden="true">↗</span></h2>

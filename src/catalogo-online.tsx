@@ -6,7 +6,8 @@ import { buscarNoCatalogoIncluido, combinarComOIncluido, jogosNaColecaoEditorial
 import { usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { jogosLocaisReais } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDaColecaoDoCatalogo, caminhoDaFichaOficial, caminhoDoCatalogo, caminhoDoJogo, type ColecaoDoCatalogo } from './destinos-do-inicio';
+import { caminhoDaColecaoDoCatalogo, caminhoDaFichaOficial, caminhoDoCatalogo, caminhoDoJogo, caminhoDosPacotesLocais,
+  type ColecaoDoCatalogo } from './destinos-do-inicio';
 import { plataformasDoFiltro, validarPlataformaDoCatalogo } from './filtros-de-navegacao';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
 import { arteDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
@@ -247,6 +248,9 @@ export function CatalogoOnline({ campo, texto, aoEditar, termoAplicado, platafor
                 buscar('', null);
                 campo.current?.focus();
               }}>Limpar filtros</button>
+            )}
+            {colecao === 'todos' && (
+              <a className="link-da-colecao-catalogo" href={caminhoDosPacotesLocais}>Pacotes locais <Icone nome="avancar" /></a>
             )}
           </header>
           <ListaDoCatalogo jogos={jogos} oficiais={oficiais} colecao={colecao} referencia={resultados} />

@@ -116,7 +116,7 @@ export function ConfirmacaoDeRemocao({ tituloDoJogo, aoCancelar, aoConfirmar, re
       titulo="Remover pacote?"
       descricao={<>
         Os guias, mapas e demais conteúdos de <strong>{tituloDoJogo}</strong> serão removidos deste computador.
-        Suas marcações, etapas e preferências ficam salvas. Para voltar a usar o conteúdo, selecione o arquivo em <strong>Instalar pacote</strong>.
+        Suas marcações, etapas e preferências ficam salvas. Para reinstalar, abra <strong>Pacotes locais</strong> no Catálogo de Jogos.
       </>}
       textoAcao={removendo ? 'Removendo…' : 'Remover pacote'}
       ocupado={removendo}

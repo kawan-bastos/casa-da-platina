@@ -43,7 +43,6 @@ const desenhos = {
   acessibilidade: 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 10l7 1 7-1m-7 1v4m0 0-4 6m4-6 4 6',
   atualizacoes: 'M20 7a9 9 0 0 0-15 3m15-7v4h-4M4 17a9 9 0 0 0 15-3M4 21v-4h4',
   recuperacao: 'M3 12a9 9 0 1 1 2.6 6.4M3 8v4h4m5-5v5l3 2',
-  armazenamento: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
   avancar: 'M3 12h17m-6-6 6 6-6 6',
   chevron: 'm9 4 8 8-8 8',
   sino: 'M10 20a2 2 0 0 0 4 0M5 17h14v-1.5l-1.5-1.5V9a5.5 5.5 0 0 0-11 0v5L5 15.5V17Z',

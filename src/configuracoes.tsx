@@ -11,7 +11,6 @@ const categorias = [
   { identificador: 'acessibilidade', titulo: 'Acessibilidade', icone: 'acessibilidade' },
   { identificador: 'atualizacoes', titulo: 'Atualizações', icone: 'atualizacoes' },
   { identificador: 'backup', titulo: 'Backup e recuperação', icone: 'recuperacao' },
-  { identificador: 'armazenamento', titulo: 'Armazenamento', icone: 'armazenamento' },
 ] as const;
 
 type Categoria = (typeof categorias)[number]['identificador'];
@@ -22,7 +21,6 @@ export function caminhoDaCategoria(categoria: Categoria) {
 
 export function categoriaNoCaminho(caminho: string): Categoria | undefined {
   if (caminho === '#/backup') return 'backup';
-  if (caminho === '#/armazenamento') return 'armazenamento';
   const [pagina, parametros] = caminho.split('?');
   if (pagina !== caminhoDasConfiguracoes) return;
   const categoria = new URLSearchParams(parametros).get('categoria');
@@ -34,11 +32,10 @@ const descricoesEmPreparacao = {
   acessibilidade: 'As opções de tamanho do texto e movimento da interface estão em preparação.',
 };
 
-export function Configuracoes({ categoria, titulo, geral, armazenamento, aoRestaurar }: {
+export function Configuracoes({ categoria, titulo, geral, aoRestaurar }: {
   categoria: Categoria;
   titulo: RefObject<HTMLHeadingElement | null>;
   geral: ReactNode;
-  armazenamento: ReactNode;
   aoRestaurar: () => void;
 }) {
   const selecionada = categorias.find(({ identificador }) => identificador === categoria) ?? categorias[0];
@@ -64,7 +61,6 @@ export function Configuracoes({ categoria, titulo, geral, armazenamento, aoResta
           <h2 id="titulo-da-categoria" ref={titulo} tabIndex={-1}>{selecionada.titulo}</h2>
           {categoria === 'backup' ? <BackupERecuperacao aoRestaurar={aoRestaurar} />
             : categoria === 'geral' ? geral
-            : categoria === 'armazenamento' ? armazenamento
             : categoria === 'atualizacoes' ? <Atualizacoes />
             : <p>{descricoesEmPreparacao[categoria]}</p>}
         </section>

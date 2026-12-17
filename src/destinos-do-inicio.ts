@@ -6,6 +6,7 @@ import type { Pacote } from './pacotes';
 
 export const caminhoDoInicio = '#/inicio';
 export const caminhoDoCatalogo = '#/';
+export const caminhoDosPacotesLocais = '#/pacotes-locais';
 export const caminhoDosGuias = `${caminhoDoCatalogo}?conteudo=guia`;
 export const caminhoDosMapas = `${caminhoDoCatalogo}?conteudo=mapas`;
 export const caminhoDaComunidade = '#/comunidade';
@@ -14,7 +15,8 @@ export const caminhoDoSobreMais = '#/sobre-mais';
 export const caminhoDoProgressoInicial = '#/inicio?secao=progresso';
 export const caminhoDoMeuProgresso = '#/progresso';
 
-const origensDaFicha = { guias: caminhoDosGuias, progresso: caminhoDoMeuProgresso, mapas: caminhoDoCatalogo } as const;
+const origensDaFicha = { guias: caminhoDosGuias, progresso: caminhoDoMeuProgresso, mapas: caminhoDoCatalogo,
+  'pacotes-locais': caminhoDosPacotesLocais } as const;
 const colecoesDoCatalogo = ['todos', 'novos', 'atualizados', 'remakes', 'descobrir'] as const;
 export type ColecaoDoCatalogo = (typeof colecoesDoCatalogo)[number];
 export type OrigemDaFicha = keyof typeof origensDaFicha | `colecao-${ColecaoDoCatalogo}`;
@@ -40,7 +42,7 @@ export function origemDaFicha(caminho: string): OrigemDaFicha | undefined {
 export function linkDeVoltaDoJogo(caminho: string) {
   const [, consulta] = caminho.split('?');
   const origem = new URLSearchParams(consulta).get('origem');
-  if (origem === 'guias' || origem === 'progresso' || origem === 'mapas') return origensDaFicha[origem];
+  if (origem === 'guias' || origem === 'progresso' || origem === 'mapas' || origem === 'pacotes-locais') return origensDaFicha[origem];
   const colecao = colecoesDoCatalogo.find((opcao) => origem === `colecao-${opcao}`);
   return colecao ? caminhoDaColecaoDoCatalogo(colecao) : caminhoDoCatalogo;
 }
@@ -49,6 +51,7 @@ export function textoDeVoltaDoJogo(caminho: string) {
   if (caminho === caminhoDosGuias) return 'Voltar aos guias';
   if (caminho === caminhoDoMeuProgresso) return 'Voltar ao meu progresso';
   if (caminho === caminhoDosMapas) return 'Voltar aos mapas';
+  if (caminho === caminhoDosPacotesLocais) return 'Voltar aos pacotes locais';
   return 'Voltar ao catálogo';
 }
 

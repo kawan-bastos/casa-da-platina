@@ -2,6 +2,8 @@
 
 O ponto de partida é a v0.6.0, no commit `48baaa9`. A entrada do aplicativo abre o Catálogo de jogos. Nesta versão, a navegação principal também oferece Steam, Backup e Armazenamento. Os detalhes de cada jogo reúnem os fluxos de mapa, roteiro e progresso.
 
+Este inventário registra a interface da época. A instalação manual atual fica em **Catálogo de Jogos → Todos os jogos → Pacotes locais**. [Fluxo atual de pacotes locais](desenvolvimento.md#instalar-remover-e-reinstalar-pacotes)
+
 ## Cobertura da interface
 
 | Superfície na v0.6.0 | Fluxos e estados para revisar | Situação da referência visual |
