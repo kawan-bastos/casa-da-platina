@@ -25,6 +25,8 @@ A revisão seguinte alinhou as colunas dos colecionáveis, adicionou divisórias
 
 O seletor de capítulos dos guias publicados passou a abrir a seleção imediatamente, com foco no próprio controle. Os títulos dos capítulos ganharam tamanho e contraste. A orientação de mapa de The Witcher 3 passou a aparecer em destaque antes do percurso. Fica pendente conferir a seleção por mouse e teclado, o histórico de navegação e a leitura do título e da orientação em janela estreita.
 
+Os colecionáveis sem imagem passaram para listas por categoria abaixo dos ilustrados, inclusive quando uma miniatura falha. Em The Witcher 3, os capítulos que mostram as receitas de Kaer Morhen usam os níveis **Básicas**, **Aprimoradas** e **Superiores** na mesma coleção. Fica pendente conferir o leiaute com categorias mistas, o retorno em caso de falha de imagem e o destino de cada receita no Checklist.
+
 | Caminho | Particularidades e conferência pendente |
 | --- | --- |
 | The Witcher 3 | Conferir a retomada da carta de Zoltan, os vínculos entre passo e mapa, a abertura da Coleção de cartas e o foco numa entrada exata de Gwent. Conferir as marcações automáticas do baralho inicial e as diferenças entre as edições PS4 e PS5. |

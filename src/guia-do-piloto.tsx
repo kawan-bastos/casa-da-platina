@@ -11,7 +11,7 @@ import {
 } from './estrutura-do-guia';
 import { guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
 import {
-  conquistaDaPlatina, edicoesPlayStation, listaDaCartaDeZoltan,
+  agruparReceitasDoLoboPorNivel, conquistaDaPlatina, edicoesPlayStation, listaDaCartaDeZoltan,
   nomesDasPlataformasDoGuia, type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
 import { Icone } from './inicio';
@@ -413,6 +413,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   </ul>
                 </GrupoRecolhivelDoCapitulo>
                 <ColecionaveisDoCapitulo listas={colecionaveis} imagem={(item) => imagemDoColecionavelDoWitcher(item.identificador)}
+                  subgruposEmTexto={agruparReceitasDoLoboPorNivel}
                   destino={(lista, item) => caminhoDaFicha(guiaPublicado.jogo, {
                     secao: 'guia', parte: 'checklist', alvo: item ? idDoItem(item.identificador) : `guia-lista-${lista.identificador}`,
                   }, origem)} />

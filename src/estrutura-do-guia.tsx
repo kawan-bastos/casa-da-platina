@@ -3,7 +3,7 @@ import { normalizarTextoDeBusca } from './busca';
 import { ConsultaExterna } from './consulta-externa';
 import { percentualDoProgresso } from './dados-do-inicio';
 import { Icone } from './inicio';
-import type { Conquista, ListaDeVerificacao } from './pacotes';
+import type { Conquista, ItemDeLista, ListaDeVerificacao } from './pacotes';
 import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import './guia-do-piloto.css';
 
@@ -311,36 +311,63 @@ export function GrupoRecolhivelDoCapitulo({ titulo, quantidade, classe, children
   </details>;
 }
 
-export function ColecionaveisDoCapitulo({ listas, destino, imagem }: {
+type SubgrupoDeColecionaveis = { titulo: string; itens: readonly ItemDeLista[] };
+
+export function ColecionaveisDoCapitulo({ listas, destino, imagem, subgruposEmTexto }: {
   listas: readonly ListaDeVerificacao[];
-  destino: (lista: ListaDeVerificacao, item?: ListaDeVerificacao['itens'][number]) => string;
-  imagem?: (item: ListaDeVerificacao['itens'][number]) => string | undefined;
+  destino: (lista: ListaDeVerificacao, item?: ItemDeLista) => string;
+  imagem?: (item: ItemDeLista) => string | undefined;
+  subgruposEmTexto?: (lista: ListaDeVerificacao, itens: readonly ItemDeLista[]) => readonly SubgrupoDeColecionaveis[] | undefined;
 }) {
   const [imagensIndisponiveis, definirImagensIndisponiveis] = useState<ReadonlySet<string>>(() => new Set());
   if (!listas.length) return null;
-  function imagemDoItem(item: ListaDeVerificacao['itens'][number]) {
-    const endereco = imagem?.(item);
-    return endereco && !imagensIndisponiveis.has(endereco) ? endereco : undefined;
+  const colecoes = listas.map((lista) => {
+    const ilustrados: { item: ItemDeLista; endereco: string }[] = [];
+    const emTexto: ItemDeLista[] = [];
+    for (const item of lista.itens) {
+      const endereco = imagem?.(item);
+      if (endereco && !imagensIndisponiveis.has(endereco)) ilustrados.push({ item, endereco });
+      else emTexto.push(item);
+    }
+    return { lista, titulo: lista.titulo.split(' · ')[0], ilustrados, emTexto };
+  });
+  const colecoesIlustradas = colecoes.filter(({ ilustrados }) => ilustrados.length > 0);
+  const colecoesEmTexto = colecoes.filter(({ emTexto }) => emTexto.length > 0);
+
+  function listaEmTexto(lista: ListaDeVerificacao, itens: readonly ItemDeLista[]) {
+    return <ul>{itens.map((item) => <li key={item.identificador}>
+      <a href={destino(lista, item)}>{item.texto.split(' · ')[0]}</a>
+    </li>)}</ul>;
   }
+
   return <GrupoRecolhivelDoCapitulo titulo="Colecionáveis deste capítulo" classe="colecionaveis-do-capitulo"
     quantidade={listas.reduce((total, lista) => total + lista.itens.length, 0)}>
-    <div className="listas-de-colecionaveis">
-      {listas.map((lista) => <div key={lista.identificador}>
-        <h5>{lista.titulo.split(' · ')[0]}</h5>
-        <ul className={lista.itens.some((item) => imagemDoItem(item)) ? 'colecionaveis-ilustrados' : undefined}>
-          {lista.itens.map((item) => {
-            const endereco = imagemDoItem(item);
-            return <li key={item.identificador} className={endereco ? 'colecionavel-ilustrado' : undefined}>
-              <a href={destino(lista, item)}>
-                {endereco && <img src={endereco} alt="" width={48} height={75} loading="lazy" decoding="async"
-                  onError={() => definirImagensIndisponiveis((anteriores) => new Set([...anteriores, endereco]))} />}
-                <span>{item.texto.split(' \u00b7 ')[0]}</span>
-              </a>
-            </li>;
-          })}
-        </ul>
+    {colecoesIlustradas.length > 0 && <div className="listas-de-colecionaveis">
+      {colecoesIlustradas.map(({ lista, titulo, ilustrados }) => <div key={lista.identificador}>
+        <h5>{titulo}</h5>
+        <ul className="colecionaveis-ilustrados">{ilustrados.map(({ item, endereco }) => <li key={item.identificador}>
+          <a href={destino(lista, item)}>
+            <img src={endereco} alt="" width={48} height={75} loading="lazy" decoding="async"
+              onError={() => definirImagensIndisponiveis((anteriores) => new Set([...anteriores, endereco]))} />
+            <span>{item.texto.split(' · ')[0]}</span>
+          </a>
+        </li>)}</ul>
       </div>)}
-    </div>
+    </div>}
+    {colecoesEmTexto.length > 0 && <div className="listas-de-colecionaveis colecionaveis-em-texto">
+      {colecoesEmTexto.map(({ lista, titulo, emTexto }) => {
+        const subgrupos = subgruposEmTexto?.(lista, emTexto);
+        return <div key={lista.identificador}>
+          <h5>{titulo}</h5>
+          {subgrupos?.length ? <div className="subgrupos-de-colecionaveis">
+            {subgrupos.map((grupo) => <div key={grupo.titulo}>
+              <h6>{grupo.titulo}</h6>
+              {listaEmTexto(lista, grupo.itens)}
+            </div>)}
+          </div> : listaEmTexto(lista, emTexto)}
+        </div>;
+      })}
+    </div>}
   </GrupoRecolhivelDoCapitulo>;
 }
 
