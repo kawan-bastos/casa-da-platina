@@ -4,6 +4,12 @@ import { CapaDoJogoOnline, useImagemDoJogoOnline } from './jogos-do-catalogo';
 
 export type CapturaDaGaleria = { identificador?: string; incluida?: string; descricao?: string };
 
+function enderecoDaMiniatura(endereco?: string) {
+  return endereco?.startsWith('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/')
+    ? endereco.replace(/\.1920x1080\.jpg(?=\?|$)/, '.600x338.jpg')
+    : endereco;
+}
+
 export function GaleriaDoJogo({ capturas }: { capturas: readonly CapturaDaGaleria[] }) {
   const [selecionada, definirSelecionada] = useState(0);
   const [falhas, definirFalhas] = useState<ReadonlySet<string>>(() => new Set());
@@ -57,7 +63,8 @@ export function GaleriaDoJogo({ capturas }: { capturas: readonly CapturaDaGaleri
             <li key={`${captura.identificador ?? captura.incluida}-${indice}`}>
               <button type="button" aria-label={`Mostrar captura ${indice + 1}`} aria-pressed={indice === indiceAtual}
                 onClick={() => definirSelecionada(indice)}>
-                <CapaDoJogoOnline {...captura} panoramica classe="miniatura-captura-jogo" />
+                <CapaDoJogoOnline identificador={captura.identificador} incluida={enderecoDaMiniatura(captura.incluida)}
+                  panoramica classe="miniatura-captura-jogo" />
               </button>
             </li>
           ))}

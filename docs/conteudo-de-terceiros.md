@@ -14,7 +14,9 @@ A investigação de 14 de dezembro de 2026 manteve a limitação anterior: os RE
 
 Texto do guia e os três esquemas SVG são da Casa da Platina. Os esquemas mostram controles, critérios de notas e a referência central do cemitério; não são capturas de gameplay.
 
-As artes, capa e capturas oficiais StudioMDHR são carregadas por URL da página Steam do AppID 268910; os arquivos não foram redistribuídos no instalador. Ícones oficiais dos 42 objetivos Steam usam referências do [Exophase](https://www.exophase.com/game/cuphead-steam/achievements/); Grand Uproar usa a arte da [lista PS4](https://www.exophase.com/game/cuphead-psn/trophies/). A licença GPL do código não atribui licença às artes do jogo. Uso offline dessas imagens exige obter autorização ou material próprio.
+O destaque, a capa e as sete capturas de jogo oficiais do Studio MDHR são carregados dos endereços Steam do AppID `268910`. [Galeria oficial na Steam](https://store.steampowered.com/app/268910/Cuphead/)
+
+Os ícones oficiais dos 42 objetivos Steam usam referências do Exophase. Grand Uproar usa a arte da lista PS4. A licença GPL do código não atribui licença às artes do jogo. Uso offline dessas imagens exige obter autorização ou material próprio. [Conquistas Steam](https://www.exophase.com/game/cuphead-steam/achievements/) · [Lista PS4](https://www.exophase.com/game/cuphead-psn/trophies/)
 
 Os vídeos permanecem no YouTube, com canal e início do trecho no player compartilhado. [Philderan Series](https://www.youtube.com/watch?v=TQ42y7pYB9Y): tutorial, moedas de NPCs e mapa, e Perilous Piers. Jun Guides: [Forest Follies](https://www.youtube.com/watch?v=JmEAgMFnbl4), [Treetop Trouble](https://www.youtube.com/watch?v=ntvxkfA4Xfs), [Funfair Fever](https://www.youtube.com/watch?v=ty7LZJQYkXg), [Funhouse Frazzle](https://www.youtube.com/watch?v=wHp7-i0JlVc) e [Rugged Ridge](https://www.youtube.com/watch?v=aSH9mLKbqi4). Os tempos seguem o índice publicado por cada autor; a reprodução integral no WebView2 com rede disponível permanece pendente. Não foram baixados nem incluídos vídeos de terceiros.
 
@@ -23,7 +25,7 @@ Os vídeos permanecem no YouTube, com canal e início do trecho no player compar
 | Recurso | Autoria, edição e fonte |
 | --- | --- |
 | Capa e destaque do catálogo | KONAMI e Bloober Team. Artes promocionais da versão Steam do remake, AppID `2124490`, nos endereços originais da biblioteca. [Ficha Steam](https://store.steampowered.com/app/2124490/) |
-| Galeria da ficha e passo do mirante | KONAMI e Bloober Team. Três capturas promocionais da Steam conferidas a 1.920 × 1.080. A captura do estacionamento também ilustra o passo de encontrar o carro e a trilha. [Galeria oficial na Steam](https://store.steampowered.com/app/2124490/) |
+| Galeria da ficha e passo do mirante | KONAMI e Bloober Team. Sete capturas oficiais da Steam em alta resolução. A captura do estacionamento também ilustra o passo de encontrar o carro e a trilha. [Galeria oficial na Steam](https://store.steampowered.com/app/2124490/) |
 | Ícones das conquistas | As 43 imagens vêm dos arquivos oficiais do AppID 2124490 na Comunidade Steam. O guia usa a mesma arte para os objetivos equivalentes no Xbox e PlayStation e a arte oficial de PS5 para a platina exclusiva. [Comunidade Steam](https://steamcommunity.com/achievements/2124490) · [Lista PlayStation](https://www.exophase.com/game/silent-hill-2-psn/trophies/) |
 | Capturas de coleta e mapas por etapa | PowerPyx. Capturas e mapas ficam nas páginas originais de cada área, identificados com o nome da fonte. [Índice dos capítulos](https://www.powerpyx.com/silent-hill-2-remake-collectible-guide-100-walkthrough/) |
 | Vídeos incorporados | PowerPyx, para o [início de cada área](https://www.youtube.com/watch?v=2SJtURpWQ68) e para os passos do [mirante](https://www.youtube.com/watch?v=BohWHK6hx-0), [balões](https://www.youtube.com/watch?v=Dokpr3kmZyI), [pizza](https://www.youtube.com/watch?v=NGrO3wJLabs) e [quarto 106](https://www.youtube.com/watch?v=ncPQrnf8ez8). ZaFrostPet, para o [cadeado do Brookhaven em 10:43](https://www.youtube.com/watch?v=qFmeWDLAUBQ&t=643s) e o [gerador em 15:21](https://www.youtube.com/watch?v=qFmeWDLAUBQ&t=921s). |
@@ -32,6 +34,10 @@ Os vídeos permanecem no YouTube, com canal e início do trecho no player compar
 A ficha carrega as imagens diretamente das fontes oficiais. Os arquivos das imagens e vídeos permanecem com seus titulares. O pacote inclui o texto original do guia, seus checklists e as referências.
 
 Os esquemas de Wood Side, Blue Creek e Hotel Lakeview são ilustrações da Casa da Platina. Eles mostram as posições e números necessários para seguir os passos do remake. [Soluções por dificuldade](https://www.silenthillmemories.net/sh2_remake/puzzles_en.htm)
+
+## A Short Hike
+
+O destaque, a capa e as sete capturas de jogo são materiais de adamgryu (Adam Robinson-Yu). A ficha aponta para os endereços oficiais da edição de PC na Steam, AppID `1055540`. [Galeria oficial na Steam](https://store.steampowered.com/app/1055540/A_Short_Hike/)
 
 ## Imagens incluídas na beta v0.11.0
 
@@ -44,6 +50,8 @@ A capa, o destaque panorâmico e as três capturas de **The Witcher 3: Wild Hunt
 | `captura-01.jpg` | [Primeira captura da galeria Steam](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f7f564ecedd09b3e503b071a637aeefdedbeedd8/ss_f7f564ecedd09b3e503b071a637aeefdedbeedd8.1920x1080.jpg) |
 | `captura-02.jpg` | [Segunda captura da galeria Steam](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/0a38e4d0d57f15934772dbe09b322d08132d5518/ss_0a38e4d0d57f15934772dbe09b322d08132d5518.1920x1080.jpg) |
 | `captura-03.jpg` | [Terceira captura da galeria Steam](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/19c03c2b997d3a393fc629fd42f55ddb4a3d8dd0/ss_19c03c2b997d3a393fc629fd42f55ddb4a3d8dd0.1920x1080.jpg) |
+
+As outras quatro capturas da Visão geral são carregadas dos endereços originais da Steam, com crédito à CD PROJEKT RED. [Galeria oficial na Steam](https://store.steampowered.com/app/292030/)
 
 O projeto não é afiliado à Valve, Steam, CD PROJEKT RED ou às demais desenvolvedoras citadas. Nomes, marcas e recursos de terceiros pertencem aos respectivos titulares. Links, vídeos, imagens, mapas e dados externos são tratados segundo suas respectivas condições de uso. Código público de terceiros não implica autorização sobre todos os recursos nele incluídos.
 

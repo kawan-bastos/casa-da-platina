@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useSyncExternalStore, type ComponentProps, type ReactNode, type Ref } from 'react';
+import { lazy, Suspense, useState, type ComponentProps, type ReactNode, type Ref } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { caminhoDasConquistasSteam, ConquistasSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
@@ -11,9 +11,8 @@ import {
 } from './guia-do-witcher';
 import { caminhoDoPiloto, estimativasDoGuiaPublicado, fonteDoGuia, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
-import { fonteDasImagensDoWitcher, imagensIncluidasDoWitcher } from './imagens-do-witcher';
+import { fonteDasImagensDoWitcher, galeriaDoWitcher, imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone, TrofeuDaCasa } from './inicio';
-import { acompanharConexao, lerConexao } from './integracao-steam';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import type { ProgressoDoJogo } from './progresso';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam, usePlatinasSteam } from './rastreamento-steam';
@@ -62,7 +61,6 @@ const informacoesDoWitcher = [
   { titulo: 'Idioma', texto: 'Português do Brasil' },
   { titulo: 'Edição', texto: 'Remastered (Steam, Xbox Series X|S e PS5) · Complete Edition / GOTY (Xbox One e PS4)' },
 ];
-const capturasIncluidas = imagensIncluidasDoWitcher.capturas.map((incluida) => ({ incluida }));
 
 function VisaoGeralDoPiloto({ jogo, tituloRef, abas, origem, plataforma, edicao, salvo, ativa }: {
   jogo: Propriedades['jogo']; tituloRef: Propriedades['titulo'];
@@ -71,7 +69,6 @@ function VisaoGeralDoPiloto({ jogo, tituloRef, abas, origem, plataforma, edicao,
 }) {
   const { guiasDoWitcher } = usarDadosDoWitcher();
   const { estado } = useRastreamentoSteam(jogo.id_aplicativo_steam);
-  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const guia = guiasDoWitcher[plataforma];
   const etapa = guia.etapas.find(({ identificador }) => identificador === salvo?.etapa_atual);
   const retomada = etapa || ativa
@@ -80,16 +77,13 @@ function VisaoGeralDoPiloto({ jogo, tituloRef, abas, origem, plataforma, edicao,
   const marcadas = plataforma === 'steam' ? (estado?.desbloqueios
     ? conquistasDoGuiaDesbloqueadas(guia, jogo.id_aplicativo_steam, estado.desbloqueios) : undefined)
     : salvo && new Set(salvo.conquistas_concluidas);
-  const capturas = conectado && jogo.ids_capturas?.length
-    ? jogo.ids_capturas.map((identificador, indice) => ({ identificador, incluida: imagensIncluidasDoWitcher.capturas[indice] }))
-    : capturasIncluidas;
 
   return <VisaoGeralDaFicha jogo={jogo} tituloRef={tituloRef} contexto={plataformasDaFicha} abas={abas}
     descricao={[
       'Geralt de Rívia, um caçador de monstros, atravessa um continente em guerra à procura de Ciri, sua filha adotiva. A busca passa pelos pântanos de Velen, pelas ruas de Novigrad e pelas ilhas de Skellige. As decisões de Geralt podem mudar o rumo de uma missão e o destino de quem ele encontra.',
       'O combate combina espadas, esquivas, sinais de magia e preparo com óleos e poções. Entre as missões principais, você investiga rastros para cumprir contratos, melhora o equipamento e pode parar para jogar Gwent.',
     ]}
-    capturas={capturas} informacoes={informacoesDoWitcher}
+    capturas={galeriaDoWitcher} informacoes={informacoesDoWitcher}
     fontes={[
       { titulo: 'CD PROJEKT RED · Ficha oficial', endereco: 'https://www.thewitcher.com/br/pt-br/witcher3' },
       { titulo: 'Ficha e imagens na Steam', endereco: fonteDasImagensDoWitcher },

@@ -250,12 +250,13 @@
 .historico-visao-jogo li p { margin: 0.25rem 0; }
 
 @container (min-width: 75rem) {
-  .grade-capturas-jogo:has(.miniaturas-capturas-jogo):not(:has(.miniaturas-capturas-jogo li:nth-child(5))) {
-    grid-template-columns: minmax(0, 1fr) clamp(5rem, 13cqi, 8.5rem);
+  .grade-capturas-jogo:has(.miniaturas-capturas-jogo):not(:has(.miniaturas-capturas-jogo li:nth-child(8))) {
+    /* A largura considera a captura principal, sete miniaturas de 16:9 e os vãos entre elas. */
+    grid-template-columns: minmax(0, 1fr) max(4rem, calc(12.5% - 0.76rem));
     align-items: start;
   }
-  .miniaturas-capturas-jogo:not(:has(li:nth-child(5))) { grid-template-columns: minmax(0, 1fr); }
-  .miniaturas-capturas-jogo:not(:has(li:nth-child(5))) button { aspect-ratio: 16 / 9; }
+  .miniaturas-capturas-jogo:not(:has(li:nth-child(8))) { grid-template-columns: minmax(0, 1fr); }
+  .miniaturas-capturas-jogo:not(:has(li:nth-child(8))) button { min-height: 0; aspect-ratio: 16 / 9; }
 }
 
 @container (max-width: 44rem) {

@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type Ref } from 'react';
+import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
 import { usarEstadoDoCatalogoDeGuias, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
@@ -16,7 +17,7 @@ import { Icone } from './inicio';
 import { MapaDaFichaOficial } from './mapa-da-ficha-oficial';
 import { usarMapaOficial } from './mapa-online';
 import { appSteamDoGuiaOficial, chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial,
-  edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, idSteamDoAShortHike, lerEdicaoDoGuiaOficial,
+  edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, idDoGuiaDeAShortHike, idSteamDoAShortHike, lerEdicaoDoGuiaOficial,
   listasDaEdicaoOficial } from './progresso-do-guia-oficial';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useEdicoesAtivasDosGuiasOficiais, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
@@ -113,6 +114,9 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const retomada = etapa || platinaAtiva ? caminhoDaFichaOficial(id, { secao: 'roteiro', edicao: edicao.id, etapa: etapa?.id }, origem) : undefined;
   const informacoes = [{ titulo: 'Plataformas', texto: plataformas }, ...(dados.informacoes ?? [])];
   if (aba === 'geral') {
+    const capturas = id === idDoGuiaDeAShortHike && (dados.capturas?.length ?? 0) < 4
+      ? shortHikeIncluido.ficha.capturas
+      : dados.capturas;
     const objetivos = conquistas.map((meta) => ({ identificador: meta.id, dlc: meta.expansao ?? null }));
     const expansoes = dados.expansoes.filter(({ id }) => conquistas.some(({ expansao }) => expansao === id));
     const conquistasPorPlataforma = dados.edicoes.flatMap(({ id, rotulo, plataforma, platina }) => {
@@ -124,7 +128,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
         {base < lista.length && ` · ${lista.length} na lista completa`}.</p>];
     });
     return <VisaoGeralDaFicha jogo={jogo} tituloRef={titulo} contexto={plataformas} imagens={{ capa, destaque: arte }} abas={paginas}
-      descricao={[dados.descricao]} capturas={dados.capturas?.map(({ imagem, descricao }) => ({ incluida: imagem, descricao }))}
+      descricao={[dados.descricao]} capturas={capturas?.map(({ imagem, descricao }) => ({ incluida: imagem, descricao }))}
       informacoes={informacoes} fontes={dados.fontes}
       historico={dados.atualizacoes?.length ? <NotasDaFicha notas={dados.atualizacoes} /> : undefined}
       acaoDaPlatina={acao} retomada={retomada ? { href: retomada, etapa: etapa?.titulo } : undefined}
