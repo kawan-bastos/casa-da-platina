@@ -1,7 +1,6 @@
 import { useMemo, useState, type Ref } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
-import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { DestaqueDoJogo } from './destaque-do-jogo';
@@ -9,7 +8,7 @@ import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import {
   arteDoSilentHill, atualizacoesDoSilentHill, capaDoSilentHill, capturasDoSilentHill,
-  chaveDaPlataformaDoSilentHill, dadosIncluidosDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill,
+  chaveDaPlataformaDoSilentHill, dadosIncluidosDoSilentHill, edicoesDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill, idDaPlatinaDoSilentHill,
   idSteamDoSilentHill, idsDeProgressoDoSilentHill, jogoDoSilentHill, montarGuiasDoSilentHill,
   plataformaDoSilentHillSalva, podeOcultarConquistaDoSilentHill, slugDoSilentHill,
   type DadosDoSilentHill, type PlataformaDoSilentHill,
@@ -21,7 +20,7 @@ import { usarDadosDoSilentHill } from './silent-hill-online';
 import type { Guia } from './pacotes';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
-import { GaleriaDoJogo } from './visao-geral-do-piloto';
+import { InformacoesDoJogo, medirConquistasDoJogoBase, NotasDaFicha, VisaoGeralDaFicha } from './visao-geral-da-ficha';
 import './ficha-do-piloto.css';
 import './guia-do-piloto.css';
 
@@ -33,7 +32,6 @@ const dadosDaFicha = {
   edicao: 'Standard / Deluxe', id_capa: null, id_arte: null, slug: slugDoSilentHill,
 };
 const galeria = capturasDoSilentHill.map(({ url, descricao }) => ({ incluida: url, descricao }));
-const dataDaNota = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
 const chaveDoTitulo = (texto: string) => normalizarTextoDeBusca(texto).replace(/[^a-z0-9]+/g, '');
 function usarConquistasDoSilentHill({ objetivos, icones: iconesPublicos }: DadosDoSilentHill) {
   const { estado } = useRastreamentoSteam(idSteamDoSilentHill);
@@ -54,7 +52,7 @@ function usarConquistasDoSilentHill({ objetivos, icones: iconesPublicos }: Dados
       if (definicao.icone) icones.set(id, definicao.icone);
       if (estado?.desbloqueios && Object.hasOwn(estado.desbloqueios, definicao.identificador)) desbloqueios.add(id);
     }
-    return { icones, porObjetivo, desbloqueios };
+    return { icones, porObjetivo, desbloqueios, leuDesbloqueios: Boolean(estado?.desbloqueios) };
   }, [estado, iconesPublicos, objetivos]);
 }
 
@@ -69,73 +67,22 @@ function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoSilentHill, sinc
   });
 }
 
-function InformacoesDoSilentHill() {
-  return <aside className="lateral-ficha">
-    <section className="painel painel-ficha">
-      <h2><Icone nome="informacao" /> Informações do jogo</h2>
-      <dl className="informacoes-ficha">
-        <div><dt>Plataformas</dt><dd>Steam (Windows), Xbox Series X|S / Play Anywhere e PS5</dd></div>
-        <div><dt>Gênero</dt><dd>Terror psicológico de sobrevivência</dd></div>
-        <div><dt>Modo</dt><dd>Um jogador</dd></div>
-        <div><dt>Desenvolvedora</dt><dd>Bloober Team</dd></div>
-        <div><dt>Publicadora</dt><dd>KONAMI</dd></div>
-        <div><dt>Idiomas</dt><dd>Interface e legendas em português do Brasil. Vozes em inglês e japonês.</dd></div>
-        <div><dt>Edições</dt><dd>Standard e Deluxe (remake de 2024)</dd></div>
-      </dl>
-      <details className="fontes-ficha">
-        <summary>Fontes oficiais</summary>
-        <ConsultaExterna endereco={fontesDoSilentHill.steam}>Steam</ConsultaExterna>
-        <ConsultaExterna endereco={fontesDoSilentHill.xbox}>Xbox</ConsultaExterna>
-        <ConsultaExterna endereco={fontesDoSilentHill.playstation}>PlayStation</ConsultaExterna>
-      </details>
-    </section>
-  </aside>;
-}
-
-function SobreOSilentHill({ totalSteam }: { totalSteam: number }) {
-  return <>
-    <section className="painel galeria-visao-jogo">
-      <h2><Icone nome="imagem" /> Capturas do jogo</h2>
-      <GaleriaDoJogo capturas={galeria} />
-      <ConsultaExterna endereco={fontesDoSilentHill.playstation}>Galeria oficial · KONAMI e Bloober Team</ConsultaExterna>
-    </section>
-    <section className="secao-visao-jogo">
-      <h2><Icone nome="livro" /> Sobre o jogo</h2>
-      <p>{jogoDoSilentHill.descricao} Você explora a cidade com uma câmera por cima do ombro, resolve enigmas e administra munição e itens de cura.</p>
-    </section>
-    <section className="secao-visao-jogo">
-      <h2><Icone nome="trofeu" /> Sobre a platina</h2>
-      <dl className="estatisticas-visao-jogo">
-        <div><dt>Objetivo na Steam</dt><dd>100% das conquistas</dd></div>
-        <div><dt>Conquistas na lista da Steam</dt><dd>{totalSteam}</dd></div>
-        <div><dt>Dificuldade estimada</dt><dd>{valorDaDificuldade(estimativasDoSilentHill.dificuldade)}</dd></div>
-        <div><dt>Tempo estimado para o jogo base</dt><dd>{valorDoTempo(estimativasDoSilentHill.tempo)}</dd></div>
-        <div><dt>Perdíveis</dt><dd>Sim</dd></div>
-      </dl>
-      <p><strong>PlayStation.</strong> Os 43 troféus do jogo base rendem a platina, o 44º troféu.</p>
-      <p><strong>Xbox.</strong> São 43 conquistas e 1.000 G. O Play Anywhere compartilha a lista entre o console e a edição Xbox no PC.</p>
-      <p><strong>Campanhas.</strong> Planeje uma primeira campanha de coleta, um Novo Jogo+ e replays de finais a partir de saves manuais.
-        Bliss e Stillness são opcionais. A Deluxe acrescenta bônus cosméticos e materiais digitais à mesma lista.</p>
-      <ConsultaExterna endereco={fontesDoSilentHill.dificuldade}>Estimativa de dificuldade · PowerPyx</ConsultaExterna>
-      {' · '}<ConsultaExterna endereco={fontesDoSilentHill.tempo}>Tempos do Xbox · TrueAchievements</ConsultaExterna>
-    </section>
-  </>;
-}
-
-function HistoricoDoSilentHill() {
-  return <section className="secao-visao-jogo historico-visao-jogo">
-    <h2><Icone nome="lista" /> Histórico de atualizações</h2>
-    <p>Notas oficiais confirmadas para Steam e PS5, com a data de lançamento da edição Xbox.</p>
-    <ul>
-      {atualizacoesDoSilentHill.map(({ data, titulo, endereco, resumo }) => (
-        <li key={data}><strong>{titulo}</strong>{' · '}<time dateTime={data}>{dataDaNota.format(new Date(data))}</time>
-          {resumo && <p>{resumo}</p>}
-          <p><ConsultaExterna endereco={endereco}>Ler publicação oficial <Icone nome="avancar" /></ConsultaExterna></p>
-        </li>
-      ))}
-    </ul>
-  </section>;
-}
+const informacoesDoSilentHill = [
+  { titulo: 'Plataformas', texto: 'Steam (Windows), Xbox Series X|S / Play Anywhere e PS5' },
+  { titulo: 'Gênero', texto: 'Terror psicológico de sobrevivência' },
+  { titulo: 'Modo', texto: 'Um jogador' },
+  { titulo: 'Desenvolvedora', texto: 'Bloober Team' },
+  { titulo: 'Publicadora', texto: 'KONAMI' },
+  { titulo: 'Idiomas', texto: 'Interface e legendas em português do Brasil. Vozes em inglês e japonês.' },
+  { titulo: 'Edições', texto: 'Standard e Deluxe (remake de 2024)' },
+];
+const fontesDaFicha = [
+  { titulo: 'Steam · Ficha oficial', endereco: fontesDoSilentHill.steam },
+  { titulo: 'Xbox · Ficha oficial', endereco: fontesDoSilentHill.xbox },
+  { titulo: 'Galeria oficial · KONAMI e Bloober Team', endereco: fontesDoSilentHill.playstation },
+  { titulo: 'Estimativa de dificuldade · PowerPyx', endereco: fontesDoSilentHill.dificuldade },
+  { titulo: 'Tempos do Xbox · TrueAchievements', endereco: fontesDoSilentHill.tempo },
+];
 
 export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia }: {
   titulo: Ref<HTMLHeadingElement>; caminhoDeVolta: string; destino?: DestinoDoJogo; mostrarGuia: boolean;
@@ -175,19 +122,41 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
   const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoSilentHill} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
   const platinaAtiva = usePlatinaAtivaDoGuiaIncluido(idSteamDoSilentHill, plataforma);
-  const etapa = guias[plataforma].etapas.find(({ identificador }) => identificador === progresso?.etapa_atual)?.identificador;
+  const etapa = dados.roteiro.etapas.find(({ id }) => id === progresso?.etapa_atual);
   const retomada = etapa || platinaAtiva
-    ? caminhoDaFicha(jogoDoSilentHill, { secao: 'roteiro', etapa, edicao: plataforma }, origem) : undefined;
-  const dadosSteam = useMemo(() => dadosDasConquistas(guias.steam, 'steam', sincronizacao), [guias, sincronizacao]);
-  const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam
-    : dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [dadosSteam, guias, plataforma, sincronizacao]);
+    ? caminhoDaFicha(jogoDoSilentHill, { secao: 'roteiro', etapa: etapa?.id, edicao: plataforma }, origem) : undefined;
+  const dadosDaPlataforma = useMemo(() => dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [guias, plataforma, sincronizacao]);
   const caminhoDasConquistas = (conquista?: DefinicaoConquistaSteam) => caminhoDaFicha(jogoDoSilentHill,
     { secao: 'conquistas', conquista: conquista && chaveDaConquista(conquista.identificador) }, origem);
   const alvo = destino?.secao === 'conquistas' ? destino.conquista : undefined;
   const tituloDasConquistas = plataforma === 'playstation' ? 'Trof\u00e9us PlayStation'
     : 'Conquistas';
 
-  return <div className={`ficha-piloto ${secao === 'geral' ? 'ficha-piloto-com-historico' : secao === 'guia' ? 'ficha-piloto-com-guia' : ''}`}>
+  if (secao === 'geral') {
+    const marcadas = mostrarSteam ? (sincronizacao.leuDesbloqueios ? sincronizacao.desbloqueios : undefined)
+      : progresso && new Set(progresso.conquistas_concluidas);
+    return <VisaoGeralDaFicha jogo={dadosDaFicha} tituloRef={titulo} contexto={plataformas} imagens={imagens} abas={abas}
+      descricao={[`${jogoDoSilentHill.descricao} Você explora a cidade com uma câmera por cima do ombro, resolve enigmas e administra munição e itens de cura.`]}
+      capturas={galeria} informacoes={informacoesDoSilentHill} fontes={fontesDaFicha}
+      historico={<NotasDaFicha notas={atualizacoesDoSilentHill}
+        introducao="Notas oficiais confirmadas para Steam e PS5, com a data de lançamento da edição Xbox." />}
+      acaoDaPlatina={acoesSteam} retomada={retomada ? { href: retomada, etapa: etapa?.titulo } : undefined}
+      platina={{
+        estimativas: estimativasDoSilentHill, escopoDoTempo: 'Jogo base', temPerdiveis: true,
+        notaDosPerdiveis: 'Coletas e finais',
+        plataforma: edicoesDoSilentHill[plataforma], unidade: plataforma === 'playstation' ? 'troféus' : 'conquistas',
+        progresso: medirConquistasDoJogoBase(guias[plataforma].conquistas, marcadas, idDaPlatinaDoSilentHill),
+        integracao: mostrarSteam && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />,
+        requisitos: <>
+          <p><strong>Steam.</strong> São 43 conquistas no jogo base.</p>
+          <p><strong>Xbox.</strong> São 43 conquistas e 1.000 G. O Play Anywhere compartilha a lista entre o console e a edição Xbox no PC.</p>
+          <p><strong>PlayStation.</strong> Os 43 troféus do jogo base rendem a platina, o 44º troféu.</p>
+          <p>Planeje uma primeira campanha de coleta, um Novo Jogo+ e replays de finais a partir de saves manuais. Bliss e Stillness são opcionais. A Deluxe acrescenta bônus cosméticos e materiais digitais à mesma lista.</p>
+        </>,
+      }} />;
+  }
+
+  return <div className={`ficha-piloto${secao === 'guia' ? ' ficha-piloto-com-guia' : ''}`}>
     {secao === 'guia' ? <TopoDaFichaDoGuia titulo={jogoDoSilentHill.titulo} tituloRef={titulo}
       plataformas={plataformas} arte={arteDoSilentHill} capa={capaDoSilentHill}>{acoesSteam}</TopoDaFichaDoGuia>
       : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
@@ -197,11 +166,6 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
     <AbasDaFicha abas={abas} selecionada={secao} />
     <div className="conteudo-ficha">
       {mostrarSteam && secao !== 'guia' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />}
-      {secao === 'geral' && <div className="blocos-visao-jogo">
-        <SobreOSilentHill totalSteam={guias.steam.conquistas.length} />
-        <ConquistasSteam jogo={dadosDaFicha} dadosIncluidos={dadosSteam} resumida conquistaSelecionada={null}
-          caminhoParaConquistas={caminhoDasConquistas} aoAbrirLista={() => escolher('steam')} />
-      </div>}
       {secao === 'conquistas' && <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
         tituloDaSecao={tituloDasConquistas} resumida={false}
         conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
@@ -213,7 +177,15 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}
         icones={sincronizacao.icones} />}
     </div>
-    {secao !== 'guia' && <InformacoesDoSilentHill />}
-    {secao === 'geral' && <HistoricoDoSilentHill />}
+    {secao === 'conquistas' && <aside className="lateral-ficha"><section className="painel painel-ficha">
+      <h2><Icone nome="informacao" /> Informações do jogo</h2>
+      <InformacoesDoJogo informacoes={informacoesDoSilentHill} />
+      <details className="fontes-ficha">
+        <summary>Fontes oficiais</summary>
+        <ConsultaExterna endereco={fontesDoSilentHill.steam}>Steam</ConsultaExterna>
+        <ConsultaExterna endereco={fontesDoSilentHill.xbox}>Xbox</ConsultaExterna>
+        <ConsultaExterna endereco={fontesDoSilentHill.playstation}>PlayStation</ConsultaExterna>
+      </details>
+    </section></aside>}
   </div>;
 }

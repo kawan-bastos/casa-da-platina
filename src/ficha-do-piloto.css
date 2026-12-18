@@ -7,11 +7,6 @@
   gap: 1rem 1.125rem;
 }
 
-.ficha-piloto-com-historico {
-  grid-template-areas: "destaque destaque" "abas lateral" "conteudo lateral" "historico lateral";
-  grid-template-rows: auto auto auto 1fr;
-}
-
 .ficha-piloto.ficha-piloto-com-guia {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "destaque" "abas" "conteudo";
@@ -126,10 +121,6 @@
   .ficha-piloto {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "destaque" "abas" "conteudo" "lateral";
-  }
-  .ficha-piloto-com-historico {
-    grid-template-areas: "destaque" "abas" "conteudo" "lateral" "historico";
-    grid-template-rows: auto;
   }
   .lateral-ficha { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: 0; }
 }

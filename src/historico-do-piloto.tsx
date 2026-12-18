@@ -94,9 +94,8 @@ export function HistoricoDoPiloto({ idAplicativo }: { idAplicativo: number }) {
   }, [atualizar, conectado]);
 
   return (
-    <section className="secao-visao-jogo historico-visao-jogo" aria-labelledby="titulo-historico-jogo">
+    <div className="historico-visao-jogo">
       <header>
-        <h2 id="titulo-historico-jogo"><Icone nome="resumo" /> Histórico de atualizações</h2>
         <button className="botao botao-secundario" type="button" disabled={!conectado}
           aria-disabled={situacao === 'atualizando' || undefined} onClick={() => void atualizar()}>Buscar atualizações</button>
       </header>
@@ -119,6 +118,6 @@ export function HistoricoDoPiloto({ idAplicativo }: { idAplicativo: number }) {
           </li>
         ))}
       </ol>
-    </section>
+    </div>
   );
 }

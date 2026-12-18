@@ -1,0 +1,225 @@
+.visao-geral-da-ficha {
+  --texto-da-visao-geral: var(--texto-inicio, #c2d2df);
+  --realce-da-visao-geral: var(--ciano-inicio, #89dcff);
+  --foco-da-visao-geral: var(--foco-inicio, #9ee4ff);
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+.visao-geral-da-ficha .destaque-visao-geral {
+  min-height: clamp(15rem, 27cqi, 22rem);
+  padding: clamp(1.25rem, 4cqi, 2.5rem);
+  align-items: center;
+  border-radius: 0.75rem;
+  background: #101a23;
+}
+.visao-geral-da-ficha .destaque-visao-geral::after {
+  background: linear-gradient(90deg, #0b141df5, #0b141ddd 28%, #0b141d42 67%, #0b141d14);
+}
+.destaque-visao-geral:has(.paisagem-destaque-de-jogo) .capa-destaque-de-jogo { display: none; }
+.visao-geral-da-ficha .destaque-visao-geral h1 { font-size: clamp(2.1rem, 6cqi, 3.8rem); overflow-wrap: anywhere; }
+.destaque-visao-geral h1 .quebra-destaque-de-jogo { display: initial; }
+.destaque-visao-geral .texto-destaque-de-jogo { max-inline-size: min(100%, 38rem); }
+.destaque-visao-geral:has(.capa-destaque-de-jogo):not(:has(.paisagem-destaque-de-jogo)) .texto-destaque-de-jogo { max-inline-size: min(68%, 38rem); }
+.destaque-visao-geral .acoes-destaque-de-jogo { gap: 0.4rem; }
+.visao-geral-da-ficha .destaque-visao-geral :is(.botao-principal, .botao-de-retomada) {
+  border-color: transparent;
+  border-radius: 0.4rem;
+  background: var(--realce-da-visao-geral);
+  color: #0c1b25;
+}
+.visao-geral-da-ficha .destaque-visao-geral :is(.botao-principal, .botao-de-retomada):is(:hover, :focus-visible):not(:disabled) {
+  background: #b5ebff;
+  color: #0c1b25;
+}
+.destaque-visao-geral .botao-de-retomada::before { content: none; }
+.destaque-visao-geral .etapa-na-visao-geral { margin: 0; color: var(--texto-da-visao-geral); font-size: 0.85rem; }
+.visao-geral-da-ficha .abas-ficha {
+  gap: 0 clamp(0.75rem, 3cqi, 1.75rem);
+  padding: 0;
+  margin-block-start: 0.5rem;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+}
+.visao-geral-da-ficha .abas-ficha a { padding-inline: 0.125rem; }
+.visao-geral-da-ficha .abas-ficha a[aria-current] { background: transparent; }
+
+.corpo-da-visao-geral { display: grid; gap: clamp(1rem, 3cqi, 2rem); margin-block: clamp(1.25rem, 3cqi, 2rem); }
+.corpo-da-visao-geral-em-colunas {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas: "jogo platina";
+  align-items: start;
+}
+.jogo-na-visao-geral, .platina-na-visao-geral { min-inline-size: 0; }
+.corpo-da-visao-geral-em-colunas .jogo-na-visao-geral { grid-area: jogo; }
+.corpo-da-visao-geral-em-colunas .platina-na-visao-geral { grid-area: platina; }
+.visao-geral-da-ficha :is(h2, h3) { margin: 0; }
+.visao-geral-da-ficha h2 { font-size: clamp(1.35rem, 3cqi, 1.75rem); line-height: 1.2; letter-spacing: -0.02em; }
+.visao-geral-da-ficha h3 { font-size: 1rem; }
+.jogo-na-visao-geral > p { max-inline-size: 64ch; margin-block: 0.65rem; color: var(--texto-da-visao-geral); line-height: 1.6; }
+.jogo-na-visao-geral > p ~ .galeria-visao-jogo { margin-block-start: 1rem; }
+.galeria-visao-jogo :is(h2, h3) { margin-block-end: 0.55rem; }
+.platina-na-visao-geral {
+  padding: clamp(0.85rem, 2cqi, 1.25rem) clamp(0.85rem, 2cqi, 1.25rem) 0.4rem;
+  border-radius: 0.65rem;
+  background: #101a23;
+}
+.metricas-da-visao-geral {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: 0.55rem;
+  margin-block: 1rem;
+}
+.metricas-da-visao-geral > div + div { border-inline-start: 1px solid var(--borda); padding-inline-start: 0.55rem; }
+.metricas-da-visao-geral dt { color: var(--texto-da-visao-geral); font-size: 0.8rem; }
+.metricas-da-visao-geral dd { margin: 0.2rem 0 0; font-size: clamp(1.05rem, 2.6cqi, 1.55rem); font-weight: 720; line-height: 1.25; }
+.metricas-da-visao-geral .nota-da-metrica { color: var(--texto-da-visao-geral); font-size: 0.75rem; font-weight: 450; }
+.progresso-na-visao-geral { padding-block: 0.8rem; border-block-start: 1px solid var(--borda); }
+.platina-na-visao-geral h2 + .progresso-na-visao-geral { margin-block-start: 0.75rem; }
+.progresso-na-visao-geral header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+.progresso-na-visao-geral header span, .progresso-na-visao-geral p { color: var(--texto-da-visao-geral); font-size: 0.85rem; }
+.progresso-na-visao-geral p { margin-block: 0.35rem 0.45rem; }
+.progresso-na-visao-geral p strong { color: #f0f6fc; font-variant-numeric: tabular-nums; }
+.progresso-na-visao-geral progress { display: block; appearance: none; width: 100%; height: 0.32rem; border: 0; }
+.progresso-na-visao-geral progress::-webkit-progress-bar { background: #203543; border-radius: 0.3rem; }
+.progresso-na-visao-geral progress::-webkit-progress-value { background: var(--realce-da-visao-geral); border-radius: 0.3rem; }
+.platina-na-visao-geral .situacao-da-platina-steam { margin-block: 0 0.75rem; font-size: 0.875rem; }
+.detalhes-da-visao-geral { border-block-start: 1px solid var(--borda); }
+.detalhes-da-visao-geral summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+  min-block-size: 2.75rem;
+  padding: 0.3rem 0.125rem;
+  list-style: none;
+  font-weight: 650;
+  cursor: pointer;
+}
+.detalhes-da-visao-geral summary:hover { color: var(--realce-da-visao-geral); }
+.detalhes-da-visao-geral summary::-webkit-details-marker { display: none; }
+.detalhes-da-visao-geral summary svg { inline-size: 1rem; block-size: 1rem; flex: none; transform: rotate(90deg); }
+.detalhes-da-visao-geral[open] summary svg { transform: rotate(-90deg); }
+.visao-geral-da-ficha :is(summary, button, a):focus-visible { outline: 2px solid var(--foco-da-visao-geral); outline-offset: 2px; }
+.conteudo-dos-detalhes-da-ficha { padding-block: 0.15rem 0.8rem; color: var(--texto-da-visao-geral); font-size: 0.9rem; }
+.conteudo-dos-detalhes-da-ficha p { max-inline-size: 70ch; }
+.conteudo-dos-detalhes-da-ficha p + p { margin-block-start: 0.55rem; }
+.fontes-da-visao-geral, .notas-da-ficha { margin: 0; padding: 0; list-style: none; }
+.fontes-da-visao-geral li + li { margin-block-start: 0.55rem; }
+.notas-da-ficha li { padding-block: 0.65rem; }
+.notas-da-ficha li + li { border-block-start: 1px solid var(--borda); }
+.notas-da-ficha strong { color: #f0f6fc; }
+.notas-da-ficha time { display: inline-block; margin-inline-start: 0.35rem; }
+.informacoes-na-visao-geral { padding-block: 1rem; border-block-start: 1px solid var(--borda); }
+.visao-geral-da-ficha > .informacoes-na-visao-geral:first-of-type { margin-block-start: 1.25rem; }
+.visao-geral-da-ficha .informacoes-na-visao-geral h2 { font-size: 1.2rem; }
+.informacoes-na-visao-geral .informacoes-ficha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem 1rem; margin-block-start: 0.75rem; }
+.informacoes-na-visao-geral .informacoes-ficha > div { display: block; padding: 0; border: 0; }
+.informacoes-na-visao-geral .informacoes-ficha dd { text-align: start; font-weight: 600; overflow-wrap: anywhere; }
+.guia-ausente-na-visao-geral { margin-block: 0.5rem 1rem; font-size: 0.875rem; color: var(--texto-da-visao-geral); }
+
+.grade-capturas-jogo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.captura-principal-jogo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: #080f16;
+}
+.captura-principal-jogo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.captura-principal-jogo > p { max-width: 60%; text-align: center; }
+.captura-principal-jogo button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border: 1px solid #587688;
+  border-radius: 0.5rem;
+  background: #09151fee;
+  color: #f1f8fc;
+  cursor: pointer;
+}
+.captura-principal-jogo button:hover { background: #193344; }
+.ampliar-captura { inset: auto 0.55rem 0.55rem auto; }
+.captura-anterior { inset-block-start: 50%; inset-inline-start: 0.55rem; transform: translateY(-50%); }
+.captura-anterior svg { transform: rotate(180deg); }
+.captura-seguinte { inset-block-start: 50%; inset-inline-end: 0.55rem; transform: translateY(-50%); }
+.miniaturas-capturas-jogo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.miniaturas-capturas-jogo button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 2.75rem;
+  aspect-ratio: 2.45;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+  background: #10212e;
+  color: var(--texto-da-visao-geral);
+  cursor: pointer;
+}
+.miniaturas-capturas-jogo button:is(:hover, [aria-pressed="true"]) { border-color: var(--realce-da-visao-geral); }
+.miniatura-captura-jogo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.galeria-visao-jogo .legenda-captura-jogo { margin: 0.55rem 0 0; color: var(--texto-da-visao-geral); font-size: 0.8rem; }
+.captura-ampliada-jogo {
+  width: min(90vw, 75rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background: #0d1821;
+}
+.captura-ampliada-jogo::backdrop { background: #03070bbc; }
+.captura-ampliada-jogo > img {
+  display: block;
+  width: 100%;
+  max-height: min(80dvh, calc(100dvh - 7rem));
+  object-fit: contain;
+}
+.captura-ampliada-jogo form { margin-top: 0.65rem; text-align: end; }
+
+.historico-visao-jogo { min-width: 0; }
+.historico-visao-jogo > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
+.situacao-do-historico { margin-block: 0.65rem; font-size: 0.875rem; }
+.historico-visao-jogo ol { margin: 0; padding: 0; list-style: none; }
+.historico-visao-jogo li { padding-block: 0.65rem; border-top: 1px solid var(--borda); }
+.historico-visao-jogo li > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; }
+.historico-visao-jogo h3 { font-size: 1rem; }
+.historico-visao-jogo time { color: var(--texto-da-visao-geral); font-size: 0.875rem; }
+.historico-visao-jogo li p { margin: 0.25rem 0; }
+
+
+@container (max-width: 44rem) {
+  .corpo-da-visao-geral-em-colunas { grid-template-columns: minmax(0, 1fr); grid-template-areas: "platina" "jogo"; }
+  .informacoes-na-visao-geral .informacoes-ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visao-geral-da-ficha .destaque-visao-geral::after {
+    background: linear-gradient(90deg, #0b141df5, #0b141da8 64%, #0b141d32);
+  }
+  .destaque-visao-geral .capa-destaque-de-jogo { display: none; }
+  .visao-geral-da-ficha .destaque-visao-geral .texto-destaque-de-jogo { max-inline-size: 100%; }
+}
+@container (max-width: 30rem) {
+  .visao-geral-da-ficha .abas-ficha a { flex: 0 1 auto; font-size: 0.875rem; }
+}

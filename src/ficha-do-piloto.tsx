@@ -1,22 +1,26 @@
-import { lazy, Suspense, useState, type ReactNode, type Ref } from 'react';
+import { lazy, Suspense, useState, useSyncExternalStore, type ComponentProps, type ReactNode, type Ref } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { caminhoDasConquistasSteam, ConquistasSteam, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
+import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import {
-  guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia,
+  conquistaDaPlatina, guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia, nomesDasPlataformasDoGuia,
   type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
-import { caminhoDoPiloto, fonteDoGuia, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
+import { caminhoDoPiloto, estimativasDoGuiaPublicado, fonteDoGuia, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { HistoricoDoPiloto } from './historico-do-piloto';
 import { fonteDasImagensDoWitcher, imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone, TrofeuDaCasa } from './inicio';
+import { acompanharConexao, lerConexao } from './integracao-steam';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
-import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useRastreamentoSteam, usePlatinasSteam } from './rastreamento-steam';
+import type { ProgressoDoJogo } from './progresso';
+import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam, usePlatinasSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
-import { VisaoGeralDoPiloto } from './visao-geral-do-piloto';
+import { InformacoesDoJogo, medirConquistasDoJogoBase, VisaoGeralDaFicha } from './visao-geral-da-ficha';
+import { conquistasDoGuiaDesbloqueadas } from './vinculos-com-a-steam';
+import { usarDadosDoWitcher } from './witcher-online';
 import { MapaDoWitcher } from './interface-do-mapa-witcher';
 
 const GuiaDoPiloto = lazy(() => import('./guia-do-piloto').then(({ GuiaDoPiloto }) => ({ default: GuiaDoPiloto })));
@@ -50,6 +54,67 @@ function AtalhoDeProgresso({ href, progresso, estado }: {
 }
 
 const plataformasDaFicha = plataformasDoGuiaPublicado.join(' · ');
+const informacoesDoWitcher = [
+  { titulo: 'Plataformas', texto: plataformasDaFicha },
+  { titulo: 'Gênero', texto: 'RPG de ação' },
+  { titulo: 'Modo', texto: 'Um jogador' },
+  { titulo: 'Desenvolvedora', texto: 'CD PROJEKT RED' },
+  { titulo: 'Idioma', texto: 'Português do Brasil' },
+  { titulo: 'Edição', texto: 'Remastered (Steam, Xbox Series X|S e PS5) · Complete Edition / GOTY (Xbox One e PS4)' },
+];
+const capturasIncluidas = imagensIncluidasDoWitcher.capturas.map((incluida) => ({ incluida }));
+
+function VisaoGeralDoPiloto({ jogo, tituloRef, abas, origem, plataforma, edicao, salvo, ativa }: {
+  jogo: Propriedades['jogo']; tituloRef: Propriedades['titulo'];
+  abas: ComponentProps<typeof AbasDaFicha>['abas']; origem?: OrigemDaFicha;
+  plataforma: PlataformaDoGuia; edicao: 'steam' | 'xbox' | EdicaoPlayStation; salvo?: ProgressoDoJogo; ativa: boolean;
+}) {
+  const { guiasDoWitcher } = usarDadosDoWitcher();
+  const { estado } = useRastreamentoSteam(jogo.id_aplicativo_steam);
+  const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
+  const guia = guiasDoWitcher[plataforma];
+  const etapa = guia.etapas.find(({ identificador }) => identificador === salvo?.etapa_atual);
+  const retomada = etapa || ativa
+    ? { href: caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro', etapa: etapa?.identificador, edicao }, origem), etapa: etapa?.titulo }
+    : undefined;
+  const marcadas = plataforma === 'steam' ? (estado?.desbloqueios
+    ? conquistasDoGuiaDesbloqueadas(guia, jogo.id_aplicativo_steam, estado.desbloqueios) : undefined)
+    : salvo && new Set(salvo.conquistas_concluidas);
+  const capturas = conectado && jogo.ids_capturas?.length
+    ? jogo.ids_capturas.map((identificador, indice) => ({ identificador, incluida: imagensIncluidasDoWitcher.capturas[indice] }))
+    : capturasIncluidas;
+
+  return <VisaoGeralDaFicha jogo={jogo} tituloRef={tituloRef} contexto={plataformasDaFicha} abas={abas}
+    descricao={[
+      'Geralt de Rívia, um caçador de monstros, atravessa um continente em guerra à procura de Ciri, sua filha adotiva. A busca passa pelos pântanos de Velen, pelas ruas de Novigrad e pelas ilhas de Skellige. As decisões de Geralt podem mudar o rumo de uma missão e o destino de quem ele encontra.',
+      'O combate combina espadas, esquivas, sinais de magia e preparo com óleos e poções. Entre as missões principais, você investiga rastros para cumprir contratos, melhora o equipamento e pode parar para jogar Gwent.',
+    ]}
+    capturas={capturas} informacoes={informacoesDoWitcher}
+    fontes={[
+      { titulo: 'CD PROJEKT RED · Ficha oficial', endereco: 'https://www.thewitcher.com/br/pt-br/witcher3' },
+      { titulo: 'Ficha e imagens na Steam', endereco: fonteDasImagensDoWitcher },
+      { titulo: 'IGDB · Dados do jogo', endereco: `https://www.igdb.com/games/${encodeURIComponent(jogo.slug ?? '')}` },
+      { titulo: 'Steam · Lista de conquistas', endereco: 'https://steamcommunity.com/achievements/292030?l=brazilian' },
+      { titulo: 'Notas da CD PROJEKT RED', endereco: fonteDoGuia },
+    ]}
+    historico={<HistoricoDoPiloto idAplicativo={jogo.id_aplicativo_steam} />}
+    acaoDaPlatina={<AcaoDaPlatina plataforma={edicao} />} retomada={retomada}
+    platina={{
+      estimativas: estimativasDoGuiaPublicado, escopoDoTempo: '100% com expansões',
+      temPerdiveis: true, notaDosPerdiveis: 'Cartas e escolhas',
+      plataforma: plataforma === 'playstation' ? `PlayStation · ${edicao.toUpperCase()}` : nomesDasPlataformasDoGuia[plataforma],
+      unidade: plataforma === 'playstation' ? 'troféus' : 'conquistas',
+      progresso: medirConquistasDoJogoBase(guia.conquistas, marcadas, conquistaDaPlatina),
+      integracao: plataforma === 'steam' && <SituacaoDaPlatinaSteam />,
+      requisitos: <>
+        <p><strong>Steam.</strong> São 78 conquistas com as expansões.</p>
+        <p><strong>Xbox.</strong> A lista coberta soma 78 conquistas e 2.000 G, incluindo as expansões.</p>
+        <p><strong>PlayStation.</strong> Os 52 troféus do jogo base rendem a platina. A lista completa soma 79 troféus, contando a platina e as expansões.</p>
+        <p>Para <em>Seguiu o Caminho</em>, mantenha Marcha da Morte até o fim da campanha. Faça saves manuais antes de torneios de Gwent e pontos de avanço na história. Jogue Gwent e faça contratos ao longo da campanha para reduzir a coleta no final.</p>
+      </>,
+      expansoes: <p><em>Hearts of Stone</em> e <em>Blood and Wine</em> vêm com a edição Remastered e acrescentam 13 objetivos cada ao 100% da lista. <em>Colecionador de cartas</em> pede as cartas do jogo base.</p>,
+    }} />;
+}
 
 export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquistaSelecionada,
   definicoes, temPacote, pacoteInstalado }: Propriedades) {
@@ -86,8 +151,9 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const progressoPs5 = useProgressoDoJogo(identificadoresDoProgressoDoGuia.ps5, true);
   const progressoPs4 = useProgressoDoJogo(identificadoresDoProgressoDoGuia.ps4, true);
   const progressoGuia = { steam: progressoSteamDoGuia, xbox: progressoXbox, ps5: progressoPs5, ps4: progressoPs4 }[chaveDoGuia];
-  const podeRetomar = progressoGuia.estado.estado === 'pronto'
-    && Boolean(progressoGuia.estado.progresso.etapa_atual);
+  const salvo = progressoGuia.estado.estado === 'pronto' ? progressoGuia.estado.progresso : undefined;
+  const podeRetomar = Boolean(salvo?.etapa_atual);
+  const platinaDaEdicaoAtiva = usePlatinaAtivaDoGuiaIncluido(jogo.id_aplicativo_steam, chaveDoGuia);
   const mostraSteam = chaveDoGuia === 'steam';
   const progressoSteam = rastreamento.progresso;
   const abas = [
@@ -107,9 +173,12 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     }
   }
 
+  if (secao === 'geral' && !mostraMapa) return <VisaoGeralDoPiloto jogo={jogo} tituloRef={titulo} abas={abas}
+    origem={origem} plataforma={escolha.plataforma} edicao={chaveDoGuia} salvo={salvo} ativa={platinaDaEdicaoAtiva} />;
+
   return (
     <>
-      <div className={`ficha-piloto${mostraGuiaPublicado ? ' ficha-piloto-com-guia' : secao === 'geral' ? ' ficha-piloto-com-historico' : ''}${mostraMapa ? ' ficha-piloto-com-mapa' : ''}`}>
+      <div className={`ficha-piloto${mostraGuiaPublicado ? ' ficha-piloto-com-guia' : ''}${mostraMapa ? ' ficha-piloto-com-mapa' : ''}`}>
         {mostraGuiaPublicado ? <TopoDaFichaDoGuia titulo={guiaPublicado.jogo.titulo} tituloRef={titulo}
           plataformas={plataformasDaFicha} arte={imagensIncluidasDoWitcher.destaque}
           capa={imagensIncluidasDoWitcher.capa}
@@ -130,7 +199,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
         <div className="conteudo-ficha">
           {mostraMapa && <MapaDoWitcher plataforma={escolha.plataforma} origem={origem} marcador={destino.marcador} />}
           {!mostraGuiaPublicado && secao !== 'guia' && mostraSteam && <SituacaoDaPlatinaSteam />}
-          {secao === 'geral' && !mostraMapa && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length || undefined} />}
           {secao === 'guia' && (pacoteInstalado || (
             <>
               <Suspense fallback={<p role="status">Abrindo o roteiro…</p>}>
@@ -140,10 +208,10 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
               {temPacote && <p><a className="botao botao-secundario abrir-roteiro-da-preparacao" href={caminhoDoPacote}>Ver pacote instalado</a></p>}
             </>
           ))}
-          <div hidden={secao === 'guia' || mostraMapa}>
+          {secao === 'conquistas' && !mostraMapa && (
             <ConquistasSteam key={conquistaSelecionada || ''} jogo={jogo} definicoes={definicoes}
-              conquistaSelecionada={conquistaSelecionada} resumida={secao !== 'conquistas'} origem={origem} />
-          </div>
+              conquistaSelecionada={conquistaSelecionada} resumida={false} origem={origem} />
+          )}
         </div>
         {!mostraGuiaPublicado && <aside className="lateral-ficha" aria-label="Resumo do jogo">
           {secao !== 'geral' && <section className="painel painel-ficha" aria-labelledby="progresso-ficha">
@@ -158,14 +226,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
           </section>}
           <section className="painel painel-ficha" aria-labelledby="informacoes-ficha">
             <h2 id="informacoes-ficha"><Icone nome="informacao" /> Informações do jogo</h2>
-            <dl className="informacoes-ficha">
-              <div><dt>Plataformas</dt><dd>{plataformasDaFicha}</dd></div>
-              <div><dt>Gênero</dt><dd>RPG de ação</dd></div>
-              <div><dt>Modo</dt><dd>Um jogador</dd></div>
-              <div><dt>Desenvolvedora</dt><dd>CD PROJEKT RED</dd></div>
-              <div><dt>Idioma</dt><dd>Português do Brasil</dd></div>
-              <div><dt>Edição</dt><dd>Remastered (Steam, Xbox Series X|S e PS5) · Complete Edition / GOTY (Xbox One e PS4)</dd></div>
-            </dl>
+            <InformacoesDoJogo informacoes={informacoesDoWitcher} />
             <details className="fontes-ficha">
               <summary>Fontes <small>IGDB · Steam · CD PROJEKT RED</small></summary>
               <a href={fonteDasImagensDoWitcher} target="_blank" rel="noopener noreferrer">
@@ -181,7 +242,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
             </details>
           </section>
         </aside>}
-        {secao === 'geral' && !mostraMapa && <HistoricoDoPiloto idAplicativo={jogo.id_aplicativo_steam} />}
       </div>
     </>
   );
