@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { ChecklistDoGuia, DetalheComSpoiler, ListasDeVerificacao } from './checklist-do-guia';
 import type { DestinoDoJogo } from './destinos-do-inicio';
+import { RodapeDoGuia } from './estrutura-do-guia';
 import type { Conquista, Etapa, Guia, ListaDeVerificacao, PreRequisito, TipoAlerta } from './pacotes';
 import type { AlteracaoProgresso, ProgressoDoJogo } from './progresso';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
@@ -216,7 +217,7 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
                   Salvar como etapa atual
                 </button>
               )}
-              {etapaSalva && !eEtapaAtual && <button className="ligacao-inicio" type="button"
+              {etapaSalva && !eEtapaAtual && <button className="botao botao-secundario" type="button"
                 onClick={() => abrirEtapa(etapaSalva.identificador)}>Retomar etapa salva</button>}
             </div>
           </header>
@@ -279,6 +280,7 @@ export function RoteiroDePlatina({ guia, etapa, progresso, conquistasSteam, grav
           }))} />
         </details>
       )}
+      <RodapeDoGuia conquistas={guia.conquistas} concluidas={new Set([...controles.conquistas, ...controles.conquistasSteam])} />
     </div>
   );
 }

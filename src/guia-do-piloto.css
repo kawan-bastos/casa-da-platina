@@ -423,19 +423,25 @@
   font-size: clamp(2rem, 3.8cqi, 2.625rem);
 }
 .secao-guia-publicado > .aviso-do-passo { margin-block-end: 1rem; }
-.rodape-guia-publicado { display: grid; gap: 0.75rem; padding-block-start: 1rem; border-block-start: 1px solid var(--borda); }
-.resumo-do-progresso-guia { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
-.resumo-do-progresso-guia > strong { font-size: 1.125rem; }
-.acompanhamento-do-guia {
+.rodape-guia-publicado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--borda);
+}
+.rodape-guia-publicado > strong { font-size: 1.125rem; }
+.plataforma-do-progresso-guia {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border-inline-start: 1px solid var(--borda-do-roteiro);
+  border-inline-start: 1px solid var(--borda);
   padding-inline-start: 1rem;
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
 }
-.rodape-guia-publicado nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
-.rodape-guia-publicado .situacao-da-platina-steam { margin: 0; }
-.guia-publicado .contagem-do-guia { color: var(--secundario-do-roteiro); margin: 0; font-variant-numeric: tabular-nums; }
+.rodape-guia-publicado .contagem-do-guia { color: var(--texto-secundario); margin: 0; font-variant-numeric: tabular-nums; }
 @container (max-width: 43rem) {
   .grade-guia-publicado { grid-template-columns: minmax(0, 1fr); }
   .indice-guia-publicado ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
@@ -480,7 +486,6 @@
 .acoes-do-capitulo :is(button, a) { min-block-size: 2.75rem; }
 .acoes-do-capitulo a.botao { text-decoration: none; }
 .acoes-do-capitulo .etapa-atual { color: var(--ciano-inicio, var(--azul-claro)); }
-.acoes-do-capitulo .ligacao-inicio { display: inline-flex; align-items: center; }
 
 .orientacao-de-mapa-do-capitulo {
   padding: 0.5rem 0 0.5rem 1rem;

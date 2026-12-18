@@ -9,6 +9,19 @@ import './guia-do-piloto.css';
 
 type EntradaDoIndice = { titulo: string; destino: string; alvo: string; ativa: boolean };
 
+type PlataformaDoProgresso = ComponentProps<typeof SimboloDaPlataforma>['plataforma'];
+type ProgressoDoGuia = {
+  plataforma: PlataformaDoProgresso;
+  edicao?: string;
+  conquistas: readonly Conquista[];
+  concluidas?: ReadonlySet<string>;
+  idDaPlatina?: string;
+};
+
+const nomesDasPlataformas: Record<PlataformaDoProgresso, string> = {
+  steam: 'Steam', xbox: 'Xbox', playstation: 'PlayStation',
+};
+
 export const eventoDeAlvoOcultoNoChecklist = 'revelar-alvo-no-checklist';
 
 export function focarNoGuia(identificador: string) {
@@ -36,18 +49,23 @@ export function focoEmSeletorDoGuia() {
 }
 
 export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, children }: {
-  idTitulo: string; plataformas?: ReactNode; progresso?: ReactNode; indice: ReactNode; children: ReactNode;
+  idTitulo: string; plataformas?: ReactNode; progresso: ProgressoDoGuia; indice: ReactNode; children: ReactNode;
 }) {
+  const { plataforma, edicao, conquistas, concluidas, idDaPlatina } = progresso;
   return (
     <article className="guia-publicado" aria-labelledby={idTitulo}>
       <header className="cabecalho-guia-publicado">
         <h2 id={idTitulo} tabIndex={-1}>Guia de Platina</h2>
         {plataformas}
       </header>
-      {progresso}
+      {concluidas && conquistas.some(({ dlc }) => dlc === null) && <ProgressoDaPlatinaNoGuia key={edicao ?? plataforma}
+        plataforma={plataforma} conquistas={conquistas} concluidas={concluidas} idDaPlatina={idDaPlatina} />}
       <div className="grade-guia-publicado">
         {indice}
-        <div className="painel leitura-guia-publicado">{children}</div>
+        <div className="painel leitura-guia-publicado">
+          {children}
+          <RodapeDoGuia plataforma={plataforma} conquistas={conquistas} concluidas={concluidas} />
+        </div>
       </div>
     </article>
   );
@@ -55,26 +73,47 @@ export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, chil
 
 type ContagemDoProgresso = { marcadas: number; total: number };
 
+function contarConquistas(conquistas: readonly Conquista[], concluidas: ReadonlySet<string>): ContagemDoProgresso {
+  return {
+    marcadas: conquistas.filter(({ identificador }) => concluidas.has(identificador)).length,
+    total: conquistas.length,
+  };
+}
+
+export function RodapeDoGuia({ plataforma, conquistas, concluidas }: {
+  plataforma?: PlataformaDoProgresso;
+  conquistas: readonly Conquista[];
+  concluidas?: ReadonlySet<string>;
+}) {
+  if (!conquistas.length) return null;
+  const marcadas = concluidas ? contarConquistas(conquistas, concluidas).marcadas : '—';
+  return <footer className="rodape-guia-publicado">
+    <strong>Meu progresso</strong>
+    {plataforma && <span className="plataforma-do-progresso-guia">
+      <SimboloDaPlataforma plataforma={plataforma} /> {nomesDasPlataformas[plataforma]}
+    </span>}
+    <p className="contagem-do-guia" role="status">
+      {marcadas} de {conquistas.length} {plataforma === 'playstation' ? 'troféus' : 'conquistas'}
+    </p>
+  </footer>;
+}
+
 function percentualDaContagem({ marcadas, total }: ContagemDoProgresso) {
   return percentualDoProgresso({ marcados: marcadas, total }) ?? 0;
 }
 
-export function ProgressoDaPlatinaNoGuia({ conquistas, concluidas, idDaPlatina }: {
+function ProgressoDaPlatinaNoGuia({ plataforma, conquistas, concluidas, idDaPlatina }: {
+  plataforma: PlataformaDoProgresso;
   conquistas: readonly Conquista[];
   concluidas: ReadonlySet<string>;
-  idDaPlatina: string;
+  idDaPlatina?: string;
 }) {
-  function contar(objetivos: readonly Conquista[]): ContagemDoProgresso {
-    return {
-      marcadas: objetivos.filter(({ identificador }) => concluidas.has(identificador)).length,
-      total: objetivos.length,
-    };
-  }
+  const contar = (objetivos: readonly Conquista[]) => contarConquistas(objetivos, concluidas);
 
   const jogoBase = conquistas.filter(({ dlc }) => dlc === null);
   const expansoes = [...new Set(conquistas.flatMap(({ dlc }) => dlc === null ? [] : [dlc]))];
   const temPlatina = jogoBase.some(({ identificador }) => identificador === idDaPlatina);
-  const rotulo = temPlatina ? 'troféus' : 'conquistas';
+  const rotulo = plataforma === 'playstation' ? 'troféus' : 'conquistas';
   const progressoDaPlatina = contar(jogoBase.filter(({ identificador }) => identificador !== idDaPlatina));
   const progressoCompleto = contar(conquistas);
   const grupos = [
@@ -183,8 +222,17 @@ export function NavegacaoDosCapitulos({ capitulo, caminho, children }: {
   </label>;
 }
 
-export function CapituloDoRoteiro({ id, titulo, local, salvo, retomada, retomadaComoBotao, gravando, aoSalvar, children }: {
-  id: string; titulo: string; local?: string; salvo: boolean; retomada?: string; retomadaComoBotao?: boolean;
+export function AcoesDaPreparacaoDoGuia({ roteiro, retomada }: { roteiro: string; retomada?: string }) {
+  return <div className="acoes-do-capitulo acoes-da-preparacao">
+    <a className="botao botao-secundario abrir-roteiro-da-preparacao" href={roteiro}>
+      Abrir roteiro <Icone nome="avancar" />
+    </a>
+    {retomada && <a className="botao botao-secundario" href={retomada}>Retomar etapa salva</a>}
+  </div>;
+}
+
+export function CapituloDoRoteiro({ id, titulo, local, salvo, retomada, gravando, aoSalvar, children }: {
+  id: string; titulo: string; local?: string; salvo: boolean; retomada?: string;
   gravando: boolean; aoSalvar?: () => Promise<boolean>; children: ReactNode;
 }) {
   return <article className="leitura-do-capitulo" aria-labelledby={id}>
@@ -206,9 +254,7 @@ export function CapituloDoRoteiro({ id, titulo, local, salvo, retomada, retomada
               }
             }}>Salvar como etapa atual</button>
         )}
-        {retomada && <a className={retomadaComoBotao ? 'botao botao-secundario' : 'ligacao-inicio'} href={retomada}>
-          Retomar etapa salva
-        </a>}
+        {retomada && <a className="botao botao-secundario" href={retomada}>Retomar etapa salva</a>}
       </div>}
     </header>
     {children}
@@ -311,6 +357,22 @@ export function GrupoRecolhivelDoCapitulo({ titulo, quantidade, classe, children
     </summary>
     {children}
   </details>;
+}
+
+export function FontesDoGuia({ referencias, notas = [] }: {
+  referencias: readonly { titulo: string; endereco: string; publica?: boolean }[];
+  notas?: readonly string[];
+}) {
+  return <>
+    {notas.map((texto, indice) => <p key={indice}>{texto}</p>)}
+    <GrupoRecolhivelDoCapitulo titulo="Referências do guia" quantidade={referencias.length}>
+      <ul className="fontes-guia-publicado">
+        {referencias.map(({ titulo, endereco, publica }) => <li key={`${titulo} · ${endereco}`}>
+          <ConsultaExterna endereco={endereco} publica={publica}>{titulo}</ConsultaExterna>
+        </li>)}
+      </ul>
+    </GrupoRecolhivelDoCapitulo>
+  </>;
 }
 
 type SubgrupoDeColecionaveis = { titulo: string; itens: readonly ItemDeLista[] };

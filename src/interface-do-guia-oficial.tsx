@@ -3,19 +3,19 @@ import { ChecklistDoGuia } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia, focarAoReabrirGuia,
-  focarNoGuia, focoEmSeletorDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
-  ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
+  AcoesDaPreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
+  focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
+  ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import type { ConquistaDaFicha, DadosDaFichaOficial, EdicaoDaFicha } from './formato-do-guia-oficial';
-import type { ParteDoGuia } from './guia-publicado';
+import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { MapaPublicado, PontoPublicado } from './mapa-online';
 import type { Conquista, ListaDeVerificacao } from './pacotes';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 
-type Secao = { parte: ParteDoGuia; expansao?: string; titulo: string; icone: 'informacao' | 'lista' | 'trofeu' };
+type Secao = { parte: ParteDoGuia; expansao?: string; titulo: string; icone: 'informacao' | 'lista' | 'trofeu' | 'livro' };
 const preparo: Secao = { parte: 'preparacao', titulo: 'Antes de começar', icone: 'informacao' };
 const idDaSecao = ({ parte, expansao }: Secao) => expansao ? `oficial-expansao-${expansao}` : `oficial-${parte}`;
 
@@ -54,6 +54,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
     if (conquistas.some((meta) => meta.expansao === id)) secoes.push({ parte: 'expansoes', expansao: id, titulo, icone: 'trofeu' });
   }
   if (listas.length) secoes.push({ parte: 'checklist', titulo: 'Checklist', icone: 'lista' });
+  if (dados.fontes?.length) secoes.push({ parte: 'fontes', titulo: tituloDasFontesDoGuia, icone: 'livro' });
   const { parte, alvo, expansao } = destino?.secao === 'guia' ? destino
     : { parte: destino?.secao === 'roteiro' ? 'roteiro' : destino?.secao === 'checklists' ? 'checklist' : undefined,
       alvo: destino?.secao === 'roteiro' && destino.etapa ? `guia-etapa-${destino.etapa}` : undefined, expansao: undefined };
@@ -83,15 +84,17 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   const rotulo = edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas';
   const icone = (meta: ConquistaDaFicha) => <IconeDaConquista publica arquivo={meta.icone ?? null} pendente={!marcadas.has(meta.id)} />;
   const pontos = mapa?.regioes.flatMap(({ marcadores }) => marcadores) ?? [];
-  function linksDoMapa(inclui: (ponto: PontoPublicado) => boolean) {
+  function linksDoMapa(inclui: (ponto: PontoPublicado) => boolean, titulo?: string) {
     const vinculados = pontos.filter(inclui);
-    return vinculados.length > 0 && <ul className="vinculos-guia-publicado" aria-label="Locais no mapa">
+    if (!vinculados.length) return null;
+    const links = <ul className="vinculos-guia-publicado" aria-label="Locais no mapa">
       {vinculados.map((ponto) => <li key={ponto.identificador}>
         <a href={caminhoDaFichaOficial(id, { secao: 'mapa', marcador: ponto.identificador }, origem)}>
           Ver no mapa · {ponto.titulo}
         </a>
       </li>)}
     </ul>;
+    return titulo ? <GrupoRecolhivelDoCapitulo titulo={titulo} quantidade={vinculados.length}>{links}</GrupoRecolhivelDoCapitulo> : links;
   }
   function links(ids: string[]) {
     const vinculadas = verificacoes.filter((lista) => ids.includes(lista.identificador));
@@ -105,8 +108,8 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   return <EstruturaDoGuia idTitulo="titulo-guia-oficial"
     plataformas={<SeletorDePlataformaDoGuia nome="edicao-guia-oficial" selecionada={edicao.id} aoEscolher={escolher}
       opcoes={dados.edicoes.map(({ id, rotulo, plataforma }) => ({ valor: id, rotulo, simbolo: plataforma }))} />}
-    progresso={avancado && mostrarContagem && objetivos.some(({ dlc }) => dlc === null) && <ProgressoDaPlatinaNoGuia
-      conquistas={objetivos} concluidas={marcadas} idDaPlatina={edicao.platina ?? ''} />}
+    progresso={{ plataforma: edicao.plataforma, edicao: edicao.id, conquistas: objetivos,
+      concluidas: avancado && mostrarContagem ? marcadas : undefined, idDaPlatina: edicao.platina }}
     indice={<IndiceDoGuia idTitulo="indice-guia-oficial" entradas={secoes.map((item) => ({
       titulo: item.titulo, destino: caminho(item.parte, undefined, item.expansao), alvo: idDaSecao(item), ativa: item === secao,
     }))} />}>
@@ -122,8 +125,8 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
         <ul className="avisos-de-preparacao">{dados.preparacao.blocos.map(({ titulo, paragrafos }) => <li key={titulo}>
           <h4>{titulo}</h4>{paragrafos.map((texto) => <p key={texto}>{texto}</p>)}
         </li>)}</ul>
-        <a className="botao botao-secundario abrir-roteiro-da-preparacao" href={caminho('roteiro')}>Abrir roteiro <Icone nome="avancar" /></a>
-        {avancado?.etapa_atual && <a className="ligacao-inicio" href={caminho('roteiro', `guia-etapa-${avancado.etapa_atual}`)}>Retomar etapa salva</a>}
+        <AcoesDaPreparacaoDoGuia roteiro={caminhoDoCapitulo(capitulos[0].id)}
+          retomada={etapaSalva ? caminhoDoCapitulo(etapaSalva) : undefined} />
       </>}
       {secao.parte === 'roteiro' && <>
         <NavegacaoDosCapitulos capitulo={capitulo.id} caminho={caminhoDoCapitulo}>
@@ -150,7 +153,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
             </GrupoRecolhivelDoCapitulo>}
             <ColecionaveisDoCapitulo listas={listasDoCapitulo.filter((lista) => coletas.has(lista.identificador))}
               destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
-            {linksDoMapa((ponto) => ponto.capitulo === capitulo.id)}
+            {linksDoMapa((ponto) => ponto.capitulo === capitulo.id, 'Locais deste capítulo no mapa')}
           </div>
           <ContinuarRoteiro anterior={capitulos[posicao - 1]} seguinte={capitulos[posicao + 1]} caminho={caminhoDoCapitulo} />
         </CapituloDoRoteiro>
@@ -176,10 +179,8 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           itens: new Set(avancado?.itens_concluidos), gravando: !avancado || progresso.gravando,
           aoSalvar: (alteracao) => progresso.salvar(alteracao, 'roteiro'),
         }} />}
+      {secao.parte === 'fontes' && dados.fontes && <FontesDoGuia
+        referencias={dados.fontes.map((referencia) => ({ ...referencia, publica: true }))} />}
     </SecaoDaEstruturaDoGuia>
-    {listas.length > 0 && <footer className="rodape-guia-publicado">
-      <a className="ligacao-inicio" href={caminho('checklist')}
-        onClick={(evento) => focarAoReabrirGuia(evento, 'oficial-checklist')}>Abrir checklist</a>
-    </footer>}
   </EstruturaDoGuia>;
 }

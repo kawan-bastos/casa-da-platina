@@ -1,19 +1,17 @@
 import { useEffect, useId, useRef } from 'react';
 import { ChecklistDoGuia, type GrupoDoChecklist } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
-import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
-  focarNoGuia, focoEmSeletorDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
-  ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
+  AcoesDaPreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
+  focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
+  ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { dlcDoCuphead, edicoesDoCuphead, idDaPlatinaDoCuphead, idSteamDoCuphead, jogoDoCuphead,
   type DadosDoCuphead, type PlataformaDoCuphead } from './guia-do-cuphead';
-import type { ParteDoGuia } from './guia-publicado';
+import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { Conquista, Guia } from './pacotes';
-import { SituacaoDaPlatinaSteam } from './rastreamento-steam';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
@@ -24,7 +22,7 @@ const secoes = [
   { parte: 'jogo-base', titulo: 'Jogo base', icone: 'trofeu' },
   { parte: 'expansoes', titulo: dlcDoCuphead, icone: 'trofeu' },
   { parte: 'checklist', titulo: 'Checklist', icone: 'lista' },
-  { parte: 'fontes', titulo: 'Fontes e validação', icone: 'livro' },
+  { parte: 'fontes', titulo: tituloDasFontesDoGuia, icone: 'livro' },
 ] as const;
 const opcoes = [
   { valor: 'steam', rotulo: 'Steam', simbolo: 'steam' }, { valor: 'xbox', rotulo: 'Xbox', simbolo: 'xbox' },
@@ -104,11 +102,9 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
   const iconeDaMeta = (meta: Conquista) => <IconeDaConquista arquivo={icones.get(meta.identificador) ?? null} idAplicativo={idSteamDoCuphead} />;
   const indice = capitulos.indexOf(capitulo);
   const listasDoCapitulo = guia.listas.filter(({ identificador }) => etapa.listas.includes(identificador));
-  const referencias = Object.entries(fontes);
   return <EstruturaDoGuia idTitulo={tituloDoGuia}
     plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-cuphead" opcoes={opcoes} selecionada={plataforma} aoEscolher={aoEscolher} />}
-    progresso={progresso && <ProgressoDaPlatinaNoGuia key={plataforma}
-      conquistas={guia.conquistas} concluidas={marcadas} idDaPlatina={idDaPlatinaDoCuphead} />}
+    progresso={{ plataforma, conquistas: guia.conquistas, concluidas: progresso && marcadas, idDaPlatina: idDaPlatinaDoCuphead }}
     indice={<IndiceDoGuia idTitulo="indice-guia-cuphead" entradas={secoes.map((s) => ({ titulo: s.titulo,
       destino: caminho(s.parte), alvo: idDaSecao(s.parte), ativa: s === secao }))} />}>
     {avisoDaEscolha && <p role="alert">Não foi possível guardar a plataforma escolhida.</p>}
@@ -129,12 +125,8 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
             <h4>{titulo}</h4>{paragrafos.map((texto) => <p key={texto}>{texto}</p>)}
           </li>)}
         </ul>
-        <div className="acoes-do-capitulo acoes-da-preparacao">
-          <a className="botao botao-secundario abrir-roteiro-da-preparacao" href={caminhoDoCapitulo('fundamentos')}>
-            Começar pelo tutorial <Icone nome="avancar" />
-          </a>
-          {etapaSalva && <a className="botao botao-secundario" href={caminhoDoCapitulo(etapaSalva)}>Retomar etapa salva</a>}
-        </div>
+        <AcoesDaPreparacaoDoGuia roteiro={caminhoDoCapitulo(capitulos[0].id)}
+          retomada={etapaSalva ? caminhoDoCapitulo(etapaSalva) : undefined} />
       </>}
       {secao.parte === 'roteiro' && <>
         <p>{dados.introducaoDoRoteiro}</p>
@@ -143,7 +135,7 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
         </NavegacaoDosCapitulos>
         <CapituloDoRoteiro key={capitulo.id} id={idDoCapitulo} titulo={capitulo.titulo} local={capitulo.local}
           salvo={etapaSalva === capitulo.id} gravando={gravando}
-          retomadaComoBotao retomada={etapaSalva && etapaSalva !== capitulo.id ? caminhoDoCapitulo(etapaSalva) : undefined}
+          retomada={etapaSalva && etapaSalva !== capitulo.id ? caminhoDoCapitulo(etapaSalva) : undefined}
           aoSalvar={progresso && (() => salvar({ tipo: 'etapa_atual', identificador: capitulo.id }, 'roteiro'))}>
           <AvisoDoGuia titulo="Antes de avançar">{capitulo.alerta}</AvisoDoGuia>
           <ol className="passos-do-capitulo">{capitulo.passos.map((p) => {
@@ -188,16 +180,8 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
           itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
           aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),
         }} />}
-      {secao.parte === 'fontes' && <>
-        <p>{dados.notasDasFontes[0]}</p>
-        <GrupoRecolhivelDoCapitulo titulo="Referências do guia" quantidade={referencias.length}>
-          <ul className="fontes-guia-publicado">
-            {referencias.map(([nome, endereco]) => <li key={nome}><ConsultaExterna endereco={endereco}>{nome}</ConsultaExterna></li>)}
-          </ul>
-        </GrupoRecolhivelDoCapitulo>
-        {dados.notasDasFontes.slice(1).map((texto) => <p key={texto}>{texto}</p>)}
-      </>}
+      {secao.parte === 'fontes' && <FontesDoGuia notas={dados.notasDasFontes}
+        referencias={Object.entries(fontes).map(([titulo, endereco]) => ({ titulo, endereco }))} />}
     </SecaoDaEstruturaDoGuia>
-    {plataforma === 'steam' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />}
   </EstruturaDoGuia>;
 }

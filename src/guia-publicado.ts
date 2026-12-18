@@ -21,6 +21,8 @@ export const estimativasDoGuiaPublicado = {
   },
 };
 
+export const tituloDasFontesDoGuia = 'Fontes e validação';
+
 export const partesDoGuia = [
   { identificador: 'roteiro', rotulo: 'Roteiro', icone: 'resumo' },
   { identificador: 'checklist', rotulo: 'Checklist', icone: 'lista' },
@@ -31,7 +33,7 @@ export const partesDoGuia = [
   { identificador: 'expansoes', rotulo: 'Expansões', icone: 'mapa' },
   { identificador: 'hearts-of-stone', rotulo: 'Hearts of Stone', icone: 'trofeu' },
   { identificador: 'blood-and-wine', rotulo: 'Blood and Wine', icone: 'trofeu' },
-  { identificador: 'fontes', rotulo: 'Fontes', icone: 'livro' },
+  { identificador: 'fontes', rotulo: tituloDasFontesDoGuia, icone: 'livro' },
 ] as const;
 
 export type ParteDoGuia = (typeof partesDoGuia)[number]['identificador'];

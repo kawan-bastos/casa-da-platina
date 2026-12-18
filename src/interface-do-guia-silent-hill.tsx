@@ -4,18 +4,17 @@ import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia, focarAoReabrirGuia,
-  focarNoGuia, focoEmSeletorDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia,
-  ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
+  AcoesDaPreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
+  focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
+  ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import {
   edicoesDoSilentHill, fontesDoSilentHill, idDaPlatinaDoSilentHill, idSteamDoSilentHill, jogoDoSilentHill, podeOcultarConquistaDoSilentHill,
   type DadosDoSilentHill, type MidiaDoPasso, type PlataformaDoSilentHill,
 } from './guia-do-silent-hill';
-import type { ParteDoGuia } from './guia-publicado';
+import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { Conquista, Guia } from './pacotes';
-import { SituacaoDaPlatinaSteam } from './rastreamento-steam';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
@@ -25,6 +24,7 @@ const secoes = [
   { parte: 'roteiro', titulo: 'Roteiro', icone: 'lista' },
   { parte: 'jogo-base', titulo: 'Jogo base', icone: 'trofeu' },
   { parte: 'checklist', titulo: 'Checklist', icone: 'lista' },
+  { parte: 'fontes', titulo: tituloDasFontesDoGuia, icone: 'livro' },
 ] as const;
 const opcoes = [
   { valor: 'steam', rotulo: 'Steam', simbolo: 'steam' },
@@ -150,8 +150,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
   return <EstruturaDoGuia idTitulo={tituloDoGuia}
     plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-silent-hill" opcoes={opcoes}
       selecionada={plataforma} aoEscolher={aoEscolher} />}
-    progresso={progresso && <ProgressoDaPlatinaNoGuia key={plataforma}
-      conquistas={guia.conquistas} concluidas={marcadas} idDaPlatina={idDaPlatinaDoSilentHill} />}
+    progresso={{ plataforma, conquistas: guia.conquistas, concluidas: progresso && marcadas, idDaPlatina: idDaPlatinaDoSilentHill }}
     indice={<IndiceDoGuia idTitulo="indice-guia-silent-hill" entradas={secoes.map((item) => ({
       titulo: item.titulo, destino: caminho(item.parte), alvo: idDaSecao(item.parte), ativa: item === secao,
     }))} />}>
@@ -173,7 +172,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
           </li>
           <li><h4>Progresso no aplicativo</h4>
             <p>No cabeçalho, escolha a plataforma e clique em <strong>Iniciar platina</strong> para registrar essa jornada. Na Steam, o aplicativo também acompanha os desbloqueios da conta selecionada; Xbox e PlayStation guardam o início localmente, sem conexão com a Steam.</p>
-            <p>O progresso do roteiro e do checklist fica separado por plataforma. <strong>Desistir da platina</strong> encerra o acompanhamento selecionado e mantém a etapa salva e as marcações do checklist. Você pode retomar pelo link da etapa salva.</p>
+            <p>O progresso do roteiro e do checklist fica separado por plataforma. <strong>Desistir da platina</strong> encerra o acompanhamento selecionado e mantém a etapa salva e as marcações do checklist. Use <strong>Retomar etapa salva</strong> para voltar ao capítulo registrado.</p>
             <p>{preparacao.mapa}</p>
           </li>
           <li><h4>Primeira campanha · exploração e coleta</h4>
@@ -183,8 +182,8 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
             {preparacao.novoJogo.map((texto) => <p key={texto}>{texto}</p>)}
           </li>
         </ul>
-        <a className="botao botao-secundario abrir-roteiro-da-preparacao" href={caminho('roteiro')}>Abrir roteiro <Icone nome="avancar" /></a>
-        {idDaEtapaSalva && <a className="ligacao-inicio" href={caminho('roteiro', `guia-etapa-${idDaEtapaSalva}`)}>Retomar etapa salva</a>}
+        <AcoesDaPreparacaoDoGuia roteiro={caminhoDoCapitulo(capitulos[0].id)}
+          retomada={idDaEtapaSalva ? caminhoDoCapitulo(idDaEtapaSalva) : undefined} />
       </>}
 
       {secao.parte === 'roteiro' && <>
@@ -229,9 +228,6 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
             </GrupoRecolhivelDoCapitulo>
             <ColecionaveisDoCapitulo listas={listasDeColeta}
               destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
-            {capitulo.referencia && <div className="vinculos-guia-publicado">
-              <ConsultaExterna endereco={capitulo.referencia}>Ver imagens e referências de localização · PowerPyx</ConsultaExterna>
-            </div>}
           </div>
           {indiceDoCapitulo >= 0 && <ContinuarRoteiro anterior={roteiroPrincipal[indiceDoCapitulo - 1]}
             seguinte={roteiroPrincipal[indiceDoCapitulo + 1]} caminho={caminhoDoCapitulo} />}
@@ -263,10 +259,13 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
           itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
           aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),
         }} />}
+      {secao.parte === 'fontes' && <FontesDoGuia referencias={[
+        { titulo: 'Coletáveis da campanha · PowerPyx', endereco: fontesDoSilentHill.coletaveis },
+        { titulo: 'Enigmas e dificuldades · Silent Hill Memories', endereco: fontesDoSilentHill.enigmas },
+        { titulo: 'Finais · Silent Hill Memories', endereco: fontesDoSilentHill.finais },
+        ...capitulos.flatMap(({ titulo, referencia }) =>
+          referencia ? [{ titulo: `${titulo} · PowerPyx`, endereco: referencia }] : []),
+      ]} />}
     </SecaoDaEstruturaDoGuia>
-    <footer className="rodape-guia-publicado">
-      {plataforma === 'steam' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />}
-      <a className="ligacao-inicio" href={caminho('checklist')} onClick={(evento) => focarAoReabrirGuia(evento, idDaSecao('checklist'))}>Abrir checklist</a>
-    </footer>
   </EstruturaDoGuia>;
 }

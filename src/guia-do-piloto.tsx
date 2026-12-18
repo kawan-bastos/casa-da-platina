@@ -1,12 +1,12 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { EsquemaDoCapitulo } from './capitulos-do-witcher';
 import { ChecklistDoGuia, type GrupoDoChecklist } from './checklist-do-guia';
-import { caminhoDasConquistasSteam, CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
+import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia, focoEmSeletorDoGuia, GrupoRecolhivelDoCapitulo,
-  NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia, ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia,
+  AcoesDaPreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
+  focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia,
   SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { guiaPublicado, partesDoGuia, parteDoGuiaPublicada, type ParteDoGuia } from './guia-publicado';
@@ -18,9 +18,8 @@ import { Icone } from './inicio';
 import { enderecoDaCapturaDoWitcher } from './imagens-do-witcher';
 import { focarAoReabrirGuia, focarNoGuia, idDaParte, IndiceDoGuiaDoWitcher, LinkDoGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import type { ListaDeVerificacao } from './pacotes';
-import { SituacaoDaPlatinaSteam, useRastreamentoSteam } from './rastreamento-steam';
+import { useRastreamentoSteam } from './rastreamento-steam';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
-import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 import { conquistasDoGuiaDesbloqueadas, idDoPilotoSteam } from './vinculos-com-a-steam';
@@ -183,7 +182,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   const caminhoDoCapitulo = (id: string) => caminhoDaFicha(guiaPublicado.jogo, {
     secao: 'guia', parte: 'roteiro', alvo: `guia-etapa-${id}`,
   }, origem);
-  const retomada = etapaSalva && etapaSalva !== etapaAberta.identificador
+  const retomada = etapaSalva
     ? etapaSalva === etapaDaCartaDeZoltan.identificador
       ? caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia', parte: 'checklist', alvo: tituloDaEtapaPublicada }, origem)
       : caminhoDoCapitulo(etapaSalva)
@@ -301,8 +300,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
     <EstruturaDoGuia idTitulo={tituloDoGuia}
       plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-witcher" opcoes={opcoesDePlataforma}
         selecionada={plataforma} aoEscolher={(valor) => aoEscolher(valor, edicao)} />}
-      progresso={salvo && <ProgressoDaPlatinaNoGuia key={`${plataforma}-${edicao}`}
-        conquistas={guia.conquistas} concluidas={concluidas} idDaPlatina={conquistaDaPlatina} />}
+      progresso={{ plataforma, edicao: `${plataforma}-${edicao}`, conquistas: guia.conquistas,
+        concluidas: salvo && concluidas, idDaPlatina: conquistaDaPlatina }}
       indice={<IndiceDoGuiaDoWitcher parteAtiva={parteExibida} origem={origem} />}>
           {trofeus && <label className="campo edicao-do-guia-publicado">
             Edição PlayStation
@@ -336,7 +335,6 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               <li>
                 <h4>Explore com o mapa interativo</h4>
                 {preparacao.mapa.map((texto, indice) => <p key={indice}>{texto}</p>)}
-                <a className="ligacao-inicio" href={caminhoDaFicha(guiaPublicado.jogo, { secao: 'mapa' }, origem)}>Abrir mapa interativo</a>
               </li>
               <li>
                 <h4>Dificuldade e ordem de jogo</h4>
@@ -348,9 +346,7 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                 <p>{preparacao.saves}</p>
               </li>
             </ul>
-            <LinkDoGuia parte="roteiro" origem={origem} classe="botao botao-secundario abrir-roteiro-da-preparacao">
-              Abrir roteiro <Icone nome="avancar" />
-            </LinkDoGuia>
+            <AcoesDaPreparacaoDoGuia roteiro={caminhoDoCapitulo(etapasDoRoteiro[0].identificador)} retomada={retomada} />
           </SecaoDoGuia>}
 
           {parteExibida === 'roteiro' && <SecaoDoGuia parte="roteiro">
@@ -363,7 +359,8 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
               ))}
             </NavegacaoDosCapitulos>
             <CapituloDoRoteiro key={etapaAberta.identificador} id={`guia-etapa-${etapaAberta.identificador}`} titulo={etapaAberta.titulo}
-              salvo={etapaSalva === etapaAberta.identificador} retomada={retomada} gravando={gravando}
+              salvo={etapaSalva === etapaAberta.identificador}
+              retomada={etapaSalva !== etapaAberta.identificador ? retomada : undefined} gravando={gravando}
               aoSalvar={salvo && (() => salvar({ tipo: 'etapa_atual', identificador: etapaAberta.identificador }, 'roteiro'))}>
               {capitulo.mapa && <section className="orientacao-de-mapa-do-capitulo" aria-labelledby="orientacao-de-mapa-witcher">
                 <h5 id="orientacao-de-mapa-witcher">Como usar o mapa neste capítulo</h5>
@@ -482,35 +479,17 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
           })}
 
           {parteExibida === 'expansoes' && <SecaoDoGuia parte="expansoes">
-            <ul className="vinculos-guia-publicado">
-              <li><LinkDoGuia parte="hearts-of-stone" origem={origem}>Hearts of Stone</LinkDoGuia></li>
-              <li><LinkDoGuia parte="blood-and-wine" origem={origem}>Blood and Wine</LinkDoGuia></li>
-            </ul>
+            <div className="acoes-do-capitulo">
+              <LinkDoGuia parte="hearts-of-stone" origem={origem} classe="botao botao-secundario">Hearts of Stone</LinkDoGuia>
+              <LinkDoGuia parte="blood-and-wine" origem={origem} classe="botao botao-secundario">Blood and Wine</LinkDoGuia>
+            </div>
           </SecaoDoGuia>}
           {parteExibida === 'fontes' && <SecaoDoGuia parte="fontes">
-            <ul className="fontes-guia-publicado">
-              <li><ConsultaExterna publica endereco={fontes.catalogos[trofeus ? edicao : plataforma]}>Lista de {objetivos} em português</ConsultaExterna></li>
-              {fontes.referencias.map(({ titulo, url }) => <li key={url}><ConsultaExterna publica endereco={url}>{titulo}</ConsultaExterna></li>)}
-            </ul>
+            <FontesDoGuia referencias={[
+              { titulo: `Lista de ${objetivos} em português`, endereco: fontes.catalogos[trofeus ? edicao : plataforma], publica: true },
+              ...fontes.referencias.map(({ titulo, url }) => ({ titulo, endereco: url, publica: true })),
+            ]} />
           </SecaoDoGuia>}
-          <footer className="rodape-guia-publicado">
-            <div className="resumo-do-progresso-guia">
-              <strong>Meu progresso</strong>
-              {plataforma === 'steam' && (
-                <a className="ligacao-inicio acompanhamento-do-guia" href={caminhoDasConquistasSteam({ origem })}>
-                  <SimboloDaPlataforma plataforma="steam" /> Acompanhamento Steam
-                </a>
-              )}
-              {salvo && <p className="contagem-do-guia" role="status">
-                {guia.conquistas.filter(({ identificador }) => concluidas.has(identificador)).length}
-                {' de '}{guia.conquistas.length} {objetivos}
-                {trofeus && (marcacoes.has(conquistaDaPlatina) ? ' · Platina registrada' : ' · Platina pendente')}</p>}
-            </div>
-            {plataforma === 'steam' && <SituacaoDaPlatinaSteam />}
-            <nav aria-label="Mais opções do guia">
-              <LinkDoGuia parte="fontes" origem={origem}>Fontes</LinkDoGuia>
-            </nav>
-          </footer>
     </EstruturaDoGuia>
   );
 }
