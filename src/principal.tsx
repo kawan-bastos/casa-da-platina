@@ -408,7 +408,7 @@ function Aplicativo() {
       ) : undefined} />;
   } else if (paginaDoCatalogo) {
     conteudoPrincipal = <PaginaDoJogoOnline key={pagina} identificador={identificadorOnline}
-      encontrado={jogoEncontrado} titulo={tituloPagina} />;
+      encontrado={jogoEncontrado} titulo={tituloPagina} destino={destino} origem={origemDaFicha(caminhoDeVolta)} />;
   } else if (paginaCatalogo) {
     conteudoPrincipal = <CatalogoOnline campo={campoBuscaCatalogo} texto={textoDoCatalogo} aoEditar={definirTextoDoCatalogo} termoAplicado={consulta.termo}
       plataforma={consulta.plataforma} aoBuscar={filtrarCatalogo} lista={lista} pacotes={pacotes} colecao={colecaoAberta} />;

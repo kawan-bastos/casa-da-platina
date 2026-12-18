@@ -33,6 +33,7 @@ export function caminhoDaColecaoDoCatalogo(colecao: ColecaoDoCatalogo) {
 export function origemDaFicha(caminho: string): OrigemDaFicha | undefined {
   if (caminho === caminhoDosGuias) return 'guias';
   if (caminho === caminhoDoMeuProgresso) return 'progresso';
+  if (caminho === caminhoDosPacotesLocais) return 'pacotes-locais';
   if (caminho === caminhoDosMapas) return 'mapas';
   const [pagina, consulta] = caminho.split('?');
   const colecao = pagina === caminhoDoCatalogo ? colecaoDoCatalogoNosParametros(consulta) : undefined;

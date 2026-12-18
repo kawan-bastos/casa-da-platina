@@ -6,7 +6,8 @@ import { buscarNoCatalogoIncluido, combinarComOIncluido, jogosNaColecaoEditorial
 import { usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { jogosLocaisReais } from './dados-do-inicio';
 import { caminhoDaColecaoDoCatalogo, caminhoDaFichaOficial, caminhoDoCatalogo, caminhoDoJogo, caminhoDosPacotesLocais,
-  type ColecaoDoCatalogo } from './destinos-do-inicio';
+  type ColecaoDoCatalogo, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
+import { FichaDeConquistas } from './ficha-de-conquistas';
 import { plataformasDoFiltro, validarPlataformaDoCatalogo } from './filtros-de-navegacao';
 import { caminhoDoPiloto, guiaPublicado } from './guia-publicado';
 import { arteDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
@@ -296,9 +297,11 @@ type PropriedadesDaPagina = {
   identificador?: number;
   encontrado?: DadosDoJogoOnline;
   titulo: Ref<HTMLHeadingElement>;
+  destino?: DestinoDoJogo;
+  origem?: OrigemDaFicha;
 };
 
-export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: PropriedadesDaPagina) {
+export function PaginaDoJogoOnline({ identificador, encontrado, titulo, destino, origem }: PropriedadesDaPagina) {
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const [consulta, definirConsulta] = useState<Consulta<JogoOnline> | null>(null);
   const [tentativa, definirTentativa] = useState(0);
@@ -324,10 +327,17 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
 
   if (jogo) {
     const plataformas = plataformasDoJogo(jogo);
+    const abas = identificador !== undefined ? [
+      { alvo: 'geral', rotulo: 'Visão geral', href: caminhoDoJogo(`igdb/${identificador}`, undefined, origem) },
+      { alvo: 'conquistas', rotulo: 'Conquistas', href: caminhoDoJogo(`igdb/${identificador}`, { secao: 'conquistas' }, origem) },
+    ] : undefined;
+    if (destino?.secao === 'conquistas' && abas) {
+      return <FichaDeConquistas jogo={jogo} tituloRef={titulo} contexto={plataformas} abas={abas} conquistas={[]} />;
+    }
     const informacoes = [{ titulo: 'Plataformas', texto: plataformas }];
     if (jogo.edicao) informacoes.push({ titulo: 'Edição', texto: jogo.edicao });
     if (jogo.id_aplicativo_steam) informacoes.push({ titulo: 'Steam no PC', texto: `AppID ${jogo.id_aplicativo_steam}` });
-    return <VisaoGeralDaFicha jogo={jogo} tituloRef={titulo} contexto={plataformas} semGuia
+    return <VisaoGeralDaFicha jogo={jogo} tituloRef={titulo} contexto={plataformas} abas={abas} semGuia
       capturas={conectado ? jogo.ids_capturas?.map((identificador) => ({ identificador })) : undefined} informacoes={informacoes}
       fontes={[{ titulo: 'IGDB · Dados do jogo',
         endereco: jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/' }]} />;
