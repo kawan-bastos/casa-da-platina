@@ -45,6 +45,12 @@ Em todas as fichas, ficam pendentes a comparação visual em janela normal e est
 
 Fica pendente conferir os cartões lado a lado com a aba **Conquistas**, a abertura pelo teclado, os ícones com spoilers ocultos, os vínculos diretos e uma expansão em cada guia que ofereça DLC. A revisão foi feita por leitura do código, sem compilação, testes, abertura do aplicativo ou publicação. [Padrão de interface](interface-dos-guias.md#o-que-reutilizar)
 
+## Visão geral compartilhada — 18 de dezembro de 2026
+
+The Witcher 3, Cuphead, Silent Hill 2 Remake e A Short Hike usam a mesma composição aprovada para a ficha. O cabeçalho traz a ação principal e a etapa salva. O painel de platina agrupa estimativas, perdíveis e progresso do jogo base da plataforma selecionada. A lista de conquistas fica na própria aba. O catálogo sem guia e as fichas abertas diretamente em **Pacotes locais** usam a mesma estrutura com os dados disponíveis. O conteúdo, as chaves de progresso e o formato dos pacotes continuam compatíveis com as versões existentes. [Padrão de interface](interface-dos-guias.md#visão-geral-da-ficha)
+
+A conferência no aplicativo está pendente. Confira a hierarquia e a quebra dos títulos em janela larga e estreita, a galeria e sua ampliação pelo teclado, as notas recolhidas, a retomada da carta de Zoltan e a mudança do progresso ao alternar edição. Inclua uma ficha sem guia, sem arte e sem acesso à Steam. Esta revisão foi feita por leitura de código, sem compilação, testes ou abertura do aplicativo.
+
 ## A Short Hike
 
 **Notificação de atualização confirmada.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do guia apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)
