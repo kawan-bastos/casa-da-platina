@@ -65,6 +65,10 @@ The Witcher 3, Cuphead, Silent Hill 2 Remake e A Short Hike usam o mesmo cabeça
 
 Fica pendente conferir no aplicativo os cartões em janela estreita, a seleção de listas, os ícones de DLC e platina, os atalhos para conquistas ocultas e as contagens após trocar de plataforma ou de conta Steam. A revisão foi feita por leitura do código, sem compilação, testes, abertura do aplicativo ou publicação.
 
+## Meta de progresso por plataforma no guia
+
+A barra superior passa a mostrar o 100% da lista na Steam e no Xbox, com jogo base e DLCs. No PlayStation, mostra os troféus necessários para ganhar a platina. Em Cuphead, a meta da Steam e do Xbox passa de 28 para 42 conquistas. No PlayStation, são 28 troféus para a platina e 43 na lista completa. A regra é compartilhada pelos guias e pela ficha genérica. A conferência visual fica pendente. [Padrão do painel](interface-dos-guias.md#progresso-no-guia)
+
 ## A Short Hike
 
 **Notificação de atualização confirmada.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do guia apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)
@@ -153,7 +157,7 @@ Sem testes, compilação ou abertura do aplicativo, conforme solicitado. Pendem 
 
 **Retomar roteiro na ficha.** O botão aparece em **Visão geral** e **Conquistas** se houver uma platina ativa ou uma etapa salva na plataforma selecionada. Abre o capítulo salvo ou o primeiro capítulo. Fica pendente conferir no aplicativo após iniciar a platina, salvar outro capítulo e alternar a plataforma. [Ficha do Cuphead](../src/ficha-do-cuphead.tsx)
 
-**Painel de progresso.** O guia abre com a porcentagem dos 28 objetivos do jogo base. Ao expandir, mostra a lista completa e as barras de **Jogo base** e **The Delicious Last Course**. No PlayStation, o detalhamento do jogo base inclui a platina e a lista chega a 43 troféus. Steam e Xbox têm 42 conquistas. [Registro da revisão](verificacoes-de-versao.md#painel-de-progresso-em-cuphead-e-silent-hill-2).
+**Painel de progresso.** Steam e Xbox usam as 42 conquistas do jogo base e de **The Delicious Last Course**. O PlayStation mostra os 28 troféus exigidos para a platina. Ao expandir, o painel mostra a divisão por conteúdo, e a lista completa no PlayStation soma 43 troféus, incluindo a platina. [Meta de progresso por plataforma](#meta-de-progresso-por-plataforma-no-guia)
 
 **Piloto de distribuição pelo GitHub Pages.** O pacote reúne a preparação, os capítulos, as conquistas, os checklists e as referências de mídia do jogo base e de **The Delicious Last Course**. O Cuphead usa o leitor e o cache por jogo compartilhados com Silent Hill 2. A ficha mantém as chaves Steam, Xbox e PlayStation e os IDs existentes de capítulos, conquistas e itens. O usuário confirmou o download da versão `1.0.0` no debug. A versão `1.0.1` foi publicada com uma revisão da primeira frase sobre a campanha no Regular, e o usuário confirmou que a atualização funcionou no mesmo executável. [Publicação e atualização dos guias](publicar-guias-no-github-pages.md)
 
@@ -264,7 +268,7 @@ O cartão do catálogo mostra **6/10**, **150–200 h para 100% com expansões**
 
 **Piloto de distribuição pelo GitHub Pages.** A ficha lê o roteiro, os checklists, as conquistas e os vínculos de mídia de um pacote versionado. Preserva as chaves de progresso e usa a cópia incluída ou o último pacote guardado quando o Pages está indisponível. Os passos e os IDs de itens ficam no JSON editorial. O usuário confirmou o download da versão `1.0.0` e a atualização do aviso de spoilers na `1.0.1` no mesmo debug. Após a publicação da `1.0.2`, a nova frase sobre dificuldade na primeira campanha apareceu no mesmo executável, e a etapa salva e o item marcado no checklist continuaram registrados. [Publicação e atualização do piloto](publicar-guias-no-github-pages.md)
 
-**Painel de progresso.** O resumo recolhido mostra a porcentagem dos 43 objetivos do jogo base. Ao expandir, a lista inteira aparece em uma única barra, com 43 conquistas na Steam e no Xbox e 44 troféus no PlayStation, incluindo a platina. [Registro da revisão](verificacoes-de-versao.md#painel-de-progresso-em-cuphead-e-silent-hill-2).
+**Painel de progresso.** Steam e Xbox mostram o progresso das 43 conquistas da lista completa. No PlayStation, a meta da platina usa 43 troféus, e a lista completa expandida inclui a própria platina como 44º troféu. [Meta de progresso por plataforma](#meta-de-progresso-por-plataforma-no-guia)
 
 **Readaptação à interface compartilhada (15 de dezembro de 2026).** A preparação explica **Iniciar platina** e **Desistir da platina**, o acompanhamento Steam por conta e a separação do progresso por plataforma. Desistir mantém a etapa e o checklist. Os links relacionados usam o estilo azul compartilhado; os grupos de conquistas continuam recolhidos ao trocar de capítulo, e os vídeos usam o player nativo que aparece ao abrir o passo. Os colecionáveis permanecem em texto, pois não há imagens confiáveis do próprio item cadastradas. Não há mapa interativo do Silent Hill nesta ficha; os mapas do jogo e as referências visuais por capítulo continuam sendo os meios de localização. A alteração aguarda conferência pelo usuário, sem testes ou compilação nesta revisão. [Registro e pendências](verificacoes-de-versao.md#readaptação-do-guia-de-silent-hill-2-à-interface-compartilhada-sem-testes-ou-compilação--15-de-dezembro-de-2026).
 

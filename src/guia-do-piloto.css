@@ -164,13 +164,15 @@
   background: linear-gradient(110deg, #10293a, #0b1927 70%);
   font-variant-numeric: tabular-nums;
 }
-.progresso-da-platina-no-guia > summary {
+.progresso-da-platina-no-guia > :is(summary, .resumo-do-progresso-da-platina) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.45rem clamp(0.45rem, 1.4cqi, 0.85rem);
   padding: 0.65rem var(--recuo-do-progresso) 0.75rem;
   border-radius: inherit;
+}
+.progresso-da-platina-no-guia > summary {
   cursor: pointer;
   list-style: none;
 }
@@ -295,6 +297,7 @@
   border-block-start: 1px solid var(--divisoria-do-progresso);
   list-style: none;
 }
+.faixas-do-progresso-da-platina:first-child { border-block-start: 0; }
 .faixas-do-progresso-da-platina li {
   display: grid;
   grid-template-columns: clamp(8.5rem, 19cqi, 11rem) minmax(0, 1fr) 9rem;
