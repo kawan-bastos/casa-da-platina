@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import conquistasSteamIncluidas from '../conteudo/conquistas-the-witcher-3.json' with { type: 'json' };
 import type { EsquemaDoCapitulo } from './capitulos-do-witcher';
 import { ChecklistDoGuia, type GrupoDoChecklist } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
@@ -30,6 +31,7 @@ import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
 import { usarDadosDoWitcher, type CapturaDoWitcher } from './witcher-online';
 
 const tituloDoGuia = 'titulo-guia-publicado';
+const conquistasOcultasDaSteam = new Set(conquistasSteamIncluidas.filter(({ oculta }) => oculta).map(({ identificador }) => identificador));
 const idDaColecaoDeGwent = 'guia-lista-colecao-de-cartas';
 const opcoesDePlataforma = (Object.keys(nomesDasPlataformasDoGuia) as PlataformaDoGuia[]).map((valor) => ({
   valor, rotulo: nomesDasPlataformasDoGuia[valor], simbolo: valor,
@@ -447,12 +449,25 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
                   {' '}{nota.transicao}{' '}
                   <LinkDoGuia parte="roteiro" alvo={`guia-etapa-${grupo.alvos[1]}`} origem={origem}>{nota.segundoVinculo}</LinkDoGuia>
                   {nota.fim}</p>}
-                <ObjetivosDoGuia key={parte} objetivos={conquistas} concluidas={concluidas} sincronizadas={desbloqueios}
+                <ObjetivosDoGuia key={`${plataforma}-${edicao}-${parte}`} objetivos={conquistas} concluidas={concluidas} sincronizadas={desbloqueios}
                   rotulo={objetivos} alvo={alvoDoDestino} icone={(objetivo) => iconeDoObjetivo(objetivo.identificador)}
                   resumo={plataforma === 'xbox' && ` · ${conquistas.filter(({ identificador }) => concluidas.has(identificador))
                     .reduce((total, item) => total + (item.gamerscore ?? 0), 0)} G`}
                   controles={salvo && <SeletorDeSpoilers modo={salvo.modo_spoilers} gravando={gravando}
                     aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
+                  instrucoes={(conquista) => {
+                    if (concluidas.has(conquista.identificador) || alvoDoDestino === `guia-conquista-${conquista.identificador}`
+                      || salvo?.modo_spoilers === 'completo') return conquista.texto;
+                    const chaveSteam = conquista.identificador_conquista_steam
+                      ?? guiasDoWitcher.steam.conquistas.find(({ identificador }) => identificador === conquista.identificador)
+                        ?.identificador_conquista_steam;
+                    if (!conquista.spoiler && (!chaveSteam || !conquistasOcultasDaSteam.has(chaveSteam))) return conquista.texto;
+                    const etapa = etapasDoRoteiro.find(({ conquistas }) => conquistas.includes(conquista.identificador));
+                    const revelar = conquista.spoiler?.revelar_na_etapa ?? etapa?.identificador;
+                    return revelar ? consultarSpoiler({ revelar_na_etapa: revelar, texto: conquista.texto }) : null;
+                  }}
+                  passos={(conquista) => Object.values(capitulos).flatMap(({ passos }) =>
+                    passos.filter((passo) => passo.conquista === conquista.identificador))}
                   detalhes={(conquista) => {
                     const detalhe = consultarSpoiler(conquista.spoiler);
                     const etapa = etapasDoRoteiro.find((entrada) => entrada.conquistas.includes(conquista.identificador));

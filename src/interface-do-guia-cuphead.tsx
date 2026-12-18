@@ -24,6 +24,61 @@ const secoes = [
   { parte: 'checklist', titulo: 'Checklist', icone: 'lista' },
   { parte: 'fontes', titulo: tituloDasFontesDoGuia, icone: 'livro' },
 ] as const;
+
+const passosDosObjetivos = new Map<string, readonly string[]>([
+  ['taking-names', ['The Root Pack: aprenda uma fase de cada vez']],
+  ['a-walk-in-the-park', ['The Root Pack: aprenda uma fase de cada vez', 'Goopy Le Grande: use o chão como referência',
+    'Hilda Berg: aprenda a pilotar antes de atacar', 'Cagney Carnation: leia a flor e o chão', 'Ribby and Croaks: espere o símbolo da máquina']],
+  ['a-day-at-the-fair', ['Baroness Von Bon Bon: abra espaço antes de atacar o castelo', 'Beppi the Clown: olhe o trilho antes de pular',
+    'Djimmi the Great: use o miniavião para esquivar', 'Wally Warbles: escolha uma faixa de voo', 'Grim Matchstick: escolha o salto antes do tiro']],
+  ['a-trip-downtown', ['Rumor Honeybottoms: suba antes de perder a plataforma', 'Captain Brineybeard: o barril denuncia a queda',
+    'Sally Stageplay: evite a variante secreta', 'Werner Werman: atravesse a lata com segurança',
+    'Dr. Kahl’s Robot: destrua os três pontos iniciais', 'Cala Maria: evite ficar encostado no lado direito',
+    'Phantom Express: mova o carrinho pelos comandos rosas']],
+  ['cutting-corners', ['Atravesse a montanha e encontre as duas recompensas']],
+  ['bouncing-ball', ['Funfair Fever: use o balão rosa sem perder altura']],
+  ['magician-lord', ['Faça o primeiro mausoléu', 'Mausoleum II: pegue a segunda Super Art', 'Mausoleum III: obtenha a última arte']],
+  ['casino-night', ['King Dice: aprenda o dado antes de buscar a luta sem dano']],
+  ['selling-out', ['Veja Selling Out e retome o mesmo arquivo']],
+  ['swing-you-sinner', ['The Devil: saia do centro antes do corpo cair']],
+  ['butter-and-egg-man', ['Pegue a última moeda antes da porta']],
+  ['high-roller', ['Pegue a última moeda antes da porta']],
+  ['coffers-full', ['Forest Follies: recolha as cinco moedas e termine', 'Treetop Trouble: suba sem perder os colecionáveis',
+    'Funfair Fever: use o balão rosa sem perder altura', 'Funhouse Frazzle: controle a gravidade',
+    'Perilous Piers: confira as moedas antes do polvo sair', 'Rugged Ridge: planeje a fuga final']],
+  ['parry-persistance', ['Aprenda o parry e a diferença entre EX e Super Art']],
+  ['parry-performance', ['Aprenda o parry e a diferença entre EX e Super Art']],
+  ['sheriff', ['Complete a revisão de notas dos 19 chefes']],
+  ['boss', ['Complete a revisão de notas dos 19 chefes']],
+  ['mayor', ['Complete a revisão de notas dos 19 chefes']],
+  ['king', ['Complete a revisão de notas dos 19 chefes']],
+  ['ceramic-strike', ['Perfect Run, Ceramic Strike e Porcelain Power']],
+  ['porcelain-power', ['Perfect Run, Ceramic Strike e Porcelain Power']],
+  ['perfect-run', ['Perfect Run, Ceramic Strike e Porcelain Power']],
+  ['bravo-zulu-p-26', ['Bravo Zulu P-26: só balas de miniavião']],
+  ['rolling-sixes', ['Rolling Sixes: complete o cassino sem ser atingido']],
+  ['pacifist', ['Forest Follies e Treetop Trouble sem matar', 'Funfair Fever e Funhouse Frazzle sem matar',
+    'Perilous Piers e Rugged Ridge sem matar']],
+  ['put-on-a-show', ['Escolha uma luta inicial para a nota S']],
+  ['beat-the-devil-at-his-own-game', ['Refaça os cinco chefes da Ilha I no Expert', 'Complete as Ilhas II e III no Expert',
+    'Feche King Dice e Diabo no Expert']],
+  ['checkmate', ['Peões e Cavalo: use apenas parry', 'Bispo, Torre e Rainha: termine os cinco campeões']],
+  ['a-vacation-in-the-wilds', ['Moonshine Mob: espere o nocaute verdadeiro', 'Esther Winchester: faça uma tentativa sem matar os ajudantes',
+    'Glumstone: as plataformas também são armadilhas', 'Mortimer Freeze: treine para o S do DLC',
+    'The Howling Aces: acompanhe a tela, não a intuição']],
+  ['compliments-to-the-chef', ['Chef Saltbaker: ataque entre as sequências de ingredientes']],
+  ['the-high-hat', ['Esther Winchester: faça uma tentativa sem matar os ajudantes']],
+  ['a-horrible-night-to-have-a-curse', ['Leia as três pistas a partir do túmulo central', 'Venha preparado para o Anjo e Demônio']],
+  ['paladin', ['Purifique a relíquia vencendo chefes diferentes']],
+  ['alive-and-kicking', ['Dez chefes com Ms. Chalice e o golpe final correto']],
+  ['decadent', ['Dez chefes com Ms. Chalice e o golpe final correto']],
+  ['the-golden-touch', ['Dez chefes com Ms. Chalice e o golpe final correto']],
+  ['the-latest-sensation', ['Dez chefes com Ms. Chalice e o golpe final correto']],
+  ['a-kings-admiration', ['A King’s Admiration: cinco campeões numa sequência']],
+  ['ranger', ['Ranger e Cooked to Perfection: notas do DLC']],
+  ['cooked-to-perfection', ['Ranger e Cooked to Perfection: notas do DLC']],
+  ['hearty', ['Hearty: chegue a nove vidas numa tentativa própria']],
+]);
 const opcoes = [
   { valor: 'steam', rotulo: 'Steam', simbolo: 'steam' }, { valor: 'xbox', rotulo: 'Xbox', simbolo: 'xbox' },
   { valor: 'playstation', rotulo: 'PlayStation', simbolo: 'playstation' },
@@ -165,12 +220,17 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
         rotulo={plataforma === 'playstation' ? 'troféus' : 'conquistas'} concluidas={marcadas} sincronizadas={desbloqueios}
         alvo={alvo} icone={iconeDaMeta} controles={progresso && <SeletorDeSpoilers modo={progresso.modo_spoilers} gravando={gravando}
           aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
-        descricao={(meta) => {
+        instrucoes={(meta) => {
           if (!ocultas.has(meta.identificador) || marcadas.has(meta.identificador)
             || alvo === `guia-conquista-${meta.identificador}`) return meta.texto;
           const etapa = guia.etapas.find(({ conquistas }) => conquistas.includes(meta.identificador));
           return etapa ? consulta?.({ revelar_na_etapa: etapa.identificador, texto: meta.texto }) ?? null : null;
-        }} detalhes={(meta) => {
+        }}
+        passos={({ identificador }) => {
+          const titulos = passosDosObjetivos.get(identificador);
+          return titulos ? capitulos.flatMap(({ passos }) => passos.filter(({ titulo }) => titulos.includes(titulo))) : [];
+        }}
+        detalhes={(meta) => {
           const etapa = guia.etapas.find(({ conquistas }) => conquistas.includes(meta.identificador));
           return <>{etapa && <a href={caminho('roteiro', `guia-etapa-${etapa.identificador}`)}>Ver no roteiro</a>}{links(meta.listas)}</>;
         }} />}

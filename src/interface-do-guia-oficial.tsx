@@ -12,12 +12,43 @@ import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { MapaPublicado, PontoPublicado } from './mapa-online';
 import type { Conquista, ListaDeVerificacao } from './pacotes';
+import { idDoGuiaDeAShortHike } from './progresso-do-guia-oficial';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 
 type Secao = { parte: ParteDoGuia; expansao?: string; titulo: string; icone: 'informacao' | 'lista' | 'trofeu' | 'livro' };
 const preparo: Secao = { parte: 'preparacao', titulo: 'Antes de começar', icone: 'informacao' };
 const idDaSecao = ({ parte, expansao }: Secao) => expansao ? `oficial-expansao-${expansao}` : `oficial-${parte}`;
+
+const passosDeAShortHike = new Map<string, readonly string[]>([
+  ['feather-finder', ['Procure penas nas trilhas baixas', 'Passe pelo lago e complete a reserva']],
+  ['hawk-peak', ['Siga os marcadores vermelhos e recupere as penas', 'Chegue ao ponto mais alto e atenda o celular']],
+  ['feathers-forever', ['Complete as penas douradas e prateadas']],
+  ['the-fish-are-biting-today', ['Venda um peixe de cada espécie ao capitão']],
+  ['remember-this-day-forever', ['Mantenha um rali de 30 no Beachstickball']],
+  ['not-a-scratch', ['Alugue o barco e faça o primeiro percurso', 'Cruze as boias em menos de 45 segundos']],
+  ['parkour-master', ['Vença os três percursos de parkour']],
+  ['photo-friends', ['Empreste seis penas à raposa e pose para a foto']],
+  ['crispy', ['Coma uma torrada no horário de atendimento']],
+  ['the-end', ['Volte ao chalé e tire uma soneca']],
+]);
+
+const coletasDeAShortHike = new Map([
+  ['green-thumb', {
+    titulo: 'Regue os 27 brotos',
+    onde: 'Lagoa acima de Meteor Lake e pontos do checklist Brotos',
+    antes: 'O balde cheio impede escalar e bater as asas. Ao regar perto de paredes altas, leve água de cima para baixo.',
+    como: 'Equipe o balde perto da lagoa e entre na água para enchê-lo.\nPare perto de cada broto da lista e use o balde. Volte à água a cada uso.',
+    conferir: 'Cada broto regado vira uma flor elástica. Confira Green Thumb depois do 27º.',
+  }],
+  ['only-you-can-prevent-campfires', {
+    titulo: 'Apague quatro fogueiras',
+    onde: 'Lagoa acima de Meteor Lake e pontos do checklist Fogueiras',
+    antes: 'Deixe a fogueira do abrigo nevado para quando estiver pronto para sair. Use o calor para recuperar suas penas primeiro.',
+    como: 'Encha o balde na lagoa acima de Meteor Lake.\nDespeje a água sobre cada fogueira do checklist e reabasteça o balde após cada uso.',
+    conferir: 'Cada fogueira perde a chama. Confira o desbloqueio depois da quarta.',
+  }],
+]);
 
 function FotoDoPasso({ imagem, descricao }: { imagem: string; descricao: string }) {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -158,15 +189,29 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           <ContinuarRoteiro anterior={capitulos[posicao - 1]} seguinte={capitulos[posicao + 1]} caminho={caminhoDoCapitulo} />
         </CapituloDoRoteiro>
       </>}
-      {(secao.parte === 'jogo-base' || secao.parte === 'expansoes') && <ObjetivosDoGuia key={idDaSecao(secao)}
+      {(secao.parte === 'jogo-base' || secao.parte === 'expansoes') && <ObjetivosDoGuia key={`${edicao.id}-${idDaSecao(secao)}`}
         objetivos={objetivos.filter((meta) => secao.expansao ? porMeta.get(meta.identificador)?.expansao === secao.expansao : meta.dlc === null)}
         rotulo={rotulo} concluidas={marcadas} sincronizadas={sincronizadas ?? new Set()} alvo={alvo} icone={(meta) => icone(porMeta.get(meta.identificador)!)}
         controles={avancado && <SeletorDeSpoilers modo={avancado.modo_spoilers} gravando={progresso.gravando}
           aoAlterar={(modo) => void progresso.salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
-        descricao={(meta) => !meta.spoiler || marcadas.has(meta.identificador) || alvo === `guia-conquista-${meta.identificador}`
+        instrucoes={(meta) => !meta.spoiler || marcadas.has(meta.identificador) || alvo === `guia-conquista-${meta.identificador}`
           || avancado?.modo_spoilers === 'completo'
           || (avancado?.modo_spoilers === 'baseado_no_progresso' && capitulos.findIndex(({ id }) => id === avancado.etapa_atual)
             >= capitulos.findIndex(({ id }) => id === meta.spoiler?.revelar_na_etapa)) ? meta.texto : null}
+        passos={({ identificador }) => {
+          if (identificador === edicao.platina) return [];
+          const coleta = id === idDoGuiaDeAShortHike ? coletasDeAShortHike.get(identificador) : undefined;
+          if (coleta) return [coleta];
+          const meta = porMeta.get(identificador);
+          const relacionado = capitulos.find(({ id }) => id === meta?.capitulo);
+          if (!relacionado) return [];
+          const titulos = id === idDoGuiaDeAShortHike ? passosDeAShortHike.get(identificador) : undefined;
+          const passos = titulos ? relacionado.passos.filter(({ titulo }) => titulos.includes(titulo))
+            : dados.conquistas.filter(({ capitulo }) => capitulo === relacionado.id).length === 1 ? relacionado.passos : [];
+          return passos.map(({ titulo, onde, instrucoes, aviso, conferir }, indice) => ({
+            titulo, onde, como: instrucoes.join('\n'), antes: aviso ?? (indice === 0 ? relacionado.aviso : undefined), conferir,
+          }));
+        }}
         detalhes={(meta) => <><a href={caminho('roteiro', `guia-etapa-${porMeta.get(meta.identificador)?.capitulo}`)}>Ver no roteiro</a>
           {links(meta.listas)}{linksDoMapa((ponto) => ponto.conquistas.includes(meta.identificador))}</>} />}
       {secao.parte === 'checklist' && <ChecklistDoGuia key={edicao.id}

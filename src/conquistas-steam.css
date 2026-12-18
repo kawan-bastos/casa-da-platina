@@ -124,18 +124,48 @@
   list-style: none;
 }
 
-.lista-conquistas-steam li {
+.lista-conquistas-steam > li {
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background: #0e1a24;
+  overflow-wrap: anywhere;
+}
+
+.lista-conquistas-steam > li:not(.cartao-conquista-recolhivel),
+.cabecalho-conquista-recolhivel {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 12rem;
   align-items: center;
   gap: 0.25rem 1rem;
   min-height: 4.5rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--borda);
-  border-radius: 0.75rem;
-  background: #0e1a24;
-  overflow-wrap: anywhere;
 }
+
+.cabecalho-conquista-recolhivel {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.cartao-conquista-recolhivel > details { border-radius: inherit; }
+.cabecalho-conquista-recolhivel::-webkit-details-marker { display: none; }
+.cabecalho-conquista-recolhivel:hover,
+.cartao-conquista-recolhivel details[open] > summary { background: #132534; }
+.informacoes-conquista-recolhivel {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  color: var(--texto-inicio);
+}
+.informacoes-conquista-recolhivel > svg {
+  flex: none;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  transform: rotate(90deg);
+}
+.cartao-conquista-recolhivel details[open] .informacoes-conquista-recolhivel > svg { transform: rotate(-90deg); }
 
 .lista-conquistas-steam h3 { font-size: 1rem; }
 .vinculos-conquista-silent-hill {
@@ -159,7 +189,8 @@
 .icone-conquista-pendente img { filter: grayscale(1); }
 
 #titulo-conquistas-steam:focus,
-.lista-conquistas-steam li:focus {
+.lista-conquistas-steam > li:focus,
+.cabecalho-conquista-recolhivel:focus-visible {
   outline: 2px solid var(--foco-inicio);
   outline-offset: 3px;
 }
@@ -185,8 +216,12 @@
 }
 
 @media (max-width: 36rem) {
-  .lista-conquistas-steam li { grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.75rem; padding-inline: 0.75rem; }
-  .lista-conquistas-steam .icone-ficha-atalho { grid-row: span 2; }
+  .lista-conquistas-steam > li:not(.cartao-conquista-recolhivel),
+  .cabecalho-conquista-recolhivel { grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.75rem; padding-inline: 0.75rem; }
+  .lista-conquistas-steam > li > .icone-ficha-atalho,
+  .cabecalho-conquista-recolhivel > .icone-ficha-atalho { grid-row: span 2; }
+  .informacoes-conquista-recolhivel { grid-column: 2; justify-content: start; }
+  .informacoes-conquista-recolhivel > svg { margin-inline-start: auto; }
   .lista-conquistas-steam .icone-ficha-atalho,
   .lista-previa-steam .icone-conquista-steam { width: 3rem; height: 3rem; }
   .lista-conquistas-steam label,

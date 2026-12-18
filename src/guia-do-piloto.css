@@ -52,8 +52,7 @@
   gap: 0.6rem;
 }
 
-.guia-publicado :is(h2, h3, h4)[tabindex]:focus-visible,
-.capitulos-guia-publicado summary:focus-visible {
+.guia-publicado :is(h2, h3, h4)[tabindex]:focus-visible {
   outline: 2px solid var(--foco-inicio);
   outline-offset: 3px;
 }
@@ -79,48 +78,6 @@
 .avisos-de-preparacao p { margin: 0; }
 .abrir-roteiro-da-preparacao { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
 
-.capitulos-guia-publicado { display: grid; gap: 0.65rem; }
-.capitulos-guia-publicado details {
-  border: 1px solid var(--borda);
-  border-radius: 0.65rem;
-  background: #0e1a24;
-}
-
-.capitulos-guia-publicado details[open] { border-color: #3c6980; }
-.capitulos-guia-publicado summary {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 3rem;
-  padding: 0.55rem 0.9rem;
-  border-radius: 0.55rem;
-  color: #f0f6fc;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.capitulos-guia-publicado summary::-webkit-details-marker { display: none; }
-.capitulos-guia-publicado summary::after {
-  flex: none;
-  width: 0.48rem;
-  height: 0.48rem;
-  margin-inline-start: auto;
-  border-right: 2px solid var(--texto-inicio);
-  border-bottom: 2px solid var(--texto-inicio);
-  transform: rotate(45deg);
-  content: '';
-}
-
-.capitulos-guia-publicado details[open] > summary { background: #113448; }
-.capitulos-guia-publicado details[open] > summary::after { transform: rotate(225deg); }
-.capitulos-guia-publicado summary small {
-  color: var(--texto-inicio);
-  font-size: 0.82rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.conteudo-capitulo-publicado { display: grid; gap: 0.75rem; padding: clamp(0.75rem, 2vw, 1.25rem); }
 .guia-publicado .detalhe-com-spoiler {
   margin: 0;
   padding: 0.65rem 0.85rem;
@@ -702,13 +659,30 @@
 .capitulo-anterior svg { order: -1; transform: rotate(180deg); }
 .capitulo-anterior span { margin-inline-end: auto; }
 .continuar-capitulo .capitulo-seguinte { border-color: #4f8eab; background: #102b3b; color: #bdeaff; }
-.controles-dos-objetivos-guia { display: flex; flex-wrap: wrap; align-items: start; gap: 0.75rem 1rem; margin-block: 1rem; }
-.busca-do-guia { flex: 1 1 14rem; min-inline-size: 0; max-inline-size: 32rem; }
+.controles-dos-objetivos-guia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin-block: 1rem;
+}
+.controles-dos-objetivos-guia .busca-conquistas-steam input:focus-visible { outline: none; }
+.como-conseguir-conquista {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border-block-start: 1px solid var(--borda);
+}
+.orientacao-da-conquista {
+  display: grid;
+  max-inline-size: 72ch;
+  gap: 0.55rem;
+}
+.como-conseguir-conquista h4,
+.como-conseguir-conquista h5 { margin: 0; font-size: 1rem; }
+.como-conseguir-conquista > .instrucoes-do-objetivo { max-inline-size: 72ch; }
 .instrucoes-do-objetivo { display: grid; gap: 0.75rem; margin: 0; padding-inline-start: 1.5rem; line-height: 1.65; }
-.guia-publicado .capitulos-guia-publicado details { border-color: var(--borda-do-roteiro); background: var(--fundo-do-roteiro); }
-.guia-publicado .capitulos-guia-publicado details[open] > summary { background: #1e2934; }
 .objetivo-do-guia-concluido { text-decoration: line-through; }
-.condicao-do-objetivo-guia { display: flex; align-items: center; gap: 0.85rem; }
 .leitura-do-capitulo .instrucoes-do-objetivo { gap: 0.9rem; line-height: 1.7; }
 .video-do-passo {
   display: grid;

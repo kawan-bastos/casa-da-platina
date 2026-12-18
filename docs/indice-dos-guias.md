@@ -39,6 +39,12 @@ The Witcher 3, Cuphead, Silent Hill 2 Remake e a ficha genérica passaram a usar
 
 Em todas as fichas, ficam pendentes a comparação visual em janela normal e estreita, a navegação por teclado, alvos de links com filtros ativos, o foco após marcar um pendente, a mídia no trecho cadastrado, a leitura Steam e a restauração de progresso por jogo, plataforma e edição. Esta revisão foi exclusivamente estática. Nenhuma compilação, execução de testes ou verificação visual no aplicativo foi realizada. Não houve publicação ou push.
 
+## Cartões de conquista dentro dos guias — 17 de dezembro de 2026
+
+**Jogo base** e as DLCs reutilizam os cartões e os ícones oficiais da aba **Conquistas** em The Witcher 3, Cuphead, Silent Hill 2 Remake e na ficha genérica usada por A Short Hike. As ações do guia aparecem em **Como conseguir**, recolhido por padrão. As conquistas com passos vinculados mostram trechos do roteiro, incluindo os avisos e a conferência cadastrados. Nos demais casos, o cartão mostra a ação necessária e o vínculo ao capítulo quando disponível. O modo de spoilers protege os detalhes e o ícone.
+
+Fica pendente conferir os cartões lado a lado com a aba **Conquistas**, a abertura pelo teclado, os ícones com spoilers ocultos, os vínculos diretos e uma expansão em cada guia que ofereça DLC. A revisão foi feita por leitura do código, sem compilação, testes, abertura do aplicativo ou publicação. [Padrão de interface](interface-dos-guias.md#o-que-reutilizar)
+
 ## A Short Hike
 
 **Notificação de atualização confirmada.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do guia apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)

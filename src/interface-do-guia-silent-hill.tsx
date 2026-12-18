@@ -26,6 +26,55 @@ const secoes = [
   { parte: 'checklist', titulo: 'Checklist', icone: 'lista' },
   { parte: 'fontes', titulo: tituloDasFontesDoGuia, icone: 'livro' },
 ] as const;
+
+const passosDosObjetivos = new Map<string, readonly string[]>([
+  ['no-turning-back-now', ['Volte pela estrada antes da trilha']],
+  ['enjoy-your-stay', ['Entre na cidade e decida sobre o rádio']],
+  ['nice-and-cozy', ['Entre em Wood Side']],
+  ['let-s-not-party', ['Estoure os 11 balões a tiros']],
+  ['otherworldly', ['Saia pela porta vermelha']],
+  ['passed', ['Coloque o ponteiro das horas', 'Pegue o ponteiro dos minutos e equilibre as aves',
+    'Abra o cadeado das mariposas', 'Confira o corpo e enfrente Pyramid Head']],
+  ['uncanny', ['Encontre Maria e examine a pizza']],
+  ['leftovers', ['Encontre Maria e examine a pizza']],
+  ['admitted', ['Salve antes de entrar no hospital']],
+  ['all-seems-in-order', ['Revise a parede do quarto 106']],
+  ['nightmare-fuel', ['Enfrente Flesh Lip']],
+  ['alone-again', ['Use os dois anéis', 'Pegue o bilhete antes da fuga']],
+  ['into-the-abyss', ['Abra o alçapão']],
+  ['unforgivable', ['Passe por Abstract Daddy e encontre o cubo']],
+  ['a-human-being', ['Enfrente Eddie']],
+  ['scourge-of-toluca-lake', ['Aguarde dez minutos no lago']],
+  ['glimmer-of-hope', ['Atraque no Hotel Lakeview']],
+  ['truly-special', ['Toque a caixa de música e salve']],
+  ['it-s-bread', ['Examine os pães e recupere seu equipamento']],
+  ['obsolete', ['Salve nas nove marcas vermelhas']],
+  ['pieces-unarranged', ['Recolha a foto da passarela']],
+  ['archivist', ['Pegue o último memorando']],
+  ['echoes', ['Examine o último vislumbre']],
+  ['merciless', ['Finalize os inimigos caídos']],
+  ['no-big-deal', ['Some as mortes a tiros']],
+  ['blunt-force-trauma', ['Finalize os inimigos caídos']],
+  ['you-never-know', ['Conte portas trancadas e vidraças']],
+  ['shattered', ['Conte portas trancadas e vidraças']],
+  ['james-of-all-trades', ['Consiga a morte com a tábua', 'Consiga a morte com a pistola', 'Consiga a morte com o cano',
+    'Consiga a morte com a escopeta', 'Consiga a morte com o rifle']],
+  ['making-peace', ['Tente o final Leave']],
+  ['vicious-circle', ['Prepare Maria desde Rosewater']],
+  ['only-way-out', ['Tente o final In Water']],
+  ['lumberjack', ['Pegue a motosserra']],
+  ['radio-silence', ['Mantenha a rota sem rádio e sem mortes a tiros']],
+  ['faster-than-fog', ['Mantenha a rota sem rádio e sem mortes a tiros']],
+  ['as-close-as-you-like', ['Mantenha a rota sem rádio e sem mortes a tiros']],
+  ['defy-even-death', ['Pegue o livro ritual no cemitério', 'Complete o ritual de Rebirth']],
+  ['the-best-friend', ['Prepare o final Dog']],
+  ['tinfoil-hat', ['Ative a gema para o final UFO']],
+  ['party-like-it-s-2001', ['Confira os seis finais obrigatórios']],
+]);
+
+function instrucoesDoPasso(texto: string) {
+  return texto.replace(/(?<=[.!?]) (?=\p{Lu})/gu, '\n');
+}
 const opcoes = [
   { valor: 'steam', rotulo: 'Steam', simbolo: 'steam' },
   { valor: 'xbox', rotulo: 'Xbox', simbolo: 'xbox' },
@@ -203,7 +252,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
           <AvisoDoGuia titulo="Antes de avançar">{capitulo.alerta}</AvisoDoGuia>
           <ol className="passos-do-capitulo">
             {capitulo.passos.map(({ titulo, onde, conferir, imagem, video: videoDoPasso }, indice, passos) => {
-              const como = capitulo.acoes[indice].replace(/(?<=[.!?]) (?=\p{Lu})/gu, '\n');
+              const como = instrucoesDoPasso(capitulo.acoes[indice]);
               const video = videoDoPasso
                 ? <VideoDoPasso {...videoDoPasso} />
                 : indice === 0 && segundosDoVideo !== null
@@ -239,11 +288,21 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
         sincronizadas={desbloqueios} alvo={alvo} icone={iconeDaMeta}
         controles={progresso && <SeletorDeSpoilers modo={progresso.modo_spoilers} gravando={gravando}
           aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
-        descricao={(objetivo) => {
+        instrucoes={(objetivo) => {
           const relacionada = guia.etapas.find(({ conquistas }) => conquistas.includes(objetivo.identificador));
+          const texto = objetivo.texto.split(' Catálogo Xbox em inglês · ', 1)[0];
           if (!podeOcultarConquistaDoSilentHill(objetivo.identificador) || marcadas.has(objetivo.identificador)
-            || alvo === `guia-conquista-${objetivo.identificador}`) return objetivo.texto;
-          return relacionada ? consultarSpoiler?.({ revelar_na_etapa: relacionada.identificador, texto: objetivo.texto }) ?? null : null;
+            || alvo === `guia-conquista-${objetivo.identificador}`) return texto;
+          return relacionada ? consultarSpoiler?.({ revelar_na_etapa: relacionada.identificador, texto }) ?? null : null;
+        }}
+        passos={({ identificador }) => {
+          const titulos = passosDosObjetivos.get(identificador);
+          if (!titulos) return [];
+          return capitulos.flatMap(({ passos, acoes, alerta }) => passos.flatMap(({ titulo, onde, conferir }, indice) => {
+            const texto = acoes[indice];
+            if (!titulos.includes(titulo) || !texto) return [];
+            return [{ titulo, onde, conferir, antes: titulo === titulos[0] ? alerta : undefined, como: instrucoesDoPasso(texto) }];
+          }));
         }}
         detalhes={(objetivo) => {
           const relacionada = guia.etapas.find(({ conquistas }) => conquistas.includes(objetivo.identificador));

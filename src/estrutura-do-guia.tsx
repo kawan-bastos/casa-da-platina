@@ -1,5 +1,6 @@
 import { useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
+import { BuscaDeConquistasDaFicha, CartaoDeConquistaDaFicha, ListaDeConquistasDaFicha } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { percentualDoProgresso } from './dados-do-inicio';
 import { Icone } from './inicio';
@@ -287,15 +288,18 @@ export function AvisoDoGuia({ titulo, children }: { titulo: string; children: Re
   </div>;
 }
 
-export function InstrucoesDoGuia({ texto }: { texto: string }) {
+export function InstrucoesDoGuia({ texto, numerar = false }: { texto: string; numerar?: boolean }) {
   const instrucoes = texto.split('\n');
-  if (instrucoes.length === 1) return <p>{texto}</p>;
+  if (instrucoes.length === 1 && !numerar) return <p>{texto}</p>;
   return <ol className="instrucoes-do-objetivo">
     {instrucoes.map((instrucao, indice) => <li key={indice}>{instrucao}</li>)}
   </ol>;
 }
 
-export function ObjetivosDoGuia({ objetivos, concluidas, sincronizadas, rotulo, alvo, controles, resumo, detalhes, icone, descricao }: {
+type OrientacaoDaConquista = { titulo: string; onde: string; como: string; antes?: string; conferir?: string };
+
+export function ObjetivosDoGuia({ objetivos, concluidas, sincronizadas, rotulo, alvo, controles, resumo, detalhes,
+  icone, instrucoes, passos }: {
   objetivos: readonly (Conquista & { gamerscore?: number; grau?: string })[];
   concluidas: ReadonlySet<string>;
   sincronizadas: ReadonlySet<string>;
@@ -304,8 +308,9 @@ export function ObjetivosDoGuia({ objetivos, concluidas, sincronizadas, rotulo, 
   controles?: ReactNode;
   resumo?: ReactNode;
   detalhes: (objetivo: Conquista) => ReactNode;
-  icone?: (objetivo: Conquista) => ReactNode;
-  descricao?: (objetivo: Conquista) => string | null;
+  icone: (objetivo: Conquista) => ReactNode;
+  instrucoes: (objetivo: Conquista) => string | null;
+  passos?: (objetivo: Conquista) => readonly OrientacaoDaConquista[];
 }) {
   const [busca, definirBusca] = useState('');
   const termo = normalizarTextoDeBusca(busca);
@@ -314,34 +319,44 @@ export function ObjetivosDoGuia({ objetivos, concluidas, sincronizadas, rotulo, 
   return <>
     <p role="status">{objetivos.filter(({ identificador }) => concluidas.has(identificador)).length} de {objetivos.length} {rotulo}{resumo}</p>
     <div className="controles-dos-objetivos-guia">
-      <label className="campo busca-do-guia">Buscar {rotulo} neste grupo
-        <input type="search" value={busca} onChange={(evento) => definirBusca(evento.currentTarget.value)} />
-      </label>
+      <BuscaDeConquistasDaFicha rotulo={`Buscar ${rotulo} neste grupo`} placeholder={`Buscar ${rotulo}…`}
+        valor={busca} aoBuscar={definirBusca} />
       {controles}
     </div>
-    <div className="capitulos-guia-publicado">
+    {resultados.length ? <ListaDeConquistasDaFicha>
       {resultados.map((objetivo) => {
-        const { identificador, titulo, texto, gamerscore, grau } = objetivo;
-        const concluida = concluidas.has(identificador);
-        const condicao = descricao ? descricao(objetivo) : texto;
-        return <details key={identificador}>
-          <summary id={`guia-conquista-${identificador}`}>
-            <span className={concluida ? 'objetivo-do-guia-concluido' : undefined}>{titulo}</span>
-            {Boolean(gamerscore) && <small>{gamerscore} G</small>}
-            {grau && <small>{grau}</small>}
-            {concluida && <small>{sincronizadas.has(identificador) ? 'Desbloqueada na Steam' : 'Concluída'}</small>}
-          </summary>
-          <div className="conteudo-capitulo-publicado">
-            {condicao === null ? <p>Detalhes ocultos pelo modo de spoilers.</p> : <>
-              {icone ? <div className="condicao-do-objetivo-guia">{icone(objetivo)}<InstrucoesDoGuia texto={condicao} /></div>
-                : <InstrucoesDoGuia texto={condicao} />}
+        const { identificador, titulo, gamerscore, grau } = objetivo;
+        const como = instrucoes(objetivo);
+        const orientacoes = como === null ? [] : passos?.(objetivo) ?? [];
+        const situacao = sincronizadas.has(identificador) ? 'Desbloqueada na Steam'
+          : concluidas.has(identificador) ? 'Concluída' : undefined;
+        const metadados = <>
+          {Boolean(gamerscore) && <small>{gamerscore} G</small>}
+          {grau && <small>{grau}</small>}
+        </>;
+        return <CartaoDeConquistaDaFicha key={identificador} id={`guia-conquista-${identificador}`} titulo={titulo}
+          recolhivel={{ situacao, metadados }}
+          icone={como === null ? <span className="icone-ficha-atalho"><Icone nome="cadeado" /></span> : icone(objetivo)}>
+          <div className="como-conseguir-conquista">
+            {como === null ? <p>Detalhes ocultos pelo modo de spoilers.</p> : <>
+              <h4>Como conseguir</h4>
+              {orientacoes.map(({ titulo, onde, como, antes, conferir }, indice) => (
+                <section className="orientacao-da-conquista" key={indice}>
+                  <h5>{titulo}</h5>
+                  <p>{onde}</p>
+                  {antes && <AvisoDoGuia titulo="Antes de avançar">{antes}</AvisoDoGuia>}
+                  <InstrucoesDoGuia texto={como} numerar />
+                  {conferir && <p className="confirmacao-do-passo"><strong>Como conferir</strong> {conferir}</p>}
+                </section>
+              ))}
+              {orientacoes.length > 0 && <h5>Condição de desbloqueio</h5>}
+              <InstrucoesDoGuia texto={como} numerar />
               {detalhes(objetivo)}
             </>}
           </div>
-        </details>;
+        </CartaoDeConquistaDaFicha>;
       })}
-    </div>
-    {resultados.length === 0 && <p role="status">Nenhum objetivo encontrado.</p>}
+    </ListaDeConquistasDaFicha> : <p role="status">Nenhum objetivo encontrado.</p>}
   </>;
 }
 

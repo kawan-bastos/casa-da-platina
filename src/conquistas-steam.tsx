@@ -75,12 +75,12 @@ type Propriedades = {
   origem?: OrigemDaFicha;
 };
 
-export function BuscaDeConquistasDaFicha({ rotulo, valor, aoBuscar }: {
-  rotulo: string; valor: string; aoBuscar: (valor: string) => void;
+export function BuscaDeConquistasDaFicha({ rotulo, valor, aoBuscar, placeholder = 'Buscar conquistas…' }: {
+  rotulo: string; valor: string; aoBuscar: (valor: string) => void; placeholder?: string;
 }) {
   return <div className="busca-conquistas-steam">
     <Icone nome="busca" />
-    <input type="search" aria-label={rotulo} value={valor} maxLength={120} placeholder="Buscar conquistas…"
+    <input type="search" aria-label={rotulo} value={valor} maxLength={120} placeholder={placeholder}
       onChange={(evento) => aoBuscar(evento.currentTarget.value)} />
   </div>;
 }
@@ -131,9 +131,26 @@ export function CartaoDeConquistaDoPasso({ href, titulo, descricao, icone, concl
   </a>;
 }
 
-export function CartaoDeConquistaDaFicha({ id, titulo, descricao, icone, children }: {
-  id: string; titulo: string; descricao?: string | null; icone: ReactNode; children?: ReactNode;
+export function CartaoDeConquistaDaFicha({ id, titulo, descricao, icone, recolhivel, children }: {
+  id: string; titulo: string; descricao?: string | null; icone: ReactNode;
+  recolhivel?: { situacao?: string; metadados?: ReactNode }; children?: ReactNode;
 }) {
+  if (recolhivel) {
+    return <li className="cartao-conquista-recolhivel">
+      <details>
+        <summary id={id} className="cabecalho-conquista-recolhivel">
+          {icone}
+          <strong>{titulo}</strong>
+          <span className="informacoes-conquista-recolhivel">
+            {recolhivel.metadados}
+            {recolhivel.situacao && <small>{recolhivel.situacao}</small>}
+            <Icone nome="chevron" />
+          </span>
+        </summary>
+        {children}
+      </details>
+    </li>;
+  }
   return (
     <li id={id} tabIndex={-1}>
       {icone}
