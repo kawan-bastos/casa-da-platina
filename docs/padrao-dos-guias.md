@@ -52,7 +52,11 @@ Em cada capítulo, pergunte onde um iniciante precisaria ver a tela para reconhe
 
 Para cada colecionável, indique o ponto exato. Nomeie a área e o cômodo ou a rua, indique o caminho a partir de uma entrada ou ponto de referência e identifique o objeto que distingue o local. Se houver vários corpos no mesmo corredor, explique qual deles procurar e de que lado está o item.
 
-Na galeria da ficha, carregue a versão original em alta resolução, de preferência a partir de 1.920 × 1.080. Confira a resolução efetiva ao ampliar as imagens. Registre a fonte do ícone de cada conquista e de troféus exclusivos da plataforma.
+Na galeria da ficha de cada guia novo, cadastre **sete capturas distintas do jogo** com descrição e crédito da fonte. Escolha cenas que mostrem ambientes e atividades diferentes da edição coberta. Carregue a versão em alta resolução, de preferência a partir de 1.920 × 1.080, e confira os detalhes ao ampliar.
+
+Se só houver quatro a seis capturas adequadas e com origem confirmada, publique com as disponíveis e registre o motivo em `ficha.justificativaDasCapturas` e na entrada do jogo no [índice dos guias](indice-dos-guias.md). **Quatro é o mínimo para publicação.** Capas, logotipos e imagens repetidas ficam fora da contagem. [Campos da galeria e publicação](publicar-guias-no-github-pages.md#adicionar-um-jogo-pela-ficha-genérica)
+
+Registre a fonte do ícone de cada conquista e de troféus exclusivos da plataforma.
 
 Guarde a fonte, autoria, edição e condições de uso de cada mídia. Use o link original para vídeos de terceiros. Antes de incluir uma imagem de terceiros no pacote, confirme as condições de redistribuição e mantenha os créditos. Quando a permissão de inclusão estiver incerta, use um link para a fonte, procure um recurso autorizado ou registre a pendência. Consulte [Conteúdo de terceiros](conteudo-de-terceiros.md).
 
