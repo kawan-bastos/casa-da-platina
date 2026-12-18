@@ -74,7 +74,7 @@ const informacoesDoSilentHill = [
   { titulo: 'Desenvolvedora', texto: 'Bloober Team' },
   { titulo: 'Publicadora', texto: 'KONAMI' },
   { titulo: 'Idiomas', texto: 'Interface e legendas em português do Brasil. Vozes em inglês e japonês.' },
-  { titulo: 'Edições', texto: 'Standard e Deluxe (remake de 2024)' },
+  { titulo: 'Edições', texto: 'Standard e Deluxe (remake de 2024). A Deluxe acrescenta bônus sem alterar a lista de objetivos.' },
 ];
 const fontesDaFicha = [
   { titulo: 'Steam · Ficha oficial', endereco: fontesDoSilentHill.steam },
@@ -147,11 +147,10 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
         plataforma: edicoesDoSilentHill[plataforma], unidade: plataforma === 'playstation' ? 'troféus' : 'conquistas',
         progresso: medirConquistasDoJogoBase(guias[plataforma].conquistas, marcadas, idDaPlatinaDoSilentHill),
         integracao: mostrarSteam && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />,
-        requisitos: <>
+        conquistasPorPlataforma: <>
           <p><strong>Steam.</strong> São 43 conquistas no jogo base.</p>
           <p><strong>Xbox.</strong> São 43 conquistas e 1.000 G. O Play Anywhere compartilha a lista entre o console e a edição Xbox no PC.</p>
           <p><strong>PlayStation.</strong> Os 43 troféus do jogo base rendem a platina, o 44º troféu.</p>
-          <p>Planeje uma primeira campanha de coleta, um Novo Jogo+ e replays de finais a partir de saves manuais. Bliss e Stillness são opcionais. A Deluxe acrescenta bônus cosméticos e materiais digitais à mesma lista.</p>
         </>,
       }} />;
   }

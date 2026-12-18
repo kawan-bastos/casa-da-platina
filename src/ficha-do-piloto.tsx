@@ -106,13 +106,12 @@ function VisaoGeralDoPiloto({ jogo, tituloRef, abas, origem, plataforma, edicao,
       unidade: plataforma === 'playstation' ? 'troféus' : 'conquistas',
       progresso: medirConquistasDoJogoBase(guia.conquistas, marcadas, conquistaDaPlatina),
       integracao: plataforma === 'steam' && <SituacaoDaPlatinaSteam />,
-      requisitos: <>
+      conquistasPorPlataforma: <>
         <p><strong>Steam.</strong> São 78 conquistas com as expansões.</p>
         <p><strong>Xbox.</strong> A lista coberta soma 78 conquistas e 2.000 G, incluindo as expansões.</p>
         <p><strong>PlayStation.</strong> Os 52 troféus do jogo base rendem a platina. A lista completa soma 79 troféus, contando a platina e as expansões.</p>
-        <p>Para <em>Seguiu o Caminho</em>, mantenha Marcha da Morte até o fim da campanha. Faça saves manuais antes de torneios de Gwent e pontos de avanço na história. Jogue Gwent e faça contratos ao longo da campanha para reduzir a coleta no final.</p>
       </>,
-      expansoes: <p><em>Hearts of Stone</em> e <em>Blood and Wine</em> vêm com a edição Remastered e acrescentam 13 objetivos cada ao 100% da lista. <em>Colecionador de cartas</em> pede as cartas do jogo base.</p>,
+      expansoes: <p><em>Hearts of Stone</em> e <em>Blood and Wine</em> vêm com a edição Remastered e acrescentam 13 objetivos cada ao 100% da lista.</p>,
     }} />;
 }
 

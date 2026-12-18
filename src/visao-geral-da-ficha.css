@@ -46,24 +46,29 @@
 
 .corpo-da-visao-geral { display: grid; gap: clamp(1rem, 3cqi, 2rem); margin-block: clamp(1.25rem, 3cqi, 2rem); }
 .corpo-da-visao-geral-em-colunas {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  grid-template-areas: "jogo platina";
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "jogo informacoes";
   align-items: start;
 }
-.jogo-na-visao-geral, .platina-na-visao-geral { min-inline-size: 0; }
+.jogo-na-visao-geral, .coluna-de-informacoes-da-visao-geral {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+}
 .corpo-da-visao-geral-em-colunas .jogo-na-visao-geral { grid-area: jogo; }
-.corpo-da-visao-geral-em-colunas .platina-na-visao-geral { grid-area: platina; }
+.corpo-da-visao-geral-em-colunas .coluna-de-informacoes-da-visao-geral { grid-area: informacoes; }
 .visao-geral-da-ficha :is(h2, h3) { margin: 0; }
 .visao-geral-da-ficha h2 { font-size: clamp(1.35rem, 3cqi, 1.75rem); line-height: 1.2; letter-spacing: -0.02em; }
 .visao-geral-da-ficha h3 { font-size: 1rem; }
-.jogo-na-visao-geral > p { max-inline-size: 64ch; margin-block: 0.65rem; color: var(--texto-da-visao-geral); line-height: 1.6; }
-.jogo-na-visao-geral > p ~ .galeria-visao-jogo { margin-block-start: 1rem; }
-.galeria-visao-jogo :is(h2, h3) { margin-block-end: 0.55rem; }
-.platina-na-visao-geral {
-  padding: clamp(0.85rem, 2cqi, 1.25rem) clamp(0.85rem, 2cqi, 1.25rem) 0.4rem;
+.sobre-o-jogo-na-visao-geral p { max-inline-size: 68ch; margin: 0.65rem 0 0; color: var(--texto-da-visao-geral); line-height: 1.6; }
+.visao-geral-da-ficha .galeria-visao-jogo h2 { margin-block-end: 0.7rem; }
+.cartao-da-visao-geral {
+  min-inline-size: 0;
+  padding: clamp(0.85rem, 2cqi, 1.25rem);
   border-radius: 0.65rem;
   background: #101a23;
 }
+.platina-na-visao-geral { padding-block-end: 0.4rem; }
 .metricas-da-visao-geral {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
@@ -106,7 +111,7 @@
 .detalhes-da-visao-geral summary::-webkit-details-marker { display: none; }
 .detalhes-da-visao-geral summary svg { inline-size: 1rem; block-size: 1rem; flex: none; transform: rotate(90deg); }
 .detalhes-da-visao-geral[open] summary svg { transform: rotate(-90deg); }
-.visao-geral-da-ficha :is(summary, button, a):focus-visible { outline: 2px solid var(--foco-da-visao-geral); outline-offset: 2px; }
+.visao-geral-da-ficha :is(summary, select, button, a):focus-visible { outline: 2px solid var(--foco-da-visao-geral); outline-offset: 2px; }
 .conteudo-dos-detalhes-da-ficha { padding-block: 0.15rem 0.8rem; color: var(--texto-da-visao-geral); font-size: 0.9rem; }
 .conteudo-dos-detalhes-da-ficha p { max-inline-size: 70ch; }
 .conteudo-dos-detalhes-da-ficha p + p { margin-block-start: 0.55rem; }
@@ -116,12 +121,46 @@
 .notas-da-ficha li + li { border-block-start: 1px solid var(--borda); }
 .notas-da-ficha strong { color: #f0f6fc; }
 .notas-da-ficha time { display: inline-block; margin-inline-start: 0.35rem; }
-.informacoes-na-visao-geral { padding-block: 1rem; border-block-start: 1px solid var(--borda); }
-.visao-geral-da-ficha > .informacoes-na-visao-geral:first-of-type { margin-block-start: 1.25rem; }
-.visao-geral-da-ficha .informacoes-na-visao-geral h2 { font-size: 1.2rem; }
-.informacoes-na-visao-geral .informacoes-ficha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem 1rem; margin-block-start: 0.75rem; }
+.informacoes-na-visao-geral .informacoes-ficha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem 1rem;
+  margin-block-start: 0.75rem;
+}
 .informacoes-na-visao-geral .informacoes-ficha > div { display: block; padding: 0; border: 0; }
 .informacoes-na-visao-geral .informacoes-ficha dd { text-align: start; font-weight: 600; overflow-wrap: anywhere; }
+.requisitos-na-visao-geral > header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.6rem 1rem;
+}
+.requisitos-na-visao-geral > header p { margin: 0.25rem 0 0; color: var(--texto-da-visao-geral); font-size: 0.85rem; }
+.requisitos-na-visao-geral .sistema-da-visao-geral { min-inline-size: 7rem; margin: 0; }
+.tabela-requisitos-de-sistema {
+  width: 100%;
+  margin-block-start: 0.8rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: start;
+}
+.tabela-requisitos-de-sistema :is(th, td) {
+  padding-block: 0.55rem;
+  padding-inline-end: 0.55rem;
+  border-bottom: 1px solid var(--borda);
+  text-align: start;
+  vertical-align: top;
+}
+.tabela-requisitos-de-sistema th:first-child { width: 26%; }
+.tabela-requisitos-de-sistema tbody th { color: var(--texto-da-visao-geral); font-weight: 500; }
+.tabela-requisitos-de-sistema tbody tr:last-child > * { border-bottom: 0; }
+.nota-requisitos-de-sistema { margin: 0.55rem 0 0; color: var(--texto-da-visao-geral); font-size: 0.82rem; }
+.requisitos-na-visao-geral > details { margin-block-start: 0.65rem; }
+.requisitos-na-visao-geral details .tabela-requisitos-de-sistema { margin-block-start: 0; }
 .guia-ausente-na-visao-geral { margin-block: 0.5rem 1rem; font-size: 0.875rem; color: var(--texto-da-visao-geral); }
 
 .grade-capturas-jogo {
@@ -210,10 +249,20 @@
 .historico-visao-jogo time { color: var(--texto-da-visao-geral); font-size: 0.875rem; }
 .historico-visao-jogo li p { margin: 0.25rem 0; }
 
+@container (min-width: 75rem) {
+  .grade-capturas-jogo:has(.miniaturas-capturas-jogo):not(:has(.miniaturas-capturas-jogo li:nth-child(5))) {
+    grid-template-columns: minmax(0, 1fr) clamp(5rem, 13cqi, 8.5rem);
+    align-items: start;
+  }
+  .miniaturas-capturas-jogo:not(:has(li:nth-child(5))) { grid-template-columns: minmax(0, 1fr); }
+  .miniaturas-capturas-jogo:not(:has(li:nth-child(5))) button { aspect-ratio: 16 / 9; }
+}
 
 @container (max-width: 44rem) {
-  .corpo-da-visao-geral-em-colunas { grid-template-columns: minmax(0, 1fr); grid-template-areas: "platina" "jogo"; }
-  .informacoes-na-visao-geral .informacoes-ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .corpo-da-visao-geral-em-colunas { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
+  .corpo-da-visao-geral-em-colunas .jogo-na-visao-geral { grid-area: auto; order: 1; }
+  .coluna-de-informacoes-da-visao-geral { display: contents; }
+  .informacoes-na-visao-geral, .requisitos-na-visao-geral { order: 2; }
   .visao-geral-da-ficha .destaque-visao-geral::after {
     background: linear-gradient(90deg, #0b141df5, #0b141da8 64%, #0b141d32);
   }

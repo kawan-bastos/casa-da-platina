@@ -100,8 +100,9 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const marcadas = sincronizadas ?? new Set(progresso.estado.estado === 'pronto' ? progresso.estado.progresso.conquistas_concluidas : []);
   const mostrarContagem = appSteam ? Boolean(rastreamento?.desbloqueios) : progresso.estado.estado === 'pronto';
   const conquistaSelecionada = destino?.secao === 'conquistas' ? destino.conquista : undefined;
+  const edicaoSteam = dados.edicoes.find((item) => item.plataforma === 'steam');
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
-    id_capa: null, id_arte: null, id_aplicativo_steam: null };
+    id_capa: null, id_arte: null, id_aplicativo_steam: (edicaoSteam && appSteamDoGuiaOficial(id, edicaoSteam.id)) ?? null };
   const arte = entrada.ficha?.arte ?? dados.arte;
   const capa = entrada.ficha?.imagem ?? dados.capa;
   const plataformas = entrada.plataformas.join(' · ');
@@ -114,6 +115,14 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   if (aba === 'geral') {
     const objetivos = conquistas.map((meta) => ({ identificador: meta.id, dlc: meta.expansao ?? null }));
     const expansoes = dados.expansoes.filter(({ id }) => conquistas.some(({ expansao }) => expansao === id));
+    const conquistasPorPlataforma = dados.edicoes.flatMap(({ id, rotulo, plataforma, platina }) => {
+      const lista = conquistasDaEdicaoOficial(dados, id);
+      if (!lista.length) return [];
+      const base = lista.filter((meta) => !meta.expansao && meta.id !== platina).length;
+      const unidade = plataforma === 'playstation' ? 'troféus' : 'conquistas';
+      return [<p key={id}><strong>{rotulo}.</strong> {base} {unidade} no jogo base
+        {base < lista.length && ` · ${lista.length} na lista completa`}.</p>];
+    });
     return <VisaoGeralDaFicha jogo={jogo} tituloRef={titulo} contexto={plataformas} imagens={{ capa, destaque: arte }} abas={paginas}
       descricao={[dados.descricao]} capturas={dados.capturas?.map(({ imagem, descricao }) => ({ incluida: imagem, descricao }))}
       informacoes={informacoes} fontes={dados.fontes}
@@ -125,7 +134,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
         unidade: edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas',
         progresso: medirConquistasDoJogoBase(objetivos, mostrarContagem ? marcadas : undefined, edicao.platina),
         integracao: appSteam && <SituacaoDaPlatinaSteam idAplicativo={appSteam} />,
-        requisitos: Boolean(dados.sobrePlatina?.length) && dados.sobrePlatina?.map((texto, indice) => <p key={indice}>{texto}</p>),
+        conquistasPorPlataforma: conquistasPorPlataforma.length > 0 && conquistasPorPlataforma,
         expansoes: expansoes.length > 0 && expansoes.map(({ id, titulo }) => <p key={id}><strong>{titulo}</strong>
           {' · '}{conquistas.filter(({ expansao }) => expansao === id).length} objetivos nesta edição</p>),
       }} />;

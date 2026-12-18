@@ -150,14 +150,12 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
         plataforma: edicoesDoCuphead[plataforma], unidade: plataforma === 'playstation' ? 'troféus' : 'conquistas',
         progresso: medirConquistasDoJogoBase(guias[plataforma].conquistas, marcadas, idDaPlatinaDoCuphead),
         integracao: mostrarSteam && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />,
-        requisitos: <>
+        conquistasPorPlataforma: <>
           <p><strong>Steam e Xbox.</strong> São 28 conquistas no jogo base e 42 com a expansão.</p>
           <p><strong>PlayStation.</strong> Os 28 troféus do jogo base rendem Grand Uproar. São 29 contando a platina e 43 na lista completa. O PS5 executa a edição de PS4 por retrocompatibilidade.</p>
-          <p>Termine no Regular, repita os chefes para A- ou melhor e as seis Run & Gun para nota P. Vença os 19 chefes do jogo base no Expert e obtenha uma nota S.</p>
-          <p>A referência de pesquisa estima a dificuldade do jogo base em 8,5/10. A ficha arredonda para 9/10.</p>
         </>,
         expansoes: <>
-          <p><strong>The Delicious Last Course.</strong> Traz Ms. Chalice, uma quarta ilha e 14 objetivos necessários para o 100% da lista. Obtenha A- nos seis chefes e S em um deles.</p>
+          <p><strong>The Delicious Last Course.</strong> Traz Ms. Chalice, uma quarta ilha e 14 objetivos necessários para o 100% da lista.</p>
           <p>Estime mais 8–15 h para a expansão.</p>
         </>,
       }} />;
