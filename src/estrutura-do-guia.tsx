@@ -132,7 +132,7 @@ function ProgressoDaPlatinaNoGuia({ plataforma, conquistas, concluidas, idDaPlat
   const resumo = <>
     <span className="leitura-do-progresso-da-platina">
       <span className="texto-do-progresso-da-platina">
-        <strong>{playStation ? 'Progresso rumo à platina' : 'Progresso rumo a 100%'}</strong>
+        <strong>{playStation ? 'Progresso rumo à platina' : 'Progresso rumo à platina'}</strong>
         <span className="contagem-do-progresso-da-platina">
           <b>{meta.marcadas} de {meta.total}</b> {rotulo} {playStation ? 'do jogo base' : 'da lista completa'}
         </span>
