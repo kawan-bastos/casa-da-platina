@@ -5,7 +5,6 @@ import { normalizarTextoDeBusca } from './busca';
 import { buscarNoCatalogoIncluido, combinarComOIncluido, jogosNaColecaoEditorial } from './catalogo-incluido';
 import { usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { jogosLocaisReais } from './dados-do-inicio';
-import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaColecaoDoCatalogo, caminhoDaFichaOficial, caminhoDoCatalogo, caminhoDoJogo, caminhoDosPacotesLocais,
   type ColecaoDoCatalogo } from './destinos-do-inicio';
 import { plataformasDoFiltro, validarPlataformaDoCatalogo } from './filtros-de-navegacao';
@@ -17,6 +16,7 @@ import { acompanharConexao, lerConexao } from './integracao-steam';
 import { caminhoDoJogoOnline, dadosDoPiloto, mensagemDaConsulta, pacoteDaEdicao, plataformasDoJogo, useImagemDoJogoOnline,
   temConquistasSteam, type DadosDoJogoOnline, type JogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
 import type { Pacote } from './pacotes';
+import { VisaoGeralDaFicha } from './visao-geral-da-ficha';
 import './catalogo-online.css';
 
 type Consulta<Dados> =
@@ -322,24 +322,16 @@ export function PaginaDoJogoOnline({ identificador, encontrado, titulo }: Propri
     window.location.replace(caminhoDoPiloto + (consulta.size ? '?' + consulta : ''));
   }, [identificador, jogo]);
 
-  if (jogo) return (
-    <>
-      <DestaqueDoJogo jogo={jogo} classe="destaque-catalogo-online" tituloRef={titulo} contexto={plataformasDoJogo(jogo)} />
-      <section className="pagina-jogo-online painel texto-jogo-online" aria-label="Informações do jogo">
-        <dl>
-          {jogo.edicao && <div><dt>Edição</dt><dd>{jogo.edicao}</dd></div>}
-          <div><dt>Plataformas</dt><dd>{plataformasDoJogo(jogo)}</dd></div>
-          {jogo.id_aplicativo_steam && <div><dt>Steam no PC</dt><dd>AppID {jogo.id_aplicativo_steam}</dd></div>}
-        </dl>
-        <p>Guia ainda indisponível.</p>
-        <section className="fonte-catalogo-online" aria-labelledby="fontes-jogo-online">
-          <h2 id="fontes-jogo-online">Fontes</h2>
-          <a href={jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/'}
-            target="_blank" rel="noopener noreferrer">Dados do jogo na IGDB (abre em outra janela)</a>
-        </section>
-      </section>
-    </>
-  );
+  if (jogo) {
+    const plataformas = plataformasDoJogo(jogo);
+    const informacoes = [{ titulo: 'Plataformas', texto: plataformas }];
+    if (jogo.edicao) informacoes.push({ titulo: 'Edição', texto: jogo.edicao });
+    if (jogo.id_aplicativo_steam) informacoes.push({ titulo: 'Steam no PC', texto: `AppID ${jogo.id_aplicativo_steam}` });
+    return <VisaoGeralDaFicha jogo={jogo} tituloRef={titulo} contexto={plataformas} semGuia
+      capturas={conectado ? jogo.ids_capturas?.map((identificador) => ({ identificador })) : undefined} informacoes={informacoes}
+      fontes={[{ titulo: 'IGDB · Dados do jogo',
+        endereco: jogo.slug ? `https://www.igdb.com/games/${encodeURIComponent(jogo.slug)}` : 'https://www.igdb.com/' }]} />;
+  }
 
   return (
     <div className="pagina-jogo-online painel texto-jogo-online">

@@ -1,12 +1,13 @@
-import { useMemo } from 'react';
+import { useMemo, type Ref } from 'react';
 import { Confirmacao } from './confirmacao';
-import type { DestinoDoJogo } from './destinos-do-inicio';
+import { caminhoDoJogo, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import { MapasDoJogo } from './mapas-do-jogo';
 import { ModoPlatina } from './modo-platina';
 import { nomesDosConteudos, type Pacote, type TipoConteudo } from './pacotes';
 import { useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 import { conquistasDoGuiaDesbloqueadas } from './vinculos-com-a-steam';
+import { medirConquistasDoJogoBase, VisaoGeralDaFicha } from './visao-geral-da-ficha';
 
 type PropriedadesDosDetalhes = {
   pacote: Pacote;
@@ -15,22 +16,36 @@ type PropriedadesDosDetalhes = {
   ocupado: boolean;
   atualizando: boolean;
   destino?: DestinoDoJogo;
+  tituloDaFicha?: Ref<HTMLHeadingElement>;
+  origem?: OrigemDaFicha;
 };
 
-export function DetalhesDoJogo({ pacote, aoAtualizar, aoRemover, ocupado, atualizando, destino }: PropriedadesDosDetalhes) {
+export function DetalhesDoJogo({ pacote, aoAtualizar, aoRemover, ocupado, atualizando, destino, tituloDaFicha, origem }: PropriedadesDosDetalhes) {
   const { manifesto, jogo, conteudos, guia, mapas } = pacote;
   const tipos = Object.keys(nomesDosConteudos) as TipoConteudo[];
   const progresso = useProgressoDoJogo(jogo.identificador, Boolean(guia));
   const desbloqueios = useRastreamentoSteam().estado?.desbloqueios;
   const conquistasSteam = useMemo(() => conquistasDoGuiaDesbloqueadas(guia, jogo.id_aplicativo_steam, desbloqueios),
     [guia, jogo.id_aplicativo_steam, desbloqueios]);
+  const salvo = progresso.estado.estado === 'pronto' ? progresso.estado.progresso : undefined;
+  const etapa = guia?.etapas.find(({ identificador }) => identificador === salvo?.etapa_atual);
+  const contagem = guia && salvo && medirConquistasDoJogoBase(guia.conquistas, new Set([...salvo.conquistas_concluidas, ...conquistasSteam]));
 
   return (
     <>
-      <p className="descricao-jogo">{jogo.descricao}</p>
-      <ul className="plataformas" aria-label="Plataformas">
-        {jogo.plataformas.map((plataforma) => <li key={plataforma}>{plataforma.trim()}</li>)}
-      </ul>
+      {tituloDaFicha ? <VisaoGeralDaFicha
+        jogo={{ titulo: jogo.titulo, plataformas: jogo.plataformas, edicao: null, id_capa: null, id_arte: null,
+          id_aplicativo_steam: jogo.id_aplicativo_steam ?? null, slug: null }}
+        tituloRef={tituloDaFicha} contexto={jogo.plataformas.join(' · ')} descricao={[jogo.descricao]}
+        platina={contagem ? { progresso: contagem, unidade: 'conquistas' } : undefined}
+        retomada={etapa && !destino ? { href: caminhoDoJogo(jogo.identificador, { secao: 'roteiro', etapa: etapa.identificador }, origem),
+          etapa: etapa.titulo } : undefined}
+      /> : <>
+        <p className="descricao-jogo">{jogo.descricao}</p>
+        <ul className="plataformas" aria-label="Plataformas">
+          {jogo.plataformas.map((plataforma) => <li key={plataforma}>{plataforma.trim()}</li>)}
+        </ul>
+      </>}
 
       <MapasDoJogo pacote={manifesto.identificador} mapas={mapas} guia={guia} controle={progresso}
         conquistasSteam={conquistasSteam} abrirAoEntrar={destino?.secao === 'mapa'} />

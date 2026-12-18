@@ -13,7 +13,7 @@ import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoFiltrado,
   caminhoDoInicio, caminhoDoMeuProgresso, caminhoDoProgressoInicial, caminhoDosGuias, caminhoDosMapas, caminhoDosPacotesLocais, caminhoDoSobreMais,
-  colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, idDaFichaOficial, linkDeVoltaDoJogo, textoDeVoltaDoJogo } from './destinos-do-inicio';
+  colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, idDaFichaOficial, linkDeVoltaDoJogo, origemDaFicha, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
 import { FichaDoGuiaOficial } from './ficha-do-guia-oficial';
@@ -326,9 +326,11 @@ function Aplicativo() {
 
   const paginaDeJogo = catalogo.estado === 'pronto' && Boolean(identificadorJogo);
   const caminhoDeVolta = paginaDeJogo || paginaDoCatalogo ? linkDeVoltaDoJogo(caminho) : caminhoDoCatalogo;
+  const fichaDePacoteLocal = paginaDeJogo && !paginaDoCatalogo && Boolean(pacoteDaPagina);
 
-  function renderizarDetalhes(pacote: Pacote) {
+  function renderizarDetalhes(pacote: Pacote, mostrarVisaoGeral = false) {
     return <DetalhesDoJogo key={`${caminho}:${pacote.manifesto.versao_pacote}:${geracaoDoProgresso}`} destino={destino}
+      tituloDaFicha={mostrarVisaoGeral ? tituloPagina : undefined} origem={origemDaFicha(caminhoDeVolta)}
       pacote={pacote} ocupado={ocupacao !== null} atualizando={ocupacao === 'atualizando'}
       aoAtualizar={() => selecionarAtualizacao(pacote)}
       aoRemover={() => definirPacoteParaRemover({
@@ -426,7 +428,7 @@ function Aplicativo() {
     const pacote = pacoteDaPagina;
     titulo = pacote?.jogo.titulo ?? 'Jogo indisponível';
     conteudoPrincipal = pacote ? (
-      renderizarDetalhes(pacote)
+      renderizarDetalhes(pacote, true)
     ) : <p className="estado-abertura">Este jogo não está instalado neste computador.</p>;
   } else {
     conteudoPrincipal = (
@@ -476,7 +478,7 @@ function Aplicativo() {
               <span aria-hidden="true">← </span>{textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
           )}
-          {!paginaGuias && !paginaDoCatalogo && !paginaProgresso && !paginaConfiguracoes && !paginaSaibaMais && !paginaMapas && (
+          {!paginaGuias && !paginaDoCatalogo && !fichaDePacoteLocal && !paginaProgresso && !paginaConfiguracoes && !paginaSaibaMais && !paginaMapas && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
               {paginaCatalogo && <Icone nome="catalogo" />}{titulo}
             </h1>

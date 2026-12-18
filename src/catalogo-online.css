@@ -194,7 +194,6 @@
   padding: clamp(1rem, 2.5vw, 1.75rem);
   background: radial-gradient(ellipse at 15% 10%, #18303f, transparent 65%), var(--painel);
 }
-.destaque-catalogo-online { margin-bottom: 1rem; }
 
 .capa-catalogo-online {
   display: block;
@@ -208,9 +207,4 @@
 }
 
 .texto-jogo-online h1 { margin-bottom: 1rem; }
-.texto-jogo-online dl { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-block: 0 1rem; }
-.texto-jogo-online dt, .fonte-catalogo-online { color: var(--texto-secundario); font-size: 0.875rem; }
-.texto-jogo-online dd { margin: 0.2rem 0 0; font-weight: 650; }
-.fonte-catalogo-online h2 { margin-bottom: 0.25rem; font-size: 0.875rem; }
-.fonte-catalogo-online a { color: var(--azul-claro); text-underline-offset: 0.2rem; }
 .conteudo-local-jogo-online { margin-top: 1.25rem; }
