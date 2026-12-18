@@ -183,8 +183,8 @@ export function NavegacaoDosCapitulos({ capitulo, caminho, children }: {
   </label>;
 }
 
-export function CapituloDoRoteiro({ id, titulo, local, salvo, retomada, gravando, aoSalvar, children }: {
-  id: string; titulo: string; local?: string; salvo: boolean; retomada?: string;
+export function CapituloDoRoteiro({ id, titulo, local, salvo, retomada, retomadaComoBotao, gravando, aoSalvar, children }: {
+  id: string; titulo: string; local?: string; salvo: boolean; retomada?: string; retomadaComoBotao?: boolean;
   gravando: boolean; aoSalvar?: () => Promise<boolean>; children: ReactNode;
 }) {
   return <article className="leitura-do-capitulo" aria-labelledby={id}>
@@ -206,7 +206,9 @@ export function CapituloDoRoteiro({ id, titulo, local, salvo, retomada, gravando
               }
             }}>Salvar como etapa atual</button>
         )}
-        {retomada && <a className="ligacao-inicio" href={retomada}>Retomar etapa salva</a>}
+        {retomada && <a className={retomadaComoBotao ? 'botao botao-secundario' : 'ligacao-inicio'} href={retomada}>
+          Retomar etapa salva
+        </a>}
       </div>}
     </header>
     {children}

@@ -121,6 +121,8 @@ Sem testes, compilação ou abertura do aplicativo, conforme solicitado. Pendem 
 
 ## Cuphead
 
+**Navegação no guia.** **Começar pelo tutorial** e **Retomar etapa salva** usam botões espaçados e quebram linha em janelas estreitas. O guia deixa o acesso geral ao **Checklist** no índice. As referências externas, incluindo o Neoseeker, ficam no grupo recolhido de **Fontes e validação**. Os links de itens continuam dentro dos colecionáveis. Fica pendente conferir no aplicativo o espaçamento dos botões e a navegação pelo índice.
+
 **Retomar roteiro na ficha.** O botão aparece em **Visão geral** e **Conquistas** se houver uma platina ativa ou uma etapa salva na plataforma selecionada. Abre o capítulo salvo ou o primeiro capítulo. Fica pendente conferir no aplicativo após iniciar a platina, salvar outro capítulo e alternar a plataforma. [Ficha do Cuphead](../src/ficha-do-cuphead.tsx)
 
 **Painel de progresso.** O guia abre com a porcentagem dos 28 objetivos do jogo base. Ao expandir, mostra a lista completa e as barras de **Jogo base** e **The Delicious Last Course**. No PlayStation, o detalhamento do jogo base inclui a platina e a lista chega a 43 troféus. Steam e Xbox têm 42 conquistas. [Registro da revisão](verificacoes-de-versao.md#painel-de-progresso-em-cuphead-e-silent-hill-2).

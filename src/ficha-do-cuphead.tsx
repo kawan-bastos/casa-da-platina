@@ -6,7 +6,7 @@ import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { usarDadosDoCuphead } from './cuphead-online';
 import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
+import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import {
   arteDoCuphead, capaDoCuphead, capturasDoCuphead,
@@ -66,7 +66,7 @@ function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoCuphead, sincron
   });
 }
 
-function InformacoesDoCuphead({ origem, atalho }: { origem?: OrigemDaFicha; atalho: boolean }) {
+function InformacoesDoCuphead() {
   return <aside className="lateral-ficha">
     <section className="painel painel-ficha">
       <h2><Icone nome="informacao" /> Informações do jogo</h2>
@@ -86,15 +86,6 @@ function InformacoesDoCuphead({ origem, atalho }: { origem?: OrigemDaFicha; atal
         <ConsultaExterna endereco={fontesDoCuphead.listaPlayStation}>PlayStation</ConsultaExterna>
       </details>
     </section>
-    {atalho && <section className="painel painel-ficha resumo-guia-visao-jogo">
-      <h2><Icone nome="trofeu" /> Guia de Platina</h2>
-      <div><span className="icone-ficha-atalho"><Icone nome="lista" /></span>
-        <div><small>Checklist do guia</small><p>Moedas, notas, Expert e pacifista</p></div>
-      </div>
-      <a className="ligacao-inicio" href={caminhoDaFicha(jogoDoCuphead, { secao: 'guia', parte: 'checklist' }, origem)}>
-        Abrir checklist <Icone nome="avancar" />
-      </a>
-    </section>}
   </aside>;
 }
 
@@ -216,7 +207,7 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}
         icones={sincronizacao.icones} />}
     </div>
-    {secao !== 'guia' && <InformacoesDoCuphead origem={origem} atalho={secao === 'geral'} />}
+    {secao !== 'guia' && <InformacoesDoCuphead />}
     {secao === 'geral' && <HistoricoDoCuphead />}
   </div>;
 }
