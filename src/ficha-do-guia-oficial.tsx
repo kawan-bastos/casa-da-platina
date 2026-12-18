@@ -122,7 +122,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       </DestaqueDoJogo>}
     <AbasDaFicha abas={paginas} selecionada={aba} />
     <div className={aba === 'mapa' ? 'conteudo-ficha conteudo-ficha-com-mapa-oficial' : 'conteudo-ficha'}>
-      {appSteam && aba !== 'mapa' && <SituacaoDaPlatinaSteam idAplicativo={appSteam} />}
+      {appSteam && (aba === 'geral' || aba === 'conquistas') && <SituacaoDaPlatinaSteam idAplicativo={appSteam} />}
       {aba === 'geral' && <div className="blocos-visao-jogo">
         {Boolean(dados.capturas?.length) && <section className="painel galeria-visao-jogo">
           <h2><Icone nome="imagem" /> Capturas do jogo</h2>
@@ -159,7 +159,12 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
         <div><dt>Plataformas</dt><dd>{plataformas}</dd></div>
         {dados.informacoes?.map(({ titulo, texto }) => <div key={titulo}><dt>{titulo}</dt><dd>{texto}</dd></div>)}
       </dl>
-      {dados.fontes?.map((fonte) => <p key={fonte.endereco}><ConsultaExterna publica endereco={fonte.endereco}>{fonte.titulo}</ConsultaExterna></p>)}
+      {Boolean(dados.fontes?.length) && <details className="fontes-ficha">
+        <summary>Fontes</summary>
+        {dados.fontes?.map((fonte) => <ConsultaExterna key={fonte.endereco} publica endereco={fonte.endereco}>
+          {fonte.titulo}
+        </ConsultaExterna>)}
+      </details>}
     </section></aside>}
     {aba === 'geral' && Boolean(dados.atualizacoes?.length) && <section className="secao-visao-jogo historico-visao-jogo">
       <h2><Icone nome="lista" /> Histórico de atualizações</h2>

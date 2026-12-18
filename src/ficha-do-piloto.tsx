@@ -5,9 +5,8 @@ import type { ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
-import { focarAoReabrirGuia, tituloDaEtapaPublicada } from './navegacao-do-guia-publicado';
 import {
-  etapaDaCartaDeZoltan, guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia,
+  guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia,
   type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
 import { caminhoDoPiloto, fonteDoGuia, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
@@ -33,13 +32,13 @@ type Propriedades = {
   temPacote: boolean;
 };
 
-function AtalhoDeProgresso({ href, rotulo, icone, progresso, estado, alvoAoReabrir }: {
-  href: string; rotulo: string; icone: 'trofeu' | 'lista'; progresso?: ProgressoMedido; estado: string; alvoAoReabrir?: string;
+function AtalhoDeProgresso({ href, progresso, estado }: {
+  href: string; progresso?: ProgressoMedido; estado: string;
 }) {
+  const rotulo = 'Conquistas alcançadas';
   return (
-    <a className="linha-progresso-ficha" href={href}
-      onClick={alvoAoReabrir ? (evento) => focarAoReabrirGuia(evento, alvoAoReabrir) : undefined}>
-      <Icone nome={icone} />
+    <a className="linha-progresso-ficha" href={href}>
+      <Icone nome="trofeu" />
       <span>
         {rotulo}
         <strong role="status">{progresso ? `${progresso.marcados} de ${progresso.total}` : estado}</strong>
@@ -50,7 +49,6 @@ function AtalhoDeProgresso({ href, rotulo, icone, progresso, estado, alvoAoReabr
   );
 }
 
-const itensDoGuia = guiaPublicado.guia.listas.flatMap(({ itens }) => itens);
 const plataformasDaFicha = plataformasDoGuiaPublicado.join(' · ');
 
 export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquistaSelecionada,
@@ -60,7 +58,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const conquistas = caminhoDasConquistasSteam({ origem });
   const guia = caminhoDaFicha(guiaPublicado.jogo, { secao: 'guia' }, origem);
   const roteiro = caminhoDaFicha(guiaPublicado.jogo, { secao: 'roteiro' }, origem);
-  const checklist = caminhoDaFicha(guiaPublicado.jogo, { secao: 'checklists' }, origem);
   const caminhoDoPacote = `${caminhoDoPiloto}?conteudo=instalado${origem ? `&origem=${origem}` : ''}`;
   const mostraMapa = destino?.secao === 'mapa';
   const destinoPublicado = mostraMapa ? undefined : destino;
@@ -93,11 +90,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
     && Boolean(progressoGuia.estado.progresso.etapa_atual);
   const mostraSteam = chaveDoGuia === 'steam';
   const progressoSteam = rastreamento.progresso;
-  const itensMarcados = progressoGuia.estado.estado === 'pronto' ? new Set(progressoGuia.estado.progresso.itens_concluidos) : undefined;
-  const progressoChecklist = itensMarcados
-    ? { marcados: itensDoGuia.filter(({ identificador, automatico }) => automatico || itensMarcados.has(identificador)).length,
-      total: itensDoGuia.length }
-    : undefined;
   const abas = [
     { alvo: 'geral', href: geral, rotulo: 'Visão geral' },
     { alvo: 'conquistas', href: conquistas, rotulo: 'Conquistas' },
@@ -137,7 +129,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
         <AbasDaFicha abas={abas} selecionada={mostraMapa ? 'mapa' : secao} />
         <div className="conteudo-ficha">
           {mostraMapa && <MapaDoWitcher plataforma={escolha.plataforma} origem={origem} marcador={destino.marcador} />}
-          {!mostraGuiaPublicado && mostraSteam && <SituacaoDaPlatinaSteam />}
+          {!mostraGuiaPublicado && secao !== 'guia' && mostraSteam && <SituacaoDaPlatinaSteam />}
           {secao === 'geral' && !mostraMapa && <VisaoGeralDoPiloto capturas={jogo.ids_capturas ?? []} total={dados?.length || undefined} />}
           {secao === 'guia' && (pacoteInstalado || (
             <>
@@ -145,7 +137,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
                 <GuiaDoPiloto destino={destinoPublicado} origem={origem} progresso={progressoGuia}
                   plataforma={escolha.plataforma} edicao={escolha.edicao} aoEscolher={escolherPlataforma} avisoDaEscolha={avisoDaEscolha} />
               </Suspense>
-              {temPacote && <p><a className="ligacao-inicio" href={caminhoDoPacote}>Ver pacote instalado</a></p>}
+              {temPacote && <p><a className="botao botao-secundario abrir-roteiro-da-preparacao" href={caminhoDoPacote}>Ver pacote instalado</a></p>}
             </>
           ))}
           <div hidden={secao === 'guia' || mostraMapa}>
@@ -159,11 +151,8 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
             <div className="progresso-ficha">
               <TrofeuDaCasa />
               <div>
-                <AtalhoDeProgresso href={conquistas} rotulo="Conquistas alcançadas"
-                  icone="trofeu" progresso={progressoSteam}
+                <AtalhoDeProgresso href={conquistas} progresso={progressoSteam}
                   estado={!rastreamento.ativo && dados?.length === 0 ? 'Sem conquistas' : '—'} />
-                <AtalhoDeProgresso href={checklist} rotulo="Checklists do guia" icone="lista" progresso={progressoChecklist} estado="—"
-                  alvoAoReabrir={tituloDaEtapaPublicada} />
               </div>
             </div>
           </section>}
@@ -191,16 +180,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
               <a href={fonteDoGuia} target="_blank" rel="noopener noreferrer">Notas da CD PROJEKT RED (abre em outra janela)</a>
             </details>
           </section>
-          {secao === 'geral' && (
-            <section className="painel painel-ficha resumo-guia-visao-jogo" aria-labelledby="titulo-guia-visao-jogo">
-              <h2 id="titulo-guia-visao-jogo"><Icone nome="trofeu" /> Guia de Platina</h2>
-              <div>
-                <span className="icone-ficha-atalho"><Icone nome="lista" /></span>
-                <div><small>Checklist do guia</small><p>{etapaDaCartaDeZoltan.titulo}</p></div>
-              </div>
-              <a className="ligacao-inicio" href={checklist}>Abrir checklist <Icone nome="avancar" /></a>
-            </section>
-          )}
         </aside>}
         {secao === 'geral' && !mostraMapa && <HistoricoDoPiloto idAplicativo={jogo.id_aplicativo_steam} />}
       </div>

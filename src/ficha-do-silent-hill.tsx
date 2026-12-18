@@ -5,7 +5,7 @@ import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
 import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
+import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import {
   arteDoSilentHill, atualizacoesDoSilentHill, capaDoSilentHill, capturasDoSilentHill,
@@ -69,7 +69,7 @@ function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoSilentHill, sinc
   });
 }
 
-function InformacoesDoSilentHill({ origem, atalho }: { origem?: OrigemDaFicha; atalho: boolean }) {
+function InformacoesDoSilentHill() {
   return <aside className="lateral-ficha">
     <section className="painel painel-ficha">
       <h2><Icone nome="informacao" /> Informações do jogo</h2>
@@ -89,15 +89,6 @@ function InformacoesDoSilentHill({ origem, atalho }: { origem?: OrigemDaFicha; a
         <ConsultaExterna endereco={fontesDoSilentHill.playstation}>PlayStation</ConsultaExterna>
       </details>
     </section>
-    {atalho && <section className="painel painel-ficha resumo-guia-visao-jogo">
-      <h2><Icone nome="trofeu" /> Guia de Platina</h2>
-      <div><span className="icone-ficha-atalho"><Icone nome="lista" /></span>
-        <div><small>Checklist do guia</small><p>Coletáveis, armas e finais</p></div>
-      </div>
-      <a className="ligacao-inicio" href={caminhoDaFicha(jogoDoSilentHill, { secao: 'guia', parte: 'checklist' }, origem)}>
-        Abrir checklist <Icone nome="avancar" />
-      </a>
-    </section>}
   </aside>;
 }
 
@@ -222,7 +213,7 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}
         icones={sincronizacao.icones} />}
     </div>
-    {secao !== 'guia' && <InformacoesDoSilentHill origem={origem} atalho={secao === 'geral'} />}
+    {secao !== 'guia' && <InformacoesDoSilentHill />}
     {secao === 'geral' && <HistoricoDoSilentHill />}
   </div>;
 }

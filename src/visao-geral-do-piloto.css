@@ -110,11 +110,6 @@
 .historico-visao-jogo time { color: var(--texto-inicio); font-size: 0.875rem; }
 .historico-visao-jogo li p { margin: 0.25rem 0; }
 
-.resumo-guia-visao-jogo > div { display: flex; align-items: center; gap: 0.75rem; margin-block: 0.85rem; }
-.resumo-guia-visao-jogo .icone-ficha-atalho { flex: none; }
-.resumo-guia-visao-jogo small { color: var(--texto-inicio); }
-.resumo-guia-visao-jogo > a { display: flex; align-items: center; gap: 0.5rem; }
-.resumo-guia-visao-jogo > .ligacao-inicio { justify-content: center; margin-top: 0.4rem; min-height: 2.5rem; }
 
 @media (max-width: 38rem) {
   .grade-capturas-jogo:has(.miniaturas-capturas-jogo) { grid-template-columns: minmax(0, 1fr); }

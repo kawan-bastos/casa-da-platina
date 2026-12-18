@@ -27,6 +27,8 @@ O seletor de capítulos dos guias publicados passou a abrir a seleção imediata
 
 Os colecionáveis sem imagem passaram para listas por categoria abaixo dos ilustrados, inclusive quando uma miniatura falha. Em The Witcher 3, os capítulos que mostram as receitas de Kaer Morhen usam os níveis **Básicas**, **Aprimoradas** e **Superiores** na mesma coleção. Fica pendente conferir o leiaute com categorias mistas, o retorno em caso de falha de imagem e o destino de cada receita no Checklist.
 
+The Witcher 3, Cuphead, Silent Hill 2 Remake e a ficha genérica passaram a usar o mesmo rodapé **Meu progresso**, os mesmos botões de abertura e retomada e o mesmo padrão de fontes recolhidas. O acesso geral ao Checklist fica no índice. As referências de imagem do Silent Hill 2 ficam em **Fontes e validação**. O resumo da lista completa substitui as mensagens de situação Steam no rodapé dos guias. Os pacotes instaláveis também usam o rodapé compartilhado para a contagem de conquistas do roteiro. Fica pendente conferir os quatro guias lado a lado, incluindo uma edição Steam sem contagem disponível e uma edição de console.
+
 | Caminho | Particularidades e conferência pendente |
 | --- | --- |
 | The Witcher 3 | Conferir a retomada da carta de Zoltan, os vínculos entre passo e mapa, a abertura da Coleção de cartas e o foco numa entrada exata de Gwent. Conferir as marcações automáticas do baralho inicial e as diferenças entre as edições PS4 e PS5. |
@@ -121,7 +123,7 @@ Sem testes, compilação ou abertura do aplicativo, conforme solicitado. Pendem 
 
 ## Cuphead
 
-**Navegação no guia.** **Começar pelo tutorial** e **Retomar etapa salva** usam botões espaçados e quebram linha em janelas estreitas. O guia deixa o acesso geral ao **Checklist** no índice. As referências externas, incluindo o Neoseeker, ficam no grupo recolhido de **Fontes e validação**. Os links de itens continuam dentro dos colecionáveis. Fica pendente conferir no aplicativo o espaçamento dos botões e a navegação pelo índice.
+**Navegação no guia.** **Abrir roteiro** leva ao tutorial e **Retomar etapa salva** abre o capítulo registrado. Os dois seguem o padrão compartilhado. O acesso geral ao **Checklist** fica no índice e as referências externas, incluindo o Neoseeker, ficam no grupo recolhido de **Fontes e validação**. Os links de itens continuam dentro dos colecionáveis. Fica pendente conferir no aplicativo o espaçamento dos botões e a navegação pelo índice.
 
 **Retomar roteiro na ficha.** O botão aparece em **Visão geral** e **Conquistas** se houver uma platina ativa ou uma etapa salva na plataforma selecionada. Abre o capítulo salvo ou o primeiro capítulo. Fica pendente conferir no aplicativo após iniciar a platina, salvar outro capítulo e alternar a plataforma. [Ficha do Cuphead](../src/ficha-do-cuphead.tsx)
 
