@@ -1,19 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState, type Ref } from 'react';
 import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
 import { LinkDeRetomada } from './botao-de-retomada';
-import { normalizarTextoDeBusca } from './busca';
 import { usarEstadoDoCatalogoDeGuias, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
-import { BuscaDeConquistasDaFicha, CartaoDeConquistaDaFicha, ControlesDeConquistasDaFicha, IconeDaConquista,
-  ListaDeConquistasDaFicha, type FiltroDeConquistas } from './conquistas-steam';
-import { ConsultaExterna } from './consulta-externa';
-import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFichaOficial, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
-import { focarNoGuia } from './estrutura-do-guia';
-import { lerFichaOficial, type ConquistaDaFicha, type DadosDaFichaOficial, type EdicaoDaFicha } from './formato-do-guia-oficial';
+import { FichaDeConquistas } from './ficha-de-conquistas';
+import { lerFichaOficial, type DadosDaFichaOficial, type EdicaoDaFicha } from './formato-do-guia-oficial';
 import { GuiaOficial } from './interface-do-guia-oficial';
 import { usarPublicacaoDoGuia } from './guia-online';
-import { Icone } from './inicio';
 import { MapaDaFichaOficial } from './mapa-da-ficha-oficial';
 import { usarMapaOficial } from './mapa-online';
 import { appSteamDoGuiaOficial, chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial,
@@ -21,7 +15,7 @@ import { appSteamDoGuiaOficial, chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOf
   listasDaEdicaoOficial } from './progresso-do-guia-oficial';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useEdicoesAtivasDosGuiasOficiais, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
-import { InformacoesDoJogo, medirConquistasDoJogoBase, NotasDaFicha, VisaoGeralDaFicha } from './visao-geral-da-ficha';
+import { medirConquistasDoJogoBase, NotasDaFicha, VisaoGeralDaFicha } from './visao-geral-da-ficha';
 import './guia-do-piloto.css';
 
 type PropriedadesDaFicha = { id: string; destino?: DestinoDoJogo; titulo: Ref<HTMLHeadingElement>; caminhoDeVolta: string };
@@ -143,19 +137,24 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
           {' · '}{conquistas.filter(({ expansao }) => expansao === id).length} objetivos nesta edição</p>),
       }} />;
   }
-  return <div className={`ficha-piloto${guiaOuMapa ? ' ficha-piloto-com-guia' : ''}${aba === 'mapa' ? ' ficha-piloto-com-mapa' : ''}`}>
-    {guiaOuMapa ? <TopoDaFichaDoGuia titulo={entrada.titulo} tituloRef={titulo} arte={arte}
+  if (aba === 'conquistas') {
+    const expansoes = new Map(dados.expansoes.map(({ id, titulo }) => [id, titulo]));
+    return <FichaDeConquistas key={conquistaSelecionada} jogo={jogo} tituloRef={titulo} contexto={plataformas}
+      imagens={{ capa, destaque: arte }} abas={paginas} edicao={edicao.rotulo} trofeus={edicao.plataforma === 'playstation'}
+      conquistas={conquistas.map(({ id, titulo, descricao, expansao, icone, oculta }) => ({
+        id: `ficha-conquista-${id}`, atalhos: [id], titulo, descricao, expansao: expansao && expansoes.get(expansao),
+        icone: icone ?? null, oculta, alcancada: mostrarContagem ? marcadas.has(id) : undefined,
+      }))} alvo={conquistaSelecionada} integracao={appSteam && <SituacaoDaPlatinaSteam idAplicativo={appSteam} />}>
+      {acao}
+      {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
+    </FichaDeConquistas>;
+  }
+
+  return <div className={`ficha-piloto ficha-piloto-com-guia${aba === 'mapa' ? ' ficha-piloto-com-mapa' : ''}`}>
+    <TopoDaFichaDoGuia titulo={entrada.titulo} tituloRef={titulo} arte={arte}
       capa={capa} plataformas={plataformas}>{acao}</TopoDaFichaDoGuia>
-      : <DestaqueDoJogo jogo={jogo} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}
-        imagens={{ capa, destaque: arte }} usarCapaComoFundo={false}>
-        {acao}
-        {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
-      </DestaqueDoJogo>}
     <AbasDaFicha abas={paginas} selecionada={aba} />
     <div className={aba === 'mapa' ? 'conteudo-ficha conteudo-ficha-com-mapa-oficial' : 'conteudo-ficha'}>
-      {appSteam && aba === 'conquistas' && <SituacaoDaPlatinaSteam idAplicativo={appSteam} />}
-      {aba === 'conquistas' && <ConquistasOficiais key={conquistaSelecionada} conquistas={conquistas} marcadas={marcadas}
-        alvo={conquistaSelecionada} mostrarContagem={mostrarContagem} />}
       {aba === 'guia' && <GuiaOficial id={id} dados={dados} edicao={edicao} escolher={escolher} progresso={progresso}
         destino={destino} origem={origem} conquistas={conquistas} listas={listas} marcadas={marcadas} sincronizadas={sincronizadas}
         mostrarContagem={mostrarContagem} mapa={mapa} />}
@@ -168,49 +167,5 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
           <button className="botao botao-secundario" type="button" onClick={recarregarMapa}>Tentar novamente</button>
         </div> : <p role="status">Carregando mapa…</p>)}
     </div>
-    {!guiaOuMapa && <aside className="lateral-ficha"><section className="painel painel-ficha">
-      <h2><Icone nome="informacao" /> Informações do jogo</h2>
-      <InformacoesDoJogo informacoes={informacoes} />
-      {Boolean(dados.fontes?.length) && <details className="fontes-ficha">
-        <summary>Fontes</summary>
-        {dados.fontes?.map((fonte) => <ConsultaExterna key={fonte.endereco} publica endereco={fonte.endereco}>
-          {fonte.titulo}
-        </ConsultaExterna>)}
-      </details>}
-    </section></aside>}
   </div>;
-}
-
-function ConquistasOficiais({ conquistas, marcadas, alvo, mostrarContagem = false }: {
-  conquistas: ConquistaDaFicha[]; marcadas: ReadonlySet<string>; alvo?: string; mostrarContagem?: boolean;
-}) {
-  const [busca, definirBusca] = useState('');
-  const [filtro, definirFiltro] = useState<FiltroDeConquistas>('todas');
-  const [semSpoilers, definirSemSpoilers] = useState(true);
-  const termo = normalizarTextoDeBusca(busca);
-  const temOcultas = conquistas.some(({ oculta }) => oculta);
-  const visiveis = conquistas.filter((meta) => {
-    if (meta.oculta && semSpoilers && meta.id !== alvo) return false;
-    if (filtro !== 'todas' && marcadas.has(meta.id) !== (filtro === 'alcancadas')) return false;
-    return !termo || normalizarTextoDeBusca(`${meta.titulo} ${meta.descricao}`).includes(termo);
-  });
-  useEffect(() => { if (alvo) focarNoGuia(`ficha-conquista-${alvo}`); }, [alvo]);
-  return <section className="definicoes-conquistas-steam conquistas-steam-completas" aria-labelledby="titulo-conquistas-oficiais">
-    <header className="cabecalho-conquistas-steam">
-      <h2 id="titulo-conquistas-oficiais"><Icone nome="trofeu" /> Conquistas</h2>
-      {conquistas.length > 0 && <BuscaDeConquistasDaFicha rotulo="Buscar conquistas" valor={busca} aoBuscar={definirBusca} />}
-    </header>
-    {conquistas.length > 0 && <>
-      {mostrarContagem && <p role="status">{conquistas.filter(({ id }) => marcadas.has(id)).length} de {conquistas.length} desbloqueadas</p>}
-      <ControlesDeConquistasDaFicha filtro={filtro} aoFiltrar={definirFiltro}
-        spoilers={temOcultas ? { ocultar: semSpoilers, aoAlternar: definirSemSpoilers } : undefined} />
-    </>}
-    {visiveis.length ? <ListaDeConquistasDaFicha>{visiveis.map((meta) => <CartaoDeConquistaDaFicha key={meta.id}
-      id={`ficha-conquista-${meta.id}`} titulo={meta.titulo} descricao={meta.descricao}
-      icone={<IconeDaConquista publica arquivo={meta.icone ?? null} pendente={!marcadas.has(meta.id)} />}>
-      {marcadas.has(meta.id) && <small>Concluída</small>}
-    </CartaoDeConquistaDaFicha>)}</ListaDeConquistasDaFicha> : <p role="status">{termo ? 'Nenhuma conquista encontrada.'
-      : filtro === 'alcancadas' ? 'Nenhuma conquista alcançada para exibir.'
-        : filtro === 'pendentes' ? 'Nenhuma conquista pendente para exibir.' : 'Nenhuma conquista visível nesta edição.'}</p>}
-  </section>;
 }

@@ -1,25 +1,24 @@
 import { useMemo, useState, type Ref } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
-import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
-import { ConsultaExterna } from './consulta-externa';
+import { chaveDaConquista } from './conquistas-steam';
 import { usarDadosDoCuphead } from './cuphead-online';
-import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
+import { FichaDeConquistas, type ConquistaNaFicha } from './ficha-de-conquistas';
 import {
   arteDoCuphead, capaDoCuphead, capturasDoCuphead,
   chaveDaPlataformaDoCuphead, dadosIncluidosDoCuphead, edicoesDoCuphead, estimativasDoCuphead, fontesDoCuphead, idDaPlatinaDoCuphead,
   iconesDoCuphead, iconesDoGuiaDoCuphead, idSteamDoCuphead, idsDeProgressoDoCuphead, jogoDoCuphead, montarGuiasDoCuphead,
   plataformaDoCupheadSalva, slugDoCuphead, type DadosDoCuphead, type PlataformaDoCuphead,
 } from './guia-do-cuphead';
-import { Icone } from './inicio';
 import { GuiaDoCuphead } from './interface-do-guia-cuphead';
 import type { Guia } from './pacotes';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam } from './rastreamento-steam';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
-import { InformacoesDoJogo, medirConquistasDoJogoBase, NotasDaFicha, VisaoGeralDaFicha } from './visao-geral-da-ficha';
+import { urlDoIconeDaConquista } from './url-do-icone-da-conquista';
+import { medirConquistasDoJogoBase, NotasDaFicha, VisaoGeralDaFicha } from './visao-geral-da-ficha';
 import './ficha-do-piloto.css';
 import './guia-do-piloto.css';
 
@@ -54,13 +53,16 @@ function usarConquistasDoCuphead(dados: DadosDoCuphead) {
   }, [dados, estado]);
 }
 
-function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoCuphead, sincronizacao: ReturnType<typeof usarConquistasDoCuphead>) {
-  return guia.conquistas.map(({ identificador, titulo, texto }) => {
+function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoCuphead, sincronizacao: ReturnType<typeof usarConquistasDoCuphead>,
+  marcadas?: ReadonlySet<string>): ConquistaNaFicha[] {
+  return guia.conquistas.map(({ identificador, titulo, texto, dlc }) => {
     const local = sincronizacao.porObjetivo.get(identificador);
     return {
-      identificador: plataforma === 'steam' && local ? local.identificador : identificador,
-      titulo, descricao: texto, icone: sincronizacao.icones.get(identificador) ?? null,
-      oculta: local?.oculta ?? sincronizacao.ocultas.has(identificador),
+      id: chaveDaConquista(plataforma === 'steam' && local ? local.identificador : identificador),
+      atalhos: [identificador, chaveDaConquista(identificador), ...(local ? [chaveDaConquista(local.identificador)] : [])],
+      titulo, descricao: (plataforma === 'steam' && local ? local.descricao : null) || texto, expansao: dlc,
+      icone: urlDoIconeDaConquista(sincronizacao.icones.get(identificador) ?? null, idSteamDoCuphead),
+      oculta: local?.oculta ?? sincronizacao.ocultas.has(identificador), alcancada: marcadas?.has(identificador),
     };
   });
 }
@@ -129,16 +131,11 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
   const etapa = dados.capitulos.find(({ id }) => id === progresso?.etapa_atual);
   const retomada = etapa || platinaAtiva
     ? caminhoDaFicha(jogoDoCuphead, { secao: 'roteiro', etapa: etapa?.id, edicao: plataforma }, origem) : undefined;
-  const dadosDaPlataforma = useMemo(() => dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [guias, plataforma, sincronizacao]);
-  const caminhoDasConquistas = (conquista?: DefinicaoConquistaSteam) => caminhoDaFicha(jogoDoCuphead,
-    { secao: 'conquistas', conquista: conquista && chaveDaConquista(conquista.identificador) }, origem);
   const alvo = destino?.secao === 'conquistas' ? destino.conquista : undefined;
-  const tituloDasConquistas = plataforma === 'playstation' ? 'Trof\u00e9us PlayStation'
-    : 'Conquistas';
+  const marcadas = mostrarSteam ? (sincronizacao.leuDesbloqueios ? sincronizacao.desbloqueios : undefined)
+    : progresso && new Set(progresso.conquistas_concluidas);
 
   if (secao === 'geral') {
-    const marcadas = mostrarSteam ? (sincronizacao.leuDesbloqueios ? sincronizacao.desbloqueios : undefined)
-      : progresso && new Set(progresso.conquistas_concluidas);
     return <VisaoGeralDaFicha jogo={dadosDaFicha} tituloRef={titulo} contexto={plataformas} imagens={imagens} abas={abas}
       descricao={[`${jogoDoCuphead.descricao} Aprenda os padrões de cada chefe, compre armas e amuletos com moedas e domine o parry nos objetos rosas.`]}
       capturas={galeria} informacoes={informacoesDoCuphead} fontes={fontesDaFicha}
@@ -161,36 +158,24 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
       }} />;
   }
 
-  return <div className={`ficha-piloto${secao === 'guia' ? ' ficha-piloto-com-guia' : ''}`}>
-    {secao === 'guia' ? <TopoDaFichaDoGuia titulo={jogoDoCuphead.titulo} tituloRef={titulo}
+  if (secao === 'conquistas') return <FichaDeConquistas key={`${plataforma}:${alvo ?? ''}`}
+    jogo={dadosDaFicha} tituloRef={titulo} contexto={plataformas} imagens={imagens} abas={abas}
+    conquistas={dadosDasConquistas(guias[plataforma], plataforma, sincronizacao, marcadas)} alvo={alvo}
+    edicao={edicoesDoCuphead[plataforma]} trofeus={plataforma === 'playstation'}
+    integracao={mostrarSteam && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />}>
+    {acoesSteam}
+    {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
+  </FichaDeConquistas>;
+
+  return <div className="ficha-piloto ficha-piloto-com-guia">
+    <TopoDaFichaDoGuia titulo={jogoDoCuphead.titulo} tituloRef={titulo}
       plataformas={plataformas} arte={arteDoCuphead} capa={capaDoCuphead}>{acoesSteam}</TopoDaFichaDoGuia>
-      : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
-        {acoesSteam}
-        {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
-      </DestaqueDoJogo>}
-    <AbasDaFicha abas={abas} selecionada={secao} />
+    <AbasDaFicha abas={abas} selecionada="guia" />
     <div className="conteudo-ficha">
-      {mostrarSteam && secao !== 'guia' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />}
-      {secao === 'conquistas' && <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
-        tituloDaSecao={tituloDasConquistas} resumida={false}
-        conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
-          : chaveDaConquista(sincronizacao.porObjetivo.get(alvo)?.identificador ?? alvo) : null}
-        progressoDeConsole={plataforma === 'steam' ? undefined : new Set(progresso?.conquistas_concluidas)}
-        caminhoParaConquistas={caminhoDasConquistas} />}
-      {secao === 'guia' && <GuiaDoCuphead destino={destino} origem={origem} plataforma={plataforma} controle={controle}
+      <GuiaDoCuphead destino={destino} origem={origem} plataforma={plataforma} controle={controle}
         dados={dados} guia={guias[plataforma]} ocultas={sincronizacao.ocultas}
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}
-        icones={sincronizacao.icones} />}
+        icones={sincronizacao.icones} />
     </div>
-    {secao === 'conquistas' && <aside className="lateral-ficha"><section className="painel painel-ficha">
-      <h2><Icone nome="informacao" /> Informações do jogo</h2>
-      <InformacoesDoJogo informacoes={informacoesDoCuphead} />
-      <details className="fontes-ficha">
-        <summary>Fontes oficiais</summary>
-        <ConsultaExterna endereco={fontesDoCuphead.steam}>Steam</ConsultaExterna>
-        <ConsultaExterna endereco={fontesDoCuphead.listaXbox}>Xbox</ConsultaExterna>
-        <ConsultaExterna endereco={fontesDoCuphead.listaPlayStation}>PlayStation</ConsultaExterna>
-      </details>
-    </section></aside>}
   </div>;
 }

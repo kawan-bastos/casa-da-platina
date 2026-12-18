@@ -1,12 +1,14 @@
-import { lazy, Suspense, useState, type ComponentProps, type ReactNode, type Ref } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentProps, type ReactNode, type Ref } from 'react';
+import conquistasSteamIncluidas from '../conteudo/conquistas-the-witcher-3.json' with { type: 'json' };
 import { LinkDeRetomada } from './botao-de-retomada';
-import { caminhoDasConquistasSteam, ConquistasSteam, type useDefinicoesSteam } from './conquistas-steam';
+import { caminhoDasConquistasSteam, chaveDaConquista, type useDefinicoesSteam } from './conquistas-steam';
 import type { ProgressoMedido } from './dados-do-inicio';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
+import { FichaDeConquistas, type ConquistaNaFicha } from './ficha-de-conquistas';
 import {
-  conquistaDaPlatina, guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia, nomesDasPlataformasDoGuia,
+  conquistaDaPlatina, edicoesPlayStation, guardarEscolhaDoGuia, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia, nomesDasPlataformasDoGuia,
   type EdicaoPlayStation, type PlataformaDoGuia,
 } from './guia-do-witcher';
 import { caminhoDoPiloto, estimativasDoGuiaPublicado, fonteDoGuia, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
@@ -17,8 +19,9 @@ import type { DadosDoJogoOnline } from './jogos-do-catalogo';
 import type { ProgressoDoJogo } from './progresso';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam, usePlatinasSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
+import { urlDoIconeDaConquista } from './url-do-icone-da-conquista';
 import { InformacoesDoJogo, medirConquistasDoJogoBase, VisaoGeralDaFicha } from './visao-geral-da-ficha';
-import { conquistasDoGuiaDesbloqueadas } from './vinculos-com-a-steam';
+import { conquistaDesbloqueadaNaSteam, conquistasDoGuiaDesbloqueadas } from './vinculos-com-a-steam';
 import { usarDadosDoWitcher } from './witcher-online';
 import { MapaDoWitcher } from './interface-do-mapa-witcher';
 
@@ -109,6 +112,65 @@ function VisaoGeralDoPiloto({ jogo, tituloRef, abas, origem, plataforma, edicao,
     }} />;
 }
 
+function ConquistasDoPiloto({ jogo, titulo, abas, plataforma, edicao, salvo, alvo, definicoes, roteiro }: {
+  jogo: Propriedades['jogo']; titulo: Propriedades['titulo']; abas: ComponentProps<typeof AbasDaFicha>['abas'];
+  plataforma: PlataformaDoGuia; edicao: 'steam' | 'xbox' | EdicaoPlayStation; salvo?: ProgressoDoJogo;
+  alvo?: string; definicoes: Propriedades['definicoes']; roteiro: string;
+}) {
+  const { guiasDoWitcher, icones, iconesDaPlatina } = usarDadosDoWitcher();
+  const { estado } = useRastreamentoSteam(jogo.id_aplicativo_steam);
+  const { estado: estadoDaConsulta, consultar } = definicoes;
+  const mostraSteam = plataforma === 'steam';
+  const definicoesLocais = estado?.definicoes;
+  useEffect(() => {
+    if (mostraSteam && !definicoesLocais?.length && !estadoDaConsulta) void consultar(jogo);
+  }, [mostraSteam, definicoesLocais, estadoDaConsulta, consultar, jogo]);
+
+  const listaSteam = definicoesLocais?.length ? definicoesLocais
+    : estadoDaConsulta?.tipo === 'pronto' ? estadoDaConsulta.dados : [];
+  const extraPorId = new Map([...conquistasSteamIncluidas, ...listaSteam].map((item) => [item.identificador, item]));
+  const steamPorObjetivo = new Map(guiasDoWitcher.steam.conquistas.map((meta) => [meta.identificador, meta.identificador_conquista_steam]));
+  const marcadas = mostraSteam ? undefined : salvo && new Set(salvo.conquistas_concluidas);
+  const desbloqueios = mostraSteam ? estado?.desbloqueios : undefined;
+  const conquistas: ConquistaNaFicha[] = guiasDoWitcher[plataforma].conquistas.map((meta) => {
+    const api = steamPorObjetivo.get(meta.identificador);
+    const adicional = api ? extraPorId.get(api) : undefined;
+    const arquivo = meta.identificador === conquistaDaPlatina && (edicao === 'ps4' || edicao === 'ps5')
+      ? iconesDaPlatina[edicao] : icones[meta.identificador]?.desbloqueado ?? adicional?.icone;
+    return {
+      id: chaveDaConquista((mostraSteam && api) || meta.identificador),
+      atalhos: api ? [meta.identificador, chaveDaConquista(api)] : [meta.identificador],
+      titulo: (mostraSteam && adicional?.titulo) || meta.titulo,
+      descricao: (mostraSteam && adicional?.descricao) || meta.texto,
+      expansao: meta.dlc, oculta: adicional?.oculta || Boolean(meta.spoiler),
+      icone: urlDoIconeDaConquista(arquivo ?? null, jogo.id_aplicativo_steam),
+      alcancada: desbloqueios && api ? conquistaDesbloqueadaNaSteam(desbloqueios, api) : marcadas?.has(meta.identificador),
+    };
+  });
+  if (mostraSteam) {
+    const conhecidas = new Set(steamPorObjetivo.values());
+    for (const item of listaSteam) {
+      if (conhecidas.has(item.identificador)) continue;
+      conquistas.push({
+        id: chaveDaConquista(item.identificador), atalhos: [item.identificador],
+        titulo: item.titulo ?? item.identificador, descricao: item.descricao, oculta: item.oculta,
+        expansao: item.identificador.startsWith('EP1_') ? 'Hearts of Stone'
+          : item.identificador.startsWith('EP2_') ? 'Blood and Wine' : undefined,
+        icone: urlDoIconeDaConquista(item.icone, jogo.id_aplicativo_steam),
+        alcancada: desbloqueios ? conquistaDesbloqueadaNaSteam(desbloqueios, item.identificador) : undefined,
+      });
+    }
+  }
+  const rotuloDaEdicao = edicao === 'ps4' || edicao === 'ps5'
+    ? `PlayStation · ${edicoesPlayStation[edicao]}` : nomesDasPlataformasDoGuia[edicao];
+  return <FichaDeConquistas key={`${edicao}:${alvo ?? ''}`} jogo={jogo} tituloRef={titulo} contexto={plataformasDaFicha}
+    abas={abas} conquistas={conquistas} alvo={alvo} edicao={rotuloDaEdicao} trofeus={plataforma === 'playstation'}
+    integracao={mostraSteam && <SituacaoDaPlatinaSteam />}>
+    <AcaoDaPlatina plataforma={edicao} />
+    {salvo?.etapa_atual && <LinkDeRetomada rotulo="Retomar roteiro" href={roteiro} />}
+  </FichaDeConquistas>;
+}
+
 export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquistaSelecionada,
   definicoes, temPacote, pacoteInstalado }: Propriedades) {
   const origem = origemDaFicha(caminhoDeVolta);
@@ -119,7 +181,9 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const caminhoDoPacote = `${caminhoDoPiloto}?conteudo=instalado${origem ? `&origem=${origem}` : ''}`;
   const mostraMapa = destino?.secao === 'mapa';
   const destinoPublicado = mostraMapa ? undefined : destino;
-  const secao = conquistaSelecionada !== null ? 'conquistas' : pacoteInstalado || destinoPublicado ? 'guia' : 'geral';
+  const alvoDaConquista = conquistaSelecionada || (destino?.secao === 'conquistas' ? destino.conquista : undefined);
+  const secao = conquistaSelecionada !== null || destino?.secao === 'conquistas' ? 'conquistas'
+    : pacoteInstalado || destinoPublicado ? 'guia' : 'geral';
   const mostraGuiaPublicado = (secao === 'guia' || mostraMapa) && !pacoteInstalado;
   const rastreamento = useRastreamentoSteam();
   const platina = usePlatinasSteam().get(292030);
@@ -169,6 +233,9 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   if (secao === 'geral' && !mostraMapa) return <VisaoGeralDoPiloto jogo={jogo} tituloRef={titulo} abas={abas}
     origem={origem} plataforma={escolha.plataforma} edicao={chaveDoGuia} salvo={salvo} ativa={platinaDaEdicaoAtiva} />;
 
+  if (secao === 'conquistas' && !mostraMapa) return <ConquistasDoPiloto jogo={jogo} titulo={titulo} abas={abas}
+    plataforma={escolha.plataforma} edicao={chaveDoGuia} salvo={salvo} alvo={alvoDaConquista} definicoes={definicoes} roteiro={roteiro} />;
+
   return (
     <>
       <div className={`ficha-piloto${mostraGuiaPublicado ? ' ficha-piloto-com-guia' : ''}${mostraMapa ? ' ficha-piloto-com-mapa' : ''}`}>
@@ -201,10 +268,6 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
               {temPacote && <p><a className="botao botao-secundario abrir-roteiro-da-preparacao" href={caminhoDoPacote}>Ver pacote instalado</a></p>}
             </>
           ))}
-          {secao === 'conquistas' && !mostraMapa && (
-            <ConquistasSteam key={conquistaSelecionada || ''} jogo={jogo} definicoes={definicoes}
-              conquistaSelecionada={conquistaSelecionada} resumida={false} origem={origem} />
-          )}
         </div>
         {!mostraGuiaPublicado && <aside className="lateral-ficha" aria-label="Resumo do jogo">
           {secao !== 'geral' && <section className="painel painel-ficha" aria-labelledby="progresso-ficha">

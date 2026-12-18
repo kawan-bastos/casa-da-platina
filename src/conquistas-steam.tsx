@@ -1,20 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
-import { normalizarTextoDeBusca } from './busca';
 import type { OrigemDaFicha } from './destinos-do-inicio';
 import { caminhoDoPiloto } from './guia-publicado';
 import { Icone } from './inicio';
 import type { DadosDoJogoOnline } from './jogos-do-catalogo';
-import { useRastreamentoSteam } from './rastreamento-steam';
 import { lerDefinicoesConquistasSteam, lerErroSteam, type DefinicaoConquistaSteam } from './steam';
-import { conquistaDesbloqueadaNaSteam } from './vinculos-com-a-steam';
 import './conquistas-steam.css';
 import { urlDoIconeDaConquista } from './url-do-icone-da-conquista';
 
 export type DefinicoesCarregadas = { jogo: DadosDoJogoOnline; dados: DefinicaoConquistaSteam[] };
 
-const idTituloConquistasSteam = 'titulo-conquistas-steam';
-const conquistaDeGwent = 'CARD_COLLECTOR';
-const ordemDosDestaques = new Map([['PASSED_THE_TRIAL', 0], [conquistaDeGwent, 1]]);
 const filtros = [
   { valor: 'todas', rotulo: 'Todas' },
   { valor: 'alcancadas', rotulo: 'Alcançadas' },
@@ -61,19 +55,6 @@ export function useDefinicoesSteam() {
 
   return { estado, consultar };
 }
-
-type Propriedades = {
-  jogo: DadosDoJogoOnline & { id_aplicativo_steam: number };
-  definicoes?: ReturnType<typeof useDefinicoesSteam>;
-  dadosIncluidos?: readonly DefinicaoConquistaSteam[];
-  tituloDaSecao?: string;
-  caminhoParaConquistas?: (conquista?: DefinicaoConquistaSteam) => string;
-  aoAbrirLista?: () => void;
-  progressoDeConsole?: ReadonlySet<string>;
-  conquistaSelecionada: string | null;
-  resumida: boolean;
-  origem?: OrigemDaFicha;
-};
 
 export function BuscaDeConquistasDaFicha({ rotulo, valor, aoBuscar, placeholder = 'Buscar conquistas…' }: {
   rotulo: string; valor: string; aoBuscar: (valor: string) => void; placeholder?: string;
@@ -131,8 +112,9 @@ export function CartaoDeConquistaDoPasso({ href, titulo, descricao, icone, concl
   </a>;
 }
 
-export function CartaoDeConquistaDaFicha({ id, titulo, descricao, icone, recolhivel, children }: {
+export function CartaoDeConquistaDaFicha({ id, titulo, descricao, icone, alcancada, recolhivel, children }: {
   id: string; titulo: string; descricao?: string | null; icone: ReactNode;
+  alcancada?: boolean;
   recolhivel?: { situacao?: string; metadados?: ReactNode }; children?: ReactNode;
 }) {
   if (recolhivel) {
@@ -155,125 +137,13 @@ export function CartaoDeConquistaDaFicha({ id, titulo, descricao, icone, recolhi
     <li id={id} tabIndex={-1}>
       {icone}
       <div>
-        <h3>{titulo}</h3>
+        <h4>{titulo}</h4>
         {descricao && <p>{descricao}</p>}
         {children}
       </div>
+      {alcancada !== undefined && <small className={`estado-do-cartao-de-conquista${alcancada ? ' alcancada' : ''}`}>
+        {alcancada ? <><span aria-hidden="true">✓</span> Alcançada</> : 'Pendente'}
+      </small>}
     </li>
-  );
-}
-
-export function ConquistasSteam({ jogo, definicoes, dadosIncluidos, conquistaSelecionada, resumida, origem,
-  tituloDaSecao = 'Conquistas', caminhoParaConquistas, aoAbrirLista, progressoDeConsole }: Propriedades) {
-  const rastreamento = useRastreamentoSteam(jogo.id_aplicativo_steam);
-  const { estado, consultar } = definicoes ?? {};
-  const caminho = caminhoParaConquistas ?? ((conquista?: DefinicaoConquistaSteam) => caminhoDasConquistasSteam({ conquista, origem }));
-  const titulo = useRef<HTMLHeadingElement>(null);
-  const [semSpoilers, definirSemSpoilers] = useState(true);
-  const [filtro, definirFiltro] = useState<FiltroDeConquistas>('todas');
-  const [busca, definirBusca] = useState('');
-  const dados = dadosIncluidos ?? (rastreamento.estado?.definicoes.length ? rastreamento.estado.definicoes : estado?.tipo === 'pronto' ? estado.dados : undefined);
-  const desbloqueios = progressoDeConsole ? undefined : rastreamento.estado?.desbloqueios;
-  const podeFiltrar = Boolean(desbloqueios || progressoDeConsole?.size);
-  const filtroAplicado = podeFiltrar ? filtro : 'todas';
-  const estaDesbloqueada = (identificador: string) => progressoDeConsole?.has(identificador) ?? conquistaDesbloqueadaNaSteam(desbloqueios, identificador);
-  const temOcultas = dados?.some(({ oculta }) => oculta);
-  const termo = normalizarTextoDeBusca(busca);
-  const correspondentes = dados?.filter(({ identificador }) => resumida || filtroAplicado === 'todas'
-    || estaDesbloqueada(identificador) === (filtroAplicado === 'alcancadas'));
-  const visiveis = correspondentes?.filter(({ oculta, titulo, descricao, identificador }) => {
-    if (oculta && (resumida || semSpoilers)) return false;
-    return !termo || normalizarTextoDeBusca(`${titulo ?? identificador} ${descricao ?? ''}`).includes(termo);
-  });
-  const ordenadas = !termo && visiveis ? [...visiveis].sort(
-    (primeira, segunda) => (ordemDosDestaques.get(primeira.identificador) ?? 2) - (ordemDosDestaques.get(segunda.identificador) ?? 2),
-  ) : visiveis;
-  const protegidas = !resumida && semSpoilers && !termo ? correspondentes?.filter(({ oculta }) => oculta).length ?? 0 : 0;
-
-  useEffect(() => {
-    if (!dadosIncluidos && !estado) void consultar?.(jogo);
-  }, [consultar, dadosIncluidos, estado, jogo]);
-
-  useEffect(() => {
-    if (conquistaSelecionada !== null) titulo.current?.focus();
-    if (conquistaSelecionada) definirSemSpoilers(false);
-  }, [conquistaSelecionada]);
-
-  useEffect(() => {
-    if (!dados || !conquistaSelecionada || !/^steam-(?:[0-9a-f]{2}){1,128}$/.test(conquistaSelecionada)) return;
-    const quadro = requestAnimationFrame(() => document.getElementById(conquistaSelecionada)?.focus());
-    return () => cancelAnimationFrame(quadro);
-  }, [conquistaSelecionada, dados, semSpoilers]);
-
-  return (
-    <section className={resumida ? 'definicoes-conquistas-steam previa-conquistas-steam' : 'definicoes-conquistas-steam conquistas-steam-completas'}
-      aria-labelledby={idTituloConquistasSteam}>
-      <header className="cabecalho-conquistas-steam">
-        <h2 id={idTituloConquistasSteam} ref={titulo} tabIndex={-1}><Icone nome="trofeu" /> {tituloDaSecao}</h2>
-        {Boolean(dados?.length) && <BuscaDeConquistasDaFicha rotulo={`Buscar em ${tituloDaSecao}`} valor={busca} aoBuscar={definirBusca} />}
-      </header>
-      {!progressoDeConsole && rastreamento.ativo && rastreamento.progresso && (
-        <p role="status">{rastreamento.progresso.marcados} de {rastreamento.progresso.total} desbloqueadas</p>
-      )}
-      {!dados && estado?.tipo === 'erro' ? (
-        <>
-          <p role="alert">{estado.mensagem}</p>
-          <button className="botao botao-secundario" type="button" onClick={() => void consultar?.(jogo)}>Tentar novamente</button>
-        </>
-      ) : !dados ? <p role="status">Carregando conquistas da Steam…</p>
-        : dados.length === 0 ? <p role="status">A Steam não retornou conquistas para este jogo.</p>
-        : (
-          resumida ? (
-            <>
-              {ordenadas?.length ? (
-                <ul className="lista-previa-steam">
-                  {ordenadas.slice(0, 2).map((conquista) => (
-                    <li key={conquista.identificador}>
-                      <a className="ficha-atalho" href={caminho(conquista)} onClick={aoAbrirLista}>
-                        <IconeDaConquista key={conquista.icone} arquivo={conquista.icone} idAplicativo={jogo.id_aplicativo_steam} />
-                        <strong>{conquista.titulo ?? conquista.identificador}</strong>
-                        <Icone nome="avancar" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.' : 'As conquistas deste jogo estão ocultas.'}</p>}
-              {Boolean(visiveis && visiveis.length > 2) && (
-                <a className="ligacao-inicio ver-todas-conquistas" href={caminho()} onClick={aoAbrirLista}>
-                  {termo ? 'Ver todos os resultados' : 'Ver todas as conquistas'} <Icone nome="avancar" />
-                </a>
-              )}
-            </>
-          ) : <>
-            <ControlesDeConquistasDaFicha filtro={filtroAplicado} aoFiltrar={definirFiltro} podeFiltrar={podeFiltrar}
-              spoilers={temOcultas ? { ocultar: semSpoilers, aoAlternar: definirSemSpoilers } : undefined} />
-            {Boolean(ordenadas?.length || protegidas) ? (
-              <ListaDeConquistasDaFicha>
-                {ordenadas?.map(({ identificador, titulo, descricao, icone }) => {
-                  const chave = chaveDaConquista(identificador);
-                  const nome = titulo ?? identificador;
-                  return (
-                    <CartaoDeConquistaDaFicha key={chave} id={chave} titulo={nome} descricao={descricao}
-                      icone={<IconeDaConquista key={icone} arquivo={icone} idAplicativo={jogo.id_aplicativo_steam} />}>
-                      {estaDesbloqueada(identificador) && (
-                        <small>{progressoDeConsole ? 'Concluída' : 'Desbloqueada na Steam'}</small>
-                      )}
-                    </CartaoDeConquistaDaFicha>
-                  );
-                })}
-                {protegidas > 0 && (
-                  <li className="conquistas-protegidas">
-                    <span className="icone-ficha-atalho"><Icone nome="cadeado" /></span>
-                    <h3>{protegidas === 1 ? '1 conquista oculta' : `${protegidas} conquistas ocultas`}</h3>
-                    <span>Detalhes ocultos</span>
-                  </li>
-                )}
-              </ListaDeConquistasDaFicha>
-            ) : <p role="status">{termo ? 'Nenhuma conquista encontrada.'
-              : filtroAplicado === 'alcancadas' ? 'Nenhuma conquista alcançada.'
-                : 'Nenhuma conquista pendente.'}</p>}
-          </>
-        )}
-    </section>
   );
 }

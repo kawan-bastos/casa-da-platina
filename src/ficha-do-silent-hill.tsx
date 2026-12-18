@@ -1,11 +1,10 @@
 import { useMemo, useState, type Ref } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
-import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
-import { ConsultaExterna } from './consulta-externa';
-import { DestaqueDoJogo } from './destaque-do-jogo';
+import { chaveDaConquista } from './conquistas-steam';
 import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
+import { FichaDeConquistas, type ConquistaNaFicha } from './ficha-de-conquistas';
 import {
   arteDoSilentHill, atualizacoesDoSilentHill, capaDoSilentHill, capturasDoSilentHill,
   chaveDaPlataformaDoSilentHill, dadosIncluidosDoSilentHill, edicoesDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill, idDaPlatinaDoSilentHill,
@@ -13,14 +12,14 @@ import {
   plataformaDoSilentHillSalva, podeOcultarConquistaDoSilentHill, slugDoSilentHill,
   type DadosDoSilentHill, type PlataformaDoSilentHill,
 } from './guia-do-silent-hill';
-import { Icone } from './inicio';
 import { GuiaDoSilentHill } from './interface-do-guia-silent-hill';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam } from './rastreamento-steam';
 import { usarDadosDoSilentHill } from './silent-hill-online';
 import type { Guia } from './pacotes';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
-import { InformacoesDoJogo, medirConquistasDoJogoBase, NotasDaFicha, VisaoGeralDaFicha } from './visao-geral-da-ficha';
+import { urlDoIconeDaConquista } from './url-do-icone-da-conquista';
+import { medirConquistasDoJogoBase, NotasDaFicha, VisaoGeralDaFicha } from './visao-geral-da-ficha';
 import './ficha-do-piloto.css';
 import './guia-do-piloto.css';
 
@@ -56,13 +55,16 @@ function usarConquistasDoSilentHill({ objetivos, icones: iconesPublicos }: Dados
   }, [estado, iconesPublicos, objetivos]);
 }
 
-function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoSilentHill, sincronizacao: ReturnType<typeof usarConquistasDoSilentHill>) {
-  return guia.conquistas.map(({ identificador, titulo, texto }) => {
+function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoSilentHill, sincronizacao: ReturnType<typeof usarConquistasDoSilentHill>,
+  marcadas?: ReadonlySet<string>): ConquistaNaFicha[] {
+  return guia.conquistas.map(({ identificador, titulo, texto, dlc }) => {
     const local = sincronizacao.porObjetivo.get(identificador);
     return {
-      identificador: plataforma === 'steam' && local ? local.identificador : identificador,
-      titulo, descricao: texto, icone: sincronizacao.icones.get(identificador) ?? null,
-      oculta: local?.oculta ?? podeOcultarConquistaDoSilentHill(identificador),
+      id: chaveDaConquista(plataforma === 'steam' && local ? local.identificador : identificador),
+      atalhos: [identificador, chaveDaConquista(identificador), ...(local ? [chaveDaConquista(local.identificador)] : [])],
+      titulo, descricao: (plataforma === 'steam' && local ? local.descricao : null) || texto, expansao: dlc,
+      icone: urlDoIconeDaConquista(sincronizacao.icones.get(identificador) ?? null, idSteamDoSilentHill),
+      oculta: local?.oculta ?? podeOcultarConquistaDoSilentHill(identificador), alcancada: marcadas?.has(identificador),
     };
   });
 }
@@ -125,16 +127,11 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
   const etapa = dados.roteiro.etapas.find(({ id }) => id === progresso?.etapa_atual);
   const retomada = etapa || platinaAtiva
     ? caminhoDaFicha(jogoDoSilentHill, { secao: 'roteiro', etapa: etapa?.id, edicao: plataforma }, origem) : undefined;
-  const dadosDaPlataforma = useMemo(() => dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [guias, plataforma, sincronizacao]);
-  const caminhoDasConquistas = (conquista?: DefinicaoConquistaSteam) => caminhoDaFicha(jogoDoSilentHill,
-    { secao: 'conquistas', conquista: conquista && chaveDaConquista(conquista.identificador) }, origem);
   const alvo = destino?.secao === 'conquistas' ? destino.conquista : undefined;
-  const tituloDasConquistas = plataforma === 'playstation' ? 'Trof\u00e9us PlayStation'
-    : 'Conquistas';
+  const marcadas = mostrarSteam ? (sincronizacao.leuDesbloqueios ? sincronizacao.desbloqueios : undefined)
+    : progresso && new Set(progresso.conquistas_concluidas);
 
   if (secao === 'geral') {
-    const marcadas = mostrarSteam ? (sincronizacao.leuDesbloqueios ? sincronizacao.desbloqueios : undefined)
-      : progresso && new Set(progresso.conquistas_concluidas);
     return <VisaoGeralDaFicha jogo={dadosDaFicha} tituloRef={titulo} contexto={plataformas} imagens={imagens} abas={abas}
       descricao={[`${jogoDoSilentHill.descricao} Você explora a cidade com uma câmera por cima do ombro, resolve enigmas e administra munição e itens de cura.`]}
       capturas={galeria} informacoes={informacoesDoSilentHill} fontes={fontesDaFicha}
@@ -155,36 +152,24 @@ export function FichaDoSilentHill({ titulo, caminhoDeVolta, destino, mostrarGuia
       }} />;
   }
 
-  return <div className={`ficha-piloto${secao === 'guia' ? ' ficha-piloto-com-guia' : ''}`}>
-    {secao === 'guia' ? <TopoDaFichaDoGuia titulo={jogoDoSilentHill.titulo} tituloRef={titulo}
+  if (secao === 'conquistas') return <FichaDeConquistas key={`${plataforma}:${alvo ?? ''}`}
+    jogo={dadosDaFicha} tituloRef={titulo} contexto={plataformas} imagens={imagens} abas={abas}
+    conquistas={dadosDasConquistas(guias[plataforma], plataforma, sincronizacao, marcadas)} alvo={alvo}
+    edicao={edicoesDoSilentHill[plataforma]} trofeus={plataforma === 'playstation'}
+    integracao={mostrarSteam && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />}>
+    {acoesSteam}
+    {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
+  </FichaDeConquistas>;
+
+  return <div className="ficha-piloto ficha-piloto-com-guia">
+    <TopoDaFichaDoGuia titulo={jogoDoSilentHill.titulo} tituloRef={titulo}
       plataformas={plataformas} arte={arteDoSilentHill} capa={capaDoSilentHill}>{acoesSteam}</TopoDaFichaDoGuia>
-      : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
-        {acoesSteam}
-        {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
-      </DestaqueDoJogo>}
-    <AbasDaFicha abas={abas} selecionada={secao} />
+    <AbasDaFicha abas={abas} selecionada="guia" />
     <div className="conteudo-ficha">
-      {mostrarSteam && secao !== 'guia' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />}
-      {secao === 'conquistas' && <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
-        tituloDaSecao={tituloDasConquistas} resumida={false}
-        conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
-          : chaveDaConquista(sincronizacao.porObjetivo.get(alvo)?.identificador ?? alvo) : null}
-        progressoDeConsole={plataforma === 'steam' ? undefined : new Set(progresso?.conquistas_concluidas)}
-        caminhoParaConquistas={caminhoDasConquistas} />}
-      {secao === 'guia' && <GuiaDoSilentHill destino={destino} origem={origem} plataforma={plataforma} controle={controle}
+      <GuiaDoSilentHill destino={destino} origem={origem} plataforma={plataforma} controle={controle}
         roteiro={dados.roteiro} guia={guias[plataforma]}
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}
-        icones={sincronizacao.icones} />}
+        icones={sincronizacao.icones} />
     </div>
-    {secao === 'conquistas' && <aside className="lateral-ficha"><section className="painel painel-ficha">
-      <h2><Icone nome="informacao" /> Informações do jogo</h2>
-      <InformacoesDoJogo informacoes={informacoesDoSilentHill} />
-      <details className="fontes-ficha">
-        <summary>Fontes oficiais</summary>
-        <ConsultaExterna endereco={fontesDoSilentHill.steam}>Steam</ConsultaExterna>
-        <ConsultaExterna endereco={fontesDoSilentHill.xbox}>Xbox</ConsultaExterna>
-        <ConsultaExterna endereco={fontesDoSilentHill.playstation}>PlayStation</ConsultaExterna>
-      </details>
-    </section></aside>}
   </div>;
 }
