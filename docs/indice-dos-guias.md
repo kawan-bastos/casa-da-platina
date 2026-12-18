@@ -59,6 +59,12 @@ The Witcher 3, Cuphead, Silent Hill 2 Remake e A Short Hike passaram a ter sete 
 
 Os endereços das novas capturas foram conferidos no CDN da Steam. A revisão visual do alinhamento das sete miniaturas e da ampliação no aplicativo fica pendente. O pacote `1.0.3` está preparado localmente para a próxima publicação.
 
+## Aba Conquistas das fichas
+
+The Witcher 3, Cuphead, Silent Hill 2 Remake e A Short Hike usam o mesmo cabeçalho compacto, painel de progresso, busca e cartões com ícones oficiais. A edição segue a escolha feita no guia, incluindo PS4 e PS5 em The Witcher 3. A lista abre no jogo base e permite alternar entre expansões quando disponíveis. A aba também aparece nos pacotes locais e no catálogo sem guia, com o conteúdo que cada fonte oferece. [Padrão de interface](interface-dos-guias.md#conquistas-na-ficha)
+
+Fica pendente conferir no aplicativo os cartões em janela estreita, a seleção de listas, os ícones de DLC e platina, os atalhos para conquistas ocultas e as contagens após trocar de plataforma ou de conta Steam. A revisão foi feita por leitura do código, sem compilação, testes, abertura do aplicativo ou publicação.
+
 ## A Short Hike
 
 **Notificação de atualização confirmada.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do guia apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)
