@@ -65,6 +65,14 @@ The Witcher 3, Cuphead, Silent Hill 2 Remake e a ficha genérica usam o mesmo pa
 
 `EstruturaDoGuia` recebe os dados de progresso uma vez e monta tanto o painel superior quanto o rodapé **Meu progresso**. O rodapé mostra a plataforma selecionada e a contagem da lista completa. Quando a contagem está indisponível, mostre um travessão no lugar do número de desbloqueios. As instruções de configuração e leitura Steam ficam na ficha e na Integração Steam. [Estrutura compartilhada](../src/estrutura-do-guia.tsx)
 
+### Antes de começar
+
+Use [`PreparacaoDoGuia`](../src/estrutura-do-guia.tsx) nas fichas específicas e na ficha genérica. Abra com o aviso de spoilers e a faixa da meta. A faixa usa as conquistas disponíveis na edição selecionada para indicar o escopo de 100% na Steam e no Xbox, ou a platina do jogo base no PlayStation quando houver esse troféu.
+
+Mostre **Decisões antes de jogar** e **Ordem recomendada** lado a lado quando o painel de leitura tiver espaço. Em janela estreita, empilhe os cartões nessa ordem. Deixe visíveis a dificuldade, as decisões sobre salvamento e os perdíveis que afetam o início da campanha. Use etapas numeradas para a sequência de campanhas e expansões. **Detalhes do percurso** começa recolhido quando houver orientações complementares.
+
+**Como acompanhar no app** começa recolhido e contextualiza a leitura Steam, a etapa salva e o Checklist da edição. Use **Começar roteiro** como ação principal. Mostre **Retomar etapa salva** ao lado quando houver um capítulo registrado. [Estilos dos guias](../src/guia-do-piloto.css)
+
 ### Painel do Início
 
 - Use como referência o [segundo print do painel](https://chatgpt.com/library?file_id=libfile_8ceacb999ee88191a709bc41788820f0&account_id=personal). O destaque mostra um jogo por vez, com setas circulares no canto superior direito e alternância automática quando os efeitos estão habilitados. As setas continuam disponíveis com movimento reduzido.
@@ -91,8 +99,6 @@ O acesso rápido a atividades durante o jogo e a organização da consulta por b
 ### Roteiro
 
 Use `NavegacaoDosCapitulos`, `CapituloDoRoteiro` e `ContinuarRoteiro` para montar a seção. O aviso geral vem antes do seletor, quando houver. A seleção abre o capítulo imediatamente e mantém o foco no seletor. Mostre o título e a localização sobre a própria superfície de leitura. Logo abaixo, agrupe **Salvar como etapa atual** e **Retomar etapa salva** na mesma linha quando houver espaço. O capítulo salvo exibe **Etapa salva** nessa área. A ação de salvar grava a etapa na edição em uso. Preserve as opções paralelas e os vínculos de retomada já publicados.
-
-Em **Antes de começar**, use `AcoesDaPreparacaoDoGuia` para mostrar **Abrir roteiro** e **Retomar etapa salva** com o mesmo espaçamento e estilo de botão. A primeira ação abre o início do percurso. A retomada abre a etapa registrada na edição escolhida.
 
 Quando o capítulo tiver orientação de uso do mapa, mostre-a antes do esquema do percurso e dos passos. Use um título curto, texto principal de 17 px e uma linha lateral para identificar a orientação junto ao capítulo.
 

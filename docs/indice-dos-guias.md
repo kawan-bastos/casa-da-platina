@@ -69,6 +69,12 @@ Fica pendente conferir no aplicativo os cartões em janela estreita, a seleção
 
 A barra superior passa a mostrar o 100% da lista na Steam e no Xbox, com jogo base e DLCs. No PlayStation, mostra os troféus necessários para ganhar a platina. Em Cuphead, a meta da Steam e do Xbox passa de 28 para 42 conquistas. No PlayStation, são 28 troféus para a platina e 43 na lista completa. A regra é compartilhada pelos guias e pela ficha genérica. A conferência visual fica pendente. [Padrão do painel](interface-dos-guias.md#progresso-no-guia)
 
+## Antes de começar nos guias
+
+The Witcher 3, Cuphead, Silent Hill 2 Remake e A Short Hike usam o mesmo componente, com aviso de spoilers, meta da edição, decisões iniciais e ordem recomendada. O conteúdo varia conforme a campanha, e o acompanhamento no aplicativo começa recolhido. A ficha genérica aceita os pacotes anteriores e a versão local `1.0.4` de A Short Hike inclui o plano no pacote editorial. [Padrão de interface](interface-dos-guias.md#antes-de-começar) · [Formato do pacote](publicar-guias-no-github-pages.md#adicionar-um-jogo-pela-ficha-genérica)
+
+Fica pendente conferir no aplicativo o empilhamento em janela estreita, a troca de edição, a abertura dos detalhes por teclado e os destinos de **Começar roteiro** e **Retomar etapa salva**. A revisão foi feita por leitura de código, sem compilação, testes, abertura do aplicativo ou publicação.
+
 ## A Short Hike
 
 **Notificação de atualização confirmada.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do guia apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)
