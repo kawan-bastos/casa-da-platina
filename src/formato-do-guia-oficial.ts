@@ -4,6 +4,9 @@ import { ehTexto, ehVideoDoGuia, preservaIds, temTextos } from './validacao-do-g
 
 export type PlataformaDaFicha = 'steam' | 'xbox' | 'playstation';
 type Referencia = { titulo: string; endereco: string };
+export const gruposDeFontesDaFicha = ['conquistas', 'roteiro', 'jogo'] as const;
+export type FonteDaFicha = Referencia & { grupo?: typeof gruposDeFontesDaFicha[number]; provedor?: string };
+export type ValidacaoDoGuia = { fontes?: string; jogo?: string };
 type Foto = { imagem: string; descricao: string };
 type Video = { video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string };
 export type EdicaoDaFicha = { id: string; plataforma: PlataformaDaFicha; rotulo: string; platina?: string };
@@ -13,6 +16,7 @@ export type ConquistaDaFicha = {
   id: string; titulo: string; descricao: string; capitulo: string; expansao?: string;
   edicoes?: string[]; listas?: string[]; oculta?: boolean; icone?: string;
 };
+type BlocoDaPreparacaoOficial = { titulo: string; paragrafos: string[]; grupo?: 'acompanhamento' };
 type ListaDaFicha = { id: string; titulo: string; colecionaveis?: boolean; edicoes?: string[]; itens: { id: string; texto: string }[] };
 export type DadosDaFichaOficial = {
   descricao: string;
@@ -22,9 +26,11 @@ export type DadosDaFichaOficial = {
   informacoes?: { titulo: string; texto: string }[];
   sobrePlatina?: string[];
   atualizacoes?: (Referencia & { data: string; resumo?: string })[];
-  fontes?: Referencia[];
+  fontes?: FonteDaFicha[];
+  validacao?: ValidacaoDoGuia;
+  creditosDeMidia?: string[];
   edicoes: EdicaoDaFicha[];
-  preparacao: { aviso: string; blocos: { titulo: string; paragrafos: string[] }[] };
+  preparacao: { aviso: string; blocos: BlocoDaPreparacaoOficial[]; plano?: BlocoDaPreparacaoOficial[] };
   expansoes: { id: string; titulo: string }[];
   capitulos: CapituloDaFicha[];
   conquistas: ConquistaDaFicha[];
@@ -37,6 +43,7 @@ const listaDe = (valor: unknown, validar: (item: Objeto) => boolean): valor is O
 const opcional = (valor: unknown, validar: (item: unknown) => boolean) => valor === undefined || validar(valor);
 const imagem = (valor: Objeto) => ehMidiaDeGuiaOficial(valor.imagem) && ehTexto(valor.descricao);
 const tituloEId = (valor: Objeto) => ehIdentificador(valor.id) && ehTexto(valor.titulo);
+const orientacaoDaPreparacao = ({ titulo, paragrafos }: Objeto) => ehTexto(titulo) && temTextos(paragrafos);
 
 function referencia(valor: Objeto) {
   if (!ehTexto(valor.titulo) || !ehTexto(valor.endereco)) return false;
@@ -68,12 +75,20 @@ export function lerFichaOficial(valor: Objeto, anterior?: DadosDaFichaOficial): 
   if (!ehObjeto(ficha) || !ehTexto(ficha.descricao) || ![ficha.arte, ficha.capa].every((url) => opcional(url, ehMidiaDeGuiaOficial))
     || !opcional(ficha.capturas, (itens) => listaDe(itens, imagem))
     || !opcional(ficha.informacoes, (itens) => listaDe(itens, ({ titulo, texto }) => ehTexto(titulo) && ehTexto(texto)))
-    || !opcional(ficha.sobrePlatina, temTextos) || !opcional(ficha.fontes, (itens) => listaDe(itens, referencia))
+    || !opcional(ficha.sobrePlatina, temTextos)
+    || !opcional(ficha.fontes, (itens) => listaDe(itens, (fonte) => referencia(fonte)
+      && opcional(fonte.grupo, (grupo) => gruposDeFontesDaFicha.some((opcao) => grupo === opcao))
+      && opcional(fonte.provedor, ehTexto)))
+    || !opcional(ficha.validacao, (validacao) => ehObjeto(validacao)
+      && opcional(validacao.fontes, ehTexto) && opcional(validacao.jogo, ehTexto))
+    || !opcional(ficha.creditosDeMidia, temTextos)
     || !opcional(ficha.atualizacoes, (itens) => listaDe(itens, (nota) => referencia(nota) && typeof nota.data === 'string'
       && /^\d{4}-\d{2}-\d{2}$/.test(nota.data) && Number.isFinite(Date.parse(nota.data)) && opcional(nota.resumo, ehTexto)))) return;
   const { preparacao, capitulos, conquistas, expansoes, listas, edicoes } = ficha;
   if (!ehObjeto(preparacao) || !ehTexto(preparacao.aviso)
-    || !listaDe(preparacao.blocos, ({ titulo, paragrafos }) => ehTexto(titulo) && temTextos(paragrafos))
+    || !listaDe(preparacao.blocos, (bloco) => orientacaoDaPreparacao(bloco)
+      && opcional(bloco.grupo, (grupo) => grupo === 'acompanhamento'))
+    || !opcional(preparacao.plano, (plano) => listaDe(plano, orientacaoDaPreparacao) && plano.length > 0)
     || !listaDe(edicoes, edicaoValida) || !edicoes.length || !listaDe(expansoes, tituloEId)) return;
   const idsDeEdicao = new Set(edicoes.map(({ id }) => id));
   const idsDeExpansao = new Set(expansoes.map(({ id }) => id));

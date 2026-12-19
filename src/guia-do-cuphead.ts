@@ -23,10 +23,14 @@ const imagensSteam = 'https://shared.fastly.steamstatic.com/store_item_assets/st
 export const arteDoCuphead = `${imagensSteam}library_hero.jpg?t=1709068852`;
 export const capaDoCuphead = `${imagensSteam}library_600x900.jpg?t=1709068852`;
 export const capturasDoCuphead = [
-  'ss_e3096a5555cb77d88db165c83d5ef3a24af1354a',
-  'ss_615455299355eaf552c638c7ea5b24a8b46e02dd',
-  'ss_483fb089be0093beeef03525276803a9ca4f66a1',
-].map((id, i) => ({ url: `${imagensSteam}${id}.jpg?t=1709068852`, descricao: `Captura oficial de Cuphead ${i + 1}: cenário e combate em animação desenhada à mão.` }));
+  { arquivo: 'ss_615455299355eaf552c638c7ea5b24a8b46e02dd', descricao: 'Cuphead e Mugman enfrentam o palhaço Beppi entre os vagões de uma montanha-russa.' },
+  { arquivo: 'ss_483fb089be0093beeef03525276803a9ca4f66a1', descricao: 'Cuphead e Mugman correm pelo cenário de brinquedos, entre carrinhos de corrida.' },
+  { arquivo: 'ss_48477e4a865827aa0be6a44f00944d8d2a3e5eb9', descricao: 'Cuphead e Mugman pilotam aviões entre os sarcófagos de Djimmi.' },
+  { arquivo: 'ss_380296effbf1073bbedfd480e50cf246eb542b66', descricao: 'Cuphead e Mugman atravessam um tronco enquanto um pica-pau ataca de cima.' },
+  { arquivo: 'ss_aefad3850c3bc04000cbe0d620bea6807e0a0331', descricao: 'Cuphead rebate uma ficha rosa diante de uma roleta no cassino.' },
+  { arquivo: 'ss_1bfaa0d236aa99cdc31234aa7aad314898e3d10e', descricao: 'Cuphead e Mugman enfrentam Sally Stageplay em um palco de teatro.' },
+  { arquivo: 'ss_ae3db08c403209d868e52ae513540e1ba0489302', descricao: 'Cuphead e Mugman voam de avião e enfrentam Cala Maria acima das ondas.' },
+].map(({ arquivo, descricao }) => ({ url: `${imagensSteam}${arquivo}.1920x1080.jpg?t=1709068852`, descricao }));
 export const edicoesDoCuphead = {
   steam: 'Steam · Windows e macOS', xbox: 'Xbox · One / Series X|S (retrocompatível)',
   playstation: 'PlayStation · PS4 / PS5 (retrocompatível)',

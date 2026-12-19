@@ -44,7 +44,7 @@ function Obter-VersaoDaRelease {
 }
 
 function Invocar-Empacotamento([string]$Notas, [string]$Resultado) {
-    $pastaDaAssinatura = Join-Path $env:LOCALAPPDATA 'Casa-da-Platina-Distribuicao/assinatura'
+    $pastaDaAssinatura = Join-Path $env:LOCALAPPDATA 'Casa-da-Platina-Distribuicao/assinatura-v2'
     $chavePrivada = Join-Path $pastaDaAssinatura 'casa-da-platina.key'
     $arquivoDaSenha = Join-Path $pastaDaAssinatura 'senha-local.clixml'
     foreach ($arquivo in @($chavePrivada, "$chavePrivada.pub", $arquivoDaSenha)) {

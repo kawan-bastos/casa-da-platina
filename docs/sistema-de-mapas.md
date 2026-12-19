@@ -35,21 +35,25 @@ Pomar Branco deve mostrar o terreno real: estradas, rios, vegetação e assentam
 
 A implementação inclui Pomar Branco, com 58 pontos, Velen e Novigrad, com **700 posições**, incluindo Oxenfurt e Hearts of Stone no mesmo terreno, **Skellige, com 721 posições**, **Kaer Morhen, com 64 posições**, e **Toussaint, com 433 posições de Blood and Wine**. Foram preservados os 599 pontos anteriores do continente (469 iniciais + 130 de contratos, missões e Gwent) e as 101 posições da expansão. Não criar uma divisão geográfica inventada nem outra região só para Hearts of Stone. O aplicativo inclui uma cópia das cinco regiões. O progresso fica no dispositivo e o pacote atualiza posições, descrições, categorias e referências dos pontos. O terreno e os ícones continuam nas fontes atuais. Não afirmar que todos os baús, NPCs ou missões da edição atual estão cobertos. O build da candidata v0.12.0 pertence à etapa anterior à leitura do Pages. [Verificações](verificacoes-de-versao.md#candidata-v0120-beta-para-windows)
 
-## Composição visual que deve ser preservada
+## Layout do Mapa interativo na ficha
 
 | Área | Comportamento esperado |
 | --- | --- |
-| Cabeçalho do jogo | Capa à esquerda do título e das plataformas, arte panorâmica ao fundo e ação compartilhada de iniciar/desistir da platina. A capa aparece nas abas Mapa interativo e Guia de Platina. |
-| Primeira barra do mapa | Texto **Mapa interativo**, divisor vertical, seletor com **Pomar Branco**, **Velen e Novigrad**, **Skellige**, **Kaer Morhen** e **Toussaint**, contadores por conteúdo na região, busca e botão de tela cheia. Sem símbolo/emoji junto ao título e sem o rótulo visível Região; o nome acessível do seletor continua existindo. |
-| Alinhamento | Título, divisor e seletor centralizados verticalmente na mesma barra. Não compensar com deslocamentos arbitrários ou margens negativas. |
-| Segunda barra | Categorias compactas com ícones, Todos, Ocultar concluídos e Mostrar Hearts of Stone nas regiões que contêm a expansão. Sem seleção Steam/Xbox/PlayStation, sem controle de spoilers e sem barra de rolagem visível. |
+| Cabeçalho do jogo | As fichas com mapa reutilizam a capa, o título, a arte panorâmica, a ação da platina e a navegação da ficha do jogo. |
+| Cabeçalho do mapa | Título **Mapa interativo** com os contadores de pontos da região. No Witcher, cada grupo da região tem seu contador. |
+| Barra do mapa | **Região**, **Buscar local** e **Tela cheia** ficam alinhados dentro do painel. A barra quebra em linhas quando o espaço é menor. |
+| Filtros | **Filtros do mapa** começa recolhido. Reúne as categorias, **Todos**, **Ocultar concluídos** e as opções específicas da região. **Mostrar Hearts of Stone** aparece nas regiões que contêm a expansão. Os mapas genéricos com pontos sujeitos a spoilers mantêm o controle de spoilers nesse painel. |
 | Navegação pelas categorias | Arrastar com o botão esquerdo, deslizar no toque ou navegar pelo teclado. Arrastar não pode ligar/desligar categorias involuntariamente. |
 | Terreno | Ocupar a largura e a altura disponíveis abaixo das barras, inclusive por trás do cartão de detalhes. Evitar um pequeno quadrado central cercado por grandes margens vazias. |
-| Detalhes | Cartão sobre o mapa à direita, com ícone do tipo de local, título, região, texto direto, links verificados e marcação individual. Fechamento acessível. |
-| Resultados | Lista contextual da busca e estado vazio claro. Não restaurar a lista geral recolhível Locais nesta região. |
-| Controles | **Centralizar**, tela cheia e zoom. A decisão final permite manter mais/menos no canto inferior direito, como na referência. |
+| Detalhes | Cartão sobre o mapa à direita. Abaixo de 38 rem de largura útil, o cartão fica abaixo do terreno. Selecionar um ponto pelos marcadores ou pela busca leva o foco ao título do cartão. O cartão preserva ícone, região, links e marcação individual. Ao fechar, o foco volta à busca. |
+| Resultados | A lista contextual da busca aparece acima do terreno, mesmo em janela estreita. Quando os filtros zerarem os resultados, mostre a mensagem de estado vazio. |
+| Controles | **Centralizar** no canto inferior esquerdo, zoom no canto inferior direito e tela cheia na barra. O enquadramento do ponto usa a largura do cartão quando ele está sobre o mapa. |
 | Créditos | Canto inferior direito, em branco sobre fundo preto translúcido. Preservar CD PROJEKT RED e Witcher 3 Map. |
-| Informações legais | Manter em Progresso, fontes e licença, recolhido. O aviso de projeto de fã foi retirado do rodapé permanente, não apagado dos créditos/documentos. |
+| Informações legais | **Fontes e licença do mapa** começa recolhido e preserva as atribuições existentes. |
+
+O mapa de The Witcher 3 e os mapas publicados na ficha genérica entram pelo mesmo modo integrado de [MapasDoJogo](../src/mapas-do-jogo.tsx). Os mapas instalados exibidos como conteúdo recolhível da página de um jogo continuam usando o modo de pacote desse componente. A revisão foi conferida por leitura de código. A apresentação em janela ampla e estreita, a abertura de um ponto por link e a saída de tela cheia ficam pendentes de conferência no aplicativo.
+
+No aplicativo instalado, o botão de tela cheia usa o modo de tela cheia da janela do Tauri. Ao sair, o mapa restaura o modo de janela anterior. No navegador, o botão usa a API de tela cheia. Se o host recusar a expansão, o painel ocupa a área da janela. O terreno ocupa a altura disponível depois que os controles, os filtros e os resultados são distribuídos. A barra com **Sair da tela cheia** fica fixa no topo durante a rolagem. Filtros, resultados e detalhes em janelas estreitas têm rolagem própria quando necessário. As dimensões da moldura passam pelo contêiner de proteção até a área do Leaflet, e o observador espera dimensões positivas antes de ajustar o enquadramento.
 
 Os contadores separam os grupos da região selecionada: **Jogo base: N de 599** e **Hearts of Stone: M de 101** em Velen e Novigrad; somente **Jogo base: N de 58** em Pomar Branco. São contadores de pontos concluídos manualmente, sem indicar a platina. Busca, categorias, Ocultar concluídos e Mostrar Hearts of Stone não mudam seus denominadores ou conclusões. As duas opções são botões nativos com `aria-pressed`, destaque ciano ativo e foco visível; não checkboxes na aba integrada. O botão da expansão começa ativo, aparece somente onde há HoS e filtra terreno, busca e detalhe. Ocultar concluídos começa inativo e fica desabilitado até carregar o progresso. Os contadores continuam visíveis ao ocultar a expansão. O estado dura a sessão, sem nova chave de persistência. Novos links do guia para HoS voltam a exibi-la; o terreno ampliado permanece ao ocultar os pontos.
 

@@ -32,7 +32,7 @@ O terreno e os ícones são consultados remotamente. As fontes e licenças dos d
 
 - The Witcher 3 e Cuphead seguem em validação de gameplay pelo autor, estimada em aproximadamente 50% em 15 de dezembro de 2026.
 - A revisão recente da interface compartilhada aguarda conferência no aplicativo; a campanha completa de Silent Hill 2 também está pendente. Consulte o [índice dos guias](indice-dos-guias.md) para o estado por jogo.
-- O catálogo IGDB e os recursos online da Steam dependem de configuração de produção. Mapas e imagens remotas precisam de conexão.
+- Os recursos online da Steam dependem de configuração de produção. Mapas e imagens remotas precisam de conexão.
 - O build do instalador não executou testes nem substitui a conferência visual e em gameplay pendente.
 
 O histórico técnico e os resultados anteriores estão em [Verificações de versão](verificacoes-de-versao.md#candidata-v0120-beta-para-windows).

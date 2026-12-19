@@ -1,0 +1,131 @@
+.ficha-de-conquistas {
+  --fundo-da-lista-de-conquistas: #111c25;
+  container-type: inline-size;
+  min-width: 0;
+}
+.destaque-da-ficha-de-conquistas {
+  min-height: clamp(9rem, 16cqi, 13rem);
+  align-items: center;
+  padding: clamp(1rem, 3cqi, 2rem);
+  border-radius: 0.75rem;
+}
+.destaque-da-ficha-de-conquistas .capa-destaque-de-jogo { display: none; }
+.destaque-da-ficha-de-conquistas .texto-destaque-de-jogo { max-inline-size: min(100%, 45rem); }
+.destaque-da-ficha-de-conquistas h1 { font-size: clamp(1.5rem, 4.1cqi, 2.65rem); overflow-wrap: anywhere; }
+.ficha-de-conquistas .abas-ficha {
+  gap: 0 clamp(0.75rem, 3cqi, 1.75rem);
+  padding: 0;
+  margin-block-end: 1rem;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+}
+.ficha-de-conquistas .abas-ficha a { flex: 0 1 auto; min-height: 2.65rem; padding-inline: 0.125rem; }
+.ficha-de-conquistas .abas-ficha a[aria-current] { background: transparent; }
+
+.cabecalho-da-ficha-de-conquistas, .progresso-da-ficha-de-conquistas > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+.cabecalho-da-ficha-de-conquistas { margin-bottom: 0.65rem; }
+.cabecalho-da-ficha-de-conquistas h2 { margin: 0; font-size: clamp(1.4rem, 3cqi, 1.85rem); }
+.cabecalho-da-ficha-de-conquistas span { font-size: 0.88rem; color: var(--texto-inicio); }
+.progresso-da-ficha-de-conquistas, .estado-da-ficha-de-conquistas {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.55rem;
+  background: var(--fundo-da-lista-de-conquistas);
+}
+.progresso-da-ficha-de-conquistas {
+  margin-bottom: 0.75rem;
+  color: var(--texto-inicio);
+  font-size: 0.875rem;
+}
+.progresso-da-ficha-de-conquistas p { margin: 0; }
+.progresso-da-ficha-de-conquistas strong { color: #edf4f9; font-variant-numeric: tabular-nums; }
+.progresso-da-ficha-de-conquistas span strong { font-size: 1.125rem; }
+.progresso-da-ficha-de-conquistas div > strong { color: var(--ciano-inicio); }
+.progresso-da-ficha-de-conquistas progress {
+  display: block;
+  width: 100%;
+  height: 0.4rem;
+  margin-top: 0.45rem;
+  appearance: none;
+  border: 0;
+  border-radius: 1rem;
+  background: #243d4d;
+}
+.progresso-da-ficha-de-conquistas progress::-webkit-progress-bar { border-radius: 1rem; background: #243d4d; }
+.progresso-da-ficha-de-conquistas progress::-webkit-progress-value { border-radius: 1rem; background: var(--ciano-inicio); }
+.progresso-da-ficha-de-conquistas progress::-moz-progress-bar { border-radius: 1rem; background: var(--ciano-inicio); }
+
+.busca-e-lista-da-ficha-de-conquistas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.busca-e-lista-da-ficha-de-conquistas .busca-conquistas-steam { max-width: none; }
+.seletor-da-ficha-de-conquistas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: 0.65rem;
+  border: 1px solid #3a5265;
+  border-radius: 0.55rem;
+  background: #101d28;
+  color: var(--texto-inicio);
+  font-size: 0.875rem;
+}
+.seletor-da-ficha-de-conquistas select {
+  min-width: 0;
+  min-height: 2.5rem;
+  border: 0;
+  background: #101d28;
+  color: #edf4f9;
+  font: inherit;
+}
+.conquistas-da-ficha .controles-conquistas-steam { margin-bottom: 0.75rem; }
+.conquistas-da-ficha .controles-conquistas-steam label { color: var(--texto-inicio); }
+.conquistas-da-ficha input[type='checkbox'] { accent-color: var(--ciano-inicio); }
+.conquistas-da-ficha .situacao-da-platina-steam { margin-block: 0 0.75rem; }
+
+.grupos-da-ficha-de-conquistas { display: grid; gap: 1.125rem; }
+.grupos-da-ficha-de-conquistas h3 { margin: 0 0 0.45rem; font-size: 0.875rem; color: var(--texto-inicio); }
+.ficha-de-conquistas .lista-conquistas-steam > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.2rem 0.7rem;
+  min-height: 4.125rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.55rem;
+  background: var(--fundo-da-lista-de-conquistas);
+}
+.ficha-de-conquistas .lista-conquistas-steam h4 { margin: 0; font-size: 1rem; }
+.ficha-de-conquistas .lista-conquistas-steam p { margin-top: 0.15rem; white-space: pre-line; }
+.ficha-de-conquistas .lista-conquistas-steam .icone-ficha-atalho { width: 2.8rem; height: 2.8rem; }
+.estado-do-cartao-de-conquista {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  justify-self: end;
+  color: var(--texto-inicio);
+  white-space: nowrap;
+}
+.estado-do-cartao-de-conquista.alcancada { color: #a5e7c9; font-weight: 650; }
+.estado-da-ficha-de-conquistas { margin: 0; color: var(--texto-inicio); }
+
+@container (max-width: 36rem) {
+  .ficha-de-conquistas .lista-conquistas-steam > li { grid-template-columns: auto minmax(0, 1fr); }
+  .ficha-de-conquistas .lista-conquistas-steam > li:has(.estado-do-cartao-de-conquista) > .icone-ficha-atalho { grid-row: span 2; }
+  .estado-do-cartao-de-conquista { grid-column: 2; justify-self: start; }
+  .seletor-da-ficha-de-conquistas { flex: 1 1 12rem; }
+  .seletor-da-ficha-de-conquistas select { flex: 1; }
+}

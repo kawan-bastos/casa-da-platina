@@ -52,6 +52,10 @@ export const capturasDoSilentHill = [
   { arquivo: 'ss_002b780c7a34d50f186456adcc87dc6012741f97', descricao: 'James caminha por uma rua de Silent Hill coberta de neblina.' },
   { arquivo: 'ss_b20363454a190d737e5ff8e6410d66f0034bd807', descricao: 'Mirante com o carro de James no estacionamento, a mureta e o prédio dos banheiros.' },
   { arquivo: 'ss_1fdda21610fa23d0ce20b5c44fab8aebd509c5cb', descricao: 'James empunha uma tábua diante de um inimigo na rua.' },
+  { arquivo: 'ss_7ba4f2993853179e3049a7f56d7b690b892f33bf', descricao: 'Um carro verde está estacionado em uma rua molhada, cercada de neblina.' },
+  { arquivo: 'ss_b400fbaacc414f558551594c046ec2a941260ad7', descricao: 'James avista uma criatura no corredor, perto da porta do quarto M4.' },
+  { arquivo: 'ss_313dec3dcd7aa9063de8ed68a9cc61901365deef', descricao: 'James encontra uma marca vermelha sobre a mesa de um escritório abandonado.' },
+  { arquivo: 'ss_1a5e45381c91088531798b409888a147bc3b30c1', descricao: 'James aponta a arma para uma enfermeira em um corredor escuro.' },
 ].map(({ arquivo, descricao }) => ({ url: `${origemDasCapturas}${arquivo}.1920x1080.jpg?t=1744248682`, descricao }));
 
 export const atualizacoesDoSilentHill = [

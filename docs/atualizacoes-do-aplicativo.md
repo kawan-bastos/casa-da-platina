@@ -41,6 +41,26 @@ pnpm.cmd tauri signer generate -w 'CAMINHO_PROTEGIDO\casa-da-platina.key'
 
 Cada versão gera um novo `.sig` para seu instalador. Use a mesma chave privada de produção nas próximas releases, pois os aplicativos já instalados conferem a assinatura com a chave pública embutida. O Tauri vincula a assinatura ao instalador e à versão, e o empacotamento copia o conteúdo do `.sig` para o campo `signature` do `latest.json` daquela release. [Assinatura do Tauri](https://v2.tauri.app/plugin/updater/#signing-updates) · [Manifesto estático](https://v2.tauri.app/plugin/updater/#static-json-file)
 
+### Guardar a assinatura para outro Windows
+
+Guarde uma cópia criptografada de `casa-da-platina.key` e `casa-da-platina.key.pub` fora do projeto e salve a senha original no seu gerenciador de senhas. O arquivo `senha-local.clixml` facilita a compilação no perfil atual do Windows. Para uma reinstalação do Windows, você precisa dos arquivos de chave e da senha que guardou separadamente.
+
+Para copiar a senha atual sem exibi-la no terminal, use este comando no perfil do Windows que criou o arquivo. Desative o histórico e a sincronização da área de transferência antes de copiar e cole a senha direto no gerenciador de senhas.
+
+```powershell
+$arquivoDaSenha = Join-Path $env:LOCALAPPDATA 'Casa-da-Platina-Distribuicao\assinatura-v2\senha-local.clixml'
+$credencial = Import-Clixml -LiteralPath $arquivoDaSenha -ErrorAction Stop
+try {
+    Set-Clipboard -Value $credencial.GetNetworkCredential().Password
+} finally {
+    $credencial.Password.Dispose()
+}
+```
+
+Depois de salvar a senha, limpe a área de transferência com `Set-Clipboard -Value ''`. Em outro Windows, restaure os dois arquivos de chave na pasta `assinatura-v2` e recrie `senha-local.clixml` com a senha do gerenciador.
+
+O primeiro instalador assinado com o par novo precisa ser instalado manualmente por quem usa uma versão com a chave antiga. As versões seguintes podem ser atualizadas pelo aplicativo com o novo par. [Assinatura de atualizações do Tauri](https://v2.tauri.app/plugin/updater/#signing-updates)
+
 ## Preparar os arquivos da release
 
 Antes de empacotar, alinhe a versão `X.Y.Z` em `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` e `src-tauri/tauri.conf.json`. A compilação usa a versão já gravada nesses arquivos.
@@ -53,7 +73,7 @@ No Windows, prepare as dependências e execute o comando a seguir no PowerShell 
 .\scripts\compilar-release.ps1
 ```
 
-O script lê `casa-da-platina.key`, `casa-da-platina.key.pub` e `senha-local.clixml` na pasta `%LOCALAPPDATA%\Casa-da-Platina-Distribuicao\assinatura`. O arquivo de senha contém a credencial `PSCredential` protegida pelo Windows, que deve ser aberta pela mesma conta na mesma máquina. Preserve os arquivos já usados para assinar o canal. [Credenciais protegidas no PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-clixml#example-3-encrypt-an-exported-credential-object-on-windows)
+O script lê `casa-da-platina.key`, `casa-da-platina.key.pub` e `senha-local.clixml` na pasta `%LOCALAPPDATA%\Casa-da-Platina-Distribuicao\assinatura-v2`. O arquivo de senha contém a credencial `PSCredential` protegida pelo Windows, que deve ser aberta pela mesma conta na mesma máquina. Preserve os arquivos já usados para assinar o canal. [Credenciais protegidas no PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-clixml#example-3-encrypt-an-exported-credential-object-on-windows)
 
 O comando confere as quatro versões e as notas, chama `pnpm.cmd preparar-release-windows` e mostra a pasta dos artefatos após validar o instalador, o `.sig` e o `latest.json`. As credenciais são enviadas apenas ao processo de compilação, e a saída bruta desse processo é descartada. O processo mantém os arquivos de versão e prepara a distribuição localmente.
 
@@ -65,7 +85,7 @@ Para usar um arquivo específico, passe o caminho com `-ArquivoDeNotas`.
 
 No GitHub Actions, quando o workflow estiver na `main` e a assinatura estiver configurada, acione manualmente **Preparar release Windows** nessa branch. O workflow tem acesso de leitura ao repositório. A saída fica em **Artifacts → release-windows-x64** na página da execução. A publicação em GitHub Releases é uma etapa manual.
 
-Para incluir os serviços online no mesmo build, defina as origens HTTPS em `CASA_DA_PLATINA_CATALOGO_URL` e `CASA_DA_PLATINA_STEAM_URL_PROXY` na sessão do PowerShell ou nas variáveis do repositório no Actions. [Empacotar a beta](desenvolvimento.md#empacotar-a-beta-para-publicação)
+Para incluir os recursos Steam online no build, defina a origem HTTPS do proxy em `CASA_DA_PLATINA_STEAM_URL_PROXY` na sessão do PowerShell ou nas variáveis do repositório no Actions. [Empacotar a beta](desenvolvimento.md#empacotar-a-beta-para-publicação)
 
 O [script de empacotamento](../scripts/preparar-release-windows.mjs) aplica a chave pública e o endereço do canal em uma configuração complementar do Tauri, ativa `createUpdaterArtifacts` e empacota para `x86_64-pc-windows-msvc` com `--locked`. A configuração de desenvolvimento continua com o canal indisponível. Cada execução usa uma pasta nova em `.tmp/release-windows/v<versão>-<sufixo>/`. Antes de montar o manifesto, o script verifica a assinatura do instalador e a versão assinada com a chave pública.
 

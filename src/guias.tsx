@@ -11,11 +11,11 @@ import { percentualDoProgresso, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDaFichaOficial } from './destinos-do-inicio';
 import { estimativasDoGuiaPublicado, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { arteDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill, guiaPublicadoDoSilentHill,
-  idSteamDoSilentHill, plataformasDoSilentHill, resumoDoSilentHill } from './guia-do-silent-hill';
+  plataformasDoSilentHill, resumoDoSilentHill } from './guia-do-silent-hill';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone } from './inicio';
 import { acompanharConexao, lerConexao } from './integracao-steam';
-import { temConquistasSteam, useImagemDoJogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
+import { useImagemDoJogo } from './jogos-do-catalogo';
 import type { Guia, Pacote } from './pacotes';
 import { useRetomadasDosGuias, type Retomada } from './usar-retomadas-dos-guias';
 import './guias.css';
@@ -67,9 +67,8 @@ function naFaixa(estimativa: Estimativa, faixa: Faixa | undefined) {
   return estimativa.minimo <= faixa.maximo && limite >= faixa.minimo;
 }
 
-function ArteDoGuia({ arte, imagem }: { arte?: string | null; imagem?: string }) {
-  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: arte, panoramica: true,
-    incluida: imagem });
+function ArteDoGuia({ imagem }: { imagem?: string }) {
+  const { url, indicarFalha } = useImagemDoJogo(imagem);
   return (
     <div className="arte-do-guia" aria-hidden="true">
       {url ? <img src={url} alt="" decoding="async" onError={indicarFalha} /> : <Icone nome="trofeu" />}
@@ -81,7 +80,7 @@ type CartaoVisivel = Pick<Cartao, 'plataformas' | 'estimativas' | 'semPerdiveis'
   id: string; titulo: string; href: string; imagem?: string; fonte?: Cartao['fonte'];
 };
 
-function CartaoDoGuia({ cartao, arte, situacao }: { cartao: CartaoVisivel; arte?: string | null; situacao?: Situacao }) {
+function CartaoDoGuia({ cartao, situacao }: { cartao: CartaoVisivel; situacao?: Situacao }) {
   const { id: identificador, titulo, imagem, plataformas, estimativas: { dificuldade, tempo }, fonte, descricao } = cartao;
   const [erroAoAbrirFonte, definirErroAoAbrirFonte] = useState(false);
 
@@ -96,7 +95,7 @@ function CartaoDoGuia({ cartao, arte, situacao }: { cartao: CartaoVisivel; arte?
   return (
     <li>
       <article className="cartao-guia" aria-labelledby={`guia-${identificador}`}>
-        <ArteDoGuia arte={arte} imagem={imagem} />
+        <ArteDoGuia imagem={imagem} />
         <div className="corpo-do-cartao-guia">
           <header className="identificacao-do-guia">
             <h3 id={`guia-${identificador}`}>{titulo}</h3>
@@ -151,16 +150,13 @@ type Propriedades = {
   opcoes: OpcoesDosGuias;
   aoMudar: (opcoes: OpcoesDosGuias) => void;
   titulo: RefObject<HTMLHeadingElement | null>;
-  selecao: ReturnType<typeof usePaginaDoCatalogo>;
 };
 
-export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo, selecao }: Propriedades) {
+export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo }: Propriedades) {
   const catalogoOnline = usarCatalogoDeGuiasOnline();
   const fichasOficiais = catalogoOnline.filter(({ id, ficha }) => ficha?.formato === 1 && !cartoes.some(({ resumo }) => resumo?.id === id));
   const plataformas = [...new Set([...plataformasParaBusca, ...fichasOficiais.flatMap((entrada) => entrada.plataformas)])]
     .map((nome) => [normalizarTextoDeBusca(nome), nome] as const).sort(([, a], [, b]) => classificador.compare(a, b));
-  const arte = selecao.jogos.find(temConquistasSteam)?.id_arte;
-  const arteSilentHill = selecao.jogos.find((jogo) => jogo.id_aplicativo_steam === idSteamDoSilentHill)?.id_arte;
   const { estado: progresso, recarregar: recarregarProgresso, porJogo, retomadas } = useRetomadasDosGuias(catalogo, catalogoOnline);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const campoDaBusca = useRef<HTMLInputElement>(null);
@@ -248,7 +244,7 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo, selecao }: P
             {visiveis.map(({ cartao, situacao }) => <CartaoDoGuia key={cartao.pacote.jogo.identificador}
               cartao={{ ...cartao, id: cartao.pacote.jogo.identificador, titulo: cartao.titulo ?? cartao.pacote.jogo.titulo,
                 href: caminhoDaFicha(cartao.pacote.jogo, undefined, 'guias') }}
-              situacao={situacao} arte={cartao.pacote === guiaPublicado ? arte : cartao.pacote === guiaPublicadoDoSilentHill ? arteSilentHill : undefined} />)}
+              situacao={situacao} />)}
             {oficiaisVisiveis.map((entrada) => <CartaoDoGuia key={`oficial-${entrada.id}`} situacao={porJogo.get(entrada.id)?.situacao} cartao={{
               ...entrada, href: caminhoDaFichaOficial(entrada.id), imagem: entrada.ficha?.arte,
               descricao: entrada.ficha?.resumo ?? '',
@@ -256,12 +252,6 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo, selecao }: P
           </ul>
         )}
 
-        {conectado && selecao.erro != null && (
-          <p className="aviso-artes-dos-guias" role="status">
-            Artes do catálogo indisponíveis.{' '}
-            <button className="ligacao-inicio" type="button" onClick={() => void selecao.tentarNovamente()}>Recarregar artes</button>
-          </p>
-        )}
         <details className="opcoes-da-lista-de-guias">
           <summary>Opções da lista</summary>
           <div className="controles-da-lista-de-guias">

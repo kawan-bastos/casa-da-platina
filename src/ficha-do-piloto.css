@@ -7,11 +7,6 @@
   gap: 1rem 1.125rem;
 }
 
-.ficha-piloto-com-historico {
-  grid-template-areas: "destaque destaque" "abas lateral" "conteudo lateral" "historico lateral";
-  grid-template-rows: auto auto auto 1fr;
-}
-
 .ficha-piloto.ficha-piloto-com-guia {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "destaque" "abas" "conteudo";
@@ -46,22 +41,6 @@
 .abas-ficha a:hover { background: #182b38; }
 .conteudo-ficha { grid-area: conteudo; min-width: 0; }
 .conteudo-ficha .conteudo-local-jogo-online { margin-top: 0; }
-
-.ficha-atalho {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.55rem 1rem;
-  border: 1px solid var(--borda);
-  border-radius: 0.75rem;
-  background: #0e1a24;
-  color: #f0f6fc;
-  text-decoration: none;
-}
-
-.ficha-atalho:hover { background: #152734; border-color: #426377; }
-.ficha-atalho > svg:last-child { color: var(--ciano-inicio); }
 
 .icone-ficha-atalho {
   display: grid;
@@ -127,16 +106,11 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "destaque" "abas" "conteudo" "lateral";
   }
-  .ficha-piloto-com-historico {
-    grid-template-areas: "destaque" "abas" "conteudo" "lateral" "historico";
-    grid-template-rows: auto;
-  }
   .lateral-ficha { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: 0; }
 }
 
 @media (max-width: 35rem) {
   .abas-ficha a { flex: 1 1 auto; justify-content: center; }
-  .ficha-atalho { gap: 0.65rem; padding-inline: 0.75rem; }
 }
 .situacao-da-platina-steam {
   display: grid;

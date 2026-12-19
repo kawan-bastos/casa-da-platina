@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { ehMidiaDeGuiaOficial } from '../src/midias-dos-guias-oficiais.ts';
 
 const conteudo = new URL('../conteudo/', import.meta.url);
 const destino = new URL('../.tmp/pages-guias/', import.meta.url);
@@ -11,6 +12,30 @@ async function gravar(destino, dados) {
 }
 
 const catalogo = await ler('catalogo-dos-guias.json');
+const guiasComFichaPropria = new Set(['cuphead', 'silent-hill-2-remake', 'the-witcher-3']);
+
+function validarGaleria(id, { capturas, justificativaDasCapturas }) {
+  if (!Array.isArray(capturas) || capturas.length < 4) {
+    throw new Error(`A ficha de ${id} precisa de pelo menos quatro capturas em ficha.capturas.`);
+  }
+  const enderecos = new Set();
+  for (const captura of capturas) {
+    if (!ehMidiaDeGuiaOficial(captura?.imagem) || typeof captura.descricao !== 'string' || !captura.descricao.trim()) {
+      throw new Error(`Cada captura de ${id} deve ter um endereço de imagem aceito pelo app e uma descrição.`);
+    }
+    const { origin, pathname } = new URL(captura.imagem);
+    const arquivo = origin === 'https://shared.fastly.steamstatic.com'
+      ? pathname.replace(/\.\d+x\d+(?=\.jpe?g$)/i, '')
+      : pathname;
+    enderecos.add(origin + arquivo);
+  }
+  if (enderecos.size !== capturas.length) {
+    throw new Error(`A galeria de ${id} contém capturas repetidas.`);
+  }
+  if (capturas.length < 7 && (typeof justificativaDasCapturas !== 'string' || !justificativaDasCapturas.trim())) {
+    throw new Error(`Cadastre sete capturas para ${id} ou explique a limitação em ficha.justificativaDasCapturas.`);
+  }
+}
 
 function receitasDoGuia({ lista: { identificador, titulo, dlc = null }, pontos }) {
   return {
@@ -108,10 +133,13 @@ for (const { id, versao, ficha, mapa } of catalogo.guias) {
     throw new Error(`Entrada de publicação inválida para ${id} na versão ${versao}.`);
   }
   const dados = await lerGuia(id);
-  const esquema = ficha === undefined ? 1 : 2;
-  if (esquema === 2 && (ficha?.formato !== 1 || typeof ficha.resumo !== 'string' || !ficha.resumo.trim()
-    || !dados.ficha || typeof dados.ficha !== 'object' || Array.isArray(dados.ficha))) {
-    throw new Error(`A entrada de ${id} deve declarar o formato, o resumo e um pacote com a ficha do jogo.`);
+  const esquema = ficha === undefined && guiasComFichaPropria.has(id) ? 1 : 2;
+  if (esquema === 2) {
+    if (ficha?.formato !== 1 || typeof ficha.resumo !== 'string' || !ficha.resumo.trim()
+      || !dados.ficha || typeof dados.ficha !== 'object' || Array.isArray(dados.ficha)) {
+      throw new Error(`A entrada de ${id} deve declarar o formato, o resumo e um pacote com a ficha do jogo.`);
+    }
+    validarGaleria(id, dados.ficha);
   }
   const pasta = new URL(`guias/${id}/`, destino);
   await mkdir(pasta, { recursive: true });

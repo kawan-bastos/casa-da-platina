@@ -35,7 +35,7 @@ O primeiro comando instala a versão do pnpm indicada em `package.json`. O segun
 pnpm.cmd tauri dev
 ```
 
-O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. O guia incluído na compilação e os pacotes instalados ficam disponíveis localmente. Use um perfil Windows de teste para conferir o rastreamento local de The Witcher 3. A configuração do serviço do catálogo online segue o roteiro da v0.7.0. Para encerrar a execução, use **Sair do aplicativo** ou pressione `Ctrl+C` no terminal. [Rastreamento local](verificacoes-de-versao.md#testar-com-uma-sessão-steam) · [Catálogo online](ux-v0.7.0.md#validação-com-dados-reais)
+O Vite inicia em `http://127.0.0.1:1420` e o Tauri abre a janela nativa **Casa da Platina**. O guia incluído na compilação e os pacotes instalados ficam disponíveis localmente. Use um perfil Windows de teste para conferir o rastreamento local de The Witcher 3. Para encerrar a execução, use **Sair do aplicativo** ou pressione `Ctrl+C` no terminal. [Rastreamento local](verificacoes-de-versao.md#testar-com-uma-sessão-steam)
 
 ## Compilação debug solicitada pelo usuário
 
@@ -127,30 +127,27 @@ Get-Item .\src-tauri\target\release\casa-da-platina.exe
 Get-ChildItem -LiteralPath '.\src-tauri\target\release\bundle\nsis' -Filter '*-setup.exe'
 ```
 
-Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O executável inclui a interface do aplicativo. Para carregar os jogos no Início e no Catálogo, a compilação precisa apontar para os serviços online configurados. [Pendências para distribuição](ux-v0.7.0.md#pendências-para-distribuição)
+Para conferir a janela de produção, execute `& .\src-tauri\target\release\casa-da-platina.exe`. O executável inclui a interface do aplicativo. O Início e o Catálogo incluem os jogos distribuídos com o aplicativo. O Catálogo também lista pacotes locais e guias publicados disponíveis. [Pendências para distribuição](ux-v0.7.0.md#pendências-para-distribuição)
 
 ### Empacotar a beta para publicação
 
 A distribuição usa o NSIS por usuário e mantém o identificador `com.casadaplatina.app`. O Tauri usa o ícone do aplicativo, as duas artes em `src-tauri/instalador/` e o modelo baseado no Tauri CLI 2.13.0. Ao atualizar o CLI, confira a compatibilidade do modelo, dos includes fornecidos pelo empacotador e dos argumentos do atualizador. [Modelo original](https://github.com/tauri-apps/tauri/tree/tauri-cli-v2.13.0/crates/tauri-bundler/src/bundle/windows/nsis) · [Instalador Windows do Tauri](https://v2.tauri.app/distribute/windows-installer/)
 
-Configure as origens públicas HTTPS a seguir no processo de compilação. Use apenas a origem, sem usuário, senha ou caminho. Os serviços Node.js rodam no servidor atrás do HTTPS. A compilação inclui os endereços públicos.
+Configure a origem pública HTTPS do proxy Steam no processo de compilação. Use apenas a origem, sem usuário, senha ou caminho. O serviço Node.js roda no servidor atrás do HTTPS. A compilação inclui o endereço público.
 
 | Serviço | Variável no build | Configuração privada do servidor |
 | --- | --- | --- |
-| Catálogo IGDB | `CASA_DA_PLATINA_CATALOGO_URL` | Execute `node .\proxy-igdb\iniciar.mjs` com `CASA_DA_PLATINA_IGDB_CLIENTE`, `CASA_DA_PLATINA_IGDB_SEGREDO` e `CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS=1` para habilitar capas, artes e capturas. O proxy reverso encaminha as rotas `/v1/catalogo`, `/v1/jogo`, `/v1/capa` e `/v1/arte` para a porta local 47831. |
 | Steam Web API | `CASA_DA_PLATINA_STEAM_URL_PROXY` | Execute `node .\proxy-steam\iniciar.mjs` com `CASA_DA_PLATINA_STEAM_CHAVE` no servidor. O proxy reverso encaminha as rotas `/v1/` do serviço Steam para a porta local 8787. |
 
 **Iniciar platina** usa o esquema e os desbloqueios que o cliente Steam gravou no computador para o AppID 292030. A tela de **Integração Steam** usa o serviço online para vincular um perfil, importar a biblioteca e sincronizar conquistas do perfil. As definições da aba **Conquistas** tentam primeiro o esquema local, depois o serviço online e por fim a lista incluída para The Witcher 3. O histórico de versões consulta pelo serviço o feed público da Steam e tem notas incluídas para quando ele estiver indisponível. [Rotas do proxy Steam](../proxy-steam/README.md#contrato-http)
 
 Para gerar o instalador NSIS assinado e o `latest.json` no Windows, execute `.\scripts\compilar-release.ps1` no PowerShell 7. O workflow manual **Preparar release Windows** oferece o empacotamento pelo GitHub Actions. [Configuração, empacotamento e publicação](atualizacoes-do-aplicativo.md#preparar-os-arquivos-da-release)
 
-Antes de distribuir a versão, confira as imagens reais da IGDB, os recursos Steam online com um perfil autorizado e o rastreamento com um cache Steam real, se as origens desses serviços estiverem configuradas. [Resultados da beta](verificacoes-de-versao.md#beta-oficial-para-windows)
-
-As requisições a `/v1/capa` e `/v1/arte` enviam somente `identificador`. O proxy tenta `t_cover_big_2x` para capas e `t_1080p` para artes, com `t_cover_big` e `t_720p` como alternativas. [Remoção da aba Desempenho](verificacoes-de-versao.md#remoção-da-aba-desempenho--17-de-dezembro-de-2026)
+Antes de distribuir a versão, confira os recursos Steam online com um perfil autorizado se o proxy estiver configurado. Confira também o rastreamento com um cache Steam real. [Resultados da beta](verificacoes-de-versao.md#beta-oficial-para-windows)
 
 ## Progresso e recuperação
 
-O progresso é salvo no computador. Você pode marcar conquistas e itens de checklist, salvar a etapa atual, fechar o aplicativo e retomar de onde parou. Se a conexão cair, o app mantém as marcações e os conteúdos já gravados no dispositivo. Para carregar o catálogo online ou consultar dados atualizados da Steam, é preciso estar conectado. [Testar mapas e progresso](#testar-um-mapa-na-janela-do-windows)
+O progresso é salvo no computador. Você pode marcar conquistas e itens de checklist, salvar a etapa atual, fechar o aplicativo e retomar de onde parou. Se a conexão cair, o app mantém as marcações e os conteúdos já gravados no dispositivo. A conexão é necessária para baixar guias publicados e consultar dados atualizados da Steam. [Testar mapas e progresso](#testar-um-mapa-na-janela-do-windows)
 
 ### Onde os dados ficam
 
@@ -216,11 +213,11 @@ pnpm.cmd tauri build --debug --no-bundle --config $configuracaoDeTeste -- --lock
 
 ## Rastreamento local da Steam
 
-A v0.8.0 acompanha as conquistas de **The Witcher 3** após **Iniciar platina**. A tela **Steam** mostra a situação da leitura local. O catálogo online e as informações públicas do jogo seguem seus fluxos de consulta. A integração experimental de biblioteca da v0.4.0 fica registrada no histórico técnico. [Como testar o rastreamento no Windows](verificacoes-de-versao.md#testar-com-uma-sessão-steam) · [Verificação da integração experimental](verificacoes-de-versao.md#verificação-da-v040)
+A v0.8.0 acompanha as conquistas de **The Witcher 3** após **Iniciar platina**. A tela **Steam** mostra a situação da leitura local. A integração experimental de biblioteca da v0.4.0 fica registrada no histórico técnico. [Como testar o rastreamento no Windows](verificacoes-de-versao.md#testar-com-uma-sessão-steam) · [Verificação da integração experimental](verificacoes-de-versao.md#verificação-da-v040)
 
 ## Pacotes de conteúdo para contribuições e testes
 
-Os pacotes em JSON servem para preparar e testar guias e mapas, manter conteúdo complementar e cadastrar um jogo em casos excepcionais, como um lançamento ainda ausente na base externa. O fluxo principal do jogador começa no catálogo online, preenchido automaticamente. Para testar o formato e os recursos do app, use os exemplos fictícios em `exemplos/pacotes`.
+Os pacotes em JSON servem para preparar e testar guias e mapas e cadastrar jogos complementares. O Catálogo reúne jogos incluídos no aplicativo, guias publicados disponíveis e pacotes locais. Para testar o formato e os recursos do app, use os exemplos fictícios em `exemplos/pacotes`.
 
 | Pacote | Plataformas | Conteúdo adicional |
 | --- | --- | --- |

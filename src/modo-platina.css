@@ -32,61 +32,76 @@
 .grupos-progresso strong { color: #e2eaf2; font-variant-numeric: tabular-nums; }
 
 .roteiro-de-platina {
+  container-type: inline-size;
   display: grid;
-  gap: 0.65rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
+  gap: 1.5rem;
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.5rem;
   border-top: 1px solid var(--borda);
+  scroll-margin-block-start: 1rem;
 }
+
+.titulo-do-roteiro-do-pacote,
+.modo-platina .indice-do-checklist > summary {
+  font-size: clamp(1.875rem, 3.4cqi, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.titulo-do-roteiro-do-pacote { font-size: clamp(2rem, 3.8cqi, 2.625rem); }
+.modo-platina .indice-do-checklist > summary { padding: 0.75rem; }
 
 .corpo-roteiro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
   align-items: start;
-  gap: 1.25rem;
-  scroll-margin-top: 1rem;
+  gap: 1.5rem;
 }
 
-.corpo-roteiro h3 { font-size: 1rem; }
-.navegacao-do-roteiro nav { margin-top: 0.9rem; }
-.explicacao-modo-spoilers { margin-top: 0.3rem; font-size: 0.8rem; }
-.etapas-do-guia { display: grid; gap: 0.4rem; margin: 0.6rem 0 0; padding-inline-start: 1.5rem; }
-.etapas-do-guia li::marker { color: var(--texto-secundario); font-size: 0.85rem; }
+.navegacao-do-roteiro nav { margin-block-start: 1rem; }
+.explicacao-modo-spoilers { margin-block-start: 0.25rem; font-size: 0.875rem; }
+.etapas-do-guia {
+  margin: 0.75rem 0 0;
+  padding-inline-start: 1.5rem;
+  border-block-start: 1px solid var(--borda);
+}
+.etapas-do-guia li { border-block-end: 1px solid var(--borda); }
+.etapas-do-guia li::marker { color: var(--texto-secundario); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 
 .etapa-do-guia {
   display: grid;
   justify-items: start;
   width: 100%;
-  min-height: 2.65rem;
+  min-block-size: 2.75rem;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.5rem 0.65rem;
-  border: 1px solid var(--borda);
-  border-radius: 0.4rem;
+  padding: 0.5rem;
+  border: 0;
+  border-inline-start: 2px solid transparent;
   color: #e2eaf2;
-  background: #14212c;
+  background: transparent;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .etapa-do-guia:hover { background: #203342; }
-.etapa-do-guia[aria-pressed="true"] { border-color: #5599b9; background: #1b3344; }
+.etapa-do-guia[aria-pressed="true"] { border-inline-start-color: var(--azul-claro); background: #1b3344; }
 .etapa-do-guia[aria-current="step"] { font-weight: 700; }
 .etapa-atual { color: var(--azul-claro); font-size: 0.85rem; font-weight: 600; }
 .rotulo-dlc { display: inline-block; color: var(--azul-claro); font-size: 0.8rem; font-weight: 500; }
 
 .orientacao-da-etapa {
-  padding: 1rem;
-  border: 1px solid var(--borda);
-  border-radius: 0.55rem;
-  background: #0f1922;
+  display: grid;
+  min-inline-size: 0;
+  gap: 1rem;
 }
 
-.orientacao-da-etapa > p { margin-top: 0.6rem; }
+.modo-platina :is(#titulo-etapas, #titulo-etapa):focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 3px; }
+
+.orientacao-da-etapa > p { max-inline-size: 70ch; }
 .texto-do-guia, .corpo-conquista p { white-space: pre-line; }
-.bloco-da-etapa { margin-top: 1rem; }
-.bloco-da-etapa h4 { margin-bottom: 0.4rem; font-size: 0.9rem; }
+.bloco-da-etapa h5 { margin: 0 0 0.5rem; font-size: 1rem; }
 
 .alertas-da-etapa { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
 .alerta-do-guia {
@@ -116,20 +131,26 @@
 .conquistas-do-guia { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .conquista-do-guia, .indice-do-guia { border: 1px solid var(--borda); border-radius: 0.45rem; }
 .indice-do-guia { margin: 0; }
-.modo-platina summary { padding: 0.6rem 0.7rem; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
-.modo-platina summary:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
-.modo-platina summary:hover { color: var(--azul-claro); }
+.modo-platina :is(.conquista-do-guia, .indice-do-guia) > summary {
+  padding: 0.6rem 0.7rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.modo-platina :is(.conquista-do-guia, .indice-do-guia) > summary:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
+.modo-platina :is(.conquista-do-guia, .indice-do-guia) > summary:hover { color: var(--azul-claro); }
 .conquista-concluida { margin-inline-start: 0.55rem; color: #b5edd3; font-size: 0.8rem; font-weight: 500; }
 .corpo-conquista, .indice-do-guia > :not(summary) { padding: 0 0.7rem 0.7rem; }
 .corpo-conquista > .marcacao-guia { margin: 0.4rem 0; }
 
-.listas-do-guia { display: grid; gap: 0.55rem; }
-.lista-do-guia { min-width: 0; margin: 0; padding: 0.25rem 0.65rem 0.45rem; border: 1px solid var(--borda); border-radius: 0.45rem; }
-.lista-do-guia legend { padding-inline: 0.3rem; color: #d8e4ee; font-size: 0.85rem; }
 .marcacao-guia { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.25rem 0; cursor: pointer; font-size: 0.88rem; }
 .marcacao-guia input { flex: 0 0 auto; margin: 0; accent-color: #65c7f1; }
 .marcacao-guia:has(input[aria-disabled="true"]) { cursor: wait; }
 
-@media (max-width: 44rem) {
-  .corpo-roteiro { grid-template-columns: 1fr; gap: 0.85rem; }
+@container (max-width: 42rem) {
+  .corpo-roteiro { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .etapa-do-guia { transition: background-color 120ms ease-out; }
 }

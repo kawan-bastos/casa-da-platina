@@ -2,7 +2,7 @@
 
 **Escolha sua próxima platina e acompanhe o que falta para completar o jogo.**
 
-A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Explore o catálogo online, compare a dificuldade e o tempo estimado das platinas e acompanhe seu roteiro com conquistas, checklists e mapas quando houver conteúdo disponível.
+A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Explore o catálogo de jogos incluídos, guias publicados e pacotes locais, compare a dificuldade e o tempo estimado das platinas e acompanhe seu roteiro com conquistas, checklists e mapas quando houver conteúdo disponível.
 
 [Versões para Windows](https://github.com/kawan-bastos/casa-da-platina/releases) · [Gerar o instalador](docs/desenvolvimento.md#compilar-para-produção) · [Como contribuir](#como-contribuir) · [Roadmap](docs/roadmap.md)
 
@@ -32,7 +32,7 @@ Os roteiros de The Witcher 3 e Cuphead ainda estão em validação de gameplay, 
 
 A versão publicada mais recente ainda é a **v0.11.0**. O instalador da candidata **v0.12.0** foi gerado localmente em `src-tauri/target/release/bundle/nsis` e esta nova beta ainda não foi publicada no GitHub. Quando for publicada, baixe o instalador Windows x64 nos arquivos da [release](https://github.com/kawan-bastos/casa-da-platina/releases), escolha **Instalar** ou atualize a versão anterior para preservar seu progresso e suas preferências.
 
-O catálogo IGDB, os recursos online da Steam e o canal público de atualização ainda dependem de configuração de produção. Mapas e mídias de terceiros podem exigir conexão. [Notas da v0.12.0](docs/notas-beta-v0.12.0.md) · [Verificações para Windows](docs/verificacoes-de-versao.md#candidata-v0120-beta-para-windows)
+Os recursos online da Steam e o canal público de atualização dependem de configuração de produção. Mapas e mídias de terceiros podem exigir conexão. [Notas da v0.12.0](docs/notas-beta-v0.12.0.md) · [Verificações para Windows](docs/verificacoes-de-versao.md#candidata-v0120-beta-para-windows)
 
 ## Como contribuir
 

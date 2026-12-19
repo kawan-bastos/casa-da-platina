@@ -1,26 +1,24 @@
 import { useMemo, useState, type Ref } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
 import { normalizarTextoDeBusca } from './busca';
-import { valorDaDificuldade, valorDoTempo } from './comparacoes-de-platina';
-import { chaveDaConquista, ConquistasSteam } from './conquistas-steam';
-import { ConsultaExterna } from './consulta-externa';
+import { chaveDaConquista } from './conquistas-steam';
 import { usarDadosDoCuphead } from './cuphead-online';
-import { DestaqueDoJogo } from './destaque-do-jogo';
-import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
+import { caminhoDaFicha, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
+import { FichaDeConquistas, type ConquistaNaFicha } from './ficha-de-conquistas';
 import {
   arteDoCuphead, capaDoCuphead, capturasDoCuphead,
-  chaveDaPlataformaDoCuphead, dadosIncluidosDoCuphead, estimativasDoCuphead, fontesDoCuphead,
+  chaveDaPlataformaDoCuphead, dadosIncluidosDoCuphead, edicoesDoCuphead, estimativasDoCuphead, fontesDoCuphead, idDaPlatinaDoCuphead,
   iconesDoCuphead, iconesDoGuiaDoCuphead, idSteamDoCuphead, idsDeProgressoDoCuphead, jogoDoCuphead, montarGuiasDoCuphead,
   plataformaDoCupheadSalva, slugDoCuphead, type DadosDoCuphead, type PlataformaDoCuphead,
 } from './guia-do-cuphead';
-import { Icone } from './inicio';
 import { GuiaDoCuphead } from './interface-do-guia-cuphead';
 import type { Guia } from './pacotes';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam } from './rastreamento-steam';
 import type { DefinicaoConquistaSteam } from './steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
-import { GaleriaDoJogo } from './visao-geral-do-piloto';
+import { urlDoIconeDaConquista } from './url-do-icone-da-conquista';
+import { medirConquistasDoJogoBase, NotasDaFicha, VisaoGeralDaFicha } from './visao-geral-da-ficha';
 import './ficha-do-piloto.css';
 import './guia-do-piloto.css';
 
@@ -29,7 +27,7 @@ const imagens = { destaque: arteDoCuphead, capa: capaDoCuphead };
 const dadosDaFicha = {
   titulo: jogoDoCuphead.titulo, plataformas: jogoDoCuphead.plataformas,
   id_aplicativo_steam: idSteamDoCuphead,
-  edicao: 'Jogo base + The Delicious Last Course', id_capa: null, id_arte: null, slug: slugDoCuphead,
+  edicao: 'Jogo base + The Delicious Last Course', slug: slugDoCuphead,
 };
 const galeria = capturasDoCuphead.map(({ url, descricao }) => ({ incluida: url, descricao }));
 const chaveDoTitulo = (texto: string) => normalizarTextoDeBusca(texto).replace(/[^a-z0-9]+/g, '');
@@ -51,93 +49,45 @@ function usarConquistasDoCuphead(dados: DadosDoCuphead) {
       if (definicao.icone) icones.set(id, definicao.icone);
       if (estado?.desbloqueios && Object.hasOwn(estado.desbloqueios, definicao.identificador)) desbloqueios.add(id);
     }
-    return { icones, porObjetivo, desbloqueios, ocultas };
+    return { icones, porObjetivo, desbloqueios, ocultas, leuDesbloqueios: Boolean(estado?.desbloqueios) };
   }, [dados, estado]);
 }
 
-function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoCuphead, sincronizacao: ReturnType<typeof usarConquistasDoCuphead>) {
-  return guia.conquistas.map(({ identificador, titulo, texto }) => {
+function dadosDasConquistas(guia: Guia, plataforma: PlataformaDoCuphead, sincronizacao: ReturnType<typeof usarConquistasDoCuphead>,
+  marcadas?: ReadonlySet<string>): ConquistaNaFicha[] {
+  return guia.conquistas.map(({ identificador, titulo, texto, dlc }) => {
     const local = sincronizacao.porObjetivo.get(identificador);
     return {
-      identificador: plataforma === 'steam' && local ? local.identificador : identificador,
-      titulo, descricao: texto, icone: sincronizacao.icones.get(identificador) ?? null,
-      oculta: local?.oculta ?? sincronizacao.ocultas.has(identificador),
+      id: chaveDaConquista(plataforma === 'steam' && local ? local.identificador : identificador),
+      atalhos: [identificador, chaveDaConquista(identificador), ...(local ? [chaveDaConquista(local.identificador)] : [])],
+      titulo, descricao: (plataforma === 'steam' && local ? local.descricao : null) || texto, expansao: dlc,
+      icone: urlDoIconeDaConquista(sincronizacao.icones.get(identificador) ?? null, idSteamDoCuphead),
+      oculta: local?.oculta ?? sincronizacao.ocultas.has(identificador), alcancada: marcadas?.has(identificador),
     };
   });
 }
 
-function InformacoesDoCuphead({ origem, atalho }: { origem?: OrigemDaFicha; atalho: boolean }) {
-  return <aside className="lateral-ficha">
-    <section className="painel painel-ficha">
-      <h2><Icone nome="informacao" /> Informações do jogo</h2>
-      <dl className="informacoes-ficha">
-        <div><dt>Plataformas</dt><dd>Steam (Windows/macOS), Xbox One / Series X|S e PS4 / PS5</dd></div>
-        <div><dt>Gênero</dt><dd>Ação, plataforma e batalhas de chefes</dd></div>
-        <div><dt>Modo</dt><dd>Um jogador ou cooperativo local para dois</dd></div>
-        <div><dt>Desenvolvedora</dt><dd>StudioMDHR</dd></div>
-        <div><dt>Publicadora</dt><dd>StudioMDHR</dd></div>
-        <div><dt>Idiomas</dt><dd>Steam: interface em português do Brasil; a loja não declara dublagem ou legendas em português. Confira os idiomas da edição de console na sua loja.</dd></div>
-        <div><dt>Edições</dt><dd>Jogo base de 2017 e expansão The Delicious Last Course (2022)</dd></div>
-      </dl>
-      <details className="fontes-ficha">
-        <summary>Fontes oficiais</summary>
-        <ConsultaExterna endereco={fontesDoCuphead.steam}>Steam</ConsultaExterna>
-        <ConsultaExterna endereco={fontesDoCuphead.listaXbox}>Xbox</ConsultaExterna>
-        <ConsultaExterna endereco={fontesDoCuphead.listaPlayStation}>PlayStation</ConsultaExterna>
-      </details>
-    </section>
-    {atalho && <section className="painel painel-ficha resumo-guia-visao-jogo">
-      <h2><Icone nome="trofeu" /> Guia de Platina</h2>
-      <div><span className="icone-ficha-atalho"><Icone nome="lista" /></span>
-        <div><small>Checklist do guia</small><p>Moedas, notas, Expert e pacifista</p></div>
-      </div>
-      <a className="ligacao-inicio" href={caminhoDaFicha(jogoDoCuphead, { secao: 'guia', parte: 'checklist' }, origem)}>
-        Abrir checklist <Icone nome="avancar" />
-      </a>
-    </section>}
-  </aside>;
-}
-
-function SobreOCuphead({ totalSteam }: { totalSteam: number }) {
-  return <>
-    <section className="painel galeria-visao-jogo">
-      <h2><Icone nome="imagem" /> Capturas do jogo</h2>
-      <GaleriaDoJogo capturas={galeria} />
-      <ConsultaExterna endereco={fontesDoCuphead.steam}>Galeria oficial · StudioMDHR na Steam</ConsultaExterna>
-    </section>
-    <section className="secao-visao-jogo">
-      <h2><Icone nome="livro" /> Sobre o jogo</h2>
-      <p>{jogoDoCuphead.descricao} Aprenda os padrões de cada chefe, compre armas e amuletos com moedas e domine o parry nos objetos rosas. O DLC traz Ms. Chalice, uma quarta ilha e novos desafios.</p>
-    </section>
-    <section className="secao-visao-jogo">
-      <h2><Icone nome="trofeu" /> Sobre a platina</h2>
-      <dl className="estatisticas-visao-jogo">
-        <div><dt>Objetivo na Steam</dt><dd>100% das conquistas</dd></div>
-        <div><dt>Conquistas na lista da Steam</dt><dd>{totalSteam}</dd></div>
-        <div><dt>Dificuldade estimada</dt><dd>{valorDaDificuldade(estimativasDoCuphead.dificuldade)}</dd></div>
-        <div><dt>Tempo estimado para o jogo base</dt><dd>{valorDoTempo(estimativasDoCuphead.tempo)}</dd></div>
-        <div><dt>Perdíveis definitivos</dt><dd>Não</dd></div>
-      </dl>
-      <p><strong>PlayStation.</strong> Os 28 objetivos base rendem Grand Uproar: 29 troféus contando a platina. Os 14 do DLC entram apenas no 100%, que soma 43. PS5 executa a edição PS4 por retrocompatibilidade.</p>
-      <p><strong>Steam e Xbox.</strong> São 28 conquistas base e 14 do DLC, totalizando 42. The Delicious Last Course precisa estar instalado para o 100% da lista atual.</p>
-      <p><strong>Rota.</strong> Termine no Regular, repita para A- ou melhor nos chefes e P nas seis Run & Gun, vença todos os 19 chefes base no Expert e obtenha um S. O DLC pede A- nos seis chefes e S em um deles.</p>
-      <p>Faixa editorial para iniciantes: 25–50 h no jogo base e mais 8–15 h no DLC, com grande variação conforme habilidade. A referência de pesquisa estima 8,5/10; o cartão arredonda a dificuldade para 9/10.</p>
-      <ConsultaExterna endereco={fontesDoCuphead.dificuldade}>Referência de dificuldade e tempo · PlayStationTrophies</ConsultaExterna>
-    </section>
-  </>;
-}
-function HistoricoDoCuphead() {
-  return <section className="secao-visao-jogo historico-visao-jogo">
-    <h2><Icone nome="lista" /> Histórico de atualizações</h2>
-    <p>Marcos de lançamento da edição coberta. O histórico integral de patches de cada console ainda não foi confirmado.</p>
-    <ul><li><strong>The Delicious Last Course</strong> · <time dateTime="2022-06-30">30 de junho de 2022</time>
-      <p>Expansão com Ms. Chalice, Ilha IV, novas armas e 14 conquistas.</p>
-      <ConsultaExterna endereco={fontesDoCuphead.dlc}>Publicação oficial na Steam</ConsultaExterna></li>
-      <li><strong>Cuphead no PlayStation 4</strong> · <time dateTime="2020-07-28">28 de julho de 2020</time></li>
-      <li><strong>Jogo base no PC e Xbox One</strong> · <time dateTime="2017-09-29">29 de setembro de 2017</time>
-        <p><ConsultaExterna endereco={fontesDoCuphead.steam}>Publicação oficial na Steam</ConsultaExterna></p></li></ul>
-  </section>;
-}
+const informacoesDoCuphead = [
+  { titulo: 'Plataformas', texto: 'Steam (Windows/macOS), Xbox One / Series X|S e PS4 / PS5' },
+  { titulo: 'Gênero', texto: 'Ação, plataforma e batalhas de chefes' },
+  { titulo: 'Modo', texto: 'Um jogador ou cooperativo local para dois' },
+  { titulo: 'Desenvolvedora', texto: 'StudioMDHR' },
+  { titulo: 'Publicadora', texto: 'StudioMDHR' },
+  { titulo: 'Idiomas', texto: 'Steam: interface em português do Brasil. A loja não declara dublagem ou legendas em português. Confira os idiomas da edição de console na sua loja.' },
+  { titulo: 'Edições', texto: 'Jogo base de 2017 e expansão The Delicious Last Course (2022)' },
+];
+const fontesDaFicha = [
+  { titulo: 'Galeria oficial · StudioMDHR na Steam', endereco: fontesDoCuphead.steam },
+  { titulo: 'Xbox · Conquistas', endereco: fontesDoCuphead.listaXbox },
+  { titulo: 'PlayStation · Troféus', endereco: fontesDoCuphead.listaPlayStation },
+  { titulo: 'Estimativa de dificuldade e tempo · PlayStationTrophies', endereco: fontesDoCuphead.dificuldade },
+];
+const notasDoCuphead = [
+  { titulo: 'The Delicious Last Course', data: '2022-06-30', resumo: 'Expansão com Ms. Chalice, Ilha IV, novas armas e 14 conquistas.',
+    endereco: fontesDoCuphead.dlc },
+  { titulo: 'Cuphead no PlayStation 4', data: '2020-07-28' },
+  { titulo: 'Jogo base no PC e Xbox One', data: '2017-09-29', endereco: fontesDoCuphead.steam },
+];
 
 
 export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }: {
@@ -178,45 +128,54 @@ export function FichaDoCuphead({ titulo, caminhoDeVolta, destino, mostrarGuia }:
   const acoesSteam = <AcaoDaPlatina idAplicativo={idSteamDoCuphead} plataforma={plataforma} />;
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
   const platinaAtiva = usePlatinaAtivaDoGuiaIncluido(idSteamDoCuphead, plataforma);
-  const etapa = guias[plataforma].etapas.find(({ identificador }) => identificador === progresso?.etapa_atual)?.identificador;
+  const etapa = dados.capitulos.find(({ id }) => id === progresso?.etapa_atual);
   const retomada = etapa || platinaAtiva
-    ? caminhoDaFicha(jogoDoCuphead, { secao: 'roteiro', etapa, edicao: plataforma }, origem) : undefined;
-  const dadosSteam = useMemo(() => dadosDasConquistas(guias.steam, 'steam', sincronizacao), [guias, sincronizacao]);
-  const dadosDaPlataforma = useMemo(() => plataforma === 'steam' ? dadosSteam
-    : dadosDasConquistas(guias[plataforma], plataforma, sincronizacao), [dadosSteam, guias, plataforma, sincronizacao]);
-  const caminhoDasConquistas = (conquista?: DefinicaoConquistaSteam) => caminhoDaFicha(jogoDoCuphead,
-    { secao: 'conquistas', conquista: conquista && chaveDaConquista(conquista.identificador) }, origem);
+    ? caminhoDaFicha(jogoDoCuphead, { secao: 'roteiro', etapa: etapa?.id, edicao: plataforma }, origem) : undefined;
   const alvo = destino?.secao === 'conquistas' ? destino.conquista : undefined;
-  const tituloDasConquistas = plataforma === 'playstation' ? 'Trof\u00e9us PlayStation'
-    : 'Conquistas';
+  const marcadas = mostrarSteam ? (sincronizacao.leuDesbloqueios ? sincronizacao.desbloqueios : undefined)
+    : progresso && new Set(progresso.conquistas_concluidas);
 
-  return <div className={`ficha-piloto ${secao === 'geral' ? 'ficha-piloto-com-historico' : secao === 'guia' ? 'ficha-piloto-com-guia' : ''}`}>
-    {secao === 'guia' ? <TopoDaFichaDoGuia titulo={jogoDoCuphead.titulo} tituloRef={titulo}
+  if (secao === 'geral') {
+    return <VisaoGeralDaFicha jogo={dadosDaFicha} tituloRef={titulo} contexto={plataformas} imagens={imagens} abas={abas}
+      descricao={[`${jogoDoCuphead.descricao} Aprenda os padrões de cada chefe, compre armas e amuletos com moedas e domine o parry nos objetos rosas.`]}
+      capturas={galeria} informacoes={informacoesDoCuphead} fontes={fontesDaFicha}
+      historico={<NotasDaFicha notas={notasDoCuphead}
+        introducao="Marcos de lançamento da edição coberta. O histórico integral de patches de cada console ainda não foi confirmado." />}
+      acaoDaPlatina={acoesSteam} retomada={retomada ? { href: retomada, etapa: etapa?.titulo } : undefined}
+      platina={{
+        estimativas: estimativasDoCuphead, escopoDoTempo: 'Jogo base', temPerdiveis: false,
+        plataforma: edicoesDoCuphead[plataforma], unidade: plataforma === 'playstation' ? 'troféus' : 'conquistas',
+        progresso: medirConquistasDoJogoBase(guias[plataforma].conquistas, marcadas, idDaPlatinaDoCuphead),
+        integracao: mostrarSteam && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />,
+        conquistasPorPlataforma: <>
+          <p><strong>Steam e Xbox.</strong> São 28 conquistas no jogo base e 42 com a expansão.</p>
+          <p><strong>PlayStation.</strong> Os 28 troféus do jogo base rendem Grand Uproar. São 29 contando a platina e 43 na lista completa. O PS5 executa a edição de PS4 por retrocompatibilidade.</p>
+        </>,
+        expansoes: <>
+          <p><strong>The Delicious Last Course.</strong> Traz Ms. Chalice, uma quarta ilha e 14 objetivos necessários para o 100% da lista.</p>
+          <p>Estime mais 8–15 h para a expansão.</p>
+        </>,
+      }} />;
+  }
+
+  if (secao === 'conquistas') return <FichaDeConquistas key={`${plataforma}:${alvo ?? ''}`}
+    jogo={dadosDaFicha} tituloRef={titulo} contexto={plataformas} imagens={imagens} abas={abas}
+    conquistas={dadosDasConquistas(guias[plataforma], plataforma, sincronizacao, marcadas)} alvo={alvo}
+    edicao={edicoesDoCuphead[plataforma]} trofeus={plataforma === 'playstation'}
+    integracao={mostrarSteam && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />}>
+    {acoesSteam}
+    {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
+  </FichaDeConquistas>;
+
+  return <div className="ficha-piloto ficha-piloto-com-guia">
+    <TopoDaFichaDoGuia titulo={jogoDoCuphead.titulo} tituloRef={titulo}
       plataformas={plataformas} arte={arteDoCuphead} capa={capaDoCuphead}>{acoesSteam}</TopoDaFichaDoGuia>
-      : <DestaqueDoJogo jogo={dadosDaFicha} imagens={imagens} tituloRef={titulo} classe="destaque-ficha" contexto={plataformas}>
-        {acoesSteam}
-        {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
-      </DestaqueDoJogo>}
-    <AbasDaFicha abas={abas} selecionada={secao} />
+    <AbasDaFicha abas={abas} selecionada="guia" />
     <div className="conteudo-ficha">
-      {mostrarSteam && secao !== 'guia' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoCuphead} />}
-      {secao === 'geral' && <div className="blocos-visao-jogo">
-        <SobreOCuphead totalSteam={guias.steam.conquistas.length} />
-        <ConquistasSteam jogo={dadosDaFicha} dadosIncluidos={dadosSteam} resumida conquistaSelecionada={null}
-          caminhoParaConquistas={caminhoDasConquistas} aoAbrirLista={() => escolher('steam')} />
-      </div>}
-      {secao === 'conquistas' && <ConquistasSteam key={plataforma} jogo={dadosDaFicha} dadosIncluidos={dadosDaPlataforma}
-        tituloDaSecao={tituloDasConquistas} resumida={false}
-        conquistaSelecionada={alvo ? alvo.startsWith('steam-') ? alvo
-          : chaveDaConquista(sincronizacao.porObjetivo.get(alvo)?.identificador ?? alvo) : null}
-        progressoDeConsole={plataforma === 'steam' ? undefined : new Set(progresso?.conquistas_concluidas)}
-        caminhoParaConquistas={caminhoDasConquistas} />}
-      {secao === 'guia' && <GuiaDoCuphead destino={destino} origem={origem} plataforma={plataforma} controle={controle}
+      <GuiaDoCuphead destino={destino} origem={origem} plataforma={plataforma} controle={controle}
         dados={dados} guia={guias[plataforma]} ocultas={sincronizacao.ocultas}
         aoEscolher={escolher} avisoDaEscolha={aviso} desbloqueios={plataforma === 'steam' ? sincronizacao.desbloqueios : new Set()}
-        icones={sincronizacao.icones} />}
+        icones={sincronizacao.icones} />
     </div>
-    {secao !== 'guia' && <InformacoesDoCuphead origem={origem} atalho={secao === 'geral'} />}
-    {secao === 'geral' && <HistoricoDoCuphead />}
   </div>;
 }

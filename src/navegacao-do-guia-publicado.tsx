@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { caminhoDaFicha, type OrigemDaFicha } from './destinos-do-inicio';
 import { focarAoReabrirGuia, IndiceDoGuia } from './estrutura-do-guia';
-import { guiaPublicado, type ParteDoGuia } from './guia-publicado';
+import { guiaPublicado, tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 
 export { focarAoReabrirGuia, focarNoGuia } from './estrutura-do-guia';
 
@@ -23,6 +23,7 @@ const entradasDoIndice = [
   ['hearts-of-stone', 'Hearts of Stone'],
   ['blood-and-wine', 'Blood and Wine'],
   ['checklist', 'Checklist'],
+  ['fontes', tituloDasFontesDoGuia],
 ] as const satisfies readonly (readonly [ParteDoGuia, string])[];
 
 export function IndiceDoGuiaDoWitcher({ parteAtiva, origem }: {

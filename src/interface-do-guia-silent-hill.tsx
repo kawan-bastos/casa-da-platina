@@ -1,20 +1,20 @@
 import { useEffect, useId, useRef } from 'react';
+import { ChecklistDoGuia, type GrupoDoChecklist } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AvisoDoGuia, ColecionaveisDoCapitulo, EstruturaDoGuia, focarAoReabrirGuia, focarNoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, ObjetivosDoGuia, PassoDoGuia,
-  ProgressoDaPlatinaNoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
+  PreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
+  focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
+  ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import {
   edicoesDoSilentHill, fontesDoSilentHill, idDaPlatinaDoSilentHill, idSteamDoSilentHill, jogoDoSilentHill, podeOcultarConquistaDoSilentHill,
   type DadosDoSilentHill, type MidiaDoPasso, type PlataformaDoSilentHill,
 } from './guia-do-silent-hill';
-import type { ParteDoGuia } from './guia-publicado';
+import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { Conquista, Guia } from './pacotes';
-import { SituacaoDaPlatinaSteam } from './rastreamento-steam';
-import { ListasDeVerificacao } from './roteiro-de-platina';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import { criarConsultaDeSpoilers } from './spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
@@ -24,7 +24,57 @@ const secoes = [
   { parte: 'roteiro', titulo: 'Roteiro', icone: 'lista' },
   { parte: 'jogo-base', titulo: 'Jogo base', icone: 'trofeu' },
   { parte: 'checklist', titulo: 'Checklist', icone: 'lista' },
+  { parte: 'fontes', titulo: tituloDasFontesDoGuia, icone: 'livro' },
 ] as const;
+
+const passosDosObjetivos = new Map<string, readonly string[]>([
+  ['no-turning-back-now', ['Volte pela estrada antes da trilha']],
+  ['enjoy-your-stay', ['Entre na cidade e decida sobre o rádio']],
+  ['nice-and-cozy', ['Entre em Wood Side']],
+  ['let-s-not-party', ['Estoure os 11 balões a tiros']],
+  ['otherworldly', ['Saia pela porta vermelha']],
+  ['passed', ['Coloque o ponteiro das horas', 'Pegue o ponteiro dos minutos e equilibre as aves',
+    'Abra o cadeado das mariposas', 'Confira o corpo e enfrente Pyramid Head']],
+  ['uncanny', ['Encontre Maria e examine a pizza']],
+  ['leftovers', ['Encontre Maria e examine a pizza']],
+  ['admitted', ['Salve antes de entrar no hospital']],
+  ['all-seems-in-order', ['Revise a parede do quarto 106']],
+  ['nightmare-fuel', ['Enfrente Flesh Lip']],
+  ['alone-again', ['Use os dois anéis', 'Pegue o bilhete antes da fuga']],
+  ['into-the-abyss', ['Abra o alçapão']],
+  ['unforgivable', ['Passe por Abstract Daddy e encontre o cubo']],
+  ['a-human-being', ['Enfrente Eddie']],
+  ['scourge-of-toluca-lake', ['Aguarde dez minutos no lago']],
+  ['glimmer-of-hope', ['Atraque no Hotel Lakeview']],
+  ['truly-special', ['Toque a caixa de música e salve']],
+  ['it-s-bread', ['Examine os pães e recupere seu equipamento']],
+  ['obsolete', ['Salve nas nove marcas vermelhas']],
+  ['pieces-unarranged', ['Recolha a foto da passarela']],
+  ['archivist', ['Pegue o último memorando']],
+  ['echoes', ['Examine o último vislumbre']],
+  ['merciless', ['Finalize os inimigos caídos']],
+  ['no-big-deal', ['Some as mortes a tiros']],
+  ['blunt-force-trauma', ['Finalize os inimigos caídos']],
+  ['you-never-know', ['Conte portas trancadas e vidraças']],
+  ['shattered', ['Conte portas trancadas e vidraças']],
+  ['james-of-all-trades', ['Consiga a morte com a tábua', 'Consiga a morte com a pistola', 'Consiga a morte com o cano',
+    'Consiga a morte com a escopeta', 'Consiga a morte com o rifle']],
+  ['making-peace', ['Tente o final Leave']],
+  ['vicious-circle', ['Prepare Maria desde Rosewater']],
+  ['only-way-out', ['Tente o final In Water']],
+  ['lumberjack', ['Pegue a motosserra']],
+  ['radio-silence', ['Mantenha a rota sem rádio e sem mortes a tiros']],
+  ['faster-than-fog', ['Mantenha a rota sem rádio e sem mortes a tiros']],
+  ['as-close-as-you-like', ['Mantenha a rota sem rádio e sem mortes a tiros']],
+  ['defy-even-death', ['Pegue o livro ritual no cemitério', 'Complete o ritual de Rebirth']],
+  ['the-best-friend', ['Prepare o final Dog']],
+  ['tinfoil-hat', ['Ative a gema para o final UFO']],
+  ['party-like-it-s-2001', ['Confira os seis finais obrigatórios']],
+]);
+
+function instrucoesDoPasso(texto: string) {
+  return texto.replace(/(?<=[.!?]) (?=\p{Lu})/gu, '\n');
+}
 const opcoes = [
   { valor: 'steam', rotulo: 'Steam', simbolo: 'steam' },
   { valor: 'xbox', rotulo: 'Xbox', simbolo: 'xbox' },
@@ -34,6 +84,31 @@ const idDaSecao = (parte: ParteDoGuia) => `silent-hill-${parte}`;
 const tituloDoGuia = 'titulo-guia-silent-hill';
 const eObjetivoParalelo = (id: string) => id === 'combate' || id === 'armas';
 const idDoVideo = '2SJtURpWQ68';
+const categoriasDeColeta = [
+  ['memorandos', 'Memorandos'], ['fotos', 'Fotos estranhas'], ['vislumbres', 'Vislumbres do passado'],
+] as const;
+
+function gruposDoChecklist(guia: Guia, caminhoDoCapitulo: (id: string) => string): GrupoDoChecklist[] {
+  const listas = guia.listas.map((lista) => {
+    const id = lista.identificador;
+    const etapa = guia.etapas.find((entrada) => entrada.listas.includes(id));
+    const categoria = categoriasDeColeta.find(([tipo]) => id.startsWith(`${tipo}-`));
+    return {
+      categoria: categoria?.[0],
+      grupo: {
+        lista, id: `guia-lista-${id}`,
+        titulo: categoria ? lista.titulo.slice(categoria[1].length + ' · '.length) : lista.titulo,
+        referencias: etapa ? [etapa.titulo] : undefined,
+        rodape: etapa && <div className="vinculos-guia-publicado"><a href={caminhoDoCapitulo(etapa.identificador)}>Voltar ao capítulo</a></div>,
+      },
+    };
+  });
+  const coletas = categoriasDeColeta.flatMap(([tipo, titulo]) => {
+    const grupos = listas.filter(({ categoria }) => categoria === tipo).map(({ grupo }) => grupo);
+    return grupos.length ? [{ titulo, grupos }] : [];
+  });
+  return [...coletas, ...listas.filter(({ categoria }) => !categoria).map(({ grupo }) => grupo)];
+}
 
 function ImagemDoPasso({ imagem }: { imagem: MidiaDoPasso }) {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -88,13 +163,14 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
   const marcadas = new Set([...progresso?.conquistas_concluidas ?? [], ...desbloqueios]);
 
   useEffect(() => {
-    if (retomando || document.activeElement?.closest('.plataformas-guia-publicado')) return;
+    if (retomando || focoEmSeletorDoGuia()) return;
     focarNoGuia(document.getElementById(foco) ? foco : idDaSecao(secao.parte));
   }, [foco, retomando, secao.parte]);
 
   function caminho(parte: ParteDoGuia, alvo?: string) {
     return caminhoDaFicha(jogoDoSilentHill, { secao: 'guia', parte, alvo }, origem);
   }
+  const caminhoDoCapitulo = (id: string) => caminho('roteiro', `guia-etapa-${id}`);
 
   function linkDeChecklist(identificadores: string[]) {
     if (!identificadores.length) return null;
@@ -118,14 +194,12 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
 
   const listasDeColeta = guia.listas.filter(({ identificador }) => etapa.listas.includes(identificador)
     && /^(memorandos|fotos|vislumbres|ritual|dog|ufo)-/.test(identificador));
-  const idsDeColeta = new Set(listasDeColeta.map(({ identificador }) => identificador));
   const segundosDoVideo = capitulo.segundos;
 
   return <EstruturaDoGuia idTitulo={tituloDoGuia}
     plataformas={<SeletorDePlataformaDoGuia nome="plataforma-guia-silent-hill" opcoes={opcoes}
       selecionada={plataforma} aoEscolher={aoEscolher} />}
-    progresso={progresso && <ProgressoDaPlatinaNoGuia key={plataforma}
-      conquistas={guia.conquistas} concluidas={marcadas} idDaPlatina={idDaPlatinaDoSilentHill} />}
+    progresso={{ plataforma, conquistas: guia.conquistas, concluidas: progresso && marcadas, idDaPlatina: idDaPlatinaDoSilentHill }}
     indice={<IndiceDoGuia idTitulo="indice-guia-silent-hill" entradas={secoes.map((item) => ({
       titulo: item.titulo, destino: caminho(item.parte), alvo: idDaSecao(item.parte), ativa: item === secao,
     }))} />}>
@@ -136,63 +210,48 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
     </div>}
     {aviso?.origem === 'roteiro' && <p role="alert">{aviso.mensagem}</p>}
 
-    <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}>
-      {secao.parte === 'preparacao' && <>
-        <AvisoDoGuia titulo="O roteiro contém spoilers">{preparacao.aviso}</AvisoDoGuia>
-        <ul className="avisos-de-preparacao">
-          <li><h4>{plataforma === 'playstation' ? 'Platina do jogo base' : 'Meta de 100%'}</h4>
-            <p>{edicoesDoSilentHill[plataforma]} · {preparacao.edicoes} {preparacao.metas[plataforma]} {preparacao.listaDasEdicoes}</p>
-            <p>{preparacao.finais}</p>
-          </li>
-          <li><h4>Progresso no aplicativo</h4>
-            <p>No cabeçalho, escolha a plataforma e clique em <strong>Iniciar platina</strong> para registrar essa jornada. Na Steam, o aplicativo também acompanha os desbloqueios da conta selecionada; Xbox e PlayStation guardam o início localmente, sem conexão com a Steam.</p>
-            <p>O progresso do roteiro e do checklist fica separado por plataforma. <strong>Desistir da platina</strong> encerra o acompanhamento selecionado e mantém a etapa salva e as marcações do checklist. Você pode retomar pelo link da etapa salva.</p>
-            <p>{preparacao.mapa}</p>
-          </li>
-          <li><h4>Primeira campanha · exploração e coleta</h4>
-            {preparacao.primeiraCampanha.map((texto) => <p key={texto}>{texto}</p>)}
-          </li>
-          <li><h4>Segunda campanha · Novo Jogo+</h4>
-            {preparacao.novoJogo.map((texto) => <p key={texto}>{texto}</p>)}
-          </li>
-        </ul>
-        <a className="botao botao-secundario abrir-roteiro-da-preparacao" href={caminho('roteiro')}>Abrir roteiro <Icone nome="avancar" /></a>
-        {idDaEtapaSalva && <a className="ligacao-inicio" href={caminho('roteiro', `guia-etapa-${idDaEtapaSalva}`)}>Retomar etapa salva</a>}
-      </>}
+    <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}
+      apresentacao={secao.parte === 'jogo-base' ? undefined : secao.parte}>
+      {secao.parte === 'preparacao' && <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={plataforma}
+        conquistas={guia.conquistas} idDaPlatina={idDaPlatinaDoSilentHill} notaDaMeta={preparacao.finais}
+        decisoes={[
+          { titulo: 'Combate e enigmas', paragrafos: [preparacao.primeiraCampanha[0]] },
+          { titulo: 'Saves e colecionáveis', paragrafos: [preparacao.avisoDoRoteiro] },
+        ]}
+        plano={[
+          { titulo: 'Primeira campanha', paragrafos: ['Reúna memorandos, fotos e vislumbres na mesma partida. Prepare os finais da campanha normal.'] },
+          { titulo: 'Novo Jogo+', paragrafos: ['Use a motosserra e siga as rotas dos finais adicionais.'] },
+        ]}
+        detalhesDoPlano={[
+          { titulo: 'Primeira campanha', paragrafos: preparacao.primeiraCampanha.slice(1) },
+          { titulo: 'Novo Jogo+', paragrafos: preparacao.novoJogo },
+        ]}
+        acompanhamento={[
+          { titulo: 'Edição e lista', paragrafos: [
+            `${edicoesDoSilentHill[plataforma]} · ${preparacao.edicoes} ${preparacao.metas[plataforma]} ${preparacao.listaDasEdicoes}`,
+          ] },
+          { titulo: 'Localização no jogo', paragrafos: [preparacao.mapa] },
+        ]}
+        roteiro={caminhoDoCapitulo(capitulos[0].id)} retomada={idDaEtapaSalva ? caminhoDoCapitulo(idDaEtapaSalva) : undefined} />}
 
       {secao.parte === 'roteiro' && <>
         <AvisoDoGuia titulo="Perdíveis na campanha">{preparacao.avisoDoRoteiro}</AvisoDoGuia>
-        <form className="navegacao-capitulos" aria-label="Capítulos do roteiro" onSubmit={(evento) => {
-          evento.preventDefault();
-          const id = new FormData(evento.currentTarget).get('capitulo');
-          const destino = caminho('roteiro', `guia-etapa-${id}`);
-          if (destino === window.location.hash) focarNoGuia(`guia-etapa-${id}`);
-          else window.location.hash = destino;
-        }}>
-          <label className="campo">Escolher capítulo <select key={capitulo.id} name="capitulo" defaultValue={capitulo.id}>
-            <optgroup label="Capítulos na ordem de jogo">
-              {roteiroPrincipal.map(({ id, titulo }, indice) => <option value={id} key={id}>{indice + 1}. {titulo}</option>)}
-            </optgroup>
-            <optgroup label="Objetivos ao longo da primeira campanha">
-              {objetivosParalelos.map(({ id, titulo }) => <option value={id} key={id}>{titulo}</option>)}
-            </optgroup>
-          </select></label>
-          <button type="submit" className="botao botao-secundario">Abrir capítulo</button>
-        </form>
-        <article className="leitura-do-capitulo" key={capitulo.id} aria-labelledby={idDoCapitulo}>
-          <header className="topo-do-capitulo">
-            <h4 id={idDoCapitulo} tabIndex={-1}>{capitulo.titulo}</h4>
-            {progresso && (idDaEtapaSalva === capitulo.id
-              ? <p className="etapa-atual">Etapa salva</p>
-              : <button className="botao botao-secundario" type="button" disabled={gravando} onClick={async () => {
-                if (await salvar({ tipo: 'etapa_atual', identificador: capitulo.id }, 'roteiro')) focarNoGuia(idDoCapitulo);
-              }}>Salvar como etapa atual</button>)}
-          </header>
-          <p>{capitulo.local}</p>
+        <NavegacaoDosCapitulos capitulo={capitulo.id} caminho={caminhoDoCapitulo}>
+          <optgroup label="Capítulos na ordem de jogo">
+            {roteiroPrincipal.map(({ id, titulo }, indice) => <option value={id} key={id}>{indice + 1}. {titulo}</option>)}
+          </optgroup>
+          {objetivosParalelos.length > 0 && <optgroup label="Objetivos ao longo da primeira campanha">
+            {objetivosParalelos.map(({ id, titulo }) => <option value={id} key={id}>{titulo}</option>)}
+          </optgroup>}
+        </NavegacaoDosCapitulos>
+        <CapituloDoRoteiro key={capitulo.id} id={idDoCapitulo} titulo={capitulo.titulo} local={capitulo.local}
+          salvo={idDaEtapaSalva === capitulo.id} gravando={gravando}
+          retomada={idDaEtapaSalva && idDaEtapaSalva !== capitulo.id ? caminhoDoCapitulo(idDaEtapaSalva) : undefined}
+          aoSalvar={progresso && (() => salvar({ tipo: 'etapa_atual', identificador: capitulo.id }, 'roteiro'))}>
           <AvisoDoGuia titulo="Antes de avançar">{capitulo.alerta}</AvisoDoGuia>
           <ol className="passos-do-capitulo">
             {capitulo.passos.map(({ titulo, onde, conferir, imagem, video: videoDoPasso }, indice, passos) => {
-              const como = capitulo.acoes[indice].replace(/(?<=[.!?]) (?=\p{Lu})/gu, '\n');
+              const como = instrucoesDoPasso(capitulo.acoes[indice]);
               const video = videoDoPasso
                 ? <VideoDoPasso {...videoDoPasso} />
                 : indice === 0 && segundosDoVideo !== null
@@ -206,25 +265,21 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
               </PassoDoGuia>;
             })}
           </ol>
-          {capitulo.referencia && <ConsultaExterna endereco={capitulo.referencia}>Ver imagens e referências de localização · PowerPyx</ConsultaExterna>}
-          <p className="confirmacao-do-passo"><strong>Ao encerrar o capítulo</strong> {capitulo.conferencia}</p>
-          <GrupoRecolhivelDoCapitulo key={etapa.identificador} classe="conquistas-do-capitulo"
-            titulo={plataforma === 'playstation' ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapa.conquistas.length}>
-            <ul className="cartoes-das-metas" aria-label="Objetivos deste capítulo">
-              {guia.conquistas.filter(({ identificador }) => etapa.conquistas.includes(identificador)).map((conquista) =>
-                <li key={conquista.identificador}>{cartao(conquista)}</li>)}
-            </ul>
-          </GrupoRecolhivelDoCapitulo>
-          <ColecionaveisDoCapitulo listas={listasDeColeta}
-            destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
-          {linkDeChecklist(etapa.listas.filter((id) => !idsDeColeta.has(id)))}
-          {indiceDoCapitulo >= 0 && <nav className="continuar-capitulo" aria-label="Continuar o roteiro">
-            {[roteiroPrincipal[indiceDoCapitulo - 1], roteiroPrincipal[indiceDoCapitulo + 1]].map((vizinho, lado) => vizinho &&
-              <a key={vizinho.id} href={caminho('roteiro', `guia-etapa-${vizinho.id}`)} className={lado ? 'capitulo-seguinte' : 'capitulo-anterior'}>
-                <span><small>{lado ? 'Próximo capítulo' : 'Capítulo anterior'}</small><strong>{vizinho.titulo}</strong></span><Icone nome="avancar" />
-              </a>)}
-          </nav>}
-        </article>
+          <div className="fecho-do-capitulo">
+            <p className="confirmacao-do-passo"><strong>Ao encerrar o capítulo</strong> {capitulo.conferencia}</p>
+            <GrupoRecolhivelDoCapitulo key={etapa.identificador} classe="conquistas-do-capitulo"
+              titulo={plataforma === 'playstation' ? 'Troféus deste capítulo' : 'Conquistas deste capítulo'} quantidade={etapa.conquistas.length}>
+              <ul className="cartoes-das-metas" aria-label="Objetivos deste capítulo">
+                {guia.conquistas.filter(({ identificador }) => etapa.conquistas.includes(identificador)).map((conquista) =>
+                  <li key={conquista.identificador}>{cartao(conquista)}</li>)}
+              </ul>
+            </GrupoRecolhivelDoCapitulo>
+            <ColecionaveisDoCapitulo listas={listasDeColeta}
+              destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
+          </div>
+          {indiceDoCapitulo >= 0 && <ContinuarRoteiro anterior={roteiroPrincipal[indiceDoCapitulo - 1]}
+            seguinte={roteiroPrincipal[indiceDoCapitulo + 1]} caminho={caminhoDoCapitulo} />}
+        </CapituloDoRoteiro>
       </>}
 
       {secao.parte === 'jogo-base' && <ObjetivosDoGuia key={plataforma} objetivos={guia.conquistas}
@@ -232,11 +287,21 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
         sincronizadas={desbloqueios} alvo={alvo} icone={iconeDaMeta}
         controles={progresso && <SeletorDeSpoilers modo={progresso.modo_spoilers} gravando={gravando}
           aoAlterar={(modo) => void salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
-        descricao={(objetivo) => {
+        instrucoes={(objetivo) => {
           const relacionada = guia.etapas.find(({ conquistas }) => conquistas.includes(objetivo.identificador));
+          const texto = objetivo.texto.split(' Catálogo Xbox em inglês · ', 1)[0];
           if (!podeOcultarConquistaDoSilentHill(objetivo.identificador) || marcadas.has(objetivo.identificador)
-            || alvo === `guia-conquista-${objetivo.identificador}`) return objetivo.texto;
-          return relacionada ? consultarSpoiler?.({ revelar_na_etapa: relacionada.identificador, texto: objetivo.texto }) ?? null : null;
+            || alvo === `guia-conquista-${objetivo.identificador}`) return texto;
+          return relacionada ? consultarSpoiler?.({ revelar_na_etapa: relacionada.identificador, texto }) ?? null : null;
+        }}
+        passos={({ identificador }) => {
+          const titulos = passosDosObjetivos.get(identificador);
+          if (!titulos) return [];
+          return capitulos.flatMap(({ passos, acoes, alerta }) => passos.flatMap(({ titulo, onde, conferir }, indice) => {
+            const texto = acoes[indice];
+            if (!titulos.includes(titulo) || !texto) return [];
+            return [{ titulo, onde, conferir, antes: titulo === titulos[0] ? alerta : undefined, como: instrucoesDoPasso(texto) }];
+          }));
         }}
         detalhes={(objetivo) => {
           const relacionada = guia.etapas.find(({ conquistas }) => conquistas.includes(objetivo.identificador));
@@ -246,29 +311,31 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
           </>;
         }} />}
 
-      {secao.parte === 'checklist' && <>
-        <p>As marcações valem para {edicoesDoSilentHill[plataforma]}. Conte apenas os itens da campanha que você está acompanhando.</p>
-        <div className="capitulos-guia-publicado">
-          {guia.listas.map((lista) => {
-            const id = `guia-lista-${lista.identificador}`;
-            const etapa = guia.etapas.find(({ listas }) => listas.includes(lista.identificador));
-            return <details key={lista.identificador}>
-              <summary id={id} tabIndex={0}>{lista.titulo}</summary>
-              <div className="conteudo-capitulo-publicado">
-                <ListasDeVerificacao listas={[lista]} idDoItem={(id) => `guia-item-${id}`} controles={{
-                  itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
-                  aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'), textoDoSpoiler: () => null,
-                }} />
-                {etapa && <a href={caminho('roteiro', `guia-etapa-${etapa.identificador}`)}>Voltar ao capítulo</a>}
-              </div>
-            </details>;
-          })}
-        </div>
-      </>}
+      {secao.parte === 'checklist' && <ChecklistDoGuia key={plataforma}
+        grupos={gruposDoChecklist(guia, caminhoDoCapitulo)}
+        idDoItem={(id) => `guia-item-${id}`} controles={{
+          itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
+          aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),
+        }} />}
+      {secao.parte === 'fontes' && <FontesDoGuia
+        validacao={{
+          fontes: 'Totais e condições das conquistas nas três plataformas. O roteiro usa referências de coletáveis, enigmas e finais.',
+          jogo: 'A rota completa ainda precisa de conferência, incluindo os finais por pontuação e os desbloqueios no Xbox.',
+        }}
+        creditos={[
+          'Capturas oficiais da KONAMI e da Bloober Team na Steam. Os ícones vêm dos arquivos oficiais da Steam e da lista de troféus de PS5.',
+          'Referências de localização do PowerPyx. Os vídeos são creditados nos passos em que aparecem.',
+        ]}
+        referencias={[
+          { titulo: 'Lista de conquistas na Steam', endereco: fontesDoSilentHill.listaSteam, provedor: 'Exophase', grupo: 'conquistas' },
+          { titulo: 'Lista de conquistas no Xbox', endereco: fontesDoSilentHill.listaXbox, provedor: 'Exophase', grupo: 'conquistas' },
+          { titulo: 'Lista de troféus no PlayStation', endereco: fontesDoSilentHill.listaPlayStation, provedor: 'Exophase', grupo: 'conquistas' },
+          { titulo: 'Coletáveis da campanha', endereco: fontesDoSilentHill.coletaveis, provedor: 'PowerPyx', grupo: 'roteiro' },
+          { titulo: 'Enigmas e dificuldades', endereco: fontesDoSilentHill.enigmas, provedor: 'Silent Hill Memories', grupo: 'roteiro' },
+          { titulo: 'Condições dos finais', endereco: fontesDoSilentHill.finais, provedor: 'Silent Hill Memories', grupo: 'roteiro' },
+          ...capitulos.flatMap(({ titulo, referencia }) =>
+            referencia ? [{ titulo, endereco: referencia, provedor: 'PowerPyx', grupo: 'roteiro' as const }] : []),
+        ]} />}
     </SecaoDaEstruturaDoGuia>
-    <footer className="rodape-guia-publicado">
-      {plataforma === 'steam' && <SituacaoDaPlatinaSteam idAplicativo={idSteamDoSilentHill} />}
-      <a className="ligacao-inicio" href={caminho('checklist')} onClick={(evento) => focarAoReabrirGuia(evento, idDaSecao('checklist'))}>Abrir checklist</a>
-    </footer>
   </EstruturaDoGuia>;
 }

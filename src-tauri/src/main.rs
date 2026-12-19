@@ -3,7 +3,6 @@
 #[cfg(windows)]
 mod area_de_notificacao;
 mod atualizacoes_do_aplicativo;
-mod catalogo_online;
 mod comandos_de_backup;
 mod comandos_de_rastreamento_steam;
 mod guias_online;
@@ -358,9 +357,6 @@ fn main() {
             #[cfg(windows)]
             atualizacoes_do_aplicativo::instalar_atualizacao_do_aplicativo,
             listar_pacotes,
-            catalogo_online::listar_jogos_online,
-            catalogo_online::ler_jogo_online,
-            catalogo_online::ler_capa_online,
             guias_online::baixar_catalogo_dos_guias,
             guias_online::baixar_guia_oficial,
             guias_online::baixar_mapa_oficial,

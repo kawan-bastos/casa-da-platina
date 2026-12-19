@@ -5,7 +5,7 @@ import cartas from '../conteudo/cartas-de-gwent.json' with { type: 'json' };
 import imagensDasCartas from '../conteudo/imagens-das-cartas-de-gwent.json' with { type: 'json' };
 import receitasDoLobo from '../conteudo/receitas-lobo-kaer-morhen.json' with { type: 'json' };
 import receitasDeGraoMestre from '../conteudo/receitas-grao-mestre-toussaint.json' with { type: 'json' };
-import type { Conquista, Etapa, Guia, ListaDeVerificacao } from './pacotes';
+import type { Conquista, Etapa, Guia, ItemDeLista, ListaDeVerificacao } from './pacotes';
 
 export const nomesDasPlataformasDoGuia = { steam: 'Steam', xbox: 'Xbox', playstation: 'PlayStation' } as const;
 export type PlataformaDoGuia = keyof typeof nomesDasPlataformasDoGuia;
@@ -101,6 +101,25 @@ function listaDasReceitas({ lista, pontos }: ReturnType<typeof receitasDoGuia>):
       identificador, texto: `${titulo} · ${local}. Confira a receita na fabricação.`, spoiler: null,
     }))),
   };
+}
+
+const niveisDasReceitasDoLobo = [
+  { titulo: 'Básicas', sufixo: /-basicas?$/ },
+  { titulo: 'Aprimoradas', sufixo: /-aprimoradas?$/ },
+  { titulo: 'Superiores', sufixo: /-superior(?:es)?$/ },
+];
+
+export function agruparReceitasDoLoboPorNivel(lista: ListaDeVerificacao, itens: readonly ItemDeLista[]) {
+  if (lista.identificador !== receitasDoLobo.lista.identificador) return undefined;
+
+  const grupos = niveisDasReceitasDoLobo.map(({ titulo }) => ({ titulo, itens: [] as ItemDeLista[] }));
+  const outras = { titulo: 'Outras receitas', itens: [] as ItemDeLista[] };
+  for (const item of itens) {
+    const nivel = niveisDasReceitasDoLobo.findIndex(({ sufixo }) => sufixo.test(item.identificador));
+    const grupo = grupos[nivel] ?? outras;
+    grupo.itens.push(item);
+  }
+  return [...grupos, outras].filter((grupo) => grupo.itens.length > 0);
 }
 
 export function prepararRoteiroDoWitcher({ roteiro, variantes, cartas, imagensDasCartas, receitasDoLobo,

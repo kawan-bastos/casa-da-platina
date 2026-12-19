@@ -4,7 +4,7 @@
 
 O percentual em **Guias em destaque**, em **Continue de onde parou** e no guia usa conquistas ou troféus. A conta divide a quantidade desbloqueada pelo total da lista exibida e arredonda para baixo. Um jogo pode chegar a 100% com o checklist em branco. O checklist continua disponível para acompanhar coletas e tarefas, e as marcações podem atualizar a data de atividade do roteiro.
 
-No Início e em Guias de Platina, a leitura considera a lista da edição da jornada. Dentro do guia, o resumo recolhido mostra o jogo base e os detalhes mostram a lista completa e os grupos de expansão. No PlayStation, o progresso rumo à platina usa os troféus necessários para desbloqueá-la. Em edições com acompanhamento Steam, a barra do Início e da retomada fica disponível após a primeira leitura confirmada da conta em uso.
+No Início e em Guias de Platina, a leitura considera a lista da edição da jornada. Dentro do guia, o resumo da Steam e do Xbox mostra a meta de 100% da lista, incluindo as expansões. No PlayStation, o resumo conta os troféus do jogo base exigidos para a platina e a lista completa aparece nos detalhes. O detalhamento mostra o progresso por grupo quando existe DLC. Em edições com acompanhamento Steam, a barra do Início e da retomada fica disponível após a primeira leitura confirmada da conta em uso.
 
 ## Continue de onde parou
 

@@ -238,7 +238,6 @@
 }
 
 .rodape-dos-guias { padding-top: 0.8rem; color: var(--texto-guias); font-size: 0.82rem; }
-.aviso-artes-dos-guias { margin-top: 0.45rem; color: var(--texto-guias); font-size: 0.82rem; }
 .paginas-de-guias { margin-top: 0.45rem; }
 .paginas-de-guias ul {
   display: flex;

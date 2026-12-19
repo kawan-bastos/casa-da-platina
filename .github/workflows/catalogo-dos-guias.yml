@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/catalogo-dos-guias.yml"
       - "scripts/publicar-catalogo-dos-guias.mjs"
+      - "src/midias-dos-guias-oficiais.ts"
       - "conteudo/catalogo-dos-guias.json"
       - "conteudo/guia-*.json"
       - "conteudo/descricoes-mapa-*.json"

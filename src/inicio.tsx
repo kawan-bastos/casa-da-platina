@@ -12,7 +12,7 @@ import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, idSteamD
 import { guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { acompanharConexao, lerConexao } from './integracao-steam';
-import { CapaDoJogoOnline, dadosDoPiloto, type DadosDoJogoOnline, type usePaginaDoCatalogo } from './jogos-do-catalogo';
+import { CapaDoJogo, dadosDoPiloto, type DadosDoJogo } from './jogos-do-catalogo';
 import { PerfilDoJogador } from './perfil-do-jogador';
 import marcaCasaDaPlatina from './recursos/marca-casa-da-platina.png';
 import trofeuPlatina from './recursos/trofeu-platina.png';
@@ -176,12 +176,11 @@ export function BarraDeNavegacao({ children, caminhoDeVolta }: { children: React
 
 type Propriedades = {
   catalogo: EstadoCatalogo;
-  selecao: ReturnType<typeof usePaginaDoCatalogo>;
   aoRecarregar: () => void;
 };
 
 type DestaqueEditorial = {
-  id: string; jogo: DadosDoJogoOnline; plataformas: string[]; imagens: { capa?: string; destaque?: string };
+  id: string; jogo: DadosDoJogo; plataformas: string[]; imagens: { capa?: string; destaque?: string };
   descricao: string; pagina: string; guia: string; entradaOficial?: EntradaDeGuiaOnline;
 };
 
@@ -198,7 +197,7 @@ const destaquesIncluidos: DestaqueEditorial[] = [
   pagina: caminhoDaFicha(pacote.jogo), guia: caminhoDaFicha(pacote.jogo, destinoParaAbrirGuia(pacote.jogo)),
 }));
 
-export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
+export function Inicio({ catalogo, aoRecarregar }: Propriedades) {
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const catalogoOficial = usarCatalogoDeGuiasOnline();
   const { estado: jornadas, recarregar: recarregarProgresso, porJogo, retomadas, emAndamento, concluidas } =
@@ -209,14 +208,12 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
     return [{
       id, plataformas, entradaOficial, descricao: ficha.resumo,
       imagens: { capa: ficha.imagem, destaque: ficha.arte },
-      jogo: { titulo, plataformas, edicao: null, slug: id, id_aplicativo_steam: null, id_capa: null, id_arte: null },
+      jogo: { titulo, plataformas, edicao: null, slug: id, id_aplicativo_steam: null },
       pagina: caminhoDaFichaOficial(id), guia: caminhoDaFichaOficial(id, { secao: 'guia' }),
     }];
   })], [catalogoOficial]);
   const [indiceDoDestaque, escolherDestaque] = useState(0);
   const destaque = destaquesDoInicio[indiceDoDestaque % destaquesDoInicio.length];
-  const destaqueDoCatalogo = destaque.jogo.id_aplicativo_steam
-    ? selecao.primeiraPagina.find(({ id_aplicativo_steam }) => id_aplicativo_steam === destaque.jogo.id_aplicativo_steam) : undefined;
   const progressoDisponivel = jornadas?.tipo === 'pronto';
   const progressoCarregando = !jornadas;
 
@@ -226,13 +223,11 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
 
   function cartaoDeGuia({ id, jogo, imagens, plataformas, guia }: DestaqueEditorial) {
     const resumo = porJogo.get(id);
-    const capa = jogo.id_aplicativo_steam
-      ? selecao.primeiraPagina.find(({ id_aplicativo_steam }) => id_aplicativo_steam === jogo.id_aplicativo_steam)?.id_capa : undefined;
     return (
       <li key={id}>
         <a className={`cartao-ilustrado-inicio ${classeDaCapa(id)}`} href={guia}>
           <span className="ilustracao-do-cartao-inicio" aria-hidden="true">
-            <CapaDoJogoOnline identificador={capa} incluida={imagens.capa} classe="capa-do-cartao-inicio" />
+            <CapaDoJogo incluida={imagens.capa} classe="capa-do-cartao-inicio" />
           </span>
           <span className="legenda-do-cartao-inicio">
             <strong>{jogo.titulo}</strong>
@@ -248,7 +243,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
     <>
       {!conectado && <p className="aviso-offline-inicio" role="status">Sem conexão. Os guias deste dispositivo e o progresso local continuam disponíveis.</p>}
       <div className="grade-inicio">
-        <DestaqueDoJogo jogo={destaqueDoCatalogo ?? destaque.jogo} imagens={destaque.imagens} classe="destaque-inicio" nivel="h2"
+        <DestaqueDoJogo jogo={destaque.jogo} imagens={destaque.imagens} classe="destaque-inicio" nivel="h2"
           usarCapaComoFundo={!destaque.entradaOficial}
           controles={destaquesDoInicio.length > 1 && <div className="alternar-destaque-do-inicio" role="group" aria-label="Jogos em destaque">
             <button type="button" aria-label="Destaque anterior" onClick={() => mudarDestaque(-1)}><Icone nome="chevron" /></button>
@@ -292,7 +287,7 @@ export function Inicio({ catalogo, selecao, aoRecarregar }: Propriedades) {
           )}
         </section>
         {progressoCarregando ? <p role="status" className="mensagem-inicio">Lendo o progresso local…</p>
-          : progressoDisponivel && <PainelDeRetomada jornadas={retomadas} jogos={selecao.primeiraPagina} />}
+          : progressoDisponivel && <PainelDeRetomada jornadas={retomadas} />}
         <div className="centro-inicio">
 
           <section className="secao-inicio" aria-labelledby="titulo-guias-destaque">

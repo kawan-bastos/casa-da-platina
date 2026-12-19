@@ -26,7 +26,6 @@ jobs:
           TAURI_SIGNING_PUBLIC_KEY: ${{ vars.TAURI_SIGNING_PUBLIC_KEY }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          CASA_DA_PLATINA_CATALOGO_URL: ${{ vars.CASA_DA_PLATINA_CATALOGO_URL }}
           CASA_DA_PLATINA_STEAM_URL_PROXY: ${{ vars.CASA_DA_PLATINA_STEAM_URL_PROXY }}
         run: pnpm preparar-release-windows
       - uses: actions/upload-artifact@v4
