@@ -22,5 +22,5 @@ Na página do jogo, escolha **Iniciar platina**. A Casa da Platina lê as conqui
 
 ## Limitações conhecidas
 
-- A seleção incluída tem apenas The Witcher 3. A busca por outros jogos continua dependendo do catálogo online.
+- A seleção incluída tem apenas The Witcher 3.
 - O vínculo e a sincronização online de perfis Steam, assim como o canal público de atualizações, ainda aguardam configuração de produção. Use o instalador para atualizar manualmente.

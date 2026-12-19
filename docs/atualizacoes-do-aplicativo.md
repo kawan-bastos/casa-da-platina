@@ -65,7 +65,7 @@ Para usar um arquivo específico, passe o caminho com `-ArquivoDeNotas`.
 
 No GitHub Actions, quando o workflow estiver na `main` e a assinatura estiver configurada, acione manualmente **Preparar release Windows** nessa branch. O workflow tem acesso de leitura ao repositório. A saída fica em **Artifacts → release-windows-x64** na página da execução. A publicação em GitHub Releases é uma etapa manual.
 
-Para incluir os serviços online no mesmo build, defina as origens HTTPS em `CASA_DA_PLATINA_CATALOGO_URL` e `CASA_DA_PLATINA_STEAM_URL_PROXY` na sessão do PowerShell ou nas variáveis do repositório no Actions. [Empacotar a beta](desenvolvimento.md#empacotar-a-beta-para-publicação)
+Para incluir os recursos Steam online no build, defina a origem HTTPS do proxy em `CASA_DA_PLATINA_STEAM_URL_PROXY` na sessão do PowerShell ou nas variáveis do repositório no Actions. [Empacotar a beta](desenvolvimento.md#empacotar-a-beta-para-publicação)
 
 O [script de empacotamento](../scripts/preparar-release-windows.mjs) aplica a chave pública e o endereço do canal em uma configuração complementar do Tauri, ativa `createUpdaterArtifacts` e empacota para `x86_64-pc-windows-msvc` com `--locked`. A configuração de desenvolvimento continua com o canal indisponível. Cada execução usa uma pasta nova em `.tmp/release-windows/v<versão>-<sufixo>/`. Antes de montar o manifesto, o script verifica a assinatura do instalador e a versão assinada com a chave pública.
 

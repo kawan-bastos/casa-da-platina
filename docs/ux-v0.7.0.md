@@ -30,7 +30,7 @@ As duas capas retratam Arquipélago do Âmbar e Estação dos Ventos, jogos fict
 
 O resumo usa conquistas e checklists marcados pelo jogador nos pacotes instalados. Um guia conta como concluído quando tem objetivos e todos os seus itens e conquistas estão marcados. As barras nas próximas conquistas contam somente itens de checklists vinculados, com a unidade indicada junto à barra. O Início utiliza os títulos públicos das conquistas na busca e deixa as revelações dos pacotes sob o controle de spoilers no guia.
 
-No catálogo automático, o destaque usa a arte panorâmica da edição como fundo, com uma camada escura sobre a área do título. Os cartões preferem a capa e exibem a arte panorâmica quando a capa estiver ausente. O serviço só envia imagens quando `CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS` está habilitada para uso autorizado. Em **Continue de onde parou** e nos cartões com guia, o percentual representa as conquistas e os itens de checklist marcados no guia. Jogos sem guia disponível exibem essa situação. A prévia Windows usa respostas simuladas e imagens públicas da Steam fora dos arquivos do aplicativo. [Arte e tamanhos da IGDB](https://api-docs.igdb.com/#images)
+O destaque usa arte panorâmica com uma camada escura sobre a área do título. Os cartões exibem as imagens disponíveis para o jogo. Em **Continue de onde parou** e nos cartões com guia, o percentual representa as conquistas e os itens de checklist marcados no guia.
 
 ### Verificação do Início no Windows
 
@@ -55,74 +55,27 @@ A ilustração orientou a posição da busca, do resumo, dos filtros e da pagina
 
 ## Catálogo automático e jornada da v0.7.0
 
-**Escopo revisado em 1 de dezembro de 2026.** O aplicativo Windows abre em **Início**. Em um perfil limpo com internet, jogos reais já aparecem para explorar. O serviço do Catálogo atende o aplicativo com credenciais da aplicação. O jogador pode navegar, buscar e abrir um jogo sem conta no provedor, configuração de chaves ou importação de arquivos.
+A revisão da v0.7.0 organizou o Início, o Catálogo e os Guias de Platina em torno da página do jogo. Na configuração atual, o Catálogo reúne os jogos incluídos, guias publicados disponíveis e pacotes locais. A busca filtra por título e plataforma.
 
 | Tela | Critério de aceitação |
 | --- | --- |
-| Início | Mostrar jogos do catálogo automaticamente e destacar guias publicados pela Casa da Platina. Usar **Jogos populares** somente depois de verificar uma métrica adequada e atual. Com uma seleção editorial de jogos reais, usar **Jogos selecionados**. Manter os atalhos e a retomada com o progresso disponível. |
-| Catálogo de jogos | Abrir com uma primeira lista e carregar mais jogos durante a navegação. Aplicar busca por título e filtros de plataforma à mesma listagem. Informar carregamento, falta de conexão, falha do serviço e busca sem resultados com linguagem voltada ao jogador. Usar **Fontes** na página do jogo para a atribuição em local fixo e visível, conforme os termos aplicáveis. |
-| Página do jogo | Abrir o mesmo endereço e a mesma edição pelo Início, pela lista, pela busca ou por um guia em destaque. Exibir a plataforma e validar a referência externa antes de associar conquistas ou guias. Mostrar as definições Steam de The Witcher 3 para PC sem vínculo de perfil. Usar os títulos disponíveis na busca que já encontra conquistas, respeitando o controle de spoilers. As definições, as marcações manuais e os desbloqueios importados têm fontes e estados próprios. |
-| Guias de Platina | Listar e destacar guias publicados, vinculados a um jogo existente. Abrir o guia pela página desse jogo. Mostrar **Guia em criação** quando houver trabalho em andamento registrado e **Guia ainda indisponível** nos demais casos. Validar uma seção interna de The Witcher 3 e um segundo jogo sem guia publicado. Um link com indicação de abertura externa dá acesso à fonte enquanto a seção interna estiver pendente. |
-| Dados locais | Abrir offline os pacotes, guias disponíveis no dispositivo e o progresso salvo, conforme os dados existentes. Informar o que depende da conexão. Preservar marcações, etapas, preferências de spoilers, backups e importações Steam. Manter instalação, atualização e remoção de pacotes no fluxo de manutenção. |
+| Início | Mostrar a seleção editorial, destacar guias e retomar o progresso salvo. |
+| Catálogo de jogos | Permitir a busca por título e plataforma e abrir a ficha correspondente. |
+| Página do jogo | Abrir a mesma edição a partir do Início, do Catálogo e dos Guias. Exibir as definições Steam de The Witcher 3 para PC quando disponíveis. |
+| Guias de Platina | Listar guias publicados e abrir o roteiro na ficha do jogo. |
+| Dados locais | Preservar pacotes instalados, marcações, etapas, preferências e backups. |
 
-### Identidade, serviço e popularidade
-
-O protótipo (`68e0669`) oferece busca, leitura de detalhes e capas opcionais por um serviço local. A tela Início ainda lê somente pacotes instalados. O Catálogo abre a busca online em uma seção separada e tem dois caminhos de detalhes. O cliente Rust aponta para `127.0.0.1:47831`. Esses componentes podem ser reaproveitados no próximo marco com uma primeira lista automática, navegação por páginas e um único fluxo de busca e filtros. [Serviço de desenvolvimento](../proxy-igdb/servidor-igdb.mjs) · [Cliente nativo](../src-tauri/src/catalogo_online.rs) · [Navegação atual](../src/principal.tsx)
-
-Usar a família de rotas `#/jogos/<identificador>` para a página comum. Resolver identificadores dos pacotes e dos links do protótipo para essa página por vínculos verificados de edição e plataforma. Manter o identificador local existente de cada jogo associado como chave de progresso e backup. Usar um identificador estável para cada nova edição e conservar o vínculo com o ID do provedor. Se dois registros forem ambíguos, preservar os dados de ambos até confirmar a associação. O fluxo de aceite deve abrir links antigos e conferir as marcações e preferências depois de reabrir o app e restaurar um backup compatível. [Regras dos pacotes](../src-tauri/src/pacotes.rs) · [Progresso local](../src-tauri/src/progresso_local.rs) · [Backup](../src-tauri/src/backup_local.rs)
-
-O loopback atende ao desenvolvimento. Para a versão do jogador, configurar no build o endereço HTTPS de um serviço acessível com credenciais mantidas do lado do serviço. A primeira abertura deve funcionar em outra máquina ou perfil sem configuração de integração. O ambiente de teste pode usar o serviço local com respostas simuladas ou com credenciais autorizadas. A publicação de um serviço externo depende de autorização.
-
-A FAQ da IGDB admite cache local. O acordo da Twitch exige caminho claro até a fonte, atualização dos dados e retirada nos casos previstos. Para o piloto, manter dados do provedor em memória com prazo limitado, exibir somente capas com uso autorizado e conservar o progresso salvo localmente. Antes de persistir metadados ou imagens para uso offline, conferir os prazos e as regras aplicáveis ao serviço e à distribuição. [Autenticação e limites da IGDB](https://api-docs.igdb.com/#getting-started) · [FAQ da IGDB](https://api-docs.igdb.com/#faq) · [Termos da Twitch](https://legal.twitch.com/legal/developer-agreement)
-
-O PopScore da IGDB documenta visitas às páginas dos jogos e pico de jogadores da Steam em 24 horas, entre outros sinais. Para a primeira seleção multiplataforma, usar visitas às páginas da IGDB se a resposta autenticada confirmar o tipo da métrica, a data de cálculo e a correspondência entre `game_id` e as edições exibidas. Atribuir a métrica em **Fontes** e informar sua base ao lado do título da seção. Se a origem, a data ou a cobertura forem insuficientes, usar **Jogos selecionados** para uma seleção editorial de títulos reais que o catálogo possa resolver. [PopScore e endpoints de popularidade](https://api-docs.igdb.com/#popscore)
-
-### Marcos e aceite no Windows
-
-1. **Escopo e viabilidade.** Registrar os critérios, conferir as fontes, o provedor, as chaves de identidade e os bloqueios. Revisar antes de implementar a primeira lista.
-2. **Catálogo automático.** Partir de perfil limpo, sem pacotes instalados. Abrir Início, conferir jogos visíveis, navegar e carregar mais jogos no Catálogo, filtrar por plataforma e buscar The Witcher 3. Verificar que cada caminho abre a mesma página da edição validada.
-3. **Conquistas e guias.** Integrar as definições Steam e publicar o guia em mudanças separadas para revisão. Abrir The Witcher 3 sem perfil Steam e checar a busca e a marcação manual. Abrir o guia pelo jogo e o destaque pelo Início. Usar Portal 2 como segundo jogo, com **Guia ainda indisponível**. Simular indisponibilidade de rede, reiniciar e retomar o progresso salvo e o conteúdo que estiver no dispositivo.
-4. **Acabamento e verificação.** Aplicar as referências aprovadas de Início e Guias com grafite, prata e ciano reservado a ações e estados. Revisar as demais telas afetadas pela jornada e seguir a aprovação das referências para as abas restantes. Conferir foco, teclado, contraste, janela menor, movimento reduzido, estados de rede e tempos comparáveis com a linha de base. Rodar os testes e compilar para Windows. As ferramentas para criar, revisar e publicar mais guias ficam na v0.8.0.
-
-Cada mudança fica em um commit local para revisão. A próxima começa após a aprovação da anterior.
-
-### Primeira lista, busca e página do jogo
-
-Início e Catálogo usam a mesma primeira resposta do serviço. **Jogos selecionados** é uma seleção editorial de jogos reais consultados por slug. O Catálogo traz a seleção inicialmente e **Carregar mais jogos** acrescenta páginas do provedor, sem repetir os títulos da seleção. Título e plataforma consultam a mesma listagem. A seção **Disponíveis neste dispositivo** conserva a entrada para jogos instalados, inclusive offline. A instalação de pacotes permanece em **Armazenamento**.
-
-Os resultados usam `#/jogos/igdb/<id>`. Os links `#/catalogo/igdb/<id>` do protótipo redirecionam para a página atual. Nesta etapa, quando os metadados da edição estão disponíveis na sessão, a associação com um pacote instalado exige AppID `292030`, edição Remastered, Windows e um único pacote que corresponde a esses dados. Os links locais sem associação confirmada continuam disponíveis com seus próprios identificadores e progresso.
-
-O endereço é definido durante a compilação pela variável `CASA_DA_PLATINA_CATALOGO_URL`. Em desenvolvimento o padrão é `http://127.0.0.1:47831`. Uma revisão local compilada pode indicar o endereço do simulador. A compilação para distribuição depende de um endereço HTTPS acessível e da configuração privada do serviço. O cliente aceita somente uma origem HTTP de loopback ou uma origem HTTPS validada e consulta rotas fixas. As credenciais ficam no serviço.
-
-Na revisão nativa com respostas simuladas e perfil sem pacotes, seis jogos apareceram automaticamente. O destaque, a navegação e a busca abriram o mesmo endereço de The Witcher 3. A revisão navegou por mais duas páginas, aplicou filtros de plataforma, verificou o foco após carregar jogos e conferiu os estados vazio, de falha e offline. Início e Catálogo ficaram sem rolagem horizontal na janela de 1.340 × 792 e na largura emulada de 620. Com um pacote de teste compatível, a página exibiu o guia salvo sem duplicar o título no Catálogo. Após reabrir sem conexão, o link local manteve as marcações, a etapa e a preferência de spoilers. [Validação com os provedores reais](#validação-autenticada-local)
+A associação de um pacote instalado com a ficha de The Witcher 3 exige AppID `292030`, edição Remastered, Windows e um único pacote compatível. As chaves locais continuam identificando o progresso e o backup. [Regras dos pacotes](../src-tauri/src/pacotes.rs) · [Progresso local](../src-tauri/src/progresso_local.rs) · [Backup](../src-tauri/src/backup_local.rs)
 
 ## Piloto do Catálogo com The Witcher 3
 
-**Avaliação em 1 de dezembro de 2026.** The Witcher 3 valida a descoberta automática, a busca, a seleção da edição, as conquistas e uma seção de guia dentro do aplicativo.
+**Avaliação em 1 de dezembro de 2026.** The Witcher 3 valida a busca, a seleção da edição, as conquistas e uma seção de guia dentro do aplicativo.
 
 ### Edição e identificadores
 
 | Fonte | Identificador | Como usar |
 | --- | --- | --- |
-| IGDB | `415005`, The Witcher 3: Wild Hunt Remastered | A consulta autenticada retornou esse ID, o slug `the-witcher-3-wild-hunt-remastered`, a plataforma Windows e a referência Steam `292030`. O ID `1942` corresponde ao jogo de 2015. [Registro público de Remastered](https://www.igdb.com/games/the-witcher-3-wild-hunt-remastered) · [Exemplo oficial do ID 1942](https://api-docs.igdb.com/#expander) |
 | Steam | AppID `292030`, The Witcher 3: Wild Hunt — Remastered no PC | A loja e a Comunidade Steam usam esse AppID. A CD PROJEKT RED confirma a atualização para Remastered na Steam e a inclusão das duas expansões. Usar o AppID para consultar conquistas mesmo quando a busca partir do título original, sem depender da instalação do jogo. [Loja Steam](https://store.steampowered.com/app/292030/) · [Conquistas públicas](https://steamcommunity.com/achievements/292030) · [Comunicado de lançamento](https://www.thewitcher.com/us/en/news/52054/the-witcher-3-the-wild-hunt-remastered-is-available-now) |
-| Portal 2 | IGDB `72` e AppID `620` na loja Steam | A consulta autenticada retornou o jogo com o slug `portal-2` e a plataforma Windows. Portal 2 serve para verificar a navegação e o estado sem guia publicado. [Loja Steam](https://store.steampowered.com/app/620/Portal_2/) · [Registro público na IGDB](https://www.igdb.com/games/portal-2) |
-
-A busca deve reconhecer **The Witcher 3: Wild Hunt** e preferir o resultado Remastered para PC quando a resposta confirmar a associação com o AppID. Confirmar a associação por metadados de referência externa do provedor ou pelo endereço oficial da loja, com plataforma compatível. O título semelhante, por si só, é insuficiente para unir uma expansão, o jogo original, uma edição completa ou um registro de console ao piloto. [Campos de Game e External Game](https://api-docs.igdb.com/#external-game)
-
-### Catálogo IGDB e credenciais
-
-- Para uso local não comercial, a documentação da IGDB orienta registrar uma aplicação **Confidential** no portal de desenvolvedores da Twitch, com 2FA na conta do operador. O processo local do serviço usa o Client ID e o Client Secret para pedir um token de aplicação pelo fluxo `client_credentials`. A busca usa `POST /v4/games` com `Client-ID` e `Authorization: Bearer`. O jogador usa o Catálogo sem conta Twitch. [Requisitos da IGDB](https://api-docs.igdb.com/#getting-started) · [OAuth da Twitch](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/#client-credentials-grant-flow)
-- Reusar os padrões do proxy Node.js e da comunicação nativa para uma operação de busca restrita em execução local. Solicitar nome, slug, tipo de jogo, edição quando informada, plataformas e `cover.image_id`. Habilitar a capa fornecida pelo provedor conforme os direitos aplicáveis àquele uso, com estado sem capa quando o campo ou a autorização estiverem ausentes. A IGDB documenta a entrega pelo seu domínio de imagens, recomenda o proxy para aplicações com WebView e fixa 4 requisições por segundo e até 8 em aberto. Proteger o token e o segredo no processo local do serviço e manter a atribuição à IGDB visível junto aos dados. [Solicitações e limites](https://api-docs.igdb.com/#requests) · [Proxy](https://api-docs.igdb.com/#cors-proxy) · [Imagens](https://api-docs.igdb.com/#images)
-- A FAQ da IGDB admite cache local, enquanto os termos gerais da Twitch condicionam armazenamento, atualização, atribuição e exclusão de dados. A proposta inicial é manter metadados e capas de terceiros em memória, com prazo limitado à sessão e às regras aplicáveis. A persistência desses dados depende de confirmar a permissão aplicável à operação e separar sua retenção da do progresso do jogador. [FAQ da IGDB](https://api-docs.igdb.com/#faq) · [Contrato de desenvolvedor da Twitch, seções VI, VII, IX e Anexo 1](https://legal.twitch.com/en/legal/developer-agreement/)
-
-#### Testar o serviço no Windows
-
-O [roteiro de validação com dados reais](#validação-com-dados-reais) reúne os comandos para iniciar o serviço do Catálogo e testar a seleção, a busca e os detalhes. O serviço local escuta em `127.0.0.1:47831` e usa o token somente em memória.
-
-Na revisão com IGDB simulada, o executável Windows abriu a edição Remastered para PC e preservou a consulta ao voltar. A janela também mostrou carregamento, ausência de resultados, falha do provedor e modo offline, com acesso ao jogo instalado durante a desconexão simulada. Na primeira consulta autenticada, os seis jogos da seleção apareceram, e a busca sem filtro retornou The Witcher 3 e Portal 2. O filtro Windows excluiu esses registros multiplataforma. O serviço agora usa a sintaxe de inclusão em listas da API para filtrar plataformas. [Filtros da IGDB](https://api-docs.igdb.com/#filters)
-
-A prévia local dos detalhes usa a arte publicada pela CD PROJEKT RED no anúncio da edição Remastered. Ela é fornecida pelo simulador de revisão e fica fora dos arquivos do aplicativo. O painel preserva as proporções de imagens verticais e horizontais. A galeria oficial reúne as capturas de tela e os papéis de parede da edição. [Anúncio oficial da edição](https://www.thewitcher.com/us/en/news/52017/announcing-the-witcher-3-wild-hunt-remastered) · [Galeria oficial](https://www.thewitcher.com/br/pt-br/witcher3) · [Termos do centro de imprensa](https://regulations.cdprojektred.com/en/press_regulations)
 
 ### Conquistas Steam
 
@@ -134,19 +87,14 @@ A prévia local dos detalhes usa a arte publicada pela CD PROJEKT RED no anúnci
 
 ### Sondagens ao vivo
 
-Requisições feitas com `fetch` do Node.js, por HTTPS e sem chave, token ou SteamID de jogador. As variáveis de credenciais da IGDB e da Steam estavam ausentes no processo, no usuário e no sistema. Os sites públicos da IGDB, da Steam e da CD PROJEKT RED forneceram referências para identificar os jogos, sem validar a associação devolvida pela API autenticada.
+Requisições à Steam feitas com `fetch` do Node.js, por HTTPS, sem chave ou SteamID de jogador.
 
 | Consulta | Resultado observado |
 | --- | --- |
-| `POST https://api.igdb.com/v4/games`, busca por `The Witcher 3` | HTTP `401`. Faltam o Client ID e o segredo de uma aplicação Twitch confidencial para obter o token e verificar a resposta autenticada. |
-| `POST /v4/games`, lista inicial e filtro pelos slugs de Remastered e Portal 2 | HTTP `401` nas duas chamadas. A primeira página real, seus identificadores e as referências de plataforma e loja dependem das credenciais da aplicação. |
-| `POST /v4/popularity_types` e `POST /v4/popularity_primitives` | HTTP `401` em ambos. O contrato documenta o sinal, e a classificação real fica pendente de confirmação do tipo e da série com dados autenticados. |
 | `GET https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid=292030&l=brazilian` | HTTP `400` sem chave. A documentação exige chave e o processo de teste estava sem `CASA_DA_PLATINA_STEAM_CHAVE`. A resposta com a chave registrada para a aplicação permanece pendente. |
 | `GET https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=292030` | HTTP `200`. A resposta trouxe 78 entradas agregadas com `name` e `percent` na amostra inspecionada. Esse retorno serve para confirmar estatísticas públicas e deixa títulos localizados, descrições e desbloqueios individuais para as respectivas fontes. |
 
 ### Validação autenticada local
-
-No reteste autenticado do Catálogo, a seleção trouxe os seis jogos, e a busca com filtro **PC (Windows)** encontrou The Witcher 3 Remastered (IGDB `415005`, Steam `292030`) e Portal 2 (IGDB `72`).
 
 A chamada autenticada à Steam respondeu HTTP `200` com 78 conquistas em `game.availableGameStats.achievements`. Como o retorno veio sem `gameName`, a leitura do aplicativo descartava a lista. Com a correção, o proxy retornou 78 títulos, 52 descrições e 26 conquistas ocultas. [Método GetSchemaForGame](https://partner.steamgames.com/doc/webapi/ISteamUserStats#GetSchemaForGame)
 
@@ -158,13 +106,13 @@ O serviço HTTPS da versão do jogador ainda precisa ser definido e testado em u
 
 O guia incluído na compilação cobre a **Carta de Gwent de Zoltan Chivay** na edição Remastered 5.02 para PC. O checklist tem dois itens para conferir a coleção e confirmar a carta. A localização em Velen foi conferida nas notas oficiais do patch 5.02. A reprodução em um jogo salvo no qual a carta esteja ausente permanece pendente. [Notas oficiais da versão 5.02](https://www.thewitcher.com/br/pt-br/news/52181/o-patch-5-02-de-the-witcher-3-wild-hunt-remastered-ja-esta-disponivel)
 
-O texto e o checklist são próprios da Casa da Platina. A seção identifica o guia como independente, informa a versão e oferece acesso às notas oficiais. O arquivo de conteúdo contém texto e identificadores de progresso. As capas online continuam sujeitas à configuração de uso do serviço de catálogo. [Arquivo do guia](../conteudo/the-witcher-3-remastered.json) · [Diretrizes de conteúdo de fãs, seção 2](https://www.cdprojektred.com/pt-br/fan-content)
+O texto e o checklist são próprios da Casa da Platina. A seção identifica o guia como independente, informa a versão e oferece acesso às notas oficiais. O arquivo de conteúdo contém texto e identificadores de progresso. [Arquivo do guia](../conteudo/the-witcher-3-remastered.json) · [Diretrizes de conteúdo de fãs, seção 2](https://www.cdprojektred.com/pt-br/fan-content)
 
-A página canônica do piloto é `#/jogos/steam/292030`. A seleção e a busca do catálogo apontam para ela quando a correspondência do AppID e da edição é confirmada. Os links anteriores da IGDB vão para o mesmo endereço após resolverem a edição. O Início e a lista de Guias abrem o roteiro na própria página. A navegação direta e a retomada pelo Início funcionam offline com os metadados mínimos incluídos no app. Portal 2 exibe **Guia ainda indisponível**.
+A página canônica do piloto é `#/jogos/steam/292030`. A seleção e a busca do catálogo apontam para ela quando a correspondência do AppID e da edição é confirmada. O Início e a lista de Guias abrem o roteiro na própria página. A navegação direta e a retomada pelo Início funcionam offline com os metadados mínimos incluídos no app.
 
 O progresso do roteiro publicado usa uma identidade local própria em `progresso.sqlite`. O pacote instalado compatível fica acessível pela página do jogo e mantém a identidade usada nos links anteriores, no progresso e no backup. As conquistas Steam continuam com marcações manuais e importação separadas do roteiro. [Catálogo local](../src-tauri/src/catalogo_local.rs) · [Progresso local](../src-tauri/src/progresso_local.rs) · [Cache da Steam](../src-tauri/src/steam_local.rs)
 
-Em uma prévia Windows com catálogo e Steam simulados, o Início, o Catálogo, a busca e os Guias abriram o mesmo jogo. O link anterior da IGDB e o roteiro de um pacote instalado compatível continuaram acessíveis. Após fechar a prévia, desligar os dois simuladores e reabrir o aplicativo, o Início retomou a etapa e as marcações salvas. Foi possível marcar o item restante e abrir a página pelo catálogo local sem capa e sem definições remotas.
+Em uma prévia Windows com catálogo e Steam simulados, o Início, o Catálogo, a busca e os Guias abriram o mesmo jogo. O roteiro de um pacote instalado compatível continuou acessível. Após fechar a prévia, desligar os dois simuladores e reabrir o aplicativo, o Início retomou a etapa e as marcações salvas. Foi possível marcar o item restante e abrir a página pelo catálogo local sem capa e sem definições remotas.
 
 ## Linha de base no Windows
 
@@ -201,7 +149,7 @@ Os tempos dos fluxos interativos vêm de uma amostra por ação em uma sessão. 
 
 ## Revisão no Windows da v0.7.0
 
-Os endereços dos serviços são definidos na compilação pelas variáveis `CASA_DA_PLATINA_CATALOGO_URL` e `CASA_DA_PLATINA_STEAM_URL_PROXY`. A variável Steam no processo do aplicativo continua disponível para testar outro proxy. A chave Steam e as credenciais da IGDB ficam nos respectivos serviços. [Configuração do proxy Steam](../proxy-steam/README.md) · [Autenticação da IGDB](https://api-docs.igdb.com/#authentication)
+Para distribuição, defina a origem HTTPS do proxy Steam com `CASA_DA_PLATINA_STEAM_URL_PROXY` na compilação. Para desenvolvimento, a variável no processo do aplicativo permite testar outro proxy. A chave Steam fica no servidor. [Configuração do proxy Steam](../proxy-steam/README.md)
 
 - Gerado um instalador NSIS x64 com versão `0.7.0`, identidade isolada e endereços locais. O 7-Zip confirmou a integridade da extração e a licença do Leaflet extraída tem o mesmo SHA-256 da licença no projeto. A revisão usou o executável extraído e iniciou o processo sem as variáveis dos serviços.
 - Em perfil sem pacotes ou conta vinculada, os simuladores forneceram os jogos iniciais. A revisão passou por paginação, busca, resposta vazia, falha do provedor, edição do piloto e Portal 2. Depois de perder a conexão, a página do jogo voltou a mostrar a capa ao reconectar. Após reiniciar com os serviços desligados, o Início retomou o guia e o checklist. A marcação Steam permanecia no perfil, e a lista informou que precisa de conexão para carregar.
@@ -234,34 +182,13 @@ Em uma amostra adicional com o processo de The Witcher 3 aberto (DirectX 12), a 
 
 ### Pendências para distribuição
 
-O Catálogo e as conquistas passaram na validação autenticada local. A entrega local usa a versão `0.7.0` nos arquivos de compilação. Para distribuir o instalador, ainda faltam as duas origens HTTPS que o executável do jogador usará e a verificação em um perfil limpo ligado a esses serviços. O [roadmap](roadmap.md#distribuição-no-windows) acompanha essa etapa.
+Para distribuir os recursos Steam online, configure uma origem HTTPS para o proxy e confira a primeira abertura em um perfil Windows limpo. O [roadmap](roadmap.md#distribuição-no-windows) acompanha essa etapa.
 
 ### Validação com dados reais
 
-O Início preenche a seleção editorial com jogos retornados pelo serviço da IGDB. O mesmo catálogo carrega páginas adicionais e busca por título ou plataforma. A associação do piloto usa a edição Remastered para Windows e a referência Steam `292030`. O guia incluído na compilação abre nessa página e salva seu checklist separadamente das conquistas Steam. Após reiniciar offline, o guia, os pacotes instalados e o progresso local continuam disponíveis. O catálogo online, as capas e a lista de conquistas precisam carregar em uma sessão conectada.
+#### Preparar o proxy Steam local
 
-#### Preparar os serviços locais
-
-Execute os comandos em terminais separados, na raiz do projeto. A IGDB usa o Client ID e o Client Secret de uma aplicação Twitch do tipo **Confidential**. A operação `GetSchemaForGame` usa uma chave de usuário da Steam Web API associada à aplicação. Os segredos são inseridos nos prompts protegidos dos serviços. Para revisar capas, habilite `CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS` somente se o uso estiver autorizado. [Credenciais da IGDB](https://api-docs.igdb.com/#account-creation) · [Registro de chave Steam](https://steamcommunity.com/dev/apikey) · [Método GetSchemaForGame](https://partner.steamgames.com/doc/webapi/ISteamUserStats#GetSchemaForGame)
-
-1. Na Twitch, tenha a autenticação em dois fatores ativa. No console de desenvolvedores, registre a Casa da Platina, selecione **Confidential** e adicione `https://localhost` em **OAuth Redirect URLs**. O endereço serve para preencher o cadastro. Para consultar a IGDB, o serviço usa o Client ID e o Client Secret diretamente. Abra **Manage**, anote o Client ID e use **New Secret** para gerar o segredo da nova aplicação. [Console da Twitch](https://dev.twitch.tv/console/apps) · [Credenciais da IGDB](https://api-docs.igdb.com/#account-creation)
-2. Na Steam, entre na página de registro da Web API e solicite uma chave de usuário associada à Casa da Platina. A Valve pede um domínio para associar à chave. [Registro na Comunidade Steam](https://steamcommunity.com/dev/apikey) · [Tipos de chave Steam](https://partner.steamgames.com/doc/webapi_overview/auth#user-keys)
-
-Se houver um simulador nas portas `47831` ou `8787`, encerre-o pelo terminal em que foi iniciado.
-
-No terminal do Catálogo, inicie o serviço em `127.0.0.1:47831`.
-
-```powershell
-$segredo = Read-Host 'Client Secret da aplicação Twitch' -AsSecureString
-try {
-    $env:CASA_DA_PLATINA_IGDB_CLIENTE = Read-Host 'Client ID da aplicação Twitch'
-    $env:CASA_DA_PLATINA_IGDB_SEGREDO = [pscredential]::new('igdb', $segredo).GetNetworkCredential().Password
-    node .\proxy-igdb\iniciar.mjs
-} finally {
-    Remove-Item Env:CASA_DA_PLATINA_IGDB_CLIENTE, Env:CASA_DA_PLATINA_IGDB_SEGREDO -ErrorAction SilentlyContinue
-    $segredo.Dispose()
-}
-```
+A operação `GetSchemaForGame` usa uma chave de usuário da Steam Web API. Use uma chave autorizada para a aplicação. [Registro de chave Steam](https://steamcommunity.com/dev/apikey) · [Método GetSchemaForGame](https://partner.steamgames.com/doc/webapi/ISteamUserStats#GetSchemaForGame)
 
 No terminal da Steam, inicie o serviço em `127.0.0.1:8787`.
 
@@ -276,35 +203,18 @@ try {
 }
 ```
 
-#### Conferir os serviços e abrir um perfil limpo
+#### Conferir o proxy e abrir um perfil limpo
 
-Em um terceiro terminal, confira as respostas dos serviços. O resultado esperado é uma seleção inicial com jogos, a mesma edição de The Witcher 3 no Início e na busca, e uma lista Steam com títulos. A verificação usa apenas AppID, sem vínculo de perfil.
+Em outro terminal, consulte as definições de The Witcher 3 pelo AppID.
 
 ```powershell
-$catalogo = 'http://127.0.0.1:47831'
 $steam = 'http://127.0.0.1:8787'
-$inicio = Invoke-RestMethod "$catalogo/v1/catalogo" -Method Post -ContentType 'application/json' `
-    -Body '{"termo":"","plataforma":null,"pagina":0}'
-$busca = Invoke-RestMethod "$catalogo/v1/catalogo" -Method Post -ContentType 'application/json' `
-    -Body '{"termo":"The Witcher 3","plataforma":6,"pagina":0}'
-$selecaoDoPiloto = @($inicio.jogos | Where-Object { $_.slug -eq 'the-witcher-3-wild-hunt-remastered' })
-$piloto = @($busca.jogos | Where-Object { $_.slug -eq 'the-witcher-3-wild-hunt-remastered' })
-if ($selecaoDoPiloto.Count -ne 1 -or $piloto.Count -ne 1 -or
-    $piloto[0].id_aplicativo_steam -ne 292030 -or $selecaoDoPiloto[0].id_aplicativo_steam -ne 292030 -or
-    $selecaoDoPiloto[0].identificador -ne $piloto[0].identificador) {
-    throw 'O Início e a busca precisam identificar a mesma edição Remastered na Steam para Windows.'
-}
 $definicoes = Invoke-RestMethod "$steam/v1/definicoes-conquistas" -Method Post -ContentType 'application/json' `
     -Body '{"idAplicativo":292030}'
 if (!($definicoes.dados | Where-Object { $_.titulo })) {
     throw 'A Steam precisa retornar definições com título para o piloto.'
 }
-[pscustomobject]@{
-    JogosNoInicio = @($inicio.jogos).Count
-    IdIGDBDoPiloto = $piloto[0].identificador
-    AppIDSteam = $piloto[0].id_aplicativo_steam
-    Conquistas = @($definicoes.dados).Count
-}
+@($definicoes.dados).Count
 ```
 
 Prepare as dependências conforme o README. Use um identificador de teste exclusivo para abrir a janela sem importar pacotes ou progresso de outro perfil. Use o mesmo arquivo de configuração ao reabrir para conferir a persistência.
@@ -314,14 +224,13 @@ pnpm.cmd install --frozen-lockfile
 $configuracao = Join-Path $env:TEMP "casa-da-platina-validacao-$PID.json"
 @{ productName = 'Casa da Platina Revisao'; version = '0.7.0'; identifier = "com.casadaplatina.teste.validacao$PID" } |
     ConvertTo-Json | Set-Content -LiteralPath $configuracao -Encoding ASCII
-$env:CASA_DA_PLATINA_CATALOGO_URL = $catalogo
 $env:CASA_DA_PLATINA_STEAM_URL_PROXY = $steam
 pnpm.cmd tauri dev --config $configuracao
 ```
 
 1. Abra **Início** e confirme que os jogos aparecem sem digitar uma busca. Abra The Witcher 3 pelo destaque, pelo Catálogo e pela busca. Confira que os três caminhos abrem a página `#/jogos/steam/292030`.
 2. Em **Conquistas Steam**, confira títulos e descrições reais, marque uma conquista visível e busque pelo título no Início. Em **Guias em destaque**, abra a seção de Gwent, salve a etapa e marque um item do checklist.
-3. Abra Portal 2 pelo Catálogo e confirme **Guia ainda indisponível**. Feche o aplicativo, encerre os dois serviços com `Ctrl+C` e abra novamente com o mesmo arquivo de configuração. O Início deve retomar o guia e o checklist. Ao restaurar os serviços, confira a marcação Steam depois que a lista recarregar.
+3. Feche o aplicativo e encerre o proxy com `Ctrl+C`. Reabra com o mesmo arquivo de configuração e confira o guia e o checklist no Início. Reinicie o proxy para conferir a lista de conquistas Steam.
 
 #### Rodar os testes e compilar a revisão
 
@@ -332,7 +241,7 @@ cargo test --manifest-path src-tauri/Cargo.toml --locked
 pnpm.cmd tauri build --config $configuracao -- --locked
 ```
 
-O instalador local usa os endereços definidos no terminal da compilação. Para testar a distribuição, compile com as origens HTTPS autorizadas e repita a primeira abertura em outro perfil Windows sem serviços locais nem configuração no processo do jogador.
+O instalador usa o endereço do proxy Steam definido no terminal da compilação. Para conferir a distribuição, compile com a origem HTTPS do proxy e repita a primeira abertura em outro perfil Windows.
 
 #### Histórico do piloto
 

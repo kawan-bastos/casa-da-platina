@@ -16,7 +16,6 @@ A aba **Desempenho** saiu das configurações junto com seu ícone, seus control
 
 - **Efeitos visuais.** O carrossel do Início continua automático com setas e respeita a preferência de movimento do sistema, assim como o brilho do perfil, a arte da retomada e a borda de **Meu progresso**. A pausa do WebView2 ao minimizar continua no fluxo nativo. [Comportamento da janela](desempenho-da-janela.md)
 - **Rolagem do Catálogo.** A fileira **Jogos para descobrir** usa rolagem horizontal manual e exibe a barra quando os cartões excedem a largura da área. A animação que percorria a fileira e os eventos usados para pausá-la foram removidos.
-- **Capas e artes.** Os cartões usam a qualidade padrão. O cliente, o comando Tauri e o proxy IGDB deixaram de oferecer a variante econômica. As rotas de imagem do proxy atualizado passam a rejeitar pedidos antigos que enviem `variante`. As rotas e os tamanhos padrão e alternativos continuam disponíveis. O caso de teste exclusivo das variantes econômicas foi removido. [Contrato de imagens](desenvolvimento.md#empacotar-a-beta-para-publicação)
 
 A remoção inicial foi registrada sem testes ou compilação. Em seguida, a pedido do usuário, o Vite compilou 184 módulos em 2,14 s e emitiu o aviso de tamanho do JavaScript principal. O Tauri concluiu em 30,79 s no perfil `dev [unoptimized + debuginfo]` e gerou `src-tauri/target/debug/casa-da-platina.exe` com o perfil isolado `com.casadaplatina.ensaio-pomar`. O sandbox bloqueou o acesso do Tauri a `../dist` na primeira tentativa. A compilação foi concluída ao repetir com acesso local. Sem testes, abertura do aplicativo ou instalador. [Procedimento de compilação debug](desenvolvimento.md#compilação-debug-solicitada-pelo-usuário)
 
@@ -477,7 +476,7 @@ Em 5 de dezembro de 2026, o build local gerou `src-tauri/target/release/bundle/n
 | Desinstalação | Em outra execução sobre a v0.10.0 de ensaio, **Desinstalar** removeu o executável, o desinstalador e a entrada no Windows e encerrou o fluxo. O banco de progresso permaneceu na pasta de dados. |
 | Atualizador | A v0.10.0 recebeu o aviso da v0.11.0 pelo manifesto HTTPS local. **Baixar e instalar** baixou uma vez a cópia NSIS de ensaio assinada para a versão 0.11.0, instalou em modo passivo e reabriu o executável. O registro, a versão do arquivo e o hash do executável instalado corresponderam ao pacote servido. O certificado local e as chaves descartáveis foram usados apenas no ensaio. A configuração de distribuição continua com validação TLS normal. |
 | Guia publicado | **Guias de Platina** e o destaque do Início mostraram apenas The Witcher 3. O guia e o seletor abriram na versão instalada para Steam, Xbox e PlayStation. A suíte de conteúdo cobre os capítulos, as duas expansões, as edições PS4 e PS5 e a separação das listas por plataforma. |
-| Catálogo online | A ficha abriu com o conteúdo incluído e avisou que as capturas estavam indisponíveis. A compilação local estava sem a origem de produção. A capa, a arte panorâmica, a galeria e a busca real pela IGDB aguardam o serviço público. |
+| Catálogo | A ficha abriu com o conteúdo incluído. |
 | Steam | **Iniciar platina** ativou o acompanhamento e registrou um desbloqueio do cache real da Steam após a instalação limpa. O vínculo, a importação de biblioteca, a sincronização de conquistas e o histórico online aguardam o serviço Steam Web API. |
 | Testes automatizados | Passaram a formatação Rust, a suíte Rust em modo release, 63 testes Node.js, a checagem TypeScript e o build Vite. Os testes de contrato dos proxies entraram na suíte com respostas controladas. |
 
@@ -485,7 +484,6 @@ Os caminhos de instalação, atualização e remoção usaram cópias com nome e
 
 | Bloqueio de publicação | Dependência |
 | --- | --- |
-| Capa, arte, capturas e busca na IGDB | Origem HTTPS para `CASA_DA_PLATINA_CATALOGO_URL`, proxy de catálogo implantado, Client ID e Client Secret privados e envio de imagens ativado no servidor com `CASA_DA_PLATINA_IGDB_EXIBIR_CAPAS=1`. |
 | Recursos Steam Web API | Origem HTTPS para `CASA_DA_PLATINA_STEAM_URL_PROXY`, proxy implantado com `CASA_DA_PLATINA_STEAM_CHAVE` no servidor e um perfil Steam autorizado com biblioteca e conquistas visíveis para o ensaio online. |
 | Canal de atualização público | Chave de produção do atualizador, URL HTTPS do manifesto da beta, artefato assinado e download de atualização verificado pelo canal público. |
 
@@ -501,7 +499,7 @@ O build incluiu as 14 imagens SVG e os 63 testes Node passaram. No Edge, em 430 
 
 ### Revisão do roteiro e catálogo no instalador
 
-Uma revisão anterior à beta testou o catálogo local com vários exemplos. A beta inclui The Witcher 3 na seleção local pesquisável. Com o serviço HTTPS configurado, a busca usa o catálogo online e mostra a disponibilidade de guia na ficha de cada jogo.
+Uma revisão anterior à beta testou o catálogo local com vários exemplos. A beta inclui The Witcher 3 na seleção local pesquisável.
 
 O roteiro tem 13 capítulos ordenados, com um capítulo aberto por vez. Cada capítulo tem um diagrama original de percurso, passos com locais e personagens, avisos antes da ação, checklists e uma referência externa contextual. Os catálogos de objetivos de Steam, Xbox e PlayStation aparecem em painéis filtráveis, com passos numerados nos desafios de exploração, combate e alquimia. A edição PS4 segue disponível com progresso separado do PS5. Os diagramas são parte da interface offline. As imagens e demonstrações de terceiros ficam nas páginas de autoria indicada. O texto dos capítulos é carregado ao entrar no guia.
 
@@ -635,10 +633,9 @@ Os quatro ciclos automatizados chamaram a mesma rotina nativa usada pelo ícone 
 
 ### Repetir a medição
 
-1. Prepare o catálogo e use a mesma origem em `CASA_DA_PLATINA_CATALOGO_URL` nas duas compilações. Gere um executável otimizado por versão com um identificador de perfil de teste. Para a v0.9.0, use uma cópia separada do código em `c15bb1a`. No exemplo abaixo, use a origem do seu serviço de teste. Preserve uma cópia de cada executável antes de compilar o outro. [Preparar o catálogo](ux-v0.7.0.md#preparar-os-serviços-locais)
+1. Gere um executável otimizado por versão com um identificador de perfil de teste. Para a v0.9.0, use uma cópia separada do código em `c15bb1a`. Preserve uma cópia de cada executável antes de compilar o outro.
 
    ```powershell
-   $env:CASA_DA_PLATINA_CATALOGO_URL = 'http://127.0.0.1:47831'
    $perfilDeMedicao = "com.casadaplatina.medicao.$([guid]::NewGuid().ToString('N'))"
    $configuracaoDeMedicao = Join-Path $env:TEMP "$perfilDeMedicao.json"
    @{ identifier = $perfilDeMedicao } | ConvertTo-Json -Compress |
