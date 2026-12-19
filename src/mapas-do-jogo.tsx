@@ -1,4 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { isTauri } from '@tauri-apps/api/core';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { normalizarTextoDeBusca } from './busca';
 import { marcadorConcluido, revelarMarcadores, type MarcacoesDoMapa, type MarcadorVisivel } from './marcadores-do-mapa';
 import type { Guia, Mapa, MarcadorDeMapa, RegiaoDeMapa } from './pacotes';
@@ -13,6 +15,7 @@ import { ProtecaoDoMapa } from './protecao-do-mapa';
 import { Icone } from './inicio';
 
 const MapaDaRegiao = lazy(() => import('./mapa-da-regiao'));
+const janelaDoAplicativo = isTauri() ? getCurrentWindow() : null;
 const coresDeCamadas = ['#7dd3fc', '#fbd180', '#b7e480', '#fcafab', '#86e2d5', '#f6efd2'];
 const tamanhoDaPagina = 40;
 const ordemDasCategorias = ['locais-de-poder', 'gwent', 'contratos', 'tesouros', 'viagem', 'servicos'];
@@ -51,34 +54,86 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
   const [identificadorMapa, definirMapa] = useState('');
   const secao = useRef<HTMLElement>(null);
   const [telaCheia, definirTelaCheia] = useState(false);
+  const [erroDeTelaCheia, definirErroDeTelaCheia] = useState(false);
+  const janelaEmTelaCheiaPeloMapa = useRef(false);
+  const alternandoTelaCheia = useRef(false);
   const titulo = useRef<HTMLHeadingElement>(null);
   const mapa = mapas?.find((entrada) => entrada.identificador === identificadorMapa) ?? mapas?.[0];
 
+  const restaurarMapaNaFicha = useCallback(() => {
+    janelaEmTelaCheiaPeloMapa.current = false;
+    definirTelaCheia(false);
+    definirErroDeTelaCheia(false);
+    secao.current?.querySelector<HTMLButtonElement>('.alternar-tela-cheia')?.focus();
+  }, []);
+
+  const alternarTelaCheia = useCallback(async () => {
+    const elemento = secao.current;
+    if (!elemento || alternandoTelaCheia.current) return;
+    alternandoTelaCheia.current = true;
+    definirErroDeTelaCheia(false);
+    try {
+      if (telaCheia) {
+        if (janelaDoAplicativo && janelaEmTelaCheiaPeloMapa.current) await janelaDoAplicativo.setFullscreen(false);
+        else if (document.fullscreenElement === elemento) await document.exitFullscreen();
+        restaurarMapaNaFicha();
+      } else {
+        try {
+          if (janelaDoAplicativo) {
+            if (!await janelaDoAplicativo.isFullscreen() && secao.current === elemento) {
+              await janelaDoAplicativo.setFullscreen(true);
+              if (secao.current !== elemento) {
+                await janelaDoAplicativo.setFullscreen(false);
+                return;
+              }
+              janelaEmTelaCheiaPeloMapa.current = true;
+            }
+          } else {
+            await elemento.requestFullscreen();
+          }
+        } catch {
+          // Se o host recusar a expansão, o painel ainda ocupa a área da janela.
+        }
+        if (secao.current === elemento) definirTelaCheia(true);
+      }
+    } catch {
+      if (secao.current === elemento) definirErroDeTelaCheia(true);
+    } finally {
+      alternandoTelaCheia.current = false;
+    }
+  }, [telaCheia, restaurarMapaNaFicha]);
+
   useEffect(() => {
     if (!telaCheia) return;
-    function encerrar() {
-      definirTelaCheia(false);
-      secao.current?.querySelector<HTMLButtonElement>('.alternar-tela-cheia')?.focus();
+    let vigente = true;
+    const mudou = () => { if (!document.fullscreenElement) restaurarMapaNaFicha(); };
+    function sair(evento: KeyboardEvent) {
+      if (evento.key !== 'Escape' || document.fullscreenElement) return;
+      evento.preventDefault();
+      void alternarTelaCheia();
     }
-    const mudou = () => { if (!document.fullscreenElement) encerrar(); };
-    const sair = (evento: KeyboardEvent) => {
-      if (evento.key === 'Escape' && !document.fullscreenElement) encerrar();
-    };
+    function aoRedimensionar() {
+      if (!janelaDoAplicativo || !janelaEmTelaCheiaPeloMapa.current || alternandoTelaCheia.current) return;
+      void janelaDoAplicativo.isFullscreen().then((expandida) => {
+        if (vigente && !expandida && janelaEmTelaCheiaPeloMapa.current && !alternandoTelaCheia.current) restaurarMapaNaFicha();
+      }).catch(() => { /* A saída pelo botão e pela tecla Esc continua disponível. */ });
+    }
     document.addEventListener('fullscreenchange', mudou);
     document.addEventListener('keydown', sair);
-    return () => { document.removeEventListener('fullscreenchange', mudou); document.removeEventListener('keydown', sair); };
-  }, [telaCheia]);
+    window.addEventListener('resize', aoRedimensionar);
+    return () => {
+      vigente = false;
+      document.removeEventListener('fullscreenchange', mudou);
+      document.removeEventListener('keydown', sair);
+      window.removeEventListener('resize', aoRedimensionar);
+    };
+  }, [telaCheia, alternarTelaCheia, restaurarMapaNaFicha]);
 
-  async function alternarTelaCheia() {
-    if (telaCheia) {
-      if (document.fullscreenElement === secao.current) await document.exitFullscreen();
-      definirTelaCheia(false);
-    } else {
-      try { await secao.current?.requestFullscreen(); }
-      catch { /* WebViews sem tela cheia nativa usam toda a área da janela. */ }
-      definirTelaCheia(true);
-    }
-  }
+  useEffect(() => () => {
+    if (!janelaDoAplicativo || !janelaEmTelaCheiaPeloMapa.current) return;
+    janelaEmTelaCheiaPeloMapa.current = false;
+    void janelaDoAplicativo.setFullscreen(false).catch(() => { /* A janela também pode estar sendo fechada. */ });
+  }, []);
 
   useEffect(() => {
     if (aberto && focarAoAbrir) secao.current?.scrollIntoView({ block: 'start' });
@@ -90,6 +145,7 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
 
   return (
     <section ref={secao} className={`mapas-do-jogo ${contexto.integrado ? 'mapa-integrado' : 'painel'}${telaCheia ? ' mapa-em-tela-cheia' : ''}`} aria-label="Mapa interativo">
+      {erroDeTelaCheia && <p className="aviso aviso-erro" role="alert">Não foi possível sair da tela cheia. Tente novamente.</p>}
       {!contexto.integrado && <div className="cabecalho-mapas">
         <div>
           <h2 id="titulo-mapas" ref={titulo} tabIndex={-1}>Mapas interativos</h2>
