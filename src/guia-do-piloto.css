@@ -129,6 +129,11 @@
 .corpo-dos-detalhes-da-preparacao { padding: 0 0.8rem 0.75rem; }
 .corpo-dos-detalhes-da-preparacao > section { margin-block-start: 0.65rem; }
 .corpo-dos-detalhes-da-preparacao > section h5 { margin-block-end: 0.2rem; }
+.corpo-do-acompanhamento > section {
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--borda);
+}
 @container (max-width: 34rem) {
   .grade-da-preparacao { grid-template-columns: minmax(0, 1fr); }
 }

@@ -300,7 +300,7 @@ export function PreparacaoDoGuia({ aviso, plataforma, conquistas, idDaPlatina, n
     </div>}
     <details className="detalhes-da-preparacao">
       <summary>Como acompanhar no app <Icone nome="chevron" /></summary>
-      <div className="corpo-dos-detalhes-da-preparacao">
+      <div className="corpo-dos-detalhes-da-preparacao corpo-do-acompanhamento">
         <p>Use <strong>Iniciar platina</strong> para registrar a jornada desta edição. {plataforma === 'steam' && steamIntegrada
           ? 'O app acompanha os desbloqueios da conta Steam selecionada.'
           : 'Consulte os desbloqueios na plataforma em que estiver jogando.'}</p>
