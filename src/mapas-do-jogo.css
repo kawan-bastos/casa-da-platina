@@ -21,12 +21,7 @@
 }
 
 .filtro-de-concluidos { justify-self: start; }
-.mapa-do-witcher { display: grid; gap: 0.9rem; min-width: 0; }
-.mapa-do-witcher p { line-height: 1.6; }
 .aviso-do-mapa { padding: 1rem; border-left: 3px solid var(--azul-claro); background: #122633; }
-.mapa-do-witcher .mapas-do-jogo { margin-block: 0; }
-.mapa-do-witcher .vinculos-guia-publicado { display: grid; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.85rem; }
-.creditos-do-mapa { padding-top: 0.75rem; }
 
 .camadas-mapa {
   display: flex;
@@ -87,7 +82,6 @@
 
 .area-mapa:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: -2px; }
 .moldura-mapa .area-mapa-terreno { background: #242321; }
-.mapa-do-witcher .area-mapa { height: clamp(24rem, 66vh, 44rem); }
 .icone-local-do-mapa:hover, .icone-local-do-mapa:focus-visible, .icone-local-do-mapa.icone-local-selecionado { filter: drop-shadow(0 1px 2px #111); }
 .icone-local-do-mapa:focus-visible, .icone-local-selecionado {
   outline: 2px solid #8cddff; outline-offset: 4px; border-radius: 2px;

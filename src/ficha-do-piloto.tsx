@@ -183,7 +183,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
   const alvoDaConquista = conquistaSelecionada || (destino?.secao === 'conquistas' ? destino.conquista : undefined);
   const secao = conquistaSelecionada !== null || destino?.secao === 'conquistas' ? 'conquistas'
     : pacoteInstalado || destinoPublicado ? 'guia' : 'geral';
-  const mostraGuiaPublicado = (secao === 'guia' || mostraMapa) && !pacoteInstalado;
+  const usaTopoCompacto = mostraMapa || (secao === 'guia' && !pacoteInstalado);
   const rastreamento = useRastreamentoSteam();
   const platina = usePlatinasSteam().get(292030);
   const percentualDaPlatina = platina?.progresso && platina.progresso.total > 0
@@ -237,8 +237,8 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
 
   return (
     <>
-      <div className={`ficha-piloto${mostraGuiaPublicado ? ' ficha-piloto-com-guia' : ''}${mostraMapa ? ' ficha-piloto-com-mapa' : ''}`}>
-        {mostraGuiaPublicado ? <TopoDaFichaDoGuia titulo={guiaPublicado.jogo.titulo} tituloRef={titulo}
+      <div className={`ficha-piloto${usaTopoCompacto ? ' ficha-piloto-com-guia' : ''}`}>
+        {usaTopoCompacto ? <TopoDaFichaDoGuia titulo={guiaPublicado.jogo.titulo} tituloRef={titulo}
           plataformas={plataformasDaFicha} arte={imagensIncluidasDoWitcher.destaque}
           capa={imagensIncluidasDoWitcher.capa}
           resumo={mostraMapa && platina?.ativa && <span className="indicador-platina-em-andamento" role="status"
@@ -257,8 +257,8 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
         <AbasDaFicha abas={abas} selecionada={mostraMapa ? 'mapa' : secao} />
         <div className="conteudo-ficha">
           {mostraMapa && <MapaDoWitcher plataforma={escolha.plataforma} origem={origem} marcador={destino.marcador} />}
-          {!mostraGuiaPublicado && secao !== 'guia' && mostraSteam && <SituacaoDaPlatinaSteam />}
-          {secao === 'guia' && (pacoteInstalado || (
+          {!usaTopoCompacto && secao !== 'guia' && mostraSteam && <SituacaoDaPlatinaSteam />}
+          {!mostraMapa && secao === 'guia' && (pacoteInstalado || (
             <>
               <Suspense fallback={<p role="status">Abrindo o roteiro…</p>}>
                 <GuiaDoPiloto destino={destinoPublicado} origem={origem} progresso={progressoGuia}
@@ -268,7 +268,7 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
             </>
           ))}
         </div>
-        {!mostraGuiaPublicado && <aside className="lateral-ficha" aria-label="Resumo do jogo">
+        {!usaTopoCompacto && <aside className="lateral-ficha" aria-label="Resumo do jogo">
           {secao !== 'geral' && <section className="painel painel-ficha" aria-labelledby="progresso-ficha">
             <h2 id="progresso-ficha"><Icone nome="trofeu" /> Meu progresso</h2>
             <div className="progresso-ficha">

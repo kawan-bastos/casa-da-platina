@@ -4,7 +4,7 @@ import { guiaPublicado } from './guia-publicado';
 import { guiasDoWitcher, type PlataformaDoGuia } from './guia-do-witcher';
 import { alvoDoPassoDoMapa, ePontoDeHeartsOfStone, ePontoDeBloodAndWine, fonteDoMapaDoWitcher, fonteDoMapaDeVelen, fonteDoMapaDeSkellige, fonteDoMapaDeKaerMorhen, fonteDoMapaDeToussaint, mapasDoWitcher } from './mapa-do-witcher';
 import type { MarcadorDeMapa, RegiaoDeMapa } from './pacotes';
-import { MapasDoJogo } from './mapas-do-jogo';
+import { CreditosDoMapa, MapasDoJogo } from './mapas-do-jogo';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import { useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
@@ -46,8 +46,13 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
     const expansaoDeToussaint = regiao.marcadores.filter(ePontoDeBloodAndWine);
     const grupos = [{ titulo: 'Jogo base', pontos: base }, { titulo: 'Hearts of Stone', pontos: expansao },
       { titulo: 'Blood and Wine', pontos: expansaoDeToussaint }].filter(({ pontos }) => pontos.length > 0);
-    return <div className="progresso-do-mapa" title={`${perfil} · ${regiao.titulo} · Pontos concluídos`} role="status">
-      {marcados ? grupos.map(({ titulo, pontos }) => <span key={titulo}>{titulo}: <strong>{pontos.filter(({ identificador }) => marcados.has(identificador)).length} de {pontos.length}</strong><span className="rotulo-acessivel"> pontos concluídos</span></span>) : 'Carregando progresso…'}
+    return <div className="progresso-do-mapa" title={`${perfil} · ${regiao.titulo}`} role="status">
+      {marcados ? grupos.map(({ titulo, pontos }) => <span key={titulo}>
+        <span>{titulo}</span>
+        <span className="total-do-grupo-do-mapa">
+          <strong>{pontos.filter(({ identificador }) => marcados.has(identificador)).length}</strong> de {pontos.length} pontos concluídos
+        </span>
+      </span>) : controle.estado.estado === 'erro' ? 'Progresso indisponível.' : 'Carregando progresso…'}
     </div>;
   }
   function vinculos(ponto: MarcadorVisivel) {
@@ -72,7 +77,7 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
       }, origem)}>{lista.titulo} · checklist</a>)}
     </nav>;
   }
-  return <div ref={topo} tabIndex={-1} aria-label="Mapas interativos de The Witcher 3" className="mapa-do-witcher">
+  return <div ref={topo} tabIndex={-1} aria-label="Mapas interativos de The Witcher 3" className="mapa-da-ficha">
     <MapasDoJogo pacote="mapa-incluido-pomar-branco" mapas={mapas} guia={guiasDoWitcher[plataforma]}
       controle={controle} conquistasSteam={semConquistas} abrirAoEntrar focarAoAbrir={false} cartografias={cartografias} integrado
       informacaoDaRegiao={informacaoDaRegiao} filtrarMarcador={filtrarMarcador}
@@ -81,8 +86,7 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
         Mostrar Hearts of Stone
       </button>}
       conclusaoIndividual renderizarVinculos={vinculos} marcadorInicial={marcador} />
-    <details className="fontes-ficha creditos-do-mapa">
-      <summary>Progresso, fontes e licença · mapa da comunidade</summary>
+    <CreditosDoMapa>
       <p>{perfil}. Marque cada ponto depois de conferir o resultado no jogo. O aplicativo não detecta visitas ou coletas.
         As marcações do mapa, os checklists do guia e os desbloqueios Steam são independentes.
         Os contadores separam jogo base, Hearts of Stone e Blood and Wine; ocultar pontos não altera suas conclusões ou os totais de cada grupo.
@@ -133,6 +137,6 @@ function ConteudoDoMapa({ plataforma, identificador, conta, perfil, origem, marc
         As cartas do baralho de Skellige da expansão não fazem parte da coleção do jogo base.
         Outros mundos e mapas de interiores ficam para etapas futuras. Pontos de subsolo são indicados sobre a superfície, com aviso de acesso no cartão.</p>
       <p>Projeto de fã não oficial, sem aprovação ou endosso da CD PROJEKT RED. The Witcher e suas marcas pertencem aos respectivos titulares.</p>
-    </details>
+    </CreditosDoMapa>
   </div>;
 }

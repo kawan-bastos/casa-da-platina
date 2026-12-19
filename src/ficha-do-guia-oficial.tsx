@@ -150,11 +150,11 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
     </FichaDeConquistas>;
   }
 
-  return <div className={`ficha-piloto ficha-piloto-com-guia${aba === 'mapa' ? ' ficha-piloto-com-mapa' : ''}`}>
+  return <div className="ficha-piloto ficha-piloto-com-guia">
     <TopoDaFichaDoGuia titulo={entrada.titulo} tituloRef={titulo} arte={arte}
       capa={capa} plataformas={plataformas}>{acao}</TopoDaFichaDoGuia>
     <AbasDaFicha abas={paginas} selecionada={aba} />
-    <div className={aba === 'mapa' ? 'conteudo-ficha conteudo-ficha-com-mapa-oficial' : 'conteudo-ficha'}>
+    <div className="conteudo-ficha">
       {aba === 'guia' && <GuiaOficial id={id} dados={dados} edicao={edicao} escolher={escolher} progresso={progresso}
         destino={destino} origem={origem} conquistas={conquistas} listas={listas} marcadas={marcadas} sincronizadas={sincronizadas}
         mostrarContagem={mostrarContagem} mapa={mapa} />}

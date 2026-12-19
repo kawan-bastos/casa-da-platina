@@ -3,7 +3,7 @@ import type { IconeDoMapa } from './cartografia-do-witcher';
 import { caminhoDaFichaOficial, type OrigemDaFicha } from './destinos-do-inicio';
 import type { ConquistaDaFicha, DadosDaFichaOficial } from './formato-do-guia-oficial';
 import type { MapaPublicado } from './mapa-online';
-import { MapasDoJogo } from './mapas-do-jogo';
+import { CreditosDoMapa, MapasDoJogo } from './mapas-do-jogo';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import type { Guia } from './pacotes';
 import { identificadorDoProgressoDoGuiaOficial } from './progresso-do-guia-oficial';
@@ -58,18 +58,19 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
     </nav>;
   }
 
-  return <div className="mapa-do-witcher">
+  return <div className="mapa-da-ficha">
     <MapasDoJogo pacote={chave} mapas={[mapa]} guia={guia} controle={controle} conquistasSteam={semConquistas}
       integrado abrirAoEntrar focarAoAbrir={false} imagensOnline icones={icones.size ? icones : undefined}
       iconesDasCamadas={iconesDasCamadas}
       etapaAtual={etapaAtual} marcadorInicial={marcador} conclusaoIndividual renderizarVinculos={vinculos}
       informacaoDaRegiao={(regiao) => <p className="progresso-do-mapa" role="status">
         {progresso ? <><strong>{regiao.marcadores.filter(({ identificador }) => concluidos.has(identificador)).length}</strong>
-          {' de '}{regiao.marcadores.length} pontos concluídos</> : 'Carregando progresso…'}
+          {' de '}{regiao.marcadores.length} pontos concluídos</>
+          : controle.estado.estado === 'erro' ? 'Progresso indisponível.' : 'Carregando progresso…'}
       </p>}
       opcoesDaRegiao={(regiao) => progresso && regiao.marcadores.some(({ spoiler }) => spoiler) && <SeletorDeSpoilers
         modo={progresso.modo_spoilers} gravando={controle.gravando}
         aoAlterar={(modo) => void controle.salvar({ tipo: 'modo_spoilers', modo }, 'mapa')} />} />
-    {mapa.credito && <p>{mapa.credito}</p>}
+    {mapa.credito && <CreditosDoMapa><p>{mapa.credito}</p></CreditosDoMapa>}
   </div>;
 }

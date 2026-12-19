@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState, type RefObject } from 'react';
 import { circleMarker, control, CRS, divIcon, icon, imageOverlay, latLngBounds, layerGroup, map as criarMapa, marker, point, tileLayer, TileLayer } from 'leaflet';
 import type { CircleMarker, Coords, Icon, ImageOverlay, LatLngBounds, LayerGroup, Map as MapaLeaflet, Marker } from 'leaflet';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
@@ -18,6 +18,7 @@ type Propriedades = {
   imagemIncluida?: string;
   cartografia?: CartografiaDoMapa;
   icones?: ReadonlyMap<string, IconeDoMapa>;
+  painelDosMarcadores?: RefObject<HTMLElement | null>;
 };
 
 type InstanciaDeMapa = {
@@ -60,7 +61,9 @@ class CamadaComFormatosMistos extends TileLayer {
   }
 }
 
-export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar, imagemIncluida, cartografia, icones }: Propriedades) {
+export default memo(function MapaDaRegiao({
+  pacote, mapa, regiao, marcadores, cores, selecionado, aoSelecionar, imagemIncluida, cartografia, icones, painelDosMarcadores,
+}: Propriedades) {
   const area = useRef<HTMLDivElement>(null);
   const instancia = useRef<InstanciaDeMapa | null>(null);
   const [tentativa, definirTentativa] = useState(0);
@@ -68,6 +71,7 @@ export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, co
   const [falhasDosIcones, definirFalhasDosIcones] = useState(0);
   const selecionar = useRef(aoSelecionar);
   const { altura, largura, identificador, titulo } = regiao;
+  const integrado = Boolean(painelDosMarcadores);
 
   useEffect(() => { selecionar.current = aoSelecionar; }, [aoSelecionar]);
 
@@ -99,7 +103,7 @@ export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, co
     }
     ajustarAfastamento();
     if (cartografia) mapaLocal.setZoom(mapaLocal.getBoundsZoom(limites, true));
-    control.zoom({ zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar', position: cartografia ? 'bottomright' : 'topleft' }).addTo(mapaLocal);
+    control.zoom({ zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar', position: cartografia || integrado ? 'bottomright' : 'topleft' }).addTo(mapaLocal);
     if (cartografia) control.attribution({ prefix: false })
       .addAttribution('© CD PROJEKT RED · <a href="https://github.com/witcher3map/witcher3map" target="_blank" rel="noopener noreferrer">Witcher 3 Map</a>')
       .addTo(mapaLocal);
@@ -120,7 +124,7 @@ export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, co
       mapaLocal.remove();
       instancia.current = null;
     };
-  }, [altura, largura, cartografia]);
+  }, [altura, largura, cartografia, integrado]);
 
   useEffect(() => {
     const motor = instancia.current;
@@ -305,11 +309,21 @@ export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, co
   useEffect(() => {
     const motor = instancia.current;
     if (!motor || selecionado === null) return;
-    const entrada = motor.pontos.get(selecionado);
-    if (!entrada) return;
-    motor.mapa.panInside(entrada.ponto.getLatLng(), cartografia && window.innerWidth > 850
-      ? { paddingTopLeft: [32, 32], paddingBottomRight: [330, 48], animate: false } : margem);
-  }, [selecionado, altura, largura, cartografia, tentativa]);
+    const enquadrarPonto = () => {
+      const entrada = motor.pontos.get(selecionado);
+      if (!entrada) return;
+      const painel = painelDosMarcadores?.current;
+      const terreno = area.current;
+      const recuo = painel && terreno && getComputedStyle(painel).position === 'absolute'
+        ? terreno.getBoundingClientRect().right - painel.getBoundingClientRect().left : 0;
+      motor.mapa.panInside(entrada.ponto.getLatLng(), recuo > 0
+        ? { paddingTopLeft: [24, 24], paddingBottomRight: [recuo + 12, 48], animate: false }
+        : margem);
+    };
+    enquadrarPonto();
+    motor.mapa.on('resize', enquadrarPonto);
+    return () => { motor.mapa.off('resize', enquadrarPonto); };
+  }, [selecionado, altura, largura, cartografia, tentativa, painelDosMarcadores]);
 
   return (
     <div className="regiao-mapa">
@@ -319,7 +333,7 @@ export default memo(function MapaDaRegiao({ pacote, mapa, regiao, marcadores, co
           const motor = instancia.current;
           motor?.mapa.fitBounds(motor.limites, margem);
           if (motor && cartografia) motor.mapa.setZoom(motor.mapa.getBoundsZoom(motor.limites, true));
-        }}>{cartografia ? 'Centralizar' : 'Enquadrar região'}</button>
+        }}>{cartografia || integrado ? 'Centralizar' : 'Enquadrar região'}</button>
       </div>
       {imagem === 'carregando' && <p className="contagem" role="status">{cartografia ? `Carregando terreno de ${titulo}…` : 'Carregando imagem da região…'}</p>}
       {(imagem === 'erro' || falhasDosIcones > 0) && (
