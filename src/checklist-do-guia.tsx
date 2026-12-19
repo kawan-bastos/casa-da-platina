@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { normalizarTextoDeBusca } from './busca';
 import { eventoDeAlvoOcultoNoChecklist, focarNoGuia } from './estrutura-do-guia';
 import { Icone } from './inicio';
@@ -38,6 +38,8 @@ function itemMarcado(item: ItemDeLista, itens: ReadonlySet<string>) {
   return item.automatico === true || itens.has(item.identificador);
 }
 
+const separadorDoItem = ' · ';
+
 function ItensDoChecklist({ itens, visiveis, encontradosNaBusca, controles, idDoItem, renderizarComplementoDoItem }: ApresentacaoDosItens & {
   itens: readonly ItemDeLista[];
   visiveis?: ReadonlySet<string>;
@@ -48,10 +50,16 @@ function ItensDoChecklist({ itens, visiveis, encontradosNaBusca, controles, idDo
     {itens.map((item) => {
       const id = idDoItem?.(item.identificador);
       const marcado = itemMarcado(item, controles.itens);
-      const indiceDoSeparador = item.texto.indexOf(' · ');
-      const temComplemento = indiceDoSeparador > 0 && indiceDoSeparador + 3 < item.texto.length;
+      const indiceDoSeparador = item.texto.indexOf(separadorDoItem);
+      const inicioDoComplemento = indiceDoSeparador + separadorDoItem.length;
+      const temComplemento = indiceDoSeparador > 0 && inicioDoComplemento < item.texto.length;
       const titulo = temComplemento ? item.texto.slice(0, indiceDoSeparador) : item.texto;
-      const complemento = temComplemento ? item.texto.slice(indiceDoSeparador + 3) : '';
+      const complemento = temComplemento ? item.texto.slice(inicioDoComplemento) : '';
+      const indiceDoLocal = complemento.indexOf(separadorDoItem);
+      const inicioDaInstrucao = indiceDoLocal + separadorDoItem.length;
+      const temLocalEInstrucao = indiceDoLocal > 0 && inicioDaInstrucao < complemento.length;
+      const local = temLocalEInstrucao ? complemento.slice(0, indiceDoLocal) : undefined;
+      const instrucao = temLocalEInstrucao ? complemento.slice(inicioDaInstrucao) : complemento;
       const oculto = visiveis ? !visiveis.has(item.identificador) : false;
       return <li className="item-do-checklist" key={item.identificador} hidden={oculto}
         data-oculto-pelo-checklist={oculto || undefined}
@@ -67,8 +75,9 @@ function ItensDoChecklist({ itens, visiveis, encontradosNaBusca, controles, idDo
               });
             }} />
           <span className="texto-do-item-do-checklist">
-            <span>{titulo}</span>
-            {complemento && <span className="complemento-do-item-do-checklist">{complemento}</span>}
+            <span className="titulo-do-item-do-checklist">{titulo}</span>
+            {local && <span className="local-do-item-do-checklist">{local}</span>}
+            {instrucao && <span className="complemento-do-item-do-checklist">{instrucao}</span>}
             {item.automatico && <span className="complemento-do-item-do-checklist">Marcação automática</span>}
           </span>
         </label>
@@ -103,6 +112,15 @@ type GrupoPreparado = {
   filhos?: GrupoPreparado[];
 };
 
+function somarGrupos(grupos: readonly GrupoPreparado[]) {
+  return grupos.reduce((soma, grupo) => ({
+    total: soma.total + grupo.total,
+    marcados: soma.marcados + grupo.marcados,
+    resultados: soma.resultados + grupo.resultados,
+    totalDaBusca: soma.totalDaBusca + grupo.totalDaBusca,
+  }), { total: 0, marcados: 0, resultados: 0, totalDaBusca: 0 });
+}
+
 function prepararGrupo(grupo: GrupoDoChecklist, itens: ReadonlySet<string>, termos: readonly string[],
   soPendentes: boolean, contexto = ''): GrupoPreparado {
   const titulo = 'lista' in grupo ? grupo.titulo ?? grupo.lista.titulo : grupo.titulo;
@@ -110,13 +128,7 @@ function prepararGrupo(grupo: GrupoDoChecklist, itens: ReadonlySet<string>, term
     ...(grupo.referencias ?? [])].join(' '));
   if ('grupos' in grupo) {
     const filhos = grupo.grupos.map((filho) => prepararGrupo(filho, itens, termos, soPendentes, textoDoGrupo));
-    return {
-      grupo, titulo, filhos,
-      total: filhos.reduce((soma, filho) => soma + filho.total, 0),
-      marcados: filhos.reduce((soma, filho) => soma + filho.marcados, 0),
-      resultados: filhos.reduce((soma, filho) => soma + filho.resultados, 0),
-      totalDaBusca: filhos.reduce((soma, filho) => soma + filho.totalDaBusca, 0),
-    };
+    return { grupo, titulo, filhos, ...somarGrupos(filhos) };
   }
 
   let marcados = 0;
@@ -146,12 +158,13 @@ function GruposDoChecklist({ grupos, controles, buscaAtiva, filtrando, ...aprese
     {grupos.map(({ grupo, titulo, total, marcados, resultados, totalDaBusca, visiveis, encontradosNaBusca, filhos }) => {
       const oculto = filtrando && !resultados;
       return <details className="grupo-do-checklist" key={grupo.id ?? ('lista' in grupo ? grupo.lista.identificador : titulo)}
-        open={buscaAtiva || undefined} hidden={oculto} data-oculto-pelo-checklist={oculto || undefined}
+        hidden={oculto} data-oculto-pelo-checklist={oculto || undefined}
         data-fora-da-busca={(buscaAtiva && !totalDaBusca) || undefined}
         data-sem-itens-pendentes={total === marcados || undefined}>
-        <summary id={grupo.id} aria-label={`${titulo}, ${marcados} de ${total} marcados`}>
-          <span>{titulo}</span>
-          <span className="contagem-do-checklist">{marcados} / {total}</span>
+        <summary id={grupo.id} aria-label={`${titulo}, ${marcados} de ${total} itens concluídos`}>
+          <span className="titulo-do-grupo-do-checklist">{titulo}</span>
+          {total > 0 && <progress className="barra-do-grupo-do-checklist" max={total} value={marcados} aria-hidden="true" />}
+          <span className="contagem-do-checklist">{marcados} de {total}</span>
           <Icone nome="chevron" />
         </summary>
         <div className="conteudo-do-grupo-do-checklist">
@@ -173,6 +186,8 @@ export function ChecklistDoGuia({ grupos, controles, ...apresentacao }: Apresent
 }) {
   const raiz = useRef<HTMLDivElement>(null);
   const pendentes = useRef<HTMLInputElement>(null);
+  const gruposAbertosAntesDoFiltro = useRef<Set<HTMLDetailsElement> | null>(null);
+  const tituloDoProgresso = useId();
   const reposicionarAposMarcar = useRef<{ caixa: HTMLInputElement; identificador: string } | null>(null);
   const [busca, definirBusca] = useState('');
   const [soPendentes, definirSoPendentes] = useState(false);
@@ -181,7 +196,7 @@ export function ChecklistDoGuia({ grupos, controles, ...apresentacao }: Apresent
   const termos = consulta ? consulta.split(/\s+/) : [];
   const filtrando = termos.length > 0 || soPendentes;
   const preparados = grupos.map((grupo) => prepararGrupo(grupo, controles.itens, termos, soPendentes));
-  const resultados = preparados.reduce((soma, grupo) => soma + grupo.resultados, 0);
+  const { total, marcados, resultados } = somarGrupos(preparados);
 
   useLayoutEffect(() => {
     const elemento = raiz.current;
@@ -196,6 +211,20 @@ export function ChecklistDoGuia({ grupos, controles, ...apresentacao }: Apresent
     elemento?.addEventListener(eventoDeAlvoOcultoNoChecklist, revelar);
     return () => elemento?.removeEventListener(eventoDeAlvoOcultoNoChecklist, revelar);
   }, []);
+
+  useLayoutEffect(() => {
+    const grupos = Array.from(raiz.current?.querySelectorAll<HTMLDetailsElement>('details.grupo-do-checklist') ?? []);
+    if (filtrando) {
+      gruposAbertosAntesDoFiltro.current ??= new Set(grupos.filter((grupo) => grupo.open));
+      for (const grupo of grupos) {
+        if (!grupo.hidden) grupo.open = true;
+      }
+    } else if (gruposAbertosAntesDoFiltro.current) {
+      const anteriores = gruposAbertosAntesDoFiltro.current;
+      for (const grupo of grupos) grupo.open = anteriores.has(grupo);
+      gruposAbertosAntesDoFiltro.current = null;
+    }
+  }, [consulta, soPendentes, filtrando]);
 
   useLayoutEffect(() => {
     if (!alvoOculto) return;
@@ -227,9 +256,16 @@ export function ChecklistDoGuia({ grupos, controles, ...apresentacao }: Apresent
   }
 
   return <div className="checklist-do-guia" ref={raiz}>
+    {total > 0 && <section className="progresso-do-checklist" aria-labelledby={tituloDoProgresso}>
+      <div>
+        <h4 id={tituloDoProgresso}>Progresso do checklist</h4>
+        <p><strong>{marcados} de {total}</strong> itens concluídos</p>
+      </div>
+      <progress max={total} value={marcados} aria-labelledby={tituloDoProgresso} />
+    </section>}
     <div className="controles-do-checklist">
       <label className="campo busca-do-checklist">Buscar item ou local
-        <span><Icone nome="busca" /><input type="search" value={busca}
+        <span><Icone nome="busca" /><input type="search" value={busca} placeholder="Nome, local ou categoria"
           onChange={(evento) => definirBusca(evento.currentTarget.value)} /></span>
       </label>
       <label className="so-pendentes-do-checklist">
