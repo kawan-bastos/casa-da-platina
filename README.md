@@ -6,14 +6,22 @@ A Casa da Platina é um aplicativo gratuito e de código aberto para Windows. Ex
 
 [Versões para Windows](https://github.com/kawan-bastos/casa-da-platina/releases) · [Gerar o instalador](docs/desenvolvimento.md#compilar-para-produção) · [Como contribuir](#como-contribuir) · [Roadmap](docs/roadmap.md)
 
-![Tela Guias de Platina no Windows, com filtros e cartões que comparam dificuldade, tempo estimado e troféus perdíveis.](docs/capturas/guias-de-platina.png)
-
-*Captura da versão de desenvolvimento no Windows.*
+![Tela Início da Casa da Platina com Cuphead em destaque, resumo de progresso e guias recomendados.](docs/capturas/inicio.png)
 
 <details>
-<summary>Veja um checklist em uso</summary>
+<summary>Ver a ficha, o guia e o mapa interativo de The Witcher 3</summary>
 
-![Guia de The Witcher 3 com a etapa da carta de Gwent de Zoltan Chivay expandida e um item do checklist marcado.](docs/capturas/checklist-de-guia.png)
+### Visão geral
+
+![Aba Visão geral de The Witcher 3 com galeria de capturas, resumo da platina, informações do jogo e requisitos de sistema.](docs/capturas/witcher-3-visao-geral.png)
+
+### Guia de Platina
+
+![Guia de Platina de The Witcher 3 na seção Antes de começar, com seleção de plataforma, progresso, avisos e ordem recomendada.](docs/capturas/witcher-3-guia-de-platina.png)
+
+### Mapa interativo
+
+![Mapa interativo de Pomar Branco em The Witcher 3 com pontos de interesse, seletor de região, busca e filtros.](docs/capturas/witcher-3-mapa-interativo.png)
 
 </details>
 
