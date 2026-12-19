@@ -157,21 +157,56 @@
 .mapa-integrado .moldura-mapa .leaflet-control-attribution { background: #0009; padding: 0.15rem 0.35rem; }
 
 .mapa-integrado.mapa-em-tela-cheia, .mapa-integrado:fullscreen {
-  --altura-do-terreno: max(20rem, calc(100dvh - 12rem));
   position: fixed;
   inset: 0;
   z-index: 10000;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100dvh;
   padding: clamp(0.65rem, 2vw, 1.2rem);
   overflow-y: auto;
   background: #0b141b;
 }
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) :is(.mapa-aberto, .painel-da-regiao-do-mapa, .navegacao-regiao) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1 0 auto;
+  gap: 0;
+}
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .mapa-aberto { gap: 0.85rem; }
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .visual-da-regiao { flex: 1 0 9rem; min-block-size: 9rem; }
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .regiao-protegida {
+  position: absolute;
+  inset: 0;
+}
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen)
+  .regiao-protegida :is(.regiao-mapa, .moldura-mapa, .area-mapa) { block-size: 100%; }
 .mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .regiao-mapa { position: relative; }
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .barra-do-mapa {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1003;
+  border-radius: 0.7rem 0.7rem 0 0;
+  background: #111c25;
+}
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) :is(.filtros-do-mapa, .painel-da-regiao-do-mapa > .lista-de-locais-do-mapa) {
+  max-block-size: min(15rem, 24dvh);
+  overflow-y: auto;
+}
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .painel-da-regiao-do-mapa > .lista-de-locais-do-mapa .resultados-mapa {
+  max-block-size: none;
+  overflow: visible;
+}
 
 @container (max-width: 38rem) {
   .barra-do-mapa .seletor-regiao-mapa { flex: 1 1 10rem; }
   .mapa-integrado .navegacao-regiao:has(.detalhe-marcador, .lista-de-locais-do-mapa, .marcadores-mapa > p:not(.rotulo-acessivel)) .moldura-mapa { border-radius: 0; }
   .mapa-integrado .marcadores-mapa { position: static; width: auto; max-height: none; overflow: visible; }
   .mapa-integrado .marcadores-mapa:has(.detalhe-marcador, .lista-de-locais-do-mapa, > p:not(.rotulo-acessivel)) { margin: 0.65rem; }
+  .mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .marcadores-mapa {
+    max-block-size: min(14rem, 24dvh);
+    overflow-y: auto;
+  }
 }

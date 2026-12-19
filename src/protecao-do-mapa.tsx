@@ -15,6 +15,6 @@ export class ProtecaoDoMapa extends Component<{ children: ReactNode }, { falhou:
         Tentar abrir o mapa novamente
       </button>
     </div>;
-    return <div key={this.state.tentativa}>{this.props.children}</div>;
+    return <div className="regiao-protegida" key={this.state.tentativa}>{this.props.children}</div>;
   }
 }
