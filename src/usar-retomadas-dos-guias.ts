@@ -3,7 +3,7 @@ import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 
 import { ehObjeto, lerCache, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { jogosLocaisReais, resumirProgressoDoGuia, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
-import { lerFichaOficial } from './formato-do-guia-oficial';
+import { lerFichaOficial, type EdicaoDaFicha } from './formato-do-guia-oficial';
 import { arteDoCuphead, capaDoCuphead, guiaPublicadoDoCuphead, guiasDoCuphead, idDaPlatinaDoCuphead,
   idsDeProgressoDoCuphead, idSteamDoCuphead, plataformaDoCupheadSalva } from './guia-do-cuphead';
 import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, guiasDoSilentHill, idDaPlatinaDoSilentHill,
@@ -12,9 +12,10 @@ import { conquistaDaPlatina, guiasDoWitcher, identificadoresDoProgressoDoGuia, l
 import { guiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import type { Guia, Pacote } from './pacotes';
-import { appSteamDoGuiaOficial, conquistasDaEdicaoOficial, identificadorDoProgressoDoGuiaOficial,
-  idDoGuiaDeAShortHike, idSteamDoAShortHike, lerEdicaoDoGuiaOficial } from './progresso-do-guia-oficial';
-import { useEdicoesAtivasDosGuiasIncluidos, useEdicoesAtivasDosGuiasOficiais, useRastreamentoSteam } from './rastreamento-steam';
+import { conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial, identificadorDoProgressoDoGuiaOficial,
+  idDoGuiaDeAShortHike, lerEdicaoDoGuiaOficial } from './progresso-do-guia-oficial';
+import { resumirRastreamentoSteam, useEdicoesAtivasDosGuiasIncluidos, useEdicoesAtivasDosGuiasOficiais,
+  useLeiturasDoRastreamentoSteam } from './rastreamento-steam';
 import { useLeituraDoProgresso } from './usar-progresso-dos-guias';
 import { idDoPilotoSteam } from './vinculos-com-a-steam';
 
@@ -29,7 +30,7 @@ export type Retomada = JogoDaRetomada & {
   unidade: 'conquistas' | 'troféus'; atividadeEm: number; situacao: Situacao;
 };
 type Fonte = JogoDaRetomada & {
-  chave: string; edicao?: string; guiaOficial?: string; app?: number; appSteam?: number;
+  chave: string; edicao?: string; guiaOficial?: string; app?: number; appSteam?: number; steam?: EdicaoDaFicha['steam'];
   etapas: readonly { identificador: string; titulo: string }[];
   conquistas: readonly string[]; unidade: Retomada['unidade']; preferida?: boolean;
   itens: ReadonlySet<string>;
@@ -69,9 +70,9 @@ function fontesOficiais(entrada: EntradaDeGuiaOnline): Fonte[] {
   if (!dados) return [];
   const preferida = lerEdicaoDoGuiaOficial(id) ?? dados.edicoes[0].id;
   const etapas = dados.capitulos.map(({ id, titulo }) => ({ identificador: id, titulo }));
-  return dados.edicoes.map(({ id: edicao, plataforma, platina }) => ({
+  return dados.edicoes.map(({ id: edicao, plataforma, platina, steam }) => ({
     id, titulo, capa: ficha.imagem ?? dados.capa, arte: ficha.arte ?? dados.arte, guiaOficial: id, edicao,
-    chave: identificadorDoProgressoDoGuiaOficial(id, edicao), appSteam: appSteamDoGuiaOficial(id, edicao), etapas,
+    chave: identificadorDoProgressoDoGuiaOficial(id, edicao), appSteam: steam?.appId, steam, etapas,
     conquistas: conquistasDaEdicaoOficial(dados, edicao).filter(({ id }) => id !== platina).map(({ id }) => id),
     itens: new Set(dados.listas.filter((lista) => !lista.edicoes || lista.edicoes.includes(edicao))
       .flatMap(({ itens }) => itens.map(({ id }) => id))),
@@ -111,31 +112,26 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
   const { estado, recarregar } = useLeituraDoProgresso(chaves);
   const edicoesIncluidas = useEdicoesAtivasDosGuiasIncluidos();
   const edicoesOficiais = useEdicoesAtivasDosGuiasOficiais();
-  const witcher = useRastreamentoSteam(idDoPilotoSteam);
-  const silentHill = useRastreamentoSteam(idSteamDoSilentHill);
-  const cuphead = useRastreamentoSteam(idSteamDoCuphead);
-  const shortHike = useRastreamentoSteam(idSteamDoAShortHike);
-  const rastreamentos: Readonly<Partial<Record<number, typeof witcher>>> = {
-    [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill, [idSteamDoCuphead]: cuphead, [idSteamDoAShortHike]: shortHike,
-  };
+  const rastreamentos = useLeiturasDoRastreamentoSteam();
 
   const porJogo = new Map<string, Retomada>();
   const retomadaPorJogo = new Map<string, Retomada>();
   if (estado?.tipo === 'pronto') for (const [indice, fonte] of fontes.entries()) {
     const salvo = estado.progressos[indice];
     const { app, appSteam, edicao, guiaOficial, guiaLocal } = fonte;
-    const rastreamento = appSteam ? rastreamentos[appSteam] : undefined;
-    const ativa = rastreamento?.ativo || (app && edicao && edicoesIncluidas?.[app]?.includes(edicao))
-      || (guiaOficial && edicao && edicoesOficiais.get(guiaOficial)?.includes(edicao));
-    const marcadas = new Set(salvo.conquistas_concluidas);
-    const progresso = appSteam ? rastreamento?.progresso : {
+    const estadoSteam = appSteam ? rastreamentos[appSteam]?.estado : undefined;
+    const rastreamento = resumirRastreamentoSteam(estadoSteam);
+    const ativa = rastreamento.ativo || (app && edicao && edicoesIncluidas?.[app]?.includes(edicao))
+      || (!appSteam && guiaOficial && edicao && edicoesOficiais.get(guiaOficial)?.includes(edicao));
+    const marcadas = appSteam ? conquistasSteamDaFichaOficial(fonte.steam, estadoSteam) : new Set(salvo.conquistas_concluidas);
+    const progresso = marcadas ? {
       marcados: fonte.conquistas.filter((id) => marcadas.has(id)).length, total: fonte.conquistas.length,
-    };
+    } : appSteam && !fonte.steam ? rastreamento.progresso : undefined;
     const concluiu = Boolean(progresso?.total && progresso.marcados === progresso.total);
     const situacao = guiaLocal ? resumirProgressoDoGuia(guiaLocal, salvo).situacao
       : ativa ? concluiu ? 'concluido' : 'em-andamento' : 'nao-iniciado';
     const etapa = fonte.etapas.find(({ identificador }) => identificador === salvo.etapa_atual);
-    const atividadeEm = Math.max(salvo.atividade_em ?? 0, rastreamento?.atividadeEm ?? 0);
+    const atividadeEm = Math.max(salvo.atividade_em ?? 0, rastreamento.atividadeEm);
     const resumo = { ...fonte, situacao, atividadeEm, etapa, progresso,
       destino: { secao: 'roteiro', edicao, etapa: etapa?.identificador } } satisfies Retomada;
     const anterior = porJogo.get(fonte.id);

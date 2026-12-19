@@ -1,11 +1,18 @@
-use std::{collections::BTreeMap, path::Path, sync::Mutex, thread, time::Duration};
+use std::{
+    collections::BTreeMap,
+    path::{Path, PathBuf},
+    sync::{Arc, Mutex},
+    thread,
+    time::Duration,
+};
 
-use casa_da_platina::rastreamento_steam::{EstadoDoRastreamento, RastreadorSteam, ID_APLICATIVO, ID_A_SHORT_HIKE, ID_CUPHEAD, ID_SILENT_HILL};
+use casa_da_platina::rastreamento_steam::{
+    EstadoDoRastreamento, RastreadorSteam, SituacaoDoRastreamento, ID_APLICATIVO,
+};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
-const JOGOS: [u32; 4] = [ID_APLICATIVO, ID_SILENT_HILL, ID_CUPHEAD, ID_A_SHORT_HIKE];
 const EVENTO: &str = "rastreamento-steam-atualizado";
 const ERRO: &str = "Não foi possível acessar o rastreamento Steam.";
 
@@ -17,41 +24,78 @@ pub(crate) struct LeituraDoRastreamento {
 }
 
 struct Monitoramento {
-    rastreador: Result<RastreadorSteam, String>,
+    rastreador: RastreadorSteam,
     revisao: u64,
 }
 
-struct Rastreamento(BTreeMap<u32, Mutex<Monitoramento>>);
+type Monitor = Arc<Mutex<Monitoramento>>;
+
+struct Rastreamento {
+    pasta: PathBuf,
+    monitores: Mutex<BTreeMap<u32, Monitor>>,
+}
+
+impl Rastreamento {
+    fn monitor(&self, id_aplicativo: u32, criar: bool) -> Result<Monitor, String> {
+        if id_aplicativo == 0 {
+            return Err(ERRO.into());
+        }
+        let mut monitores = self.monitores.lock().map_err(|_| ERRO)?;
+        if let Some(monitor) = monitores.get(&id_aplicativo) {
+            return Ok(Arc::clone(monitor));
+        }
+        if !criar {
+            return Err(ERRO.into());
+        }
+        let rastreador = RastreadorSteam::abrir_para(&self.pasta, id_aplicativo)?;
+        let monitor = Arc::new(Mutex::new(Monitoramento {
+            rastreador,
+            revisao: 0,
+        }));
+        monitores.insert(id_aplicativo, Arc::clone(&monitor));
+        Ok(monitor)
+    }
+}
 
 pub(crate) fn preparar(aplicativo: &AppHandle, pasta: &Path) {
-    aplicativo.manage(Rastreamento(JOGOS.into_iter().map(|id| (
-        id,
-        Mutex::new(Monitoramento { rastreador: RastreadorSteam::abrir_para(pasta, id), revisao: 0 }),
-    )).collect()));
+    aplicativo.manage(Rastreamento {
+        pasta: pasta.to_path_buf(),
+        monitores: Mutex::default(),
+    });
     let aplicativo = aplicativo.clone();
     thread::spawn(move || loop {
-        for id in JOGOS {
-            let _ = atualizar(&aplicativo, id, |_| Ok(()));
+        let estado = aplicativo.state::<Rastreamento>();
+        let monitores: Vec<_> = estado
+            .monitores
+            .lock()
+            .map(|monitores| {
+                monitores.iter().map(|(&id, monitor)| (id, Arc::clone(monitor))).collect()
+            })
+            .unwrap_or_default();
+        for (id, monitor) in monitores {
+            let _ = atualizar_monitor(&aplicativo, id, &monitor, |_| Ok(()));
         }
         thread::sleep(Duration::from_secs(2));
     });
 }
 
 #[tauri::command]
-pub(crate) async fn ler_rastreamento_steam(
+pub(crate) async fn listar_rastreamentos_steam(
     aplicativo: AppHandle,
-    id_aplicativo: Option<u32>,
-) -> Result<LeituraDoRastreamento, String> {
+) -> Result<Vec<LeituraDoRastreamento>, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let estado = aplicativo.state::<Rastreamento>();
-        let id_aplicativo = id_aplicativo.unwrap_or(ID_APLICATIVO);
-        let monitor = estado.0.get(&id_aplicativo).ok_or(ERRO)?.lock().map_err(|_| ERRO)?;
-        let rastreador = monitor.rastreador.as_ref().map_err(Clone::clone)?;
-        Ok(LeituraDoRastreamento {
-            id_aplicativo,
-            revisao: monitor.revisao,
-            estado: rastreador.estado().clone(),
-        })
+        let mut leituras = Vec::new();
+        for id_aplicativo in RastreadorSteam::aplicativos_ativos(&estado.pasta)? {
+            let monitor = estado.monitor(id_aplicativo, true)?;
+            let monitor = monitor.lock().map_err(|_| ERRO)?;
+            leituras.push(LeituraDoRastreamento {
+                id_aplicativo,
+                revisao: monitor.revisao,
+                estado: monitor.rastreador.estado().clone(),
+            });
+        }
+        Ok(leituras)
     })
     .await
     .map_err(|_| ERRO)?
@@ -72,7 +116,11 @@ pub(crate) async fn iniciar_platina_steam(
     aplicativo: AppHandle,
     id_aplicativo: Option<u32>,
 ) -> Result<LeituraDoRastreamento, String> {
-    tauri::async_runtime::spawn_blocking(move || atualizar(&aplicativo, id_aplicativo.unwrap_or(ID_APLICATIVO), RastreadorSteam::iniciar))
+    tauri::async_runtime::spawn_blocking(move || {
+        let id = id_aplicativo.unwrap_or(ID_APLICATIVO);
+        let monitor = aplicativo.state::<Rastreamento>().monitor(id, true)?;
+        atualizar_monitor(&aplicativo, id, &monitor, RastreadorSteam::iniciar)
+    })
         .await
         .map_err(|_| ERRO)?
 }
@@ -120,11 +168,26 @@ fn atualizar(
     id_aplicativo: u32,
     operacao: impl FnOnce(&mut RastreadorSteam) -> Result<(), String>,
 ) -> Result<LeituraDoRastreamento, String> {
-    let estado = aplicativo.state::<Rastreamento>();
-    let mut monitor = estado.0.get(&id_aplicativo).ok_or(ERRO)?.lock().map_err(|_| ERRO)?;
-    let rastreador = monitor.rastreador.as_mut().map_err(|erro| erro.clone())?;
+    let monitor = aplicativo.state::<Rastreamento>().monitor(id_aplicativo, false)?;
+    atualizar_monitor(aplicativo, id_aplicativo, &monitor, operacao)
+}
+
+fn atualizar_monitor(
+    aplicativo: &AppHandle,
+    id_aplicativo: u32,
+    monitor: &Monitor,
+    operacao: impl FnOnce(&mut RastreadorSteam) -> Result<(), String>,
+) -> Result<LeituraDoRastreamento, String> {
+    let mut monitor = monitor.lock().map_err(|_| ERRO)?;
+    let rastreador = &mut monitor.rastreador;
     let anterior = rastreador.estado().clone();
-    let resultado = operacao(rastreador).and_then(|()| rastreador.atualizar());
+    let resultado = operacao(rastreador).and_then(|()| {
+        if rastreador.estado().situacao == SituacaoDoRastreamento::Inativo {
+            Ok(())
+        } else {
+            rastreador.atualizar()
+        }
+    });
     let atual = rastreador.estado().clone();
     if anterior != atual {
         monitor.revisao += 1;

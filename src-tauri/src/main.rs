@@ -374,7 +374,7 @@ fn main() {
             ler_progresso,
             ler_progresso_dos_jogos,
             atualizar_progresso,
-            comandos_de_rastreamento_steam::ler_rastreamento_steam,
+            comandos_de_rastreamento_steam::listar_rastreamentos_steam,
             comandos_de_rastreamento_steam::iniciar_platina_steam,
             comandos_de_rastreamento_steam::desistir_da_platina_steam,
             comandos_de_rastreamento_steam::escolher_conta_steam,
