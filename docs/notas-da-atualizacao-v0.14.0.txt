@@ -1,0 +1,9 @@
+- A Casa da Platina ganhou um novo ícone, com uma casa e um troféu, na interface e no Windows.
+- A Visão geral das fichas ganhou um layout unificado, com informações do jogo, requisitos de sistema quando disponíveis e galerias com sete capturas nos guias atuais.
+- A aba Conquistas reúne busca, filtros e cartões com ícones oficiais quando disponíveis. Dentro do guia, os cartões do jogo base e das expansões abrem as orientações de desbloqueio.
+- Os guias seguem a mesma organização em Antes de começar, Roteiro, Checklist e Fontes e validação. O capítulo abre assim que você faz a seleção, e os colecionáveis ficam recolhidos e agrupados por categoria.
+- O Checklist mostra o progresso geral e por grupo. A busca e o filtro Só pendentes ajudam a encontrar o que falta, e as linhas dão destaque ao nome, ao local e à instrução conforme o conteúdo disponível.
+- O Mapa interativo ganhou filtros recolhíveis e um cartão de detalhes que se adapta à largura da janela. Em tela cheia, o mapa se ajusta aos controles, e o botão de sair fica no topo.
+- A barra do guia mostra o progresso rumo a 100% na Steam e no Xbox, incluindo as expansões cobertas. No PlayStation, ela acompanha os troféus do jogo base exigidos para a platina.
+- Continue de onde parou prioriza a atividade mais recente e abre o guia na edição e no capítulo salvos, quando disponíveis. A Short Hike passou a acompanhar os desbloqueios da conta Steam no aplicativo.
+- O Catálogo passou a reunir os jogos incluídos, os guias publicados e os pacotes locais, com busca no próprio aplicativo.
