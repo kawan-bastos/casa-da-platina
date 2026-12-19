@@ -115,9 +115,34 @@ O exemplo pode ser cadastrado com a seguinte entrada no catálogo.
 - **Antes de começar.** Use `ficha.preparacao.aviso` para o aviso de spoilers. Em `blocos`, cada objeto tem `titulo` e `paragrafos`. Os blocos aparecem em **Decisões antes de jogar** por padrão. Use `"grupo": "acompanhamento"` para enviar orientações ao painel recolhido **Como acompanhar no app**. Em `plano`, use objetos com `titulo` e `paragrafos`, na ordem sugerida para jogar. Pacotes anteriores continuam aceitos. Sem `plano`, o aplicativo apresenta os primeiros capítulos cadastrados ou a ordem incluída para A Short Hike. [Exemplo de A Short Hike](../conteudo/guia-a-short-hike.json) · [Padrão da preparação](interface-dos-guias.md#antes-de-começar)
 - **Galeria.** Em `ficha.capturas` do pacote, inclua sete objetos com `imagem` (URL HTTPS de uma origem aceita pelo aplicativo) e `descricao` (descrição da cena). O script recusa galerias com menos de quatro imagens, itens repetidos e listas de quatro a seis sem uma justificativa em `ficha.justificativaDasCapturas`. A justificativa documenta a limitação editorial. O leitor do aplicativo continua aceitando os pacotes antigos já publicados. [Padrão editorial das capturas](padrao-dos-guias.md#imagens-e-vídeos) · [Galeria de A Short Hike](../conteudo/guia-a-short-hike.json)
 - **Fontes e validação.** Em `ficha.fontes`, cada item usa `titulo` e `endereco` HTTPS. Use `grupo` com `conquistas`, `roteiro` ou `jogo`, e `provedor` para identificar a origem. `ficha.validacao` aceita `fontes` e `jogo` com o registro de cada conferência. `ficha.creditosDeMidia` é uma lista de atribuições. Os novos campos são opcionais em pacotes antigos. [Padrão da aba](interface-dos-guias.md#fontes-e-validação)
-- **Progresso.** Mantenha fixos o ID do jogo, os IDs das edições e os IDs das etapas, conquistas, listas e itens. O cache do pacote e o progresso local usam armazenamentos separados. A ficha genérica inicia jornadas locais por edição. Os pilotos anteriores continuam em suas rotas e a leitura automática da Steam continua disponível nos jogos que já têm essa integração.
+- **Progresso.** Mantenha fixos o ID do jogo e os IDs das edições, etapas, conquistas, listas e itens. O cache do pacote e o progresso local usam armazenamentos separados. Edições Steam com conquistas precisam do [cadastro de rastreamento](#cadastrar-o-rastreamento-local-da-steam).
 
 O exemplo fica fora do catálogo publicado. Ao usá-lo como modelo, preencha a galeria com capturas reais do jogo. Depois que a ficha genérica estiver no executável, publique o pacote do jogo e abra sua entrada pelo catálogo. Para verificar uma atualização do pacote, salve uma etapa, marque um item e incremente a versão depois de alterar uma frase. O mesmo executável deve exibir a nova frase com os registros e a edição selecionada.
+
+### Cadastrar o rastreamento local da Steam
+
+Em `ficha.edicoes`, cadastre `steam.appId` e `steam.conquistas` em cada edição Steam com conquistas. Exemplo abreviado de A Short Hike com um vínculo. [Pacote com os 12 vínculos](../conteudo/guia-a-short-hike.json)
+
+```json
+{
+  "id": "steam-pc",
+  "plataforma": "steam",
+  "rotulo": "Steam · PC",
+  "steam": {
+    "appId": 1055540,
+    "conquistas": {
+      "feather-finder": "TenFeathers"
+    }
+  }
+}
+```
+
+- Use o AppID numérico da edição Steam. Em `steam.conquistas`, use os IDs de `ficha.conquistas` como chaves e os identificadores oficiais usados pelo cliente Steam como valores, com maiúsculas e minúsculas preservadas.
+- Inclua todos os objetivos aplicáveis à edição, também os das expansões. Conquistas sem `edicoes` se aplicam a todas as edições. Cada identificador Steam precisa ser único dentro da edição.
+- O script de publicação exige o cadastro completo para edições Steam com conquistas. Omita `steam` nas edições sem conquistas Steam e nas demais plataformas. Pacotes antigos sem o campo ainda abrem no aplicativo.
+- Cadastre os vínculos no pacote e incremente sua versão no catálogo. Um executável que já suporta o cadastro recebe novos guias e vínculos pelas atualizações de conteúdo.
+
+No aplicativo, selecione a edição Steam e use **Iniciar platina** para ativar a leitura do cache da conta. [Progresso e comportamento do rastreamento](progresso-da-platina-e-retomada.md#steam-na-ficha-genérica)
 
 ### Publicar a capa e a arte panorâmica
 
