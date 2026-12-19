@@ -1,6 +1,8 @@
+import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
 import { ehIdentificador, ehObjeto } from './catalogo-dos-guias-online';
 import { ehMidiaDeGuiaOficial } from './midias-dos-guias-oficiais';
 import { ehTexto, ehVideoDoGuia, preservaIds, temTextos } from './validacao-do-guia-online';
+import { ehChaveDaConquistaSteam } from './vinculos-com-a-steam';
 
 export type PlataformaDaFicha = 'steam' | 'xbox' | 'playstation';
 type Referencia = { titulo: string; endereco: string };
@@ -9,7 +11,8 @@ export type FonteDaFicha = Referencia & { grupo?: typeof gruposDeFontesDaFicha[n
 export type ValidacaoDoGuia = { fontes?: string; jogo?: string };
 type Foto = { imagem: string; descricao: string };
 type Video = { video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string };
-export type EdicaoDaFicha = { id: string; plataforma: PlataformaDaFicha; rotulo: string; platina?: string };
+type VinculoSteamDaEdicao = { appId: number; conquistas: Readonly<Record<string, string>> };
+export type EdicaoDaFicha = { id: string; plataforma: PlataformaDaFicha; rotulo: string; platina?: string; steam?: VinculoSteamDaEdicao };
 type Passo = { titulo: string; onde: string; instrucoes: string[]; conferir: string; aviso?: string; foto?: Foto; video?: Video };
 export type CapituloDaFicha = { id: string; titulo: string; local: string; aviso?: string; expansao?: string; passos: Passo[]; listas?: string[] };
 export type ConquistaDaFicha = {
@@ -57,7 +60,16 @@ function referencia(valor: Objeto) {
 function edicaoValida(valor: Objeto) {
   return ehIdentificador(valor.id) && ehTexto(valor.rotulo)
     && (valor.plataforma === 'steam' || valor.plataforma === 'xbox' || valor.plataforma === 'playstation')
-    && opcional(valor.platina, ehIdentificador);
+    && opcional(valor.platina, ehIdentificador)
+    && (valor.steam === undefined || (valor.plataforma === 'steam' && vinculoSteamValido(valor.steam)));
+}
+
+function vinculoSteamValido(valor: unknown) {
+  if (!ehObjeto(valor) || typeof valor.appId !== 'number' || !Number.isInteger(valor.appId)
+    || valor.appId <= 0 || valor.appId > 0xffff_ffff || !ehObjeto(valor.conquistas)) return false;
+  const chaves = Object.values(valor.conquistas);
+  return chaves.length > 0 && chaves.every(ehChaveDaConquistaSteam)
+    && new Set(chaves).size === chaves.length;
 }
 
 function passoValido(valor: Objeto) {
@@ -107,6 +119,9 @@ export function lerFichaOficial(valor: Objeto, anterior?: DadosDaFichaOficial): 
     && opcional(meta.icone, ehMidiaDeGuiaOficial))) return;
 
   const dados = ficha as DadosDaFichaOficial;
+  for (const edicao of dados.edicoes) {
+    if (edicao.steam && !cobreConquistasDaEdicao(dados, edicao, edicao.steam)) return;
+  }
   const id = (item: { id: string }) => item.id;
   if (idsDeEdicao.size !== edicoes.length || !preservaIds(dados.edicoes, anterior?.edicoes ?? [], (edicao) => `${edicao.id}:${edicao.plataforma}`)
     || !preservaIds(dados.expansoes, anterior?.expansoes ?? [], id)
@@ -121,5 +136,20 @@ export function lerFichaOficial(valor: Objeto, anterior?: DadosDaFichaOficial): 
     const listasNovas = new Map(dados.listas.map((lista) => [lista.id, lista.itens]));
     if (!anterior.listas.every((lista) => preservaIds(listasNovas.get(lista.id) ?? [], lista.itens, id))) return;
   }
-  return dados;
+  return usarVinculoSteamDeAShortHikeLegado(valor.id, dados);
+}
+
+function cobreConquistasDaEdicao(dados: DadosDaFichaOficial, edicao: EdicaoDaFicha, vinculo: VinculoSteamDaEdicao) {
+  const conquistas = dados.conquistas.filter((meta) => !meta.edicoes || meta.edicoes.includes(edicao.id));
+  return Object.keys(vinculo.conquistas).length === conquistas.length
+    && conquistas.every((meta) => Object.hasOwn(vinculo.conquistas, meta.id));
+}
+
+// Versões do guia publicadas antes do cadastro Steam continuam compatíveis.
+function usarVinculoSteamDeAShortHikeLegado(id: unknown, dados: DadosDaFichaOficial) {
+  if (id !== 'a-short-hike') return dados;
+  const antiga = dados.edicoes.find((edicao) => edicao.id === 'steam-pc' && edicao.plataforma === 'steam' && !edicao.steam);
+  const steam = shortHikeIncluido.ficha.edicoes.find((edicao) => edicao.id === antiga?.id)?.steam;
+  if (!antiga || !steam || !cobreConquistasDaEdicao(dados, antiga, steam)) return dados;
+  return { ...dados, edicoes: dados.edicoes.map((edicao) => edicao === antiga ? { ...edicao, steam } : edicao) };
 }
