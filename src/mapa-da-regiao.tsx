@@ -111,6 +111,7 @@ export default memo(function MapaDaRegiao({
     instancia.current = { mapa: mapaLocal, limites, camada, pontos: new Map(), icones: new Map(), iconesIndisponiveis: new Set(), tentativa: 0 };
 
     const observarTamanho = new ResizeObserver(() => {
+      if (!elemento.clientWidth || !elemento.clientHeight) return;
       const enquadrado = mapaLocal.getZoom() <= mapaLocal.getBoundsZoom(limites, false, point(24, 24));
       const aproximacaoRelativa = mapaLocal.getZoom() - mapaLocal.getBoundsZoom(limites, true);
       mapaLocal.invalidateSize({ animate: false });

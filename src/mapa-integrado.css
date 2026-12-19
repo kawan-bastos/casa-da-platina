@@ -160,22 +160,26 @@
   position: fixed;
   inset: 0;
   z-index: 10000;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100dvh;
   padding: clamp(0.65rem, 2vw, 1.2rem);
   overflow-y: auto;
   background: #0b141b;
 }
-.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) :is(.mapa-aberto, .painel-da-regiao-do-mapa, .navegacao-regiao) {
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen)
+  :is(.mapa-aberto, .painel-da-regiao-do-mapa, .navegacao-regiao, .visual-da-regiao, .regiao-mapa, .moldura-mapa) {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 1 0 auto;
 }
-.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .mapa-aberto { min-block-size: 100%; }
-.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .visual-da-regiao { display: grid; flex: 1; min-block-size: 21rem; }
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .visual-da-regiao { min-block-size: 21rem; }
 .mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .regiao-mapa { position: relative; }
-.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .moldura-mapa { position: absolute; inset: 0; }
-.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .area-mapa { height: 100%; }
+.mapa-integrado:is(.mapa-em-tela-cheia, :fullscreen) .area-mapa {
+  flex: 1 0 21rem;
+  height: auto;
+}
 
 @container (max-width: 38rem) {
   .barra-do-mapa .seletor-regiao-mapa { flex: 1 1 10rem; }
