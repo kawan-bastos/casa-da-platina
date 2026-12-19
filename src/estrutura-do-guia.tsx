@@ -212,7 +212,7 @@ export function SeletorDePlataformaDoGuia<Plataforma extends string>({ nome, opc
 }
 
 export function SecaoDaEstruturaDoGuia({ id, titulo, icone, apresentacao, children }: {
-  id: string; titulo: string; icone: ComponentProps<typeof Icone>['nome']; apresentacao?: 'checklist' | 'roteiro'; children: ReactNode;
+  id: string; titulo: string; icone: ComponentProps<typeof Icone>['nome']; apresentacao?: 'checklist' | 'roteiro' | 'preparacao'; children: ReactNode;
 }) {
   return (
     <section className="secao-guia-publicado" data-apresentacao={apresentacao} aria-labelledby={id}>
@@ -233,12 +233,86 @@ export function NavegacaoDosCapitulos({ capitulo, caminho, children }: {
   </label>;
 }
 
-export function AcoesDaPreparacaoDoGuia({ roteiro, retomada }: { roteiro: string; retomada?: string }) {
-  return <div className="acoes-do-capitulo acoes-da-preparacao">
-    <a className="botao botao-secundario abrir-roteiro-da-preparacao" href={roteiro}>
-      Abrir roteiro <Icone nome="avancar" />
-    </a>
-    {retomada && <a className="botao botao-secundario" href={retomada}>Retomar etapa salva</a>}
+type OrientacaoDaPreparacao = { titulo: string; paragrafos: readonly ReactNode[] };
+
+function ParagrafosDaPreparacao({ paragrafos }: Pick<OrientacaoDaPreparacao, 'paragrafos'>) {
+  return <>{paragrafos.map((paragrafo, indice) => <p key={indice}>{paragrafo}</p>)}</>;
+}
+
+function OrientacoesComplementares({ orientacoes }: { orientacoes: readonly OrientacaoDaPreparacao[] }) {
+  return <>{orientacoes.map(({ titulo, paragrafos }, indice) => (
+    <section key={indice}><h5>{titulo}</h5><ParagrafosDaPreparacao paragrafos={paragrafos} /></section>
+  ))}</>;
+}
+
+const nomesDoConteudoDaMeta = new Intl.ListFormat('pt-BR', { style: 'long', type: 'conjunction' });
+
+export function PreparacaoDoGuia({ aviso, plataforma, conquistas, idDaPlatina, notaDaMeta, decisoes, plano,
+  detalhesDoPlano = [], acompanhamento = [], steamIntegrada = true, temChecklist = true, roteiro, retomada }: {
+  aviso: string;
+  plataforma: PlataformaDoProgresso;
+  conquistas: readonly Pick<Conquista, 'dlc'>[];
+  idDaPlatina?: string;
+  notaDaMeta?: string;
+  decisoes: readonly OrientacaoDaPreparacao[];
+  plano: readonly OrientacaoDaPreparacao[];
+  detalhesDoPlano?: readonly OrientacaoDaPreparacao[];
+  acompanhamento?: readonly OrientacaoDaPreparacao[];
+  steamIntegrada?: boolean;
+  temChecklist?: boolean;
+  roteiro: string;
+  retomada?: string;
+}) {
+  const grupos = new Set(conquistas.map(({ dlc }) => dlc ?? 'o jogo base'));
+  const expansoes = [...grupos].filter((grupo) => grupo !== 'o jogo base');
+  const escopo = plataforma === 'playstation' && idDaPlatina
+    ? 'Os troféus do jogo base rendem a platina.' + (expansoes.length ? ' As expansões entram no 100%.' : '')
+    : grupos.size ? `O 100% inclui ${nomesDoConteudoDaMeta.format([...grupos])}.` : undefined;
+  const rotuloDaMeta = `Meta ${plataforma === 'steam' ? 'na' : 'no'} ${nomesDasPlataformas[plataforma]}`;
+
+  return <div className="preparacao-do-guia">
+    <AvisoDoGuia titulo="O roteiro contém spoilers">{aviso}</AvisoDoGuia>
+    {(escopo || notaDaMeta) && <section className="meta-da-preparacao">
+      <Icone nome="trofeu" />
+      <div><h4>{rotuloDaMeta}</h4><p>{[escopo, notaDaMeta].filter(Boolean).join(' ')}</p></div>
+    </section>}
+    {(decisoes.length > 0 || plano.length > 0) && <div className="grade-da-preparacao">
+      {decisoes.length > 0 && <section className="cartao-da-preparacao">
+        <h4>Decisões antes de jogar</h4>
+        <dl className="decisoes-da-preparacao">
+          {decisoes.map(({ titulo, paragrafos }, indice) => <div key={indice}>
+            <dt>{titulo}</dt><dd><ParagrafosDaPreparacao paragrafos={paragrafos} /></dd>
+          </div>)}
+        </dl>
+      </section>}
+      {plano.length > 0 && <section className="cartao-da-preparacao">
+        <h4>Ordem recomendada</h4>
+        <ol className="ordem-da-preparacao">
+          {plano.map(({ titulo, paragrafos }, indice) => <li key={indice}>
+            <strong>{titulo}</strong><ParagrafosDaPreparacao paragrafos={paragrafos} />
+          </li>)}
+        </ol>
+        {detalhesDoPlano.length > 0 && <details className="detalhes-da-preparacao detalhes-da-ordem">
+          <summary>Detalhes do percurso <Icone nome="chevron" /></summary>
+          <div className="corpo-dos-detalhes-da-preparacao"><OrientacoesComplementares orientacoes={detalhesDoPlano} /></div>
+        </details>}
+      </section>}
+    </div>}
+    <details className="detalhes-da-preparacao">
+      <summary><Icone nome="lista" /> Como acompanhar no app <Icone nome="chevron" /></summary>
+      <div className="corpo-dos-detalhes-da-preparacao">
+        <p>Use <strong>Iniciar platina</strong> para registrar a jornada desta edição. {plataforma === 'steam' && steamIntegrada
+          ? 'O app acompanha os desbloqueios da conta Steam selecionada.'
+          : 'Consulte os desbloqueios na plataforma em que estiver jogando.'}</p>
+        <p>Salve o capítulo no Roteiro{temChecklist && ' e marque as coletas e tarefas no Checklist'}.
+          {' '}<strong>Desistir da platina</strong> conserva a etapa salva{temChecklist && ' e as marcações do Checklist'}.</p>
+        <OrientacoesComplementares orientacoes={acompanhamento} />
+      </div>
+    </details>
+    <div className="acoes-do-capitulo acoes-da-preparacao">
+      <a className="botao botao-principal abrir-roteiro-da-preparacao" href={roteiro}>Começar roteiro <Icone nome="avancar" /></a>
+      {retomada && <a className="botao botao-secundario" href={retomada}>Retomar etapa salva</a>}
+    </div>
   </div>;
 }
 

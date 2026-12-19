@@ -13,6 +13,7 @@ export type ConquistaDaFicha = {
   id: string; titulo: string; descricao: string; capitulo: string; expansao?: string;
   edicoes?: string[]; listas?: string[]; oculta?: boolean; icone?: string;
 };
+type BlocoDaPreparacaoOficial = { titulo: string; paragrafos: string[]; grupo?: 'acompanhamento' };
 type ListaDaFicha = { id: string; titulo: string; colecionaveis?: boolean; edicoes?: string[]; itens: { id: string; texto: string }[] };
 export type DadosDaFichaOficial = {
   descricao: string;
@@ -24,7 +25,7 @@ export type DadosDaFichaOficial = {
   atualizacoes?: (Referencia & { data: string; resumo?: string })[];
   fontes?: Referencia[];
   edicoes: EdicaoDaFicha[];
-  preparacao: { aviso: string; blocos: { titulo: string; paragrafos: string[] }[] };
+  preparacao: { aviso: string; blocos: BlocoDaPreparacaoOficial[]; plano?: BlocoDaPreparacaoOficial[] };
   expansoes: { id: string; titulo: string }[];
   capitulos: CapituloDaFicha[];
   conquistas: ConquistaDaFicha[];
@@ -37,6 +38,7 @@ const listaDe = (valor: unknown, validar: (item: Objeto) => boolean): valor is O
 const opcional = (valor: unknown, validar: (item: unknown) => boolean) => valor === undefined || validar(valor);
 const imagem = (valor: Objeto) => ehMidiaDeGuiaOficial(valor.imagem) && ehTexto(valor.descricao);
 const tituloEId = (valor: Objeto) => ehIdentificador(valor.id) && ehTexto(valor.titulo);
+const orientacaoDaPreparacao = ({ titulo, paragrafos }: Objeto) => ehTexto(titulo) && temTextos(paragrafos);
 
 function referencia(valor: Objeto) {
   if (!ehTexto(valor.titulo) || !ehTexto(valor.endereco)) return false;
@@ -73,7 +75,9 @@ export function lerFichaOficial(valor: Objeto, anterior?: DadosDaFichaOficial): 
       && /^\d{4}-\d{2}-\d{2}$/.test(nota.data) && Number.isFinite(Date.parse(nota.data)) && opcional(nota.resumo, ehTexto)))) return;
   const { preparacao, capitulos, conquistas, expansoes, listas, edicoes } = ficha;
   if (!ehObjeto(preparacao) || !ehTexto(preparacao.aviso)
-    || !listaDe(preparacao.blocos, ({ titulo, paragrafos }) => ehTexto(titulo) && temTextos(paragrafos))
+    || !listaDe(preparacao.blocos, (bloco) => orientacaoDaPreparacao(bloco)
+      && opcional(bloco.grupo, (grupo) => grupo === 'acompanhamento'))
+    || !opcional(preparacao.plano, (plano) => listaDe(plano, orientacaoDaPreparacao) && plano.length > 0)
     || !listaDe(edicoes, edicaoValida) || !edicoes.length || !listaDe(expansoes, tituloEId)) return;
   const idsDeEdicao = new Set(edicoes.map(({ id }) => id));
   const idsDeExpansao = new Set(expansoes.map(({ id }) => id));

@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
+import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
 import { ChecklistDoGuia } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AcoesDaPreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
+  PreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
   focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
   ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
@@ -12,7 +13,7 @@ import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { MapaPublicado, PontoPublicado } from './mapa-online';
 import type { Conquista, ListaDeVerificacao } from './pacotes';
-import { idDoGuiaDeAShortHike } from './progresso-do-guia-oficial';
+import { appSteamDoGuiaOficial, idDoGuiaDeAShortHike } from './progresso-do-guia-oficial';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 
@@ -62,6 +63,24 @@ function FotoDoPasso({ imagem, descricao }: { imagem: string; descricao: string 
       <img src={imagem} alt={descricao} /><form method="dialog"><button className="botao botao-secundario">Fechar imagem</button></form>
     </dialog>
   </figure>;
+}
+
+function PreparacaoOficial({ id, dados, edicao, conquistas, temChecklist, roteiro, retomada }: {
+  id: string; dados: DadosDaFichaOficial; edicao: EdicaoDaFicha; conquistas: readonly Conquista[];
+  temChecklist: boolean; roteiro: string; retomada?: string;
+}) {
+  const { preparacao, capitulos } = dados;
+  const shortHike = id === idDoGuiaDeAShortHike;
+  const plano = preparacao.plano ?? (shortHike ? shortHikeIncluido.ficha.preparacao.plano
+    : capitulos.slice(0, 3).map(({ titulo, local }) => ({ titulo, paragrafos: [local] })));
+  const blocos = preparacao.blocos.map((bloco) => shortHike && !preparacao.plano && bloco.titulo === 'Como acompanhar'
+    ? { ...bloco, grupo: 'acompanhamento' as const, paragrafos: bloco.paragrafos.slice(1) }
+    : bloco);
+
+  return <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={edicao.plataforma} conquistas={conquistas}
+    idDaPlatina={edicao.platina} decisoes={blocos.filter(({ grupo }) => !grupo)} plano={plano}
+    acompanhamento={blocos.filter(({ grupo, paragrafos }) => grupo === 'acompanhamento' && paragrafos.length > 0)}
+    steamIntegrada={Boolean(appSteamDoGuiaOficial(id, edicao.id))} temChecklist={temChecklist} roteiro={roteiro} retomada={retomada} />;
 }
 
 export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, origem, conquistas, listas, marcadas, sincronizadas,
@@ -150,15 +169,10 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
     </div>}
     {progresso.aviso && <p role="alert">{progresso.aviso.mensagem}</p>}
     <SecaoDaEstruturaDoGuia id={idDaSecao(secao)} titulo={secao.titulo} icone={secao.icone}
-      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' ? secao.parte : undefined}>
-      {secao.parte === 'preparacao' && <>
-        <AvisoDoGuia titulo="O roteiro contém spoilers">{dados.preparacao.aviso}</AvisoDoGuia>
-        <ul className="avisos-de-preparacao">{dados.preparacao.blocos.map(({ titulo, paragrafos }) => <li key={titulo}>
-          <h4>{titulo}</h4>{paragrafos.map((texto) => <p key={texto}>{texto}</p>)}
-        </li>)}</ul>
-        <AcoesDaPreparacaoDoGuia roteiro={caminhoDoCapitulo(capitulos[0].id)}
-          retomada={etapaSalva ? caminhoDoCapitulo(etapaSalva) : undefined} />
-      </>}
+      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' || secao.parte === 'preparacao' ? secao.parte : undefined}>
+      {secao.parte === 'preparacao' && <PreparacaoOficial id={id} dados={dados} edicao={edicao}
+        conquistas={objetivos} temChecklist={listas.length > 0}
+        roteiro={caminhoDoCapitulo(capitulos[0].id)} retomada={etapaSalva ? caminhoDoCapitulo(etapaSalva) : undefined} />}
       {secao.parte === 'roteiro' && <>
         <NavegacaoDosCapitulos capitulo={capitulo.id} caminho={caminhoDoCapitulo}>
           {capitulos.map(({ id, titulo, expansao }) => <option key={id} value={id}>

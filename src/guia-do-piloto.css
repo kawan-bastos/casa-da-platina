@@ -65,17 +65,67 @@
 .secao-guia-publicado h3 { margin-bottom: 0.9rem; font-size: 1.2rem; }
 .secao-guia-publicado p { max-inline-size: 72ch; line-height: 1.65; }
 .secao-guia-publicado h3 svg { color: #bde5ff; }
-.avisos-de-preparacao { display: grid; gap: 1rem; margin: 1.25rem 0; padding: 0; list-style: none; }
-.avisos-de-preparacao li {
-  display: grid;
-  gap: 0.65rem;
-  padding: clamp(0.85rem, 2cqi, 1.25rem);
+.preparacao-do-guia { display: grid; gap: 0.75rem; min-inline-size: 0; }
+.preparacao-do-guia p { margin: 0; line-height: 1.5; }
+.preparacao-do-guia .aviso-do-passo p { max-inline-size: none; }
+.meta-da-preparacao, .cartao-da-preparacao, .detalhes-da-preparacao {
+  min-inline-size: 0;
   border: 1px solid var(--borda);
-  border-radius: 0.75rem;
-  background: #0e1a24;
+  border-radius: 0.5rem;
+  background: #14212b;
+  overflow-wrap: anywhere;
 }
-.avisos-de-preparacao h4 { font-size: 1.0625rem; line-height: 1.4; }
-.avisos-de-preparacao p { margin: 0; }
+.meta-da-preparacao {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  background: #142330;
+}
+.meta-da-preparacao svg, .detalhes-da-preparacao summary svg {
+  flex: none;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  color: var(--ciano-inicio);
+}
+.preparacao-do-guia h4, .preparacao-do-guia h5 { margin: 0; font-size: 1rem; }
+.grade-da-preparacao { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.grade-da-preparacao:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.cartao-da-preparacao { padding: 0.85rem; }
+.cartao-da-preparacao h4 { margin-block-end: 0.65rem; }
+.decisoes-da-preparacao, .decisoes-da-preparacao dd, .ordem-da-preparacao { margin: 0; }
+.decisoes-da-preparacao dt { font-weight: 650; }
+.decisoes-da-preparacao > div + div {
+  margin-block-start: 0.65rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--borda);
+}
+.ordem-da-preparacao { display: grid; gap: 0.55rem; padding-inline-start: 1.25rem; }
+.ordem-da-preparacao li::marker { color: var(--ciano-inicio); font-weight: 650; }
+.preparacao-do-guia p + p { margin-block-start: 0.5rem; }
+.detalhes-da-preparacao { background: #101a23; }
+.detalhes-da-preparacao summary {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.detalhes-da-preparacao summary::-webkit-details-marker { display: none; }
+.detalhes-da-preparacao summary:hover { background: #192a37; }
+.detalhes-da-preparacao summary svg:last-child { margin-inline-start: auto; transform: rotate(90deg); }
+.detalhes-da-preparacao[open] > summary svg:last-child { transform: rotate(-90deg); }
+.detalhes-da-ordem { margin-block-start: 0.7rem; }
+.corpo-dos-detalhes-da-preparacao { padding: 0 0.8rem 0.75rem; }
+.corpo-dos-detalhes-da-preparacao > section { margin-block-start: 0.65rem; }
+.corpo-dos-detalhes-da-preparacao > section h5 { margin-block-end: 0.2rem; }
+@container (max-width: 34rem) {
+  .grade-da-preparacao { grid-template-columns: minmax(0, 1fr); }
+}
 .abrir-roteiro-da-preparacao { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
 
 .guia-publicado .detalhe-com-spoiler {
@@ -379,6 +429,7 @@
   font-size: clamp(1.875rem, 3.4cqi, 2.25rem);
   line-height: 1.15;
 }
+.guia-publicado .secao-guia-publicado[data-apresentacao="preparacao"] > h3 { margin-block-end: 0.85rem; }
 .guia-publicado .secao-guia-publicado[data-apresentacao="roteiro"] > h3 {
   font-size: clamp(2rem, 3.8cqi, 2.625rem);
 }
@@ -442,7 +493,7 @@
   font-size: 0.9375rem;
 }
 .acoes-do-capitulo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
-.acoes-da-preparacao { row-gap: 0.75rem; }
+.acoes-da-preparacao { gap: 0.6rem 0.75rem; }
 .acoes-do-capitulo :is(button, a) { min-block-size: 2.75rem; }
 .acoes-do-capitulo a.botao { text-decoration: none; }
 .acoes-do-capitulo .etapa-atual { color: var(--ciano-inicio, var(--azul-claro)); }

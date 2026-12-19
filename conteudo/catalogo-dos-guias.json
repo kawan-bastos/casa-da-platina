@@ -37,7 +37,7 @@
     },
     {
       "id": "a-short-hike",
-      "versao": "1.0.3",
+      "versao": "1.0.4",
       "titulo": "A Short Hike",
       "plataformas": ["Steam", "Xbox", "PlayStation"],
       "estimativas": {

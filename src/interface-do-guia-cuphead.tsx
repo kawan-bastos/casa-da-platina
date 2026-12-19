@@ -3,7 +3,7 @@ import { ChecklistDoGuia, type GrupoDoChecklist } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AcoesDaPreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
+  PreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
   focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
   ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
@@ -168,21 +168,26 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
       <button className="botao botao-secundario" onClick={recarregar}>Tentar novamente</button></div>}
     {aviso?.origem === 'roteiro' && <p role="alert">{aviso.mensagem}</p>}
     <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}
-      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' ? secao.parte : undefined}>
-      {secao.parte === 'preparacao' && <>
-        <AvisoDoGuia titulo="O roteiro contém spoilers">{preparacao.aviso}</AvisoDoGuia>
-        <ul className="avisos-de-preparacao">
-          <li><h4>Seu objetivo e sua edição</h4>
-            <p>{edicoesDoCuphead[plataforma]}. {preparacao.metas[plataforma]}</p>
-            <p>{preparacao.localizacao}</p>
-          </li>
-          {preparacao.orientacoes.map(({ titulo, paragrafos }) => <li key={titulo}>
-            <h4>{titulo}</h4>{paragrafos.map((texto) => <p key={texto}>{texto}</p>)}
-          </li>)}
-        </ul>
-        <AcoesDaPreparacaoDoGuia roteiro={caminhoDoCapitulo(capitulos[0].id)}
-          retomada={etapaSalva ? caminhoDoCapitulo(etapaSalva) : undefined} />
-      </>}
+      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' || secao.parte === 'preparacao' ? secao.parte : undefined}>
+      {secao.parte === 'preparacao' && <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={plataforma}
+        conquistas={guia.conquistas} idDaPlatina={idDaPlatinaDoCuphead}
+        decisoes={[
+          { titulo: 'Dificuldade dos chefes', paragrafos: [
+            <>Escolha <strong>Regular</strong> para receber os contratos. Expert fica disponível depois do final.</>,
+          ] },
+          { titulo: 'Salvamento e moedas', paragrafos: ['Use o mesmo arquivo. As moedas só ficam guardadas depois de concluir a fase.'] },
+        ]}
+        plano={[
+          { titulo: 'Campanha no Regular', paragrafos: ['Passe pelo tutorial e reúna os contratos dos chefes.'] },
+          { titulo: 'Complete o jogo base', paragrafos: ['Volte pelas moedas e notas P. Depois enfrente os chefes no Expert.'] },
+          { titulo: dlcDoCuphead, paragrafos: ['Conclua os objetivos da expansão para fechar o 100%.'] },
+        ]}
+        detalhesDoPlano={preparacao.orientacoes.filter(({ titulo }) => titulo !== 'Checklist e acompanhamento')}
+        acompanhamento={[
+          { titulo: 'Edição e lista', paragrafos: [`${edicoesDoCuphead[plataforma]}. ${preparacao.metas[plataforma]}`, preparacao.localizacao] },
+          ...preparacao.orientacoes.filter(({ titulo }) => titulo === 'Checklist e acompanhamento'),
+        ]}
+        roteiro={caminhoDoCapitulo(capitulos[0].id)} retomada={etapaSalva ? caminhoDoCapitulo(etapaSalva) : undefined} />}
       {secao.parte === 'roteiro' && <>
         <p>{dados.introducaoDoRoteiro}</p>
         <NavegacaoDosCapitulos capitulo={capitulo.id} caminho={caminhoDoCapitulo}>

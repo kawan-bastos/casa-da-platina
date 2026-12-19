@@ -4,7 +4,7 @@ import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AcoesDaPreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
+  PreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
   focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
   ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
@@ -211,29 +211,28 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
     {aviso?.origem === 'roteiro' && <p role="alert">{aviso.mensagem}</p>}
 
     <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}
-      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' ? secao.parte : undefined}>
-      {secao.parte === 'preparacao' && <>
-        <AvisoDoGuia titulo="O roteiro contém spoilers">{preparacao.aviso}</AvisoDoGuia>
-        <ul className="avisos-de-preparacao">
-          <li><h4>{plataforma === 'playstation' ? 'Platina do jogo base' : 'Meta de 100%'}</h4>
-            <p>{edicoesDoSilentHill[plataforma]} · {preparacao.edicoes} {preparacao.metas[plataforma]} {preparacao.listaDasEdicoes}</p>
-            <p>{preparacao.finais}</p>
-          </li>
-          <li><h4>Progresso no aplicativo</h4>
-            <p>No cabeçalho, escolha a plataforma e clique em <strong>Iniciar platina</strong> para registrar essa jornada. Na Steam, o aplicativo também acompanha os desbloqueios da conta selecionada; Xbox e PlayStation guardam o início localmente, sem conexão com a Steam.</p>
-            <p>O progresso do roteiro e do checklist fica separado por plataforma. <strong>Desistir da platina</strong> encerra o acompanhamento selecionado e mantém a etapa salva e as marcações do checklist. Use <strong>Retomar etapa salva</strong> para voltar ao capítulo registrado.</p>
-            <p>{preparacao.mapa}</p>
-          </li>
-          <li><h4>Primeira campanha · exploração e coleta</h4>
-            {preparacao.primeiraCampanha.map((texto) => <p key={texto}>{texto}</p>)}
-          </li>
-          <li><h4>Segunda campanha · Novo Jogo+</h4>
-            {preparacao.novoJogo.map((texto) => <p key={texto}>{texto}</p>)}
-          </li>
-        </ul>
-        <AcoesDaPreparacaoDoGuia roteiro={caminhoDoCapitulo(capitulos[0].id)}
-          retomada={idDaEtapaSalva ? caminhoDoCapitulo(idDaEtapaSalva) : undefined} />
-      </>}
+      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' || secao.parte === 'preparacao' ? secao.parte : undefined}>
+      {secao.parte === 'preparacao' && <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={plataforma}
+        conquistas={guia.conquistas} idDaPlatina={idDaPlatinaDoSilentHill} notaDaMeta={preparacao.finais}
+        decisoes={[
+          { titulo: 'Combate e enigmas', paragrafos: [preparacao.primeiraCampanha[0]] },
+          { titulo: 'Saves e colecionáveis', paragrafos: [preparacao.avisoDoRoteiro] },
+        ]}
+        plano={[
+          { titulo: 'Primeira campanha', paragrafos: ['Reúna memorandos, fotos e vislumbres na mesma partida. Prepare os finais da campanha normal.'] },
+          { titulo: 'Novo Jogo+', paragrafos: ['Use a motosserra e siga as rotas dos finais adicionais.'] },
+        ]}
+        detalhesDoPlano={[
+          { titulo: 'Primeira campanha', paragrafos: preparacao.primeiraCampanha.slice(1) },
+          { titulo: 'Novo Jogo+', paragrafos: preparacao.novoJogo },
+        ]}
+        acompanhamento={[
+          { titulo: 'Edição e lista', paragrafos: [
+            `${edicoesDoSilentHill[plataforma]} · ${preparacao.edicoes} ${preparacao.metas[plataforma]} ${preparacao.listaDasEdicoes}`,
+          ] },
+          { titulo: 'Localização no jogo', paragrafos: [preparacao.mapa] },
+        ]}
+        roteiro={caminhoDoCapitulo(capitulos[0].id)} retomada={idDaEtapaSalva ? caminhoDoCapitulo(idDaEtapaSalva) : undefined} />}
 
       {secao.parte === 'roteiro' && <>
         <AvisoDoGuia titulo="Perdíveis na campanha">{preparacao.avisoDoRoteiro}</AvisoDoGuia>

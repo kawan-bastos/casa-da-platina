@@ -6,7 +6,7 @@ import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { caminhoDaFicha, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
-  AcoesDaPreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
+  PreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
   focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, NavegacaoDosCapitulos, ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia,
   SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
@@ -119,7 +119,7 @@ function SecaoDoGuia({ parte, children }: { parte: ParteDoGuia; children: ReactN
   const definicao = partesDoGuia.find(({ identificador }) => identificador === parte)!;
   return (
     <SecaoDaEstruturaDoGuia id={idDaParte(parte)} titulo={definicao.rotulo} icone={definicao.icone}
-      apresentacao={parte === 'checklist' || parte === 'roteiro' ? parte : undefined}>
+      apresentacao={parte === 'checklist' || parte === 'roteiro' || parte === 'preparacao' ? parte : undefined}>
       {children}
     </SecaoDaEstruturaDoGuia>
   );
@@ -320,35 +320,26 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
           {aviso?.origem === 'roteiro' && <p className="aviso aviso-erro" role="alert">{aviso.mensagem}</p>}
 
           {parteExibida === 'preparacao' && <SecaoDoGuia parte="preparacao">
-            <AvisoDoGuia titulo="O roteiro contém spoilers">
-              {preparacao.aviso}
-            </AvisoDoGuia>
-            <ul className="avisos-de-preparacao">
-              <li>
-                <h4>{trofeus ? 'Platina e 100%' : 'Meta de 100%'}</h4>
-                {preparacao.metas[plataforma].map((texto, indice) => <p key={indice}>{texto}</p>)}
-              </li>
-              <li>
-                <h4>Progresso neste guia</h4>
-                <p>{trofeus ? preparacao.progresso.trofeus : preparacao.progresso.conquistas}</p>
-                <p>{preparacao.progresso.jornada}</p>
-                <p>{preparacao.progresso.plataformas[plataforma]}</p>
-              </li>
-              <li>
-                <h4>Explore com o mapa interativo</h4>
-                {preparacao.mapa.map((texto, indice) => <p key={indice}>{texto}</p>)}
-              </li>
-              <li>
-                <h4>Dificuldade e ordem de jogo</h4>
-                <p>{preparacao.campanha.inicio} <strong>{preparacao.campanha.dificuldade}</strong> {preparacao.campanha.conclusao}</p>
-                <p>{preparacao.campanha.expansoes}</p>
-              </li>
-              <li>
-                <h4>Saves manuais</h4>
-                <p>{preparacao.saves}</p>
-              </li>
-            </ul>
-            <AcoesDaPreparacaoDoGuia roteiro={caminhoDoCapitulo(etapasDoRoteiro[0].identificador)} retomada={retomada} />
+            <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={plataforma} conquistas={guia.conquistas}
+              idDaPlatina={conquistaDaPlatina}
+              decisoes={[
+                { titulo: 'Dificuldade da campanha', paragrafos: [
+                  <>{preparacao.campanha.inicio} <strong>{preparacao.campanha.dificuldade}</strong> {preparacao.campanha.conclusao}</>,
+                ] },
+                { titulo: 'Saves e perdíveis', paragrafos: [preparacao.saves] },
+              ]}
+              plano={[
+                { titulo: 'Campanha principal', paragrafos: ['Avance na história, intercale contratos e jogue Gwent quando encontrar novos adversários.'] },
+                { titulo: 'Hearts of Stone', paragrafos: ['Comece depois de concluir a campanha base.'] },
+                { titulo: 'Blood and Wine', paragrafos: ['Deixe Toussaint para o fim e guarde um save para os desfechos.'] },
+              ]}
+              detalhesDoPlano={[{ titulo: 'Ordem das expansões', paragrafos: [preparacao.campanha.expansoes] }]}
+              acompanhamento={[
+                { titulo: 'Edição e lista', paragrafos: [...preparacao.metas[plataforma],
+                  ...(plataforma === 'steam' ? [] : [preparacao.progresso.plataformas[plataforma]])] },
+                { titulo: 'Mapa interativo', paragrafos: preparacao.mapa },
+              ]}
+              roteiro={caminhoDoCapitulo(etapasDoRoteiro[0].identificador)} retomada={retomada} />
           </SecaoDoGuia>}
 
           {parteExibida === 'roteiro' && <SecaoDoGuia parte="roteiro">

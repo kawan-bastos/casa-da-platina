@@ -84,6 +84,10 @@
     ],
     "preparacao": {
       "aviso": "O roteiro revela o que acontece no cume e como ver o final. Os capítulos posteriores indicam as recompensas e os locais das atividades opcionais.",
+      "plano": [
+        { "titulo": "Suba ao Pico do Gavião", "paragrafos": ["Reúna as penas douradas necessárias à subida."] },
+        { "titulo": "Retome as atividades opcionais", "paragrafos": ["Use as penas para explorar e completar as coletas na mesma partida."] }
+      ],
       "blocos": [
         {
           "titulo": "Uma partida basta",
@@ -99,10 +103,10 @@
           ]
         },
         {
-          "titulo": "Como acompanhar",
+          "titulo": "Nomes nas listas",
+          "grupo": "acompanhamento",
           "paragrafos": [
-            "Escolha a edição na ficha e use Iniciar platina para registrar uma jornada local. Salve o capítulo atual no roteiro e marque as ações no Checklist conforme as conclui. Consulte os desbloqueios na plataforma em que estiver jogando.",
-            "Desistir da platina encerra a jornada da edição selecionada e conserva o capítulo salvo e os itens marcados. Os nomes em inglês nas listas ajudam a localizar os objetivos e os pontos mostrados nas demonstrações."
+            "Os nomes em inglês nas listas ajudam a localizar os objetivos e os pontos mostrados nas demonstrações."
           ]
         }
       ]
