@@ -10,8 +10,8 @@ import { GuiaOficial } from './interface-do-guia-oficial';
 import { usarPublicacaoDoGuia } from './guia-online';
 import { MapaDaFichaOficial } from './mapa-da-ficha-oficial';
 import { usarMapaOficial } from './mapa-online';
-import { appSteamDoGuiaOficial, chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial,
-  edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, idDoGuiaDeAShortHike, idSteamDoAShortHike, lerEdicaoDoGuiaOficial,
+import { chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial,
+  edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, idDoGuiaDeAShortHike, lerEdicaoDoGuiaOficial,
   listasDaEdicaoOficial } from './progresso-do-guia-oficial';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useEdicoesAtivasDosGuiasOficiais, useRastreamentoSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
@@ -87,22 +87,28 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const conquistas = conquistasDaEdicaoOficial(dados, edicao.id);
   const listas = listasDaEdicaoOficial(dados, edicao.id);
   const progresso = useProgressoDoJogo(identificadorDoProgressoDoGuiaOficial(id, edicao.id), true);
-  const appSteam = appSteamDoGuiaOficial(id, edicao.id);
-  const { estado: rastreamento, ativo: platinaSteamAtiva } = useRastreamentoSteam(idSteamDoAShortHike);
+  const appSteam = edicao.steam?.appId;
+  const { estado: rastreamento, ativo: platinaSteamAtiva } = useRastreamentoSteam(appSteam ?? null);
   const edicoesAtivas = useEdicoesAtivasDosGuiasOficiais();
   const platinaAtiva = appSteam ? platinaSteamAtiva : edicoesAtivas.get(id)?.includes(edicao.id);
-  const sincronizadas = appSteam ? conquistasSteamDaFichaOficial(conquistas, rastreamento?.desbloqueios) : undefined;
-  const marcadas = sincronizadas ?? new Set(progresso.estado.estado === 'pronto' ? progresso.estado.progresso.conquistas_concluidas : []);
-  const mostrarContagem = appSteam ? Boolean(rastreamento?.desbloqueios) : progresso.estado.estado === 'pronto';
+  const sincronizadas = conquistasSteamDaFichaOficial(edicao.steam, rastreamento);
+  const marcadas = sincronizadas ?? new Set(!appSteam && progresso.estado.estado === 'pronto'
+    ? progresso.estado.progresso.conquistas_concluidas : []);
+  const mostrarContagem = appSteam ? Boolean(sincronizadas) : progresso.estado.estado === 'pronto';
   const conquistaSelecionada = destino?.secao === 'conquistas' ? destino.conquista : undefined;
-  const edicaoSteam = dados.edicoes.find((item) => item.plataforma === 'steam');
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
-    id_aplicativo_steam: (edicaoSteam && appSteamDoGuiaOficial(id, edicaoSteam.id)) ?? null };
+    id_aplicativo_steam: appSteam ?? dados.edicoes.find((item) => item.steam)?.steam?.appId ?? null };
   const arte = entrada.ficha?.arte ?? dados.arte;
   const capa = entrada.ficha?.imagem ?? dados.capa;
   const plataformas = entrada.plataformas.join(' · ');
   const acao = appSteam ? <AcaoDaPlatina idAplicativo={appSteam} plataforma="steam" />
     : <AcaoDaPlatina fichaOficial={id} plataforma={edicao.id} />;
+  const integracao = appSteam ? <>
+    <SituacaoDaPlatinaSteam idAplicativo={appSteam} progressoConfirmado={Boolean(sincronizadas)} />
+    {rastreamento?.desbloqueios && !sincronizadas && <p role="status">
+      A lista deste guia não corresponde às conquistas disponíveis no cache da Steam.
+    </p>}
+  </> : undefined;
   const etapaSalva = progresso.estado.estado === 'pronto' ? progresso.estado.progresso.etapa_atual : null;
   const etapa = dados.capitulos.find((capitulo) => capitulo.id === etapaSalva);
   const retomada = etapa || platinaAtiva ? caminhoDaFichaOficial(id, { secao: 'roteiro', edicao: edicao.id, etapa: etapa?.id }, origem) : undefined;
@@ -131,7 +137,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
         temPerdiveis: !entrada.semPerdiveis, plataforma: edicao.rotulo,
         unidade: edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas',
         progresso: medirConquistasDoJogoBase(objetivos, mostrarContagem ? marcadas : undefined, edicao.platina),
-        integracao: appSteam && <SituacaoDaPlatinaSteam idAplicativo={appSteam} />,
+        integracao,
         conquistasPorPlataforma: conquistasPorPlataforma.length > 0 && conquistasPorPlataforma,
         expansoes: expansoes.length > 0 && expansoes.map(({ id, titulo }) => <p key={id}><strong>{titulo}</strong>
           {' · '}{conquistas.filter(({ expansao }) => expansao === id).length} objetivos nesta edição</p>),
@@ -144,7 +150,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       conquistas={conquistas.map(({ id, titulo, descricao, expansao, icone, oculta }) => ({
         id: `ficha-conquista-${id}`, atalhos: [id], titulo, descricao, expansao: expansao && expansoes.get(expansao),
         icone: icone ?? null, oculta, alcancada: mostrarContagem ? marcadas.has(id) : undefined,
-      }))} alvo={conquistaSelecionada} integracao={appSteam && <SituacaoDaPlatinaSteam idAplicativo={appSteam} />}>
+      }))} alvo={conquistaSelecionada} integracao={integracao}>
       {acao}
       {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
     </FichaDeConquistas>;
@@ -157,7 +163,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
     <div className="conteudo-ficha">
       {aba === 'guia' && <GuiaOficial id={id} dados={dados} edicao={edicao} escolher={escolher} progresso={progresso}
         destino={destino} origem={origem} conquistas={conquistas} listas={listas} marcadas={marcadas} sincronizadas={sincronizadas}
-        mostrarContagem={mostrarContagem} mapa={mapa} />}
+        mostrarContagem={mostrarContagem} integracao={integracao} mapa={mapa} />}
       {aba === 'mapa' && (mapa
         ? <MapaDaFichaOficial id={id} edicao={edicao.id} mapa={mapa} dados={dados} listas={listas} conquistas={conquistas}
           origem={origem} marcador={destino?.secao === 'mapa' ? destino.marcador : undefined}

@@ -6,7 +6,6 @@ import { createContext, useContext, useEffect, useId, useMemo, useRef, useState,
 import { Confirmacao } from './confirmacao';
 import type { PlatinaSteamAtiva } from './dados-do-inicio';
 import { mensagemDeErro } from './mensagem-de-erro';
-import { idDoGuiaDeAShortHike, idSteamDoAShortHike } from './progresso-do-guia-oficial';
 import type { DefinicaoConquistaSteam } from './steam';
 import { idSteamDoSilentHill } from './guia-do-silent-hill';
 import { idDoPilotoSteam, type DesbloqueiosSteam } from './vinculos-com-a-steam';
@@ -34,59 +33,83 @@ const orientacoes: Record<Exclude<Situacao, 'inativo' | 'acompanhando'>, string>
   cache_indisponivel: 'Aguardando uma nova leitura do cache da Steam.',
 };
 
-function usarControleDoRastreamento(idAplicativo: number) {
-  const [leitura, definirLeitura] = useState<Leitura>();
-  const [ocupado, definirOcupado] = useState(false);
-  const [erro, definirErro] = useState<string>();
-  const emAndamento = useRef(false);
+type Leituras = Readonly<Partial<Record<number, Leitura>>>;
+type ControleSteam = {
+  leituras: Leituras;
+  carregado: boolean;
+  erroInicial?: string;
+  erros: Readonly<Partial<Record<number, string>>>;
+  ocupados: ReadonlySet<number>;
+  executar: (idAplicativo: number, comando: string, argumentos?: { conta: number }) => Promise<void>;
+};
+const ContextoDoRastreamento = createContext<ControleSteam | null>(null);
 
-  function receber(nova: Leitura) {
-    definirLeitura((atual) => !atual || nova.revisao > atual.revisao ? nova : atual);
+function usarControleDoRastreamento(): ControleSteam {
+  const [leituras, definirLeituras] = useState<Leituras>({});
+  const [carregado, definirCarregado] = useState(false);
+  const [erroInicial, definirErroInicial] = useState<string>();
+  const [erros, definirErros] = useState<ControleSteam['erros']>({});
+  const [ocupados, definirOcupados] = useState<ReadonlySet<number>>(new Set());
+  const emAndamento = useRef(new Set<number>());
+
+  function receber(novas: readonly Leitura[]) {
+    definirLeituras((atuais) => {
+      const atualizadas = { ...atuais };
+      for (const nova of novas) {
+        const anterior = atuais[nova.id_aplicativo];
+        if (!anterior || nova.revisao > anterior.revisao) atualizadas[nova.id_aplicativo] = nova;
+      }
+      return atualizadas;
+    });
   }
 
   useEffect(() => {
     let vigente = true;
     const inscricao = listen<Leitura>('rastreamento-steam-atualizado', ({ payload }) => {
-      if (vigente && payload.id_aplicativo === idAplicativo) receber(payload);
+      if (vigente) receber([payload]);
     });
-    void inscricao.then(() => invoke<Leitura>('ler_rastreamento_steam', { idAplicativo })).then((nova) => {
-      if (vigente) receber(nova);
+    void inscricao.then(() => invoke<Leitura[]>('listar_rastreamentos_steam')).then((novas) => {
+      if (vigente) receber(novas);
     }).catch((falha: unknown) => {
-      if (vigente) definirErro(mensagemDeErro(falha, 'Não foi possível carregar o rastreamento Steam.'));
+      if (vigente) definirErroInicial(mensagemDeErro(falha, 'Não foi possível carregar o rastreamento Steam.'));
+    }).finally(() => {
+      if (vigente) definirCarregado(true);
     });
     return () => {
       vigente = false;
       void inscricao.then((cancelar) => cancelar(), () => {});
     };
-  }, [idAplicativo]);
+  }, []);
 
-  async function executar(comando: string, argumentos?: { conta: number }) {
-    if (emAndamento.current) return;
-    emAndamento.current = true;
-    definirOcupado(true);
-    definirErro(undefined);
+  async function executar(idAplicativo: number, comando: string, argumentos?: { conta: number }) {
+    if (emAndamento.current.has(idAplicativo)) return;
+    emAndamento.current.add(idAplicativo);
+    definirOcupados(new Set(emAndamento.current));
+    definirErros((atuais) => ({ ...atuais, [idAplicativo]: undefined }));
     try {
       const nova = await invoke<Leitura | null>(comando, { idAplicativo, ...argumentos });
-      if (nova) receber(nova);
+      if (nova) receber([nova]);
     } catch (falha: unknown) {
-      definirErro(mensagemDeErro(falha, 'Não foi possível atualizar o rastreamento Steam.'));
+      definirErros((atuais) => ({ ...atuais,
+        [idAplicativo]: mensagemDeErro(falha, 'Não foi possível atualizar o rastreamento Steam.') }));
     } finally {
-      emAndamento.current = false;
-      definirOcupado(false);
+      emAndamento.current.delete(idAplicativo);
+      definirOcupados(new Set(emAndamento.current));
     }
   }
 
-  const estado = leitura?.estado;
+  return { leituras, carregado, erroInicial, erros, ocupados, executar };
+}
+
+export function resumirRastreamentoSteam(estado?: EstadoDoRastreamento) {
   const ativo = Boolean(estado && estado.situacao !== 'inativo');
   const progresso = estado?.desbloqueios && estado.definicoes.length > 0
     ? { marcados: Object.keys(estado.desbloqueios).length, total: estado.definicoes.length }
     : undefined;
   const atividadeEm = Object.values(estado?.desbloqueios ?? {}).reduce<number>(
     (ultima, data) => Math.max(ultima, (data ?? 0) * 1000), estado?.atividade_sem_data_em ?? 0);
-  return { estado, ativo, progresso, atividadeEm, ocupado, erro, executar };
+  return { ativo, progresso, atividadeEm };
 }
-
-const ContextoDoRastreamento = createContext<Readonly<Record<number, ReturnType<typeof usarControleDoRastreamento>>> | null>(null);
 
 type ControleLocal = {
   plataformas: Record<number, string[]>;
@@ -121,16 +144,6 @@ export function useEdicoesAtivasDosGuiasOficiais() {
     }
     return guias;
   }, [itens]);
-}
-
-export function usePlatinasDosGuiasOficiais() {
-  const edicoes = useEdicoesAtivasDosGuiasOficiais();
-  const { ativo, progresso } = useRastreamentoSteam(idSteamDoAShortHike);
-  return useMemo(() => {
-    const guias = new Set(edicoes.keys());
-    if (ativo && (!progresso || progresso.marcados < progresso.total)) guias.add(idDoGuiaDeAShortHike);
-    return guias;
-  }, [edicoes, ativo, progresso]);
 }
 
 function ProvedorDasPlatinasLocais({ children }: { children: ReactNode }) {
@@ -209,20 +222,33 @@ function AcaoDaPlatinaLocal({ ativa, carregado, ocupado, erro, alterar }: {
 }
 
 export function ProvedorDoRastreamentoSteam({ children }: { children: ReactNode }) {
-  const witcher = usarControleDoRastreamento(idDoPilotoSteam);
-  const silentHill = usarControleDoRastreamento(idSteamDoSilentHill);
-  const cuphead = usarControleDoRastreamento(idSteamDoCuphead);
-  const shortHike = usarControleDoRastreamento(idSteamDoAShortHike);
-  return <ContextoDoRastreamento.Provider value={{ [idDoPilotoSteam]: witcher, [idSteamDoSilentHill]: silentHill,
-    [idSteamDoCuphead]: cuphead, [idSteamDoAShortHike]: shortHike }}>
+  const controle = usarControleDoRastreamento();
+  return <ContextoDoRastreamento.Provider value={controle}>
     <ProvedorDasPlatinasLocais><ProvedorDosGuiasOficiais>{children}</ProvedorDosGuiasOficiais></ProvedorDasPlatinasLocais>
   </ContextoDoRastreamento.Provider>;
 }
 
-export function useRastreamentoSteam(idAplicativo = idDoPilotoSteam) {
-  const controle = useContext(ContextoDoRastreamento)?.[idAplicativo];
+function useControleDoRastreamentoSteam() {
+  const controle = useContext(ContextoDoRastreamento);
   if (!controle) throw new Error('Rastreamento Steam indisponível.');
   return controle;
+}
+
+export function useLeiturasDoRastreamentoSteam() {
+  return useControleDoRastreamentoSteam().leituras;
+}
+
+export function useRastreamentoSteam(idAplicativo: number | null = idDoPilotoSteam) {
+  const controle = useControleDoRastreamentoSteam();
+  const estado = idAplicativo === null ? undefined : controle.leituras[idAplicativo]?.estado;
+  return {
+    ...resumirRastreamentoSteam(estado), estado, carregado: controle.carregado,
+    ocupado: idAplicativo !== null && controle.ocupados.has(idAplicativo),
+    erro: idAplicativo === null ? undefined : controle.erros[idAplicativo] ?? (estado ? undefined : controle.erroInicial),
+    executar: async (comando: string, argumentos?: { conta: number }) => {
+      if (idAplicativo !== null) await controle.executar(idAplicativo, comando, argumentos);
+    },
+  };
 }
 
 export function useEdicoesAtivasDosGuiasIncluidos() {
@@ -256,9 +282,9 @@ export function usePlatinasSteam() {
 type JogoRastreado = { idAplicativo?: number };
 
 export function AcaoDaPlatinaSteam({ idAplicativo }: JogoRastreado) {
-  const { ativo, ocupado, executar } = useRastreamentoSteam(idAplicativo);
+  const { ativo, ocupado, carregado, executar } = useRastreamentoSteam(idAplicativo);
   if (ativo) return <DesistirDaPlatinaSteam idAplicativo={idAplicativo} />;
-  return <button className="botao botao-principal" type="button" disabled={ocupado}
+  return <button className="botao botao-principal" type="button" disabled={!carregado || ocupado}
     onClick={() => void executar('iniciar_platina_steam')}>{ocupado ? 'Iniciando platina…' : 'Iniciar platina'}</button>;
 }
 
@@ -277,7 +303,7 @@ function DesistirDaPlatinaSteam({ idAplicativo }: JogoRastreado) {
   );
 }
 
-export function SituacaoDaPlatinaSteam({ idAplicativo }: JogoRastreado) {
+export function SituacaoDaPlatinaSteam({ idAplicativo, progressoConfirmado }: JogoRastreado & { progressoConfirmado?: boolean }) {
   const { estado, ativo, progresso, ocupado, erro, executar } = useRastreamentoSteam(idAplicativo);
   const id = useId();
   if (!ativo || !estado || estado.situacao === 'inativo') {
@@ -288,7 +314,7 @@ export function SituacaoDaPlatinaSteam({ idAplicativo }: JogoRastreado) {
       {estado.situacao !== 'acompanhando' && <p role="status">
         {estado.conta && <><strong>{estado.conta.nome}</strong> · </>}
         {orientacoes[estado.situacao]}
-        {progresso && ' Exibindo o último progresso confirmado.'}
+        {(progressoConfirmado ?? Boolean(progresso)) && ' Exibindo o último progresso confirmado.'}
       </p>}
       {estado.situacao === 'sem_instalacao' && (
         <button className="botao botao-secundario" type="button" disabled={ocupado}
