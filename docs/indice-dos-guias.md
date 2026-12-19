@@ -79,6 +79,10 @@ Fica pendente conferir no aplicativo o empilhamento em janela estreita, a troca 
 
 The Witcher 3, Cuphead, Silent Hill 2 Remake e os pacotes instaláveis usam a mesma aba. As notas de validação distinguem referências conferidas, gameplay registrado e pendências. As fontes e os créditos de mídia são consultados em grupos recolhidos. A versão local de A Short Hike recebeu as categorias e os créditos em dados. A revisão foi feita por leitura de código e a conferência visual no aplicativo fica pendente. [Padrão da aba](interface-dos-guias.md#fontes-e-validação)
 
+## Aba Mapa interativo das fichas
+
+The Witcher 3 e as fichas genéricas com mapa publicado usam o mesmo layout. O progresso da região acompanha o título. Os filtros e créditos ficam recolhidos, e o cartão do ponto passa para baixo do terreno em janelas estreitas. Os vínculos de roteiro e checklist e as marcações locais mantêm as regras de cada mapa. A conferência visual no aplicativo fica pendente. [Padrão da aba](interface-dos-guias.md#mapa-interativo-da-ficha)
+
 ## A Short Hike
 
 **Notificação de atualização confirmada.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do guia apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)

@@ -55,6 +55,12 @@ Preserve o fundo escuro, o texto claro, o ciano de foco e as divisórias discret
 - **Spoilers e atalhos.** **Sem spoilers** começa selecionado e agrupa as conquistas ocultas em uma linha com cadeado e quantidade. A busca não expõe esses nomes ou descrições. Um atalho direto abre o grupo correspondente e foca o cartão solicitado, com as demais conquistas ocultas protegidas.
 - **Fichas com dados parciais.** O catálogo sem uma fonte cadastrada mostra o estado de lista indisponível. Pacotes locais usam seus objetivos e o progresso disponível no dispositivo. A Steam usa os desbloqueios da conta selecionada nos jogos integrados.
 
+### Mapa interativo da ficha
+
+Nas fichas com mapa, use o cabeçalho e as abas da ficha do jogo. Mostre **Mapa interativo** e o progresso da região acima do painel. A barra reúne **Região**, **Buscar local** e **Tela cheia**. **Filtros do mapa** e **Fontes e licença do mapa** começam recolhidos.
+
+Deixe o terreno ocupar a largura do painel. O cartão do ponto abre à direita sobre o mapa e passa para baixo quando a largura útil fica abaixo de 38 rem. O mesmo layout atende o mapa de The Witcher 3 e os mapas publicados na ficha genérica. [Controles e créditos do mapa](sistema-de-mapas.md#layout-do-mapa-interativo-na-ficha)
+
 ### Progresso no guia
 
 Coloque o painel entre o seletor de plataforma e o índice. Mostre a contagem da meta, a porcentagem em ciano e uma barra fina de largura total. Na **Steam** e no **Xbox**, use **Progresso rumo a 100%** e conte a lista completa da edição, incluindo as DLCs cobertas. No **PlayStation**, use **Progresso rumo à platina** e conte os troféus do jogo base exigidos para conquistá-la.
