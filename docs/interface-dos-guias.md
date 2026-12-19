@@ -69,9 +69,9 @@ The Witcher 3, Cuphead, Silent Hill 2 Remake e a ficha genérica usam o mesmo pa
 
 Use [`PreparacaoDoGuia`](../src/estrutura-do-guia.tsx) nas fichas específicas e na ficha genérica. Abra com o aviso de spoilers e a faixa da meta. A faixa usa as conquistas disponíveis na edição selecionada para indicar o escopo de 100% na Steam e no Xbox, ou a platina do jogo base no PlayStation quando houver esse troféu.
 
-Mostre **Decisões antes de jogar** e **Ordem recomendada** lado a lado quando o painel de leitura tiver espaço. Em janela estreita, empilhe os cartões nessa ordem. Deixe visíveis a dificuldade, as decisões sobre salvamento e os perdíveis que afetam o início da campanha. Use etapas numeradas para a sequência de campanhas e expansões. **Detalhes do percurso** começa recolhido quando houver orientações complementares.
+Mostre **Decisões antes de jogar** e **Ordem recomendada** lado a lado quando o painel de leitura tiver espaço. Em janela estreita, empilhe os cartões nessa ordem. Use títulos maiores que os tópicos e uma divisória abaixo de cada título. Deixe visíveis a dificuldade, as decisões sobre salvamento e os perdíveis que afetam o início da campanha. Use etapas numeradas para a sequência de campanhas e expansões. **Detalhes do percurso** começa recolhido quando houver orientações complementares.
 
-**Como acompanhar no app** começa recolhido e contextualiza a leitura Steam, a etapa salva e o Checklist da edição. Use **Começar roteiro** como ação principal. Mostre **Retomar etapa salva** ao lado quando houver um capítulo registrado. [Estilos dos guias](../src/guia-do-piloto.css)
+**Como acompanhar no app** começa recolhido, com o texto à esquerda e a seta de expansão à direita. O conteúdo contextualiza a leitura Steam, a etapa salva e o Checklist da edição. Use **Começar roteiro** como ação principal. Mostre **Retomar etapa salva** ao lado quando houver um capítulo registrado. [Estilos dos guias](../src/guia-do-piloto.css)
 
 ### Painel do Início
 
