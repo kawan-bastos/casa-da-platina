@@ -119,7 +119,7 @@ function SecaoDoGuia({ parte, children }: { parte: ParteDoGuia; children: ReactN
   const definicao = partesDoGuia.find(({ identificador }) => identificador === parte)!;
   return (
     <SecaoDaEstruturaDoGuia id={idDaParte(parte)} titulo={definicao.rotulo} icone={definicao.icone}
-      apresentacao={parte === 'checklist' || parte === 'roteiro' || parte === 'preparacao' ? parte : undefined}>
+      apresentacao={parte === 'checklist' || parte === 'roteiro' || parte === 'preparacao' || parte === 'fontes' ? parte : undefined}>
       {children}
     </SecaoDaEstruturaDoGuia>
   );
@@ -491,10 +491,20 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
             </div>
           </SecaoDoGuia>}
           {parteExibida === 'fontes' && <SecaoDoGuia parte="fontes">
-            <FontesDoGuia referencias={[
-              { titulo: `Lista de ${objetivos} em português`, endereco: fontes.catalogos[trofeus ? edicao : plataforma], publica: true },
-              ...fontes.referencias.map(({ titulo, url }) => ({ titulo, endereco: url, publica: true })),
-            ]} />
+            <FontesDoGuia publica
+              validacao={{
+                fontes: 'Catálogos de conquistas e troféus das edições cobertas. Nomes das cartas de Gwent conferidos nos arquivos de idioma do jogo.',
+                jogo: 'Em andamento segundo o registro de 15/12/2026. Falta concluir a campanha de validação e conferir as cópias de Gwent nas edições de console.',
+              }}
+              creditos={[
+                'Capturas oficiais da CD PROJEKT RED na Steam. As imagens e os vídeos dos passos mantêm os créditos junto ao conteúdo.',
+              ]}
+              referencias={[
+                { titulo: `Lista de ${objetivos} em português`, endereco: fontes.catalogos[trofeus ? edicao : plataforma], grupo: 'conquistas' },
+                ...fontes.referencias.map(({ titulo, url }) => ({
+                  titulo, endereco: url, grupo: url.startsWith('https://www.thewitcher.com/') ? 'jogo' as const : 'roteiro' as const,
+                })),
+              ]} />
           </SecaoDoGuia>}
     </EstruturaDoGuia>
   );

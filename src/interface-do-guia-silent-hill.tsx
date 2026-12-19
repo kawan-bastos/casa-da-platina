@@ -211,7 +211,7 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
     {aviso?.origem === 'roteiro' && <p role="alert">{aviso.mensagem}</p>}
 
     <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}
-      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' || secao.parte === 'preparacao' ? secao.parte : undefined}>
+      apresentacao={secao.parte === 'jogo-base' ? undefined : secao.parte}>
       {secao.parte === 'preparacao' && <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={plataforma}
         conquistas={guia.conquistas} idDaPlatina={idDaPlatinaDoSilentHill} notaDaMeta={preparacao.finais}
         decisoes={[
@@ -317,13 +317,25 @@ export function GuiaDoSilentHill({ destino, origem, plataforma, controle, aoEsco
           itens: new Set(progresso?.itens_concluidos), gravando: !progresso || gravando,
           aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),
         }} />}
-      {secao.parte === 'fontes' && <FontesDoGuia referencias={[
-        { titulo: 'Coletáveis da campanha · PowerPyx', endereco: fontesDoSilentHill.coletaveis },
-        { titulo: 'Enigmas e dificuldades · Silent Hill Memories', endereco: fontesDoSilentHill.enigmas },
-        { titulo: 'Finais · Silent Hill Memories', endereco: fontesDoSilentHill.finais },
-        ...capitulos.flatMap(({ titulo, referencia }) =>
-          referencia ? [{ titulo: `${titulo} · PowerPyx`, endereco: referencia }] : []),
-      ]} />}
+      {secao.parte === 'fontes' && <FontesDoGuia
+        validacao={{
+          fontes: 'Totais e condições das conquistas nas três plataformas. O roteiro usa referências de coletáveis, enigmas e finais.',
+          jogo: 'A rota completa ainda precisa de conferência, incluindo os finais por pontuação e os desbloqueios no Xbox.',
+        }}
+        creditos={[
+          'Capturas oficiais da KONAMI e da Bloober Team na Steam. Os ícones vêm dos arquivos oficiais da Steam e da lista de troféus de PS5.',
+          'Referências de localização do PowerPyx. Os vídeos são creditados nos passos em que aparecem.',
+        ]}
+        referencias={[
+          { titulo: 'Lista de conquistas na Steam', endereco: fontesDoSilentHill.listaSteam, provedor: 'Exophase', grupo: 'conquistas' },
+          { titulo: 'Lista de conquistas no Xbox', endereco: fontesDoSilentHill.listaXbox, provedor: 'Exophase', grupo: 'conquistas' },
+          { titulo: 'Lista de troféus no PlayStation', endereco: fontesDoSilentHill.listaPlayStation, provedor: 'Exophase', grupo: 'conquistas' },
+          { titulo: 'Coletáveis da campanha', endereco: fontesDoSilentHill.coletaveis, provedor: 'PowerPyx', grupo: 'roteiro' },
+          { titulo: 'Enigmas e dificuldades', endereco: fontesDoSilentHill.enigmas, provedor: 'Silent Hill Memories', grupo: 'roteiro' },
+          { titulo: 'Condições dos finais', endereco: fontesDoSilentHill.finais, provedor: 'Silent Hill Memories', grupo: 'roteiro' },
+          ...capitulos.flatMap(({ titulo, referencia }) =>
+            referencia ? [{ titulo, endereco: referencia, provedor: 'PowerPyx', grupo: 'roteiro' as const }] : []),
+        ]} />}
     </SecaoDaEstruturaDoGuia>
   </EstruturaDoGuia>;
 }

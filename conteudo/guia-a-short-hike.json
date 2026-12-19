@@ -45,17 +45,24 @@
       "O objetivo é desbloquear as 12 conquistas da Steam ou do Xbox (1.000 G). No PlayStation, os mesmos 12 objetivos concedem o 13º troféu, a platina Vacation Maximized.",
       "Reserve de 4 a 6 horas para concluir a lista do jogo base em uma partida, com dificuldade estimada de 3/10. A subida faz parte da história. As corridas, a pesca e a coleta podem ser retomadas depois do pico."
     ],
+    "validacao": {
+      "fontes": "Listas comparadas com os catálogos da Steam, do Xbox e do PlayStation. Capturas conferidas na galeria oficial da Steam.",
+      "jogo": "A campanha completa em cada edição e os nomes das placas em português ainda precisam de conferência."
+    },
+    "creditosDeMidia": [
+      "Capa, destaque e capturas oficiais de adamgryu (Adam Robinson-Yu), publicadas na Steam."
+    ],
     "fontes": [
-      { "titulo": "Steam · ficha e mídias oficiais", "endereco": "https://store.steampowered.com/app/1055540/A_Short_Hike/?l=brazilian" },
-      { "titulo": "Steam · conquistas", "endereco": "https://steamcommunity.com/achievements/1055540" },
-      { "titulo": "Xbox · edição e idiomas", "endereco": "https://www.xbox.com/pt-br/play/games/a-short-hike/9nk78df207sd" },
-      { "titulo": "PlayStation Store · edição e idiomas", "endereco": "https://store.playstation.com/pt-pt/concept/10003019" },
-      { "titulo": "Exophase · lista completa da Steam", "endereco": "https://www.exophase.com/game/a-short-hike-steam/achievements/" },
-      { "titulo": "Exophase · conquistas do Xbox", "endereco": "https://www.exophase.com/game/a-short-hike-xbox/achievements/" },
-      { "titulo": "Exophase · troféus do PS4", "endereco": "https://www.exophase.com/game/a-short-hike-psn/trophies/" },
-      { "titulo": "The Wayside · rota, coletas e atividades", "endereco": "https://thewayside.no/guides/trophies/a-short-hike" },
-      { "titulo": "PlatGet · penas, brotos e peixes do diário", "endereco": "https://platget.com/guides/a-short-hike-collectible-guide/" },
-      { "titulo": "Voxel · mapa da ilha para consulta", "endereco": "https://voxelse.github.io/aShortHike/interactiveMap/" }
+      { "titulo": "Steam · ficha e mídias oficiais", "endereco": "https://store.steampowered.com/app/1055540/A_Short_Hike/?l=brazilian", "grupo": "jogo", "provedor": "Steam" },
+      { "titulo": "Steam · conquistas", "endereco": "https://steamcommunity.com/achievements/1055540", "grupo": "conquistas", "provedor": "Steam" },
+      { "titulo": "Xbox · edição e idiomas", "endereco": "https://www.xbox.com/pt-br/play/games/a-short-hike/9nk78df207sd", "grupo": "jogo", "provedor": "Xbox" },
+      { "titulo": "PlayStation Store · edição e idiomas", "endereco": "https://store.playstation.com/pt-pt/concept/10003019", "grupo": "jogo", "provedor": "PlayStation Store" },
+      { "titulo": "Exophase · lista completa da Steam", "endereco": "https://www.exophase.com/game/a-short-hike-steam/achievements/", "grupo": "conquistas", "provedor": "Exophase" },
+      { "titulo": "Exophase · conquistas do Xbox", "endereco": "https://www.exophase.com/game/a-short-hike-xbox/achievements/", "grupo": "conquistas", "provedor": "Exophase" },
+      { "titulo": "Exophase · troféus do PS4", "endereco": "https://www.exophase.com/game/a-short-hike-psn/trophies/", "grupo": "conquistas", "provedor": "Exophase" },
+      { "titulo": "The Wayside · rota, coletas e atividades", "endereco": "https://thewayside.no/guides/trophies/a-short-hike", "grupo": "roteiro", "provedor": "The Wayside" },
+      { "titulo": "PlatGet · penas, brotos e peixes do diário", "endereco": "https://platget.com/guides/a-short-hike-collectible-guide/", "grupo": "roteiro", "provedor": "PlatGet" },
+      { "titulo": "Voxel · mapa da ilha para consulta", "endereco": "https://voxelse.github.io/aShortHike/interactiveMap/", "grupo": "roteiro", "provedor": "Voxel" }
     ],
     "atualizacoes": [
       {

@@ -3,6 +3,7 @@ import { normalizarTextoDeBusca } from './busca';
 import { BuscaDeConquistasDaFicha, CartaoDeConquistaDaFicha, ListaDeConquistasDaFicha } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
 import { percentualDoProgresso } from './dados-do-inicio';
+import { gruposDeFontesDaFicha, type FonteDaFicha, type ValidacaoDoGuia } from './formato-do-guia-oficial';
 import { Icone } from './inicio';
 import type { Conquista, ItemDeLista, ListaDeVerificacao } from './pacotes';
 import { SimboloDaPlataforma } from './simbolo-da-plataforma';
@@ -212,7 +213,8 @@ export function SeletorDePlataformaDoGuia<Plataforma extends string>({ nome, opc
 }
 
 export function SecaoDaEstruturaDoGuia({ id, titulo, icone, apresentacao, children }: {
-  id: string; titulo: string; icone: ComponentProps<typeof Icone>['nome']; apresentacao?: 'checklist' | 'roteiro' | 'preparacao'; children: ReactNode;
+  id: string; titulo: string; icone: ComponentProps<typeof Icone>['nome'];
+  apresentacao?: 'checklist' | 'roteiro' | 'preparacao' | 'fontes'; children: ReactNode;
 }) {
   return (
     <section className="secao-guia-publicado" data-apresentacao={apresentacao} aria-labelledby={id}>
@@ -458,20 +460,61 @@ export function GrupoRecolhivelDoCapitulo({ titulo, quantidade, classe, children
   </details>;
 }
 
-export function FontesDoGuia({ referencias, notas = [] }: {
-  referencias: readonly { titulo: string; endereco: string; publica?: boolean }[];
+const titulosDosGruposDeFontes = {
+  conquistas: 'Conquistas e troféus',
+  roteiro: 'Roteiro e colecionáveis',
+  jogo: 'Edições e atualizações',
+};
+
+export function FontesDoGuia({ referencias = [], validacao, creditos = [], notas = [], publica }: {
+  referencias?: readonly FonteDaFicha[];
+  validacao?: ValidacaoDoGuia;
+  creditos?: readonly string[];
   notas?: readonly string[];
+  publica?: boolean;
 }) {
-  return <>
-    {notas.map((texto, indice) => <p key={indice}>{texto}</p>)}
-    <GrupoRecolhivelDoCapitulo titulo="Referências do guia" quantidade={referencias.length}>
-      <ul className="fontes-guia-publicado">
-        {referencias.map(({ titulo, endereco, publica }) => <li key={`${titulo} · ${endereco}`}>
-          <ConsultaExterna endereco={endereco} publica={publica}>{titulo}</ConsultaExterna>
-        </li>)}
-      </ul>
-    </GrupoRecolhivelDoCapitulo>
-  </>;
+  const grupos = [
+    ...gruposDeFontesDaFicha.map((grupo) => ({
+      titulo: titulosDosGruposDeFontes[grupo],
+      fontes: referencias.filter((fonte) => fonte.grupo === grupo),
+    })),
+    { titulo: 'Outras referências', fontes: referencias.filter((fonte) => !fonte.grupo) },
+  ];
+  return <div className="fontes-do-guia">
+    <section className="validacao-do-guia">
+      <h4>Validação do guia</h4>
+      <dl>
+        <div><dt>Conferido nas fontes</dt><dd>{validacao?.fontes ?? 'Revisão de fontes sem registro.'}</dd></div>
+        <div><dt>Conferência em jogo</dt><dd>{validacao?.jogo ?? 'Conferência em jogo sem registro.'}</dd></div>
+      </dl>
+      {notas.length > 0 && <details className="detalhes-das-fontes">
+        <summary>Notas da revisão <Icone nome="chevron" /></summary>
+        <div className="texto-das-fontes">{notas.map((texto, indice) => <p key={indice}>{texto}</p>)}</div>
+      </details>}
+    </section>
+    <section className="referencias-do-guia">
+      <h4>Fontes consultadas</h4>
+      {!referencias.length && <p>Nenhuma fonte cadastrada para este guia.</p>}
+      {grupos.map(({ titulo, fontes }) => fontes.length > 0 && <details key={titulo} className="detalhes-das-fontes">
+        <summary>{titulo} <Icone nome="chevron" /></summary>
+        <ul className="fontes-guia-publicado">
+          {fontes.map(({ titulo, endereco, provedor }, indice) => <li key={`${endereco}-${indice}`}>
+            <ConsultaExterna endereco={endereco} publica={publica}>
+              <span>
+                <strong>{provedor && titulo.startsWith(`${provedor} · `) ? titulo.slice(provedor.length + 3) : titulo}</strong>
+                <small>{provedor ?? new URL(endereco).hostname.replace(/^www\./, '')}</small>
+              </span>
+              <Icone nome="linkExterno" />
+            </ConsultaExterna>
+          </li>)}
+        </ul>
+      </details>)}
+    </section>
+    {creditos.length > 0 && <details className="detalhes-das-fontes">
+      <summary>Créditos de mídia <Icone nome="chevron" /></summary>
+      <div className="texto-das-fontes">{creditos.map((texto, indice) => <p key={indice}>{texto}</p>)}</div>
+    </details>}
+  </div>;
 }
 
 type SubgrupoDeColecionaveis = { titulo: string; itens: readonly ItemDeLista[] };

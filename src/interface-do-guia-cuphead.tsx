@@ -7,6 +7,7 @@ import {
   focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
   ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
+import type { FonteDaFicha } from './formato-do-guia-oficial';
 import { dlcDoCuphead, edicoesDoCuphead, idDaPlatinaDoCuphead, idSteamDoCuphead, jogoDoCuphead,
   type DadosDoCuphead, type PlataformaDoCuphead } from './guia-do-cuphead';
 import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
@@ -24,6 +25,18 @@ const secoes = [
   { parte: 'checklist', titulo: 'Checklist', icone: 'lista' },
   { parte: 'fontes', titulo: tituloDasFontesDoGuia, icone: 'livro' },
 ] as const;
+
+const apresentacaoDasFontesDoCuphead: Record<string, Omit<FonteDaFicha, 'endereco'>> = {
+  listaSteam: { titulo: 'Lista de conquistas na Steam', provedor: 'Steam Community', grupo: 'conquistas' },
+  listaXbox: { titulo: 'Lista de conquistas no Xbox', provedor: 'TrueAchievements', grupo: 'conquistas' },
+  listaPlayStation: { titulo: 'Lista de troféus no PlayStation', provedor: 'PlayStationTrophies', grupo: 'conquistas' },
+  roteiro: { titulo: 'Guia de fases', provedor: 'Neoseeker', grupo: 'roteiro' },
+  moedas: { titulo: 'Moedas e segredos', provedor: 'Steam Community', grupo: 'roteiro' },
+  dificuldade: { titulo: 'Dificuldade e roteiro de troféus', provedor: 'PlayStationTrophies', grupo: 'roteiro' },
+  reliquia: { titulo: 'Relíquia e segredo do cemitério', provedor: 'Gamepressure', grupo: 'roteiro' },
+  steam: { titulo: 'Cuphead', provedor: 'Loja Steam', grupo: 'jogo' },
+  dlc: { titulo: 'The Delicious Last Course', provedor: 'Loja Steam', grupo: 'jogo' },
+};
 
 const passosDosObjetivos = new Map<string, readonly string[]>([
   ['taking-names', ['The Root Pack: aprenda uma fase de cada vez']],
@@ -168,7 +181,7 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
       <button className="botao botao-secundario" onClick={recarregar}>Tentar novamente</button></div>}
     {aviso?.origem === 'roteiro' && <p role="alert">{aviso.mensagem}</p>}
     <SecaoDaEstruturaDoGuia id={idDaSecao(secao.parte)} titulo={secao.titulo} icone={secao.icone}
-      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' || secao.parte === 'preparacao' ? secao.parte : undefined}>
+      apresentacao={secao.parte === 'jogo-base' || secao.parte === 'expansoes' ? undefined : secao.parte}>
       {secao.parte === 'preparacao' && <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={plataforma}
         conquistas={guia.conquistas} idDaPlatina={idDaPlatinaDoCuphead}
         decisoes={[
@@ -246,7 +259,18 @@ export function GuiaDoCuphead({ destino, origem, plataforma, aoEscolher, avisoDa
           aoSalvar: (alteracao) => salvar(alteracao, 'roteiro'),
         }} />}
       {secao.parte === 'fontes' && <FontesDoGuia notas={dados.notasDasFontes}
-        referencias={Object.entries(fontes).map(([titulo, endereco]) => ({ titulo, endereco }))} />}
+        validacao={{
+          fontes: 'Listas de conquistas e troféus na Steam, no Xbox e no PlayStation.',
+          jogo: 'Em andamento segundo o registro de 15/12/2026. A campanha completa e os desbloqueios nos consoles ainda precisam de conferência.',
+        }}
+        creditos={[
+          'Capturas oficiais do StudioMDHR na Steam. Ícones oficiais consultados no Exophase.',
+          'Esquemas da Casa da Platina. Os vídeos são creditados nos passos em que aparecem.',
+        ]}
+        referencias={Object.entries(fontes).map(([chave, endereco]) => ({
+          ...(Object.hasOwn(apresentacaoDasFontesDoCuphead, chave) ? apresentacaoDasFontesDoCuphead[chave] : { titulo: chave }),
+          endereco,
+        }))} />}
     </SecaoDaEstruturaDoGuia>
   </EstruturaDoGuia>;
 }

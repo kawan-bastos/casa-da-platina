@@ -8,7 +8,7 @@ import {
   focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
   ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
-import type { ConquistaDaFicha, DadosDaFichaOficial, EdicaoDaFicha } from './formato-do-guia-oficial';
+import { lerFichaOficial, type ConquistaDaFicha, type DadosDaFichaOficial, type EdicaoDaFicha } from './formato-do-guia-oficial';
 import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { MapaPublicado, PontoPublicado } from './mapa-online';
@@ -20,6 +20,9 @@ import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 type Secao = { parte: ParteDoGuia; expansao?: string; titulo: string; icone: 'informacao' | 'lista' | 'trofeu' | 'livro' };
 const preparo: Secao = { parte: 'preparacao', titulo: 'Antes de começar', icone: 'informacao' };
 const idDaSecao = ({ parte, expansao }: Secao) => expansao ? `oficial-expansao-${expansao}` : `oficial-${parte}`;
+const fontesIncluidasDeAShortHike = new Map(
+  lerFichaOficial(shortHikeIncluido)?.fontes?.map((fonte) => [fonte.endereco, fonte] as const),
+);
 
 const passosDeAShortHike = new Map<string, readonly string[]>([
   ['feather-finder', ['Procure penas nas trilhas baixas', 'Passe pelo lago e complete a reserva']],
@@ -83,6 +86,17 @@ function PreparacaoOficial({ id, dados, edicao, conquistas, temChecklist, roteir
     steamIntegrada={Boolean(appSteamDoGuiaOficial(id, edicao.id))} temChecklist={temChecklist} roteiro={roteiro} retomada={retomada} />;
 }
 
+function FontesDoGuiaOficial({ id, dados }: { id: string; dados: DadosDaFichaOficial }) {
+  const shortHike = id === idDoGuiaDeAShortHike ? shortHikeIncluido.ficha : undefined;
+  const referencias = dados.fontes?.map((fonte) => {
+    const incluida = shortHike && fontesIncluidasDeAShortHike.get(fonte.endereco);
+    return { ...incluida, ...fonte };
+  });
+  return <FontesDoGuia publica referencias={referencias}
+    validacao={dados.validacao ?? shortHike?.validacao}
+    creditos={dados.creditosDeMidia ?? shortHike?.creditosDeMidia} />;
+}
+
 export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, origem, conquistas, listas, marcadas, sincronizadas,
   mostrarContagem, mapa }: {
   id: string; dados: DadosDaFichaOficial; edicao: EdicaoDaFicha; escolher: (id: string) => void;
@@ -104,7 +118,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
     if (conquistas.some((meta) => meta.expansao === id)) secoes.push({ parte: 'expansoes', expansao: id, titulo, icone: 'trofeu' });
   }
   if (listas.length) secoes.push({ parte: 'checklist', titulo: 'Checklist', icone: 'lista' });
-  if (dados.fontes?.length) secoes.push({ parte: 'fontes', titulo: tituloDasFontesDoGuia, icone: 'livro' });
+  secoes.push({ parte: 'fontes', titulo: tituloDasFontesDoGuia, icone: 'livro' });
   const { parte, alvo, expansao } = destino?.secao === 'guia' ? destino
     : { parte: destino?.secao === 'roteiro' ? 'roteiro' : destino?.secao === 'checklists' ? 'checklist' : undefined,
       alvo: destino?.secao === 'roteiro' && destino.etapa ? `guia-etapa-${destino.etapa}` : undefined, expansao: undefined };
@@ -169,7 +183,8 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
     </div>}
     {progresso.aviso && <p role="alert">{progresso.aviso.mensagem}</p>}
     <SecaoDaEstruturaDoGuia id={idDaSecao(secao)} titulo={secao.titulo} icone={secao.icone}
-      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' || secao.parte === 'preparacao' ? secao.parte : undefined}>
+      apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' || secao.parte === 'preparacao' || secao.parte === 'fontes'
+        ? secao.parte : undefined}>
       {secao.parte === 'preparacao' && <PreparacaoOficial id={id} dados={dados} edicao={edicao}
         conquistas={objetivos} temChecklist={listas.length > 0}
         roteiro={caminhoDoCapitulo(capitulos[0].id)} retomada={etapaSalva ? caminhoDoCapitulo(etapaSalva) : undefined} />}
@@ -238,8 +253,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           itens: new Set(avancado?.itens_concluidos), gravando: !avancado || progresso.gravando,
           aoSalvar: (alteracao) => progresso.salvar(alteracao, 'roteiro'),
         }} />}
-      {secao.parte === 'fontes' && dados.fontes && <FontesDoGuia
-        referencias={dados.fontes.map((referencia) => ({ ...referencia, publica: true }))} />}
+      {secao.parte === 'fontes' && <FontesDoGuiaOficial id={id} dados={dados} />}
     </SecaoDaEstruturaDoGuia>
   </EstruturaDoGuia>;
 }
