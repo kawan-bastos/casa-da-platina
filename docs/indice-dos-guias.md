@@ -75,6 +75,10 @@ The Witcher 3, Cuphead, Silent Hill 2 Remake e A Short Hike usam o mesmo compone
 
 Fica pendente conferir no aplicativo o empilhamento em janela estreita, a troca de edição, a abertura dos detalhes por teclado e os destinos de **Começar roteiro** e **Retomar etapa salva**. A revisão foi feita por leitura de código, sem compilação, testes, abertura do aplicativo ou publicação.
 
+## Fontes e validação nos guias
+
+The Witcher 3, Cuphead, Silent Hill 2 Remake e os pacotes instaláveis usam a mesma aba. As notas de validação distinguem referências conferidas, gameplay registrado e pendências. As fontes e os créditos de mídia são consultados em grupos recolhidos. A versão local de A Short Hike recebeu as categorias e os créditos em dados. A revisão foi feita por leitura de código e a conferência visual no aplicativo fica pendente. [Padrão da aba](interface-dos-guias.md#fontes-e-validação)
+
 ## A Short Hike
 
 **Notificação de atualização confirmada.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do guia apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)

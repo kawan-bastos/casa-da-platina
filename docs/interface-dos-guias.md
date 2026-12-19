@@ -73,6 +73,12 @@ Mostre **Decisões antes de jogar** e **Ordem recomendada** lado a lado quando o
 
 **Como acompanhar no app** começa recolhido, com o texto à esquerda e a seta de expansão à direita. O conteúdo contextualiza a leitura Steam, a etapa salva e o Checklist da edição. Separe cada seção complementar com uma linha horizontal. Use **Começar roteiro** como ação principal. Mostre **Retomar etapa salva** ao lado quando houver um capítulo registrado. [Estilos dos guias](../src/guia-do-piloto.css)
 
+### Fontes e validação
+
+Use [FontesDoGuia](../src/estrutura-do-guia.tsx) nos guias específicos e nos pacotes instaláveis. No topo, **Validação do guia** mostra em linhas separadas o que foi conferido nas fontes e o que foi verificado em jogo. Indique as pendências registradas. Quando faltar informação, mostre que a conferência está sem registro.
+
+Em **Fontes consultadas**, deixe os grupos recolhidos. Use **Conquistas e troféus**, **Roteiro e colecionáveis** e **Edições e atualizações** conforme o conteúdo. As referências sem categoria ficam em **Outras referências**. Cada referência ocupa uma linha com título, origem e ícone de link externo. **Créditos de mídia** também começa recolhido e aparece quando houver atribuições cadastradas.
+
 ### Painel do Início
 
 - Use como referência o [segundo print do painel](https://chatgpt.com/library?file_id=libfile_8ceacb999ee88191a709bc41788820f0&account_id=personal). O destaque mostra um jogo por vez, com setas circulares no canto superior direito e alternância automática quando os efeitos estão habilitados. As setas continuam disponíveis com movimento reduzido.
@@ -110,7 +116,7 @@ Use **Colecionáveis deste capítulo** como grupo recolhido por padrão, com con
 
 `ColecionaveisDoCapitulo` recebe a função opcional `imagem` para exibir o próprio item sem recorte. Nome e miniatura abrem a mesma entrada do Checklist. Use `subgruposEmTexto` quando uma categoria já tiver subdivisões editoriais, como os níveis das receitas do Lobo em Kaer Morhen. As subdivisões são de apresentação e usam os itens da lista original.
 
-O fecho do capítulo reúne grupos recolhidos de colecionáveis, objetivos e locais, quando houver. O acesso geral ao **Checklist** fica no índice do guia. Os vínculos para itens específicos ficam nos passos, objetivos ou colecionáveis relacionados. Reúna as referências gerais em **Fontes e validação** no índice e use `FontesDoGuia` para deixá-las em um grupo recolhido.
+O fecho do capítulo reúne grupos recolhidos de colecionáveis, objetivos e locais, quando houver. O acesso geral ao **Checklist** fica no índice do guia. Os vínculos para itens específicos ficam nos passos, objetivos ou colecionáveis relacionados. Reúna as referências gerais nos grupos recolhidos de [Fontes e validação](#fontes-e-validação).
 
 No Witcher, [imagens-das-cartas-de-gwent.json](../conteudo/imagens-das-cartas-de-gwent.json) relaciona os nomes anteriores das cartas aos arquivos remotos da fonte, mantendo os IDs atuais de cada cópia. A associação cobre 254 entradas, incluindo Isca; Carpeado permanece em texto por não ter imagem nessa fonte. Receitas, diagramas e outros itens sem referência visual também permanecem em texto. A permissão de imagem no Tauri limita-se a `https://gwentcards.github.io/pictures/`. [Fontes e créditos](conteudo-de-terceiros.md#imagens-das-cartas-nos-colecionáveis).
 
