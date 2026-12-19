@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { ehMidiaDeGuiaOficial } from '../src/midias-dos-guias-oficiais.ts';
+import { ehChaveDaConquistaSteam } from '../src/vinculos-com-a-steam.ts';
 
 const conteudo = new URL('../conteudo/', import.meta.url);
 const destino = new URL('../.tmp/pages-guias/', import.meta.url);
@@ -34,6 +35,41 @@ function validarGaleria(id, { capturas, justificativaDasCapturas }) {
   }
   if (capturas.length < 7 && (typeof justificativaDasCapturas !== 'string' || !justificativaDasCapturas.trim())) {
     throw new Error(`Cadastre sete capturas para ${id} ou explique a limitação em ficha.justificativaDasCapturas.`);
+  }
+}
+
+function validarVinculosSteam(id, { edicoes, conquistas }) {
+  if (!Array.isArray(edicoes) || !Array.isArray(conquistas)) {
+    throw new Error(`Cadastre ficha.edicoes e ficha.conquistas no guia de ${id}.`);
+  }
+  for (const edicao of edicoes) {
+    const local = `${id} (${edicao.id})`;
+    const { steam } = edicao;
+    if (edicao.plataforma !== 'steam') {
+      if (steam !== undefined) throw new Error(`O cadastro Steam de ${local} exige uma edição Steam.`);
+      continue;
+    }
+    const metas = conquistas.filter((meta) => !meta.edicoes || meta.edicoes.includes(edicao.id));
+    if (!metas.length && steam === undefined) continue;
+    if (!Number.isInteger(steam?.appId) || steam.appId <= 0 || steam.appId > 0xffff_ffff) {
+      throw new Error(`Cadastre um AppID Steam válido em ${local}.`);
+    }
+    const chaves = steam.conquistas;
+    if (!chaves || typeof chaves !== 'object' || Array.isArray(chaves)) {
+      throw new Error(`Cadastre steam.conquistas em ${local}.`);
+    }
+    const usadas = new Set();
+    for (const { id: meta } of metas) {
+      const chave = chaves[meta];
+      if (!Object.hasOwn(chaves, meta) || !ehChaveDaConquistaSteam(chave)) {
+        throw new Error(`Cadastre a chave oficial Steam de ${meta} em ${local}.`);
+      }
+      if (usadas.has(chave)) throw new Error(`A chave Steam ${chave} de ${meta} está repetida em ${local}.`);
+      usadas.add(chave);
+    }
+    if (!usadas.size || usadas.size !== Object.keys(chaves).length) {
+      throw new Error(`O mapa de conquistas Steam em ${local} deve conter exatamente as conquistas da edição.`);
+    }
   }
 }
 
@@ -140,6 +176,7 @@ for (const { id, versao, ficha, mapa } of catalogo.guias) {
       throw new Error(`A entrada de ${id} deve declarar o formato, o resumo e um pacote com a ficha do jogo.`);
     }
     validarGaleria(id, dados.ficha);
+    validarVinculosSteam(id, dados.ficha);
   }
   const pasta = new URL(`guias/${id}/`, destino);
   await mkdir(pasta, { recursive: true });

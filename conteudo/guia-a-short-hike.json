@@ -85,7 +85,28 @@
       }
     ],
     "edicoes": [
-      { "id": "steam-pc", "plataforma": "steam", "rotulo": "Steam · PC" },
+      {
+        "id": "steam-pc",
+        "plataforma": "steam",
+        "rotulo": "Steam · PC",
+        "steam": {
+          "appId": 1055540,
+          "conquistas": {
+            "feather-finder": "TenFeathers",
+            "hawk-peak": "ReachedSummit",
+            "feathers-forever": "AllFeathers",
+            "the-fish-are-biting-today": "AllFish",
+            "green-thumb": "AllPlants",
+            "only-you-can-prevent-campfires": "ExtinguishCampfires",
+            "remember-this-day-forever": "BeachstickballChamp",
+            "not-a-scratch": "FastBoat",
+            "parkour-master": "AllRaces",
+            "photo-friends": "PhotoTaken",
+            "crispy": "AteToast",
+            "the-end": "FinishedGame"
+          }
+        }
+      },
       { "id": "xbox", "plataforma": "xbox", "rotulo": "Xbox" },
       { "id": "playstation-4", "plataforma": "playstation", "rotulo": "PlayStation · PS4", "platina": "vacation-maximized" }
     ],
