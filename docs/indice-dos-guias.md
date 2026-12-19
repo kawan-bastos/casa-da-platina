@@ -39,6 +39,10 @@ The Witcher 3, Cuphead, Silent Hill 2 Remake e a ficha genérica passaram a usar
 
 Em todas as fichas, ficam pendentes a comparação visual em janela normal e estreita, a navegação por teclado, alvos de links com filtros ativos, o foco após marcar um pendente, a mídia no trecho cadastrado, a leitura Steam e a restauração de progresso por jogo, plataforma e edição. Esta revisão foi exclusivamente estática. Nenhuma compilação, execução de testes ou verificação visual no aplicativo foi realizada. Não houve publicação ou push.
 
+## Layout compartilhado do Checklist
+
+The Witcher 3, Cuphead, Silent Hill 2 Remake, as fichas genéricas e a consulta geral dos pacotes instaláveis usam o mesmo resumo de progresso, os mesmos grupos recolhíveis e as mesmas linhas com divisórias. O resumo conta itens automáticos e mantém o total da edição durante a busca. A conferência visual e a navegação com filtros ativos ficam pendentes no aplicativo. [Padrão do Checklist](interface-dos-guias.md#checklist)
+
 ## Cartões de conquista dentro dos guias — 17 de dezembro de 2026
 
 **Jogo base** e as DLCs reutilizam os cartões e os ícones oficiais da aba **Conquistas** em The Witcher 3, Cuphead, Silent Hill 2 Remake e na ficha genérica usada por A Short Hike. As ações do guia aparecem em **Como conseguir**, recolhido por padrão. As conquistas com passos vinculados mostram trechos do roteiro, incluindo os avisos e a conferência cadastrados. Nos demais casos, o cartão mostra a ação necessária e o vínculo ao capítulo quando disponível. O modo de spoilers protege os detalhes e o ícone.
