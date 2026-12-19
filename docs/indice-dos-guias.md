@@ -89,6 +89,8 @@ The Witcher 3 e as fichas genéricas com mapa publicado usam o mesmo layout. O p
 
 ## A Short Hike
 
+**Rastreamento Steam na ficha genérica.** O pacote 1.0.6 cadastra o AppID `1055540` e os 12 vínculos de conquistas no mesmo formato exigido dos novos guias. A revisão aproveita o acompanhamento já salvo por AppID e o cache dos pacotes anteriores. Publicação e conferência no aplicativo pendentes. [Cadastro para novos guias](publicar-guias-no-github-pages.md#cadastrar-o-rastreamento-local-da-steam)
+
 **Notificação de atualização confirmada.** A versão `1.0.2` esclarece em **Antes de começar** quando retomar as atividades opcionais. Após a publicação pelo GitHub Pages, o autor confirmou que o aviso de atualização do guia apareceu no sino no mesmo debug. [Registro da conferência](verificacoes-de-versao.md#notificações-de-atualização-de-guia-e-mapa)
 
 **Entrega concluída em 16 de dezembro de 2026.** O pacote `1.0.0` cobre a partida do chalé até o Pico do Gavião e as atividades restantes do jogo base. A entrada editorial aparece em **Guias de Platina**, **Catálogo de Jogos → Jogos para descobrir** e nos destaques do **Início** quando o catálogo publicado for carregado. A rota da ficha é `#/jogos/guia/a-short-hike`. [Pacote JSON](../conteudo/guia-a-short-hike.json) · [Catálogo](../conteudo/catalogo-dos-guias.json)
