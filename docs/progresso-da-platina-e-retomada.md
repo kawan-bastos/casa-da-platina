@@ -14,10 +14,16 @@ O botão **Retomar guia** abre o roteiro na edição da atividade e usa o capít
 
 As gravações locais preservam a data por chave de progresso. Os horários de desbloqueio Steam são lidos por AppID e conta. A migração para o esquema 4 preserva o progresso existente e deixa sem data os registros locais anteriores. Quando faltam datas para desempatar, a lista prioriza guias com capítulo salvo e usa a ordem do catálogo para os demais empates. As cópias de segurança novas guardam as datas locais. Cópias antigas podem ser restauradas com o histórico local sem data.
 
+## Steam na ficha genérica
+
+A edição declara o AppID e os vínculos entre as conquistas do guia e as chaves oficiais da Steam. **Iniciar platina** cadastra o AppID no leitor local e a jornada volta a ser acompanhada ao reabrir o aplicativo. A leitura usa os arquivos locais do cliente e mantém os desbloqueios confirmados por AppID e conta. Edições com o mesmo AppID leem os mesmos desbloqueios Steam e calculam o total com a lista de cada edição.
+
+O primeiro percentual aparece depois da leitura confirmada da conta e da conferência das chaves com o esquema local. Se o cliente ainda não gravou os dados do jogo, a ficha pede para abri-lo pela Steam. A Visão geral, a aba Conquistas, o Guia de Platina, Meu progresso e as retomadas consultam os mesmos desbloqueios. Capítulos e checklists usam os IDs de progresso de cada edição. **Desistir da platina** encerra a leitura para aquele AppID e conserva o avanço local. [Cadastro de guias novos](publicar-guias-no-github-pages.md#cadastrar-o-rastreamento-local-da-steam)
+
 ## A Short Hike
 
-O AppID `1055540` usa o leitor local da Steam. Os 12 identificadores de conquistas são associados aos cartões da edição Steam na ficha e no guia. Na migração, uma jornada local já iniciada em `steam-pc` passa para o acompanhamento Steam. Ao começar uma nova jornada nessa edição, **Iniciar platina** ativa a leitura. As edições Xbox e PlayStation continuam usando as jornadas locais por edição. [Chaves do catálogo Steam](https://steampeaks.com/app/1055540/a-short-hike/update-history)
+O pacote de A Short Hike declara o AppID `1055540` e os 12 vínculos na edição `steam-pc`. Guias antigos em cache aproveitam esses vínculos quando a lista corresponde à edição incluída. As jornadas que já acompanhavam o mesmo AppID usam os registros existentes. A migração do esquema 4 continua cobrindo jornadas locais iniciadas antes da primeira integração de A Short Hike. [Vínculos de A Short Hike](../conteudo/guia-a-short-hike.json)
 
 ## Validação pendente
 
-A alteração foi revisada no código, sem execução de testes, compilação, abertura do aplicativo ou publicação. Fica pendente conferir no aplicativo a migração de uma jornada Steam existente, a atualização do percentual após um desbloqueio, a retomada nas duas páginas após alternar entre A Short Hike e Silent Hill 2 Remake e o retorno à edição e ao capítulo salvos após reabrir o app.
+A alteração foi revisada no código. A conferência no aplicativo deve cobrir a retomada de A Short Hike com uma jornada existente e com um pacote antigo em cache, um guia com outro AppID, a troca de conta, a atualização depois de um desbloqueio e a permanência da etapa e do checklist ao desistir. A publicação do pacote 1.0.6 de A Short Hike fica pendente.

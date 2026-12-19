@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
 import { ChecklistDoGuia } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
@@ -13,7 +13,7 @@ import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
 import type { MapaPublicado, PontoPublicado } from './mapa-online';
 import type { Conquista, ListaDeVerificacao } from './pacotes';
-import { appSteamDoGuiaOficial, idDoGuiaDeAShortHike } from './progresso-do-guia-oficial';
+import { idDoGuiaDeAShortHike } from './progresso-do-guia-oficial';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
 import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 
@@ -83,7 +83,7 @@ function PreparacaoOficial({ id, dados, edicao, conquistas, temChecklist, roteir
   return <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={edicao.plataforma} conquistas={conquistas}
     idDaPlatina={edicao.platina} decisoes={blocos.filter(({ grupo }) => !grupo)} plano={plano}
     acompanhamento={blocos.filter(({ grupo, paragrafos }) => grupo === 'acompanhamento' && paragrafos.length > 0)}
-    steamIntegrada={Boolean(appSteamDoGuiaOficial(id, edicao.id))} temChecklist={temChecklist} roteiro={roteiro} retomada={retomada} />;
+    steamIntegrada={Boolean(edicao.steam)} temChecklist={temChecklist} roteiro={roteiro} retomada={retomada} />;
 }
 
 function FontesDoGuiaOficial({ id, dados }: { id: string; dados: DadosDaFichaOficial }) {
@@ -98,11 +98,11 @@ function FontesDoGuiaOficial({ id, dados }: { id: string; dados: DadosDaFichaOfi
 }
 
 export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, origem, conquistas, listas, marcadas, sincronizadas,
-  mostrarContagem, mapa }: {
+  mostrarContagem, integracao, mapa }: {
   id: string; dados: DadosDaFichaOficial; edicao: EdicaoDaFicha; escolher: (id: string) => void;
   progresso: ControleDoProgresso; destino?: DestinoDoJogo; origem?: OrigemDaFicha;
   conquistas: ConquistaDaFicha[]; listas: DadosDaFichaOficial['listas']; marcadas: ReadonlySet<string>;
-  sincronizadas?: ReadonlySet<string>; mostrarContagem: boolean;
+  sincronizadas?: ReadonlySet<string>; mostrarContagem: boolean; integracao?: ReactNode;
   mapa?: MapaPublicado;
 }) {
   const { capitulos } = dados;
@@ -173,7 +173,8 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
     plataformas={<SeletorDePlataformaDoGuia nome="edicao-guia-oficial" selecionada={edicao.id} aoEscolher={escolher}
       opcoes={dados.edicoes.map(({ id, rotulo, plataforma }) => ({ valor: id, rotulo, simbolo: plataforma }))} />}
     progresso={{ plataforma: edicao.plataforma, edicao: edicao.id, conquistas: objetivos,
-      concluidas: avancado && mostrarContagem ? marcadas : undefined, idDaPlatina: edicao.platina }}
+      concluidas: mostrarContagem ? marcadas : undefined, idDaPlatina: edicao.platina }}
+    integracao={integracao}
     indice={<IndiceDoGuia idTitulo="indice-guia-oficial" entradas={secoes.map((item) => ({
       titulo: item.titulo, destino: caminho(item.parte, undefined, item.expansao), alvo: idDaSecao(item), ativa: item === secao,
     }))} />}>

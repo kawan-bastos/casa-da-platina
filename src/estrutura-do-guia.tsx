@@ -50,8 +50,8 @@ export function focoEmSeletorDoGuia() {
   return Boolean(document.activeElement?.closest('.plataformas-guia-publicado, .navegacao-capitulos'));
 }
 
-export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, children }: {
-  idTitulo: string; plataformas?: ReactNode; progresso: ProgressoDoGuia; indice: ReactNode; children: ReactNode;
+export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, integracao, children }: {
+  idTitulo: string; plataformas?: ReactNode; progresso: ProgressoDoGuia; indice: ReactNode; integracao?: ReactNode; children: ReactNode;
 }) {
   const { plataforma, edicao, conquistas, concluidas, idDaPlatina } = progresso;
   return (
@@ -62,6 +62,7 @@ export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, chil
       </header>
       {concluidas && <ProgressoDaPlatinaNoGuia key={edicao ?? plataforma}
         plataforma={plataforma} conquistas={conquistas} concluidas={concluidas} idDaPlatina={idDaPlatina} />}
+      {integracao}
       <div className="grade-guia-publicado">
         {indice}
         <div className="painel leitura-guia-publicado">

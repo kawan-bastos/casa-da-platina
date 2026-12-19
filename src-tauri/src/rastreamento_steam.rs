@@ -20,10 +20,9 @@ pub(crate) use cache::identificador_de_conquista_valido;
 pub const ID_APLICATIVO: u32 = 292030;
 pub const ID_SILENT_HILL: u32 = 2124490;
 pub const ID_CUPHEAD: u32 = 268910;
-pub const ID_A_SHORT_HIKE: u32 = 1055540;
 
 pub fn ler_definicoes_locais(id_aplicativo: u32) -> Option<Vec<DefinicaoConquistaSteam>> {
-    if !matches!(id_aplicativo, ID_APLICATIVO | ID_SILENT_HILL | ID_CUPHEAD | ID_A_SHORT_HIKE) {
+    if id_aplicativo == 0 {
         return None;
     }
     let pasta = detectar_instalacao(None)?.pasta;
@@ -115,6 +114,19 @@ pub struct RastreadorSteam {
 }
 
 impl RastreadorSteam {
+    pub fn aplicativos_ativos(pasta_dados: &Path) -> Result<Vec<u32>, String> {
+        let conexao = abrir_conexao(pasta_dados)?;
+        let mut consulta = conexao
+            .prepare("SELECT id_aplicativo FROM jogos_rastreados_steam ORDER BY id_aplicativo")
+            .map_err(|_| ERRO_DADOS)?;
+        let linhas = consulta
+            .query_map([], |linha| linha.get::<_, u32>(0))
+            .map_err(|_| ERRO_DADOS)?;
+        linhas
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|_| ERRO_DADOS.into())
+    }
+
     pub fn abrir(pasta_dados: &Path) -> Result<Self, String> {
         Self::abrir_para(pasta_dados, ID_APLICATIVO)
     }
@@ -152,6 +164,7 @@ impl RastreadorSteam {
     pub fn iniciar(&mut self) -> Result<(), String> {
         if self.configuracao.is_none() {
             self.salvar_configuracao(Configuracao::default())?;
+            self.estado.situacao = SituacaoDoRastreamento::Procurando;
         }
         Ok(())
     }
