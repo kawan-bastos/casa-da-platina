@@ -24,7 +24,7 @@
 }
 
 .estrutura-inicio :is(a, button, input):focus-visible,
-.estrutura-inicio :is(#titulo-etapas, .pagina-jogo-online h1):focus-visible,
+.estrutura-inicio #titulo-etapas:focus-visible,
 #meu-progresso:focus {
   outline: 2px solid var(--foco-inicio, #9ee4ff);
   outline-offset: 3px;

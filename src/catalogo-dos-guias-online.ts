@@ -16,7 +16,7 @@ export type EntradaDeGuiaOnline = ResumoDeGuiaOnline & {
   mapa?: { versao: string; formato: 1 | 2 };
   ficha?: {
     formato: 1; imagem?: string; arte?: string; resumo: string; colecao?: (typeof colecoesOficiais)[number];
-    destaque?: true; idIgdb?: number; plataformasIgdb?: number[];
+    destaque?: true;
   };
 };
 
@@ -60,13 +60,7 @@ function lerResumoDaFicha(valor: unknown): EntradaDeGuiaOnline['ficha'] {
     formato: 1, resumo: valor.resumo, imagem: ehMidiaDeGuiaOficial(valor.imagem) ? valor.imagem : undefined,
     arte: ehMidiaDeGuiaOficial(valor.arte) ? valor.arte : undefined,
     colecao: colecoesOficiais.find((colecao) => colecao === valor.colecao), destaque: valor.destaque === true ? true : undefined,
-    idIgdb: ehIdIgdb(valor.idIgdb) ? valor.idIgdb : undefined,
-    plataformasIgdb: Array.isArray(valor.plataformasIgdb) ? valor.plataformasIgdb.filter(ehIdIgdb) : undefined,
   };
-}
-
-function ehIdIgdb(valor: unknown): valor is number {
-  return typeof valor === 'number' && Number.isSafeInteger(valor) && valor > 0;
 }
 
 function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {

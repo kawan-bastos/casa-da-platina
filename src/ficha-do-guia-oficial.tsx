@@ -97,7 +97,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const conquistaSelecionada = destino?.secao === 'conquistas' ? destino.conquista : undefined;
   const edicaoSteam = dados.edicoes.find((item) => item.plataforma === 'steam');
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
-    id_capa: null, id_arte: null, id_aplicativo_steam: (edicaoSteam && appSteamDoGuiaOficial(id, edicaoSteam.id)) ?? null };
+    id_aplicativo_steam: (edicaoSteam && appSteamDoGuiaOficial(id, edicaoSteam.id)) ?? null };
   const arte = entrada.ficha?.arte ?? dados.arte;
   const capa = entrada.ficha?.imagem ?? dados.capa;
   const plataformas = entrada.plataformas.join(' · ');

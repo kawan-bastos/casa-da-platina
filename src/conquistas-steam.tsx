@@ -2,12 +2,12 @@ import { useCallback, useEffect, useRef, useState, type MouseEventHandler, type 
 import type { OrigemDaFicha } from './destinos-do-inicio';
 import { caminhoDoPiloto } from './guia-publicado';
 import { Icone } from './inicio';
-import type { DadosDoJogoOnline } from './jogos-do-catalogo';
+import type { DadosDoJogo } from './jogos-do-catalogo';
 import { lerDefinicoesConquistasSteam, lerErroSteam, type DefinicaoConquistaSteam } from './steam';
 import './conquistas-steam.css';
 import { urlDoIconeDaConquista } from './url-do-icone-da-conquista';
 
-export type DefinicoesCarregadas = { jogo: DadosDoJogoOnline; dados: DefinicaoConquistaSteam[] };
+export type DefinicoesCarregadas = { jogo: DadosDoJogo; dados: DefinicaoConquistaSteam[] };
 
 const filtros = [
   { valor: 'todas', rotulo: 'Todas' },
@@ -17,8 +17,8 @@ const filtros = [
 export type FiltroDeConquistas = (typeof filtros)[number]['valor'];
 
 type EstadoDasDefinicoes =
-  | { tipo: 'carregando'; jogo: DadosDoJogoOnline }
-  | { tipo: 'erro'; jogo: DadosDoJogoOnline; mensagem: string }
+  | { tipo: 'carregando'; jogo: DadosDoJogo }
+  | { tipo: 'erro'; jogo: DadosDoJogo; mensagem: string }
   | ({ tipo: 'pronto' } & DefinicoesCarregadas);
 
 export function chaveDaConquista(identificador: string) {
@@ -36,7 +36,7 @@ export function useDefinicoesSteam() {
   const [estado, definirEstado] = useState<EstadoDasDefinicoes>();
   const emAndamento = useRef(false);
 
-  const consultar = useCallback(async (jogo: DadosDoJogoOnline & { id_aplicativo_steam: number }) => {
+  const consultar = useCallback(async (jogo: DadosDoJogo & { id_aplicativo_steam: number }) => {
     if (emAndamento.current) return;
     emAndamento.current = true;
     definirEstado({ tipo: 'carregando', jogo });

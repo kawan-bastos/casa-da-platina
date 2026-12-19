@@ -1,11 +1,3 @@
-.pagina-catalogo-online {
-  max-width: 82rem;
-  width: 100%;
-  overflow-wrap: anywhere;
-}
-
-.pagina-catalogo-online > h1 { font-size: clamp(1.4rem, 3.4vw, 2.3rem); }
-
 .pagina-descoberta {
   container: catalogo / inline-size;
   display: grid;
@@ -68,10 +60,6 @@
 
 .formulario-catalogo-online .todos-os-jogos-catalogo:is(:hover, [aria-current='page']) { background: #164054; }
 .situacao-catalogo-online { color: var(--texto-secundario); font-size: 0.9rem; }
-.mensagem-do-catalogo { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
-.carregar-mais-catalogo { justify-self: start; }
-.carregar-mais-catalogo[aria-disabled='true'] { cursor: wait; }
-
 .secoes-do-catalogo { gap: 0; }
 .secoes-do-catalogo > section + section { border-block-start: 1px solid var(--linha-inicio); padding-block-start: 0.7rem; }
 .secoes-do-catalogo > .secao-catalogo-online { padding-block-end: 0.8rem; }
@@ -153,7 +141,6 @@
   color: #7e9caf;
 }
 .imagem-cartao-catalogo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.imagem-cartao-catalogo .capa-vertical-catalogo { object-fit: contain; }
 .imagem-cartao-catalogo > svg { width: 1.65rem; height: 1.65rem; }
 .imagem-cartao-catalogo:is(.arte-arquipelago, .arte-estacao) > svg { visibility: hidden; }
 .cartao-da-descoberta:hover { color: var(--ciano-inicio); }
@@ -190,21 +177,4 @@
   .linha-de-cartoes-catalogo { --cartoes-visiveis: 2; }
 }
 
-.pagina-jogo-online.painel {
-  padding: clamp(1rem, 2.5vw, 1.75rem);
-  background: radial-gradient(ellipse at 15% 10%, #18303f, transparent 65%), var(--painel);
-}
-
-.capa-catalogo-online {
-  display: block;
-  max-width: min(100%, 24rem);
-  max-height: 15rem;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border: 1px solid #3a5568;
-  border-radius: 0.65rem;
-}
-
-.texto-jogo-online h1 { margin-bottom: 1rem; }
 .conteudo-local-jogo-online { margin-top: 1.25rem; }

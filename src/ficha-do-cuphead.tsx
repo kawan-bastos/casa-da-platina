@@ -27,7 +27,7 @@ const imagens = { destaque: arteDoCuphead, capa: capaDoCuphead };
 const dadosDaFicha = {
   titulo: jogoDoCuphead.titulo, plataformas: jogoDoCuphead.plataformas,
   id_aplicativo_steam: idSteamDoCuphead,
-  edicao: 'Jogo base + The Delicious Last Course', id_capa: null, id_arte: null, slug: slugDoCuphead,
+  edicao: 'Jogo base + The Delicious Last Course', slug: slugDoCuphead,
 };
 const galeria = capturasDoCuphead.map(({ url, descricao }) => ({ incluida: url, descricao }));
 const chaveDoTitulo = (texto: string) => normalizarTextoDeBusca(texto).replace(/[^a-z0-9]+/g, '');

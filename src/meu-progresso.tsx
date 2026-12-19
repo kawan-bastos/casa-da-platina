@@ -8,7 +8,7 @@ import { capaDoSilentHill, guiaPublicadoDoSilentHill } from './guia-do-silent-hi
 import { guiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
-import { CapaDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
+import { CapaDoJogo } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
 import type { Guia, Pacote } from './pacotes';
 import { atualizarProgresso, type AlteracaoProgresso } from './progresso';
@@ -22,8 +22,6 @@ type Propriedades = {
   catalogo: EstadoCatalogo;
   titulo: Ref<HTMLHeadingElement>;
   aoRecarregarCatalogo: () => void;
-  jogoDoPiloto?: JogoOnline;
-  jogos: readonly JogoOnline[];
 };
 
 type PacoteComGuia = Pacote & { guia: Guia };
@@ -35,7 +33,7 @@ const filtros: { valor: Filtro; rotulo: string }[] = [
   { valor: 'concluido', rotulo: 'Concluídos' },
 ];
 
-export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPiloto, jogos }: Propriedades) {
+export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo }: Propriedades) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
   const fichas = useMemo(() => [guiaPublicado, guiaPublicadoDoSilentHill, guiaPublicadoDoCuphead, ...jogosLocaisReais(pacotes).sort((primeiro, segundo) =>
     ordem.compare(primeiro.jogo.titulo, segundo.jogo.titulo))], [pacotes]);
@@ -108,7 +106,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
               <PainelDeRetomada jornadas={emAndamento.map(({ pacote, etapa, objetivos, atividadeEm, situacao }) => ({
                 ...jogoDaRetomada(pacote), etapa, progresso: objetivos, atividadeEm, situacao, unidade: 'conquistas',
                 destino: { secao: 'roteiro' },
-              }))} jogos={jogos} origem="progresso" selecionada={platinaSelecionada}
+              }))} origem="progresso" selecionada={platinaSelecionada}
                 aoSelecionar={(identificador) => { definirGuiaEmEdicao(undefined); definirPlatinaSelecionada(identificador); definirErroAoSalvar(null); }} />
             )}
         </div>
@@ -133,8 +131,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                       return (
                         <li key={pacote.jogo.identificador} className={steam?.ativa ? 'platina-steam-no-progresso' : undefined}>
                           <a href={destino}>
-                            {capaIncluida ? <CapaDoJogoOnline classe="imagem-meus-roteiros"
-                              identificador={pacote === guiaPublicado ? jogoDoPiloto?.id_capa : undefined} incluida={capaIncluida} />
+                            {capaIncluida ? <CapaDoJogo classe="imagem-meus-roteiros" incluida={capaIncluida} />
                               : capa && <span className={`imagem-meus-roteiros ${capa}`} aria-hidden="true" />}
                             <div>
                               <h3>{pacote.jogo.titulo}</h3>
@@ -151,7 +148,7 @@ export function MeuProgresso({ catalogo, titulo, aoRecarregarCatalogo, jogoDoPil
                     })}
                     {oficiaisVisiveis.map((entrada) => <li key={`oficial-${entrada.id}`}>
                       <a href={caminhoDaFichaOficial(entrada.id, { secao: 'roteiro' }, 'progresso')}>
-                        {entrada.ficha?.imagem && <CapaDoJogoOnline classe="imagem-meus-roteiros" incluida={entrada.ficha.imagem} />}
+                        {entrada.ficha?.imagem && <CapaDoJogo classe="imagem-meus-roteiros" incluida={entrada.ficha.imagem} />}
                         <div><h3>{entrada.titulo}</h3><p>{entrada.plataformas.join(' · ')}</p></div>
                         <Icone nome="avancar" />
                       </a>

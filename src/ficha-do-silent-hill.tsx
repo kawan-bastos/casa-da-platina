@@ -28,7 +28,7 @@ const imagens = { destaque: arteDoSilentHill, capa: capaDoSilentHill };
 const dadosDaFicha = {
   titulo: jogoDoSilentHill.titulo, plataformas: jogoDoSilentHill.plataformas,
   id_aplicativo_steam: idSteamDoSilentHill,
-  edicao: 'Standard / Deluxe', id_capa: null, id_arte: null, slug: slugDoSilentHill,
+  edicao: 'Standard / Deluxe', slug: slugDoSilentHill,
 };
 const galeria = capturasDoSilentHill.map(({ url, descricao }) => ({ incluida: url, descricao }));
 const chaveDoTitulo = (texto: string) => normalizarTextoDeBusca(texto).replace(/[^a-z0-9]+/g, '');

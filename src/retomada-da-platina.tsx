@@ -1,20 +1,14 @@
 import { useId, useState } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
-import { normalizarTextoDeBusca } from './busca';
 import { caminhoDosGuias, type OrigemDaFicha } from './destinos-do-inicio';
 import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
-import { useImagemDoJogoOnline, type JogoOnline } from './jogos-do-catalogo';
+import { useImagemDoJogo } from './jogos-do-catalogo';
 import type { Retomada } from './usar-retomadas-dos-guias';
 import './retomada-da-platina.css';
 
-function capaDaPlatina(nome: string, jogos: readonly JogoOnline[]) {
-  const titulo = normalizarTextoDeBusca(nome).replace(/[^a-z0-9]+/g, ' ').trim();
-  return jogos.find((jogo) => normalizarTextoDeBusca(jogo.titulo).replace(/[^a-z0-9]+/g, ' ').trim() === titulo)?.id_capa;
-}
-
-function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Retomada; capa?: string | null; origem?: OrigemDaFicha }) {
+function ConteudoDaRetomada({ jornada, origem }: { jornada: Retomada; origem?: OrigemDaFicha }) {
   const { id, titulo, etapa, progresso, unidade, caminho, destino } = jornada;
-  const { url, indicarFalha } = useImagemDoJogoOnline({ identificador: capa, incluida: jornada.capa });
+  const { url, indicarFalha } = useImagemDoJogo(jornada.capa);
   const local = classeDaCapa(id);
   const rotulo = `Progresso de ${unidade}`;
   return (
@@ -38,8 +32,8 @@ function ConteudoDaRetomada({ jornada, capa, origem }: { jornada: Retomada; capa
   );
 }
 
-export function PainelDeRetomada({ jornadas, jogos, selecionada, aoSelecionar, origem }: {
-  jornadas: readonly Retomada[]; jogos: readonly JogoOnline[]; selecionada?: string;
+export function PainelDeRetomada({ jornadas, selecionada, aoSelecionar, origem }: {
+  jornadas: readonly Retomada[]; selecionada?: string;
   aoSelecionar?: (identificador: string) => void; origem?: OrigemDaFicha;
 }) {
   const id = useId();
@@ -64,7 +58,7 @@ export function PainelDeRetomada({ jornadas, jogos, selecionada, aoSelecionar, o
           <button type="button" aria-label="Próxima platina" onClick={() => alternar(1)}><Icone nome="chevron" /></button>
         </div>}
       </header>
-      {jornada ? <ConteudoDaRetomada jornada={jornada} capa={capaDaPlatina(jornada.titulo, jogos)} origem={origem} /> : (
+      {jornada ? <ConteudoDaRetomada jornada={jornada} origem={origem} /> : (
         <div className="retomada-sem-jogo">
           <p>Inicie uma platina ou salve seu avanço em um guia para retomá-lo aqui.</p>
           <a className="ligacao-inicio" href={caminhoDosGuias}>Explorar guias <Icone nome="avancar" /></a>

@@ -35,7 +35,7 @@ export function DetalhesDoJogo({ pacote, aoAtualizar, aoRemover, ocupado, atuali
   const marcadas = salvo || (jogo.id_aplicativo_steam === idDoPilotoSteam && desbloqueios)
     ? new Set([...(salvo?.conquistas_concluidas ?? []), ...conquistasSteam]) : undefined;
   const contagem = guia && salvo && medirConquistasDoJogoBase(guia.conquistas, marcadas);
-  const ficha = { titulo: jogo.titulo, plataformas: jogo.plataformas, edicao: null, id_capa: null, id_arte: null,
+  const ficha = { titulo: jogo.titulo, plataformas: jogo.plataformas, edicao: null,
     id_aplicativo_steam: jogo.id_aplicativo_steam ?? null, slug: null };
   const plataformas = jogo.plataformas.join(' · ');
   const abas = [

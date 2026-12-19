@@ -15,7 +15,7 @@ import { caminhoDoPiloto, estimativasDoGuiaPublicado, fonteDoGuia, guiaPublicado
 import { HistoricoDoPiloto } from './historico-do-piloto';
 import { fonteDasImagensDoWitcher, galeriaDoWitcher, imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone, TrofeuDaCasa } from './inicio';
-import type { DadosDoJogoOnline } from './jogos-do-catalogo';
+import type { DadosDoJogo } from './jogos-do-catalogo';
 import type { ProgressoDoJogo } from './progresso';
 import { AcaoDaPlatina, SituacaoDaPlatinaSteam, usePlatinaAtivaDoGuiaIncluido, useRastreamentoSteam, usePlatinasSteam } from './rastreamento-steam';
 import { useProgressoDoJogo } from './usar-progresso-do-jogo';
@@ -28,7 +28,7 @@ import { MapaDoWitcher } from './interface-do-mapa-witcher';
 const GuiaDoPiloto = lazy(() => import('./guia-do-piloto').then(({ GuiaDoPiloto }) => ({ default: GuiaDoPiloto })));
 
 type Propriedades = {
-  jogo: DadosDoJogoOnline & { id_aplicativo_steam: 292030 };
+  jogo: DadosDoJogo & { id_aplicativo_steam: 292030 };
   titulo: Ref<HTMLHeadingElement>;
   caminhoDeVolta: string;
   destino?: DestinoDoJogo;
@@ -90,7 +90,6 @@ function VisaoGeralDoPiloto({ jogo, tituloRef, abas, origem, plataforma, edicao,
     fontes={[
       { titulo: 'CD PROJEKT RED · Ficha oficial', endereco: 'https://www.thewitcher.com/br/pt-br/witcher3' },
       { titulo: 'Ficha e imagens na Steam', endereco: fonteDasImagensDoWitcher },
-      { titulo: 'IGDB · Dados do jogo', endereco: `https://www.igdb.com/games/${encodeURIComponent(jogo.slug ?? '')}` },
       { titulo: 'Steam · Lista de conquistas', endereco: 'https://steamcommunity.com/achievements/292030?l=brazilian' },
       { titulo: 'Notas da CD PROJEKT RED', endereco: fonteDoGuia },
     ]}
@@ -284,12 +283,9 @@ export function FichaDoPiloto({ jogo, titulo, caminhoDeVolta, destino, conquista
             <h2 id="informacoes-ficha"><Icone nome="informacao" /> Informações do jogo</h2>
             <InformacoesDoJogo informacoes={informacoesDoWitcher} />
             <details className="fontes-ficha">
-              <summary>Fontes <small>IGDB · Steam · CD PROJEKT RED</small></summary>
+              <summary>Fontes <small>Steam · CD PROJEKT RED</small></summary>
               <a href={fonteDasImagensDoWitcher} target="_blank" rel="noopener noreferrer">
                 Ficha e imagens de CD PROJEKT RED na Loja Steam (abre em outra janela)
-              </a>
-              <a href={`https://www.igdb.com/games/${encodeURIComponent(jogo.slug ?? '')}`} target="_blank" rel="noopener noreferrer">
-                Dados do jogo na IGDB (abre em outra janela)
               </a>
               <a href={`https://steamcommunity.com/achievements/${jogo.id_aplicativo_steam}`} target="_blank" rel="noopener noreferrer">
                 Conquistas na Steam (abre em outra janela)
