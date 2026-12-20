@@ -1,0 +1,322 @@
+{
+  "mapa": {
+    "identificador": "elden-ring",
+    "titulo": "Mapa de Elden Ring",
+    "credito": "Cartografia editorial da Casa da Platina. Limgrave em esquema sem escala.",
+    "camadas": [
+      {
+        "identificador": "gracas",
+        "titulo": "Graças",
+        "icone": "https://kawan-bastos.github.io/casa-da-platina/midias/elden-ring/limgrave-gracas.png"
+      },
+      {
+        "identificador": "chefes",
+        "titulo": "Chefes",
+        "icone": "https://kawan-bastos.github.io/casa-da-platina/midias/elden-ring/limgrave-chefes.png"
+      },
+      {
+        "identificador": "coletas",
+        "titulo": "Coletas e preparação",
+        "icone": "https://kawan-bastos.github.io/casa-da-platina/midias/elden-ring/limgrave-coletas.png"
+      },
+      {
+        "identificador": "acessos",
+        "titulo": "Locais e acessos",
+        "icone": "https://kawan-bastos.github.io/casa-da-platina/midias/elden-ring/limgrave-acessos.png"
+      }
+    ],
+    "regioes": [
+      {
+        "identificador": "limgrave",
+        "titulo": "Limgrave",
+        "imagem": "https://kawan-bastos.github.io/casa-da-platina/midias/elden-ring/limgrave-esquema-v1.png",
+        "largura": 1440,
+        "altura": 900,
+        "marcadores": [
+          {
+            "identificador": "primeiro-passo",
+            "titulo": "Primeiro Passo",
+            "camada": "gracas",
+            "x": 372,
+            "y": 712,
+            "texto": "Saia pelo elevador do Cemitério à Deriva, passe pela porta e acenda a primeira Graça da superfície.",
+            "termos_busca": "The First Step",
+            "capitulo": "limgrave",
+            "passo": "torrent",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "igreja-elleh",
+            "titulo": "Igreja de Elleh",
+            "camada": "gracas",
+            "x": 365,
+            "y": 610,
+            "texto": "Siga ao norte do Primeiro Passo e contorne o Sentinela da Árvore. Kalé e a bigorna ficam nas ruínas. Depois de obter Torrent, volte à noite para procurar Renna.",
+            "termos_busca": "Church of Elleh Kalé Renna bigorna",
+            "capitulo": "limgrave",
+            "passo": "torrent",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "frente-do-portao",
+            "titulo": "Frente do Portão",
+            "camada": "gracas",
+            "x": 482,
+            "y": 448,
+            "texto": "Descanse na Graça entre as ruínas dos soldados e o desfiladeiro. É um dos primeiros locais em que Melina pode oferecer o acordo.",
+            "termos_busca": "Gatefront Melina Torrent",
+            "capitulo": "limgrave",
+            "passo": "torrent",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "fragmento-limgrave-oeste",
+            "titulo": "Fragmento de mapa de Limgrave, Oeste",
+            "camada": "coletas",
+            "x": 558,
+            "y": 488,
+            "texto": "Recolha o fragmento ao pé do monólito ao lado da estrada nas ruínas. É possível contornar os soldados pela borda do acampamento.",
+            "termos_busca": "Gatefront Ruins Map Limgrave West monólito",
+            "capitulo": "limgrave",
+            "passo": "torrent",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "tunel-limgrave",
+            "titulo": "Túnel de Limgrave",
+            "camada": "acessos",
+            "x": 662,
+            "y": 528,
+            "texto": "Procure a entrada na parede rochosa no extremo norte do lago Agheel. As pedras para a arma inicial ficam nos veios amarelos do túnel.",
+            "termos_busca": "Limgrave Tunnels Smithing Stone pedra de forja",
+            "capitulo": "limgrave",
+            "passo": "arma-inicial",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "cabana-colina-tormenta",
+            "titulo": "Cabana da Colina da Tormenta",
+            "camada": "gracas",
+            "x": 440,
+            "y": 324,
+            "texto": "Suba o desfiladeiro a partir da Frente do Portão. Fale com Roderika dentro da cabana até receber as Cinzas de Água-Viva Espiritual.",
+            "termos_busca": "Stormhill Shack Roderika Jellyfish",
+            "capitulo": "limgrave",
+            "passo": "arma-inicial",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "terceira-igreja-marika",
+            "titulo": "Terceira Igreja de Marika",
+            "camada": "coletas",
+            "x": 1117,
+            "y": 444,
+            "texto": "Procure a bacia de pedra no interior da igreja para o Frasco de Lágrimas Magníficas e a Lágrima de Cristal Carmesim. A Lágrima Sagrada fica ao pé da estátua.",
+            "termos_busca": "Third Church of Marika Wondrous Physick Sacred Tear",
+            "capitulo": "limgrave",
+            "passo": "arma-inicial",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "tunel-castelo",
+            "titulo": "Túnel do Castelo",
+            "camada": "gracas",
+            "x": 416,
+            "y": 243,
+            "texto": "Descanse nesta Graça depois de tentar o combate de Margit para procurar o convite de Melina. A Mesa-Redonda é um destino separado da superfície.",
+            "termos_busca": "Castleward Tunnel Roundtable Hold Melina",
+            "capitulo": "limgrave",
+            "passo": "mesa-redonda",
+            "conquistas": [
+              "mesa-redonda"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "margit-tempesveu",
+            "titulo": "Margit, o Agouro Caído",
+            "camada": "chefes",
+            "x": 370,
+            "y": 207,
+            "texto": "A névoa fica logo depois da Graça Túnel do Castelo. Derrote Margit antes de derrotar Morgott em Leyndell.",
+            "termos_busca": "Margit the Fell Omen Stormveil",
+            "capitulo": "tempesveu",
+            "passo": "margit",
+            "conquistas": [
+              "margit"
+            ],
+            "itens": [
+              "margit-antes-de-morgott"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "portao-tempesveu",
+            "titulo": "Portão Principal do Tempesvéu",
+            "camada": "acessos",
+            "x": 313,
+            "y": 229,
+            "texto": "Depois de Margit, suba até o portão fechado. Encontre Gostoc na sala à esquerda para entrar pela passagem na muralha.",
+            "termos_busca": "Stormveil Main Gate Gostoc",
+            "capitulo": "tempesveu",
+            "passo": "godrick",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "godrick-tempesveu",
+            "titulo": "Godrick, o Enxertado",
+            "camada": "chefes",
+            "x": 275,
+            "y": 151,
+            "texto": "O ponto indica a arena no castelo. No percurso interno, descanse na Graça Cela Isolada antes de cruzar a névoa.",
+            "termos_busca": "Godrick the Grafted Secluded Cell",
+            "capitulo": "tempesveu",
+            "passo": "godrick",
+            "conquistas": [
+              "godrick"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ponte-torre-limgrave",
+            "titulo": "Ponte da Torre de Limgrave",
+            "camada": "acessos",
+            "x": 423,
+            "y": 144,
+            "texto": "Saia do pátio pelo corredor das estátuas. Após a Graça da ponte, passe pelos golens e use o portal do outro lado.",
+            "termos_busca": "Limgrave Tower Bridge golems portal",
+            "capitulo": "tempesveu",
+            "passo": "grande-runa",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "torre-divina-limgrave",
+            "titulo": "Torre Divina de Limgrave",
+            "camada": "acessos",
+            "x": 740,
+            "y": 119,
+            "texto": "Depois do portal, abra as portas e use o elevador. Interaja com a runa junto aos dedos inertes no terraço.",
+            "termos_busca": "Divine Tower of Limgrave Great Rune",
+            "capitulo": "tempesveu",
+            "passo": "grande-runa",
+            "conquistas": [
+              "grande-runa"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ponte-sacrificio",
+            "titulo": "Ponte do Sacrifício",
+            "camada": "acessos",
+            "x": 706,
+            "y": 792,
+            "texto": "Pegue a estrada ao sul do lago Agheel. A ponte dá acesso à Península das Lágrimas. Continue pela estrada até o Castelo Morne.",
+            "termos_busca": "Bridge of Sacrifice Weeping Peninsula",
+            "capitulo": "morne-e-siofra",
+            "passo": "morne",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "poco-siofra",
+            "titulo": "Poço do Rio Siofra",
+            "camada": "acessos",
+            "x": 1109,
+            "y": 609,
+            "texto": "Entre na construção circular perto da Térvore Menor no Bosque Nebuloso. O elevador leva ao Rio Siofra, onde ficam os oito pilares.",
+            "termos_busca": "Siofra River Well Mistwood Espírito Ancestral",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [
+              "espirito-ancestral"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "cratera-nokron",
+            "titulo": "Cratera para Nokron",
+            "camada": "acessos",
+            "x": 986,
+            "y": 703,
+            "texto": "Após derrotar Radahn, procure as rochas suspensas no sul do Bosque Nebuloso. Use as bordas rochosas para descer até o caminho de Nokron.",
+            "termos_busca": "Nokron meteor crater Mistwood Radahn",
+            "capitulo": "nokron",
+            "passo": "lagrima-imitadora",
+            "conquistas": [
+              "lagrima-imitadora"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "forte-haight",
+            "titulo": "Forte Haight",
+            "camada": "coletas",
+            "x": 1174,
+            "y": 751,
+            "texto": "No sudeste do Bosque Nebuloso, suba até o topo do forte e procure o baú com a metade esquerda do Medalhão de Dectus.",
+            "termos_busca": "Fort Haight Dectus Medallion Left",
+            "capitulo": "altus-e-caelid",
+            "passo": "makar",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ruinas-do-posto",
+            "titulo": "Ruínas do Posto",
+            "camada": "acessos",
+            "x": 823,
+            "y": 593,
+            "texto": "A leste do lago Agheel, desça ao porão das ruínas, vença o Cabeça de Abóbora e abra a porta para falar com Sellen.",
+            "termos_busca": "Waypoint Ruins Sellen Cabeça de Abóbora",
+            "capitulo": "altus-gelmir",
+            "passo": "sellen-azur",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "cabana-mestre-da-guerra",
+            "titulo": "Cabana do Mestre da Guerra",
+            "camada": "coletas",
+            "x": 594,
+            "y": 324,
+            "texto": "Bernahl pode ser encontrado aqui enquanto estiver em Limgrave. O roteiro recomenda buscar o Cetro do Devorador na invasão de Farum Azula e explica a alternativa inicial.",
+            "termos_busca": "Warmaster's Shack Bernahl Devourer's Scepter",
+            "capitulo": "farum-azula",
+            "passo": "bernahl",
+            "conquistas": [],
+            "itens": [
+              "cetro-do-devorador"
+            ],
+            "spoiler": null
+          }
+        ]
+      }
+    ]
+  }
+}
