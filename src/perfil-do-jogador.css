@@ -366,6 +366,10 @@
 }
 
 .capitulo-salvo-no-perfil strong { color: #f1f5f9; font-weight: 650; }
+.detalhes-da-edicao-no-perfil .atividade-no-perfil {
+  margin-inline-start: auto;
+  text-align: end;
+}
 .atividade-no-perfil time { color: #c7d7e2; font-variant-numeric: tabular-nums; }
 .vazio-meu-perfil { display: grid; justify-items: start; gap: 0.65rem; }
 
