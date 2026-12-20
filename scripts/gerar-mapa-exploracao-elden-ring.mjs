@@ -58,6 +58,7 @@ const itensDoMapa = json(pastaErGuide, 'items.json');
 const marcadoresDoJogo = lerCompass('markers');
 const conversoes = Map.groupBy(lerCompass('world-map-legacy-conv'), (entrada) => entrada.srcMapId);
 const mapa = json('.', 'conteudo/mapa-elden-ring.json').mapa;
+mapa.camadas = mapa.camadas.filter(({ identificador }) => !['consumiveis', 'saque-de-inimigos'].includes(identificador));
 const codigos = new Map([
   ['terras-intermedias', 'overworld'],
   ['subterraneo', 'underground'],
@@ -102,8 +103,6 @@ const categorias = [
   ['pedras-de-forja', 'Pedras de forja', 'coletas', 5],
   ['melhorias-e-chaves', 'Melhorias e itens-chave', 'coletas', 4.25],
   ['sinos-e-receitas', 'Sinos e livros de receitas', 'coletas', 4.5],
-  ['consumiveis', 'Consumíveis e materiais', 'coletas', 5.25],
-  ['saque-de-inimigos', 'Saque de inimigos comuns', 'coletas', 5.75],
   ['fragmentos-do-mapa', 'Fragmentos do mapa', 'coletas', 3],
   ['chefes', 'Chefes', 'chefes', 3],
   ['gracas', 'Graças', 'gracas', 3.25],
@@ -207,8 +206,7 @@ function jaMapeado({ carta, x, y }, nomes, camada, origem) {
   return nomes.map(normalizar).some((nome) => nomesDaCarta.get(`${carta}/${nome}`)?.some((anterior) => {
     const mesmaCamada = anterior.camada === camada;
     const ambosLocais = camadasDeLugar.has(anterior.camada) && camadasDeLugar.has(camada);
-    const ambasColetas = camadasDeColeta.has(anterior.camada) && camadasDeColeta.has(camada)
-      && anterior.camada !== 'saque-de-inimigos' && camada !== 'saque-de-inimigos';
+    const ambasColetas = camadasDeColeta.has(anterior.camada) && camadasDeColeta.has(camada);
     if (!mesmaCamada && !ambosLocais && !ambasColetas) return false;
     const distancia = Math.hypot(anterior.x - x, anterior.y - y);
     if (anterior.identificador.startsWith('atlas-cp-')) return distancia < 0.07 && mesmaCamada;
@@ -261,7 +259,7 @@ const categoriasEr = new Map(Object.entries({
   'golden-seed': 'sementes-e-lagrimas', 'sacred-tear': 'sementes-e-lagrimas', 'crystal-tear': 'sementes-e-lagrimas',
   cookbook: 'sinos-e-receitas', 'bell-bearing': 'sinos-e-receitas',
   'map-fragment': 'fragmentos-do-mapa', 'scadutree-fragment': 'fragmentos-da-umbrarvore',
-  'revered-spirit-ash': 'cinzas-espirituais-reverenciadas', ammo: 'consumiveis',
+  'revered-spirit-ash': 'cinzas-espirituais-reverenciadas',
 }));
 
 for (const ponto of complemento.graces) {
@@ -277,8 +275,8 @@ for (const ponto of complemento.smithingStones) {
   inserir({ id: `atlas-er-forja-${chave(ponto.code)}-${ponto.markerId}`, pos: posicaoDireta(ponto), nome: ponto.name,
     camada: 'pedras-de-forja', texto: 'Material para melhorar equipamento. Confira também a altura e o acesso ao ponto no jogo.', origem: 'er' });
 }
-for (const item of itensDoMapa){
-  if (!item.map) continue;
+for (const item of itensDoMapa) {
+  if (!item.map || item.category === 'ammo') continue;
   // As 75 unidades das bênçãos já têm posições e quantidades editoriais no mapa da DLC.
   if (item.category === 'scadutree-fragment' || item.category === 'revered-spirit-ash') continue;
   inserir({ id: `atlas-er-item-${chave(item.id)}`, pos: posicaoDireta(item.map), nome: item.name,
@@ -389,41 +387,43 @@ const tiposDeItem = new Map([
   ['ash-of-war', 'ashes-of-war'],
 ]);
 const catalogos = new Map([...tiposDeItem].map(([tipo, nome]) => [tipo, new Map(lerCompass(nome).map((item) => [item.id, item]))]));
-const gruposDeSaque = new Map();
+const categoriasDeMunicao = new Set(['Arrow', 'Greatarrow', 'Bolt', 'Greatbolt']);
+const gruposDeColeta = new Map();
 for (const entrada of lerCompass('placements')) {
+  if (entrada.source === 'enemy') continue;
   const item = catalogos.get(entrada.itemType)?.get(entrada.itemId);
   if (!item?.name || /^(dummy|test|unknown|\[.*\]|none)$/i.test(item.name) || entrada.quantity <= 0 || entrada.chance <= 0) continue;
+  if (entrada.itemType === 'weapon' && categoriasDeMunicao.has(item.category)) continue;
   if (entrada.source === 'event' && (entrada.entityId === 0 || (entrada.x === 0 && entrada.z === 0))) {
     contar(contagem.semPosicao, 'eventos-sem-ancora');
     continue;
   }
   const codigo = [entrada.mapId.slice(0, 9), entrada.source, entrada.entityId,
     entrada.x.toFixed(2), entrada.y.toFixed(2), entrada.z.toFixed(2)].join('/');
-  const registro = gruposDeSaque.get(codigo) ?? { posicao: entrada, itens: new Map() };
+  const registro = gruposDeColeta.get(codigo) ?? { posicao: entrada, itens: new Map() };
   const itemAnterior = registro.itens.get(item.name);
   if (!itemAnterior || itemAnterior.chance < entrada.chance) registro.itens.set(item.name, { ...entrada, nome: item.name });
-  gruposDeSaque.set(codigo, registro);
+  gruposDeColeta.set(codigo, registro);
 }
 
-const classesDoSaque = new Map([
+const classesDeEquipamento = new Map([
   ['weapon', 'armas-escudos'], ['armor', 'armaduras'], ['talisman', 'talismas'], ['ash-of-war', 'cinzas-da-guerra'],
 ]);
 function categoriaDoItem(item) {
-  if (item.source === 'enemy') return 'saque-de-inimigos';
-  if (classesDoSaque.has(item.itemType)) return classesDoSaque.get(item.itemType);
+  if (classesDeEquipamento.has(item.itemType)) return classesDeEquipamento.get(item.itemType);
   if (/^Map: /i.test(item.nome)) return 'fragmentos-do-mapa';
   if (/Smithing Stone/i.test(item.nome)) return 'pedras-de-forja';
   if (/Sacred Tear|Golden Seed|Crystal Tear|Cracked Tear|Hardtear|Bubbletear|Seed Tear/i.test(item.nome)) return 'sementes-e-lagrimas';
   if (/Bell Bearing|Cookbook/i.test(item.nome)) return 'sinos-e-receitas';
   if (/Ashes$/i.test(item.nome)) return 'cinzas-espirituais';
   if (/Glovewort|Larval Tear|Memory Stone|Whetblade|Stonesword Key|Deathroot/i.test(item.nome)) return 'melhorias-e-chaves';
-  return 'consumiveis';
 }
 
 const chance = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 2 });
-for (const [codigo, grupo] of gruposDeSaque) {
+for (const [codigo, grupo] of gruposDeColeta) {
   const pos = projetar(grupo.posicao);
   for (const [camada, lista] of Map.groupBy(grupo.itens.values(), categoriaDoItem)) {
+    if (!camada) continue;
     const itens = lista.filter(({ nome }) => nome !== 'Scadutree Fragment' && nome !== 'Revered Spirit Ash'
       && (!pos || !jaMapeado(pos, [nome, localizar(nome)], camada, 'cp')));
     if (!itens.length) continue;
@@ -433,7 +433,7 @@ for (const [codigo, grupo] of gruposDeSaque) {
       const probabilidade = item.chance < 1 ? ` (${chance.format(item.chance)} de chance base)` : '';
       return localizar(item.nome) + quantidade + probabilidade;
     });
-    const rotulo = entrada.source === 'enemy' ? 'Saque possível do inimigo' : entrada.source === 'event' ? 'Recompensa de evento' : 'Coleta no cenário';
+    const rotulo = entrada.source === 'event' ? 'Recompensa de evento' : 'Coleta no cenário';
     const nome = entrada.nome;
     const descricao = itens.length > 1 ? `${rotulo} · ${detalhes.join(', ')}.`
       : entrada.chance < 1 ? `${rotulo} · ${chance.format(entrada.chance)} de chance base.` : `${rotulo}.`;
