@@ -444,7 +444,7 @@ function Aplicativo() {
               </a>
               <div className="cabecalho-acoes">
                 <a className="botao botao-secundario" href={caminhoDasConfiguracoes}>Configurações</a>
-                {!paginaSteam && catalogo.estado === 'pronto' && catalogo.pacotes.length > 0 && (
+                {catalogo.estado === 'pronto' && catalogo.pacotes.length > 0 && (
                   <button className="botao botao-principal" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
                     {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
                   </button>
