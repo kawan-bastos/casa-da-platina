@@ -180,13 +180,21 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
 
 function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: ContextoDoMapa & { mapa: Mapa; telaCheia: boolean; alternarTelaCheia: () => void }) {
   const { guia, controle, integrado } = contexto;
-  const regiaoDoMarcador = mapa.regioes.find((regiao) => regiao.marcadores.some(({ identificador }) => identificador === contexto.marcadorInicial))?.identificador;
+  const usaMapasEmPlanos = mapa.regioes.length > 1 && mapa.regioes.every(({ identificador }) => contexto.cartografias?.get(identificador)?.visaoGeral);
+  const regiaoDoMarcadorInicial = mapa.regioes.find((regiao) => regiao.marcadores.some(({ identificador }) => identificador === contexto.marcadorInicial));
+  const regiaoDoMarcador = regiaoDoMarcadorInicial?.identificador;
+  const camadaDoMarcadorInicial = regiaoDoMarcadorInicial?.marcadores.find(({ identificador }) => identificador === contexto.marcadorInicial)?.camada;
   const [identificadorRegiao, definirRegiao] = useState(regiaoDoMarcador ?? mapa.regioes[0].identificador);
-  useEffect(() => {
-    if (regiaoDoMarcador) definirRegiao(regiaoDoMarcador);
-  }, [regiaoDoMarcador, contexto.marcadorInicial]);
   const [camadasOcultas, definirCamadasOcultas] = useState<ReadonlySet<string>>(() => new Set());
   const [ocultarConcluidos, definirOcultarConcluidos] = useState(false);
+  useEffect(() => {
+    if (regiaoDoMarcador) definirRegiao(regiaoDoMarcador);
+    if (usaMapasEmPlanos && camadaDoMarcadorInicial) {
+      definirCamadasOcultas((atuais) => atuais.has(camadaDoMarcadorInicial)
+        ? new Set([...atuais].filter((camada) => camada !== camadaDoMarcadorInicial)) : atuais);
+      definirOcultarConcluidos(false);
+    }
+  }, [regiaoDoMarcador, contexto.marcadorInicial, camadaDoMarcadorInicial, usaMapasEmPlanos]);
   const regiao = mapa.regioes.find((entrada) => entrada.identificador === identificadorRegiao) ?? mapa.regioes[0];
   const cartografia = contexto.cartografias?.get(regiao.identificador) ?? contexto.cartografia;
   const { estado, gravando, aviso, recarregar, salvar } = controle;
@@ -217,7 +225,7 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
 
   const mapaContinuo = mapa.regioes.length === 1 && cartografia?.visaoGeral;
   const seletorDeRegiao = mapaContinuo ? null : <label className="campo seletor-regiao-mapa">
-    Região
+    {usaMapasEmPlanos ? 'Mapa' : 'Região'}
     <select value={regiao.identificador} onChange={(evento) => definirRegiao(evento.currentTarget.value)}>
       {mapa.regioes.map((entrada) => <option key={entrada.identificador} value={entrada.identificador}>{entrada.titulo}</option>)}
     </select>

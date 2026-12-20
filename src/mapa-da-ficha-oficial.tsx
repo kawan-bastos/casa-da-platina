@@ -40,10 +40,11 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
     }
     const cartografias = new Map<string, CartografiaDoMapa>();
     for (const { identificador, terreno, marcadores } of mapa.regioes) {
-      if (terreno?.fonte !== 'terras-intermedias') continue;
+      if (!terreno) continue;
+      const camadaDaFonte = terreno.fonte === 'subterraneo' ? 'underground' : 'overworld';
       cartografias.set(identificador, {
         projecao: 'plana', numeracao: 'xyz',
-        tiles: 'https://aether-auto.github.io/er-guide/tiles/overworld/{z}/{x}/{y}.webp',
+        tiles: `https://aether-auto.github.io/er-guide/tiles/${camadaDaFonte}/{z}/{x}/{y}.webp`,
         credito: '© FromSoftware / Bandai Namco · Fextralife · ER 100%',
         visaoGeral: terreno.visaoGeral,
         limiteSul: terreno.limites.sul, limiteOeste: terreno.limites.oeste,
@@ -70,11 +71,17 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
       return [{ alvo, titulo: passo?.titulo ?? capitulo.titulo }];
     });
     const [principal, ...outrosPassos] = destinos;
+    const acessosNoMapa = (marcadorPublicado?.destinosNoMapa ?? []).flatMap((identificador) => {
+      const destino = pontosPorId.get(identificador);
+      return destino ? [destino] : [];
+    });
     const metas = conquistas.filter(({ id }) => ponto.conquistas.includes(id));
     const itens = listas.flatMap(({ itens }) => itens).filter(({ id }) => ponto.itens.includes(id));
-    if (!principal && !metas.length && !itens.length) return null;
+    if (!principal && !acessosNoMapa.length && !metas.length && !itens.length) return null;
     const roteiro = (alvo: string) => caminhoDaFichaOficial(id, { secao: 'guia', parte: 'roteiro', alvo }, origem);
     return <nav className="vinculos-guia-publicado" aria-label="Vínculos com o guia">
+      {acessosNoMapa.map(({ identificador, titulo }) => <a key={identificador}
+        href={caminhoDaFichaOficial(id, { secao: 'mapa', marcador: identificador }, origem)}>Ver no mapa · {titulo}</a>)}
       {principal && <a href={roteiro(principal.alvo)}>Ver no roteiro · {principal.titulo}</a>}
       {outrosPassos.length > 0 && <details className="orientacao-do-local" key={ponto.identificador}>
         <summary>Outros passos neste local</summary>

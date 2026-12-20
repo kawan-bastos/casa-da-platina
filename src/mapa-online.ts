@@ -11,6 +11,7 @@ export type PontoPublicado = MarcadorDeMapa & {
   capitulo?: string;
   passo?: string;
   passosRelacionados?: (PassoRelacionado & { passo: string })[];
+  destinosNoMapa?: string[];
   coordenada_original?: [number, number];
   guia?: VinculoDoMapaDoWitcher;
   expansao?: 'Hearts of Stone' | 'Blood and Wine';
@@ -18,7 +19,7 @@ export type PontoPublicado = MarcadorDeMapa & {
 };
 
 type TerrenoPlanoPublicado = {
-  fonte: 'terras-intermedias';
+  fonte: 'terras-intermedias' | 'subterraneo';
   visaoGeral?: boolean;
   limites: { sul: number; oeste: number; norte: number; leste: number };
   zoomMinimo: number;
@@ -43,7 +44,7 @@ const dimensaoValida = (valor: unknown): valor is number =>
   ehNumero(valor) && Number.isSafeInteger(valor) && valor > 0;
 
 function terrenoValido(terreno: unknown, largura: number, altura: number): terreno is TerrenoPlanoPublicado {
-  if (!ehObjeto(terreno) || terreno.fonte !== 'terras-intermedias' || !ehObjeto(terreno.limites)
+  if (!ehObjeto(terreno) || (terreno.fonte !== 'terras-intermedias' && terreno.fonte !== 'subterraneo') || !ehObjeto(terreno.limites)
     || (terreno.visaoGeral !== undefined && typeof terreno.visaoGeral !== 'boolean')
     || !ehNumero(terreno.zoomMinimo) || !Number.isInteger(terreno.zoomMinimo) || terreno.zoomMinimo < 0
     || !dimensaoValida(terreno.zoomMaximo) || terreno.zoomMaximo > 6 || terreno.zoomMaximo < terreno.zoomMinimo) return false;
@@ -79,6 +80,7 @@ function pontoValido(valor: unknown, largura: number, altura: number, ladrilhado
     && (valor.icone === undefined || ehMidiaDeGuiaOficial(valor.icone))
     && (valor.capitulo === undefined || ehIdentificador(valor.capitulo))
     && (valor.passo === undefined || (ehIdentificador(valor.capitulo) && ehIdentificador(valor.passo)))
+    && (valor.destinosNoMapa === undefined || idsValidos(valor.destinosNoMapa))
     && (valor.passosRelacionados === undefined || (ehIdentificador(valor.capitulo) && Array.isArray(valor.passosRelacionados)
       && valor.passosRelacionados.every((vinculo) => ehObjeto(vinculo)
         && ehIdentificador(vinculo.capitulo) && ehIdentificador(vinculo.passo))));
@@ -110,6 +112,8 @@ export function lerMapaCompleto({ mapa }: Record<string, unknown>, ladrilhado = 
       pontos.add(ponto.identificador);
     }
   }
+  if (!ladrilhado && mapa.regioes.some(({ marcadores }) => (marcadores as PontoPublicado[]).some((ponto) =>
+    ponto.destinosNoMapa?.some((destino) => destino === ponto.identificador || !pontos.has(destino))))) return;
   return mapa as MapaPublicado;
 }
 
