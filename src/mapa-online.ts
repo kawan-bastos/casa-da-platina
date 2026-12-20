@@ -20,8 +20,14 @@ export type PontoPublicado = MarcadorDeMapa & {
 
 export type LimitesDoTerreno = { sul: number; oeste: number; norte: number; leste: number };
 
+export const camadasDaCartografiaOficial = {
+  'terras-intermedias': 'overworld',
+  subterraneo: 'underground',
+  'reino-das-sombras': 'dlc',
+} as const;
+
 type TerrenoPlanoPublicado = {
-  fonte: 'terras-intermedias' | 'subterraneo';
+  fonte: keyof typeof camadasDaCartografiaOficial;
   visaoGeral?: boolean;
   limites: LimitesDoTerreno;
   enquadramento?: LimitesDoTerreno;
@@ -54,7 +60,7 @@ function limitesContidos(valor: unknown, exterior: LimitesDoTerreno): valor is L
 }
 
 function terrenoValido(terreno: unknown, largura: number, altura: number): terreno is TerrenoPlanoPublicado {
-  if (!ehObjeto(terreno) || (terreno.fonte !== 'terras-intermedias' && terreno.fonte !== 'subterraneo')
+  if (!ehObjeto(terreno) || typeof terreno.fonte !== 'string' || !Object.hasOwn(camadasDaCartografiaOficial, terreno.fonte)
     || (terreno.visaoGeral !== undefined && typeof terreno.visaoGeral !== 'boolean')
     || !ehNumero(terreno.zoomMinimo) || !Number.isInteger(terreno.zoomMinimo) || terreno.zoomMinimo < 0
     || !dimensaoValida(terreno.zoomMaximo) || terreno.zoomMaximo > 6 || terreno.zoomMaximo < terreno.zoomMinimo) return false;

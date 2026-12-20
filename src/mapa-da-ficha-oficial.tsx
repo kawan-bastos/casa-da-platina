@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type { CartografiaDoMapa, IconeDoMapa } from './cartografia-do-witcher';
 import { alvoDoPassoDoGuiaOficial, caminhoDaFichaOficial, type OrigemDaFicha } from './destinos-do-inicio';
 import type { ConquistaDaFicha, DadosDaFichaOficial } from './formato-do-guia-oficial';
-import { passosDoPontoOficial, type MapaPublicado, type PontoPublicado } from './mapa-online';
+import { camadasDaCartografiaOficial, passosDoPontoOficial, type MapaPublicado, type PontoPublicado } from './mapa-online';
 import { midiaDoMapaOficial } from './mapas-oficiais-incluidos';
 import { CreditosDoMapa, MapasDoJogo } from './mapas-do-jogo';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
@@ -41,7 +41,7 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
     const cartografias = new Map<string, CartografiaDoMapa>();
     for (const { identificador, terreno, marcadores } of mapa.regioes) {
       if (!terreno) continue;
-      const camadaDaFonte = terreno.fonte === 'subterraneo' ? 'underground' : 'overworld';
+      const camadaDaFonte = camadasDaCartografiaOficial[terreno.fonte];
       cartografias.set(identificador, {
         projecao: 'plana', numeracao: 'xyz',
         tiles: `https://aether-auto.github.io/er-guide/tiles/${camadaDaFonte}/{z}/{x}/{y}.webp`,
