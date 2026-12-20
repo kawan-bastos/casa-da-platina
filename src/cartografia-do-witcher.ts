@@ -24,6 +24,7 @@ export type CartografiaDoMapa = {
   zoomMinimo: number;
   zoomMaximo: number;
   zoomMaximoDeVisualizacao?: number;
+  zoomDosMarcadores?: ReadonlyMap<string, number>;
   coordenadas: ReadonlyMap<string, readonly [number, number]>;
   icones: ReadonlyMap<string, IconeDoMapa>;
 };

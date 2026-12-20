@@ -221,6 +221,7 @@ export default memo(function MapaDaRegiao({
     const sincronizarPontos = () => {
       // A margem evita trocar ícones a cada pequeno deslocamento. O catálogo e a busca permanecem completos.
       const janela = motor.mapa.getBounds().pad(0.25);
+      const zoomAtual = motor.mapa.getZoom();
       const presentes = new Set<string>();
       for (const marcador of marcadores) {
         const id = marcador.identificador;
@@ -228,7 +229,8 @@ export default memo(function MapaDaRegiao({
         const posicao: [number, number] = coordenada ? [coordenada[0], coordenada[1]] : [-marcador.y, marcador.x];
         const entradaAtual = motor.pontos.get(id);
         const temFoco = entradaAtual?.ponto.getElement() === document.activeElement;
-        if (cartografia && id !== selecionado && !temFoco && !janela.contains(posicao)) continue;
+        if (cartografia && id !== selecionado && !temFoco
+          && (zoomAtual < (cartografia.zoomDosMarcadores?.get(id) ?? -Infinity) || !janela.contains(posicao))) continue;
         presentes.add(id);
         let entrada = entradaAtual;
         const arte = icones?.get(id);
@@ -339,8 +341,9 @@ export default memo(function MapaDaRegiao({
     const motor = instancia.current;
     if (!motor || selecionado === null) return;
     const ponto = motor.pontos.get(selecionado)?.ponto;
-    if (ponto && cartografia?.visaoGeral && motor.mapa.getZoom() < zoomDosPontosNaVisaoGeral) {
-      motor.mapa.setView(ponto.getLatLng(), zoomDosPontosNaVisaoGeral, { animate: false });
+    const zoomDoPonto = Math.max(zoomDosPontosNaVisaoGeral, cartografia?.zoomDosMarcadores?.get(selecionado) ?? 0);
+    if (ponto && cartografia?.visaoGeral && motor.mapa.getZoom() < zoomDoPonto) {
+      motor.mapa.setView(ponto.getLatLng(), zoomDoPonto, { animate: false });
     }
     const enquadrarPonto = () => {
       const entrada = motor.pontos.get(selecionado);

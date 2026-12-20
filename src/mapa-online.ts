@@ -12,6 +12,7 @@ export type PontoPublicado = MarcadorDeMapa & {
   passo?: string;
   passosRelacionados?: (PassoRelacionado & { passo: string })[];
   destinosNoMapa?: string[];
+  zoomDeAparicao?: number;
   coordenada_original?: [number, number];
   guia?: VinculoDoMapaDoWitcher;
   expansao?: 'Hearts of Stone' | 'Blood and Wine';
@@ -23,6 +24,7 @@ export type LimitesDoTerreno = { sul: number; oeste: number; norte: number; lest
 export const camadasDaCartografiaOficial = {
   'terras-intermedias': 'overworld',
   subterraneo: 'underground',
+  'capital-em-cinzas': 'ashen',
   'reino-das-sombras': 'dlc',
 } as const;
 
@@ -96,6 +98,8 @@ function pontoValido(valor: unknown, largura: number, altura: number, ladrilhado
     && (valor.capitulo === undefined || ehIdentificador(valor.capitulo))
     && (valor.passo === undefined || (ehIdentificador(valor.capitulo) && ehIdentificador(valor.passo)))
     && (valor.destinosNoMapa === undefined || idsValidos(valor.destinosNoMapa))
+    && (valor.zoomDeAparicao === undefined || (ehNumero(valor.zoomDeAparicao)
+      && valor.zoomDeAparicao >= 0 && valor.zoomDeAparicao <= 7))
     && (valor.passosRelacionados === undefined || (ehIdentificador(valor.capitulo) && Array.isArray(valor.passosRelacionados)
       && valor.passosRelacionados.every((vinculo) => ehObjeto(vinculo)
         && ehIdentificador(vinculo.capitulo) && ehIdentificador(vinculo.passo))));

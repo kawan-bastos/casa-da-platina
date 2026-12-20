@@ -51,6 +51,8 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
         limiteSul: terreno.limites.sul, limiteOeste: terreno.limites.oeste,
         limiteNorte: terreno.limites.norte, limiteLeste: terreno.limites.leste,
         zoomMinimo: terreno.zoomMinimo, zoomMaximo: terreno.zoomMaximo,
+        zoomDosMarcadores: new Map(marcadores.flatMap(({ identificador, zoomDeAparicao }) =>
+          zoomDeAparicao === undefined ? [] : [[identificador, zoomDeAparicao] as const])),
         coordenadas: new Map(marcadores.map(({ identificador, x, y }) => [identificador, [-y, x] as const])),
         icones,
       });
