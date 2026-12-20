@@ -50,7 +50,7 @@ A meta é evitar servidor dedicado e custo fixo de infraestrutura. O aplicativo 
 | Privacidade | O catálogo pode ser usado sem cadastro. O progresso e o rastreamento de conquistas Steam ficam no dispositivo. |
 | Comunidade | Contribuições de código, traduções, guias e correções serão incentivadas. |
 | Curadoria responsável | Conteúdos externos respeitarão as licenças, autorizações e créditos aplicáveis. |
-| Independência | As fontes de jogos e conquistas podem ser substituídas. O acesso ao catálogo independe de um perfil Steam vinculado. |
+| Independência | As fontes de jogos e conquistas podem ser substituídas. O catálogo está disponível sem cadastro. |
 
 ## Tecnologias em uso e planejadas
 
@@ -62,7 +62,7 @@ A meta é evitar servidor dedicado e custo fixo de infraestrutura. O aplicativo 
 | Armazenamento | SQLite para progresso, preferências e dados já salvos no dispositivo |
 | Mapas | Leaflet, coordenadas não geográficas e recursos licenciados |
 | Conteúdo | Pacotes versionados e validados para preparar, testar e distribuir guias e mapas |
-| Integração Steam | Leitura local do cache de conquistas do cliente Steam no Windows |
+| Rastreamento local da Steam | Leitura do cache de conquistas do cliente Steam no Windows |
 | Testes | Testes Rust e Node.js, além da verificação na janela nativa |
 | Automação | GitHub Actions |
 | Distribuição | GitHub Releases |

@@ -14,8 +14,9 @@ export const caminhoDasConfiguracoes = '#/configuracoes';
 export const caminhoDoSobreMais = '#/sobre-mais';
 export const caminhoDoProgressoInicial = '#/inicio?secao=progresso';
 export const caminhoDoMeuProgresso = '#/progresso';
+export const caminhoDoMeuPerfil = '#/perfil';
 
-const origensDaFicha = { guias: caminhoDosGuias, progresso: caminhoDoMeuProgresso, mapas: caminhoDoCatalogo,
+const origensDaFicha = { guias: caminhoDosGuias, progresso: caminhoDoMeuProgresso, perfil: caminhoDoMeuPerfil, mapas: caminhoDoCatalogo,
   'pacotes-locais': caminhoDosPacotesLocais } as const;
 const colecoesDoCatalogo = ['todos', 'novos', 'atualizados', 'remakes', 'descobrir'] as const;
 export type ColecaoDoCatalogo = (typeof colecoesDoCatalogo)[number];
@@ -33,6 +34,7 @@ export function caminhoDaColecaoDoCatalogo(colecao: ColecaoDoCatalogo) {
 export function origemDaFicha(caminho: string): OrigemDaFicha | undefined {
   if (caminho === caminhoDosGuias) return 'guias';
   if (caminho === caminhoDoMeuProgresso) return 'progresso';
+  if (caminho === caminhoDoMeuPerfil) return 'perfil';
   if (caminho === caminhoDosPacotesLocais) return 'pacotes-locais';
   if (caminho === caminhoDosMapas) return 'mapas';
   const [pagina, consulta] = caminho.split('?');
@@ -43,7 +45,9 @@ export function origemDaFicha(caminho: string): OrigemDaFicha | undefined {
 export function linkDeVoltaDoJogo(caminho: string) {
   const [, consulta] = caminho.split('?');
   const origem = new URLSearchParams(consulta).get('origem');
-  if (origem === 'guias' || origem === 'progresso' || origem === 'mapas' || origem === 'pacotes-locais') return origensDaFicha[origem];
+  if (origem === 'guias' || origem === 'progresso' || origem === 'perfil' || origem === 'mapas' || origem === 'pacotes-locais') {
+    return origensDaFicha[origem];
+  }
   const colecao = colecoesDoCatalogo.find((opcao) => origem === `colecao-${opcao}`);
   return colecao ? caminhoDaColecaoDoCatalogo(colecao) : caminhoDoCatalogo;
 }
@@ -51,6 +55,7 @@ export function linkDeVoltaDoJogo(caminho: string) {
 export function textoDeVoltaDoJogo(caminho: string) {
   if (caminho === caminhoDosGuias) return 'Voltar aos guias';
   if (caminho === caminhoDoMeuProgresso) return 'Voltar ao meu progresso';
+  if (caminho === caminhoDoMeuPerfil) return 'Voltar ao meu perfil';
   if (caminho === caminhoDosMapas) return 'Voltar aos mapas';
   if (caminho === caminhoDosPacotesLocais) return 'Voltar aos pacotes locais';
   return 'Voltar ao catálogo';
@@ -139,7 +144,7 @@ export function destinoDoJogo(caminho: string): DestinoDoJogo | undefined {
       alvo: alvo && /^guia-(?:etapa|lista|conquista|item)-[a-z0-9-]+$/.test(alvo) ? alvo : undefined };
   }
   if (secao === 'roteiro') {
-    const etapa = (fichaOficial || pagina === caminhoDoSilentHill || pagina === caminhoDoCuphead) ? consulta.get('etapa') : null;
+    const etapa = consulta.get('etapa');
     const edicao = consulta.get('edicao');
     return { secao, etapa: etapa && /^[a-z0-9-]+$/.test(etapa) ? etapa : undefined,
       edicao: edicao && /^[a-z0-9-]+$/.test(edicao) ? edicao : undefined };

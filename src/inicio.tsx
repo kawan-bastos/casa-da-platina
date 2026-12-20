@@ -6,7 +6,7 @@ import { buscarNoCatalogoIncluido } from './catalogo-incluido';
 import { usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaComunidade, caminhoDaFicha, caminhoDaFichaOficial, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoInicio,
-  caminhoDoMeuProgresso, caminhoDosGuias, caminhoDoSobreMais,
+  caminhoDoMeuPerfil, caminhoDoMeuProgresso, caminhoDosGuias, caminhoDoSobreMais,
   destinoParaAbrirGuia, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
 import { guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
@@ -114,7 +114,7 @@ export function NavegacaoDoInicio({ aoPular, caminhoAtivo }: { aoPular: () => vo
         <div className="divisao-inicio" aria-hidden="true" />
         {abasDoAplicativo.map(renderizarAba)}
       </nav>
-      <PerfilDoJogador />
+      <PerfilDoJogador ativo={caminhoAtivo === caminhoDoMeuPerfil} />
     </aside>
   );
 }

@@ -1,13 +1,17 @@
-import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { caminhoDoMeuPerfil } from './destinos-do-inicio';
 import { Icone } from './inicio';
 import './perfil-do-jogador.css';
 
-type Perfil = { nome: string; foto: string | null };
+type Perfil = { nome: string; foto: string | null; destaques?: string[] };
+type Destaque = { chave: string; titulo: string; rotulo: string };
 
 const chaveDoPerfil = 'casa-da-platina:perfil-do-jogador';
 const perfilPadrao: Perfil = { nome: 'Jogador', foto: null };
 const limiteDoNome = 40;
+export const limiteDeDestaques = 3;
 const formatosDaFoto = ['image/jpeg', 'image/png', 'image/webp'];
+const ContextoDoPerfil = createContext<{ perfil: Perfil; salvarPerfil: (perfil: Perfil) => void } | null>(null);
 
 function lerPerfil(): Perfil {
   try {
@@ -15,7 +19,10 @@ function lerPerfil(): Perfil {
     if (!dados) return perfilPadrao;
     const perfil: Partial<Perfil> | null = JSON.parse(dados);
     const nome = typeof perfil?.nome === 'string' ? perfil.nome.trim().slice(0, limiteDoNome) : '';
-    return { nome: nome || perfilPadrao.nome, foto: typeof perfil?.foto === 'string' ? perfil.foto : null };
+    const destaques = Array.isArray(perfil?.destaques)
+      ? [...new Set(perfil.destaques.filter((chave) => typeof chave === 'string' && chave.length > 0))].slice(0, limiteDeDestaques)
+      : undefined;
+    return { nome: nome || perfilPadrao.nome, foto: typeof perfil?.foto === 'string' ? perfil.foto : null, destaques };
   } catch {
     return perfilPadrao;
   }
@@ -38,7 +45,7 @@ async function prepararFoto(arquivo: File) {
   }
 }
 
-function AvatarDoJogador({ foto }: { foto: string | null }) {
+export function AvatarDoJogador({ foto }: { foto: string | null }) {
   const [endereco, definirEndereco] = useState<string>();
 
   useEffect(() => {
@@ -63,17 +70,20 @@ function AvatarDoJogador({ foto }: { foto: string | null }) {
   );
 }
 
-function EditorDoPerfil({ perfil, aoFechar, aoSalvar }: {
-  perfil: Perfil;
+export function EditorDoPerfil({ opcoesDeDestaque, aoFechar }: {
+  opcoesDeDestaque: readonly Destaque[];
   aoFechar: () => void;
-  aoSalvar: (perfil: Perfil) => void;
 }) {
+  const { perfil, salvarPerfil } = usePerfilDoJogador();
   const dialogo = useRef<HTMLDialogElement>(null);
   const campoDaFoto = useRef<HTMLInputElement>(null);
   const titulo = useId();
   const ajudaDaFoto = useId();
   const [nome, definirNome] = useState(perfil.nome);
   const [foto, definirFoto] = useState(perfil.foto);
+  const [destaques, definirDestaques] = useState(perfil.destaques);
+  const destaquesAutomaticos = opcoesDeDestaque.slice(0, limiteDeDestaques).map(({ chave }) => chave);
+  const selecionados = (destaques ?? destaquesAutomaticos).filter((chave) => opcoesDeDestaque.some((opcao) => opcao.chave === chave));
   const [preparando, definirPreparando] = useState(false);
   const [erro, definirErro] = useState('');
 
@@ -113,7 +123,7 @@ function EditorDoPerfil({ perfil, aoFechar, aoSalvar }: {
     evento.preventDefault();
     if (preparando) return;
     try {
-      aoSalvar({ nome: nome.trim() || perfilPadrao.nome, foto });
+      salvarPerfil({ nome: nome.trim() || perfilPadrao.nome, foto, destaques });
     } catch {
       definirErro('Não foi possível salvar o perfil neste computador.');
       return;
@@ -126,7 +136,7 @@ function EditorDoPerfil({ perfil, aoFechar, aoSalvar }: {
       evento.preventDefault();
       fechar();
     }}>
-      <header><h2 id={titulo}>Meu perfil</h2><p>Salvo neste computador.</p></header>
+      <header><h2 id={titulo}>Editar perfil</h2><p>Salvo neste computador.</p></header>
       <form onSubmit={salvar}>
         <label className="nome-do-perfil">Nome de exibição
           <input value={nome} maxLength={limiteDoNome} onChange={(evento) => definirNome(evento.currentTarget.value)} />
@@ -145,6 +155,21 @@ function EditorDoPerfil({ perfil, aoFechar, aoSalvar }: {
             {foto && <button className="remover-foto-do-perfil" type="button" disabled={preparando} onClick={() => definirFoto(null)}>Remover foto</button>}
           </div>
         </div>
+        {opcoesDeDestaque.length > 0 && <fieldset className="editar-destaques-do-perfil">
+          <legend>Platinas em destaque</legend>
+          <p>Escolha até {limiteDeDestaques} destaques.</p>
+          {opcoesDeDestaque.map(({ chave, titulo, rotulo }) => {
+            const marcado = selecionados.includes(chave);
+            return <label key={chave}>
+              <input type="checkbox" checked={marcado} disabled={!marcado && selecionados.length >= limiteDeDestaques}
+                onChange={({ currentTarget }) => definirDestaques(currentTarget.checked
+                  ? [...selecionados, chave] : selecionados.filter((item) => item !== chave))} />
+              <span>{titulo} <small>· {rotulo}</small></span>
+            </label>;
+          })}
+          {destaques && <button className="botao botao-secundario" type="button"
+            onClick={() => definirDestaques(undefined)}>Usar os mais recentes</button>}
+        </fieldset>}
         {preparando && <p role="status">Preparando foto…</p>}
         {erro && <p className="erro-do-perfil" role="alert">{erro}</p>}
         <div className="acoes-do-perfil">
@@ -156,26 +181,33 @@ function EditorDoPerfil({ perfil, aoFechar, aoSalvar }: {
   );
 }
 
-export function PerfilDoJogador() {
+export function ProvedorDoPerfil({ children }: { children: ReactNode }) {
   const [perfil, definirPerfil] = useState(lerPerfil);
-  const [editando, definirEditando] = useState(false);
 
   function salvarPerfil(atualizado: Perfil) {
     localStorage.setItem(chaveDoPerfil, JSON.stringify(atualizado));
     definirPerfil(atualizado);
   }
 
+  return <ContextoDoPerfil.Provider value={{ perfil, salvarPerfil }}>{children}</ContextoDoPerfil.Provider>;
+}
+
+export function usePerfilDoJogador() {
+  const contexto = useContext(ContextoDoPerfil);
+  if (!contexto) throw new Error('Perfil do jogador indisponível.');
+  return contexto;
+}
+
+export function PerfilDoJogador({ ativo }: { ativo: boolean }) {
+  const { perfil } = usePerfilDoJogador();
   return (
-    <>
-      <button className="perfil-inicio" type="button" aria-haspopup="dialog" onClick={() => definirEditando(true)}>
-        <AvatarDoJogador foto={perfil.foto} />
-        <span className="rotulo-do-perfil">
-          <strong title={perfil.nome}>{perfil.nome}</strong>
-          <small>Meu perfil</small>
-        </span>
-        <Icone nome="avancar" />
-      </button>
-      {editando && <EditorDoPerfil perfil={perfil} aoSalvar={salvarPerfil} aoFechar={() => definirEditando(false)} />}
-    </>
+    <a className="perfil-inicio" href={caminhoDoMeuPerfil} aria-current={ativo ? 'page' : undefined}>
+      <AvatarDoJogador foto={perfil.foto} />
+      <span className="rotulo-do-perfil">
+        <strong title={perfil.nome}>{perfil.nome}</strong>
+        <small>Meu perfil</small>
+      </span>
+      <Icone nome="avancar" />
+    </a>
   );
 }

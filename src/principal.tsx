@@ -12,7 +12,7 @@ import { ProvedorDoRastreamentoSteam } from './rastreamento-steam';
 import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoFiltrado,
-  caminhoDoInicio, caminhoDoMeuProgresso, caminhoDoProgressoInicial, caminhoDosGuias, caminhoDosMapas, caminhoDosPacotesLocais, caminhoDoSobreMais,
+  caminhoDoInicio, caminhoDoMeuPerfil, caminhoDoMeuProgresso, caminhoDoProgressoInicial, caminhoDosGuias, caminhoDosMapas, caminhoDosPacotesLocais, caminhoDoSobreMais,
   colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, idDaFichaOficial, linkDeVoltaDoJogo, origemDaFicha, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
@@ -27,6 +27,8 @@ import { GuiasDePlatina } from './guias';
 import { dadosDoPiloto, pacoteDaEdicao } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
 import { MeuProgresso } from './meu-progresso';
+import { PaginaDoPerfil } from './pagina-do-perfil';
+import { ProvedorDoPerfil } from './perfil-do-jogador';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
 import { lerMinimizarAoFechar, lerPaginaDeAbertura, lerPreferenciaDoTamanho, salvarMinimizarAoFechar,
   salvarPreferenciaDoTamanho } from './preferencias-gerais';
@@ -57,6 +59,7 @@ function Aplicativo() {
   const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
   const paginaGuias = caminho === caminhoDosGuias;
   const paginaProgresso = caminho === caminhoDoMeuProgresso;
+  const paginaPerfil = caminho === caminhoDoMeuPerfil;
   const paginaMapas = caminho === caminhoDosMapas;
   useEffect(() => {
     // Links antigos continuam chegando ao mapa, agora dentro da ficha do jogo.
@@ -81,7 +84,7 @@ function Aplicativo() {
   const paginaConfiguracoes = categoriaDasConfiguracoes !== undefined;
   const paginaSaibaMais = pagina === caminhoDoSobreMais;
   const tituloEmManutencao = titulosEmManutencao.get(caminho);
-  const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso
+  const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso || paginaPerfil
     || paginaConfiguracoes || paginaSaibaMais || paginaMapas || tituloEmManutencao !== undefined;
   const caminhoAtivoNaLateral = paginaInicio ? caminhoDoInicio
     : guiaOficial ? caminhoDosGuias : paginaCatalogoOnline ? caminhoDoCatalogo : paginaConfiguracoes ? caminhoDasConfiguracoes : paginaSaibaMais ? pagina : caminho;
@@ -341,6 +344,9 @@ function Aplicativo() {
   } else if (paginaProgresso) {
     conteudoPrincipal = <MeuProgresso key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
       aoRecarregarCatalogo={recarregarCatalogo} />;
+  } else if (paginaPerfil) {
+    conteudoPrincipal = <PaginaDoPerfil key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
+      aoRecarregarCatalogo={recarregarCatalogo} />;
   } else if (categoriaDasConfiguracoes) {
     conteudoPrincipal = (
       <Configuracoes categoria={categoriaDasConfiguracoes} titulo={tituloPagina}
@@ -459,7 +465,7 @@ function Aplicativo() {
               <span aria-hidden="true">← </span>{textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
           )}
-          {!paginaGuias && !paginaDoCatalogo && !fichaDePacoteLocal && !paginaProgresso && !paginaConfiguracoes && !paginaSaibaMais && !paginaMapas && (
+          {!paginaGuias && !paginaDoCatalogo && !fichaDePacoteLocal && !paginaProgresso && !paginaPerfil && !paginaConfiguracoes && !paginaSaibaMais && !paginaMapas && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
               {paginaCatalogo && <Icone nome="catalogo" />}{titulo}
             </h1>
@@ -500,6 +506,8 @@ if (!window.location.hash) {
 
 createRoot(elementoAplicativo).render(
   <StrictMode>
-    <ProvedorDoRastreamentoSteam><Aplicativo /></ProvedorDoRastreamentoSteam>
+    <ProvedorDoRastreamentoSteam>
+      <ProvedorDoPerfil><Aplicativo /></ProvedorDoPerfil>
+    </ProvedorDoRastreamentoSteam>
   </StrictMode>,
 );

@@ -14,6 +14,10 @@ O botão **Retomar guia** abre o roteiro na edição da atividade e usa o capít
 
 As gravações locais preservam a data por chave de progresso. Os horários de desbloqueio Steam são lidos por AppID e conta. A migração para o esquema 4 preserva o progresso existente e deixa sem data os registros locais anteriores. Quando faltam datas para desempatar, a lista prioriza guias com capítulo salvo e usa a ordem do catálogo para os demais empates. As cópias de segurança novas guardam as datas locais. Cópias antigas podem ser restauradas com o histórico local sem data.
 
+## Meu perfil
+
+O Perfil usa a mesma leitura de jornadas e mostra cada edição registrada dentro da linha do jogo. A ficha, a edição e o capítulo salvo são destinos oferecidos na própria lista. [Layout e contagem no Perfil](meu-perfil.md)
+
 ## Steam na ficha genérica
 
 A edição declara o AppID e os vínculos entre as conquistas do guia e as chaves oficiais da Steam. **Iniciar platina** cadastra o AppID no leitor local e a jornada volta a ser acompanhada ao reabrir o aplicativo. A leitura usa os arquivos locais do cliente e mantém os desbloqueios confirmados por AppID e conta. Edições com o mesmo AppID leem os mesmos desbloqueios Steam e calculam o total com a lista de cada edição.
