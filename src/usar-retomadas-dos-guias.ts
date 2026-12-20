@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
 import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
-import { ehObjeto, lerCache, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
-import { jogosLocaisReais, resumirProgressoDoGuia, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
+import type { EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
+import { lerEtapasDoCupheadEmCache } from './cuphead-online';
+import { conquistasDaMeta, jogosLocaisReais, resumirProgressoDoGuia, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
-import { lerFichaOficial, type EdicaoDaFicha } from './formato-do-guia-oficial';
+import { lerFichaOficial, type EdicaoDaFicha, type PlataformaDaFicha } from './formato-do-guia-oficial';
 import { arteDoCuphead, capaDoCuphead, guiaPublicadoDoCuphead, guiasDoCuphead, idDaPlatinaDoCuphead,
   idsDeProgressoDoCuphead, idSteamDoCuphead, plataformaDoCupheadSalva } from './guia-do-cuphead';
 import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, guiasDoSilentHill, idDaPlatinaDoSilentHill,
@@ -11,33 +12,43 @@ import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, guiasDoS
 import { conquistaDaPlatina, guiasDoWitcher, identificadoresDoProgressoDoGuia, lerEscolhaDoGuia } from './guia-do-witcher';
 import { guiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
-import type { Guia, Pacote } from './pacotes';
+import type { Conquista, Guia, Pacote } from './pacotes';
 import { conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial, identificadorDoProgressoDoGuiaOficial,
   idDoGuiaDeAShortHike, lerEdicaoDoGuiaOficial } from './progresso-do-guia-oficial';
+import { lerPublicacaoEmCache } from './publicacao-oficial';
 import { resumirRastreamentoSteam, useEdicoesAtivasDosGuiasIncluidos, useEdicoesAtivasDosGuiasOficiais,
   useLeiturasDoRastreamentoSteam } from './rastreamento-steam';
+import { lerEtapasDoSilentHillEmCache } from './silent-hill-online';
 import { useLeituraDoProgresso } from './usar-progresso-dos-guias';
 import { idDoPilotoSteam } from './vinculos-com-a-steam';
+import { lerEtapasDoWitcherEmCache } from './witcher-online';
 
 type Situacao = ReturnType<typeof resumirProgressoDoGuia>['situacao'];
 type Destino = Extract<DestinoDoJogo, { secao: 'roteiro' }>;
 type JogoDaRetomada = {
   id: string; titulo: string; capa?: string; arte?: string;
-  caminho: (destino: Destino, origem?: OrigemDaFicha) => string;
+  caminho: (destino?: DestinoDoJogo, origem?: OrigemDaFicha) => string;
 };
 export type Retomada = JogoDaRetomada & {
   destino: Destino; etapa?: { titulo: string }; progresso?: ProgressoMedido;
   unidade: 'conquistas' | 'troféus'; atividadeEm: number; situacao: Situacao;
 };
+export type EdicaoNoPerfil = Retomada & {
+  chave: string; plataforma?: PlataformaDaFicha; rotuloDaEdicao?: string;
+  meta?: ProgressoMedido; conclusao?: 'platina' | 'lista-completa' | 'jogo-base';
+  emAndamento: boolean; temAtividade: boolean; progressoManual: boolean;
+};
 type Fonte = JogoDaRetomada & {
   chave: string; edicao?: string; guiaOficial?: string; app?: number; appSteam?: number; steam?: EdicaoDaFicha['steam'];
+  plataforma?: PlataformaDaFicha; rotuloDaEdicao?: string; platina?: string;
   etapas: readonly { identificador: string; titulo: string }[];
-  conquistas: readonly string[]; unidade: Retomada['unidade']; preferida?: boolean;
+  conquistas: readonly Pick<Conquista, 'identificador' | 'dlc'>[];
+  unidade: Retomada['unidade']; preferida?: boolean;
   itens: ReadonlySet<string>;
   guiaLocal?: Guia;
 };
 
-export function jogoDaRetomada(pacote: Pacote): JogoDaRetomada {
+function jogoDaRetomada(pacote: Pacote): JogoDaRetomada {
   const { jogo } = pacote;
   const imagens = pacote === guiaPublicado ? { capa: imagensIncluidasDoWitcher.capa, arte: imagensIncluidasDoWitcher.destaque }
     : pacote === guiaPublicadoDoSilentHill ? { capa: capaDoSilentHill, arte: arteDoSilentHill }
@@ -47,14 +58,19 @@ export function jogoDaRetomada(pacote: Pacote): JogoDaRetomada {
 }
 
 function fontesIncluidas(pacote: Pacote, app: number, guias: Record<string, Guia>, chaves: Record<string, string>,
-  platina: string, preferida: string): Fonte[] {
+  platina: string, preferida: string, etapas: Fonte['etapas']): Fonte[] {
   const jogo = jogoDaRetomada(pacote);
-  return Object.entries(guias).map(([edicao, guia]) => ({
-    ...jogo, chave: chaves[edicao], edicao, app, appSteam: edicao === 'steam' ? app : undefined,
-    etapas: guia.etapas, conquistas: guia.conquistas.filter(({ identificador }) => identificador !== platina).map(({ identificador }) => identificador),
-    itens: new Set(guia.listas.flatMap(({ itens }) => itens.map(({ identificador }) => identificador))),
-    unidade: edicao === 'steam' || edicao === 'xbox' ? 'conquistas' : 'troféus', preferida: edicao === preferida,
-  }));
+  return Object.entries(guias).map(([edicao, guia]) => {
+    const plataforma = edicao === 'steam' || edicao === 'xbox' ? edicao : 'playstation';
+    return {
+      ...jogo, chave: chaves[edicao], edicao, plataforma, app, appSteam: plataforma === 'steam' ? app : undefined,
+      platina: plataforma === 'playstation' ? platina : undefined,
+      rotuloDaEdicao: edicao === 'ps4' || edicao === 'ps5' ? edicao.toUpperCase() : undefined,
+      etapas, conquistas: guia.conquistas,
+      itens: new Set(guia.listas.flatMap(({ itens }) => itens.map(({ identificador }) => identificador))),
+      unidade: plataforma === 'playstation' ? 'troféus' : 'conquistas', preferida: edicao === preferida,
+    };
+  });
 }
 
 function escolhaSalva<Escolha>(ler: (armazenamento: Storage) => Escolha, padrao: Escolha) {
@@ -64,16 +80,17 @@ function escolhaSalva<Escolha>(ler: (armazenamento: Storage) => Escolha, padrao:
 function fontesOficiais(entrada: EntradaDeGuiaOnline): Fonte[] {
   const { id, titulo, ficha } = entrada;
   if (ficha?.formato !== 1) return [];
-  const cache = lerCache(`casa-da-platina:guia-online:${id}:2`);
-  const dados = (ehObjeto(cache) && cache.id === id && cache.versao_esquema === 2 ? lerFichaOficial(cache) : undefined)
-    ?? (id === idDoGuiaDeAShortHike ? lerFichaOficial(shortHikeIncluido) : undefined);
+  const incluida = id === idDoGuiaDeAShortHike ? lerFichaOficial(shortHikeIncluido) : undefined;
+  const dados = lerPublicacaoEmCache({ tipo: 'guia', id, esquema: 2, conteudoIncluido: incluida, ler: lerFichaOficial })?.dados
+    ?? incluida;
   if (!dados) return [];
   const preferida = lerEdicaoDoGuiaOficial(id) ?? dados.edicoes[0].id;
   const etapas = dados.capitulos.map(({ id, titulo }) => ({ identificador: id, titulo }));
-  return dados.edicoes.map(({ id: edicao, plataforma, platina, steam }) => ({
-    id, titulo, capa: ficha.imagem ?? dados.capa, arte: ficha.arte ?? dados.arte, guiaOficial: id, edicao,
+  return dados.edicoes.map(({ id: edicao, plataforma, rotulo, platina, steam }) => ({
+    id, titulo, capa: ficha.imagem ?? dados.capa, arte: ficha.arte ?? dados.arte, guiaOficial: id,
+    edicao, plataforma, rotuloDaEdicao: rotulo, platina,
     chave: identificadorDoProgressoDoGuiaOficial(id, edicao), appSteam: steam?.appId, steam, etapas,
-    conquistas: conquistasDaEdicaoOficial(dados, edicao).filter(({ id }) => id !== platina).map(({ id }) => id),
+    conquistas: conquistasDaEdicaoOficial(dados, edicao).map(({ id, expansao }) => ({ identificador: id, dlc: expansao ?? null })),
     itens: new Set(dados.listas.filter((lista) => !lista.edicoes || lista.edicoes.includes(edicao))
       .flatMap(({ itens }) => itens.map(({ id }) => id))),
     caminho: (destino, origem) => caminhoDaFichaOficial(id, destino, origem), preferida: edicao === preferida,
@@ -84,6 +101,10 @@ function fontesOficiais(entrada: EntradaDeGuiaOnline): Fonte[] {
 const semPacotes: Pacote[] = [];
 const prioridade: Record<Situacao, number> = { 'nao-iniciado': 0, concluido: 1, 'em-andamento': 2 };
 
+function horarioDaAtividade(valor: number | null | undefined) {
+  return valor && valor > 0 && Number.isFinite(new Date(valor).getTime()) ? valor : 0;
+}
+
 export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: readonly EntradaDeGuiaOnline[]) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
   const fontes = useMemo(() => {
@@ -91,11 +112,11 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
     const incluidas = [
       ...fontesIncluidas(guiaPublicado, idDoPilotoSteam, { steam: guiasDoWitcher.steam, xbox: guiasDoWitcher.xbox,
         ps4: guiasDoWitcher.playstation, ps5: guiasDoWitcher.playstation }, identificadoresDoProgressoDoGuia,
-      conquistaDaPlatina, escolha.plataforma === 'playstation' ? escolha.edicao : escolha.plataforma),
+      conquistaDaPlatina, escolha.plataforma === 'playstation' ? escolha.edicao : escolha.plataforma, lerEtapasDoWitcherEmCache()),
       ...fontesIncluidas(guiaPublicadoDoSilentHill, idSteamDoSilentHill, guiasDoSilentHill, idsDeProgressoDoSilentHill,
-        idDaPlatinaDoSilentHill, escolhaSalva(plataformaDoSilentHillSalva, 'steam')),
+        idDaPlatinaDoSilentHill, escolhaSalva(plataformaDoSilentHillSalva, 'steam'), lerEtapasDoSilentHillEmCache()),
       ...fontesIncluidas(guiaPublicadoDoCuphead, idSteamDoCuphead, guiasDoCuphead, idsDeProgressoDoCuphead,
-        idDaPlatinaDoCuphead, escolhaSalva(plataformaDoCupheadSalva, 'steam')),
+        idDaPlatinaDoCuphead, escolhaSalva(plataformaDoCupheadSalva, 'steam'), lerEtapasDoCupheadEmCache()),
     ];
     const oficiais = catalogoOficial.flatMap(fontesOficiais);
     const apps = new Set([...incluidas, ...oficiais].flatMap(({ appSteam }) => appSteam ? [appSteam] : []));
@@ -104,7 +125,7 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
       if (!guia || (jogo.id_aplicativo_steam && apps.has(jogo.id_aplicativo_steam))) return [];
       return [{ ...jogoDaRetomada(pacote), chave: jogo.identificador, etapas: guia.etapas,
         itens: new Set(guia.listas.flatMap(({ itens }) => itens.map(({ identificador }) => identificador))),
-        conquistas: guia.conquistas.map(({ identificador }) => identificador), unidade: 'conquistas', guiaLocal: guia }];
+        conquistas: guia.conquistas, unidade: 'conquistas', guiaLocal: guia }];
     });
     return [...incluidas, ...oficiais, ...locais];
   }, [catalogoOficial, pacotes]);
@@ -116,6 +137,7 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
 
   const porJogo = new Map<string, Retomada>();
   const retomadaPorJogo = new Map<string, Retomada>();
+  const edicoes: EdicaoNoPerfil[] = [];
   if (estado?.tipo === 'pronto') for (const [indice, fonte] of fontes.entries()) {
     const salvo = estado.progressos[indice];
     const { app, appSteam, edicao, guiaOficial, guiaLocal } = fonte;
@@ -124,14 +146,18 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
     const ativa = rastreamento.ativo || (app && edicao && edicoesIncluidas?.[app]?.includes(edicao))
       || (!appSteam && guiaOficial && edicao && edicoesOficiais.get(guiaOficial)?.includes(edicao));
     const marcadas = appSteam ? conquistasSteamDaFichaOficial(fonte.steam, estadoSteam) : new Set(salvo.conquistas_concluidas);
-    const progresso = marcadas ? {
-      marcados: fonte.conquistas.filter((id) => marcadas.has(id)).length, total: fonte.conquistas.length,
-    } : appSteam && !fonte.steam ? rastreamento.progresso : undefined;
+    const conquistas = fonte.conquistas.filter(({ identificador }) => identificador !== fonte.platina);
+    function contar(objetivos: Fonte['conquistas']) {
+      return marcadas ? {
+        marcados: objetivos.filter(({ identificador }) => marcadas.has(identificador)).length, total: objetivos.length,
+      } : appSteam && !fonte.steam ? rastreamento.progresso : undefined;
+    }
+    const progresso = contar(conquistas);
     const concluiu = Boolean(progresso?.total && progresso.marcados === progresso.total);
     const situacao = guiaLocal ? resumirProgressoDoGuia(guiaLocal, salvo).situacao
       : ativa ? concluiu ? 'concluido' : 'em-andamento' : 'nao-iniciado';
     const etapa = fonte.etapas.find(({ identificador }) => identificador === salvo.etapa_atual);
-    const atividadeEm = Math.max(salvo.atividade_em ?? 0, rastreamento.atividadeEm);
+    const atividadeEm = Math.max(horarioDaAtividade(salvo.atividade_em), horarioDaAtividade(rastreamento.atividadeEm));
     const resumo = { ...fonte, situacao, atividadeEm, etapa, progresso,
       destino: { secao: 'roteiro', edicao, etapa: etapa?.identificador } } satisfies Retomada;
     const anterior = porJogo.get(fonte.id);
@@ -141,16 +167,26 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
       porJogo.set(fonte.id, resumo);
     }
     const temAvancoLocal = etapa || salvo.itens_concluidos.some((id) => fonte.itens.has(id));
+    const meta = fonte.plataforma === 'playstation'
+      ? contar(conquistasDaMeta(fonte.conquistas, fonte.plataforma, fonte.platina))
+      : progresso;
+    const concluiuMeta = Boolean(meta?.total && meta.marcados === meta.total);
+    const temPlatina = fonte.platina && marcadas?.has(fonte.platina);
+    edicoes.push({
+      ...resumo, meta,
+      conclusao: fonte.plataforma === 'playstation' ? temPlatina ? 'platina' : concluiuMeta ? 'jogo-base' : undefined
+        : fonte.plataforma && concluiuMeta ? 'lista-completa' : undefined,
+      emAndamento: Boolean(ativa || (guiaLocal && situacao === 'em-andamento')),
+      temAtividade: Boolean(ativa || salvo.etapa_atual || temAvancoLocal || progresso?.marcados || temPlatina),
+      progressoManual: !appSteam,
+    });
     const retomada = retomadaPorJogo.get(fonte.id);
     if (!concluiu && (situacao === 'em-andamento' || temAvancoLocal) && (!retomada || atividadeEm > retomada.atividadeEm
       || (atividadeEm === retomada.atividadeEm && fonte.preferida))) {
       retomadaPorJogo.set(fonte.id, resumo);
     }
   }
-  const resumos = [...porJogo.values()];
   const retomadas = [...retomadaPorJogo.values()].filter(({ id }) => porJogo.get(id)?.situacao !== 'concluido')
     .sort((a, b) => b.atividadeEm - a.atividadeEm || Number(Boolean(b.etapa)) - Number(Boolean(a.etapa)));
-  const emAndamento = resumos.filter(({ situacao }) => situacao === 'em-andamento').length;
-  const concluidas = resumos.filter(({ situacao }) => situacao === 'concluido').length;
-  return { estado, recarregar, porJogo, retomadas, emAndamento, concluidas };
+  return { estado, recarregar, porJogo, retomadas, edicoes };
 }

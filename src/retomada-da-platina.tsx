@@ -1,12 +1,12 @@
 import { useId, useState } from 'react';
 import { LinkDeRetomada } from './botao-de-retomada';
-import { caminhoDosGuias, type OrigemDaFicha } from './destinos-do-inicio';
+import { caminhoDosGuias } from './destinos-do-inicio';
 import { BarraDoInicio, classeDaCapa, Icone } from './inicio';
 import { useImagemDoJogo } from './jogos-do-catalogo';
 import type { Retomada } from './usar-retomadas-dos-guias';
 import './retomada-da-platina.css';
 
-function ConteudoDaRetomada({ jornada, origem }: { jornada: Retomada; origem?: OrigemDaFicha }) {
+function ConteudoDaRetomada({ jornada }: { jornada: Retomada }) {
   const { id, titulo, etapa, progresso, unidade, caminho, destino } = jornada;
   const { url, indicarFalha } = useImagemDoJogo(jornada.capa);
   const local = classeDaCapa(id);
@@ -27,26 +27,22 @@ function ConteudoDaRetomada({ jornada, origem }: { jornada: Retomada; origem?: O
           <BarraDoInicio progresso={progresso} rotulo={`${rotulo} de ${titulo}`} />
         </div>}
       </div>
-      <LinkDeRetomada href={caminho(destino, origem)} />
+      <LinkDeRetomada href={caminho(destino)} />
     </div>
   );
 }
 
-export function PainelDeRetomada({ jornadas, selecionada, aoSelecionar, origem }: {
-  jornadas: readonly Retomada[]; selecionada?: string;
-  aoSelecionar?: (identificador: string) => void; origem?: OrigemDaFicha;
-}) {
+export function PainelDeRetomada({ jornadas }: { jornadas: readonly Retomada[] }) {
   const id = useId();
   const [escolha, definirEscolha] = useState<{ id: string; principal: Retomada }>();
   const manual = escolha?.principal.id === jornadas[0]?.id && escolha?.principal.atividadeEm === jornadas[0]?.atividadeEm
     ? escolha?.id : undefined;
-  const indice = Math.max(0, jornadas.findIndex(({ id }) => id === (selecionada ?? manual)));
+  const indice = Math.max(0, jornadas.findIndex(({ id }) => id === manual));
   const jornada = jornadas[indice];
 
   function alternar(passo: number) {
     const proxima = jornadas[(indice + passo + jornadas.length) % jornadas.length].id;
-    if (aoSelecionar) aoSelecionar(proxima);
-    else definirEscolha({ id: proxima, principal: jornadas[0] });
+    definirEscolha({ id: proxima, principal: jornadas[0] });
   }
 
   return (
@@ -58,7 +54,7 @@ export function PainelDeRetomada({ jornadas, selecionada, aoSelecionar, origem }
           <button type="button" aria-label="Próxima platina" onClick={() => alternar(1)}><Icone nome="chevron" /></button>
         </div>}
       </header>
-      {jornada ? <ConteudoDaRetomada jornada={jornada} origem={origem} /> : (
+      {jornada ? <ConteudoDaRetomada jornada={jornada} /> : (
         <div className="retomada-sem-jogo">
           <p>Inicie uma platina ou salve seu avanço em um guia para retomá-lo aqui.</p>
           <a className="ligacao-inicio" href={caminhoDosGuias}>Explorar guias <Icone nome="avancar" /></a>

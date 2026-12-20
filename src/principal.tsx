@@ -12,7 +12,7 @@ import { ProvedorDoRastreamentoSteam } from './rastreamento-steam';
 import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoFiltrado,
-  caminhoDoInicio, caminhoDoMeuProgresso, caminhoDoProgressoInicial, caminhoDosGuias, caminhoDosMapas, caminhoDosPacotesLocais, caminhoDoSobreMais,
+  caminhoDoInicio, caminhoDoMeuPerfil, caminhoDosGuias, caminhoDosMapas, caminhoDosPacotesLocais, caminhoDoSobreMais,
   colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, idDaFichaOficial, linkDeVoltaDoJogo, origemDaFicha, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
@@ -24,10 +24,10 @@ import { caminhoDoPiloto } from './guia-publicado';
 import { caminhoDoSilentHill } from './guia-do-silent-hill';
 import { BarraDeNavegacao, Icone, Inicio, NavegacaoDoInicio } from './inicio';
 import { GuiasDePlatina } from './guias';
-import { caminhoDaSteam, IntegracaoSteam } from './integracao-steam';
 import { dadosDoPiloto, pacoteDaEdicao } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
-import { MeuProgresso } from './meu-progresso';
+import { PaginaDoPerfil } from './pagina-do-perfil';
+import { ProvedorDoPerfil } from './perfil-do-jogador';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
 import { lerMinimizarAoFechar, lerPaginaDeAbertura, lerPreferenciaDoTamanho, salvarMinimizarAoFechar,
   salvarPreferenciaDoTamanho } from './preferencias-gerais';
@@ -55,9 +55,9 @@ function Aplicativo() {
   const [filtrosLembrados, definirFiltrosLembrados] = useState(lerFiltrosLembrados);
   const [erroAoLembrarFiltros, definirErroAoLembrarFiltros] = useState(false);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
-  const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
+  const paginaInicio = caminho === '' || caminho === caminhoDoInicio;
   const paginaGuias = caminho === caminhoDosGuias;
-  const paginaProgresso = caminho === caminhoDoMeuProgresso;
+  const paginaPerfil = caminho === caminhoDoMeuPerfil;
   const paginaMapas = caminho === caminhoDosMapas;
   useEffect(() => {
     // Links antigos continuam chegando ao mapa, agora dentro da ficha do jogo.
@@ -72,6 +72,8 @@ function Aplicativo() {
   const paginaCuphead = pagina === caminhoDoCuphead;
   const guiaOficial = idDaFichaOficial(pagina);
   const parametrosDoJogo = new URLSearchParams(parametros);
+  const paginaAntigaDeProgresso = pagina === '#/progresso'
+    || (pagina === caminhoDoInicio && parametrosDoJogo.get('secao') === 'progresso');
   const paginaDoCatalogo = paginaPiloto || paginaSilentHill || paginaCuphead || guiaOficial !== undefined;
   const termoDoCaminho = buscaDoCatalogoNoCaminho(caminho);
   const colecao = pagina === caminhoDoCatalogo ? colecaoDoCatalogoNosParametros(parametros) : undefined;
@@ -82,12 +84,11 @@ function Aplicativo() {
   const paginaConfiguracoes = categoriaDasConfiguracoes !== undefined;
   const paginaSaibaMais = pagina === caminhoDoSobreMais;
   const tituloEmManutencao = titulosEmManutencao.get(caminho);
-  const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso
+  const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaPerfil
     || paginaConfiguracoes || paginaSaibaMais || paginaMapas || tituloEmManutencao !== undefined;
   const caminhoAtivoNaLateral = paginaInicio ? caminhoDoInicio
     : guiaOficial ? caminhoDosGuias : paginaCatalogoOnline ? caminhoDoCatalogo : paginaConfiguracoes ? caminhoDasConfiguracoes : paginaSaibaMais ? pagina : caminho;
   const identificadorJogo = jogoDaPagina(caminho);
-  const paginaSteam = caminho === caminhoDaSteam;
   const [geracaoDoProgresso, definirGeracaoDoProgresso] = useState(0);
   const definicoesSteam = useDefinicoesSteam();
   const [filtros, definirFiltros] = useState(() => paginaGuias || tituloEmManutencao
@@ -164,28 +165,29 @@ function Aplicativo() {
   const abrirPacoteNaPaginaCanonica = Boolean(pacoteDaPagina && pacoteDaPagina === pacoteDoPiloto);
   const destinoCanonico = abrirPacoteNaPaginaCanonica ? caminhoDoPiloto
     : caminho === '#/backup' ? caminhoDaCategoria('backup')
-      : paginaAntigaDeArmazenamento ? caminhoDosPacotesLocais : undefined;
+      : paginaAntigaDeArmazenamento ? caminhoDosPacotesLocais
+        : paginaAntigaDeProgresso ? caminhoDoMeuPerfil
+          : pagina === '#/steam' ? caminhoDoInicio : undefined;
   useEffect(() => {
     if (!destinoCanonico || window.location.hash !== caminho) return;
-    const consulta = new URLSearchParams(paginaAntigaDeArmazenamento ? undefined : parametros);
+    const retirarParametros = paginaAntigaDeArmazenamento || paginaAntigaDeProgresso || pagina === '#/steam';
+    const consulta = new URLSearchParams(retirarParametros ? undefined : parametros);
     if (abrirPacoteNaPaginaCanonica) consulta.set('conteudo', 'instalado');
     window.location.replace(destinoCanonico + (consulta.size ? '?' + consulta : ''));
-  }, [abrirPacoteNaPaginaCanonica, caminho, destinoCanonico, paginaAntigaDeArmazenamento, parametros]);
+  }, [abrirPacoteNaPaginaCanonica, caminho, destinoCanonico, pagina, paginaAntigaDeArmazenamento, paginaAntigaDeProgresso, parametros]);
 
   useEffect(() => {
     if (abriuSecao || paginaConfiguracoes || paginaSaibaMais) return;
-    if (caminho === caminhoDoProgressoInicial) {
-      document.getElementById('meu-progresso')?.focus();
-    } else if (paginaCatalogo && voltarParaBusca.current && !colecaoAberta) {
+    if (paginaCatalogo && voltarParaBusca.current && !colecaoAberta) {
       campoBuscaCatalogo.current?.focus();
     } else if (paginaInicio) {
       if (caminho) tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
-    } else if (comNavegacaoLateral || paginaSteam || catalogo.estado !== 'carregando') {
+    } else if (comNavegacaoLateral || catalogo.estado !== 'carregando') {
       tituloPagina.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [abriuSecao, catalogo.estado, caminho, colecaoAberta, comNavegacaoLateral, paginaCatalogo, paginaConfiguracoes, paginaInicio, paginaSaibaMais, paginaSteam]);
+  }, [abriuSecao, catalogo.estado, caminho, colecaoAberta, comNavegacaoLateral, paginaCatalogo, paginaConfiguracoes, paginaInicio, paginaSaibaMais]);
 
   function recarregarCatalogo() {
     tituloPagina.current?.focus({ preventScroll: true });
@@ -339,12 +341,9 @@ function Aplicativo() {
   } else if (paginaMapas) {
     titulo = 'Mapa interativo';
     conteudoPrincipal = <p role="status">Abrindo o mapa na página do jogo…</p>;
-  } else if (paginaProgresso) {
-    conteudoPrincipal = <MeuProgresso key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
+  } else if (paginaPerfil) {
+    conteudoPrincipal = <PaginaDoPerfil key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
       aoRecarregarCatalogo={recarregarCatalogo} />;
-  } else if (paginaSteam) {
-    titulo = 'Integração Steam';
-    conteudoPrincipal = <IntegracaoSteam />;
   } else if (categoriaDasConfiguracoes) {
     conteudoPrincipal = (
       <Configuracoes categoria={categoriaDasConfiguracoes} titulo={tituloPagina}
@@ -444,9 +443,8 @@ function Aplicativo() {
                 Casa da Platina
               </a>
               <div className="cabecalho-acoes">
-                <a className="botao botao-secundario" aria-current={paginaSteam ? 'page' : undefined} href={caminhoDaSteam}>Steam</a>
                 <a className="botao botao-secundario" href={caminhoDasConfiguracoes}>Configurações</a>
-                {!paginaSteam && catalogo.estado === 'pronto' && catalogo.pacotes.length > 0 && (
+                {catalogo.estado === 'pronto' && catalogo.pacotes.length > 0 && (
                   <button className="botao botao-principal" type="button" onClick={selecionarArquivo} disabled={ocupacao !== null}>
                     {ocupacao === 'instalando' ? 'Instalando pacote…' : 'Instalar pacote'}
                   </button>
@@ -459,17 +457,17 @@ function Aplicativo() {
         <main ref={areaPrincipal} tabIndex={-1}
           className={paginaCatalogo ? 'pagina-inicio pagina-descoberta' : paginaPiloto || paginaSilentHill || paginaCuphead || guiaOficial ? 'pagina-inicio pagina-ficha'
           : paginaGuias ? 'pagina-inicio pagina-guias' : comNavegacaoLateral ? 'pagina-inicio' : 'largura pagina'}>
-          {(paginaDeJogo || paginaSteam || paginaPacotesLocais) && (
+          {(paginaDeJogo || paginaPacotesLocais) && (
             <a className="voltar-catalogo" href={caminhoDeVolta}>
               <span aria-hidden="true">← </span>{textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
           )}
-          {!paginaGuias && !paginaDoCatalogo && !fichaDePacoteLocal && !paginaProgresso && !paginaConfiguracoes && !paginaSaibaMais && !paginaMapas && (
+          {!paginaGuias && !paginaDoCatalogo && !fichaDePacoteLocal && !paginaPerfil && !paginaConfiguracoes && !paginaSaibaMais && !paginaMapas && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
               {paginaCatalogo && <Icone nome="catalogo" />}{titulo}
             </h1>
           )}
-          {!paginaSteam && !tituloEmManutencao && aviso?.identificadorJogo === identificadorJogo && (
+          {!tituloEmManutencao && aviso?.identificadorJogo === identificadorJogo && (
             <p className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.mensagem}</p>
           )}
           {erroAoLembrarFiltros && (paginaCatalogo || paginaGuias) && (
@@ -505,6 +503,8 @@ if (!window.location.hash) {
 
 createRoot(elementoAplicativo).render(
   <StrictMode>
-    <ProvedorDoRastreamentoSteam><Aplicativo /></ProvedorDoRastreamentoSteam>
+    <ProvedorDoRastreamentoSteam>
+      <ProvedorDoPerfil><Aplicativo /></ProvedorDoPerfil>
+    </ProvedorDoRastreamentoSteam>
   </StrictMode>,
 );

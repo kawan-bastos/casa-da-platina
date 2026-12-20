@@ -155,11 +155,12 @@ export function GuiaDoPiloto({ destino, origem, progresso, plataforma, edicao, a
   const alvoDoDestino = destino?.secao === 'guia' ? destino.alvo : undefined;
   const secaoDoDestino = destino?.secao;
   const carregandoRetomada = secaoDoDestino === 'roteiro' && estado.estado === 'carregando';
-  const parteExibida = secaoDoDestino === 'roteiro' && etapaSalva === etapaDaCartaDeZoltan.identificador
+  const etapaDaRetomada = destino?.secao === 'roteiro' ? destino.etapa ?? etapaSalva : etapaSalva;
+  const parteExibida = secaoDoDestino === 'roteiro' && etapaDaRetomada === etapaDaCartaDeZoltan.identificador
     ? 'checklist' : parteDoGuiaPublicada(destino);
   const etapaSolicitada = alvoDoDestino?.startsWith('guia-etapa-')
     ? alvoDoDestino.slice('guia-etapa-'.length).replace(/-passo-\d+$/, '') : undefined;
-  const etapaAberta = etapasDoRoteiro.find(({ identificador }) => identificador === (etapaSolicitada ?? etapaSalva))
+  const etapaAberta = etapasDoRoteiro.find(({ identificador }) => identificador === (etapaSolicitada ?? etapaDaRetomada))
     ?? etapasDoRoteiro[0];
   const indiceDoCapitulo = etapasDoRoteiro.indexOf(etapaAberta);
   const capitulo = capitulos[etapaAberta.identificador];

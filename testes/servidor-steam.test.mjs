@@ -31,12 +31,13 @@ function respostaSteam(endereco) {
   }
 }
 
-async function abrirProxy(contexto, { limites, enderecoProxyConfiavel, responder = respostaSteam } = {}) {
+async function abrirProxy(contexto, { limites, enderecoProxyConfiavel, responder = respostaSteam, exporPerfilLegado = true } = {}) {
   const chamadas = [];
   const servidor = criarServidorSteam({
     chave: CHAVE_SIMULADA,
     limites,
     enderecoProxyConfiavel,
+    exporPerfilLegado,
     async requisitar(endereco, opcoes) {
       chamadas.push({ endereco, opcoes });
       return responder(endereco);
@@ -73,7 +74,16 @@ async function verificarErro(resposta, estado, codigo) {
   assert.ok(!corpo.erro.mensagem.includes(CHAVE_SIMULADA));
 }
 
-testar('expõe as operações previstas e consulta definições sem dados do perfil', async (contexto) => {
+testar('mantém as rotas de perfil desativadas por padrão', async (contexto) => {
+  const { enviar, chamadas } = await abrirProxy(contexto, { exporPerfilLegado: false });
+  for (const rota of ['/v1/perfil', '/v1/biblioteca', '/v1/conquistas']) {
+    await verificarErro(await enviar(rota, {}), 404, 'rota_invalida');
+  }
+  assert.equal(chamadas.length, 0);
+  assert.equal((await enviar('/v1/definicoes-conquistas', { idAplicativo: 292030 })).status, 200);
+});
+
+testar('preserva o contrato legado e consulta definições sem dados do perfil quando habilitado em teste', async (contexto) => {
   const { enviar, chamadas } = await abrirProxy(contexto);
   const operacoes = [
     ['/v1/perfil', { perfil: 'https://steamcommunity.com/id/perfil-de-teste' }, { idSteam64: ID_STEAM64 }],

@@ -1,5 +1,6 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { useEffect, useState } from 'react';
+import catalogoIncluido from '../conteudo/catalogo-dos-guias.json' with { type: 'json' };
 import type { Estimativa } from './comparacoes-de-platina';
 import { ehMidiaDeGuiaOficial } from './midias-dos-guias-oficiais';
 
@@ -85,6 +86,8 @@ function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {
   return [...entradas.values()];
 }
 
+const fichasIncluidas = lerCatalogo(catalogoIncluido).filter(({ ficha }) => ficha);
+
 export function consultarCatalogo() {
   consulta ??= invoke<unknown>('baixar_catalogo_dos_guias')
     .then((valor) => {
@@ -100,7 +103,10 @@ export function consultarCatalogo() {
 }
 
 export function usarEstadoDoCatalogoDeGuias() {
-  const [catalogo, definirCatalogo] = useState(() => lerCatalogo(lerCache(chaveDoCatalogo)));
+  const [catalogo, definirCatalogo] = useState(() => {
+    const guardado = lerCache(chaveDoCatalogo);
+    return guardado ? lerCatalogo(guardado) : fichasIncluidas;
+  });
   const [estado, definirEstado] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
   const [tentativa, definirTentativa] = useState(0);
   useEffect(() => {

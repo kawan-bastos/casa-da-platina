@@ -139,13 +139,15 @@ Configure a origem pública HTTPS do proxy Steam no processo de compilação. Us
 | --- | --- | --- |
 | Steam Web API | `CASA_DA_PLATINA_STEAM_URL_PROXY` | Execute `node .\proxy-steam\iniciar.mjs` com `CASA_DA_PLATINA_STEAM_CHAVE` no servidor. O proxy reverso encaminha as rotas `/v1/` do serviço Steam para a porta local 8787. |
 
-**Iniciar platina** usa o esquema e os desbloqueios que o cliente Steam gravou no computador para o AppID 292030. A tela de **Integração Steam** usa o serviço online para vincular um perfil, importar a biblioteca e sincronizar conquistas do perfil. As definições da aba **Conquistas** tentam primeiro o esquema local, depois o serviço online e por fim a lista incluída para The Witcher 3. O histórico de versões consulta pelo serviço o feed público da Steam e tem notas incluídas para quando ele estiver indisponível. [Rotas do proxy Steam](../proxy-steam/README.md#contrato-http)
+**Iniciar platina** lê o esquema e os desbloqueios que o cliente Steam gravou no computador nos jogos compatíveis. As definições da aba **Conquistas** de The Witcher 3 tentam primeiro o esquema local, depois o serviço online e por fim a lista incluída. O histórico de versões consulta o feed público da Steam e tem notas incluídas para quando ele estiver indisponível. [Rastreamento e retomada](progresso-da-platina-e-retomada.md) · [Rotas do proxy Steam](../proxy-steam/README.md#contrato-http)
 
 Para gerar o instalador NSIS assinado e o `latest.json` no Windows, execute `.\scripts\compilar-release.ps1` no PowerShell 7. O workflow manual **Preparar release Windows** oferece o empacotamento pelo GitHub Actions. [Configuração, empacotamento e publicação](atualizacoes-do-aplicativo.md#preparar-os-arquivos-da-release)
 
 Antes de distribuir a versão, confira os recursos Steam online com um perfil autorizado se o proxy estiver configurado. Confira também o rastreamento com um cache Steam real. [Resultados da beta](verificacoes-de-versao.md#beta-oficial-para-windows)
 
 ## Progresso e recuperação
+
+**Configurações → Sincronização** está em manutenção. A aba exibe o aviso de disponibilidade no mesmo layout de **Aparência**.
 
 O progresso é salvo no computador. Você pode marcar conquistas e itens de checklist, salvar a etapa atual, fechar o aplicativo e retomar de onde parou. Se a conexão cair, o app mantém as marcações e os conteúdos já gravados no dispositivo. A conexão é necessária para baixar guias publicados e consultar dados atualizados da Steam. [Testar mapas e progresso](#testar-um-mapa-na-janela-do-windows)
 
@@ -176,7 +178,7 @@ A v0.6.0 abre os bancos da v0.5.0 no mesmo perfil. Ao abrir o progresso, o aplic
 
 O backup é um arquivo JSON local de até 64 MiB. A versão `1` tem o identificador de formato `casa-da-platina-backup` e uma soma SHA-256 dos dados. O arquivo contém apenas as marcações manuais, as etapas atuais, os modos de spoilers, a preferência de atualização automática da Steam e a lista dos pacotes instalados no momento da exportação. Cada referência inclui o identificador do pacote, o identificador do jogo, o título e a versão. Marcações de jogos que já tiveram o pacote removido ficam associadas ao identificador do jogo.
 
-Se você instalou pacotes complementares ou de teste, guarde os arquivos separadamente para recuperar o conteúdo. A biblioteca e as conquistas importadas podem ser consultadas novamente após vincular um perfil Steam. O backup exclui o SteamID, o cache da integração, as credenciais e as configurações do proxy.
+Se você instalou pacotes complementares ou de teste, guarde os arquivos separadamente para recuperar o conteúdo. O backup exclui os dados de conta e os caches da Steam, as credenciais e as configurações do proxy.
 
 1. Em **Configurações → Backup e recuperação**, clique em **Exportar backup**. Escolha uma pasta e um nome novo para o arquivo. O aplicativo mostra o caminho quando termina de salvar.
 2. No mesmo painel, clique em **Abrir backup** e selecione o arquivo. O aplicativo confere o formato, a versão, a integridade e os dados. A prévia mostra os totais do progresso, a preferência da Steam, os pacotes ausentes e os que estão instalados em outra versão.
@@ -213,7 +215,7 @@ pnpm.cmd tauri build --debug --no-bundle --config $configuracaoDeTeste -- --lock
 
 ## Rastreamento local da Steam
 
-A v0.8.0 acompanha as conquistas de **The Witcher 3** após **Iniciar platina**. A tela **Steam** mostra a situação da leitura local. A integração experimental de biblioteca da v0.4.0 fica registrada no histórico técnico. [Como testar o rastreamento no Windows](verificacoes-de-versao.md#testar-com-uma-sessão-steam) · [Verificação da integração experimental](verificacoes-de-versao.md#verificação-da-v040)
+A v0.8.0 introduziu o acompanhamento de conquistas de **The Witcher 3** após **Iniciar platina**. A situação da leitura local aparece na ficha de cada jogo compatível. [Como testar o rastreamento no Windows](verificacoes-de-versao.md#testar-com-uma-sessão-steam)
 
 ## Pacotes de conteúdo para contribuições e testes
 

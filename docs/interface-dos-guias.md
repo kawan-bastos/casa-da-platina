@@ -69,7 +69,7 @@ Quando houver detalhes, o resumo começa recolhido e abre por clique ou teclado.
 
 The Witcher 3, Cuphead, Silent Hill 2 Remake e a ficha genérica usam o mesmo painel. Se a barra principal já representa a lista completa e a edição tem apenas um grupo de conquistas, mostre apenas o resumo.
 
-`EstruturaDoGuia` recebe os dados de progresso uma vez e monta tanto o painel superior quanto o rodapé **Meu progresso**. O rodapé mostra a plataforma selecionada e a contagem da lista completa. Quando a contagem está indisponível, mostre um travessão no lugar do número de desbloqueios. As instruções de configuração e leitura Steam ficam na ficha e na Integração Steam. [Estrutura compartilhada](../src/estrutura-do-guia.tsx)
+`EstruturaDoGuia` recebe os dados de progresso uma vez e monta tanto o painel superior quanto o rodapé **Meu progresso**. O rodapé mostra a plataforma selecionada e a contagem da lista completa. Quando a contagem está indisponível, mostre um travessão no lugar do número de desbloqueios. As instruções da leitura local da Steam ficam na ficha do jogo. [Estrutura compartilhada](../src/estrutura-do-guia.tsx)
 
 ### Antes de começar
 
@@ -90,7 +90,6 @@ Em **Fontes consultadas**, deixe os grupos recolhidos. Use **Conquistas e trofé
 - Use como referência o [segundo print do painel](https://chatgpt.com/library?file_id=libfile_8ceacb999ee88191a709bc41788820f0&account_id=personal). O destaque mostra um jogo por vez, com setas circulares no canto superior direito e alternância automática quando os efeitos estão habilitados. As setas continuam disponíveis com movimento reduzido.
 - Exiba as plataformas cobertas pelo guia no painel e em **Guias em destaque**. Para The Witcher 3 e Silent Hill 2, use **Steam · Xbox · PlayStation**. A ficha do catálogo pode ter nomes de plataformas mais detalhados.
 - Mantenha o destaque com a arte, a descrição e a ação **Ver jogo**, inclusive quando os dados vierem do conteúdo incluído. A origem dos dados dispensa um aviso no painel.
-- **Meu progresso** mostra platinas concluídas e em andamento. Nos guias publicados, o estado em andamento começa com **Iniciar platina** em qualquer plataforma. Cada jogo conta uma vez, mesmo com mais de uma plataforma ativa. Desistir em uma plataforma preserva as demais jornadas. A conclusão automática usa os desbloqueios da plataforma correspondente.
 - **Continue de onde parou** no Início e em Guias de Platina prioriza a última atividade registrada. O atalho abre o roteiro na edição daquela atividade e no capítulo salvo. A barra da retomada e os cards em **Guias em destaque** medem os desbloqueios da edição. [Progresso e retomada](progresso-da-platina-e-retomada.md)
 
 Em 6 de dezembro de 2026, o ensaio Windows confirmou as duas setas, a rotação automática e a transição de 0 para 1 ao iniciar e de 1 para 0 ao desistir. A etapa salva continuou disponível. O painel e os cartões exibiram as três plataformas em janela de 431 px.

@@ -34,8 +34,13 @@ export function FichaDoGuiaOficial(propriedades: PropriedadesDaFicha) {
   </section>;
 }
 
+const fichaIncluidaDeAShortHike = lerFichaOficial(shortHikeIncluido);
+
 function FichaComPacote({ entrada, ...propriedades }: PropriedadesDaFicha & { entrada: EntradaDeGuiaOnline }) {
-  const { dados, erro, recarregar } = usarPublicacaoDoGuia(entrada.id, 2, entrada, lerFichaOficial);
+  const incluida = entrada.id === idDoGuiaDeAShortHike ? fichaIncluidaDeAShortHike : undefined;
+  const publicacao = usarPublicacaoDoGuia(entrada.id, 2, entrada, lerFichaOficial, undefined, incluida);
+  const { erro, recarregar } = publicacao;
+  const dados = publicacao.dados ?? incluida;
   if (dados) return <FichaComEdicao {...propriedades} entrada={entrada} dados={dados} />;
   return <section className="estado-vazio">
     <h1 ref={propriedades.titulo} tabIndex={-1}>{entrada.titulo}</h1>

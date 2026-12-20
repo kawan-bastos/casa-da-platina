@@ -10,6 +10,7 @@ const categorias = [
   { identificador: 'aparencia', titulo: 'Aparência', icone: 'aparencia' },
   { identificador: 'acessibilidade', titulo: 'Acessibilidade', icone: 'acessibilidade' },
   { identificador: 'atualizacoes', titulo: 'Atualizações', icone: 'atualizacoes' },
+  { identificador: 'sincronizacao', titulo: 'Sincronização', icone: 'sincronizacao' },
   { identificador: 'backup', titulo: 'Backup e recuperação', icone: 'recuperacao' },
 ] as const;
 
@@ -30,6 +31,7 @@ export function categoriaNoCaminho(caminho: string): Categoria | undefined {
 const descricoesEmPreparacao = {
   aparencia: 'O tema escuro e o espaçamento padrão estão em uso. As opções de aparência estão em preparação.',
   acessibilidade: 'As opções de tamanho do texto e movimento da interface estão em preparação.',
+  sincronizacao: 'A sincronização está em manutenção.',
 };
 
 export function Configuracoes({ categoria, titulo, geral, aoRestaurar }: {

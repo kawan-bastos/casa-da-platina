@@ -1,5 +1,5 @@
 import { ehIdentificador, ehObjeto } from './catalogo-dos-guias-online';
-import { usarGuiaOnline } from './guia-online';
+import { lerGuiaIncluidoEmCache, usarGuiaOnline } from './guia-online';
 import {
   dadosIncluidosDoSilentHill, resumoDoSilentHill, tipoDeListaDoSilentHill, type DadosDoSilentHill,
 } from './guia-do-silent-hill';
@@ -48,6 +48,11 @@ function lerDadosDoSilentHill(valor: Record<string, unknown>, anterior = dadosIn
   const itensPorLista = new Map(listasValidadas.map((lista) => [chaveDaLista(lista), lista.itens]));
   if (!anterior.roteiro.listas.every((lista) => preservaIds(itensPorLista.get(chaveDaLista(lista)) ?? [], lista.itens, ({ id }) => id))) return;
   return valor as DadosDoSilentHill;
+}
+
+export function lerEtapasDoSilentHillEmCache() {
+  return lerGuiaIncluidoEmCache(resumoDoSilentHill, dadosIncluidosDoSilentHill, lerDadosDoSilentHill).roteiro.etapas
+    .map(({ id, titulo }) => ({ identificador: id, titulo }));
 }
 
 export function usarDadosDoSilentHill(): DadosDoSilentHill {

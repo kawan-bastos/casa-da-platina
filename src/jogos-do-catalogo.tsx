@@ -53,7 +53,7 @@ export function useImagemDoJogo(incluida?: string) {
   };
 }
 
-export function CapaDoJogo({ classe, incluida }: { classe: string; incluida?: string }) {
+export function CapaDoJogo({ classe, incluida }: { classe?: string; incluida?: string }) {
   const { url, indicarFalha } = useImagemDoJogo(incluida);
   return url ? <img className={classe} src={url} alt="" decoding="async" onError={indicarFalha} /> : null;
 }

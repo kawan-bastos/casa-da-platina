@@ -1,17 +1,16 @@
 import { arteDoCuphead, capaDoCuphead, guiaPublicadoDoCuphead, idSteamDoCuphead } from './guia-do-cuphead';
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { BordaDoResumo } from './borda-do-resumo';
 import { percentualDoProgresso, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { buscarNoCatalogoIncluido } from './catalogo-incluido';
 import { usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { DestaqueDoJogo } from './destaque-do-jogo';
 import { caminhoDaComunidade, caminhoDaFicha, caminhoDaFichaOficial, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoInicio,
-  caminhoDoMeuProgresso, caminhoDosGuias, caminhoDoSobreMais,
+  caminhoDoMeuPerfil, caminhoDosGuias, caminhoDoSobreMais,
   destinoParaAbrirGuia, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
 import { guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
-import { acompanharConexao, lerConexao } from './integracao-steam';
+import { acompanharConexao, lerConexao } from './conexao';
 import { CapaDoJogo, dadosDoPiloto, type DadosDoJogo } from './jogos-do-catalogo';
 import { PerfilDoJogador } from './perfil-do-jogador';
 import marcaCasaDaPlatina from './recursos/marca-casa-da-platina.png';
@@ -35,6 +34,7 @@ const desenhos = {
   aparencia: 'M14.5 6.5 18 3a2.1 2.1 0 1 1 3 3l-7.5 7.5-3-3 4-4ZM10.5 10.5 8 13m5.5.5L11 16m0 0c0 2.8-2.2 5-5 5H3c1.5-1.2 1.2-2.8 1.8-4.5A4 4 0 0 1 8 13l3 3Z',
   acessibilidade: 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 10l7 1 7-1m-7 1v4m0 0-4 6m4-6 4 6',
   atualizacoes: 'M20 7a9 9 0 0 0-15 3m15-7v4h-4M4 17a9 9 0 0 0 15-3M4 21v-4h4',
+  sincronizacao: 'M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4',
   recuperacao: 'M3 12a9 9 0 1 1 2.6 6.4M3 8v4h4m5-5v5l3 2',
   avancar: 'M3 12h17m-6-6 6 6-6 6',
   chevron: 'm9 4 8 8-8 8',
@@ -114,7 +114,7 @@ export function NavegacaoDoInicio({ aoPular, caminhoAtivo }: { aoPular: () => vo
         <div className="divisao-inicio" aria-hidden="true" />
         {abasDoAplicativo.map(renderizarAba)}
       </nav>
-      <PerfilDoJogador />
+      <PerfilDoJogador ativo={caminhoAtivo === caminhoDoMeuPerfil} />
     </aside>
   );
 }
@@ -200,7 +200,7 @@ const destaquesIncluidos: DestaqueEditorial[] = [
 export function Inicio({ catalogo, aoRecarregar }: Propriedades) {
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
   const catalogoOficial = usarCatalogoDeGuiasOnline();
-  const { estado: jornadas, recarregar: recarregarProgresso, porJogo, retomadas, emAndamento, concluidas } =
+  const { estado: jornadas, recarregar: recarregarProgresso, porJogo, retomadas } =
     useRetomadasDosGuias(catalogo, catalogoOficial);
   const destaquesDoInicio = useMemo<DestaqueEditorial[]>(() => [...destaquesIncluidos, ...catalogoOficial.flatMap((entradaOficial) => {
     const { id, titulo, plataformas, ficha } = entradaOficial;
@@ -214,8 +214,6 @@ export function Inicio({ catalogo, aoRecarregar }: Propriedades) {
   })], [catalogoOficial]);
   const [indiceDoDestaque, escolherDestaque] = useState(0);
   const destaque = destaquesDoInicio[indiceDoDestaque % destaquesDoInicio.length];
-  const progressoDisponivel = jornadas?.tipo === 'pronto';
-  const progressoCarregando = !jornadas;
 
   const mudarDestaque = useCallback((passo = 1) => {
     escolherDestaque((atual) => (atual + passo + destaquesDoInicio.length) % destaquesDoInicio.length);
@@ -256,38 +254,19 @@ export function Inicio({ catalogo, aoRecarregar }: Propriedades) {
             <span>Ver jogo</span>
           </a>
         </DestaqueDoJogo>
-        <section className="painel-inicio painel-progresso-do-inicio" aria-labelledby="meu-progresso">
-          <BordaDoResumo />
-          <header className="titulo-secao-inicio">
-            <h2 id="meu-progresso" tabIndex={-1}>Meu progresso</h2>
-            <a className="ligacao-inicio" href={caminhoDoMeuProgresso}>Ver detalhes <Icone nome="avancar" /></a>
-          </header>
-          {progressoCarregando && <p className="texto-auxiliar-inicio" role="status">Carregando progresso local…</p>}
-          {catalogo.estado === 'erro' ? (
-            <div className="erro-progresso-inicio">
-              <p role="alert">{catalogo.mensagem}</p>
-              <button className="botao botao-secundario" type="button" onClick={aoRecarregar}>Tentar novamente</button>
-            </div>
-          ) : jornadas?.tipo === 'erro' ? (
-            <div className="erro-progresso-inicio">
+        {catalogo.estado === 'erro' && (
+          <div className="aviso aviso-erro">
+            <p role="alert">{catalogo.mensagem}</p>
+            <button className="botao botao-secundario" type="button" onClick={aoRecarregar}>Recarregar pacotes</button>
+          </div>
+        )}
+        {!jornadas ? <p role="status" className="mensagem-inicio">Lendo o progresso local…</p>
+          : jornadas.tipo === 'erro' ? (
+            <div className="aviso aviso-erro">
               <p role="alert">{jornadas.mensagem}</p>
-              <button className="botao botao-secundario" type="button" onClick={() => {
-                document.getElementById('meu-progresso')?.focus();
-                recarregarProgresso();
-              }}>Tentar novamente</button>
+              <button className="botao botao-secundario" type="button" onClick={recarregarProgresso}>Tentar novamente</button>
             </div>
-          ) : (
-            <div className="resumo-inicio">
-              <TrofeuDaCasa />
-              <dl>
-                <div><dt>Platinas concluídas</dt><dd>{progressoDisponivel ? concluidas : '—'}</dd></div>
-                <div><dt>Platinas em progresso</dt><dd>{progressoDisponivel ? emAndamento : '—'}</dd></div>
-              </dl>
-            </div>
-          )}
-        </section>
-        {progressoCarregando ? <p role="status" className="mensagem-inicio">Lendo o progresso local…</p>
-          : progressoDisponivel && <PainelDeRetomada jornadas={retomadas} />}
+          ) : <PainelDeRetomada jornadas={retomadas} />}
         <div className="centro-inicio">
 
           <section className="secao-inicio" aria-labelledby="titulo-guias-destaque">

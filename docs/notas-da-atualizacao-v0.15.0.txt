@@ -1,0 +1,1 @@
+- Implementado uma aba de Meu perfil, Você pode acompanhar seu progresso e fazer um verdadeiro perfil gamer.

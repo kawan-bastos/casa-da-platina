@@ -238,6 +238,17 @@ export function useLeiturasDoRastreamentoSteam() {
   return useControleDoRastreamentoSteam().leituras;
 }
 
+export function useEstadoDasJornadas() {
+  const steam = useControleDoRastreamentoSteam();
+  const locais = useContext(ContextoDasPlatinasLocais);
+  const oficiais = useContext(ContextoDosGuiasOficiais)?.estado;
+  const erro = steam.erroInicial ?? locais?.erro ?? (oficiais?.estado === 'erro' ? oficiais.mensagem : undefined);
+  return {
+    erro,
+    carregando: !erro && (!steam.carregado || !locais?.carregado || oficiais?.estado === 'carregando'),
+  };
+}
+
 export function useRastreamentoSteam(idAplicativo: number | null = idDoPilotoSteam) {
   const controle = useControleDoRastreamentoSteam();
   const estado = idAplicativo === null ? undefined : controle.leituras[idAplicativo]?.estado;

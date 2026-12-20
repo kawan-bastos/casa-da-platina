@@ -14,7 +14,7 @@ import { arteDoSilentHill, estimativasDoSilentHill, fontesDoSilentHill, guiaPubl
   plataformasDoSilentHill, resumoDoSilentHill } from './guia-do-silent-hill';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import { Icone } from './inicio';
-import { acompanharConexao, lerConexao } from './integracao-steam';
+import { acompanharConexao, lerConexao } from './conexao';
 import { useImagemDoJogo } from './jogos-do-catalogo';
 import type { Guia, Pacote } from './pacotes';
 import { useRetomadasDosGuias, type Retomada } from './usar-retomadas-dos-guias';

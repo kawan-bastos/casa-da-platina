@@ -1,4 +1,4 @@
-import { caminhoDoCatalogo, caminhoDoInicio, caminhoDoMeuProgresso, caminhoDosGuias } from './destinos-do-inicio';
+import { caminhoDoCatalogo, caminhoDoInicio, caminhoDoMeuPerfil, caminhoDosGuias } from './destinos-do-inicio';
 
 const chaveDaPaginaDeAbertura = 'casa-da-platina:pagina-de-abertura';
 const chaveDoTamanhoDaJanela = 'casa-da-platina:tamanho-da-janela';
@@ -10,12 +10,13 @@ export const paginasDeAbertura = [
   { identificador: 'inicio', titulo: 'Início', caminho: caminhoDoInicio },
   { identificador: 'catalogo', titulo: 'Catálogo de Jogos', caminho: caminhoDoCatalogo },
   { identificador: 'guias', titulo: 'Guias de Platina', caminho: caminhoDosGuias },
-  { identificador: 'progresso', titulo: 'Meu progresso', caminho: caminhoDoMeuProgresso },
+  { identificador: 'perfil', titulo: 'Meu perfil', caminho: caminhoDoMeuPerfil },
 ] as const;
 
 export function lerPaginaDeAbertura() {
   try {
-    const identificador = localStorage.getItem(chaveDaPaginaDeAbertura);
+    const salvo = localStorage.getItem(chaveDaPaginaDeAbertura);
+    const identificador = salvo === 'progresso' ? 'perfil' : salvo;
     return paginasDeAbertura.find((pagina) => pagina.identificador === identificador) ?? paginasDeAbertura[0];
   } catch {
     return paginasDeAbertura[0];

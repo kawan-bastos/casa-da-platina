@@ -1,6 +1,6 @@
 import { ehIdentificador, ehObjeto } from './catalogo-dos-guias-online';
 import { dadosIncluidosDoCuphead, dlcDoCuphead, idDaPlatinaDoCuphead, resumoDoCuphead, type DadosDoCuphead } from './guia-do-cuphead';
-import { usarGuiaOnline } from './guia-online';
+import { lerGuiaIncluidoEmCache, usarGuiaOnline } from './guia-online';
 import { ehLinkHttps, ehTexto, ehVideoDoGuia, preservaIds, temTextos } from './validacao-do-guia-online';
 
 function lerDadosDoCuphead(valor: Record<string, unknown>, anterior = dadosIncluidosDoCuphead): DadosDoCuphead | undefined {
@@ -63,6 +63,11 @@ function lerDadosDoCuphead(valor: Record<string, unknown>, anterior = dadosInclu
 
 function ehGrupoDoCuphead(dlc: unknown) {
   return dlc === null || dlc === dlcDoCuphead;
+}
+
+export function lerEtapasDoCupheadEmCache() {
+  return lerGuiaIncluidoEmCache(resumoDoCuphead, dadosIncluidosDoCuphead, lerDadosDoCuphead).capitulos
+    .map(({ id, titulo }) => ({ identificador: id, titulo }));
 }
 
 export function usarDadosDoCuphead(): DadosDoCuphead {
