@@ -12,7 +12,7 @@ import { lerFichaOficial, type ConquistaDaFicha, type DadosDaFichaOficial, type 
 import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
 import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
 import { Icone } from './inicio';
-import type { MapaPublicado, PontoPublicado } from './mapa-online';
+import { passosDoPontoOficial, type MapaPublicado, type PontoPublicado } from './mapa-online';
 import { midiaDoMapaOficial } from './mapas-oficiais-incluidos';
 import type { Conquista, ListaDeVerificacao } from './pacotes';
 import { idDoGuiaDeAShortHike } from './progresso-do-guia-oficial';
@@ -227,7 +227,8 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
                   <a href={caminho('checklist', `guia-item-${identificador}`)}>{texto.split(' · ', 1)[0]}</a>
                 </li>)}
               </ul>}
-              {id && linksDoMapa((ponto) => ponto.capitulo === capitulo.id && ponto.passo === id, 'Ver locais deste passo no mapa')}
+              {id && linksDoMapa((ponto) => passosDoPontoOficial(ponto).some((vinculo) => vinculo.capitulo === capitulo.id
+                && vinculo.passo === id), 'Ver locais deste passo no mapa')}
             </PassoDoGuia>;
           })}</ol>
           <div className="fecho-do-capitulo">
@@ -237,7 +238,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
             </GrupoRecolhivelDoCapitulo>}
             <ColecionaveisDoCapitulo listas={listasDoCapitulo.filter((lista) => coletas.has(lista.identificador))}
               destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
-            {linksDoMapa((ponto) => ponto.capitulo === capitulo.id, 'Locais deste capítulo no mapa')}
+            {linksDoMapa((ponto) => passosDoPontoOficial(ponto).some((vinculo) => vinculo.capitulo === capitulo.id), 'Locais deste capítulo no mapa')}
           </div>
           <ContinuarRoteiro anterior={capitulos[posicao - 1]} seguinte={capitulos[posicao + 1]} caminho={caminhoDoCapitulo} />
         </CapituloDoRoteiro>

@@ -135,10 +135,16 @@
             "camada": "coletas",
             "x": 123.31673,
             "y": 180.171875,
-            "texto": "Procure a bacia de pedra no interior da igreja para o Frasco de Lágrimas Magníficas e a Lágrima de Cristal Carmesim. A Lágrima Sagrada fica ao pé da estátua.",
+            "texto": "Procure a bacia de pedra no interior da igreja para o Frasco de Lágrimas Magníficas e a Lágrima de Cristal Carmesim. A Lágrima Sagrada fica ao pé da estátua. O portal escondido no córrego atrás da igreja leva ao Santuário Bestial, ponto de partida da rota até Greyoll.",
             "termos_busca": "Third Church of Marika Wondrous Physick Sacred Tear",
             "capitulo": "limgrave",
             "passo": "arma-inicial",
+            "passosRelacionados": [
+              {
+                "capitulo": "altus-e-caelid",
+                "passo": "faroth-greyoll"
+              }
+            ],
             "conquistas": [],
             "itens": [],
             "spoiler": null
@@ -273,14 +279,50 @@
             "camada": "acessos",
             "x": 122.74693,
             "y": 194.867187,
-            "texto": "O marcador indica a Graça oeste do Forte Haight. Depois de derrotar Radahn, vá a noroeste até as rochas suspensas e desça pelas bordas da cratera para Nokron.",
+            "texto": "O marcador indica a Graça oeste do Forte Haight. Depois de derrotar Radahn, vá a noroeste até as rochas suspensas e desça pelas bordas da cratera para Nokron. A partir de Nokron, o roteiro segue para a Lâmina, o Aqueduto de Siofra e o caixão para as Profundezas. Os encontros de cada rota estão nos passos vinculados.",
             "termos_busca": "Fort Haight West Nokron meteor crater Mistwood Radahn",
             "capitulo": "nokron",
             "passo": "lagrima-imitadora",
-            "conquistas": [
-              "lagrima-imitadora"
+            "passosRelacionados": [
+              {
+                "capitulo": "nokron",
+                "passo": "lamina-cinzas"
+              },
+              {
+                "capitulo": "nokron",
+                "passo": "ancestral-nobre"
+              },
+              {
+                "capitulo": "nokron",
+                "passo": "gargulas"
+              },
+              {
+                "capitulo": "fia",
+                "passo": "profundezas"
+              },
+              {
+                "capitulo": "fia",
+                "passo": "fortissax"
+              },
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
             ],
-            "itens": [],
+            "conquistas": [
+              "lagrima-imitadora",
+              "espirito-ancestral-nobre",
+              "gargulas-valentes",
+              "fortissax",
+              "cinzas-lendarias",
+              "magias-lendarias"
+            ],
+            "itens": [
+              "cinzas-lagrima-imitadora",
+              "estrelas-pristinas",
+              "entrega-para-fia",
+              "sonho-de-fia"
+            ],
             "spoiler": null
           },
           {
@@ -321,10 +363,1896 @@
             "termos_busca": "Warmaster's Shack Bernahl Devourer's Scepter",
             "capitulo": "farum-azula",
             "passo": "bernahl",
-            "conquistas": [],
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "armas-lendarias"
+            ],
             "itens": [
               "cetro-do-devorador"
             ],
+            "spoiler": null
+          },
+          {
+            "identificador": "elevador-castelo-morne",
+            "titulo": "Entrada do Castelo Morne",
+            "camada": "gracas",
+            "x": 109.363882,
+            "y": 224.609375,
+            "texto": "Passe pelo arqueiro gigante e pegue o elevador do castelo. Atravesse as ameias até descer para a praia atrás das muralhas.",
+            "termos_busca": "Castle Morne Lift",
+            "capitulo": "morne-e-siofra",
+            "passo": "morne",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "bastardo-leonino-morne",
+            "titulo": "Bastardo Leonino no Castelo Morne",
+            "camada": "chefes",
+            "x": 106.035335,
+            "y": 231.054687,
+            "texto": "Entre na névoa da praia atrás do castelo. A vitória rende a Espada Grande com Lâmina Enxertada.",
+            "termos_busca": "Grafted Blade Greatsword",
+            "capitulo": "morne-e-siofra",
+            "passo": "morne",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "bastardo-leonino",
+              "armas-lendarias"
+            ],
+            "itens": [
+              "lamina-enxertada"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "catacumbas-ala-tumulo",
+            "titulo": "Catacumbas da Ala do Túmulo",
+            "camada": "acessos",
+            "x": 104.777627,
+            "y": 209.953125,
+            "texto": "Entre pela encosta a sudoeste da Igreja da Peregrinação. Use a coluna de fogo como plataforma para chegar à alavanca e derrotar a Sombra do Cemitério.",
+            "termos_busca": "Tombsward Catacombs",
+            "capitulo": "morne-e-siofra",
+            "passo": "lhutel",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "cinzas-lendarias"
+            ],
+            "itens": [
+              "lhutel"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "portao-sul-raya-lucaria",
+            "titulo": "Portão Sul de Raya Lucaria",
+            "camada": "gracas",
+            "x": 60.058864,
+            "y": 139.867187,
+            "texto": "Leia o mapa no cadáver junto ao selo. Volte com a Chave de Pedra Cintilante e interaja com a barreira azul.",
+            "termos_busca": "South Raya Lucaria Gate",
+            "capitulo": "raya-lucaria",
+            "passo": "chave-academia",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "chave-academia-ilhota",
+            "titulo": "Chave da Academia atrás de Smarag",
+            "camada": "coletas",
+            "x": 50.104822,
+            "y": 136.945312,
+            "texto": "Procure o cadáver atrás da rocha onde o dragão dorme, a oeste da Academia. Pegue a chave e volte ao selo do Portão Sul.",
+            "termos_busca": "Academy Glintstone Key",
+            "capitulo": "raya-lucaria",
+            "passo": "chave-academia",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "igreja-cuco-raya-lucaria",
+            "titulo": "Igreja do Cuco",
+            "camada": "gracas",
+            "x": 54.340173,
+            "y": 135.890625,
+            "texto": "Depois de entrar na Academia, siga pela igreja, pelo cemitério e pela roda elevatória até a sala de aula.",
+            "termos_busca": "Church of the Cuckoo",
+            "capitulo": "raya-lucaria",
+            "passo": "lobo-radagon",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "arena-lobo-radagon",
+            "titulo": "Lobo Vermelho de Radagon",
+            "camada": "chefes",
+            "x": 58.504247,
+            "y": 138.703125,
+            "texto": "Da Sala de Aula da Escola, entre no Salão de Debates e enfrente o Lobo. A Graça do salão aparece após a vitória.",
+            "termos_busca": "Debate Parlor",
+            "capitulo": "raya-lucaria",
+            "passo": "lobo-radagon",
+            "conquistas": [
+              "lobo-vermelho"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "talisma-radagon-academia",
+            "titulo": "Ícone de Radagon no Salão de Debates",
+            "camada": "coletas",
+            "x": 57.996458,
+            "y": 138.953125,
+            "texto": "Saia para o pátio, vire logo à direita, salte a mureta e suba a escada de mão. O talismã está no baú do piso superior.",
+            "termos_busca": "Radagon Icon",
+            "capitulo": "raya-lucaria",
+            "passo": "lobo-radagon",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "icone-de-radagon"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "biblioteca-rennala",
+            "titulo": "Rennala na Grande Biblioteca",
+            "camada": "chefes",
+            "x": 54.847948,
+            "y": 133.875,
+            "texto": "Derrote Rennala para liberar a redistribuição. Na missão de Ranni, abra com a chave da Sombra Nefasta o baú ao lado dela.",
+            "termos_busca": "Raya Lucaria Grand Library",
+            "capitulo": "raya-lucaria",
+            "passo": "rennala",
+            "passosRelacionados": [
+              {
+                "capitulo": "ranni",
+                "passo": "anel-ranni"
+              }
+            ],
+            "conquistas": [
+              "rennala"
+            ],
+            "itens": [
+              "chave-do-anel"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "carcere-malfeitor",
+            "titulo": "Cárcere Perpétuo do Malfeitor",
+            "camada": "coletas",
+            "x": 75.886809,
+            "y": 165.28125,
+            "texto": "Use a mola espiritual para subir aos penhascos do sul de Liurnia. Derrote Adan, Ladrão do Fogo, para obter o encanto.",
+            "termos_busca": "Malefactor's Evergaol",
+            "capitulo": "raya-lucaria",
+            "passo": "fogo-liurnia",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "magias-lendarias"
+            ],
+            "itens": [
+              "chama-do-deus-caido"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "portao-mansao-caria",
+            "titulo": "Portão da Mansão de Caria",
+            "camada": "gracas",
+            "x": 57.090107,
+            "y": 110.453125,
+            "texto": "Após passar por Iji, entre pelo portão e atravesse o jardim das mãos até a capela e o Andar Inferior.",
+            "termos_busca": "Main Caria Manor Gate",
+            "capitulo": "caria-e-ainsel",
+            "passo": "caria",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "espada-noite-chama-caria",
+            "titulo": "Espada da Noite e da Chama",
+            "camada": "coletas",
+            "x": 58.215579,
+            "y": 107.96875,
+            "texto": "Das passarelas do Andar Inferior, salte pelos telhados antes da terceira torre e desça pela escada de mão até o baú.",
+            "termos_busca": "Sword of Night and Flame",
+            "capitulo": "caria-e-ainsel",
+            "passo": "caria",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "armas-lendarias"
+            ],
+            "itens": [
+              "espada-noite-e-chama"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "loretta-mansao-caria",
+            "titulo": "Cavaleira Real Loretta",
+            "camada": "chefes",
+            "x": 56.605892,
+            "y": 104.53125,
+            "texto": "Suba pela parte alta da mansão até a arena inundada. A vitória abre o caminho para as Três Irmãs.",
+            "termos_busca": "Royal Moongazing Grounds",
+            "capitulo": "caria-e-ainsel",
+            "passo": "caria",
+            "conquistas": [
+              "loretta-caria"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "torre-de-ranni",
+            "titulo": "Torre de Ranni",
+            "camada": "acessos",
+            "x": 49.871428,
+            "y": 106.296875,
+            "texto": "Aceite servir a Ranni e fale com os aliados. Depois de Nokron, entregue a Lâmina de Matador de Dedos para receber a estátua que inverte o Salão de Estudos.",
+            "termos_busca": "Ranni's Rise",
+            "capitulo": "caria-e-ainsel",
+            "passo": "ranni-inicio",
+            "passosRelacionados": [
+              {
+                "capitulo": "nokron",
+                "passo": "lamina-cinzas"
+              }
+            ],
+            "conquistas": [],
+            "itens": [
+              "servico-de-ranni",
+              "entrega-da-lamina"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "poco-do-rio-ainsel",
+            "titulo": "Poço do Rio Ainsel",
+            "camada": "acessos",
+            "x": 78.285649,
+            "y": 129.960937,
+            "texto": "Use o elevador da margem leste de Liurnia. No subterrâneo, atravesse as ruínas e siga até a arena do Soldado Draconiano de Nokstella.",
+            "termos_busca": "Ainsel River Well",
+            "capitulo": "caria-e-ainsel",
+            "passo": "soldado-nokstella",
+            "conquistas": [
+              "soldado-draconiano-nokstella"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "makar-precipicio",
+            "titulo": "Makar no Precipício Coberto de Ruínas",
+            "camada": "chefes",
+            "x": 70.465363,
+            "y": 105.25,
+            "texto": "Suba da ravina ao norte de Liurnia pelas escadas e pelos elevadores da mina. Derrote Makar para abrir a saída para Altus.",
+            "termos_busca": "Ruin-Strewn Precipice Overlook",
+            "capitulo": "altus-e-caelid",
+            "passo": "makar",
+            "conquistas": [
+              "makar"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "elevador-de-dectus",
+            "titulo": "Grande Elevador de Dectus",
+            "camada": "acessos",
+            "x": 77.160788,
+            "y": 107.523437,
+            "texto": "Leve as metades dos Fortes Haight e Faroth ao pedestal do elevador, no fim da Estrada de Bellum. Esta passagem é alternativa à subida pelo precipício.",
+            "termos_busca": "Grand Lift of Dectus",
+            "capitulo": "altus-e-caelid",
+            "passo": "makar",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ferraria-de-iji",
+            "titulo": "Iji na Estrada para a Mansão",
+            "camada": "coletas",
+            "x": 52.676289,
+            "y": 114.710937,
+            "texto": "Passe pela parede ilusória ao norte das Ruínas do Reino. Iji vende Pedras de Forja Sombrias de [1] a [4]. Para concluir a melhoria, leve a arma e os materiais até Hewg na Mesa-Redonda.",
+            "termos_busca": "Road to the Manor",
+            "capitulo": "mohgwyn",
+            "passo": "arma-maxima",
+            "passosRelacionados": [
+              {
+                "capitulo": "caria-e-ainsel",
+                "passo": "caria"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "santuario-bestial",
+            "titulo": "Santuário Bestial",
+            "camada": "gracas",
+            "x": 156.027217,
+            "y": 149.835937,
+            "texto": "O portal atrás da Terceira Igreja de Marika leva para cá. Saia para o sul, cruze a ponte do dragão e siga ao Forte Faroth.",
+            "termos_busca": "Bestial Sanctum",
+            "capitulo": "altus-e-caelid",
+            "passo": "faroth-greyoll",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "forte-faroth-greyoll",
+            "titulo": "Forte Faroth e Greyoll",
+            "camada": "acessos",
+            "x": 154.699115,
+            "y": 172.0625,
+            "texto": "O baú no alto do forte guarda a metade direita do Medalhão de Dectus. A cauda de Greyoll fica junto à Graça do forte.",
+            "termos_busca": "Fort Faroth",
+            "capitulo": "altus-e-caelid",
+            "passo": "faroth-greyoll",
+            "passosRelacionados": [
+              {
+                "capitulo": "altus-e-caelid",
+                "passo": "makar"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "selo-radagon-faroth",
+            "titulo": "Selo da Ferida de Radagon no Forte Faroth",
+            "camada": "coletas",
+            "x": 155.863393,
+            "y": 173.132812,
+            "texto": "Atravesse o telhado até a abertura mais distante da escada. Desça nas vigas e procure o cadáver atrás dos ratos.",
+            "termos_busca": "Radagon's Soreseal",
+            "capitulo": "altus-e-caelid",
+            "passo": "faroth-greyoll",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "marca-de-radagon"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "catedral-comunhao-dragao",
+            "titulo": "Catedral da Comunhão do Dragão",
+            "camada": "coletas",
+            "x": 138.90275,
+            "y": 191.765625,
+            "texto": "Depois de derrotar Greyoll, use o altar da catedral e troque três Corações de Dragão pelo Rugido de Greyoll.",
+            "termos_busca": "Cathedral of Dragon Communion",
+            "capitulo": "altus-e-caelid",
+            "passo": "faroth-greyoll",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "magias-lendarias"
+            ],
+            "itens": [
+              "rugido-de-greyoll"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "ponte-intransponivel",
+            "titulo": "Ponte Intransponível",
+            "camada": "gracas",
+            "x": 148.933848,
+            "y": 195.65625,
+            "texto": "Com o festival ativo, use o portal perto da Graça para entrar no Castelo da Juba Vermelha. Fale com o arauto e siga até o teleporte da praia.",
+            "termos_busca": "Impassable Greatbridge",
+            "capitulo": "altus-e-caelid",
+            "passo": "radahn",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "praca-castelo-juba-vermelha",
+            "titulo": "Praça do Castelo da Juba Vermelha",
+            "camada": "acessos",
+            "x": 158.910728,
+            "y": 193.640625,
+            "texto": "A praça reúne os convidados do festival. Depois de derrotar Radahn, fale com Jerren e recarregue a área para liberar a dupla de chefes.",
+            "termos_busca": "Redmane Castle Plaza",
+            "capitulo": "altus-e-caelid",
+            "passo": "radahn",
+            "passosRelacionados": [
+              {
+                "capitulo": "altus-e-caelid",
+                "passo": "dupla-juba"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "radahn-arena",
+            "titulo": "Radahn nas Dunas Lacrimosas",
+            "camada": "chefes",
+            "x": 160.191788,
+            "y": 183.890625,
+            "texto": "Chegue pelo portal da praia, após falar com Jerren. A vitória abre a cratera para Nokron em Limgrave.",
+            "termos_busca": "Remembrance of the Starscourge",
+            "capitulo": "altus-e-caelid",
+            "passo": "radahn",
+            "conquistas": [
+              "radahn"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "espada-das-ruinas-juba",
+            "titulo": "Espada Grande das Ruínas",
+            "camada": "coletas",
+            "x": 159.262813,
+            "y": 193.054687,
+            "texto": "Volte à praça quando o festival acabar. Derrote o Bastardo Guerreiro e o Cavaleiro do Crisol para receber a arma.",
+            "termos_busca": "Ruins Greatsword",
+            "capitulo": "altus-e-caelid",
+            "passo": "dupla-juba",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "armas-lendarias"
+            ],
+            "itens": [
+              "espada-das-ruinas"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "catacumbas-mortos-guerra",
+            "titulo": "Catacumbas dos Mortos da Guerra",
+            "camada": "acessos",
+            "x": 163.191843,
+            "y": 167.296875,
+            "texto": "Depois da luta de Radahn, procure a porta junto à encosta no extremo nordeste da praia. O Espírito de Árvore Pútrido deixa as cinzas de Ogha.",
+            "termos_busca": "War-Dead Catacombs",
+            "capitulo": "altus-e-caelid",
+            "passo": "ogha",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "cinzas-lendarias"
+            ],
+            "itens": [
+              "ogha"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "torre-de-renna",
+            "titulo": "Torre de Renna",
+            "camada": "acessos",
+            "x": 53.496572,
+            "y": 102.179687,
+            "texto": "Depois de entregar a lâmina a Ranni, suba a torre e use o portal. Ele leva ao Rio Ainsel Principal e à rota por Nokstella, Lago da Podridão e Astel.",
+            "termos_busca": "Renna's Rise",
+            "capitulo": "ranni",
+            "passo": "miniatura",
+            "passosRelacionados": [
+              {
+                "capitulo": "ranni",
+                "passo": "anel-ranni"
+              },
+              {
+                "capitulo": "ranni",
+                "passo": "astel"
+              },
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "astel",
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "miniatura-de-ranni",
+              "lua-de-nokstella"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "salao-estudos-cariano",
+            "titulo": "Salão de Estudos Cariano",
+            "camada": "acessos",
+            "x": 81.715237,
+            "y": 143.1875,
+            "texto": "Use a Estátua Cariana Invertida no pedestal. Atravesse o salão, desça pelo elevador e cruze a ponte até a Torre Divina.",
+            "termos_busca": "Carian Study Hall",
+            "capitulo": "nokron",
+            "passo": "lamina-cinzas",
+            "passosRelacionados": [
+              {
+                "capitulo": "fia",
+                "passo": "fortissax"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "marca-da-morte-torre-liurnia",
+            "titulo": "Marca Amaldiçoada da Morte",
+            "camada": "coletas",
+            "x": 91.653032,
+            "y": 141.164062,
+            "texto": "Suba ao topo da Torre Divina de Liurnia depois de inverter o Salão de Estudos. Guarde a marca para entregá-la a Fia nas Profundezas.",
+            "termos_busca": "Cursemark of Death",
+            "capitulo": "nokron",
+            "passo": "lamina-cinzas",
+            "passosRelacionados": [
+              {
+                "capitulo": "fia",
+                "passo": "fortissax"
+              }
+            ],
+            "conquistas": [],
+            "itens": [
+              "marca-da-morte"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "manus-celes-ranni",
+            "titulo": "Catedral de Manus Celes e Ranni",
+            "camada": "coletas",
+            "x": 58.152701,
+            "y": 157.304687,
+            "texto": "Depois de Astel, use o Anel da Lua Sombria para subir ao planalto. Desça pela abertura da catedral e coloque o anel em Ranni.",
+            "termos_busca": "Dark Moon Greatsword",
+            "capitulo": "ranni",
+            "passo": "altar-do-luar",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "armas-lendarias"
+            ],
+            "itens": [
+              "espada-lua-sombria",
+              "anel-em-ranni"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "carcere-lider-tiche",
+            "titulo": "Cárcere Perpétuo da Líder",
+            "camada": "coletas",
+            "x": 44.199405,
+            "y": 154.898437,
+            "texto": "No noroeste do Altar do Luar, entre no cárcere e vença Alecto. A recompensa são as cinzas de Tiche.",
+            "termos_busca": "Ringleader's Evergaol",
+            "capitulo": "ranni",
+            "passo": "altar-do-luar",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "cinzas-lendarias"
+            ],
+            "itens": [
+              "tiche"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "torre-chelona",
+            "titulo": "Torre de Chelona",
+            "camada": "coletas",
+            "x": 44.973141,
+            "y": 168.445312,
+            "texto": "Leia a placa da torre no sul do planalto, encontre as três tartarugas espectrais e suba para abrir o baú do feitiço.",
+            "termos_busca": "Chelona's Rise",
+            "capitulo": "ranni",
+            "passo": "altar-do-luar",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "magias-lendarias"
+            ],
+            "itens": [
+              "lua-sombria-de-ranni"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "entrada-castelo-sombreado",
+            "titulo": "Entrada do Castelo Sombreado",
+            "camada": "acessos",
+            "x": 81.793327,
+            "y": 81.84375,
+            "texto": "Desça à ravina ao norte de Altus. Entre pelas muralhas para contornar o pântano venenoso e chegar ao pátio interno.",
+            "termos_busca": "The Shaded Castle",
+            "capitulo": "altus-gelmir",
+            "passo": "elemer",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "elemer-castelo-sombreado",
+            "titulo": "Elemer dos Espinhos",
+            "camada": "chefes",
+            "x": 80.090182,
+            "y": 79.828125,
+            "texto": "Suba até o salão de Elemer. Vença o chefe para receber a Espada do Carrasco de Marais.",
+            "termos_busca": "Marais Executioner's Sword",
+            "capitulo": "altus-gelmir",
+            "passo": "elemer",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "elemer",
+              "armas-lendarias"
+            ],
+            "itens": [
+              "espada-carrasco-marais"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "tumulo-heroi-santificado",
+            "titulo": "Túmulo do Herói Santificado",
+            "camada": "acessos",
+            "x": 89.262196,
+            "y": 94.335937,
+            "texto": "Entre no túmulo na encosta a oeste da Graça Trilha ao Lado da Muralha. Use os círculos dourados para expor os inimigos e vença o Herói Antigo de Zamor.",
+            "termos_busca": "Sainted Hero's Grave",
+            "capitulo": "altus-gelmir",
+            "passo": "cristoff",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "cinzas-lendarias"
+            ],
+            "itens": [
+              "kristoff"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "carcere-linhagem-dourada",
+            "titulo": "Cárcere Perpétuo da Linhagem Dourada",
+            "camada": "coletas",
+            "x": 80.660605,
+            "y": 109.015625,
+            "texto": "Da saída de Dectus, contorne a escarpa até o cárcere. Use a Chave de Espada de Pedra e vença Godefroy para receber o talismã.",
+            "termos_busca": "Golden Lineage Evergaol",
+            "capitulo": "altus-gelmir",
+            "passo": "icone-godfrey",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "icone-de-godfrey"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "azur-vila-eremita",
+            "titulo": "Azur na Vila do Eremita",
+            "camada": "coletas",
+            "x": 69.801639,
+            "y": 89.164062,
+            "texto": "Atravesse a vila no Monte Gelmir e fale com Azur perto da Graça para obter Bólido Escuro. Mostre a magia a Sellen nas Ruínas do Posto.",
+            "termos_busca": "Comet Azur",
+            "capitulo": "altus-gelmir",
+            "passo": "sellen-azur",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "magias-lendarias"
+            ],
+            "itens": [
+              "cometa-azur"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "esconderijo-de-sellia",
+            "titulo": "Esconderijo de Sellia",
+            "camada": "acessos",
+            "x": 153.957259,
+            "y": 174.5,
+            "texto": "Procure a parede ilusória atrás do cemitério perto da Igreja da Praga. Use o rompe-selo de Sellen na passagem azul da caverna para chegar a Lusat.",
+            "termos_busca": "Sellia Hideaway",
+            "capitulo": "altus-gelmir",
+            "passo": "sellen-azur",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "magias-lendarias"
+            ],
+            "itens": [
+              "estrelas-da-ruina"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "entrada-mansao-vulcanica",
+            "titulo": "Mansão Vulcânica",
+            "camada": "acessos",
+            "x": 64.980726,
+            "y": 87.234375,
+            "texto": "Chegue pela subida do Monte Gelmir. Aceite a chave de Tanith e bata na parede falsa na primeira sala à direita do corredor.",
+            "termos_busca": "Volcano Manor (Site of Grace)",
+            "capitulo": "altus-gelmir",
+            "passo": "nobre-pele-divina",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "igreja-cidade-prisao",
+            "titulo": "Igreja da Cidade Prisão",
+            "camada": "gracas",
+            "x": 62.222732,
+            "y": 88.414062,
+            "texto": "Saia pelos telhados, chegue ao Salão de Hóspedes e atravesse a lava até o elevador que abre o atalho de volta para a igreja.",
+            "termos_busca": "Prison Town Church",
+            "capitulo": "altus-gelmir",
+            "passo": "nobre-pele-divina",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "templo-eiglay-nobre",
+            "titulo": "Nobre da Pele Divina no Templo de Eiglay",
+            "camada": "chefes",
+            "x": 65.10569,
+            "y": 90.84375,
+            "texto": "Atravesse a ponte do atalho e vença o Nobre. O elevador lateral do templo leva às passagens que desembocam no teleporte para a audiência de Rykard.",
+            "termos_busca": "Temple of Eiglay",
+            "capitulo": "altus-gelmir",
+            "passo": "nobre-pele-divina",
+            "passosRelacionados": [
+              {
+                "capitulo": "altus-gelmir",
+                "passo": "rykard"
+              }
+            ],
+            "conquistas": [
+              "nobre-pele-divina"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "rykard-mansao-vulcanica",
+            "titulo": "Rykard na Mansão Vulcânica",
+            "camada": "chefes",
+            "x": 67.434013,
+            "y": 87.773437,
+            "texto": "Entre pelo Caminho da Audiência. Recolha a arma perto da entrada da arena e use-a na Serpente e em Rykard.",
+            "termos_busca": "Remembrance of the Blasphemous",
+            "capitulo": "altus-gelmir",
+            "passo": "rykard",
+            "conquistas": [
+              "rykard"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "portao-nordeste-leyndell",
+            "titulo": "Entrada nordeste de Leyndell",
+            "camada": "acessos",
+            "x": 118.559591,
+            "y": 95.9375,
+            "texto": "Venha pelo lado do Sentinela Dracônico da Árvore. Atravesse a entrada e siga pelas muralhas até o interior da capital.",
+            "termos_busca": "Capital Rampart",
+            "capitulo": "leyndell",
+            "passo": "godfrey-dourado",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "muralha-oeste-leyndell",
+            "titulo": "Muralha Oeste da Capital",
+            "camada": "gracas",
+            "x": 114.886827,
+            "y": 104.632812,
+            "texto": "Da muralha, procure a raiz que sobe ao Santuário da Térvore. Ela é a passagem para a luta contra a sombra dourada de Godfrey.",
+            "termos_busca": "West Capital Rampart",
+            "capitulo": "leyndell",
+            "passo": "godfrey-dourado",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "santuario-tervore",
+            "titulo": "Santuário da Térvore",
+            "camada": "chefes",
+            "x": 116.730918,
+            "y": 106.9375,
+            "texto": "Na Capital Real, derrote a sombra dourada de Godfrey. Depois de Maliketh, volte ao mesmo salão para enfrentar Gideon na capital em cinzas.",
+            "termos_busca": "Erdtree Sanctuary",
+            "capitulo": "leyndell",
+            "passo": "godfrey-dourado",
+            "passosRelacionados": [
+              {
+                "capitulo": "leyndell",
+                "passo": "gransax"
+              },
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "hoarah"
+              }
+            ],
+            "conquistas": [
+              "godfrey"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "seta-de-gransax-leyndell",
+            "titulo": "Seta de Gransax na lança colossal",
+            "camada": "coletas",
+            "x": 115.95815,
+            "y": 104.625,
+            "texto": "Pegue a arma antes de derrotar Maliketh. Do Santuário, desça pelo elevador a oeste e salte da sacada para a haste da lança gigante.",
+            "termos_busca": "Bolt of Gransax",
+            "capitulo": "leyndell",
+            "passo": "gransax",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "armas-lendarias"
+            ],
+            "itens": [
+              "raio-de-gransax",
+              "gransax-antes-de-maliketh"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "trono-pristino-leyndell",
+            "titulo": "Trono Prístino e entrada da Térvore",
+            "camada": "chefes",
+            "x": 120.528111,
+            "y": 106.921875,
+            "texto": "Confira o troféu de Margit antes de vencer Morgott. Na capital em cinzas, o trono leva a Hoarah Loux e depois à arena dos finais, onde aparecem a Graça e as escolhas. Para usar o backup, pare na Graça após o chefe final e siga as instruções do guia antes de escolher um desfecho.",
+            "termos_busca": "Elden Throne",
+            "capitulo": "leyndell",
+            "passo": "morgott",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "hoarah"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "chefe-final"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "backup"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "lorde-pristino"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "era-estrelas"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "chama-frenetica"
+              }
+            ],
+            "conquistas": [
+              "morgott",
+              "hoarah-loux",
+              "lorde-pristino",
+              "era-das-estrelas",
+              "chama-frenetica"
+            ],
+            "itens": [
+              "decisoes-dos-finais",
+              "sinal-azul-liberado",
+              "fim-lorde-pristino",
+              "fim-era-estrelas",
+              "fim-chama-frenetica"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "poco-esgoto-leyndell",
+            "titulo": "Poço do esgoto de Leyndell",
+            "camada": "acessos",
+            "x": 115.707524,
+            "y": 101.445312,
+            "texto": "Parta da Varanda da Avenida e pule a mureta para alcançar o poço. Abra os atalhos até Mohg, o Agouro. Deixe a porta dos Três Dedos para a escolha do último final.",
+            "termos_busca": "Subterranean Shunning-Grounds",
+            "capitulo": "leyndell",
+            "passo": "esgoto-atalhos",
+            "passosRelacionados": [
+              {
+                "capitulo": "leyndell",
+                "passo": "mohg-agouro"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "chama-frenetica"
+              }
+            ],
+            "conquistas": [
+              "mohg-o-agouro"
+            ],
+            "itens": [
+              "subsolo-aberto"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "terras-proibidas-leyndell",
+            "titulo": "Terras Proibidas e retorno à capital",
+            "camada": "gracas",
+            "x": 133.496396,
+            "y": 101.726562,
+            "texto": "Para Rold, siga a trilha estreita. Depois de Maliketh, volte pelo elevador a oeste para entrar no pátio em cinzas e pegar a Bênção da Térvore +2.",
+            "termos_busca": "Forbidden Lands",
+            "capitulo": "picos",
+            "passo": "rold",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "favor-tervore"
+              },
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "favor-da-tervore-dois"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "grande-elevador-de-rold",
+            "titulo": "Grande Elevador de Rold",
+            "camada": "acessos",
+            "x": 143.980727,
+            "y": 89.070312,
+            "texto": "Use o medalhão de Melina para subir aos Picos. Com as duas metades do segredo, troque a ação no pedestal para entrar no Caminho Oculto da Árvore Sacra.",
+            "termos_busca": "Grand Lift of Rold",
+            "capitulo": "picos",
+            "passo": "rold",
+            "passosRelacionados": [
+              {
+                "capitulo": "picos",
+                "passo": "haligtree-medalhao"
+              }
+            ],
+            "conquistas": [],
+            "itens": [
+              "rold-secreto"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "albus-vila-albinaurics",
+            "titulo": "Albus na Vila dos Albinaurics",
+            "camada": "coletas",
+            "x": 53.285875,
+            "y": 160.078125,
+            "texto": "Da Graça, suba a ladeira e role contra o pote junto à parede depois do inimigo com perfume. Fale com Albus para receber a metade direita.",
+            "termos_busca": "Haligtree Secret Medallion (Right)",
+            "capitulo": "picos",
+            "passo": "haligtree-medalhao",
+            "conquistas": [],
+            "itens": [
+              "medalhao-albus"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "lago-congelado-picos",
+            "titulo": "Lago Congelado",
+            "camada": "gracas",
+            "x": 164.80971,
+            "y": 61.390625,
+            "texto": "A Graça serve de referência para seguir pela margem rumo ao Castelo Sol e encontrar a ponte invisível até a Torre Herética.",
+            "termos_busca": "Freezing Lake",
+            "capitulo": "picos",
+            "passo": "rold",
+            "passosRelacionados": [
+              {
+                "capitulo": "picos",
+                "passo": "chuva-estrelas"
+              },
+              {
+                "capitulo": "picos",
+                "passo": "castelo-sol"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "torre-heretica-picos",
+            "titulo": "Torre Herética",
+            "camada": "coletas",
+            "x": 165.363987,
+            "y": 65.367187,
+            "texto": "A entrada é pela ponte invisível da margem norte. Use os marcos e a mudança de direção descritos no roteiro para chegar ao vão da torre e abrir o baú.",
+            "termos_busca": "Heretical Rise",
+            "capitulo": "picos",
+            "passo": "chuva-estrelas",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "magias-lendarias"
+            ],
+            "itens": [
+              "chuva-fundadora"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "sino-sombrio-igreja-marika",
+            "titulo": "Sino Sombrio na Primeira Igreja de Marika",
+            "camada": "coletas",
+            "x": 174.849247,
+            "y": 73.15625,
+            "texto": "Recolha o sino [3] no cadáver do lado de fora da igreja, ao sul do Lago Congelado. Entregue-o às Gêmeas Idosas para comprar as pedras [5] e [6].",
+            "termos_busca": "Somberstone Miner's Bell Bearing 3",
+            "capitulo": "mohgwyn",
+            "passo": "arma-maxima",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "portao-castelo-sol",
+            "titulo": "Portão do Castelo Sol",
+            "camada": "gracas",
+            "x": 156.508157,
+            "y": 62.046875,
+            "texto": "Desça da estrada do norte dos Picos até o portão. Dentro do castelo, siga pelas plataformas até a Igreja do Eclipse.",
+            "termos_busca": "Castle Sol Main Gate",
+            "capitulo": "picos",
+            "passo": "castelo-sol",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "shotel-igreja-eclipse",
+            "titulo": "Shotel do Eclipse na igreja",
+            "camada": "coletas",
+            "x": 158.879693,
+            "y": 61.3125,
+            "texto": "Entre na Igreja do Eclipse, na parte alta do Castelo Sol. A arma fica no chão junto ao altar.",
+            "termos_busca": "Eclipse Shotel",
+            "capitulo": "picos",
+            "passo": "castelo-sol",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "armas-lendarias"
+            ],
+            "itens": [
+              "shotel-do-eclipse"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "comandante-niall",
+            "titulo": "Comandante Niall no Castelo Sol",
+            "camada": "chefes",
+            "x": 158.373474,
+            "y": 58.765625,
+            "texto": "Da Igreja do Eclipse, passe pela torre dos Albinaurics e use o elevador lateral. Depois de vencer Niall, suba pelo elevador atrás da arena para obter o medalhão.",
+            "termos_busca": "Castle Sol Rooftop",
+            "capitulo": "picos",
+            "passo": "castelo-sol",
+            "conquistas": [
+              "niall"
+            ],
+            "itens": [
+              "medalhao-niall"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "pe-da-forja",
+            "titulo": "Pé da Forja",
+            "camada": "gracas",
+            "x": 161.410996,
+            "y": 89.679687,
+            "texto": "Atravesse a corrente sobre o desfiladeiro para chegar à arena do Gigante de Fogo.",
+            "termos_busca": "Foot of the Forge",
+            "capitulo": "picos",
+            "passo": "gigante",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "gigante-de-fogo-picos",
+            "titulo": "Gigante de Fogo",
+            "camada": "chefes",
+            "x": 164.246697,
+            "y": 92.9375,
+            "texto": "Entre pela ponte de correntes. Após a vitória, suba pela outra corrente rumo à borda da Forja dos Gigantes.",
+            "termos_busca": "Remembrance of the Fire Giant",
+            "capitulo": "picos",
+            "passo": "gigante",
+            "conquistas": [
+              "gigante-de-fogo"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "forja-dos-gigantes",
+            "titulo": "Forja dos Gigantes",
+            "camada": "gracas",
+            "x": 174.848651,
+            "y": 88.6875,
+            "texto": "Caminhe pela borda do caldeirão até a Graça. A conversa com Melina ou a opção de ouvir as chamas leva a Farum Azula.",
+            "termos_busca": "Forge of the Giants",
+            "capitulo": "farum-azula",
+            "passo": "forja",
+            "conquistas": [
+              "tervore-em-chamas"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "caverna-desamparados",
+            "titulo": "Caverna dos Desamparados",
+            "camada": "acessos",
+            "x": 149.582456,
+            "y": 69.171875,
+            "texto": "Procure a entrada na margem do rio congelado, a oeste da Térvore Menor. Use as Chaves de Espada de Pedra e vença o Bastardo Paladino para obter a espada.",
+            "termos_busca": "Cave of the Forlorn",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "ordem-dourada",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "armas-lendarias"
+            ],
+            "itens": [
+              "espada-ordem-dourada"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "ordina-cidade-liturgica",
+            "titulo": "Ordina, Cidade Litúrgica",
+            "camada": "acessos",
+            "x": 139.660661,
+            "y": 63.484375,
+            "texto": "Use o cárcere no bairro alto e acenda as quatro chamas. Depois, suba a escadaria norte e use o portal para a copa da Árvore Sacra.",
+            "termos_busca": "Ordina, Liturgical Town",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "ordina",
+            "passosRelacionados": [
+              {
+                "capitulo": "campo-e-arvore-sacra",
+                "passo": "loretta-halig"
+              }
+            ],
+            "conquistas": [
+              "loretta-arvore"
+            ],
+            "itens": [
+              "quatro-chamas-ordina"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "copa-arvore-sacra",
+            "titulo": "Galho da Árvore Sacra",
+            "camada": "gracas",
+            "x": 146.840221,
+            "y": 49.132812,
+            "texto": "Após o portal de Ordina, siga pelos galhos até a cidade e continue pelos telhados e pelas passarelas até a arena.",
+            "termos_busca": "Haligtree Canopy",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "loretta-halig",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "loretta-arvore-sacra",
+            "titulo": "Loretta, Cavaleira da Árvore Sacra",
+            "camada": "chefes",
+            "x": 150.918922,
+            "y": 43.109375,
+            "texto": "Atravesse a praça da cidade e enfrente Loretta. A passagem adiante dá acesso a Elphael e à Sala de Oração.",
+            "termos_busca": "Haligtree Promenade",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "loretta-halig",
+            "conquistas": [
+              "loretta-arvore"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "sala-oracao-elphael",
+            "titulo": "Sala de Oração de Elphael",
+            "camada": "gracas",
+            "x": 148.97,
+            "y": 39.76,
+            "texto": "Use a Graça como partida para os contrafortes de Elphael. Na missão da agulha, converse com Millicent aqui antes de seguir à drenagem.",
+            "termos_busca": "Prayer Room",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "elphael-drenagem",
+            "passosRelacionados": [
+              {
+                "capitulo": "campo-e-arvore-sacra",
+                "passo": "lendarios-elphael"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "agulha"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "muralha-interna-elphael",
+            "titulo": "Muralha Interna de Elphael",
+            "camada": "gracas",
+            "x": 146.370029,
+            "y": 35.703125,
+            "texto": "Passe pela porta guardada pelo Avatar. Desça as escadas internas e suba pela raiz para alcançar a travessia do lago de podridão.",
+            "termos_busca": "Elphael Inner Wall",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "elphael-drenagem",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "canal-drenagem-elphael",
+            "titulo": "Canal de Drenagem de Elphael",
+            "camada": "gracas",
+            "x": 149.99249,
+            "y": 38.4625,
+            "texto": "Use esta Graça para entrar no telhado da capela ou descer às Raízes da Árvore Sacra. O encontro de Millicent fica no lago de podridão acima do canal.",
+            "termos_busca": "Drainage Channel",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "elphael-drenagem",
+            "passosRelacionados": [
+              {
+                "capitulo": "campo-e-arvore-sacra",
+                "passo": "lendarios-elphael"
+              },
+              {
+                "capitulo": "campo-e-arvore-sacra",
+                "passo": "malenia"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "agulha"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "finlay-elphael",
+            "titulo": "Cinzas de Finlay em Elphael",
+            "camada": "coletas",
+            "x": 148.16838,
+            "y": 37.21875,
+            "texto": "Da Sala de Oração, salte para a praça do escaravelho pelos contrafortes. Vença o cavaleiro da sala lateral e abra o baú.",
+            "termos_busca": "Cleanrot Knight Finlay",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "lendarios-elphael",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "cinzas-lendarias"
+            ],
+            "itens": [
+              "finlay"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "selo-marika-elphael",
+            "titulo": "Selo da Ferida de Marika em Elphael",
+            "camada": "coletas",
+            "x": 149.423014,
+            "y": 39.91875,
+            "texto": "Desça pelos contrafortes do lado leste até a rua baixa. Use a Chave de Espada de Pedra na névoa do extremo sul para entrar na sala do altar.",
+            "termos_busca": "Marika's Soreseal",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "lendarios-elphael",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "marca-de-marika"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "escudo-grande-dragao-elphael",
+            "titulo": "Talismã de Escudo Grande com Brasão de Dragão",
+            "camada": "coletas",
+            "x": 150.50142,
+            "y": 36.14063,
+            "texto": "Do Canal de Drenagem, siga pelo galho até o telhado da capela. Desça pela abertura até a viga e a plataforma alta do baú.",
+            "termos_busca": "Dragoncrest Greatshield Talisman",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "lendarios-elphael",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "escudo-grande-de-dragao"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "malenia-arvore-sacra",
+            "titulo": "Malenia nas raízes da Árvore Sacra",
+            "camada": "chefes",
+            "x": 147.981341,
+            "y": 38.2,
+            "texto": "Desça à Graça das Raízes e entre pela névoa. Na missão da agulha, recarregue a arena após a vitória e use a agulha de Millicent na flor.",
+            "termos_busca": "Remembrance of the Rot Goddess",
+            "capitulo": "campo-e-arvore-sacra",
+            "passo": "malenia",
+            "passosRelacionados": [
+              {
+                "capitulo": "finais",
+                "passo": "agulha"
+              }
+            ],
+            "conquistas": [
+              "malenia"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "igreja-da-rosa-varre",
+            "titulo": "Igreja da Rosa e Varré",
+            "camada": "acessos",
+            "x": 55.410574,
+            "y": 146.945312,
+            "texto": "Fale com Varré após a primeira Grande Runa. Use a Medalha do Cavaleiro de Sangue Puro quando ele concluir a missão para viajar a Mohgwyn.",
+            "termos_busca": "Rose Church",
+            "capitulo": "mohgwyn",
+            "passo": "varre-alternativo",
+            "passosRelacionados": [
+              {
+                "capitulo": "mohgwyn",
+                "passo": "mohg-sangue"
+              }
+            ],
+            "conquistas": [
+              "mohg-lorde-do-sangue"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ruinas-magnus-altus",
+            "titulo": "Ruínas do Sangue Retorcido",
+            "camada": "acessos",
+            "x": 87.059728,
+            "y": 85.90625,
+            "texto": "Na rota offline de Varré, procure o sinal vermelho de Magnus nas ruínas e vença a invasão de NPC.",
+            "termos_busca": "Writheblood Ruins",
+            "capitulo": "mohgwyn",
+            "passo": "varre-alternativo",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "igreja-inibicao-varre",
+            "titulo": "Igreja da Inibição",
+            "camada": "acessos",
+            "x": 71.386624,
+            "y": 114.242187,
+            "texto": "Suba pela Vila da Chama Frenética. Use o pano de Varré na donzela morta dentro da igreja e volte para entregar o pano.",
+            "termos_busca": "Church of Inhibition",
+            "capitulo": "mohgwyn",
+            "passo": "varre-alternativo",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "acesso-mohgwyn-campo-neve",
+            "titulo": "Acesso ao portal de Mohgwyn",
+            "camada": "acessos",
+            "x": 132.793136,
+            "y": 71.703125,
+            "texto": "O ponto indica a área da invasão do Nobre Sanguíneo, a noroeste das ruínas de Yelough Anix. Procure o portal ensanguentado na borda do penhasco para entrar no palácio. Dentro do palácio, a pedra sombria fica num baú do pátio dos Albinaurics antes do elevador de Mohg.",
+            "termos_busca": "Sanguine Noble Hood",
+            "capitulo": "mohgwyn",
+            "passo": "palacio-mohgwyn",
+            "passosRelacionados": [
+              {
+                "capitulo": "mohgwyn",
+                "passo": "mohg-sangue"
+              }
+            ],
+            "conquistas": [
+              "mohg-lorde-do-sangue",
+              "arma-matadora-de-deuses"
+            ],
+            "itens": [
+              "pedra-sombria-ancia"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "sino-sombrio-varanda-farum",
+            "titulo": "Sino Sombrio na Varanda da Tempestade",
+            "camada": "coletas",
+            "x": 214.28506,
+            "y": 126.9375,
+            "texto": "Procure o sino [4] no cadáver à beira da varanda. Entregue-o às Gêmeas Idosas para comprar as pedras [7] e [8].",
+            "termos_busca": "Somberstone Miner's Bell Bearing 4",
+            "capitulo": "mohgwyn",
+            "passo": "arma-maxima",
+            "passosRelacionados": [
+              {
+                "capitulo": "farum-azula",
+                "passo": "dupla"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dupla-pele-divina-farum",
+            "titulo": "Dupla da Pele Divina no Templo do Dragão",
+            "camada": "chefes",
+            "x": 216.871766,
+            "y": 123.828125,
+            "texto": "Use os pilares como cobertura durante a luta. Depois da vitória, saia pela passagem ao norte do altar em direção à área do telhado.",
+            "termos_busca": "Dragon Temple Altar",
+            "capitulo": "farum-azula",
+            "passo": "dupla",
+            "passosRelacionados": [
+              {
+                "capitulo": "farum-azula",
+                "passo": "templo-ate-ponte"
+              }
+            ],
+            "conquistas": [
+              "dupla-pele-divina"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "telhado-templo-dragao",
+            "titulo": "Telhado do Templo do Dragão",
+            "camada": "gracas",
+            "x": 218.707409,
+            "y": 119.625,
+            "texto": "Desça perto da torre, atravesse o caminho das aves e siga na direção do dragão que lança raios. A subida a oeste leva à capela e ao elevador.",
+            "termos_busca": "Dragon Temple Rooftop",
+            "capitulo": "farum-azula",
+            "passo": "templo-ate-ponte",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "pedra-sombria-farum",
+            "titulo": "Pedra de Forja Dracônica Sombria de Farum Azula",
+            "camada": "coletas",
+            "x": 220.669722,
+            "y": 123.554687,
+            "texto": "Procure a pedra no pavilhão atrás do dragão dos raios, depois da Graça do telhado. Ela também serve para levar uma arma sombria ao +10.",
+            "termos_busca": "Somber Ancient Dragon Smithing Stone - Crumbling Farum Azula",
+            "capitulo": "farum-azula",
+            "passo": "templo-ate-ponte",
+            "passosRelacionados": [
+              {
+                "capitulo": "mohgwyn",
+                "passo": "arma-maxima"
+              }
+            ],
+            "conquistas": [
+              "arma-matadora-de-deuses"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "sino-sombrio-grande-ponte",
+            "titulo": "Sino Sombrio abaixo da Grande Ponte",
+            "camada": "coletas",
+            "x": 217.66812,
+            "y": 122.132812,
+            "texto": "Passe pelos homens-fera da capela antes do elevador da ponte. Pegue o sino [5] no cadáver diante do altar para liberar a pedra [9].",
+            "termos_busca": "Somberstone Miner's Bell Bearing 5",
+            "capitulo": "mohgwyn",
+            "passo": "arma-maxima",
+            "passosRelacionados": [
+              {
+                "capitulo": "farum-azula",
+                "passo": "templo-ate-ponte"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "graca-grande-ponte",
+            "titulo": "Ao Lado da Grande Ponte",
+            "camada": "gracas",
+            "x": 218.441775,
+            "y": 121.992187,
+            "texto": "A subida leva a Maliketh. Na direção oposta ficam Bernahl e o baú do talismã. Para Placidusax, desça pelo elevador e procure as plataformas abaixo do penhasco.",
+            "termos_busca": "Beside the Great Bridge",
+            "capitulo": "farum-azula",
+            "passo": "templo-ate-ponte",
+            "passosRelacionados": [
+              {
+                "capitulo": "farum-azula",
+                "passo": "bernahl"
+              },
+              {
+                "capitulo": "farum-azula",
+                "passo": "placidusax"
+              },
+              {
+                "capitulo": "farum-azula",
+                "passo": "maliketh"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "bernahl-farum",
+            "titulo": "Invasão de Bernahl em Farum Azula",
+            "camada": "coletas",
+            "x": 220.144652,
+            "y": 121.3125,
+            "texto": "Da Graça da ponte, tome o lado oposto à subida de Maliketh e desça para a passarela. Vença Bernahl para receber o cetro.",
+            "termos_busca": "Devourer's Scepter",
+            "capitulo": "farum-azula",
+            "passo": "bernahl",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "armas-lendarias"
+            ],
+            "itens": [
+              "cetro-do-devorador"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "talisma-velho-lorde-farum",
+            "titulo": "Talismã do Velho Lorde",
+            "camada": "coletas",
+            "x": 220.22339,
+            "y": 120.734375,
+            "texto": "No caminho de Bernahl, siga até a sala no fim da passarela e abra o baú guardado pelos homens-fera.",
+            "termos_busca": "Old Lord's Talisman",
+            "capitulo": "farum-azula",
+            "passo": "bernahl",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "talisma-lorde-anciao"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "arena-placidusax",
+            "titulo": "Lorde Dragão Placidusax",
+            "camada": "chefes",
+            "x": 216.566733,
+            "y": 126.210937,
+            "texto": "Da parte baixa do elevador da ponte, desça pelas lajes do penhasco e escolha deitar no espaço sem ossos. Use a Agulha de Miquella dentro da arena se quiser reabrir as outras opções de final.",
+            "termos_busca": "Remembrance of the Dragonlord",
+            "capitulo": "farum-azula",
+            "passo": "placidusax",
+            "passosRelacionados": [
+              {
+                "capitulo": "finais",
+                "passo": "agulha"
+              }
+            ],
+            "conquistas": [
+              "placidusax"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "maliketh-grande-ponte",
+            "titulo": "Maliketh no topo da Grande Ponte",
+            "camada": "chefes",
+            "x": 221.286358,
+            "y": 125.453125,
+            "texto": "Confirme a Seta de Gransax antes de lutar. Suba a ponte, passe pelo Sentinela Dracônico e enfrente Maliketh. A vitória muda a Capital Real para a capital em cinzas.",
+            "termos_busca": "Remembrance of the Black Blade",
+            "capitulo": "farum-azula",
+            "passo": "maliketh",
+            "conquistas": [
+              "maliketh"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "oneil-pantano-aeonia",
+            "titulo": "Comandante O’Neil no Pântano de Aeonia",
+            "camada": "chefes",
+            "x": 142.777572,
+            "y": 180.96875,
+            "texto": "Vença O’Neil no pântano e leve a Agulha de Ouro Puro à cabana de Gowry, ao sul de Sellia.",
+            "termos_busca": "Unalloyed Gold Needle",
+            "capitulo": "finais",
+            "passo": "agulha",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "cabana-gowry",
+            "titulo": "Cabana de Gowry",
+            "camada": "acessos",
+            "x": 148.488989,
+            "y": 180.351562,
+            "texto": "Entregue a agulha a Gowry e recarregue para buscá-la consertada. Volte a falar com Millicent aqui depois da Igreja da Praga.",
+            "termos_busca": "Gowry's Shack",
+            "capitulo": "finais",
+            "passo": "agulha",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "igreja-praga-millicent",
+            "titulo": "Igreja da Praga e Millicent",
+            "camada": "acessos",
+            "x": 150.50445,
+            "y": 178.296875,
+            "texto": "Entregue a agulha consertada à Millicent. Descanse e esgote o diálogo antes de seguir com a missão em Altus.",
+            "termos_busca": "Church of the Plague",
+            "capitulo": "finais",
+            "passo": "agulha",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "protese-valquiria-castelo-sombreado",
+            "titulo": "Prótese da Valquíria no Castelo Sombreado",
+            "camada": "coletas",
+            "x": 79.965082,
+            "y": 80.421875,
+            "texto": "Abra o baú da torre noroeste do castelo e leve a prótese à Millicent na Colina com Vista para a Térvore.",
+            "termos_busca": "Valkyrie's Prosthesis",
+            "capitulo": "finais",
+            "passo": "agulha",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "colina-tervore-millicent",
+            "titulo": "Colina com Vista para a Térvore",
+            "camada": "gracas",
+            "x": 75.504004,
+            "y": 99.507812,
+            "texto": "Procure Millicent perto da Graça e entregue a Prótese da Valquíria antes de ir a Dominula.",
+            "termos_busca": "Erdtree-Gazing Hill",
+            "capitulo": "finais",
+            "passo": "agulha",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dominula-millicent",
+            "titulo": "Dominula, Vila do Moinho",
+            "camada": "acessos",
+            "x": 98.957542,
+            "y": 79.773437,
+            "texto": "Suba ao topo da vila e vença o Apóstolo da Pele Divina. Descanse e fale com Millicent na Graça que surge após a luta.",
+            "termos_busca": "Dominula, Windmill Village",
+            "capitulo": "finais",
+            "passo": "agulha",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "vale-nevado-millicent",
+            "titulo": "Ruínas do Vale Nevado Antigo",
+            "camada": "gracas",
+            "x": 156.910649,
+            "y": 71.179687,
+            "texto": "Converse com Millicent junto à Graça antes de reencontrá-la na Sala de Oração em Elphael.",
+            "termos_busca": "Ancient Snow Valley Ruins",
+            "capitulo": "finais",
+            "passo": "agulha",
+            "conquistas": [],
+            "itens": [],
             "spoiler": null
           }
         ]

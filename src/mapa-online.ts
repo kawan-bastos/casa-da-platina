@@ -5,10 +5,12 @@ import { usarPublicacaoOficial } from './publicacao-oficial';
 import { ehTexto } from './validacao-do-guia-online';
 
 export type VinculoDoMapaDoWitcher = { capitulo: string; passo: number; listas: string[]; itens?: string[]; rotulo?: string };
+type PassoRelacionado = { capitulo: string; passo?: string };
 export type PontoPublicado = MarcadorDeMapa & {
   icone?: string;
   capitulo?: string;
   passo?: string;
+  passosRelacionados?: (PassoRelacionado & { passo: string })[];
   coordenada_original?: [number, number];
   guia?: VinculoDoMapaDoWitcher;
   expansao?: 'Hearts of Stone' | 'Blood and Wine';
@@ -29,6 +31,11 @@ export type MapaPublicado = Omit<Mapa, 'regioes' | 'camadas'> & {
   camadas: (Mapa['camadas'][number] & { icone?: string })[];
 };
 export type MapaIncluido = { versao: string; dados: MapaPublicado };
+
+export function passosDoPontoOficial(ponto: PontoPublicado): PassoRelacionado[] {
+  if (!ponto.capitulo) return [];
+  return [{ capitulo: ponto.capitulo, passo: ponto.passo }, ...(ponto.passosRelacionados ?? [])];
+}
 
 const ehNumero = (valor: unknown): valor is number => typeof valor === 'number' && Number.isFinite(valor);
 const idsValidos = (valor: unknown) => Array.isArray(valor) && valor.every(ehIdentificador);
@@ -71,7 +78,10 @@ function pontoValido(valor: unknown, largura: number, altura: number, ladrilhado
   return valor.x >= 0 && valor.x <= largura && valor.y >= 0 && valor.y <= altura
     && (valor.icone === undefined || ehMidiaDeGuiaOficial(valor.icone))
     && (valor.capitulo === undefined || ehIdentificador(valor.capitulo))
-    && (valor.passo === undefined || (ehIdentificador(valor.capitulo) && ehIdentificador(valor.passo)));
+    && (valor.passo === undefined || (ehIdentificador(valor.capitulo) && ehIdentificador(valor.passo)))
+    && (valor.passosRelacionados === undefined || (ehIdentificador(valor.capitulo) && Array.isArray(valor.passosRelacionados)
+      && valor.passosRelacionados.every((vinculo) => ehObjeto(vinculo)
+        && ehIdentificador(vinculo.capitulo) && ehIdentificador(vinculo.passo))));
 }
 
 export function lerMapaCompleto({ mapa }: Record<string, unknown>, ladrilhado = false): MapaPublicado | undefined {

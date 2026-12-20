@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type { CartografiaDoMapa, IconeDoMapa } from './cartografia-do-witcher';
 import { alvoDoPassoDoGuiaOficial, caminhoDaFichaOficial, type OrigemDaFicha } from './destinos-do-inicio';
 import type { ConquistaDaFicha, DadosDaFichaOficial } from './formato-do-guia-oficial';
-import type { MapaPublicado, PontoPublicado } from './mapa-online';
+import { passosDoPontoOficial, type MapaPublicado, type PontoPublicado } from './mapa-online';
 import { midiaDoMapaOficial } from './mapas-oficiais-incluidos';
 import { CreditosDoMapa, MapasDoJogo } from './mapas-do-jogo';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
@@ -61,16 +61,26 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
 
   function vinculos(ponto: MarcadorVisivel) {
     const marcadorPublicado = pontosPorId.get(ponto.identificador);
-    const capitulo = dados.capitulos.find(({ id }) => id === marcadorPublicado?.capitulo);
-    const passo = capitulo?.passos.find(({ id }) => id && id === marcadorPublicado?.passo);
+    const passos = marcadorPublicado ? passosDoPontoOficial(marcadorPublicado) : [];
+    const destinos = passos.flatMap((vinculo) => {
+      const capitulo = dados.capitulos.find(({ id }) => id === vinculo.capitulo);
+      if (!capitulo) return [];
+      const passo = capitulo.passos.find(({ id }) => id && id === vinculo.passo);
+      const alvo = passo?.id ? alvoDoPassoDoGuiaOficial(capitulo.id, passo.id) : `guia-etapa-${capitulo.id}`;
+      return [{ alvo, titulo: passo?.titulo ?? capitulo.titulo }];
+    });
+    const [principal, ...outrosPassos] = destinos;
     const metas = conquistas.filter(({ id }) => ponto.conquistas.includes(id));
     const itens = listas.flatMap(({ itens }) => itens).filter(({ id }) => ponto.itens.includes(id));
-    if (!capitulo && !metas.length && !itens.length) return null;
+    if (!principal && !metas.length && !itens.length) return null;
+    const roteiro = (alvo: string) => caminhoDaFichaOficial(id, { secao: 'guia', parte: 'roteiro', alvo }, origem);
     return <nav className="vinculos-guia-publicado" aria-label="Vínculos com o guia">
-      {capitulo && <a href={caminhoDaFichaOficial(id, { secao: 'guia', parte: 'roteiro',
-        alvo: passo?.id ? alvoDoPassoDoGuiaOficial(capitulo.id, passo.id) : `guia-etapa-${capitulo.id}`, }, origem)}>
-        Ver no roteiro · {passo?.titulo ?? capitulo.titulo}
-      </a>}
+      {principal && <a href={roteiro(principal.alvo)}>Ver no roteiro · {principal.titulo}</a>}
+      {outrosPassos.length > 0 && <details className="orientacao-do-local" key={ponto.identificador}>
+        <summary>Outros passos neste local</summary>
+        <ul className="vinculos-guia-publicado">{outrosPassos.map(({ alvo, titulo }) =>
+          <li key={alvo}><a href={roteiro(alvo)}>{titulo}</a></li>)}</ul>
+      </details>}
       {metas.map((meta) => <a key={meta.id} href={caminhoDaFichaOficial(id, {
         secao: 'guia', parte: meta.expansao ? 'expansoes' : 'jogo-base', expansao: meta.expansao, alvo: 'guia-conquista-' + meta.id,
       }, origem)}>{meta.titulo}{metasConcluidas.has(meta.id) && ' · Desbloqueado'}</a>)}
