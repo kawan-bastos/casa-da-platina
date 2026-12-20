@@ -5,7 +5,7 @@ import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
 import { caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
   PreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
-  focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
+  focarAoReabrirGuia, focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
   ObjetivosDoGuia, PassoDoGuia, SecaoDaEstruturaDoGuia, SeletorDePlataformaDoGuia, VideoDoPasso,
 } from './estrutura-do-guia';
 import { lerFichaOficial, type ConquistaDaFicha, type DadosDaFichaOficial, type EdicaoDaFicha } from './formato-do-guia-oficial';
@@ -20,6 +20,7 @@ import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 type Secao = { parte: ParteDoGuia; expansao?: string; titulo: string; icone: 'informacao' | 'lista' | 'trofeu' | 'livro' };
 const preparo: Secao = { parte: 'preparacao', titulo: 'Antes de começar', icone: 'informacao' };
 const idDaSecao = ({ parte, expansao }: Secao) => expansao ? `oficial-expansao-${expansao}` : `oficial-${parte}`;
+const idDoPasso = (capitulo: string, passo: string) => `guia-etapa-${capitulo}-passo-${passo}`;
 const fontesIncluidasDeAShortHike = new Map(
   lerFichaOficial(shortHikeIncluido)?.fontes?.map((fonte) => [fonte.endereco, fonte] as const),
 );
@@ -123,8 +124,9 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
     : { parte: destino?.secao === 'roteiro' ? 'roteiro' : destino?.secao === 'checklists' ? 'checklist' : undefined,
       alvo: destino?.secao === 'roteiro' && destino.etapa ? `guia-etapa-${destino.etapa}` : undefined, expansao: undefined };
   const secao = secoes.find((item) => item.parte === parte && item.expansao === expansao) ?? preparo;
-  const solicitada = alvo?.startsWith('guia-etapa-') ? alvo.slice('guia-etapa-'.length) : undefined;
-  const capitulo = capitulos.find((item) => item.id === (solicitada ?? avancado?.etapa_atual)) ?? capitulos[0];
+  const capituloSolicitado = alvo?.startsWith('guia-etapa-') ? capitulos.find(({ id }) => alvo === `guia-etapa-${id}`)
+    ?? capitulos.find(({ id, passos }) => passos.some((passo) => passo.id && alvo === idDoPasso(id, passo.id))) : undefined;
+  const capitulo = capituloSolicitado ?? capitulos.find(({ id }) => id === avancado?.etapa_atual) ?? capitulos[0];
   const posicao = capitulos.indexOf(capitulo);
   const idDoCapitulo = `guia-etapa-${capitulo.id}`;
   const foco = alvo ?? (secao.parte === 'roteiro' && destino?.secao === 'roteiro' ? idDoCapitulo : idDaSecao(secao));
@@ -147,6 +149,9 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   const metasDoCapitulo = conquistas.filter((meta) => meta.capitulo === capitulo.id);
   const rotulo = edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas';
   const icone = (meta: ConquistaDaFicha) => <IconeDaConquista publica arquivo={meta.icone ?? null} pendente={!marcadas.has(meta.id)} />;
+  const cartao = (meta: ConquistaDaFicha) => <CartaoDeConquistaDoPasso
+    href={caminho(meta.expansao ? 'expansoes' : 'jogo-base', `guia-conquista-${meta.id}`, meta.expansao)}
+    titulo={meta.titulo} descricao={meta.descricao} icone={icone(meta)} concluida={marcadas.has(meta.id)} />;
   const pontos = mapa?.regioes.flatMap(({ marcadores }) => marcadores) ?? [];
   function linksDoMapa(inclui: (ponto: PontoPublicado) => boolean, titulo?: string) {
     const vinculados = pontos.filter(inclui);
@@ -200,17 +205,18 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           retomada={etapaSalva && etapaSalva !== capitulo.id ? caminhoDoCapitulo(etapaSalva) : undefined}
           aoSalvar={avancado && (() => progresso.salvar({ tipo: 'etapa_atual', identificador: capitulo.id }, 'roteiro'))}>
           {capitulo.aviso && <AvisoDoGuia titulo="Antes de avançar">{capitulo.aviso}</AvisoDoGuia>}
-          <ol className="passos-do-capitulo">{capitulo.passos.map(({ titulo, onde, aviso, instrucoes, conferir, foto, video }, i) => (
-            <PassoDoGuia key={i} titulo={titulo} onde={onde} antes={aviso} como={instrucoes.join('\n')} conferir={conferir}
-              midia={foto && <FotoDoPasso {...foto} />} video={video && <VideoDoPasso publica {...video} />} />
-          ))}</ol>
+          <ol className="passos-do-capitulo">{capitulo.passos.map(({ id, titulo, onde, aviso, instrucoes, conferir, foto, video }, i) => {
+            const metas = id ? metasDoCapitulo.filter((meta) => meta.passos?.at(-1) === id) : [];
+            return <PassoDoGuia key={id ?? i} id={id && idDoPasso(capitulo.id, id)}
+              titulo={titulo} onde={onde} antes={aviso} como={instrucoes.join('\n')} conferir={conferir}
+              midia={foto && <FotoDoPasso {...foto} />} video={video && <VideoDoPasso publica {...video} />}>
+              {metas.length > 0 && <ul className="cartoes-das-metas">{metas.map((meta) => <li key={meta.id}>{cartao(meta)}</li>)}</ul>}
+            </PassoDoGuia>;
+          })}</ol>
           <div className="fecho-do-capitulo">
             {metasDoCapitulo.length > 0 && <GrupoRecolhivelDoCapitulo titulo={`${edicao.plataforma === 'playstation' ? 'Troféus' : 'Conquistas'} deste capítulo`}
               quantidade={metasDoCapitulo.length} classe="conquistas-do-capitulo">
-              <ul className="cartoes-das-metas">{metasDoCapitulo.map((meta) => <li key={meta.id}>
-                <CartaoDeConquistaDoPasso href={caminho(meta.expansao ? 'expansoes' : 'jogo-base', `guia-conquista-${meta.id}`, meta.expansao)}
-                  titulo={meta.titulo} descricao={meta.descricao} icone={icone(meta)} concluida={marcadas.has(meta.id)} />
-              </li>)}</ul>
+              <ul className="cartoes-das-metas">{metasDoCapitulo.map((meta) => <li key={meta.id}>{cartao(meta)}</li>)}</ul>
             </GrupoRecolhivelDoCapitulo>}
             <ColecionaveisDoCapitulo listas={listasDoCapitulo.filter((lista) => coletas.has(lista.identificador))}
               destino={(lista, item) => caminho('checklist', item ? `guia-item-${item.identificador}` : `guia-lista-${lista.identificador}`)} />
@@ -236,14 +242,20 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           const relacionado = capitulos.find(({ id }) => id === meta?.capitulo);
           if (!relacionado) return [];
           const titulos = id === idDoGuiaDeAShortHike ? passosDeAShortHike.get(identificador) : undefined;
-          const passos = titulos ? relacionado.passos.filter(({ titulo }) => titulos.includes(titulo))
+          const passos = meta?.passos ? relacionado.passos.filter(({ id }) => id && meta.passos?.includes(id))
+            : titulos ? relacionado.passos.filter(({ titulo }) => titulos.includes(titulo))
             : dados.conquistas.filter(({ capitulo }) => capitulo === relacionado.id).length === 1 ? relacionado.passos : [];
           return passos.map(({ titulo, onde, instrucoes, aviso, conferir }, indice) => ({
             titulo, onde, como: instrucoes.join('\n'), antes: aviso ?? (indice === 0 ? relacionado.aviso : undefined), conferir,
           }));
         }}
-        detalhes={(meta) => <><a href={caminho('roteiro', `guia-etapa-${porMeta.get(meta.identificador)?.capitulo}`)}>Ver no roteiro</a>
-          {links(meta.listas)}{linksDoMapa((ponto) => ponto.conquistas.includes(meta.identificador))}</>} />}
+        detalhes={(meta) => {
+          const objetivo = porMeta.get(meta.identificador)!;
+          const primeiro = objetivo.passos?.[0];
+          const destino = primeiro ? idDoPasso(objetivo.capitulo, primeiro) : `guia-etapa-${objetivo.capitulo}`;
+          return <><a href={caminho('roteiro', destino)} onClick={(evento) => focarAoReabrirGuia(evento, destino)}>Ver no roteiro</a>
+            {links(meta.listas)}{linksDoMapa((ponto) => ponto.conquistas.includes(meta.identificador))}</>;
+        }} />}
       {secao.parte === 'checklist' && <ChecklistDoGuia key={edicao.id}
         grupos={verificacoes.map((lista) => ({
           lista, id: `guia-lista-${lista.identificador}`,

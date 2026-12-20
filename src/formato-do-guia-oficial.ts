@@ -13,11 +13,11 @@ type Foto = { imagem: string; descricao: string };
 type Video = { video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string };
 type VinculoSteamDaEdicao = { appId: number; conquistas: Readonly<Record<string, string>> };
 export type EdicaoDaFicha = { id: string; plataforma: PlataformaDaFicha; rotulo: string; platina?: string; steam?: VinculoSteamDaEdicao };
-type Passo = { titulo: string; onde: string; instrucoes: string[]; conferir: string; aviso?: string; foto?: Foto; video?: Video };
+type Passo = { id?: string; titulo: string; onde: string; instrucoes: string[]; conferir: string; aviso?: string; foto?: Foto; video?: Video };
 export type CapituloDaFicha = { id: string; titulo: string; local: string; aviso?: string; expansao?: string; passos: Passo[]; listas?: string[] };
 export type ConquistaDaFicha = {
   id: string; titulo: string; descricao: string; capitulo: string; expansao?: string;
-  edicoes?: string[]; listas?: string[]; oculta?: boolean; icone?: string;
+  edicoes?: string[]; listas?: string[]; passos?: string[]; oculta?: boolean; icone?: string;
 };
 type BlocoDaPreparacaoOficial = { titulo: string; paragrafos: string[]; grupo?: 'acompanhamento' };
 type ListaDaFicha = { id: string; titulo: string; colecionaveis?: boolean; edicoes?: string[]; itens: { id: string; texto: string }[] };
@@ -74,6 +74,7 @@ function vinculoSteamValido(valor: unknown) {
 
 function passoValido(valor: Objeto) {
   return [valor.titulo, valor.onde, valor.conferir].every(ehTexto) && temTextos(valor.instrucoes)
+    && opcional(valor.id, ehIdentificador)
     && opcional(valor.aviso, ehTexto) && opcional(valor.foto, (foto) => ehObjeto(foto) && imagem(foto))
     && opcional(valor.video, (video) => ehObjeto(video) && ehVideoDoGuia(video) && opcional(video.resumo, ehTexto));
 }
@@ -112,10 +113,16 @@ export function lerFichaOficial(valor: Objeto, anterior?: DadosDaFichaOficial): 
     && opcional(capitulo.aviso, ehTexto) && opcional(capitulo.expansao, (id) => idsDeExpansao.has(id))
     && listaDe(capitulo.passos, passoValido) && capitulo.passos.length > 0
     && idsValidos(capitulo.listas, idsDeLista)) || !capitulos.length) return;
-  const idsDeCapitulo = new Set(capitulos.map(({ id }) => id));
-  if (!listaDe(conquistas, (meta) => tituloEId(meta) && ehTexto(meta.descricao) && idsDeCapitulo.has(meta.capitulo)
+  const passosPorCapitulo = new Map(capitulos.map(({ id, passos }) => {
+    const ids = (passos as Objeto[]).flatMap((passo) => passo.id === undefined ? [] : [passo.id]);
+    const distintos = new Set(ids);
+    return [id, { ids: distintos, validos: distintos.size === ids.length }] as const;
+  }));
+  if ([...passosPorCapitulo.values()].some(({ validos }) => !validos)) return;
+  if (!listaDe(conquistas, (meta) => tituloEId(meta) && ehTexto(meta.descricao) && passosPorCapitulo.has(meta.capitulo)
     && opcional(meta.expansao, (id) => idsDeExpansao.has(id)) && idsValidos(meta.edicoes, idsDeEdicao)
     && idsValidos(meta.listas, idsDeLista) && opcional(meta.oculta, (oculta) => typeof oculta === 'boolean')
+    && idsValidos(meta.passos, passosPorCapitulo.get(meta.capitulo)!.ids)
     && opcional(meta.icone, ehMidiaDeGuiaOficial))) return;
 
   const dados = ficha as DadosDaFichaOficial;
@@ -133,6 +140,8 @@ export function lerFichaOficial(valor: Objeto, anterior?: DadosDaFichaOficial): 
     || !dados.edicoes.every((edicao) => !edicao.platina || dados.conquistas.some((meta) =>
       meta.id === edicao.platina && !meta.expansao && (!meta.edicoes || meta.edicoes.includes(edicao.id))))) return;
   if (anterior) {
+    if (!anterior.capitulos.every(({ id, passos }) => passos.every((passo) =>
+      !passo.id || passosPorCapitulo.get(id)?.ids.has(passo.id)))) return;
     const listasNovas = new Map(dados.listas.map((lista) => [lista.id, lista.itens]));
     if (!anterior.listas.every((lista) => preservaIds(listasNovas.get(lista.id) ?? [], lista.itens, id))) return;
   }

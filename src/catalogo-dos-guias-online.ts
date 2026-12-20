@@ -18,6 +18,7 @@ export type EntradaDeGuiaOnline = ResumoDeGuiaOnline & {
   ficha?: {
     formato: 1; imagem?: string; arte?: string; resumo: string; colecao?: (typeof colecoesOficiais)[number];
     destaque?: true;
+    fonteDaDificuldade?: { nome: string; url: string };
   };
 };
 
@@ -61,7 +62,18 @@ function lerResumoDaFicha(valor: unknown): EntradaDeGuiaOnline['ficha'] {
     formato: 1, resumo: valor.resumo, imagem: ehMidiaDeGuiaOficial(valor.imagem) ? valor.imagem : undefined,
     arte: ehMidiaDeGuiaOficial(valor.arte) ? valor.arte : undefined,
     colecao: colecoesOficiais.find((colecao) => colecao === valor.colecao), destaque: valor.destaque === true ? true : undefined,
+    fonteDaDificuldade: lerFonteDaDificuldade(valor.fonteDaDificuldade),
   };
+}
+
+function lerFonteDaDificuldade(valor: unknown) {
+  if (!ehObjeto(valor) || typeof valor.nome !== 'string' || !valor.nome.trim() || typeof valor.url !== 'string') return;
+  try {
+    const url = new URL(valor.url);
+    if (url.protocol === 'https:' && url.hostname.includes('.') && !url.username && !url.password && !url.port) {
+      return { nome: valor.nome, url: url.href };
+    }
+  } catch { /* Estimativas antigas podem não ter uma fonte cadastrada. */ }
 }
 
 function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {
@@ -88,6 +100,10 @@ function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {
 
 const fichasIncluidas = lerCatalogo(catalogoIncluido).filter(({ ficha }) => ficha);
 
+function completarCatalogo(guias: EntradaDeGuiaOnline[]) {
+  return [...guias, ...fichasIncluidas.filter(({ id }) => !guias.some((guia) => guia.id === id))];
+}
+
 export function consultarCatalogo() {
   consulta ??= invoke<unknown>('baixar_catalogo_dos_guias')
     .then((valor) => {
@@ -105,7 +121,7 @@ export function consultarCatalogo() {
 export function usarEstadoDoCatalogoDeGuias() {
   const [catalogo, definirCatalogo] = useState(() => {
     const guardado = lerCache(chaveDoCatalogo);
-    return guardado ? lerCatalogo(guardado) : fichasIncluidas;
+    return guardado ? completarCatalogo(lerCatalogo(guardado)) : fichasIncluidas;
   });
   const [estado, definirEstado] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
   const [tentativa, definirTentativa] = useState(0);
@@ -118,7 +134,7 @@ export function usarEstadoDoCatalogoDeGuias() {
     function atualizar() {
       void consultarCatalogo().then((guias) => {
         if (vigente) {
-          definirCatalogo(guias);
+          definirCatalogo(completarCatalogo(guias));
           definirEstado('pronto');
         }
       }).catch(() => { if (vigente) definirEstado('erro'); });

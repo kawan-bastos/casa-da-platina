@@ -77,7 +77,7 @@ function ArteDoGuia({ imagem }: { imagem?: string }) {
 }
 
 type CartaoVisivel = Pick<Cartao, 'plataformas' | 'estimativas' | 'semPerdiveis' | 'descricao'> & {
-  id: string; titulo: string; href: string; imagem?: string; fonte?: Cartao['fonte'];
+  id: string; titulo: string; href: string; imagem?: string; fonte?: Cartao['fonte'] & { publica?: boolean };
 };
 
 function CartaoDoGuia({ cartao, situacao }: { cartao: CartaoVisivel; situacao?: Situacao }) {
@@ -88,7 +88,7 @@ function CartaoDoGuia({ cartao, situacao }: { cartao: CartaoVisivel; situacao?: 
     if (!isTauri() || (evento.type === 'auxclick' && evento.button !== 1)) return;
     evento.preventDefault();
     definirErroAoAbrirFonte(false);
-    void invoke('abrir_guia_no_navegador', { endereco: evento.currentTarget.href })
+    void invoke(fonte?.publica ? 'abrir_referencia_oficial' : 'abrir_guia_no_navegador', { endereco: evento.currentTarget.href })
       .catch(() => definirErroAoAbrirFonte(true));
   }
 
@@ -248,6 +248,7 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo }: Propriedad
             {oficiaisVisiveis.map((entrada) => <CartaoDoGuia key={`oficial-${entrada.id}`} situacao={porJogo.get(entrada.id)?.situacao} cartao={{
               ...entrada, href: caminhoDaFichaOficial(entrada.id), imagem: entrada.ficha?.arte,
               descricao: entrada.ficha?.resumo ?? '',
+              fonte: entrada.ficha?.fonteDaDificuldade && { ...entrada.ficha.fonteDaDificuldade, publica: true },
             }} />)}
           </ul>
         )}

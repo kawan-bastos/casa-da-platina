@@ -35,6 +35,25 @@ const cupheadNoMac = {
 };
 
 export const requisitosDeSistema = new Map<number, readonly RequisitosDaPlataforma[]>([
+  [1245620, [{
+    plataforma: 'Windows',
+    minimo: {
+      sistema: 'Windows 10 de 64 bits',
+      processador: 'Intel Core i5-8400 ou AMD Ryzen 3 3300X',
+      memoria: '12 GB',
+      video: 'GeForce GTX 1060 de 3 GB ou Radeon RX 580 de 4 GB',
+      armazenamento: '60 GB livres',
+      directX: '12',
+    },
+    recomendado: {
+      sistema: 'Windows 10 ou 11 de 64 bits',
+      processador: 'Intel Core i7-8700K ou AMD Ryzen 5 3600X',
+      memoria: '16 GB',
+      video: 'GeForce GTX 1070 de 8 GB ou Radeon RX Vega 56 de 8 GB',
+      armazenamento: '60 GB livres',
+      directX: '12',
+    },
+  }]],
   [292030, [{
     plataforma: 'Windows',
     minimo: {

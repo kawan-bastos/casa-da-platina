@@ -5,6 +5,7 @@ import { usarEstadoDoCatalogoDeGuias, type EntradaDeGuiaOnline } from './catalog
 import { caminhoDaFichaOficial, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import { FichaDeConquistas } from './ficha-de-conquistas';
+import { fichasOficiaisIncluidas } from './fichas-oficiais-incluidas';
 import { lerFichaOficial, type DadosDaFichaOficial, type EdicaoDaFicha } from './formato-do-guia-oficial';
 import { GuiaOficial } from './interface-do-guia-oficial';
 import { usarPublicacaoDoGuia } from './guia-online';
@@ -34,10 +35,8 @@ export function FichaDoGuiaOficial(propriedades: PropriedadesDaFicha) {
   </section>;
 }
 
-const fichaIncluidaDeAShortHike = lerFichaOficial(shortHikeIncluido);
-
 function FichaComPacote({ entrada, ...propriedades }: PropriedadesDaFicha & { entrada: EntradaDeGuiaOnline }) {
-  const incluida = entrada.id === idDoGuiaDeAShortHike ? fichaIncluidaDeAShortHike : undefined;
+  const incluida = fichasOficiaisIncluidas.get(entrada.id);
   const publicacao = usarPublicacaoDoGuia(entrada.id, 2, entrada, lerFichaOficial, undefined, incluida);
   const { erro, recarregar } = publicacao;
   const dados = publicacao.dados ?? incluida;
@@ -139,7 +138,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       acaoDaPlatina={acao} retomada={retomada ? { href: retomada, etapa: etapa?.titulo } : undefined}
       platina={{
         estimativas: entrada.estimativas, escopoDoTempo: dados.expansoes.length ? undefined : 'Jogo base',
-        temPerdiveis: !entrada.semPerdiveis, plataforma: edicao.rotulo,
+        temPerdiveis: !entrada.semPerdiveis, descricao: dados.sobrePlatina, plataforma: edicao.rotulo,
         unidade: edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas',
         progresso: medirConquistasDoJogoBase(objetivos, mostrarContagem ? marcadas : undefined, edicao.platina),
         integracao,
