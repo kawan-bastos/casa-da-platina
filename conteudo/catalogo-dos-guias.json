@@ -57,7 +57,7 @@
     {
       "id": "elden-ring",
       "versao": "1.0.1",
-      "mapa": { "formato": 2, "versao": "1.6.0" },
+      "mapa": { "formato": 2, "versao": "1.7.0" },
       "titulo": "Elden Ring",
       "plataformas": ["Steam", "Xbox", "PlayStation"],
       "estimativas": {
