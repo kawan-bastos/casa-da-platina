@@ -267,9 +267,10 @@
             "termos_busca": "Siofra River Well Mistwood Espírito Ancestral",
             "capitulo": "morne-e-siofra",
             "passo": "espirito-ancestral",
-            "conquistas": [
-              "espirito-ancestral"
+            "destinosNoMapa": [
+              "siofra-fundo-do-poco"
             ],
+            "conquistas": [],
             "itens": [],
             "spoiler": null
           },
@@ -303,26 +304,13 @@
               {
                 "capitulo": "fia",
                 "passo": "fortissax"
-              },
-              {
-                "capitulo": "capital-cinzas",
-                "passo": "conjuntos"
               }
             ],
-            "conquistas": [
-              "lagrima-imitadora",
-              "espirito-ancestral-nobre",
-              "gargulas-valentes",
-              "fortissax",
-              "cinzas-lendarias",
-              "magias-lendarias"
+            "destinosNoMapa": [
+              "nokron-cidade-eterna"
             ],
-            "itens": [
-              "cinzas-lagrima-imitadora",
-              "estrelas-pristinas",
-              "entrega-para-fia",
-              "sonho-de-fia"
-            ],
+            "conquistas": [],
+            "itens": [],
             "spoiler": null
           },
           {
@@ -538,6 +526,9 @@
                 "passo": "anel-ranni"
               }
             ],
+            "destinosNoMapa": [
+              "lago-podridao-margem"
+            ],
             "conquistas": [
               "rennala"
             ],
@@ -657,9 +648,10 @@
             "termos_busca": "Ainsel River Well",
             "capitulo": "caria-e-ainsel",
             "passo": "soldado-nokstella",
-            "conquistas": [
-              "soldado-draconiano-nokstella"
+            "destinosNoMapa": [
+              "ainsel-fundo-do-poco"
             ],
+            "conquistas": [],
             "itens": [],
             "spoiler": null
           },
@@ -911,20 +903,13 @@
               {
                 "capitulo": "ranni",
                 "passo": "astel"
-              },
-              {
-                "capitulo": "capital-cinzas",
-                "passo": "conjuntos"
               }
             ],
-            "conquistas": [
-              "astel",
-              "talismas-lendarios"
+            "destinosNoMapa": [
+              "ainsel-rio-principal"
             ],
-            "itens": [
-              "miniatura-de-ranni",
-              "lua-de-nokstella"
-            ],
+            "conquistas": [],
+            "itens": [],
             "spoiler": null
           },
           {
@@ -979,11 +964,9 @@
             "termos_busca": "Dark Moon Greatsword",
             "capitulo": "ranni",
             "passo": "altar-do-luar",
-            "passosRelacionados": [
-              {
-                "capitulo": "capital-cinzas",
-                "passo": "conjuntos"
-              }
+            "passosRelacionados": [],
+            "destinosNoMapa": [
+              "ainsel-astel-arena"
             ],
             "conquistas": [
               "armas-lendarias"
@@ -1380,7 +1363,7 @@
             "camada": "acessos",
             "x": 115.707524,
             "y": 101.445312,
-            "texto": "Parta da Varanda da Avenida e pule a mureta para alcançar o poço. Abra os atalhos até Mohg, o Agouro. Deixe a porta dos Três Dedos para a escolha do último final.",
+            "texto": "Parta da Varanda da Avenida e pule a mureta para alcançar o poço. Abra os atalhos até Mohg, o Agouro. Deixe a porta dos Três Dedos para a escolha do último final. Os marcadores internos indicam as posições projetadas sobre o mapa da capital.",
             "termos_busca": "Subterranean Shunning-Grounds",
             "capitulo": "leyndell",
             "passo": "esgoto-atalhos",
@@ -1394,12 +1377,11 @@
                 "passo": "chama-frenetica"
               }
             ],
-            "conquistas": [
-              "mohg-o-agouro"
+            "destinosNoMapa": [
+              "esgoto-graca-beira-da-estrada"
             ],
-            "itens": [
-              "subsolo-aberto"
-            ],
+            "conquistas": [],
+            "itens": [],
             "spoiler": null
           },
           {
@@ -1886,9 +1868,10 @@
                 "passo": "mohg-sangue"
               }
             ],
-            "conquistas": [
-              "mohg-lorde-do-sangue"
+            "destinosNoMapa": [
+              "mohgwyn-entrada-mausoleu"
             ],
+            "conquistas": [],
             "itens": [],
             "spoiler": null
           },
@@ -1936,13 +1919,11 @@
                 "passo": "mohg-sangue"
               }
             ],
-            "conquistas": [
-              "mohg-lorde-do-sangue",
-              "arma-matadora-de-deuses"
+            "destinosNoMapa": [
+              "mohgwyn-trilha-do-palacio"
             ],
-            "itens": [
-              "pedra-sombria-ancia"
-            ],
+            "conquistas": [],
+            "itens": [],
             "spoiler": null
           },
           {
@@ -2252,6 +2233,1031 @@
             "capitulo": "finais",
             "passo": "agulha",
             "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "esgoto-graca-beira-da-estrada",
+            "titulo": "Subterrâneo à Beira da Estrada · Leyndell",
+            "camada": "gracas",
+            "x": 115.933896,
+            "y": 101.273437,
+            "texto": "A Graça fica sob a capital. Desça o poço, passe pelo primeiro portão e procure a sala lateral iluminada no corredor dos Agouros. Abra primeiro os atalhos descritos no roteiro.",
+            "termos_busca": "Underground Roadside",
+            "capitulo": "leyndell",
+            "passo": "esgoto-atalhos",
+            "destinosNoMapa": [
+              "poco-esgoto-leyndell",
+              "esgoto-abismo-renegados"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "esgoto-abismo-renegados",
+            "titulo": "Abismo dos Renegados · Esgoto de Leyndell",
+            "camada": "gracas",
+            "x": 118.528038,
+            "y": 101.398437,
+            "texto": "Pela tubulação do nível superior, siga os desvios do roteiro até a escada e o elevador final. Acenda a Graça antes da névoa de Mohg.",
+            "termos_busca": "Forsaken Depths",
+            "capitulo": "leyndell",
+            "passo": "mohg-agouro",
+            "destinosNoMapa": [
+              "esgoto-catedral-mohg"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "esgoto-catedral-mohg",
+            "titulo": "Catedral dos Renegados · Mohg, o Agouro",
+            "camada": "chefes",
+            "x": 122.496,
+            "y": 99.742,
+            "texto": "Na arena sob Leyndell, derrote Mohg, o Agouro. Golpeie o altar atrás do baú para abrir o caminho. Deixe a porta dos Três Dedos para a hora de escolher o último final.",
+            "termos_busca": "Cathedral of the Forsaken",
+            "capitulo": "leyndell",
+            "passo": "mohg-agouro",
+            "passosRelacionados": [
+              {
+                "capitulo": "finais",
+                "passo": "chama-frenetica"
+              }
+            ],
+            "destinosNoMapa": [
+              "esgoto-proscricao-chama"
+            ],
+            "conquistas": [
+              "mohg-o-agouro"
+            ],
+            "itens": [
+              "subsolo-aberto"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "esgoto-proscricao-chama",
+            "titulo": "Proscrição da Chama Frenética · Leyndell",
+            "camada": "acessos",
+            "x": 123.153381,
+            "y": 98.046875,
+            "texto": "Depois da descida pelas saliências e caixões, acenda a Graça. Só tire a armadura e abra a porta vermelha quando estiver pronto para o final da Chama Frenética.",
+            "termos_busca": "Frenzied Flame Proscription",
+            "capitulo": "finais",
+            "passo": "chama-frenetica",
+            "destinosNoMapa": [
+              "profundezas-penhascos-raizes",
+              "trono-pristino-leyndell"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          }
+        ]
+      },
+      {
+        "identificador": "subterraneo",
+        "titulo": "Subterrâneo das Terras Intermédias",
+        "imagem": "",
+        "largura": 256,
+        "altura": 256,
+        "terreno": {
+          "fonte": "subterraneo",
+          "visaoGeral": true,
+          "limites": {
+            "sul": -195,
+            "oeste": 40,
+            "norte": -86,
+            "leste": 166
+          },
+          "zoomMinimo": 0,
+          "zoomMaximo": 6
+        },
+        "marcadores": [
+          {
+            "identificador": "siofra-fundo-do-poco",
+            "titulo": "Fundo do Poço do Rio Siofra",
+            "camada": "gracas",
+            "x": 122.605877,
+            "y": 186.846875,
+            "texto": "Saia do elevador do Bosque Nebuloso, acenda a Graça e atravesse as ruínas pelos caminhos de pedra. Suba no segundo elevador para chegar à margem.",
+            "termos_busca": "Siofra River Well Depths",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "destinosNoMapa": [
+              "poco-siofra",
+              "siofra-margem"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-margem",
+            "titulo": "Margem do Rio Siofra",
+            "camada": "gracas",
+            "x": 130.770026,
+            "y": 185.070312,
+            "texto": "Use a Graça como ponto de partida para o fragmento junto à escadaria e para os pilares ao norte.",
+            "termos_busca": "Siofra River Bank",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-fragmento-mapa",
+            "titulo": "Fragmento de mapa do Rio Siofra",
+            "camada": "coletas",
+            "x": 132.77064931911204,
+            "y": 185.88398444652557,
+            "texto": "Procure o cadáver junto à base da escadaria das Terras do Chifre Oco. Pegue o fragmento antes de percorrer os pilares.",
+            "termos_busca": "Map Siofra River",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-bosque-adoradores",
+            "titulo": "Bosque dos Adoradores",
+            "camada": "gracas",
+            "x": 138.45577,
+            "y": 178.845312,
+            "texto": "Acenda a Graça para ter um ponto de retorno na metade norte do percurso pelos oito pilares.",
+            "termos_busca": "Worshippers' Woods",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-pilar-1",
+            "titulo": "Pilar 1 do Rio Siofra",
+            "camada": "coletas",
+            "x": 131.824941,
+            "y": 185.109375,
+            "texto": "Acenda este pilar do Rio Siofra. Quando as oito chamas aparecerem na escadaria das Terras do Chifre Oco, toque a carcaça no altar.",
+            "termos_busca": "Hallowhorn Grounds Altar (1)",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-pilar-2",
+            "titulo": "Pilar 2 do Rio Siofra",
+            "camada": "coletas",
+            "x": 129.941307,
+            "y": 181.807812,
+            "texto": "Acenda este pilar do Rio Siofra. Quando as oito chamas aparecerem na escadaria das Terras do Chifre Oco, toque a carcaça no altar.",
+            "termos_busca": "Hallowhorn Grounds Altar (2)",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-pilar-3",
+            "titulo": "Pilar 3 do Rio Siofra",
+            "camada": "coletas",
+            "x": 135.342489,
+            "y": 181.896875,
+            "texto": "Acenda este pilar do Rio Siofra. Quando as oito chamas aparecerem na escadaria das Terras do Chifre Oco, toque a carcaça no altar.",
+            "termos_busca": "Hallowhorn Grounds Altar (3)",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-pilar-4",
+            "titulo": "Pilar 4 do Rio Siofra",
+            "camada": "coletas",
+            "x": 140.23,
+            "y": 183.67,
+            "texto": "Acenda este pilar do Rio Siofra. Quando as oito chamas aparecerem na escadaria das Terras do Chifre Oco, toque a carcaça no altar.",
+            "termos_busca": "Hallowhorn Grounds Altar (4)",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-pilar-5",
+            "titulo": "Pilar 5 do Rio Siofra",
+            "camada": "coletas",
+            "x": 139.5,
+            "y": 179.95,
+            "texto": "Acenda este pilar do Rio Siofra. Quando as oito chamas aparecerem na escadaria das Terras do Chifre Oco, toque a carcaça no altar.",
+            "termos_busca": "Hallowhorn Grounds Altar (5)",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-pilar-6",
+            "titulo": "Pilar 6 do Rio Siofra",
+            "camada": "coletas",
+            "x": 136.91,
+            "y": 178.31,
+            "texto": "Acenda este pilar do Rio Siofra. Quando as oito chamas aparecerem na escadaria das Terras do Chifre Oco, toque a carcaça no altar.",
+            "termos_busca": "Hallowhorn Grounds Altar (6)",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-pilar-7",
+            "titulo": "Pilar 7 do Rio Siofra",
+            "camada": "coletas",
+            "x": 140.415459,
+            "y": 173.86735,
+            "texto": "Acenda este pilar do Rio Siofra. Quando as oito chamas aparecerem na escadaria das Terras do Chifre Oco, toque a carcaça no altar.",
+            "termos_busca": "Hallowhorn Grounds Altar (7)",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-pilar-8",
+            "titulo": "Pilar 8 do Rio Siofra",
+            "camada": "coletas",
+            "x": 138.17,
+            "y": 175.31,
+            "texto": "Acenda este pilar do Rio Siofra. Quando as oito chamas aparecerem na escadaria das Terras do Chifre Oco, toque a carcaça no altar.",
+            "termos_busca": "Hallowhorn Grounds Altar (8)",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "siofra-espirito-ancestral",
+            "titulo": "Altar do Espírito Ancestral",
+            "camada": "chefes",
+            "x": 133.840227,
+            "y": 186.828125,
+            "texto": "Confira as oito chamas na escadaria. Suba e toque a carcaça com chifres para ser levado à arena do Espírito Ancestral.",
+            "termos_busca": "Hallowhorn Grounds",
+            "capitulo": "morne-e-siofra",
+            "passo": "espirito-ancestral",
+            "conquistas": [
+              "espirito-ancestral"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-cidade-eterna",
+            "titulo": "Nokron, Cidade Eterna",
+            "camada": "gracas",
+            "x": 121.299656,
+            "y": 185.742187,
+            "texto": "Depois de descer pela cratera, atravesse os telhados até encontrar a Graça. Desça à praça e siga em frente até a névoa da Lágrima Imitadora.",
+            "termos_busca": "Nokron, Eternal City",
+            "capitulo": "nokron",
+            "passo": "lagrima-imitadora",
+            "destinosNoMapa": [
+              "cratera-nokron",
+              "nokron-luta-lagrima"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-luta-lagrima",
+            "titulo": "Arena da Lágrima Imitadora",
+            "camada": "chefes",
+            "x": 128.61356,
+            "y": 188.5,
+            "texto": "Vença a cópia e acenda a Graça depois da arena. Atravesse a ponte rumo aos Bosques Ancestrais.",
+            "termos_busca": "Silver Tear Mask",
+            "capitulo": "nokron",
+            "passo": "lagrima-imitadora",
+            "destinosNoMapa": [
+              "nokron-bosques-ancestrais"
+            ],
+            "conquistas": [
+              "lagrima-imitadora"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-bosques-ancestrais",
+            "titulo": "Bosques Ancestrais",
+            "camada": "gracas",
+            "x": 128.309121,
+            "y": 179.826563,
+            "texto": "Para o Solo Sagrado, salte para o telhado ao sul da Graça. Para os seis pilares e o aqueduto, siga pelo campo ao norte.",
+            "termos_busca": "Ancestral Woods",
+            "capitulo": "nokron",
+            "passo": "lamina-cinzas",
+            "passosRelacionados": [
+              {
+                "capitulo": "nokron",
+                "passo": "ancestral-nobre"
+              },
+              {
+                "capitulo": "nokron",
+                "passo": "gargulas"
+              }
+            ],
+            "destinosNoMapa": [
+              "nokron-solo-sagrado-noite",
+              "nokron-aqueduto-penhascos"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-solo-sagrado-noite",
+            "titulo": "Solo Sagrado da Noite",
+            "camada": "gracas",
+            "x": 127.629371,
+            "y": 184.085937,
+            "texto": "Depois de atravessar os telhados e a igreja, desça até a rua e use a Graça. A escadaria leva ao baú da Lâmina de Matador de Dedos.",
+            "termos_busca": "Night's Sacred Ground",
+            "capitulo": "nokron",
+            "passo": "lamina-cinzas",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-cinzas-lagrima-imitadora",
+            "titulo": "Cinzas da Lágrima Imitadora",
+            "camada": "coletas",
+            "x": 130.1417,
+            "y": 183.34687,
+            "texto": "Entre na igreja pelos telhados e use uma Chave de Espada de Pedra no selo de diabrete. Passe pelo guardião e abra o baú.",
+            "termos_busca": "Mimic Tear Ashes",
+            "capitulo": "nokron",
+            "passo": "lamina-cinzas",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "cinzas-lendarias"
+            ],
+            "itens": [
+              "cinzas-lagrima-imitadora"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-lamina-matador-dedos",
+            "titulo": "Lâmina de Matador de Dedos",
+            "camada": "coletas",
+            "x": 129.019964,
+            "y": 180.796875,
+            "texto": "Suba a escadaria da rua do Solo Sagrado e abra o baú sob a figura gigante sentada. Leve a lâmina à Torre de Ranni.",
+            "termos_busca": "Fingerslayer Blade",
+            "capitulo": "nokron",
+            "passo": "lamina-cinzas",
+            "destinosNoMapa": [
+              "torre-de-ranni"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-pilar-a",
+            "titulo": "Pilar A dos Bosques Ancestrais",
+            "camada": "coletas",
+            "x": 132.781009,
+            "y": 179.625,
+            "texto": "Acenda este pilar nos Bosques Ancestrais. Confira as seis chamas nas Terras do Chifre Oco de Nokron para liberar o Espírito Ancestral Nobre.",
+            "termos_busca": "Hallowhorn Grounds Altar (a)",
+            "capitulo": "nokron",
+            "passo": "ancestral-nobre",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-pilar-b",
+            "titulo": "Pilar B dos Bosques Ancestrais",
+            "camada": "coletas",
+            "x": 131.067153,
+            "y": 180.359375,
+            "texto": "Acenda este pilar nos Bosques Ancestrais. Confira as seis chamas nas Terras do Chifre Oco de Nokron para liberar o Espírito Ancestral Nobre.",
+            "termos_busca": "Hallowhorn Grounds Altar (b)",
+            "capitulo": "nokron",
+            "passo": "ancestral-nobre",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-pilar-c",
+            "titulo": "Pilar C dos Bosques Ancestrais",
+            "camada": "coletas",
+            "x": 129.445743,
+            "y": 178.9375,
+            "texto": "Acenda este pilar nos Bosques Ancestrais. Confira as seis chamas nas Terras do Chifre Oco de Nokron para liberar o Espírito Ancestral Nobre.",
+            "termos_busca": "Hallowhorn Grounds Altar (c)",
+            "capitulo": "nokron",
+            "passo": "ancestral-nobre",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-pilar-d",
+            "titulo": "Pilar D dos Bosques Ancestrais",
+            "camada": "coletas",
+            "x": 127.398852,
+            "y": 177.523437,
+            "texto": "Acenda este pilar nos Bosques Ancestrais. Confira as seis chamas nas Terras do Chifre Oco de Nokron para liberar o Espírito Ancestral Nobre.",
+            "termos_busca": "Hallowhorn Grounds Altar (d)",
+            "capitulo": "nokron",
+            "passo": "ancestral-nobre",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-pilar-e",
+            "titulo": "Pilar E dos Bosques Ancestrais",
+            "camada": "coletas",
+            "x": 127.906287,
+            "y": 174.132812,
+            "texto": "Acenda este pilar nos Bosques Ancestrais. Confira as seis chamas nas Terras do Chifre Oco de Nokron para liberar o Espírito Ancestral Nobre.",
+            "termos_busca": "Hallowhorn Grounds Altar (e)",
+            "capitulo": "nokron",
+            "passo": "ancestral-nobre",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-pilar-f",
+            "titulo": "Pilar F dos Bosques Ancestrais",
+            "camada": "coletas",
+            "x": 130.524048,
+            "y": 176.625,
+            "texto": "Acenda este pilar nos Bosques Ancestrais. Confira as seis chamas nas Terras do Chifre Oco de Nokron para liberar o Espírito Ancestral Nobre.",
+            "termos_busca": "Hallowhorn Grounds Altar (f)",
+            "capitulo": "nokron",
+            "passo": "ancestral-nobre",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-espirito-ancestral-nobre",
+            "titulo": "Altar do Espírito Ancestral Nobre",
+            "camada": "chefes",
+            "x": 132.07928,
+            "y": 177.53438,
+            "texto": "Depois de acender os seis pilares de Nokron, suba a escadaria do altar e toque a carcaça para entrar na arena.",
+            "termos_busca": "Hallowhorn Grounds",
+            "capitulo": "nokron",
+            "passo": "ancestral-nobre",
+            "conquistas": [
+              "espirito-ancestral-nobre"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-aqueduto-penhascos",
+            "titulo": "Penhascos do Aqueduto de Siofra",
+            "camada": "gracas",
+            "x": 132.316801,
+            "y": 173.328125,
+            "texto": "Da Graça, desça à primeira passarela do aqueduto. Atravesse os canais e suba a escadaria perto da cachoeira.",
+            "termos_busca": "Aqueduct-Facing Cliffs",
+            "capitulo": "nokron",
+            "passo": "gargulas",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-gargulas-valentes",
+            "titulo": "Arena das Gárgulas Valentes",
+            "camada": "chefes",
+            "x": 133.30119,
+            "y": 170.05312,
+            "texto": "Derrote as duas Gárgulas. Depois, procure o caixão ao fundo da arena junto à cachoeira para viajar às Profundezas.",
+            "termos_busca": "Gargoyle's Greatsword",
+            "capitulo": "nokron",
+            "passo": "gargulas",
+            "passosRelacionados": [
+              {
+                "capitulo": "fia",
+                "passo": "profundezas"
+              }
+            ],
+            "destinosNoMapa": [
+              "profundezas-crista-cachoeira"
+            ],
+            "conquistas": [
+              "gargulas-valentes"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokron-cachoeira-caixao",
+            "titulo": "Bacia da Grande Cachoeira",
+            "camada": "acessos",
+            "x": 132.71962,
+            "y": 169.42813,
+            "texto": "Acenda a Graça que aparece depois das Gárgulas e descanse no caixão de pedra junto à queda-d’água.",
+            "termos_busca": "Great Waterfall Basin",
+            "capitulo": "fia",
+            "passo": "profundezas",
+            "passosRelacionados": [
+              {
+                "capitulo": "nokron",
+                "passo": "gargulas"
+              }
+            ],
+            "destinosNoMapa": [
+              "profundezas-crista-cachoeira"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "profundezas-crista-cachoeira",
+            "titulo": "Crista da Grande Cachoeira",
+            "camada": "gracas",
+            "x": 124.305,
+            "y": 103.039,
+            "texto": "Chegada pelo caixão do aqueduto. Atravesse pelas raízes grossas e procure a entrada da caverna das formigas antes de seguir para a cidade alagada.",
+            "termos_busca": "Great Waterfall Crest",
+            "capitulo": "fia",
+            "passo": "profundezas",
+            "destinosNoMapa": [
+              "nokron-cachoeira-caixao",
+              "profundezas-estrelas-pristinas"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "profundezas-estrelas-pristinas",
+            "titulo": "Estrelas Prístinas",
+            "camada": "coletas",
+            "x": 120.0516,
+            "y": 101.4375,
+            "texto": "Entre na caverna escura pela encosta alcançada pelas raízes. Atravesse as formigas e recolha o encanto no cadáver sobre a saliência da saída.",
+            "termos_busca": "Elden Stars",
+            "capitulo": "fia",
+            "passo": "profundezas",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "magias-lendarias"
+            ],
+            "itens": [
+              "estrelas-pristinas"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "profundezas-cidade-sem-nome",
+            "titulo": "Cidade Eterna Sem Nome",
+            "camada": "gracas",
+            "x": 111.457443,
+            "y": 97.507812,
+            "texto": "Da Graça da cidade alagada, suba pelas raízes sobre os telhados e contorne as gárgulas imóveis. Procure a Graça Do Outro Lado das Raízes.",
+            "termos_busca": "The Nameless Eternal City",
+            "capitulo": "fia",
+            "passo": "profundezas",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "profundezas-outro-lado-raizes",
+            "titulo": "Do Outro Lado das Raízes",
+            "camada": "gracas",
+            "x": 116.879443,
+            "y": 96.335937,
+            "texto": "Entre na abertura para enfrentar os Campeões de Fia. Depois da luta, avance até o Trono do Príncipe da Morte.",
+            "termos_busca": "Across the Roots",
+            "capitulo": "fia",
+            "passo": "profundezas",
+            "passosRelacionados": [
+              {
+                "capitulo": "fia",
+                "passo": "fortissax"
+              }
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "profundezas-trono-fia-fortissax",
+            "titulo": "Trono do Príncipe da Morte · Fia e Fortissax",
+            "camada": "chefes",
+            "x": 118.804356,
+            "y": 93.03125,
+            "texto": "Escolha ser abraçado por Fia, entregue a Marca Amaldiçoada da Morte e esgote o diálogo. Descanse até encontrá-la dormindo e toque nela para enfrentar Fortissax no sonho.",
+            "termos_busca": "Prince of Death's Throne",
+            "capitulo": "fia",
+            "passo": "fortissax",
+            "passosRelacionados": [
+              {
+                "capitulo": "fia",
+                "passo": "profundezas"
+              }
+            ],
+            "destinosNoMapa": [
+              "marca-da-morte-torre-liurnia"
+            ],
+            "conquistas": [
+              "fortissax"
+            ],
+            "itens": [
+              "entrega-para-fia",
+              "sonho-de-fia"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "profundezas-penhascos-raizes",
+            "titulo": "Penhascos Diante das Raízes",
+            "camada": "gracas",
+            "x": 123.54661,
+            "y": 100.21875,
+            "texto": "Esta Graça recebe a rota alternativa pela parede ilusória no fim da descida dos Três Dedos. Para cumprir a rota principal do guia, use o caixão após as Gárgulas.",
+            "termos_busca": "Root-Facing Cliffs",
+            "capitulo": "fia",
+            "passo": "profundezas",
+            "destinosNoMapa": [
+              "esgoto-proscricao-chama"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ainsel-fundo-do-poco",
+            "titulo": "Fundo do Poço do Rio Ainsel",
+            "camada": "gracas",
+            "x": 77.300792,
+            "y": 129.398437,
+            "texto": "Ao sair do elevador de Liurnia, acenda a Graça e siga pelos túneis com formigas até as Ruínas do Palácio de Uhl.",
+            "termos_busca": "Ainsel River Well Depths",
+            "capitulo": "caria-e-ainsel",
+            "passo": "soldado-nokstella",
+            "destinosNoMapa": [
+              "poco-do-rio-ainsel",
+              "ainsel-jusante"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ainsel-jusante",
+            "titulo": "Rio Ainsel, Jusante",
+            "camada": "gracas",
+            "x": 67.418195,
+            "y": 129.617187,
+            "texto": "Depois das ruínas, siga pelo curso baixo do rio e atravesse a caverna até entrar na arena do Soldado Draconiano.",
+            "termos_busca": "Ainsel River Downstream",
+            "capitulo": "caria-e-ainsel",
+            "passo": "soldado-nokstella",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ainsel-soldado-draconiano",
+            "titulo": "Arena do Soldado Draconiano de Nokstella",
+            "camada": "chefes",
+            "x": 65.109314,
+            "y": 124.0625,
+            "texto": "A arena fica no fim da trilha inferior do Rio Ainsel. Use o elevador do poço em Liurnia para chegar a essa parte do rio.",
+            "termos_busca": "Dragonkin Soldier of Nokstella",
+            "capitulo": "caria-e-ainsel",
+            "passo": "soldado-nokstella",
+            "conquistas": [
+              "soldado-draconiano-nokstella"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ainsel-rio-principal",
+            "titulo": "Rio Ainsel Principal",
+            "camada": "gracas",
+            "x": 75.90301,
+            "y": 120.30469,
+            "texto": "Acenda a Graça perto da chegada do portal de Renna. Com a miniatura no inventário, escolha falar com Ranni três vezes até ela responder.",
+            "termos_busca": "Ainsel River Main",
+            "capitulo": "ranni",
+            "passo": "miniatura",
+            "destinosNoMapa": [
+              "torre-de-renna",
+              "ainsel-ranni-miniatura"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ainsel-ranni-miniatura",
+            "titulo": "Ranni em Miniatura",
+            "camada": "coletas",
+            "x": 75.94235,
+            "y": 119.54844,
+            "texto": "Pegue a miniatura no caixão aberto perto do ponto de chegada do portal. Em seguida, descanse na Graça do Rio Ainsel Principal.",
+            "termos_busca": "Miniature Ranni",
+            "capitulo": "ranni",
+            "passo": "miniatura",
+            "destinosNoMapa": [
+              "ainsel-rio-principal"
+            ],
+            "conquistas": [],
+            "itens": [
+              "miniatura-de-ranni"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokstella-cidade-eterna",
+            "titulo": "Nokstella, Cidade Eterna",
+            "camada": "gracas",
+            "x": 68.721475,
+            "y": 124.96875,
+            "texto": "A escadaria leva ao baú da Lua de Nokstella. O caminho do rio segue para o elevador da Bacia da Cachoeira.",
+            "termos_busca": "Nokstella, Eternal City",
+            "capitulo": "ranni",
+            "passo": "miniatura",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokstella-talisma-lua",
+            "titulo": "Lua de Nokstella",
+            "camada": "coletas",
+            "x": 59.760545,
+            "y": 120.164062,
+            "texto": "Suba pela escadaria da cidade e atravesse as salas das Lágrimas Prateadas. Abra o baú sob o trono no alto.",
+            "termos_busca": "Moon of Nokstella",
+            "capitulo": "ranni",
+            "passo": "miniatura",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ],
+            "conquistas": [
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "lua-de-nokstella"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "nokstella-bacia-cachoeira",
+            "titulo": "Bacia da Cachoeira de Nokstella · Sombra Nefasta",
+            "camada": "gracas",
+            "x": 61.82156,
+            "y": 123.10156,
+            "texto": "Saia da Graça e atravesse a caverna dos basiliscos. Vença a Sombra Nefasta no corredor vermelho e use a chave deixada por ela no baú de Rennala.",
+            "termos_busca": "Nokstella Waterfall Basin",
+            "capitulo": "ranni",
+            "passo": "anel-ranni",
+            "passosRelacionados": [
+              {
+                "capitulo": "ranni",
+                "passo": "miniatura"
+              }
+            ],
+            "destinosNoMapa": [
+              "biblioteca-rennala",
+              "lago-podridao-margem"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "lago-podridao-margem",
+            "titulo": "Margem do Lago da Podridão",
+            "camada": "gracas",
+            "x": 60.198049,
+            "y": 128.460937,
+            "texto": "Desça pelo elevador depois da Sombra Nefasta. Prepare cura contra podridão e siga ao sul, usando as placas para erguer trechos de piso.",
+            "termos_busca": "Lake of Rot Shoreside",
+            "capitulo": "ranni",
+            "passo": "astel",
+            "passosRelacionados": [
+              {
+                "capitulo": "ranni",
+                "passo": "anel-ranni"
+              }
+            ],
+            "destinosNoMapa": [
+              "lago-podridao-claustro"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "lago-podridao-claustro",
+            "titulo": "Grande Claustro",
+            "camada": "gracas",
+            "x": 57.40648,
+            "y": 139.6125,
+            "texto": "Desça pelas saliências da parede, contorne os servos da podridão e siga o canal até o caixão na borda da cachoeira.",
+            "termos_busca": "Grand Cloister",
+            "capitulo": "ranni",
+            "passo": "astel",
+            "destinosNoMapa": [
+              "lago-podridao-caixao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "lago-podridao-caixao",
+            "titulo": "Grande Claustro · caminho do caixão",
+            "camada": "acessos",
+            "x": 54.65953,
+            "y": 140.234375,
+            "texto": "O marcador indica o canal na parte baixa do Grande Claustro. Siga até a borda da cachoeira e use o caixão para viajar até a entrada da arena de Astel.",
+            "termos_busca": "Grand Cloister",
+            "capitulo": "ranni",
+            "passo": "astel",
+            "destinosNoMapa": [
+              "ainsel-astel-arena"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "ainsel-astel-arena",
+            "titulo": "Arena de Astel",
+            "camada": "chefes",
+            "x": 48.69081,
+            "y": 164.648437,
+            "texto": "Derrote Astel e avance pelo corredor atrás da arena. Com o Anel da Lua Sombria, passe pelo selo e suba ao Altar do Luar.",
+            "termos_busca": "Astel, Naturalborn of the Void",
+            "capitulo": "ranni",
+            "passo": "astel",
+            "passosRelacionados": [
+              {
+                "capitulo": "ranni",
+                "passo": "altar-do-luar"
+              }
+            ],
+            "destinosNoMapa": [
+              "manus-celes-ranni"
+            ],
+            "conquistas": [
+              "astel"
+            ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "mohgwyn-trilha-do-palacio",
+            "titulo": "Trilha do Palácio de Mohgwyn",
+            "camada": "gracas",
+            "x": 154.502017,
+            "y": 184.901562,
+            "texto": "Após o portal do Campo de Neve, acenda a Graça, desça pela trilha e siga pela borda do lago de sangue até a escadaria do mausoléu.",
+            "termos_busca": "Palace Approach Ledge-Road",
+            "capitulo": "mohgwyn",
+            "passo": "palacio-mohgwyn",
+            "destinosNoMapa": [
+              "acesso-mohgwyn-campo-neve",
+              "mohgwyn-entrada-mausoleu"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "mohgwyn-entrada-mausoleu",
+            "titulo": "Entrada do Mausoléu da Dinastia",
+            "camada": "gracas",
+            "x": 149.528133,
+            "y": 180.914062,
+            "texto": "O caminho da medalha de Varré chega perto desta escadaria. Suba e passe pela caverna até a Graça do Ponto Médio.",
+            "termos_busca": "Dynasty Mausoleum Entrance",
+            "capitulo": "mohgwyn",
+            "passo": "varre-alternativo",
+            "passosRelacionados": [
+              {
+                "capitulo": "mohgwyn",
+                "passo": "palacio-mohgwyn"
+              },
+              {
+                "capitulo": "mohgwyn",
+                "passo": "mohg-sangue"
+              }
+            ],
+            "destinosNoMapa": [
+              "igreja-da-rosa-varre",
+              "mohgwyn-ponto-medio"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "mohgwyn-ponto-medio",
+            "titulo": "Ponto Médio do Mausoléu da Dinastia",
+            "camada": "gracas",
+            "x": 148.195,
+            "y": 181.82,
+            "texto": "Da Graça, suba ao pátio dos Albinaurics. Abra o baú sob a estátua antes de tomar o elevador para Mohg.",
+            "termos_busca": "Dynasty Mausoleum Midpoint",
+            "capitulo": "mohgwyn",
+            "passo": "mohg-sangue",
+            "destinosNoMapa": [
+              "mohgwyn-pedra-no-bau",
+              "mohgwyn-arena-mohg"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "mohgwyn-pedra-no-bau",
+            "titulo": "Pedra de Forja Dracônica Sombria de Mohgwyn",
+            "camada": "coletas",
+            "x": 148.916751,
+            "y": 183.157813,
+            "texto": "Abra o baú aos pés da estátua, entre os Albinaurics no pátio logo acima da Graça. Use a pedra com Hewg para chegar a +10 numa arma sombria.",
+            "termos_busca": "Somber Ancient Dragon Smithing Stone - Mohgwyn Dynasty Mausoleum",
+            "capitulo": "mohgwyn",
+            "passo": "mohg-sangue",
+            "passosRelacionados": [
+              {
+                "capitulo": "mohgwyn",
+                "passo": "arma-maxima"
+              }
+            ],
+            "conquistas": [
+              "arma-matadora-de-deuses"
+            ],
+            "itens": [
+              "pedra-sombria-ancia"
+            ],
+            "spoiler": null
+          },
+          {
+            "identificador": "mohgwyn-arena-mohg",
+            "titulo": "Arena de Mohg, Lorde do Sangue",
+            "camada": "chefes",
+            "x": 146.791538,
+            "y": 182.098437,
+            "texto": "Suba pelo elevador ao lado do pátio. Prepare a Lágrima de Cristal Purificadora ou reserve cura para os pulsos de Nihil antes de entrar na luta.",
+            "termos_busca": "Remembrance of the Blood Lord",
+            "capitulo": "mohgwyn",
+            "passo": "mohg-sangue",
+            "conquistas": [
+              "mohg-lorde-do-sangue"
+            ],
             "itens": [],
             "spoiler": null
           }
