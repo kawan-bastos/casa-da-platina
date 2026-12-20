@@ -11,6 +11,8 @@ As 16 inserções de vídeo usam o player compartilhado. Galeria, ícones e víd
 - **Abyx Gaming.** Percurso pelas estátuas na rua e nos telhados. [Quatro estátuas de Ordina](https://www.youtube.com/watch?v=t-zzWhd75HE&t=25s)
 - **kasplat.** Travessia desde a arena da Dupla da Pele Divina até a Grande Ponte, com coletas opcionais. [Farum Azula](https://www.youtube.com/watch?v=jl_cfI2fJLY)
 
+A imagem esquemática de Limgrave e os símbolos dos marcadores são da Casa da Platina. Fextralife e MapGenie estão registrados como referências externas, com o alcance de acesso e de uso documentado. [Cartografia e fontes de Limgrave](mapa-de-limgrave.md#cartografia-referências-e-créditos)
+
 ## Mapas incluídos de The Witcher 3
 
 **Receitas e descrições de Toussaint, 15 de dezembro de 2026:** correspondência de 14 IDs comunitários com 30 receitas, sob a mesma CC BY-NC-SA 4.0 e atribuição. Há também 49 orientações de atividades em JSON, com redação própria e referências individuais de fatos. GameBanshee e VULKK complementam os acessos; as condições dos encontros vêm da fonte comunitária, com ressalvas documentadas de versão e prazo. Sem cópia de roteiros, mapas, coordenadas ou mídias desses sites. Nenhuma arte, capa ou CSP foi alterada. [Fontes e tratamento](receitas-e-descricoes-de-toussaint.md#fontes-e-direitos) · [Atribuição ampliada](../public/licencas/mapa-toussaint.txt).

@@ -17,6 +17,8 @@ O [procedimento de compilação debug](desenvolvimento.md#compilação-debug-sol
 
 O pacote de mapas pelo Pages reúne os 1.976 pontos das cinco regiões do Witcher. A versão do mapa é independente da versão do guia. As projeções, os endereços dos tiles e os arquivos dos ícones continuam nas fontes atuais. A ficha genérica também abre a aba **Mapa interativo** para jogos cadastrados com um pacote de imagem por região. [Publicação dos mapas](publicar-guias-no-github-pages.md#publicar-uma-revisão-do-mapa-de-the-witcher-3)
 
+Elden Ring usa a ficha genérica com uma imagem esquemática própria para Limgrave e 19 marcadores. Os dados de Limgrave podem ligar um ponto a um passo por `capitulo` e `passo`. A aba e os vínculos usam o mesmo conteúdo incluído ou atualizado pelo Pages. [Mapa de Limgrave](mapa-de-limgrave.md)
+
 ### Guia readaptado ao mapa atual · 15 de dezembro de 2026
 
 O commit local `1041f94` aproxima o roteiro das cinco regiões existentes. `CapituloDoWitcher.mapa` contém orientação contextual opcional, exibida junto ao percurso. Os 12 capítulos após a preparação explicam como usar as relações regionais e os prazos, incluindo compras de Gwent, contratos e receitas. O capítulo de preparação continua focado em dificuldade, tutorial e saves, sem atribuir ao tutorial pontos do mapa da campanha.

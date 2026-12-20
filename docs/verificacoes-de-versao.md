@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Mapa de Limgrave em Elden Ring · 20 de dezembro de 2026
+
+A cartografia esquemática da primeira edição e os 19 marcadores foram incluídos no catálogo local. Os IDs foram conferidos por leitura dos arquivos, junto com os destinos de capítulo, passo, conquista e checklist. A aba usa o mapa integrado já existente. Conferência no aplicativo, navegação por teclado, persistência e alinhamento durante a partida seguem pendentes. Entrega em commits locais, sem compilação, testes, push ou publicação. [Mapa, fontes e decisões](mapa-de-limgrave.md)
+
 ## Guia de Elden Ring · 20 de dezembro de 2026
 
 - As listas foram comparadas com a Steam, o Xbox e as duas edições PlayStation. Os IDs oficiais da Steam e os arquivos de ícone vieram do esquema local do AppID `1245620`. As sete capturas foram selecionadas a partir da galeria Steam. [Cobertura e fontes](guia-de-elden-ring.md)
