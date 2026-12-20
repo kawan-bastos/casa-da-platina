@@ -14,7 +14,7 @@ A candidata local `v0.12.0`, compilada em 15 de dezembro de 2026, inclui a apres
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Readaptado à interface compartilhada em 15/12/2026; conferência no app e campanha completa pendentes. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Jogo base e DLC incluídos. Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Ainda incompleta. |
 | [A Short Hike](#a-short-hike) | Steam, Xbox e PlayStation | Guia 1.0.2 no catálogo. A estreia da versão 1.0.0 foi conferida na ficha genérica do mesmo debug. |
-| [Elden Ring](#elden-ring) | Steam, Xbox, PS4 e PS5 | Guia `1.0.1` e mapa `1.4.0`, com 168 pontos entre a superfície contínua e a vista subterrânea. Conferência no aplicativo e em gameplay pendente. |
+| [Elden Ring](#elden-ring) | Steam, Xbox, PS4 e PS5 | Guia `1.0.1` e mapa `1.4.1`, com 168 pontos e mais espaço para afastar e arrastar no subterrâneo. Conferência no aplicativo e em gameplay pendente. |
 
 ## Elden Ring
 

@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Câmera do subterrâneo de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.4.1` amplia os limites de arrasto do subterrâneo e abre com zoom suficiente para encaixar a área dos pontos na janela. **Centralizar** recupera essa vista. O menor zoom permite mais um passo de afastamento. Superfície, coordenadas e marcadores foram preservados. Pendente conferir em janela e tela cheia o acesso à parte sul, o limite de afastamento e o botão **Centralizar**. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Configuração da câmera](mapa-de-limgrave.md#integração-com-o-guia)
+
 ## Mapa subterrâneo de Elden Ring · 20 de dezembro de 2026
 
 O mapa `1.4.0` tem 168 pontos. Foram acrescentados 52 na carta subterrânea e quatro projeções do esgoto de Leyndell na superfície. A leitura dos dados confirmou a preservação dos IDs e coordenadas dos 112 pontos anteriores, os limites de cada carta e os destinos de marcadores, passos, conquistas e checklist. Blocos públicos da carta subterrânea estavam disponíveis na fonte consultada. Ficam pendentes no aplicativo o alinhamento, os links entre cartas, as transições por seletor, o zoom, o foco por teclado e a persistência por edição. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Carta subterrânea, cobertura e fontes](mapa-de-limgrave.md)
