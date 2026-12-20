@@ -3385,7 +3385,8 @@
             "termos_busca": "Belurat Tower Settlement",
             "destinosNoMapa": [
               "dlc-leao-dancante",
-              "dlc-fragmento-umbrarvore-17"
+              "dlc-fragmento-umbrarvore-17",
+              "dlc-espirito-ulcerado-belurat"
             ],
             "conquistas": [],
             "itens": [],
@@ -3399,6 +3400,9 @@
             "y": 154.265625,
             "texto": "Entre no mausoléu a oeste da primeira Graça. A névoa leva ao Cavaleiro da Prisão Negra (Blackgaol Knight).",
             "termos_busca": "Western Nameless Mausoleum",
+            "destinosNoMapa": [
+              "dlc-cavaleiro-prisao-negra"
+            ],
             "conquistas": [],
             "itens": [],
             "spoiler": null
@@ -3411,6 +3415,10 @@
             "y": 139.8046875,
             "texto": "Procure a entrada junto à margem oeste do lago ao norte da Planície Sepulcral. A descida pelos potes leva ao espadachim semi-humano Onze.",
             "termos_busca": "Belurat Gaol",
+            "destinosNoMapa": [
+              "dlc-onze",
+              "dlc-dragao-chama-fantasma-planicie"
+            ],
             "conquistas": [],
             "itens": [],
             "spoiler": null
@@ -3477,7 +3485,9 @@
             "texto": "A mola espiritual ao sul do forte permite subir pelos penhascos e alcançar Altus de Scadu pelo leste. Procure o monte de pedras se a mola estiver selada.",
             "termos_busca": "Fort of Reprimand",
             "destinosNoMapa": [
-              "dlc-ruinas-moorth"
+              "dlc-ruinas-moorth",
+              "dlc-edredd",
+              "dlc-dragao-chama-fantasma-altus"
             ],
             "conquistas": [],
             "itens": [],
@@ -3527,7 +3537,8 @@
             "termos_busca": "Ellac River Cave",
             "destinosNoMapa": [
               "dlc-rio-ellac-jusante",
-              "dlc-caverna-foz-rio"
+              "dlc-caverna-foz-rio",
+              "dlc-espirito-ulcerado-ellac"
             ],
             "conquistas": [],
             "itens": [],
@@ -3560,7 +3571,8 @@
               "dlc-mapa-litoral",
               "dlc-fissura-entrada",
               "dlc-ruinas-rhia",
-              "dlc-costa-cerulea-oeste"
+              "dlc-costa-cerulea-oeste",
+              "dlc-dragao-chama-fantasma-costa"
             ],
             "conquistas": [],
             "itens": [],
@@ -3636,7 +3648,9 @@
             "texto": "Da frente de Ensis, siga a estrada sudeste além de Igon. Dentro da caverna, salte no fosso diante do altar e vença o Homem-Dragão Ancestral.",
             "termos_busca": "Dragon's Pit",
             "destinosNoMapa": [
-              "dlc-saida-poco-dragao"
+              "dlc-saida-poco-dragao",
+              "dlc-homem-dragao-ancestral",
+              "dlc-serpe-magma-poco-dragao"
             ],
             "conquistas": [],
             "itens": [],
@@ -3652,7 +3666,8 @@
             "termos_busca": "Dragon's Pit Terminus",
             "destinosNoMapa": [
               "dlc-altar-comunhao-dragao",
-              "dlc-pico-cume"
+              "dlc-pico-cume",
+              "dlc-dragao-pe-pico-dentado"
             ],
             "conquistas": [],
             "itens": [],
@@ -3683,7 +3698,8 @@
             "texto": "Suba pelas molas espirituais e pelo desfiladeiro exposto a raios. A última Graça fica diante da arena de Bayle.",
             "termos_busca": "Jagged Peak Summit",
             "destinosNoMapa": [
-              "dlc-bayle"
+              "dlc-bayle",
+              "dlc-senessax"
             ],
             "conquistas": [],
             "itens": [],
@@ -3890,7 +3906,8 @@
             "texto": "Depois de drenar o Distrito da Igreja, desça ao nível da rua e siga pela passagem da capela em direção à base da Umbrárvore.",
             "termos_busca": "Sunken Chapel",
             "destinosNoMapa": [
-              "dlc-avatar-umbrarvore"
+              "dlc-avatar-umbrarvore",
+              "dlc-espirito-ulcerado-capela"
             ],
             "conquistas": [],
             "itens": [],
@@ -3923,7 +3940,9 @@
             "termos_busca": "Hinterland",
             "destinosNoMapa": [
               "dlc-vila-xamas",
-              "dlc-ruinas-dheo"
+              "dlc-ruinas-dheo",
+              "dlc-fera-estrela-cadente",
+              "dlc-sentinelas-terras-interiores"
             ],
             "conquistas": [],
             "itens": [],
@@ -3965,7 +3984,8 @@
               "dlc-ruinas-rhia",
               "dlc-ruinas-dheo",
               "dlc-metyr",
-              "dlc-ruinas-miyr"
+              "dlc-ruinas-miyr",
+              "dlc-ymir-chefe"
             ],
             "conquistas": [],
             "itens": [],
@@ -5258,7 +5278,8 @@
             "texto": "Da Frente do Castelo Ensis, siga para o norte pelo barranco tomado pela névoa. Procure a porta de pedra na encosta, antes de subir para a área alta.",
             "termos_busca": "Fog Rift Catacombs",
             "destinosNoMapa": [
-              "dlc-frente-ensis"
+              "dlc-frente-ensis",
+              "dlc-cavaleiro-morte-machados"
             ],
             "conquistas": [],
             "itens": [],
@@ -5273,7 +5294,9 @@
             "texto": "Chegue pela base de Rauh e siga o rio a noroeste. Continue depois da ravina dos ursos e procure a porta junto às moscas, na área baixa do vale.",
             "termos_busca": "Scorpion River Catacombs",
             "destinosNoMapa": [
-              "dlc-base-rauh"
+              "dlc-base-rauh",
+              "dlc-cavaleiro-morte-machado-longo",
+              "dlc-rugalea"
             ],
             "conquistas": [],
             "itens": [],
@@ -5288,7 +5311,8 @@
             "texto": "Desça a fenda de Moorth para sair na Vila de Bonny. Atravesse a ponte ao sul da vila e procure a porta da prisão na rocha.",
             "termos_busca": "Bonny Gaol",
             "destinosNoMapa": [
-              "dlc-vila-bonny"
+              "dlc-vila-bonny",
+              "dlc-labirith"
             ],
             "conquistas": [],
             "itens": [],
@@ -5303,7 +5327,8 @@
             "texto": "A partir da Graça de Charo, siga pelo campo de flores vermelhas rumo a noroeste e procure a entrada na parte baixa da encosta. Guarde as chaves que encontrar para as portas internas.",
             "termos_busca": "Lamenter's Gaol",
             "destinosNoMapa": [
-              "dlc-sepultura-oculta-charo"
+              "dlc-sepultura-oculta-charo",
+              "dlc-lamentador"
             ],
             "conquistas": [],
             "itens": [],
@@ -5318,7 +5343,8 @@
             "texto": "Da Caverna do Rio Ellac, suba pelo leito do rio e passe sob a ponte. A entrada da masmorra fica na extremidade norte do vale.",
             "termos_busca": "Rivermouth Cave",
             "destinosNoMapa": [
-              "dlc-rio-ellac-caverna"
+              "dlc-rio-ellac-caverna",
+              "dlc-chefe-sanguinario-foz"
             ],
             "conquistas": [],
             "itens": [],
@@ -5379,7 +5405,8 @@
             "termos_busca": "Northern Nameless Mausoleum",
             "destinosNoMapa": [
               "dlc-base-rauh",
-              "dlc-ruinas-cidade-templo"
+              "dlc-ruinas-cidade-templo",
+              "dlc-urso-vermelho-mausoleu"
             ],
             "conquistas": [],
             "itens": [],
@@ -5394,7 +5421,8 @@
             "texto": "Da Graça Rio dos Reclusos, Jusante, volte até as aves tumulares. Desça pelas plataformas do penhasco e acompanhe o leito do rio até a entrada do mausoléu.",
             "termos_busca": "Eastern Nameless Mausoleum",
             "destinosNoMapa": [
-              "dlc-rio-reclusos-jusante"
+              "dlc-rio-reclusos-jusante",
+              "dlc-rakshasa"
             ],
             "conquistas": [],
             "itens": [],
@@ -5409,7 +5437,8 @@
             "texto": "Da Costa Cerúlea, Oeste, procure a grande árvore seca junto à falésia e desça até a boca do túnel. Atravesse a passagem por baixo da água e suba a encosta da ilha para entrar no mausoléu.",
             "termos_busca": "Southern Nameless Mausoleum",
             "destinosNoMapa": [
-              "dlc-costa-cerulea-oeste"
+              "dlc-costa-cerulea-oeste",
+              "dlc-dancarina-ranah"
             ],
             "conquistas": [],
             "itens": [],
@@ -5424,7 +5453,8 @@
             "texto": "A partir da Graça de Altus de Scadu, Oeste, procure as saliências que descem até a ponte de madeira do forte. Ao atravessar, siga pelas muralhas em direção ao pátio interno.",
             "termos_busca": "Fog Rift Fort",
             "destinosNoMapa": [
-              "dlc-cruz-estrada-principal"
+              "dlc-cruz-estrada-principal",
+              "dlc-garrew"
             ],
             "conquistas": [],
             "itens": [],
@@ -5440,7 +5470,9 @@
             "termos_busca": "Charo's Hidden Grave",
             "destinosNoMapa": [
               "dlc-altar-comunhao-dragao",
-              "dlc-prisao-lamentador"
+              "dlc-prisao-lamentador",
+              "dlc-passaro-rito-morte-charo",
+              "dlc-golem-fornalha-charo"
             ],
             "conquistas": [],
             "itens": [],
@@ -5456,7 +5488,8 @@
             "termos_busca": "Cerulean Coast West",
             "destinosNoMapa": [
               "dlc-costa-cerulea",
-              "dlc-mausoleu-sul"
+              "dlc-mausoleu-sul",
+              "dlc-marigga"
             ],
             "conquistas": [],
             "itens": [],
@@ -5471,7 +5504,8 @@
             "texto": "A partir da parte alta de Rauh, desça pelas estruturas abaixo da falésia e use o elevador. A escadaria conduz ao pátio do encontro opcional de Rauh.",
             "termos_busca": "Ancient Ruins Grand Stairway Ancient Ruins, Grand Stairway",
             "destinosNoMapa": [
-              "dlc-rauh-oeste"
+              "dlc-rauh-oeste",
+              "dlc-leao-dancante-rauh"
             ],
             "conquistas": [],
             "itens": [],
@@ -5486,7 +5520,8 @@
             "texto": "Chegue pelo caixão da Fortaleza das Sombras. Um golem apagado bloqueia a entrada das ruínas. Use os escombros de fora como plataforma para alcançar a abertura da fornalha.",
             "termos_busca": "Ruins of Unte",
             "destinosNoMapa": [
-              "dlc-fosso-fortaleza"
+              "dlc-fosso-fortaleza",
+              "dlc-golem-fornalha-unte"
             ],
             "conquistas": [],
             "itens": [],
@@ -5534,6 +5569,584 @@
             "destinosNoMapa": [
               "dlc-catedral-ymir",
               "dlc-metyr"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-senessax",
+            "titulo": "Dragão Ancestral Senessax",
+            "camada": "chefes",
+            "x": 156.00390625,
+            "y": 167.15885412693024,
+            "texto": "Passe pelo encontro entre os dragões do Pico Dentado e suba até a bacia alagada. Senessax usa raios vermelhos que se espalham pela água. A vitória rende uma pedra de forja dracônica comum e uma sombria.",
+            "termos_busca": "Ancient Dragon Senessax Ancient Dragon Smithing Stone",
+            "destinosNoMapa": [
+              "dlc-pico-cume"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-leao-dancante-rauh",
+            "titulo": "Leão Dançante de Rauh",
+            "camada": "chefes",
+            "x": 109.15230508377539,
+            "y": 126.78125,
+            "texto": "Da Graça da Grande Escadaria, desça os degraus até o mirante e desça à arena inferior. É o encontro com basiliscos e Praga da Morte. A vitória libera o encanto do tornado.",
+            "termos_busca": "Divine Beast Dancing Lion Rauh Divine Beast Tornado Divine Beast Tornado",
+            "destinosNoMapa": [
+              "dlc-rauh-grande-escadaria"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-dragao-chama-fantasma-planicie",
+            "titulo": "Dragão da Chama Fantasma · Planície Sepulcral",
+            "camada": "chefes",
+            "x": 106.14463678102184,
+            "y": 139.6328125,
+            "texto": "Da Graça ao norte da Ponte Grande, vá a oeste até o lago perto da Prisão de Belurat. O dragão está deitado na água, junto à Grande Katana.",
+            "termos_busca": "Ghostflame Dragon Gravesite Plain Great Katana Somber Ancient Dragon Smithing Stone",
+            "destinosNoMapa": [
+              "dlc-prisao-belurat"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-dragao-chama-fantasma-altus",
+            "titulo": "Dragão da Chama Fantasma · Altus de Scadu",
+            "camada": "chefes",
+            "x": 128.1370586101718,
+            "y": 140.1171875,
+            "texto": "Siga para o sul de Altus, em direção ao Forte da Repreensão. O dragão está na estrada atacando um grupo de soldados de Messmer.",
+            "termos_busca": "Ghostflame Dragon Scadu Altus Somber Ancient Dragon Smithing Stone",
+            "destinosNoMapa": [
+              "dlc-forte-repreensao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-dragao-chama-fantasma-costa",
+            "titulo": "Dragão da Chama Fantasma · Costa Cerúlea",
+            "camada": "chefes",
+            "x": 121.25390625,
+            "y": 174.49479162693024,
+            "texto": "Da Graça da Costa Cerúlea, siga para o sul pelo campo de flores azuis. O dragão desce do céu perto das ruínas no caminho do monólito.",
+            "termos_busca": "Ghostflame Dragon Cerulean Coast Somber Ancient Dragon Smithing Stone",
+            "destinosNoMapa": [
+              "dlc-costa-cerulea"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-dragao-pe-pico-dentado",
+            "titulo": "Dragão do Pico Dentado · pé da montanha",
+            "camada": "chefes",
+            "x": 130.8476948055657,
+            "y": 158.765625,
+            "texto": "Saia do Poço do Dragão e siga para leste, até a primeira bacia da trilha. Este encontro fica antes da subida para Igon e Senessax.",
+            "termos_busca": "Jagged Peak Drake Foot of the Jagged Peak Dragon Heart",
+            "destinosNoMapa": [
+              "dlc-saida-poco-dragao",
+              "dlc-senessax"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-ralva",
+            "titulo": "Ralva, o Grande Urso Vermelho",
+            "camada": "chefes",
+            "x": 129.91816091993928,
+            "y": 128.890625,
+            "texto": "A nordeste da Cruz da Estrada Principal, procure o urso na área alagada entre as árvores. Ao derrotá-lo, recolha a pele de Ralva.",
+            "termos_busca": "Ralva the Great Red Bear Pelt of Ralva Pelt of Ralva",
+            "destinosNoMapa": [
+              "dlc-cruz-estrada-principal"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-rugalea",
+            "titulo": "Rugalea, o Grande Urso Vermelho",
+            "camada": "chefes",
+            "x": 98.07433298871321,
+            "y": 117.34375,
+            "texto": "Entre pela base de Rauh e siga a noroeste pela ravina até o bosque de ursos. A vitória concede o encanto Rugido de Rugalea.",
+            "termos_busca": "Rugalea Great Red Bear Roar of Rugalea Roar of Rugalea",
+            "destinosNoMapa": [
+              "dlc-base-rauh",
+              "dlc-catacumbas-rio-escorpiao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fera-estrela-cadente",
+            "titulo": "Fera da Estrela Cadente · Terras Interiores",
+            "camada": "chefes",
+            "x": 147.98105850735698,
+            "y": 111.0703125,
+            "texto": "Entre nas Terras Interiores usando o gesto Ó Mãe na fortaleza. Siga para o nordeste até a cratera. A derrota da fera rende o feitiço de projétil gravitacional.",
+            "termos_busca": "Fallingstar Beast Hinterland Gravitational Missile Gravitational Missile",
+            "destinosNoMapa": [
+              "dlc-terras-interiores"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-marigga",
+            "titulo": "Marigga, Rainha Semi-Humana",
+            "camada": "chefes",
+            "x": 110.43376977745345,
+            "y": 162.1640625,
+            "texto": "Da Graça da Costa Cerúlea, Oeste, siga pela ravina ao norte até a praia dos semi-humanos. A rainha deixa uma katana ao ser derrotada.",
+            "termos_busca": "Demi-Human Queen Marigga Star-Lined Sword Star-Lined Sword",
+            "destinosNoMapa": [
+              "dlc-costa-cerulea-oeste"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-passaro-rito-morte-charo",
+            "titulo": "Pássaro do Rito da Morte · Charo",
+            "camada": "chefes",
+            "x": 117.76182332591868,
+            "y": 165.982268340086,
+            "texto": "No cemitério alagado da Sepultura Oculta de Charo, passe pelas aves menores até a área da luta. Se ele não estiver lá, avance o horário para a noite em uma Graça.",
+            "termos_busca": "Death Rite Bird Charo Hidden Grave Ghostflame Call Ash of War: Ghostflame Call",
+            "destinosNoMapa": [
+              "dlc-sepultura-oculta-charo"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-espirito-ulcerado-belurat",
+            "titulo": "Espírito de Árvore Ulcerado · Belurat",
+            "camada": "chefes",
+            "x": 99.04296875,
+            "y": 144.68229162693024,
+            "texto": "Use a chave do poço na porta da parte de baixo de Belurat. Atravesse a passagem para o brejo venenoso onde o espírito surge.",
+            "termos_busca": "Ulcerated Tree Spirit Belurat Immunizing Horn Charm Immunizing Horn Charm +2",
+            "destinosNoMapa": [
+              "dlc-belurat-entrada"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-espirito-ulcerado-ellac",
+            "titulo": "Espírito de Árvore Ulcerado · Rio Ellac",
+            "camada": "chefes",
+            "x": 114.17578125,
+            "y": 142.15885412693024,
+            "texto": "Da caverna do Rio Ellac, siga contra a corrente até a área sob a ponte. A vitória rende o objeto Horned Bairn, que solta projéteis para perseguir inimigos.",
+            "termos_busca": "Ulcerated Tree Spirit Ellac Greatbridge Horned Bairn Horned Bairn",
+            "destinosNoMapa": [
+              "dlc-rio-ellac-caverna"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-espirito-ulcerado-capela",
+            "titulo": "Espírito de Árvore Ulcerado · Distrito da Igreja",
+            "camada": "chefes",
+            "x": 131.27812628518552,
+            "y": 119.375,
+            "texto": "Drene o Distrito da Igreja e desça até a rua. Procure a árvore grande e prepare-se para o espírito que surge do chão.",
+            "termos_busca": "Ulcerated Tree Spirit Church District Mantle of Thorns Mantle of Thorns",
+            "destinosNoMapa": [
+              "dlc-capela-submersa"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-garrew",
+            "titulo": "Cavaleiro Negro Garrew",
+            "camada": "chefes",
+            "x": 116.03561606082069,
+            "y": 135.109375,
+            "texto": "Desça pelas saliências a partir de Altus de Scadu, Oeste, para chegar à ponte do Forte da Fenda Nebulosa. Garrew guarda o trecho interno e deixa o grande escudo de aço negro.",
+            "termos_busca": "Black Knight Garrew Fog Rift Fort Black Steel Greatshield Black Steel Greatshield",
+            "destinosNoMapa": [
+              "dlc-forte-fenda-nebulosa"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-edredd",
+            "titulo": "Cavaleiro Negro Edredd",
+            "camada": "chefes",
+            "x": 129.4724948878176,
+            "y": 145.8046875,
+            "texto": "Entre no Forte da Repreensão e suba até o pátio superior. A luta rende a Cinza da Guerra que concede asas do Crisol.",
+            "termos_busca": "Black Knight Edredd Edreed Fort of Reprimand Aspects of the Crucible Wings Ash of War: Aspects of the Crucible: Wings",
+            "destinosNoMapa": [
+              "dlc-forte-repreensao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-sentinelas-terras-interiores",
+            "titulo": "Sentinelas da Árvore · Terras Interiores",
+            "camada": "chefes",
+            "x": 135.4175446387772,
+            "y": 116.84375,
+            "texto": "Siga da passagem secreta da fortaleza em direção à ponte das Terras Interiores. Há duas Sentinelas nesse caminho e cada uma deixa uma Bênção de Marika.",
+            "termos_busca": "Tree Sentinel Hinterland Scaduview Blessing of Marika Blessing of Marika",
+            "destinosNoMapa": [
+              "dlc-terras-interiores"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-ymir-chefe",
+            "titulo": "Conde Ymir · confronto na Catedral",
+            "camada": "chefes",
+            "x": 137.6719821979297,
+            "y": 132.296875,
+            "texto": "Após enfrentar Metyr, volte a Manus Metyr e interaja com o trono. O confronto com Jolán antecede a luta contra Ymir.",
+            "termos_busca": "Count Ymir Mother of Fingers Maternal Staff Swordhand of Night Jolan Maternal Staff",
+            "destinosNoMapa": [
+              "dlc-catedral-ymir",
+              "dlc-metyr"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-golem-fornalha-planicie",
+            "titulo": "Golem da Fornalha · Planície Sepulcral",
+            "camada": "chefes",
+            "x": 112.83184502919555,
+            "y": 152.5570043361075,
+            "texto": "Procure o golem na estrada junto às Ruínas Chamuscadas. Ataque as pernas expostas até derrubá-lo e alcance o rosto para o golpe crítico. A lágrima recompensa defesas no instante do impacto.",
+            "termos_busca": "Furnace Golem Gravesite Plain Deflecting Hardtear Deflecting Hardtear",
+            "destinosNoMapa": [
+              "dlc-planicie-sepulcral"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-golem-fornalha-ellac",
+            "titulo": "Golem da Fornalha · Rio Ellac",
+            "camada": "chefes",
+            "x": 122.37203907535185,
+            "y": 163.671875,
+            "texto": "Siga rio abaixo pelo desfiladeiro da Costa Cerúlea. O golem patrulha a saída do vale e deixa uma lágrima que reduz o consumo de vigor por um tempo.",
+            "termos_busca": "Furnace Golem Ellac River Viridian Hidden Tear Viridian Hidden Tear",
+            "destinosNoMapa": [
+              "dlc-rio-ellac-jusante"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-golem-fornalha-acampamento",
+            "titulo": "Golem da Fornalha · Acampamento de Messmer",
+            "camada": "chefes",
+            "x": 122.80132388388778,
+            "y": 125.953125,
+            "texto": "Siga ao norte da Cruz da Estrada Principal até o acampamento diante da fortaleza. O golem deixa uma lágrima que restaura gradualmente vida a aliados próximos.",
+            "termos_busca": "Furnace Golem Shadow Keep Crimsonburst Dried Tear Crimsonburst Dried Tear",
+            "destinosNoMapa": [
+              "dlc-cruz-estrada-principal",
+              "dlc-fortaleza-portao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-golem-fornalha-manus-metyr",
+            "titulo": "Golem da Fornalha · Leste de Manus Metyr",
+            "camada": "chefes",
+            "x": 143.24668779130872,
+            "y": 129.9140625,
+            "texto": "Na estrada ao norte da ponte da Vila de Bonny, procure o golem com pernas blindadas. Use o desnível para lançar potes grandes na abertura superior. A lágrima obtida recupera PF ao acertar ataques.",
+            "termos_busca": "Furnace Golem Manus Metyr Cerulean-Sapping Cracked Tear Cerulean-Sapping Cracked Tear",
+            "destinosNoMapa": [
+              "dlc-catedral-ymir",
+              "dlc-vila-bonny"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-golem-fornalha-rauh",
+            "titulo": "Golem da Fornalha · Ruínas Antigas de Rauh",
+            "camada": "chefes",
+            "x": 103.59762626233778,
+            "y": 126.625,
+            "texto": "Cruze a ponte da parte alta de Rauh em direção ao setor oeste. O golem patrulha o outro lado da ponte e deixa uma lágrima que recupera vida ao acertar ataques.",
+            "termos_busca": "Furnace Golem Rauh Crimson-Sapping Cracked Tear Crimson-Sapping Cracked Tear",
+            "destinosNoMapa": [
+              "dlc-rauh-leste",
+              "dlc-rauh-oeste"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-golem-fornalha-fosso",
+            "titulo": "Golem da Fornalha · Fosso da Fortaleza",
+            "camada": "chefes",
+            "x": 132.11485264241406,
+            "y": 125.06951192237061,
+            "texto": "Saia do caixão oculto da fortaleza e siga para o meio do fosso alagado. O golem que patrulha a água deixa a lágrima que cobre inimigos próximos de óleo.",
+            "termos_busca": "Furnace Golem Castle Watering Hole Oil-Soaked Tear Oil-Soaked Tear",
+            "destinosNoMapa": [
+              "dlc-fosso-fortaleza"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-golem-fornalha-unte",
+            "titulo": "Golem da Fornalha · Entrada de Unte",
+            "camada": "chefes",
+            "x": 132.42603971508865,
+            "y": 122.703125,
+            "texto": "Suba aos escombros diante das ruínas e lance um Pote de Fornalha Grande na abertura do golem apagado. Ele se ergue e libera a passagem. A lágrima da vitória aumenta o ataque com perda gradual de vida.",
+            "termos_busca": "Furnace Golem Ruins of Unte Hefty Furnace Pot Bloodsucking Cracked Tear Bloodsucking Cracked Tear",
+            "destinosNoMapa": [
+              "dlc-fosso-fortaleza",
+              "dlc-ruinas-unte"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-golem-fornalha-charo",
+            "titulo": "Golem da Fornalha · Sepultura Oculta de Charo",
+            "camada": "chefes",
+            "x": 108.12107003756392,
+            "y": 167.546875,
+            "texto": "Cavalgue até o extremo oeste do campo vermelho. Use a encosta acima do golem blindado para acertar a fornalha com potes grandes. A lágrima fortalece os espíritos invocados.",
+            "termos_busca": "Furnace Golem Charo Glovewort Crystal Tear Glovewort Crystal Tear",
+            "destinosNoMapa": [
+              "dlc-sepultura-oculta-charo"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cavaleiro-morte-machados",
+            "titulo": "Cavaleiro da Morte · Machados Gêmeos",
+            "camada": "chefes",
+            "x": 114.85578576242918,
+            "y": 128,
+            "texto": "Entre nas Catacumbas da Fenda Nebulosa e passe pelas placas de espinhos no teto. A névoa fica depois dos níveis inferiores. A recompensa inclui os Machados Gêmeos do Cavaleiro da Morte.",
+            "termos_busca": "Death Knight Twin Axes Fog Rift Catacombs Death Knight's Twin Axes",
+            "destinosNoMapa": [
+              "dlc-catacumbas-fenda-nebulosa"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cavaleiro-morte-machado-longo",
+            "titulo": "Cavaleiro da Morte · Machado de Cabo Longo",
+            "camada": "chefes",
+            "x": 103.00390625,
+            "y": 128.37760412693024,
+            "texto": "Nas Catacumbas do Rio Escorpião, atravesse as salas com armadilhas e evite prolongar a exposição às estátuas de basilisco. No fim do trajeto, a arena rende o machado de cabo longo.",
+            "termos_busca": "Death Knight Longhaft Axe Scorpion River Catacombs Death Knight's Longhaft Axe",
+            "destinosNoMapa": [
+              "dlc-catacumbas-rio-escorpiao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cavaleiro-prisao-negra",
+            "titulo": "Cavaleiro da Prisão Negra",
+            "camada": "chefes",
+            "x": 106.94929714268233,
+            "y": 154.2265625,
+            "texto": "Entre no Mausoléu Sem Nome Ocidental, a oeste das Ruínas Chamuscadas, e passe pela névoa. A vitória concede a espada e o conjunto da Solidão.",
+            "termos_busca": "Blackgaol Knight Black Gaol Knight Western Nameless Mausoleum Greatsword of Solitude",
+            "destinosNoMapa": [
+              "dlc-mausoleu-oeste"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-urso-vermelho-mausoleu",
+            "titulo": "Urso Vermelho · Mausoléu do Norte",
+            "camada": "chefes",
+            "x": 113.09805751348017,
+            "y": 132.375,
+            "texto": "Desbloqueie a mola espiritual próxima às Ruínas da Cidade do Templo e suba à entrada do mausoléu. A vitória concede as garras do Urso Vermelho.",
+            "termos_busca": "Red Bear Northern Nameless Mausoleum Red Bear's Claw",
+            "destinosNoMapa": [
+              "dlc-mausoleu-norte"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-rakshasa",
+            "titulo": "Rakshasa · Mausoléu Oriental",
+            "camada": "chefes",
+            "x": 140.86346154996446,
+            "y": 135.6484375,
+            "texto": "Chegue pela parte baixa do Rio dos Reclusos e atravesse a névoa do mausoléu. Rakshasa deixa sua Grande Katana e as peças do conjunto de armadura.",
+            "termos_busca": "Rakshasa Eastern Nameless Mausoleum Great Katana Rakshasa's Great Katana",
+            "destinosNoMapa": [
+              "dlc-mausoleu-leste"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-dancarina-ranah",
+            "titulo": "Dançarina de Ranah · Mausoléu do Sul",
+            "camada": "chefes",
+            "x": 110.05856042441415,
+            "y": 175.640625,
+            "texto": "Atravesse o túnel da costa para chegar à ilha. A névoa no mausoléu leva à arena. A vitória concede as lâminas e o traje da dançarina.",
+            "termos_busca": "Dancer of Ranah Southern Nameless Mausoleum Dancing Blade of Ranah",
+            "destinosNoMapa": [
+              "dlc-mausoleu-sul"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-onze",
+            "titulo": "Onze, Espadachim Semi-Humano",
+            "camada": "chefes",
+            "x": 103.91016910185523,
+            "y": 139.3984375,
+            "texto": "Dentro da Prisão de Belurat, desça pelos potes suspensos e atravesse o nível baixo até a névoa. A vitória libera as cinzas do espadachim Yosh.",
+            "termos_busca": "Demi-Human Swordmaster Onze Demi-Human Swordsman Yosh Belurat Gaol Demi-Human Swordsman Yosh",
+            "destinosNoMapa": [
+              "dlc-prisao-belurat"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-labirith",
+            "titulo": "Labirith, Lâmina da Maldição",
+            "camada": "chefes",
+            "x": 129.95696699072383,
+            "y": 141.953125,
+            "texto": "Desça pelos níveis da Prisão de Bonny. Na luta, procure a posição de Labirith quando a sala escurecer. A vitória libera as cinzas de Meera.",
+            "termos_busca": "Curseblade Labirith Curseblade Meera Bonny Gaol Curseblade Meera",
+            "destinosNoMapa": [
+              "dlc-prisao-bonny"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-lamentador",
+            "titulo": "Lamentador",
+            "camada": "chefes",
+            "x": 114.61328125,
+            "y": 161.76041662693024,
+            "texto": "Avance pela prisão em Charo, pegue as chaves e destranque as portas do nível inferior. O chefe invoca cópias na arena e deixa a Máscara do Lamentador.",
+            "termos_busca": "Lamenter Lamenter's Gaol Lamenter's Mask Lamenter's Mask",
+            "destinosNoMapa": [
+              "dlc-prisao-lamentador"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-chefe-sanguinario-foz",
+            "titulo": "Chefe Sanguinário · Caverna da Foz do Rio",
+            "camada": "chefes",
+            "x": 113.41015625,
+            "y": 134.63541662693024,
+            "texto": "Atravesse a caverna até a parte mais baixa. O chefe usa ataques de sangue e libera as cinzas do feiticeiro sanguinário ao cair.",
+            "termos_busca": "Chief Bloodfiend Rivermouth Cave Bloodfiend Hexer Bloodfiend Hexer's Ashes",
+            "destinosNoMapa": [
+              "dlc-caverna-foz-rio"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-homem-dragao-ancestral",
+            "titulo": "Homem-Dragão Ancestral · Poço do Dragão",
+            "camada": "chefes",
+            "x": 123.93359375,
+            "y": 155.68229162693024,
+            "texto": "Dentro do Poço do Dragão, salte no fosso diante do altar até alcançar a névoa. A vitória concede a Grande Katana do Caçador de Dragões e abre a porta para o Pico Dentado.",
+            "termos_busca": "Ancient Dragon-Man Dragon's Pit Dragon-Hunter's Great Katana Dragon-Hunter's Great Katana",
+            "destinosNoMapa": [
+              "dlc-poco-dragao",
+              "dlc-saida-poco-dragao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-serpe-magma-poco-dragao",
+            "titulo": "Serpe de Magma · Poço do Dragão",
+            "camada": "chefes",
+            "x": 124.31661752566924,
+            "y": 153.015625,
+            "texto": "Pegue o desvio pelos túneis antes de saltar no fosso do altar. A luta fica numa câmara lateral e rende uma pedra de forja dracônica e um coração de dragão.",
+            "termos_busca": "Magma Wyrm Dragon's Pit Ancient Dragon Smithing Stone Ancient Dragon Smithing Stone - Dragon's Pit",
+            "destinosNoMapa": [
+              "dlc-poco-dragao"
             ],
             "conquistas": [],
             "itens": [],
