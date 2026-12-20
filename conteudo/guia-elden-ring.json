@@ -453,6 +453,14 @@
             "Na Steam, Iniciar platina ativa a leitura dos desbloqueios da conta selecionada. No Xbox e no PlayStation, a jornada, a etapa e as coletas ficam no app. Consulte as conquistas e os troféus no próprio console.",
             "As duas listas PlayStation têm os mesmos requisitos, com progresso próprio para cada versão. Jogar a edição de PS4 em um PS5 continua contando na lista de PS4."
           ]
+        },
+        {
+          "titulo": "Mapa interativo",
+          "grupo": "acompanhamento",
+          "paragrafos": [
+            "No roteiro, abra Ver locais deste passo no mapa e escolha um ponto. O app abre a carta correspondente e aproxima o local. Use Ver no roteiro no cartão do marcador para voltar às instruções.",
+            "Use o seletor Mapa para alternar entre a superfície, o subterrâneo, Leyndell após Maliketh e o Reino das Sombras. A busca encontra pontos da carta atual mesmo quando só aparecem ao aproximar. A carta da expansão serve à exploração opcional e a platina se completa no jogo base."
+          ]
         }
       ]
     },
@@ -1449,7 +1457,8 @@
             "instrucoes": [
               "Da Graça, suba e procure o baú sob a estátua no pátio cheio de Albinaurics. Abra-o para pegar a Pedra de Forja Dracônica Sombria. Suba pelo elevador ao lado.",
               "Se quiser proteção contra a transição, derrote Eleonora na Segunda Igreja de Marika em Altus. Misture a Lágrima de Cristal Purificadora e beba o Frasco de Lágrimas Magníficas antes do ritual. Sem a lágrima, reserve cura para os três pulsos de Nihil e cure entre eles.",
-              "Fique perto na primeira fase e ataque após as varridas. Na segunda, contorne as chamas de sangue no chão e aguarde a aterrissagem antes de avançar."
+              "Fique perto na primeira fase e ataque após as varridas. Na segunda, contorne as chamas de sangue no chão e aguarde a aterrissagem antes de avançar.",
+              "Se quiser explorar Shadow of the Erdtree, instale a expansão e derrote também Radahn, Flagelo Estelar. Toque o braço do Casulo do Empíreo no fundo da arena de Mohg. No mapa do app, o cartão do casulo abre o ponto de chegada na Planície Sepulcral."
             ],
             "conferir": "A Lembrança do Lorde do Sangue e a Grande Runa de Mohg confirmam este troféu. O Mohg do esgoto tem registro próprio.",
             "itens": [
@@ -1582,8 +1591,8 @@
         "passos": [
           {
             "id": "favor-tervore",
-            "titulo": "Colete o Bênção da Térvore +2",
-            "onde": "Terras Proibidas, elevador de volta ao lado leste da capital",
+            "titulo": "Colete a Bênção da Térvore +2",
+            "onde": "Terras Proibidas → pátio a leste de Leyndell, Capital em Cinzas",
             "instrucoes": [
               "Viaje para a Graça Terras Proibidas e volte pelo elevador em direção a Leyndell. Atravesse a ponte e desça pelo elevador do lado oposto até o antigo pátio, agora coberto de cinzas.",
               "Desça ao nível dos Espíritos de Árvore Ulcerados. Siga pela borda para evitar combate ou elimine-os um de cada vez. Procure o brilho no galho grosso que sai das cinzas na parte sul da área."
@@ -1630,7 +1639,7 @@
           {
             "id": "chefe-final",
             "titulo": "Vença Radagon e a Fera Prístina",
-            "onde": "Névoa depois do Trono Prístino",
+            "onde": "Abertura da Térvore após o Trono Prístino, em Leyndell, Capital em Cinzas",
             "aviso": "Nenhuma decisão da estátua ou do sinal azul deve ser confirmada antes do backup se for seguir a rota de uma jornada.",
             "instrucoes": [
               "Equipe resistência a dano sagrado se estiver disponível e leve uma arma de dano físico que você já tenha fortalecido. A fase de Radagon e a da Fera compartilham a mesma tentativa.",
@@ -1689,7 +1698,7 @@
             "onde": "Abismo dos Renegados → Proscrição da Chama Frenética → Marika Fraturada",
             "aviso": "Receber a Chama substitui as outras escolhas nesta jornada. Use a porta só depois de obter os outros finais ou de preservar um backup anterior. O vídeo mostra a cena final.",
             "instrucoes": [
-              "Volte à Graça na arena de Mohg. Se não abriu o esgoto antes de Maliketh, procure o bueiro aberto na avenida principal da Capital Cinzenta. Ele leva ao corredor da Graça Subterrâneo à Beira da Estrada. Siga o capítulo de Leyndell até derrotar Mohg.",
+              "Volte à Graça Catedral dos Renegados na arena de Mohg. Se ainda precisar entrar no esgoto, use o bueiro da avenida principal de Leyndell, Capital em Cinzas. O cartão dessa entrada no mapa aponta para a Graça Subterrâneo à Beira da Estrada. No capítulo de Leyndell, retome o passo dos atalhos a partir da instrução que manda sair dessa Graça à esquerda. Depois, siga o passo de Mohg, o Agouro.",
               "Golpeie o altar atrás do baú na arena de Mohg. O selo da passagem só desaparece após Morgott. Desça pelas traves e lápides do poço, alinhando um salto de cada vez. Quando chegar às últimas lápides junto ao chão, desça ao piso que cede e ative a Graça.",
               "Remova as quatro peças de armadura e interaja com a porta marcada. Após receber a Chama, volte pela viagem rápida para Marika Fraturada. Em outra jornada, termine primeiro Radagon e a Fera Prístina.",
               "Interaja com a estátua de Marika e confirme o final da Chama. Após a cena, confira o desbloqueio no perfil da plataforma."

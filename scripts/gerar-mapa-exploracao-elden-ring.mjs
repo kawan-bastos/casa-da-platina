@@ -465,6 +465,67 @@ for (const [id, nome, titulo, posicao, descricao] of referenciasEditoriais) {
 }
 
 const porId = new Map(mapa.regioes.flatMap(({ marcadores }) => marcadores).map((ponto) => [ponto.identificador, ponto]));
+const vinculosComORoteiro = {
+  'atlas-er-item-crystal-tear-purifying-crystal-tear': {
+    capitulo: 'mohgwyn', passo: 'mohg-sangue',
+    texto: 'Derrote Eleonora na Segunda Igreja de Marika. Misture a lágrima ao frasco para se proteger do ritual de Mohg.',
+  },
+  'atlas-er-item-talisman-erdtree-s-favor-2': {
+    capitulo: 'capital-cinzas', passo: 'favor-tervore',
+    texto: 'Volte das Terras Proibidas pelo elevador. Procure o galho grosso no lado sul do pátio coberto de cinzas.',
+    passosRelacionados: [{ capitulo: 'capital-cinzas', passo: 'conjuntos' }],
+    conquistas: ['talismas-lendarios'], itens: ['favor-da-tervore-dois'],
+  },
+  'atlas-er-graca-ashen-7251': {
+    capitulo: 'capital-cinzas', passo: 'hoarah',
+    texto: 'Ative esta Graça após Maliketh. Tome a escadaria e o elevador ao sul para voltar ao Santuário da Térvore.',
+  },
+  'atlas-cp-chefe-11050850': {
+    capitulo: 'capital-cinzas', passo: 'hoarah',
+    texto: 'Enfrente Gideon no Santuário da Térvore. Após a luta, prossiga pelos Aposentos da Rainha até o Trono Prístino.',
+  },
+  'atlas-cp-chefe-11050800': {
+    titulo: 'Godfrey e Hoarah Loux · Trono Prístino', capitulo: 'capital-cinzas', passo: 'hoarah',
+    texto: 'Suba dos Aposentos da Rainha até o Trono Prístino. Godfrey assume a forma de Hoarah Loux na segunda fase.',
+    conquistas: ['hoarah-loux'],
+  },
+  'atlas-editorial-acesso-final-em-cinzas': {
+    capitulo: 'finais', passo: 'chefe-final',
+  },
+  'atlas-er-graca-ashen-7662': {
+    titulo: 'Marika Fraturada · escolhas de final', termos_busca: 'Fractured Marika Marika Quebrada',
+    capitulo: 'finais', passo: 'backup',
+    texto: 'Ative a Graça após vencer Radagon e a Fera Prístina. Se for usar um backup, faça a cópia antes de tocar a estátua ou o sinal azul.',
+    passosRelacionados: [
+      { capitulo: 'finais', passo: 'lorde-pristino' },
+      { capitulo: 'finais', passo: 'era-estrelas' },
+      { capitulo: 'finais', passo: 'chama-frenetica' },
+    ],
+    conquistas: ['lorde-pristino', 'era-das-estrelas', 'chama-frenetica'],
+    itens: ['decisoes-dos-finais', 'sinal-azul-liberado', 'fim-lorde-pristino', 'fim-era-estrelas', 'fim-chama-frenetica'],
+  },
+  'atlas-er-local-ashen-7674': {
+    titulo: 'Entrada do esgoto · Capital em Cinzas',
+    capitulo: 'finais', passo: 'chama-frenetica',
+    texto: 'Depois de Maliketh, desça pelo bueiro aberto na avenida principal. Use as vigas para chegar ao corredor da Graça Subterrâneo à Beira da Estrada.',
+  },
+  'atlas-er-graca-ashen-7673': {
+    titulo: 'Catedral dos Renegados · Capital em Cinzas',
+    capitulo: 'finais', passo: 'chama-frenetica',
+    texto: 'Da Graça na arena de Mohg, golpeie o altar atrás do baú para abrir a descida até a Proscrição da Chama Frenética.',
+  },
+  'atlas-er-graca-ashen-7672': {
+    titulo: 'Proscrição da Chama Frenética · Capital em Cinzas',
+    capitulo: 'finais', passo: 'chama-frenetica',
+    texto: 'Abra a porta dos Três Dedos só quando estiver pronto para esse final. Depois de receber a Chama, volte à Graça de Marika Fraturada.',
+  },
+};
+for (const [id, vinculo] of Object.entries(vinculosComORoteiro)) {
+  const ponto = porId.get(id);
+  if (!ponto) throw new Error(`Marcador do roteiro ausente: ${id}`);
+  Object.assign(ponto, vinculo);
+}
+
 const ligar = (partida, chegada) => {
   const a = porId.get(partida);
   if (a && porId.has(chegada)) a.destinosNoMapa = [...new Set([...a.destinosNoMapa ?? [], chegada])];
@@ -492,7 +553,16 @@ ligar('atlas-editorial-crisol-campanarios', 'atlas-er-graca-overworld-1355');
 ligar('atlas-er-graca-overworld-2968', 'atlas-editorial-lagrima-perdida');
 ligar('atlas-editorial-lagrima-perdida', 'atlas-er-graca-overworld-2968');
 ligar('trono-pristino-leyndell', 'atlas-editorial-acesso-final-em-cinzas');
-ligar('atlas-editorial-acesso-final-em-cinzas', 'trono-pristino-leyndell');
+ligar('terras-proibidas-leyndell', 'atlas-er-item-talisman-erdtree-s-favor-2');
+ligar('atlas-er-graca-ashen-7251', 'atlas-cp-chefe-11050850');
+ligar('atlas-cp-chefe-11050850', 'atlas-cp-chefe-11050800');
+ligar('atlas-cp-chefe-11050800', 'atlas-editorial-acesso-final-em-cinzas');
+ligar('atlas-editorial-acesso-final-em-cinzas', 'atlas-er-graca-ashen-7662');
+ligar('atlas-er-local-ashen-7674', 'atlas-er-graca-ashen-7552');
+ligar('atlas-er-graca-ashen-7552', 'atlas-er-graca-ashen-7673');
+ligar('atlas-er-graca-ashen-7673', 'atlas-er-graca-ashen-7672');
+ligar('atlas-er-graca-ashen-7672', 'atlas-er-graca-ashen-7662');
+ligar('esgoto-proscricao-chama', 'atlas-er-graca-ashen-7672');
 const trilhaDasSentinelas = porId.get('dlc-sentinelas-terras-interiores');
 if (trilhaDasSentinelas) {
   trilhaDasSentinelas.titulo = 'Trilha das Sentinelas da Árvore · Terras Interiores';

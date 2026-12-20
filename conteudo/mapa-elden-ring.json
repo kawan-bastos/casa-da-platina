@@ -156,7 +156,13 @@
             "passo": "torrent",
             "conquistas": [],
             "itens": [],
-            "spoiler": null
+            "spoiler": null,
+            "passosRelacionados": [
+              {
+                "capitulo": "limgrave",
+                "passo": "arma-inicial"
+              }
+            ]
           },
           {
             "identificador": "frente-do-portao",
@@ -248,7 +254,13 @@
               "mesa-redonda"
             ],
             "itens": [],
-            "spoiler": null
+            "spoiler": null,
+            "passosRelacionados": [
+              {
+                "capitulo": "tempesveu",
+                "passo": "margit"
+              }
+            ]
           },
           {
             "identificador": "margit-tempesveu",
@@ -1345,7 +1357,7 @@
             "camada": "chefes",
             "x": 116.730918,
             "y": 106.9375,
-            "texto": "Na Capital Real, derrote a sombra dourada de Godfrey. Depois de Maliketh, volte ao mesmo salão para enfrentar Gideon na capital em cinzas.",
+            "texto": "Na Capital Real, derrote a sombra dourada de Godfrey. O Santuário também serve de ponto de partida para buscar a Seta de Gransax antes de Maliketh.",
             "termos_busca": "Erdtree Sanctuary",
             "capitulo": "leyndell",
             "passo": "godfrey-dourado",
@@ -1353,10 +1365,6 @@
               {
                 "capitulo": "leyndell",
                 "passo": "gransax"
-              },
-              {
-                "capitulo": "capital-cinzas",
-                "passo": "hoarah"
               }
             ],
             "conquistas": [
@@ -1396,50 +1404,14 @@
             "camada": "chefes",
             "x": 120.528111,
             "y": 106.921875,
-            "texto": "Confira o troféu de Margit antes de vencer Morgott. Na capital em cinzas, o trono leva a Hoarah Loux e depois à arena dos finais, onde aparecem a Graça e as escolhas. Para usar o backup, pare na Graça após o chefe final e siga as instruções do guia antes de escolher um desfecho.",
+            "texto": "O Trono Prístino da Capital Real é a arena de Morgott. Confira o troféu de Margit antes de vencer a luta. Após Maliketh, o link deste cartão leva ao mesmo trecho na capital em cinzas.",
             "termos_busca": "Elden Throne",
             "capitulo": "leyndell",
             "passo": "morgott",
-            "passosRelacionados": [
-              {
-                "capitulo": "capital-cinzas",
-                "passo": "hoarah"
-              },
-              {
-                "capitulo": "finais",
-                "passo": "chefe-final"
-              },
-              {
-                "capitulo": "finais",
-                "passo": "backup"
-              },
-              {
-                "capitulo": "finais",
-                "passo": "lorde-pristino"
-              },
-              {
-                "capitulo": "finais",
-                "passo": "era-estrelas"
-              },
-              {
-                "capitulo": "finais",
-                "passo": "chama-frenetica"
-              }
-            ],
             "conquistas": [
-              "morgott",
-              "hoarah-loux",
-              "lorde-pristino",
-              "era-das-estrelas",
-              "chama-frenetica"
+              "morgott"
             ],
-            "itens": [
-              "decisoes-dos-finais",
-              "sinal-azul-liberado",
-              "fim-lorde-pristino",
-              "fim-era-estrelas",
-              "fim-chama-frenetica"
-            ],
+            "itens": [],
             "spoiler": null,
             "destinosNoMapa": [
               "atlas-editorial-acesso-final-em-cinzas"
@@ -1459,10 +1431,6 @@
               {
                 "capitulo": "leyndell",
                 "passo": "mohg-agouro"
-              },
-              {
-                "capitulo": "finais",
-                "passo": "chama-frenetica"
               }
             ],
             "destinosNoMapa": [
@@ -1486,19 +1454,14 @@
               {
                 "capitulo": "capital-cinzas",
                 "passo": "favor-tervore"
-              },
-              {
-                "capitulo": "capital-cinzas",
-                "passo": "conjuntos"
               }
             ],
-            "conquistas": [
-              "talismas-lendarios"
-            ],
-            "itens": [
-              "favor-da-tervore-dois"
-            ],
-            "spoiler": null
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null,
+            "destinosNoMapa": [
+              "atlas-er-item-talisman-erdtree-s-favor-2"
+            ]
           },
           {
             "identificador": "grande-elevador-de-rold",
@@ -1654,7 +1617,13 @@
             "itens": [
               "medalhao-niall"
             ],
-            "spoiler": null
+            "spoiler": null,
+            "passosRelacionados": [
+              {
+                "capitulo": "picos",
+                "passo": "haligtree-medalhao"
+              }
+            ]
           },
           {
             "identificador": "pe-da-forja",
@@ -2372,12 +2341,6 @@
             "termos_busca": "Cathedral of the Forsaken",
             "capitulo": "leyndell",
             "passo": "mohg-agouro",
-            "passosRelacionados": [
-              {
-                "capitulo": "finais",
-                "passo": "chama-frenetica"
-              }
-            ],
             "destinosNoMapa": [
               "esgoto-proscricao-chama"
             ],
@@ -2397,11 +2360,11 @@
             "y": 98.046875,
             "texto": "Depois da descida pelas saliências e caixões, acenda a Graça. Só tire a armadura e abra a porta vermelha quando estiver pronto para o final da Chama Frenética.",
             "termos_busca": "Frenzied Flame Proscription",
-            "capitulo": "finais",
-            "passo": "chama-frenetica",
+            "capitulo": "leyndell",
+            "passo": "mohg-agouro",
             "destinosNoMapa": [
               "profundezas-penhascos-raizes",
-              "trono-pristino-leyndell"
+              "atlas-er-graca-ashen-7672"
             ],
             "conquistas": [],
             "itens": [],
@@ -16561,12 +16524,14 @@
             "camada": "sementes-e-lagrimas",
             "x": 83.43407,
             "y": 93.27344,
-            "texto": "Posição de aquisição do item.",
+            "texto": "Derrote Eleonora na Segunda Igreja de Marika. Misture a lágrima ao frasco para se proteger do ritual de Mohg.",
             "zoomDeAparicao": 4,
             "conquistas": [],
             "itens": [],
             "spoiler": null,
-            "termos_busca": "Purifying Crystal Tear"
+            "termos_busca": "Purifying Crystal Tear",
+            "capitulo": "mohgwyn",
+            "passo": "mohg-sangue"
           },
           {
             "identificador": "atlas-er-item-crystal-tear-ruptured-crystal-tear",
@@ -40641,7 +40606,9 @@
             ],
             "conquistas": [],
             "itens": [],
-            "spoiler": null
+            "spoiler": null,
+            "capitulo": "mohgwyn",
+            "passo": "mohg-sangue"
           },
           {
             "identificador": "atlas-er-graca-underground-1164",
@@ -44710,14 +44677,17 @@
             "camada": "gracas",
             "x": 116.70626,
             "y": 100.47656,
-            "texto": "Ative a Graça para registrar o ponto de viagem rápida.",
+            "texto": "Ative esta Graça após Maliketh. Tome a escadaria e o elevador ao sul para voltar ao Santuário da Térvore.",
             "zoomDeAparicao": 3.25,
             "conquistas": [],
             "itens": [],
             "spoiler": null,
             "termos_busca": "Leyndell, Capital of Ash",
+            "capitulo": "capital-cinzas",
+            "passo": "hoarah",
             "destinosNoMapa": [
-              "maliketh-grande-ponte"
+              "maliketh-grande-ponte",
+              "atlas-cp-chefe-11050850"
             ]
           },
           {
@@ -44770,7 +44740,10 @@
             "conquistas": [],
             "itens": [],
             "spoiler": null,
-            "termos_busca": "Underground Roadside"
+            "termos_busca": "Underground Roadside",
+            "destinosNoMapa": [
+              "atlas-er-graca-ashen-7673"
+            ]
           },
           {
             "identificador": "atlas-er-graca-ashen-7553",
@@ -44825,16 +44798,42 @@
           },
           {
             "identificador": "atlas-er-graca-ashen-7662",
-            "titulo": "Marika Quebrada",
+            "titulo": "Marika Fraturada · escolhas de final",
             "camada": "gracas",
             "x": 123.99656,
             "y": 112.5625,
-            "texto": "Ative a Graça para registrar o ponto de viagem rápida.",
+            "texto": "Ative a Graça após vencer Radagon e a Fera Prístina. Se for usar um backup, faça a cópia antes de tocar a estátua ou o sinal azul.",
             "zoomDeAparicao": 3.25,
-            "conquistas": [],
-            "itens": [],
+            "conquistas": [
+              "lorde-pristino",
+              "era-das-estrelas",
+              "chama-frenetica"
+            ],
+            "itens": [
+              "decisoes-dos-finais",
+              "sinal-azul-liberado",
+              "fim-lorde-pristino",
+              "fim-era-estrelas",
+              "fim-chama-frenetica"
+            ],
             "spoiler": null,
-            "termos_busca": "Fractured Marika"
+            "termos_busca": "Fractured Marika Marika Quebrada",
+            "capitulo": "finais",
+            "passo": "backup",
+            "passosRelacionados": [
+              {
+                "capitulo": "finais",
+                "passo": "lorde-pristino"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "era-estrelas"
+              },
+              {
+                "capitulo": "finais",
+                "passo": "chama-frenetica"
+              }
+            ]
           },
           {
             "identificador": "atlas-er-graca-ashen-7664",
@@ -44901,29 +44900,39 @@
           },
           {
             "identificador": "atlas-er-graca-ashen-7672",
-            "titulo": "Interdição da Chama Frenética",
+            "titulo": "Proscrição da Chama Frenética · Capital em Cinzas",
             "camada": "gracas",
             "x": 123.77872,
             "y": 98.28906,
-            "texto": "Ative a Graça para registrar o ponto de viagem rápida.",
+            "texto": "Abra a porta dos Três Dedos só quando estiver pronto para esse final. Depois de receber a Chama, volte à Graça de Marika Fraturada.",
             "zoomDeAparicao": 3.25,
             "conquistas": [],
             "itens": [],
             "spoiler": null,
-            "termos_busca": "Frenzied Flame Proscription"
+            "termos_busca": "Frenzied Flame Proscription",
+            "capitulo": "finais",
+            "passo": "chama-frenetica",
+            "destinosNoMapa": [
+              "atlas-er-graca-ashen-7662"
+            ]
           },
           {
             "identificador": "atlas-er-graca-ashen-7673",
-            "titulo": "Catedral dos Abandonados",
+            "titulo": "Catedral dos Renegados · Capital em Cinzas",
             "camada": "gracas",
             "x": 121.9183,
             "y": 99.51563,
-            "texto": "Ative a Graça para registrar o ponto de viagem rápida.",
+            "texto": "Da Graça na arena de Mohg, golpeie o altar atrás do baú para abrir a descida até a Proscrição da Chama Frenética.",
             "zoomDeAparicao": 3.25,
             "conquistas": [],
             "itens": [],
             "spoiler": null,
-            "termos_busca": "Cathedral of the Forsaken"
+            "termos_busca": "Cathedral of the Forsaken",
+            "capitulo": "finais",
+            "passo": "chama-frenetica",
+            "destinosNoMapa": [
+              "atlas-er-graca-ashen-7672"
+            ]
           },
           {
             "identificador": "atlas-er-local-ashen-7203",
@@ -45005,16 +45014,21 @@
           },
           {
             "identificador": "atlas-er-local-ashen-7674",
-            "titulo": "Campos Subterrâneos de Reclusão",
+            "titulo": "Entrada do esgoto · Capital em Cinzas",
             "camada": "acessos",
             "x": 115,
             "y": 101,
-            "texto": "Local de referência para exploração.",
+            "texto": "Depois de Maliketh, desça pelo bueiro aberto na avenida principal. Use as vigas para chegar ao corredor da Graça Subterrâneo à Beira da Estrada.",
             "zoomDeAparicao": 3.25,
             "conquistas": [],
             "itens": [],
             "spoiler": null,
-            "termos_busca": "Subterranean Shunning-Grounds"
+            "termos_busca": "Subterranean Shunning-Grounds",
+            "capitulo": "finais",
+            "passo": "chama-frenetica",
+            "destinosNoMapa": [
+              "atlas-er-graca-ashen-7552"
+            ]
           },
           {
             "identificador": "atlas-er-forja-ashen-7715",
@@ -45164,12 +45178,24 @@
             "camada": "talismas",
             "x": 120.21665,
             "y": 103.2625,
-            "texto": "Posição de aquisição do item.",
+            "texto": "Volte das Terras Proibidas pelo elevador. Procure o galho grosso no lado sul do pátio coberto de cinzas.",
             "zoomDeAparicao": 4.25,
-            "conquistas": [],
-            "itens": [],
+            "conquistas": [
+              "talismas-lendarios"
+            ],
+            "itens": [
+              "favor-da-tervore-dois"
+            ],
             "spoiler": null,
-            "termos_busca": "Erdtree's Favor +2"
+            "termos_busca": "Erdtree's Favor +2",
+            "capitulo": "capital-cinzas",
+            "passo": "favor-tervore",
+            "passosRelacionados": [
+              {
+                "capitulo": "capital-cinzas",
+                "passo": "conjuntos"
+              }
+            ]
           },
           {
             "identificador": "atlas-er-item-weapon-scepter-of-the-all-knowing",
@@ -45186,16 +45212,23 @@
           },
           {
             "identificador": "atlas-cp-chefe-11050800",
-            "titulo": "Godfrey, o Primeiro Lorde Prístino",
+            "titulo": "Godfrey e Hoarah Loux · Trono Prístino",
             "camada": "chefes",
             "x": 120.98178,
             "y": 107.73411,
-            "texto": "Posição do encontro. A entrada e a arena podem estar em alturas diferentes nas masmorras.",
+            "texto": "Suba dos Aposentos da Rainha até o Trono Prístino. Godfrey assume a forma de Hoarah Loux na segunda fase.",
             "zoomDeAparicao": 3,
-            "conquistas": [],
+            "conquistas": [
+              "hoarah-loux"
+            ],
             "itens": [],
             "spoiler": null,
-            "termos_busca": "Godfrey, First Elden Lord"
+            "termos_busca": "Godfrey, First Elden Lord",
+            "capitulo": "capital-cinzas",
+            "passo": "hoarah",
+            "destinosNoMapa": [
+              "atlas-editorial-acesso-final-em-cinzas"
+            ]
           },
           {
             "identificador": "atlas-cp-chefe-11050850",
@@ -45203,12 +45236,17 @@
             "camada": "chefes",
             "x": 116.76096,
             "y": 106.89342,
-            "texto": "Posição do encontro. A entrada e a arena podem estar em alturas diferentes nas masmorras.",
+            "texto": "Enfrente Gideon no Santuário da Térvore. Após a luta, prossiga pelos Aposentos da Rainha até o Trono Prístino.",
             "zoomDeAparicao": 3,
             "conquistas": [],
             "itens": [],
             "spoiler": null,
-            "termos_busca": "Sir Gideon Ofnir, the All-Knowing"
+            "termos_busca": "Sir Gideon Ofnir, the All-Knowing",
+            "capitulo": "capital-cinzas",
+            "passo": "hoarah",
+            "destinosNoMapa": [
+              "atlas-cp-chefe-11050800"
+            ]
           },
           {
             "identificador": "atlas-cp-npc-11050705-m11-05-00",
@@ -45533,8 +45571,10 @@
             "itens": [],
             "spoiler": null,
             "termos_busca": "Elden Beast",
+            "capitulo": "finais",
+            "passo": "chefe-final",
             "destinosNoMapa": [
-              "trono-pristino-leyndell"
+              "atlas-er-graca-ashen-7662"
             ]
           }
         ]
