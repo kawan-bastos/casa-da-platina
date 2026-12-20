@@ -2,7 +2,9 @@
 
 O atalho **Meu perfil** na barra lateral abre a página com nome, foto, contadores da coleção, vitrine de platinas e lista de jogos. A vitrine usa até três conclusões recentes. Em **Editar perfil**, o jogador pode escolher quais conclusões aparecem, voltar à ordem automática e trocar seu nome, sua foto ou a imagem de fundo. Foto e fundo aceitam JPG, PNG ou WebP de até 10 MB e são salvos no computador ao confirmar a edição. O cabeçalho usa um fundo neutro até o jogador selecionar uma imagem ou quando ela é removida.
 
-**Meus jogos** reúne as jornadas iniciadas e os guias com atividade salva no aplicativo. Cada jogo ocupa uma linha, com uma leitura por plataforma e edição registrada. A lista permite buscar por nome, filtrar por situação e plataforma e ordenar por atividade, nome ou percentual. **Retomar roteiro** abre a própria edição no capítulo salvo. **Abrir ficha** leva à visão geral do jogo.
+**Meus jogos** reúne as jornadas iniciadas e os guias com atividade salva no aplicativo. Cada jogo ocupa uma linha, com uma leitura por plataforma e edição registrada. A lista permite buscar por nome, filtrar por situação e plataforma e ordenar por atividade, nome ou percentual. O título e a capa abrem a visão geral da ficha.
+
+Cada edição com um capítulo salvo mostra seu nome abaixo do progresso e tem um botão **Retomar roteiro** que abre o capítulo naquela edição. Quando só uma edição visível do jogo tem capítulo salvo, seu botão recebe o destaque principal. Quando há mais de uma, os botões ficam alinhados às respectivas edições.
 
 **Meu perfil** reúne os contadores que apareciam no cartão e na página **Meu progresso**. Os links antigos e a preferência de abrir o aplicativo em **Meu progresso** agora levam ao Perfil. **Continue de onde parou** fica no Início.
 

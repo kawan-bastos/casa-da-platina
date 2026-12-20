@@ -70,7 +70,7 @@ function rotuloDeConclusao({ conclusao }: EdicaoNoPerfil) {
   return '100%';
 }
 
-function ProgressoDaEdicao({ edicao }: { edicao: EdicaoNoPerfil }) {
+function ProgressoDaEdicao({ edicao, retomadaPrincipal }: { edicao: EdicaoNoPerfil; retomadaPrincipal: boolean }) {
   const { plataforma, meta, conclusao, unidade, caminho, destino, etapa, progressoManual } = edicao;
   const percentual = percentualDaEdicao(edicao);
   const rotulo = nomeDaEdicao(edicao);
@@ -80,14 +80,17 @@ function ProgressoDaEdicao({ edicao }: { edicao: EdicaoNoPerfil }) {
     leitura = `${meta.marcados} de ${meta.total} ${unidade}${plataforma === 'playstation' ? ' do jogo base' : ''}`;
   } else if (progressoManual) leitura = `Sem ${unidade} registrados no app`;
   return <li className="edicao-no-perfil" data-concluida={concluiu(edicao) || undefined}>
-    <div className="leitura-da-edicao-no-perfil">
-      <span className="plataforma-no-perfil">{plataforma && <SimboloDaPlataforma plataforma={plataforma} />}{rotulo}</span>
-      <span>{leitura}</span>
-      {percentual !== null && <strong>{conclusao ? rotuloDeConclusao(edicao) : `${percentual}%`}</strong>}
+    <div className="dados-da-edicao-no-perfil">
+      <div className="leitura-da-edicao-no-perfil">
+        <span className="plataforma-no-perfil">{plataforma && <SimboloDaPlataforma plataforma={plataforma} />}{rotulo}</span>
+        <span>{leitura}</span>
+        {percentual !== null && <strong>{conclusao ? rotuloDeConclusao(edicao) : `${percentual}%`}</strong>}
+      </div>
+      {percentual !== null && <progress max={100} value={percentual} aria-label={`Progresso de ${edicao.titulo} em ${rotulo}`} />}
+      {etapa && <p className="capitulo-salvo-no-perfil">Capítulo salvo · <strong>{etapa.titulo}</strong></p>}
     </div>
-    {percentual !== null && <progress max={100} value={percentual} aria-label={`Progresso de ${edicao.titulo} em ${rotulo}`} />}
-    {etapa && <a className="retomar-edicao-no-perfil" href={caminho(destino, 'perfil')}
-      aria-label={`Retomar roteiro de ${edicao.titulo} em ${rotulo}: ${etapa.titulo}`}>
+    {etapa && <a className={`botao ${retomadaPrincipal ? 'botao-principal' : 'botao-secundario'} retomar-edicao-no-perfil`}
+      href={caminho(destino, 'perfil')} aria-label={`Retomar roteiro de ${edicao.titulo} em ${rotulo}: ${etapa.titulo}`}>
       Retomar roteiro <Icone nome="avancar" />
     </a>}
   </li>;
@@ -216,18 +219,22 @@ export function PaginaDoPerfil({ catalogo, titulo, aoRecarregarCatalogo }: {
             <p className="contagem-meu-perfil" role="status">{resultados.length
               ? `${resultados.length} ${resultados.length === 1 ? 'jogo' : 'jogos'}` : 'Nenhum jogo encontrado.'}</p>
             {resultados.length > 0 && <ul className="jogos-meu-perfil">
-              {resultados.map((jogo) => <li key={jogo.id}>
-                <span className="capa-jogo-no-perfil" aria-hidden="true">
-                  <Icone nome="catalogo" />
-                  <CapaDoJogo incluida={jogo.capa} />
-                </span>
-                <div className="dados-jogo-no-perfil">
-                  <h3>{jogo.titulo}</h3>
-                  <ul>{jogo.edicoes.map((edicao) => <ProgressoDaEdicao key={edicao.chave} edicao={edicao} />)}</ul>
-                </div>
-                <a className="botao botao-secundario abrir-jogo-no-perfil" href={jogo.caminho(undefined, 'perfil')}
-                  aria-label={`Abrir ficha de ${jogo.titulo}`}>Abrir ficha <Icone nome="avancar" /></a>
-              </li>)}
+              {resultados.map((jogo) => {
+                const retomadaUnica = jogo.edicoes.filter(({ etapa }) => etapa).length === 1;
+                return <li key={jogo.id}>
+                  <h3>
+                    <a className="ficha-jogo-no-perfil" href={jogo.caminho(undefined, 'perfil')} aria-label={`Abrir ficha de ${jogo.titulo}`}>
+                      <span className="capa-jogo-no-perfil" aria-hidden="true">
+                        <Icone nome="catalogo" />
+                        <CapaDoJogo incluida={jogo.capa} />
+                      </span>
+                      {jogo.titulo}
+                    </a>
+                  </h3>
+                  <ul>{jogo.edicoes.map((edicao) => <ProgressoDaEdicao key={edicao.chave} edicao={edicao}
+                    retomadaPrincipal={retomadaUnica} />)}</ul>
+                </li>;
+              })}
             </ul>}
           </>}
       </section>

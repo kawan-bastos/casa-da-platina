@@ -281,19 +281,25 @@
 
 .jogos-meu-perfil { border: 1px solid var(--borda); border-radius: 0.65rem; background: var(--painel); }
 .jogos-meu-perfil > li {
-  display: grid;
-  grid-template-columns: 3.35rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.4rem 0.85rem;
+  --largura-da-capa-no-perfil: 3.35rem;
+  position: relative;
+  min-height: calc(var(--largura-da-capa-no-perfil) * 1.5 + 1.5rem);
   padding: 0.75rem;
+  padding-inline-start: calc(var(--largura-da-capa-no-perfil) + 1.6rem);
 }
 
 .jogos-meu-perfil > li + li { border-top: 1px solid var(--borda); }
+.jogos-meu-perfil h3 { margin-bottom: 0.4rem; font-size: 1rem; overflow-wrap: anywhere; }
+.ficha-jogo-no-perfil { text-decoration: none; }
+.ficha-jogo-no-perfil:is(:hover, :focus-visible) { color: var(--azul-claro); }
+.ficha-jogo-no-perfil:focus-visible .capa-jogo-no-perfil { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
 .capa-jogo-no-perfil {
-  position: relative;
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
   display: grid;
-  align-self: start;
   place-items: center;
+  width: var(--largura-da-capa-no-perfil);
   aspect-ratio: 2 / 3;
   overflow: hidden;
   border-radius: 0.25rem;
@@ -302,10 +308,21 @@
 }
 
 .capa-jogo-no-perfil img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.dados-jogo-no-perfil h3 { margin-bottom: 0.22rem; font-size: 1rem; overflow-wrap: anywhere; }
-.edicao-no-perfil { --barra-do-perfil: var(--azul-claro); }
+.edicao-no-perfil {
+  --barra-do-perfil: var(--azul-claro);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.85rem;
+}
+
+.dados-da-edicao-no-perfil { flex: 1 1 15rem; min-width: 0; }
 .edicao-no-perfil[data-concluida] { --barra-do-perfil: var(--ouro-do-perfil); }
-.edicao-no-perfil + .edicao-no-perfil { margin-top: 0.48rem; }
+.edicao-no-perfil + .edicao-no-perfil {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--borda);
+}
 .leitura-da-edicao-no-perfil { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.65rem; color: var(--texto-secundario); font-size: 0.81rem; }
 .leitura-da-edicao-no-perfil strong { margin-inline-start: auto; color: var(--barra-do-perfil); font-variant-numeric: tabular-nums; }
 .plataforma-no-perfil { display: inline-flex; align-items: center; gap: 0.3rem; }
@@ -325,14 +342,33 @@
 .edicao-no-perfil progress::-webkit-progress-bar { border-radius: 1rem; background: #263f4e; }
 .edicao-no-perfil progress::-webkit-progress-value { border-radius: 1rem; background: var(--barra-do-perfil); }
 .edicao-no-perfil progress::-moz-progress-bar { border-radius: 1rem; background: var(--barra-do-perfil); }
-.retomar-edicao-no-perfil { display: inline-flex; align-items: center; gap: 0.32rem; min-height: 1.9rem; font-size: 0.81rem; color: var(--azul-claro); }
+.pagina-meu-perfil .capitulo-salvo-no-perfil {
+  margin-top: 0.32rem;
+  color: var(--texto-secundario);
+  font-size: 0.81rem;
+  overflow-wrap: anywhere;
+}
+
+.capitulo-salvo-no-perfil strong { color: #f1f5f9; font-weight: 650; }
+.retomar-edicao-no-perfil {
+  gap: 0.4rem;
+  min-height: 2.2rem;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.retomar-edicao-no-perfil.botao-principal:hover { background: #a0def9; }
+.retomar-edicao-no-perfil.botao-secundario:hover { background: #243545; }
 .retomar-edicao-no-perfil svg { width: 0.85rem; height: 0.85rem; }
-.abrir-jogo-no-perfil { white-space: nowrap; text-decoration: none; }
 .vazio-meu-perfil { display: grid; justify-items: start; gap: 0.65rem; }
 
 @media (max-width: 41rem) {
-  .jogos-meu-perfil > li { grid-template-columns: 2.5rem minmax(0, 1fr); }
-  .abrir-jogo-no-perfil { grid-column: 2; justify-self: start; }
+  .jogos-meu-perfil > li { --largura-da-capa-no-perfil: 2.5rem; }
+}
+
+@media (pointer: coarse) {
+  .retomar-edicao-no-perfil { min-height: 2.75rem; }
 }
 
 @media (41rem < width < 75rem) {
