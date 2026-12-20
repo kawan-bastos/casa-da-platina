@@ -2,7 +2,7 @@
 
 ## Cobertura editorial
 
-O guia cobre a platina ou o 100% da lista do jogo base de Elden Ring. O roteiro passa pela campanha, por todos os chefes exigidos, pelos quatro conjuntos lendários, pela melhoria de uma arma ao máximo e pelos três finais da lista. O mapa interativo tem 168 marcadores e alterna entre a superfície contínua e a carta subterrânea. Os acessos ligam às posições de chegada e os objetivos abrem no mapa correspondente. [Cobertura do mapa](mapa-de-limgrave.md)
+O guia cobre a platina ou o 100% da lista do jogo base de Elden Ring. O roteiro passa pela campanha, por todos os chefes exigidos, pelos quatro conjuntos lendários, pela melhoria de uma arma ao máximo e pelos três finais da lista. O mapa interativo tem 305 marcadores entre a superfície contínua, o subterrâneo e a carta opcional do Reino das Sombras. Os acessos ligam às posições de chegada e os objetivos abrem na carta correspondente. [Mapa do jogo base](mapa-de-limgrave.md) · [Mapa da expansão](mapa-do-reino-das-sombras.md)
 
 | Plataforma | Edição | Meta |
 | --- | --- | --- |

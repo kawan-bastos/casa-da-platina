@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Mapa do Reino das Sombras em Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.5.0` soma 305 pontos, com 136 marcadores na carta do Reino das Sombras e um novo acesso pelo Casulo do Empíreo no subterrâneo. A leitura dos dados confirmou os destinos dos links, os IDs e coordenadas preservados, os cinco fragmentos do mapa, as 50 unidades de Fragmentos da Umbrárvore e as 25 Cinzas Espirituais Reverenciadas. Blocos públicos da DLC estavam disponíveis na origem. Ficam pendentes a renderização da terceira carta, o alinhamento no jogo, a alternância por links e seletor, os filtros e a persistência das marcações. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Cobertura, cartografia e fontes](mapa-do-reino-das-sombras.md)
+
 ## Câmera do subterrâneo de Elden Ring · 20 de dezembro de 2026
 
 O mapa `1.4.1` amplia os limites de arrasto do subterrâneo e abre com zoom suficiente para encaixar a área dos pontos na janela. **Centralizar** recupera essa vista. O menor zoom permite mais um passo de afastamento. Superfície, coordenadas e marcadores foram preservados. Pendente conferir em janela e tela cheia o acesso à parte sul, o limite de afastamento e o botão **Centralizar**. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Configuração da câmera](mapa-de-limgrave.md#integração-com-o-guia)
