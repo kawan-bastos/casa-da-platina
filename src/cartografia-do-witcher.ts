@@ -6,7 +6,7 @@ import dadosDeToussaint from '../conteudo/mapa-toussaint.json' with { type: 'jso
 import terrenoExpandido from '../conteudo/cartografia-velen-expandida.json' with { type: 'json' };
 import terrenoDeKaerMorhen from '../conteudo/cartografia-kaer-morhen.json' with { type: 'json' };
 import terrenoDeToussaint from '../conteudo/cartografia-toussaint.json' with { type: 'json' };
-import type { MapaPublicado } from './mapa-online';
+import type { LimitesDoTerreno, MapaPublicado } from './mapa-online';
 
 export type IconeDoMapa = { endereco: string; largura: number; altura: number };
 export type CartografiaDoMapa = {
@@ -16,6 +16,7 @@ export type CartografiaDoMapa = {
   tiles: string;
   credito?: string;
   visaoGeral?: boolean;
+  enquadramento?: LimitesDoTerreno;
   limiteSul: number;
   limiteOeste: number;
   limiteNorte: number;

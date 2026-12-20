@@ -2328,10 +2328,16 @@
           "fonte": "subterraneo",
           "visaoGeral": true,
           "limites": {
-            "sul": -195,
-            "oeste": 40,
-            "norte": -86,
-            "leste": 166
+            "sul": -240,
+            "oeste": 16,
+            "norte": -32,
+            "leste": 192
+          },
+          "enquadramento": {
+            "sul": -207,
+            "oeste": 32,
+            "norte": -76,
+            "leste": 174
           },
           "zoomMinimo": 0,
           "zoomMaximo": 6

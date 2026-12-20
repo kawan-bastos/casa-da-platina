@@ -47,6 +47,7 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
         tiles: `https://aether-auto.github.io/er-guide/tiles/${camadaDaFonte}/{z}/{x}/{y}.webp`,
         credito: '© FromSoftware / Bandai Namco · Fextralife · ER 100%',
         visaoGeral: terreno.visaoGeral,
+        enquadramento: terreno.enquadramento,
         limiteSul: terreno.limites.sul, limiteOeste: terreno.limites.oeste,
         limiteNorte: terreno.limites.norte, limiteLeste: terreno.limites.leste,
         zoomMinimo: terreno.zoomMinimo, zoomMaximo: terreno.zoomMaximo,

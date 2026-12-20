@@ -18,10 +18,13 @@ export type PontoPublicado = MarcadorDeMapa & {
   tipo_icone?: string;
 };
 
+export type LimitesDoTerreno = { sul: number; oeste: number; norte: number; leste: number };
+
 type TerrenoPlanoPublicado = {
   fonte: 'terras-intermedias' | 'subterraneo';
   visaoGeral?: boolean;
-  limites: { sul: number; oeste: number; norte: number; leste: number };
+  limites: LimitesDoTerreno;
+  enquadramento?: LimitesDoTerreno;
   zoomMinimo: number;
   zoomMaximo: number;
 };
@@ -43,14 +46,20 @@ const idsValidos = (valor: unknown) => Array.isArray(valor) && valor.every(ehIde
 const dimensaoValida = (valor: unknown): valor is number =>
   ehNumero(valor) && Number.isSafeInteger(valor) && valor > 0;
 
+function limitesContidos(valor: unknown, exterior: LimitesDoTerreno): valor is LimitesDoTerreno {
+  if (!ehObjeto(valor)) return false;
+  const { sul, oeste, norte, leste } = valor;
+  return ehNumero(sul) && ehNumero(norte) && sul >= exterior.sul && sul < norte && norte <= exterior.norte
+    && ehNumero(oeste) && ehNumero(leste) && oeste >= exterior.oeste && oeste < leste && leste <= exterior.leste;
+}
+
 function terrenoValido(terreno: unknown, largura: number, altura: number): terreno is TerrenoPlanoPublicado {
-  if (!ehObjeto(terreno) || (terreno.fonte !== 'terras-intermedias' && terreno.fonte !== 'subterraneo') || !ehObjeto(terreno.limites)
+  if (!ehObjeto(terreno) || (terreno.fonte !== 'terras-intermedias' && terreno.fonte !== 'subterraneo')
     || (terreno.visaoGeral !== undefined && typeof terreno.visaoGeral !== 'boolean')
     || !ehNumero(terreno.zoomMinimo) || !Number.isInteger(terreno.zoomMinimo) || terreno.zoomMinimo < 0
     || !dimensaoValida(terreno.zoomMaximo) || terreno.zoomMaximo > 6 || terreno.zoomMaximo < terreno.zoomMinimo) return false;
-  const { sul, oeste, norte, leste } = terreno.limites;
-  return ehNumero(sul) && ehNumero(norte) && sul >= -altura && sul < norte && norte <= 0
-    && ehNumero(oeste) && ehNumero(leste) && oeste >= 0 && oeste < leste && leste <= largura;
+  return limitesContidos(terreno.limites, { sul: -altura, oeste: 0, norte: 0, leste: largura })
+    && (terreno.enquadramento === undefined || (terreno.visaoGeral === true && limitesContidos(terreno.enquadramento, terreno.limites)));
 }
 
 function registroValido(valor: unknown): valor is Record<string, unknown> & { identificador: string } {
