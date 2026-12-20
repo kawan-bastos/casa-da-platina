@@ -14,6 +14,15 @@ A candidata local `v0.12.0`, compilada em 15 de dezembro de 2026, inclui a apres
 | [Silent Hill 2 Remake](#silent-hill-2-remake) | Steam, Xbox e PlayStation | Readaptado à interface compartilhada em 15/12/2026; conferência no app e campanha completa pendentes. |
 | [Cuphead](#cuphead) | Steam, Xbox e PlayStation | Jogo base e DLC incluídos. Validação em gameplay em andamento, cerca de 50% em 15/12/2026. Ainda incompleta. |
 | [A Short Hike](#a-short-hike) | Steam, Xbox e PlayStation | Guia 1.0.2 no catálogo. A estreia da versão 1.0.0 foi conferida na ficha genérica do mesmo debug. |
+| [Elden Ring](#elden-ring) | Steam, Xbox, PS4 e PS5 | Guia do jogo base preparado localmente. Publicação, conferência no aplicativo e rota em gameplay pendentes. |
+
+## Elden Ring
+
+O pacote `1.0.0` cobre os chefes exigidos, os 30 lendários, uma arma no nível máximo e os três finais. Na Steam e no Xbox são 42 conquistas. Cada edição PlayStation tem 41 requisitos e o troféu de platina. A estimativa editorial é de **6–7/10**, **60–100 h para o jogo base** e **perdíveis**. A Seta de Gransax deve ser obtida antes de Maliketh. [Escopo, fontes e decisões](guia-de-elden-ring.md)
+
+A ficha genérica foi cadastrada em **Todos os jogos**, **Jogos para descobrir**, **Guias de Platina** e nos destaques do Início. Inclui sete capturas oficiais, 14 trechos de vídeo, requisitos de PC e rastreamento Steam do AppID `1245620`. O pacote local está incluído no código para uma futura prévia no debug. O mapa interativo fica para uma entrega posterior. [Roteiro e ficha](../conteudo/guia-elden-ring.json) · [Catálogo](../conteudo/catalogo-dos-guias.json)
+
+A consulta comparou os catálogos e as fontes editoriais. Ficam pendentes os ensaios de interface, gameplay e sincronização real. [Verificações e pendências](verificacoes-de-versao.md#guia-de-elden-ring--20-de-dezembro-de-2026)
 
 ## Reformulação do Roteiro e do Checklist — 17 de dezembro de 2026
 

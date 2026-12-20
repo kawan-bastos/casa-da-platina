@@ -1,5 +1,15 @@
 # Conteúdo de terceiros
 
+## Elden Ring
+
+A capa vertical, a arte panorâmica e as sete capturas da Steam são de FromSoftware e Bandai Namco. A Casa da Platina cadastra os endereços oficiais da edição PC, AppID `1245620`. Duas das capturas também aparecem nos passos de Limgrave e de Godrick. Os ícones comuns às plataformas usam os arquivos oficiais da Steam. A platina tem a arte oficial do PlayStation catalogada no Exophase. [Galeria Steam](https://store.steampowered.com/app/1245620/ELDEN_RING/) · [Conquistas Steam](https://steamcommunity.com/achievements/1245620) · [Troféus PlayStation](https://www.exophase.com/game/elden-ring-psn/trophies/pt-BR/)
+
+Os 14 trechos usam o player compartilhado. Galeria, ícones e vídeos carregam dos endereços de origem. O pacote contém o texto, os IDs e as referências de mídia. [Fontes e estado da revisão](guia-de-elden-ring.md#fontes-do-roteiro)
+
+- **Domoki.** Encontro com Melina e liberação da montaria. [Melina e Torrent](https://www.youtube.com/watch?v=EIx7US0vyCM&t=1530s)
+- **PowerPyx.** Rotas de coleta, acesso a chefes e finais. [Pilares de Siofra](https://www.youtube.com/watch?v=XC4yskgAlgU) · [Talismãs](https://www.youtube.com/watch?v=_154OB_h5uI) · [Feitiços e encantos](https://www.youtube.com/watch?v=A7h8lg4aZRg) · [Seta de Gransax](https://www.youtube.com/watch?v=1UWsi0LY4G8&t=290s) · [Subterrâneo de Leyndell](https://www.youtube.com/watch?v=qpWbrWM0pcE) · [Placidusax](https://www.youtube.com/watch?v=wKjP6luWgLw) · [Missão de Ranni](https://www.youtube.com/watch?v=L8-uHaH7TSg)
+- **Abyx Gaming.** Percurso pelas estátuas na rua e nos telhados. [Quatro estátuas de Ordina](https://www.youtube.com/watch?v=t-zzWhd75HE&t=25s)
+
 ## Mapas incluídos de The Witcher 3
 
 **Receitas e descrições de Toussaint, 15 de dezembro de 2026:** correspondência de 14 IDs comunitários com 30 receitas, sob a mesma CC BY-NC-SA 4.0 e atribuição. Há também 49 orientações de atividades em JSON, com redação própria e referências individuais de fatos. GameBanshee e VULKK complementam os acessos; as condições dos encontros vêm da fonte comunitária, com ressalvas documentadas de versão e prazo. Sem cópia de roteiros, mapas, coordenadas ou mídias desses sites. Nenhuma arte, capa ou CSP foi alterada. [Fontes e tratamento](receitas-e-descricoes-de-toussaint.md#fontes-e-direitos) · [Atribuição ampliada](../public/licencas/mapa-toussaint.txt).

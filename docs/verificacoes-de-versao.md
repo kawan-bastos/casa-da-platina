@@ -1,5 +1,12 @@
 # Verificações de versão
 
+## Guia de Elden Ring · 20 de dezembro de 2026
+
+- As listas foram comparadas com a Steam, o Xbox e as duas edições PlayStation. Os IDs oficiais da Steam e os arquivos de ícone vieram do esquema local do AppID `1245620`. As sete capturas foram selecionadas a partir da galeria Steam. [Cobertura e fontes](guia-de-elden-ring.md)
+- A revisão do código acompanhou a inclusão no catálogo, o carregamento do pacote local e os vínculos entre conquistas, passos e itens. A ficha usa a mesma integração de **Iniciar platina** e de retomada dos guias oficiais. [Ficha](../src/ficha-do-guia-oficial.tsx) · [Roteiro](../src/interface-do-guia-oficial.tsx)
+- Ficam pendentes a conferência visual do cartão, das abas, da galeria ampliada e dos passos em janela estreita, a verificação de foco e de destinos, o player incorporado e a persistência após alternar edição e conta Steam. A campanha jogada também aguarda conferência, incluindo Seta de Gransax, Fortissax e os três finais.
+- Por solicitação do autor, a entrega ficou em commits locais, sem compilação, testes, ensaio no aplicativo, push ou publicação.
+
 ## Remoção da aba Armazenamento · 17 de dezembro de 2026
 
 As Configurações perderam a aba **Armazenamento**, seu ícone e seus estilos exclusivos. Os endereços antigos `#/armazenamento` e `#/configuracoes?categoria=armazenamento` abrem **Pacotes locais** no Catálogo de Jogos.
