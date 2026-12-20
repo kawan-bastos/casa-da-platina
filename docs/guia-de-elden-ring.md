@@ -2,7 +2,7 @@
 
 ## Cobertura editorial
 
-O guia cobre a platina ou o 100% da lista do jogo base de Elden Ring. O roteiro passa pela campanha, por todos os chefes exigidos, pelos quatro conjuntos lendários, pela melhoria de uma arma ao máximo e pelos três finais da lista. O mapa interativo mostra as Terras Intermédias em uma vista única, com 112 marcadores que incluem os acessos a objetivos subterrâneos. [Cobertura do mapa](mapa-de-limgrave.md)
+O guia cobre a platina ou o 100% da lista do jogo base de Elden Ring. O roteiro passa pela campanha, por todos os chefes exigidos, pelos quatro conjuntos lendários, pela melhoria de uma arma ao máximo e pelos três finais da lista. O mapa interativo tem 168 marcadores e alterna entre a superfície contínua e a carta subterrânea. Os acessos ligam às posições de chegada e os objetivos abrem no mapa correspondente. [Cobertura do mapa](mapa-de-limgrave.md)
 
 | Plataforma | Edição | Meta |
 | --- | --- | --- |

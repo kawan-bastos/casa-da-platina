@@ -17,7 +17,7 @@ O [procedimento de compilação debug](desenvolvimento.md#compilação-debug-sol
 
 O pacote de mapas pelo Pages reúne os 1.976 pontos das cinco regiões do Witcher. A versão do mapa é independente da versão do guia. As projeções, os endereços dos tiles e os arquivos dos ícones continuam nas fontes atuais. A ficha genérica também abre a aba **Mapa interativo** para jogos cadastrados com um pacote de imagem por região. [Publicação dos mapas](publicar-guias-no-github-pages.md#publicar-uma-revisão-do-mapa-de-the-witcher-3)
 
-Elden Ring usa a ficha genérica com cartografia 2D em blocos. A aba mostra 112 marcadores em uma vista contínua das Terras Intermédias, incluindo as entradas de áreas subterrâneas. O zoom mínimo é recalculado pela altura do painel. **Centralizar** volta ao centro com esse limite e selecionar um ponto aproxima o terreno. Os dados ligam o ponto ao passo por `capitulo` e `passo`, com `passosRelacionados` para acessos compartilhados. [Mapa das Terras Intermédias](mapa-de-limgrave.md)
+Elden Ring usa a ficha genérica com cartografia 2D em blocos. A aba reúne 168 marcadores em duas cartas, uma de superfície contínua e outra subterrânea. O zoom mínimo é recalculado pela altura do painel e **Centralizar** volta ao centro da carta ativa com esse limite. `capitulo`, `passo` e `passosRelacionados` ligam os marcadores ao roteiro. `destinosNoMapa` liga entradas e chegadas, e a navegação abre a carta que contém o marcador. O filtro de categoria dá passagem ao destino de um link, mesmo se a categoria estiver desativada. [Mapa das Terras Intermédias](mapa-de-limgrave.md)
 
 ### Guia readaptado ao mapa atual · 15 de dezembro de 2026
 
