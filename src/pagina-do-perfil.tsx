@@ -4,10 +4,9 @@ import { usarCatalogoDeGuiasOnline } from './catalogo-dos-guias-online';
 import { percentualDoProgresso, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDosGuias } from './destinos-do-inicio';
 import type { PlataformaDaFicha } from './formato-do-guia-oficial';
-import { galeriaDoWitcher } from './imagens-do-witcher';
 import { Icone } from './inicio';
 import { CapaDoJogo } from './jogos-do-catalogo';
-import { AvatarDoJogador, EditorDoPerfil, limiteDeDestaques, usePerfilDoJogador } from './perfil-do-jogador';
+import { AvatarDoJogador, EditorDoPerfil, ImagemDoPerfil, limiteDeDestaques, usePerfilDoJogador } from './perfil-do-jogador';
 import { useEstadoDasJornadas } from './rastreamento-steam';
 import { SimboloDaPlataforma } from './simbolo-da-plataforma';
 import { useRetomadasDosGuias, type EdicaoNoPerfil } from './usar-retomadas-dos-guias';
@@ -138,7 +137,7 @@ export function PaginaDoPerfil({ catalogo, titulo, aoRecarregarCatalogo }: {
   return (
     <div className="pagina-meu-perfil">
       <header className="cabecalho-meu-perfil">
-        <img className="capa-meu-perfil" src={galeriaDoWitcher[2].incluida} alt="" />
+        <ImagemDoPerfil dados={perfil.fundo} tipo="fundo" classe="capa-meu-perfil" />
         <div className="identidade-meu-perfil">
           <AvatarDoJogador foto={perfil.foto} />
           <div>

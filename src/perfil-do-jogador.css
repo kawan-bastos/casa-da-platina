@@ -90,15 +90,15 @@
 .foto-do-perfil { display: flex; align-items: start; gap: 0.8rem; }
 .foto-do-perfil .avatar-do-jogador { width: 3.5rem; }
 .foto-do-perfil svg { width: 1.65rem; height: 1.65rem; }
-.opcoes-da-foto { display: grid; gap: 0.4rem; min-width: 0; }
-.opcoes-da-foto strong { font-size: 0.9rem; }
-.escolher-foto-do-perfil {
+.opcoes-da-imagem { display: grid; gap: 0.4rem; min-width: 0; }
+.opcoes-da-imagem strong { font-size: 0.9rem; }
+.escolher-imagem-do-perfil {
   justify-self: start;
   min-height: 2.15rem;
   padding: 0.35rem 0.65rem;
 }
-.opcoes-da-foto small { color: var(--texto-secundario); }
-.remover-foto-do-perfil {
+.opcoes-da-imagem small { color: var(--texto-secundario); }
+.remover-imagem-do-perfil {
   justify-self: start;
   padding: 0.2rem 0;
   border: 0;
@@ -110,6 +110,18 @@
 }
 .erro-do-perfil { color: #fecaca; font-size: 0.9rem; }
 .acoes-do-perfil { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.65rem; }
+
+.acoes-do-fundo-do-perfil { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+.previa-do-fundo-do-perfil {
+  position: relative;
+  height: 5rem;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 0.45rem;
+  background: #0e1a24;
+}
+
+.previa-do-fundo-do-perfil img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
 
 .editar-destaques-do-perfil {
   display: grid;
