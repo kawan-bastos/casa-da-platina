@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Atlas de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.7.0` reúne 9.415 pontos no jogo base e 3.396 em Shadow of the Erdtree. A leitura dos arquivos confirmou 12.811 IDs únicos, a preservação dos 362 marcadores existentes e a resolução dos destinos de travessia. O pacote compacto com metadados ocupa 4.090.634 bytes, abaixo do limite de 4 MiB. Três blocos de Leyndell em cinzas responderam na origem.
+
+Ficam pendentes a conferência de posição em jogo, a navegação por teclado, a câmera, a busca e os filtros com o volume final de marcadores e a persistência no aplicativo. Entrega em commits locais, sem compilar, executar testes, abrir o aplicativo ou fazer push. [Cobertura, fontes e limites](atlas-de-elden-ring.md)
+
 ## Chefes e acessos opcionais de Shadow of the Erdtree · 20 de dezembro de 2026
 
 O mapa `1.6.0` tem 193 marcadores na carta da DLC e 362 no total. A ampliação acrescentou 19 Graças, entradas e referências, e 38 pontos de combate. A leitura dos dados confirmou os IDs únicos, as coordenadas preservadas e os destinos dos links. Ficam pendentes o alinhamento das posições em jogo e a abertura dos cartões de entrada e combate no aplicativo. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Cobertura, cartografia e fontes](mapa-do-reino-das-sombras.md)
