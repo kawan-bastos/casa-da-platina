@@ -35,6 +35,14 @@ export function percentualDoProgresso({ marcados, total }: ProgressoMedido) {
   return total > 0 ? Math.floor(marcados * 100 / total) : null;
 }
 
+export function conquistasDaMeta<Objetivo extends Pick<Conquista, 'identificador' | 'dlc'>>(
+  conquistas: readonly Objetivo[], plataforma?: string, platina?: string,
+) {
+  return plataforma === 'playstation'
+    ? conquistas.filter(({ dlc, identificador }) => dlc === null && identificador !== platina)
+    : conquistas;
+}
+
 export function resumirProgressoDoGuia(guia: Guia, progresso: ProgressoDoJogo) {
   const conquistasSalvas = new Set(progresso.conquistas_concluidas);
   const itensSalvos = new Set(progresso.itens_concluidos);

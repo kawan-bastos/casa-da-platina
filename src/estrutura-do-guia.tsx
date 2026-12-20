@@ -2,7 +2,7 @@ import { useState, type ComponentProps, type MouseEvent, type ReactNode } from '
 import { normalizarTextoDeBusca } from './busca';
 import { BuscaDeConquistasDaFicha, CartaoDeConquistaDaFicha, ListaDeConquistasDaFicha } from './conquistas-steam';
 import { ConsultaExterna } from './consulta-externa';
-import { percentualDoProgresso } from './dados-do-inicio';
+import { conquistasDaMeta, percentualDoProgresso } from './dados-do-inicio';
 import { gruposDeFontesDaFicha, type FonteDaFicha, type ValidacaoDoGuia } from './formato-do-guia-oficial';
 import { Icone } from './inicio';
 import type { Conquista, ItemDeLista, ListaDeVerificacao } from './pacotes';
@@ -119,9 +119,7 @@ function ProgressoDaPlatinaNoGuia({ plataforma, conquistas, concluidas, idDaPlat
   const temPlatina = playStation && jogoBase.some(({ identificador }) => identificador === idDaPlatina);
   const rotulo = playStation ? 'troféus' : 'conquistas';
   const progressoCompleto = contar(conquistas);
-  const meta = playStation
-    ? contar(jogoBase.filter(({ identificador }) => identificador !== idDaPlatina))
-    : progressoCompleto;
+  const meta = playStation ? contar(conquistasDaMeta(conquistas, plataforma, idDaPlatina)) : progressoCompleto;
   if (!meta.total) return null;
 
   const mostrarListaCompleta = meta.total !== progressoCompleto.total;
