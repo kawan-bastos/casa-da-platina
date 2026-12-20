@@ -128,8 +128,10 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       if (!lista.length) return [];
       const base = lista.filter((meta) => !meta.expansao && meta.id !== platina).length;
       const unidade = plataforma === 'playstation' ? 'troféus' : 'conquistas';
+      const pontos = plataforma === 'xbox' && lista.every((meta) => meta.gamerscore !== undefined)
+        ? lista.reduce((total, meta) => total + (meta.gamerscore ?? 0), 0) : 0;
       return [<p key={id}><strong>{rotulo}.</strong> {base} {unidade} no jogo base
-        {base < lista.length && ` · ${lista.length} na lista completa`}.</p>];
+        {base < lista.length && ` · ${lista.length} na lista completa`}{pontos > 0 && ` · ${pontos.toLocaleString('pt-BR')} G`}.</p>];
     });
     return <VisaoGeralDaFicha jogo={jogo} tituloRef={titulo} contexto={plataformas} imagens={{ capa, destaque: arte }} abas={paginas}
       descricao={[dados.descricao]} capturas={capturas?.map(({ imagem, descricao }) => ({ incluida: imagem, descricao }))}

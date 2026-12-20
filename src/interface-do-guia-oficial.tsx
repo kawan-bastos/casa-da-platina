@@ -137,14 +137,17 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   }, [foco, idDaSecaoAtual]);
 
   const porMeta = new Map(conquistas.map((meta) => [meta.id, meta]));
-  const objetivos: Conquista[] = conquistas.map((meta) => ({
+  const objetivos = conquistas.map((meta): Conquista & Pick<ConquistaDaFicha, 'gamerscore' | 'grau'> => ({
     identificador: meta.id, titulo: meta.titulo, texto: meta.descricao, dlc: expandidas.get(meta.expansao ?? '') ?? null,
     listas: meta.listas ?? [], spoiler: meta.oculta ? { revelar_na_etapa: meta.capitulo, texto: meta.descricao } : null,
+    gamerscore: edicao.plataforma === 'xbox' ? meta.gamerscore : undefined,
+    grau: edicao.plataforma === 'playstation' ? meta.grau : undefined,
   }));
   const verificacoes: ListaDeVerificacao[] = listas.map(({ id, titulo, itens }) => ({
     identificador: id, titulo, dlc: null, itens: itens.map((item) => ({ identificador: item.id, texto: item.texto, spoiler: null })),
   }));
   const listasDoCapitulo = verificacoes.filter((lista) => capitulo.listas?.includes(lista.identificador));
+  const itensDoChecklist = new Map(verificacoes.flatMap(({ itens }) => itens.map((item) => [item.identificador, item] as const)));
   const coletas = new Set(listas.filter((lista) => lista.colecionaveis).map((lista) => lista.id));
   const metasDoCapitulo = conquistas.filter((meta) => meta.capitulo === capitulo.id);
   const rotulo = edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas';
@@ -205,12 +208,18 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           retomada={etapaSalva && etapaSalva !== capitulo.id ? caminhoDoCapitulo(etapaSalva) : undefined}
           aoSalvar={avancado && (() => progresso.salvar({ tipo: 'etapa_atual', identificador: capitulo.id }, 'roteiro'))}>
           {capitulo.aviso && <AvisoDoGuia titulo="Antes de avançar">{capitulo.aviso}</AvisoDoGuia>}
-          <ol className="passos-do-capitulo">{capitulo.passos.map(({ id, titulo, onde, aviso, instrucoes, conferir, foto, video }, i) => {
+          <ol className="passos-do-capitulo">{capitulo.passos.map(({ id, titulo, onde, aviso, instrucoes, conferir, foto, video, itens }, i) => {
             const metas = id ? metasDoCapitulo.filter((meta) => meta.passos?.at(-1) === id) : [];
+            const itensVinculados = itens?.flatMap((id) => itensDoChecklist.get(id) ?? []) ?? [];
             return <PassoDoGuia key={id ?? i} id={id && idDoPasso(capitulo.id, id)}
               titulo={titulo} onde={onde} antes={aviso} como={instrucoes.join('\n')} conferir={conferir}
               midia={foto && <FotoDoPasso {...foto} />} video={video && <VideoDoPasso publica {...video} />}>
               {metas.length > 0 && <ul className="cartoes-das-metas">{metas.map((meta) => <li key={meta.id}>{cartao(meta)}</li>)}</ul>}
+              {itensVinculados.length > 0 && <ul className="vinculos-guia-publicado" aria-label="Itens relacionados do checklist">
+                {itensVinculados.map(({ identificador, texto }) => <li key={identificador}>
+                  <a href={caminho('checklist', `guia-item-${identificador}`)}>{texto.split(' · ', 1)[0]}</a>
+                </li>)}
+              </ul>}
             </PassoDoGuia>;
           })}</ol>
           <div className="fecho-do-capitulo">

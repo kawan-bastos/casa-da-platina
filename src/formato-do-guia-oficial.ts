@@ -13,11 +13,15 @@ type Foto = { imagem: string; descricao: string };
 type Video = { video: string; inicio: number; fim?: number; titulo: string; canal: string; resumo?: string };
 type VinculoSteamDaEdicao = { appId: number; conquistas: Readonly<Record<string, string>> };
 export type EdicaoDaFicha = { id: string; plataforma: PlataformaDaFicha; rotulo: string; platina?: string; steam?: VinculoSteamDaEdicao };
-type Passo = { id?: string; titulo: string; onde: string; instrucoes: string[]; conferir: string; aviso?: string; foto?: Foto; video?: Video };
+type Passo = {
+  id?: string; titulo: string; onde: string; instrucoes: string[]; conferir: string;
+  aviso?: string; foto?: Foto; video?: Video; itens?: string[];
+};
 export type CapituloDaFicha = { id: string; titulo: string; local: string; aviso?: string; expansao?: string; passos: Passo[]; listas?: string[] };
 export type ConquistaDaFicha = {
   id: string; titulo: string; descricao: string; capitulo: string; expansao?: string;
   edicoes?: string[]; listas?: string[]; passos?: string[]; oculta?: boolean; icone?: string;
+  gamerscore?: number; grau?: 'Bronze' | 'Prata' | 'Ouro' | 'Platina';
 };
 type BlocoDaPreparacaoOficial = { titulo: string; paragrafos: string[]; grupo?: 'acompanhamento' };
 type ListaDaFicha = { id: string; titulo: string; colecionaveis?: boolean; edicoes?: string[]; itens: { id: string; texto: string }[] };
@@ -109,9 +113,10 @@ export function lerFichaOficial(valor: Objeto, anterior?: DadosDaFichaOficial): 
     && opcional(lista.colecionaveis, (colecionaveis) => typeof colecionaveis === 'boolean')
     && listaDe(lista.itens, ({ id, texto }) => ehIdentificador(id) && ehTexto(texto)) && lista.itens.length > 0)) return;
   const idsDeLista = new Set(listas.map(({ id }) => id));
+  const idsDosItens = new Set(listas.flatMap(({ itens }) => (itens as Objeto[]).map(({ id }) => id)));
   if (!listaDe(capitulos, (capitulo) => tituloEId(capitulo) && ehTexto(capitulo.local)
     && opcional(capitulo.aviso, ehTexto) && opcional(capitulo.expansao, (id) => idsDeExpansao.has(id))
-    && listaDe(capitulo.passos, passoValido) && capitulo.passos.length > 0
+    && listaDe(capitulo.passos, (passo) => passoValido(passo) && idsValidos(passo.itens, idsDosItens)) && capitulo.passos.length > 0
     && idsValidos(capitulo.listas, idsDeLista)) || !capitulos.length) return;
   const passosPorCapitulo = new Map(capitulos.map(({ id, passos }) => {
     const ids = (passos as Objeto[]).flatMap((passo) => passo.id === undefined ? [] : [passo.id]);
@@ -123,6 +128,8 @@ export function lerFichaOficial(valor: Objeto, anterior?: DadosDaFichaOficial): 
     && opcional(meta.expansao, (id) => idsDeExpansao.has(id)) && idsValidos(meta.edicoes, idsDeEdicao)
     && idsValidos(meta.listas, idsDeLista) && opcional(meta.oculta, (oculta) => typeof oculta === 'boolean')
     && idsValidos(meta.passos, passosPorCapitulo.get(meta.capitulo)!.ids)
+    && opcional(meta.gamerscore, (valor) => typeof valor === 'number' && Number.isSafeInteger(valor) && valor > 0)
+    && opcional(meta.grau, (valor) => ['Bronze', 'Prata', 'Ouro', 'Platina'].some((grau) => valor === grau))
     && opcional(meta.icone, ehMidiaDeGuiaOficial))) return;
 
   const dados = ficha as DadosDaFichaOficial;

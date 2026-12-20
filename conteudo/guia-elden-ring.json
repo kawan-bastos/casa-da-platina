@@ -60,8 +60,7 @@
       }
     ],
     "sobrePlatina": [
-      "O jogo base tem 42 conquistas na Steam e no Xbox (1.000 G). No PS4 e no PS5, 41 troféus concedem Anel Prístino, o 42º da lista. Shadow of the Erdtree e Tarnished Pack mantêm esses totais.",
-      "Reserve de 60 a 100 horas e considere dificuldade de 6–7/10. A faixa é para concluir a lista do jogo base com a rota do guia. O tempo aumenta se cada final exigir uma nova jornada."
+      "Uma jornada com backup ou três jornadas sem restauração cobrem os finais. A expansão Shadow of the Erdtree e o Tarnished Pack mantêm a lista de objetivos do jogo base."
     ],
     "validacao": {
       "fontes": "Listas comparadas com Steam, Xbox, PS4 e PS5. Chaves e arte Steam lidas no esquema oficial do AppID 1245620. Rotas e tempos de vídeo cruzados com as referências registradas.",
@@ -70,7 +69,7 @@
     "creditosDeMidia": [
       "Capa, panorama e sete capturas de FromSoftware e Bandai Namco, nos arquivos oficiais da Steam.",
       "Ícones de conquistas do AppID 1245620 e ícone da platina PlayStation catalogado pelo Exophase.",
-      "Vídeos de Domoki e PowerPyx, incorporados dos canais originais no YouTube."
+      "Vídeos de Domoki, PowerPyx e Abyx Gaming, incorporados dos canais originais no YouTube."
     ],
     "fontes": [
       {
@@ -147,7 +146,7 @@
       },
       {
         "titulo": "Trophy and Achievement Guide",
-        "endereco": "https://eldenring.wiki.fextralife.com/Trophy_and_Achievement_Guide",
+        "endereco": "https://eldenring.wiki.fextralife.com/Trophy+%26+Achievement+Guide",
         "grupo": "roteiro",
         "provedor": "Fextralife"
       },
@@ -228,6 +227,36 @@
         "endereco": "https://www.playstation.com/pt-br/support/subscriptions/ps5-ps-plus-cloud-storage/",
         "grupo": "jogo",
         "provedor": "Suporte PlayStation"
+      },
+      {
+        "titulo": "Textos do jogo em pt-BR e localização de itens",
+        "endereco": "https://estus.com.br/wiki/elden-ring/armas/seta-de-gransax",
+        "grupo": "roteiro",
+        "provedor": "Estus"
+      },
+      {
+        "titulo": "Armas lendárias em português",
+        "endereco": "https://br.millenium.gg/guias/9228.html",
+        "grupo": "roteiro",
+        "provedor": "MGG Brasil"
+      },
+      {
+        "titulo": "Os oito pilares do Rio Siofra",
+        "endereco": "https://www.gameskinny.com/tips/elden-ring-where-to-find-all-siofra-river-flame-pillars-locations/",
+        "grupo": "roteiro",
+        "provedor": "GameSkinny"
+      },
+      {
+        "titulo": "Os seis pilares de Nokron",
+        "endereco": "https://vulkk.com/2022/04/18/elden-ring-nokron-eternal-city-all-item-locations-guide/",
+        "grupo": "roteiro",
+        "provedor": "VULKK"
+      },
+      {
+        "titulo": "Sinos do minerador de pedras sombrias",
+        "endereco": "https://www.powerpyx.com/elden-ring-all-somberstone-miners-bell-bearing-locations/",
+        "grupo": "roteiro",
+        "provedor": "PowerPyx"
       }
     ],
     "atualizacoes": [
@@ -244,7 +273,7 @@
         "resumo": "Prepara o jogo para o Tarnished Pack e ajusta o balanceamento."
       },
       {
-        "data": "2024-06-20",
+        "data": "2024-06-19",
         "titulo": "Versão 1.12",
         "endereco": "https://en.bandainamcoent.eu/elden-ring/news/elden-ring-patch-notes-version-112",
         "resumo": "Prepara o jogo para Shadow of the Erdtree e permite chamar Torrent no combate contra a Fera Prístina."
@@ -333,13 +362,13 @@
         {
           "titulo": "Resolva as rotas subterrâneas e os perdíveis",
           "paragrafos": [
-            "Ative o festival em Altus, vença Radahn e percorra Nokron. Conclua Ranni e Fia. Em Leyndell, recolha o Raio de Gransax e vença Mohg do esgoto mantendo a porta dos Três Dedos fechada."
+            "Ative o festival em Altus, vença Radahn e percorra Nokron. Conclua Ranni e Fia. Em Leyndell, recolha o Seta de Gransax e vença Mohg do esgoto mantendo a porta dos Três Dedos fechada."
           ]
         },
         {
           "titulo": "Explore os Picos, a Árvore Sacra e Farum Azula",
           "paragrafos": [
-            "Vença os chefes opcionais e conclua as coletas junto às Graças. Confira Gransax antes de Maliketh. Recolha o último talismã na Capital das Cinzas."
+            "Vença os chefes opcionais e conclua as coletas junto às Graças. Confira Gransax antes de Maliketh. Recolha o último talismã na Capital Cinzenta."
           ]
         },
         {
@@ -365,7 +394,7 @@
         {
           "titulo": "Decisões que fecham rotas",
           "paragrafos": [
-            "Pegue o Raio de Gransax no Santuário da Térvore antes de derrotar Maliketh. Mantenha Fia viva para entrar no sonho de Fortissax. Evite o abraço dos Três Dedos até confirmar os outros finais ou preparar um backup anterior. Adie a Jornada 2 até conferir suas coletas."
+            "Pegue o Seta de Gransax no Santuário da Térvore antes de derrotar Maliketh. Mantenha Fia viva para entrar no sonho de Fortissax. Evite o abraço dos Três Dedos até confirmar os outros finais ou preparar um backup anterior. Adie a Jornada 2 até conferir suas coletas."
           ]
         },
         {
@@ -450,7 +479,10 @@
               "Suba o elevador do castelo. Contorne a pilha de corpos em chamas pela lateral, suba pelas passagens e ameias e procure a Graça Atrás do Castelo.",
               "Desça pelas plataformas e lápides até a Graça Ao Lado da Prisão da Muralha. Cruze a ponte estreita, desça para a praia e entre na névoa. Esquive para o lado do chefe quando a espada descer e castigue o fim da sequência."
             ],
-            "conferir": "O Bastardo Leonino deixa a Espada Grande de Lâmina Enxertada. Confira a arma no inventário."
+            "conferir": "O Bastardo Leonino deixa a Espada Grande com Lâmina Enxertada. Confira a arma no inventário.",
+            "itens": [
+              "lamina-enxertada"
+            ]
           },
           {
             "id": "lhutel",
@@ -461,7 +493,10 @@
               "Use os nichos para passar entre as rajadas. Golpeie a coluna para baixá-la, suba nela e acione-a de novo para alcançar o piso superior. Puxe a alavanca que abre a porta do chefe perto da entrada.",
               "Derrote a Sombra do Cemitério. Movimente-se quando ela se dividir ou se aproximar e evite o projétil verde que imobiliza."
             ],
-            "conferir": "A vitória entrega Lhutel, a Sem Cabeça. Confira em Cinzas Espirituais."
+            "conferir": "A vitória entrega Lhutel, a Sem Cabeça. Confira em Cinzas Espirituais.",
+            "itens": [
+              "lhutel"
+            ]
           },
           {
             "id": "espirito-ancestral",
@@ -469,7 +504,10 @@
             "onde": "Poço do Rio Siofra, Bosque Nebuloso, e Terras do Chifre Oco",
             "instrucoes": [
               "Em Limgrave leste, procure o poço de pedra do Rio Siofra no Bosque Nebuloso, perto da Térvore Menor. Desça de elevador, atravesse as ruínas e suba no segundo elevador até a margem do rio.",
-              "Acenda os oito obeliscos da área aberta. Trabalhe da margem sul para o norte, cobrindo a encosta oeste, a margem sul das ruínas, o entorno das plataformas de madeira e a região entre a Graça Bosque dos Adoradores e a área norte. Proteja-se atrás de pilares quando os arqueiros ancestrais mirarem.",
+              "Da Graça Margem do Rio Siofra, acenda o primeiro pilar a nordeste, na água junto a duas árvores altas. A oeste, passe pelo caranguejo e suba a ladeira com lápides para o segundo.",
+              "Volte à água e siga a nordeste até a ilha com a ruína em arco, onde há um pilar. Na margem oeste, procure o pilar ao pé da falésia, do outro lado da Graça Bosque dos Adoradores.",
+              "Da Graça do Bosque, acenda o pilar logo ao sul junto às esferas de raio. Continue pela borda leste em direção ao altar para achar outro pilar na ponta com duas colunas e braseiros.",
+              "Vá ao extremo norte do rio para os últimos dois. Um pilar fica junto ao caminho da ruína em arco. Do outro, no topo rochoso a oeste, avista-se a cachoeira. Use os pilares de pedra como cobertura contra os arqueiros.",
               "Confira as oito chamas na escadaria das Terras do Chifre Oco. Suba e toque o cadáver com chifres. Na arena, espere o espírito pousar depois dos saltos no ar e ataque por trás."
             ],
             "conferir": "O troféu é Espírito Ancestral. O Espírito Ancestral Nobre usa outro altar em Nokron.",
@@ -561,7 +599,10 @@
               "inicio": 0,
               "titulo": "Salto e escada até o Ícone de Radagon",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "icone-de-radagon"
+            ]
           },
           {
             "id": "rennala",
@@ -589,7 +630,10 @@
               "fim": 42,
               "titulo": "Cárcere do Malfeitor e Chama do Deus Caído",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "chama-do-deus-caido"
+            ]
           }
         ]
       },
@@ -611,7 +655,10 @@
               "Do Andar Inferior da Mansão, siga as passarelas elevadas. Antes da terceira torre, pule para o telhado baixo à esquerda, desça ao telhado com abertura e use a escada de mão. Abra o baú da Espada da Noite e da Chama.",
               "Volte à passarela, atravesse o elevador e suba pela parte alta da mansão até a arena inundada. Esquive dos projéteis de Loretta quando saírem e ataque após o salto da montaria."
             ],
-            "conferir": "O baú entrega a espada lendária, e Loretta, Cavaleira Real libera a saída para Três Irmãs."
+            "conferir": "O baú entrega a espada lendária, e Loretta, Cavaleira Real libera a saída para Três Irmãs.",
+            "itens": [
+              "espada-noite-e-chama"
+            ]
           },
           {
             "id": "ranni-inicio",
@@ -622,7 +669,10 @@
               "Desça e fale com as projeções de Blaidd, Iji e Seluvis, quando estiverem presentes. Volte a falar com Ranni para liberar a saída. Se ela estiver ausente e o festival estiver ativo, derrote Radahn e retorne.",
               "Se quiser acompanhar a investigação, encontre Blaidd no Rio Siofra perto da borda leste ao norte das Terras do Chifre Oco. Fale com Seluvis em sua torre, leve a indicação a Sellen nas Ruínas do Posto e volte a Blaidd. Ativar uma Graça no Platô Altus também inicia o festival."
             ],
-            "conferir": "Ranni aceita o serviço e o festival é o próximo objetivo. A missão retorna a Caria depois de abrir Nokron."
+            "conferir": "Ranni aceita o serviço e o festival é o próximo objetivo. A missão retorna a Caria depois de abrir Nokron.",
+            "itens": [
+              "servico-de-ranni"
+            ]
           },
           {
             "id": "soldado-nokstella",
@@ -664,18 +714,22 @@
             "titulo": "Pegue o talismã de Faroth e compre o Rugido de Greyoll",
             "onde": "Forte Faroth, Dragonbarrow, e Catedral da Comunhão do Dragão",
             "instrucoes": [
-              "Em Caelid, vá até o Forte Faroth, a leste da grande dragoa imóvel. Dentro do forte, corra pela sala de morcegos e suba a escada de mão. No alto, abra o baú com a metade direita do Medalhão de Dectus.",
-              "Atravesse o telhado até a abertura mais distante da escada. Desça nas vigas, salte para a plataforma de madeira do outro lado e procure o cadáver atrás dos ratos com a Marca de Radagon.",
-              "Se quiser uma rota direta para o encanto, enfrente Greyoll pela cauda junto à Graça do forte, usando sangramento para reduzir a vida mais depressa. Vá à Catedral da Comunhão do Dragão no sudoeste de Caelid e troque três Corações de Dragão pelo Rugido de Greyoll."
+              "Saia da Terceira Igreja de Marika em Limgrave e procure o portal oculto na água atrás da igreja. Ele leva ao Santuário Bestial. Cavalgue para o sul pela ponte do dragão e siga a sudoeste até o Forte Faroth, ao lado da grande dragoa imóvel. Dentro do forte, passe pelos morcegos e suba a escada de mão. No alto, abra o baú com a metade direita do Medalhão de Dectus.",
+              "Atravesse o telhado até a abertura mais distante da escada. Desça nas vigas, salte para a plataforma de madeira do outro lado e procure o cadáver atrás dos ratos com a Selo da Ferida de Radagon.",
+              "Derrote Greyoll pela cauda junto à Graça do forte, usando sangramento para reduzir a vida mais depressa. Da estrada de Caelid, procure a Catedral da Comunhão do Dragão na elevação a sul da Graça Estrada de Caelid Sul. Troque três Corações de Dragão pelo Rugido de Greyoll."
             ],
-            "conferir": "A Marca de Radagon está no inventário e o Rugido de Greyoll consta na lista de encantos.",
+            "conferir": "A Selo da Ferida de Radagon está no inventário e o Rugido de Greyoll consta na lista de encantos.",
             "video": {
               "video": "A7h8lg4aZRg",
               "inicio": 42,
               "fim": 120,
               "titulo": "Greyoll e a Catedral da Comunhão",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "marca-de-radagon",
+              "rugido-de-greyoll"
+            ]
           },
           {
             "id": "radahn",
@@ -697,7 +751,10 @@
               "Entre na névoa. Concentre os golpes no Bastardo antes que o Cavaleiro do Crisol entre. Contra o cavaleiro, espere a estocada ou o fim da sequência com cauda antes de atacar.",
               "Se a dupla já foi vencida antes do festival, procure a espada no inventário. Você pode usar o portal da ponte novamente para encurtar o percurso."
             ],
-            "conferir": "A recompensa é a Espada Grande das Ruínas."
+            "conferir": "A recompensa é a Espada Grande das Ruínas.",
+            "itens": [
+              "espada-das-ruinas"
+            ]
           },
           {
             "id": "ogha",
@@ -708,7 +765,10 @@
               "Contorne os espectros que lutam entre si. Passe pelas salas superiores, salte por uma janela para a saliência do lado do arqueiro e alcance a alavanca. Volte à névoa junto da área inicial.",
               "Evite o pântano de podridão e ataque o Espírito de Árvore pelo lado. Saia de perto quando ele brilhar e começar a explosão."
             ],
-            "conferir": "A recompensa inclui as cinzas do Cavaleiro da Juba Vermelha Ogha."
+            "conferir": "A recompensa inclui as cinzas do Cavaleiro da Juba Vermelha Ogha.",
+            "itens": [
+              "ogha"
+            ]
           }
         ]
       },
@@ -735,22 +795,28 @@
           },
           {
             "id": "lamina-cinzas",
-            "titulo": "Pegue a Lâmina Matadora de Dedos e as cinzas da Lágrima",
+            "titulo": "Pegue a Lâmina de Matador de Dedos e as cinzas da Lágrima",
             "onde": "Bosques Ancestrais → Solo Sagrado da Noite",
             "aviso": "Conclua a compra de qualquer feitiço que ainda queira de Seluvis antes de entregar a lâmina. A missão dele tem recompensas opcionais para a platina.",
             "instrucoes": [
               "Da Graça de Bosques Ancestrais, salte para o telhado mais próximo e siga os beirais. Entre pela janela da igreja que dá para o salão com o altar.",
               "Use uma Chave de Espada de Pedra no selo de diabrete e abra o baú depois do guardião. Desça para a rua do Solo Sagrado da Noite, acenda a Graça e suba a grande escadaria até o baú sob a figura gigante sentada.",
-              "Leve a lâmina do baú à torre de Ranni. Esgote o diálogo para receber a Estátua Invertida de Caria. Use-a no pedestal do Salão de Estudos Cariano, a leste de Liurnia. Siga pelas vigas e pelo elevador até a ponte da Torre Divina e recolha a Marca da Maldição da Morte no topo."
+              "Leve a lâmina do baú à torre de Ranni. Esgote o diálogo para receber a Estátua Invertida de Caria. Use-a no pedestal do Salão de Estudos Cariano, a leste de Liurnia. Siga pelas vigas e pelo elevador até a ponte da Torre Divina e recolha a Marca Amaldiçoada da Morte no topo."
             ],
-            "conferir": "Confira as cinzas, a entrega da lâmina e a Marca da Maldição da Morte para Fia."
+            "conferir": "Confira as cinzas, a entrega da lâmina e a Marca Amaldiçoada da Morte para Fia.",
+            "itens": [
+              "cinzas-lagrima-imitadora",
+              "entrega-da-lamina",
+              "marca-da-morte"
+            ]
           },
           {
             "id": "ancestral-nobre",
             "titulo": "Acenda seis pilares para o Espírito Ancestral Nobre",
             "onde": "Bosques Ancestrais e Terras do Chifre Oco superiores",
             "instrucoes": [
-              "Nos Bosques Ancestrais, acenda os seis pilares junto às trilhas e aos adoradores. Use a estrada que sai da ponte como referência e faça uma volta pela floresta, pelas ruínas e pela encosta perto do altar.",
+              "Da estrada que parte da ponte da Lágrima Imitadora para os Bosques Ancestrais, acenda os dois pilares à esquerda da trilha principal. Procure o terceiro atrás da carcaça próxima à estrada e o quarto no extremo leste do campo.",
+              "Atravesse para a borda oeste e procure o pilar atrás da árvore grande perto do lobo vermelho. Depois, vá ao extremo norte e acenda o último pilar perto das ruínas parcialmente alagadas.",
               "Suba a escadaria que mostra as seis chamas e interaja com a carcaça. Ataque quando o espírito terminar os saltos e volte a pressionar depois que ele se teletransportar para se curar."
             ],
             "conferir": "A Lembrança do Ancestral Nobre confirma que você venceu o chefe de Nokron."
@@ -789,7 +855,11 @@
               "Descanse na primeira Graça e selecione falar com a miniatura três vezes, até ela responder. Atravesse as ruínas de Uhl e os túneis até Nokstella.",
               "Suba a escadaria da cidade para o talismã Lua de Nokstella. Atravesse as salas das Lágrimas Prateadas e procure o baú sob o trono no alto. Retorne à rota inferior seguindo o rio e desça o elevador para a Bacia da Cachoeira de Nokstella."
             ],
-            "conferir": "A miniatura responde e o ponto de descanso da bacia fica disponível."
+            "conferir": "A miniatura responde e o ponto de descanso da bacia fica disponível.",
+            "itens": [
+              "miniatura-de-ranni",
+              "lua-de-nokstella"
+            ]
           },
           {
             "id": "anel-ranni",
@@ -799,7 +869,10 @@
               "Passe pela caverna dos basiliscos saindo da Graça da bacia e enfrente a Sombra Nefasta no corredor vermelho, antes do elevador do lago. Deixe o salto dele acabar e responda durante a recuperação.",
               "Use a chave recebida no baú trancado ao lado de Rennala. Recolha o Anel da Lua Sombria e volte para a beira do Lago da Podridão."
             ],
-            "conferir": "O Anel da Lua Sombria está no inventário. Ele abre a saída depois de Astel."
+            "conferir": "O Anel da Lua Sombria está no inventário. Ele abre a saída depois de Astel.",
+            "itens": [
+              "chave-do-anel"
+            ]
           },
           {
             "id": "astel",
@@ -829,7 +902,13 @@
               "inicio": 929,
               "titulo": "Torre de Chelona e Lua Sombria",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "espada-lua-sombria",
+              "tiche",
+              "lua-sombria-de-ranni",
+              "anel-em-ranni"
+            ]
           }
         ]
       },
@@ -837,7 +916,7 @@
         "id": "fia",
         "titulo": "Encontre Fia e derrote Fortissax",
         "local": "Profundezas da Raiz, Cidade Eterna Sem Nome e Trono do Príncipe da Morte",
-        "aviso": "Mantenha Fia viva. Leve a Marca da Maldição da Morte da Torre Divina de Liurnia e insista no diálogo de abraço.",
+        "aviso": "Mantenha Fia viva. Leve a Marca Amaldiçoada da Morte da Torre Divina de Liurnia e insista no diálogo de abraço.",
         "listas": [
           "magia-fia",
           "rota-fia"
@@ -859,7 +938,10 @@
               "fim": 854,
               "titulo": "Caverna das formigas e Estrelas Prístinas",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "estrelas-pristinas"
+            ]
           },
           {
             "id": "fortissax",
@@ -867,11 +949,16 @@
             "onde": "Trono do Príncipe da Morte, após os Campeões de Fia",
             "instrucoes": [
               "Se Fia ainda estiver na Mesa-Redonda, aceite o abraço depois de chegar a Altus e pergunte sobre o favor da Adaga Desgastada. Entregue-a a D, recarregue a Mesa e fale com Fia pela porta aberta no fim do corredor de Hewg. Volte ao Trono do Príncipe da Morte.",
-              "Escolha pedir um abraço a Fia. Use a opção de conversar em segredo e entregue a Marca da Maldição da Morte. Esgote as falas e descanse na Graça. Repita até encontrá-la dormindo.",
+              "Escolha pedir um abraço a Fia. Use a opção de conversar em segredo e entregue a Marca Amaldiçoada da Morte. Esgote as falas e descanse na Graça. Repita até encontrá-la dormindo.",
               "Toque Fia e entre no sonho. Na luta, observe o raio marcado sob seus pés antes de voltar a atacar e deixe a névoa negra de morte se dissipar.",
               "Depois da vitória, volte ao corpo de Fia. A runa de reparo é opcional. O final de Lorde Prístino pode ser feito com a interação normal da estátua."
             ],
-            "conferir": "A Lembrança do Dragão Lich confirma Fortissax."
+            "conferir": "A Lembrança do Dragão Lich confirma Fortissax.",
+            "itens": [
+              "entrega-para-fia",
+              "sonho-de-fia"
+            ],
+            "aviso": "Se Fia tiver sido derrotada antes do sonho, volte a esta missão numa nova jornada."
           }
         ]
       },
@@ -895,7 +982,10 @@
               "Passe pelos telhados e escadas do pátio. Da Graça interna, suba pelas casas, atravesse o caminho dos cavaleiros e pegue o elevador para a sala do chefe.",
               "Fique perto de Elemer para reduzir os arremessos de espada. Esquive para o lado quando ele mover o escudo para trás e ataque depois da pancada."
             ],
-            "conferir": "A Espada do Carrasco de Marais vem junto com o troféu de Elemer."
+            "conferir": "A Espada de Carrasco de Marais vem junto com o troféu de Elemer.",
+            "itens": [
+              "espada-carrasco-marais"
+            ]
           },
           {
             "id": "cristoff",
@@ -906,7 +996,10 @@
               "Traga os inimigos cobertos de sombra até os círculos dourados no piso para torná-los vulneráveis. Leve o gladiador da parte funda até um círculo iluminado e derrote-o para abrir a porta.",
               "Enfrente o Herói Antigo de Zamor. Circule pelo lado do sopro de gelo e espere a última volta da espada antes de atacar."
             ],
-            "conferir": "Você recebe as cinzas do Cavaleiro de Dragão Antigo Kristoff."
+            "conferir": "Você recebe as cinzas do Cavaleiro de Dragão Antigo Kristoff.",
+            "itens": [
+              "kristoff"
+            ]
           },
           {
             "id": "icone-godfrey",
@@ -916,18 +1009,21 @@
               "Da saída do Grande Elevador de Dectus, contorne a escarpa pelo lado de Altus e desça até o planalto mais baixo com o círculo de pedra. Use uma Chave de Espada de Pedra no diabrete.",
               "Vença Godefroy, o Enxertado. Fique fora dos golpes de machado em área e responda após o salto. Este combate usa o estilo da primeira fase de Godrick."
             ],
-            "conferir": "O Ícone de Godfrey vai para a aba de talismãs."
+            "conferir": "O Ícone de Godfrey vai para a aba de talismãs.",
+            "itens": [
+              "icone-de-godfrey"
+            ]
           },
           {
             "id": "sellen-azur",
-            "titulo": "Obtenha Cometa Azur e Estrelas da Ruína",
+            "titulo": "Obtenha Bólido Escuro e Plêiades",
             "onde": "Vila do Eremita, Ruínas do Posto e Esconderijo de Sellia",
             "aviso": "Prefira manter Sellen viva até receber o Rompe-Selo. O trecho de vídeo mostra também caminhos posteriores.",
             "instrucoes": [
-              "Da Graça Rio de Águas Ferventes, siga o desfiladeiro ao redor do Monte Gelmir, passando pelo Forte Laiedd. Continue pela lava e pela Vila do Eremita. Encontre Azur sentado nas rochas além da vila, perto da Graça Feiticeiro Primordial Azur, e interaja para receber Cometa Azur.",
+              "Da Graça Rio de Águas Ferventes, siga o desfiladeiro ao redor do Monte Gelmir, passando pelo Forte Laiedd. Continue pela lava e pela Vila do Eremita. Encontre Azur sentado nas rochas além da vila, perto da Graça Feiticeiro Primordial Azur, e interaja para receber Bólido Escuro.",
               "Volte às Ruínas do Posto em Limgrave. Se for a primeira visita, vença a Cabeça de Abóbora e abra a porta do porão. Mostre o feitiço a Sellen e aceite procurar Lusat para receber o Rompe-Selo de Sellia.",
               "Em Caelid, da Igreja da Praga, siga ao norte até as lápides guardadas por um feiticeiro. Bata na parede de rocha atrás da lápide grande e entre no Esconderijo de Sellia. Desça pelos cristais até o fundo e use o Rompe-Selo na barreira azul.",
-              "Fale com Lusat sentado na caverna selada e receba Estrelas da Ruína. O chefe das três criaturas cristalinas fica adiante e é opcional para o feitiço."
+              "Fale com Lusat sentado na caverna selada e receba Plêiades. O chefe das três criaturas cristalinas fica adiante e é opcional para o feitiço."
             ],
             "conferir": "Os dois feitiços aparecem no inventário.",
             "video": {
@@ -936,7 +1032,11 @@
               "fim": 582,
               "titulo": "Azur, Sellen e o esconderijo de Lusat",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "cometa-azur",
+              "estrelas-da-ruina"
+            ]
           },
           {
             "id": "nobre-pele-divina",
@@ -957,7 +1057,8 @@
             "instrucoes": [
               "Pegue o elevador lateral do templo. Saia pela varanda para a rocha abaixo, siga pelo caminho de lava e entre pela janela da torre guardada pela máquina com lâminas. Atravesse os salões das serpentes até o portal na varanda.",
               "Na Graça Caminho da Audiência, prepare a arma Caçador de Serpentes, recolhida no corpo logo após a névoa. Seus golpes ganham alcance especial dentro dessa arena.",
-              "Fique fora da lava e ataque a cabeça. Na segunda fase, quando Rykard chamar caveiras vermelhas, corra pela borda e volte a golpear após a tempestade."
+              "Fique fora da lava e ataque a cabeça. Na segunda fase, quando Rykard chamar caveiras vermelhas, corra pela borda e volte a golpear após a tempestade.",
+              "Volte à sala de visitas da Mansão e esgote o diálogo de Bernahl. A próxima visita, em Farum Azula, dá acesso ao Cetro do Devorador."
             ],
             "conferir": "A Lembrança do Blasfemo e a Grande Runa de Rykard confirmam a vitória."
           }
@@ -965,9 +1066,9 @@
       },
       {
         "id": "leyndell",
-        "titulo": "Atravesse Leyndell e recolha o Raio de Gransax",
+        "titulo": "Atravesse Leyndell e recolha o Seta de Gransax",
         "local": "Leyndell, Capital Real, e subterrâneos da capital",
-        "aviso": "Pegue o Raio de Gransax enquanto Leyndell ainda é a Capital Real. A derrota de Maliketh em Farum Azula transforma a cidade e fecha esta coleta na jornada.",
+        "aviso": "Pegue o Seta de Gransax enquanto Leyndell ainda é a Capital Real. A derrota de Maliketh em Farum Azula transforma a cidade e fecha esta coleta na jornada.",
         "listas": [
           "armas-leyndell",
           "rota-finais"
@@ -986,21 +1087,25 @@
           },
           {
             "id": "gransax",
-            "titulo": "Recolha o Raio de Gransax antes da mudança da capital",
+            "titulo": "Recolha o Seta de Gransax antes da mudança da capital",
             "onde": "Santuário da Térvore, lado oeste e lança colossal",
-            "aviso": "Se Leyndell já virou a Capital das Cinzas, a coleta da lança fica para a próxima jornada. Receber a arma de outro jogador é uma alternativa opcional. O restante da demonstração revela coletas posteriores.",
+            "aviso": "Se Leyndell já virou a Capital Cinzenta, a coleta da lança fica para a próxima jornada. Receber a arma de outro jogador é uma alternativa opcional. O restante da demonstração revela coletas posteriores.",
             "instrucoes": [
               "Da Graça do Santuário, saia pelo arco oeste, desça as escadas e pegue o elevador. Siga o caminho externo até ver a lança gigante inclinada abaixo.",
               "Pule sobre a grade para a base da lança, usando a saliência como apoio. Suba pelo metal até o objeto brilhante e recolha-o. Evite pular direto do nível mais alto.",
-              "Abra a aba de armas, procure o Raio de Gransax junto às lanças e marque o item correspondente no checklist."
+              "Abra a aba de armas, procure o Seta de Gransax junto às lanças e marque o item correspondente no checklist."
             ],
             "conferir": "A arma está no inventário antes de você avançar para Farum Azula.",
             "video": {
               "video": "1UWsi0LY4G8",
               "inicio": 290,
-              "titulo": "Salto na lança gigante e Raio de Gransax",
+              "titulo": "Salto na lança gigante e Seta de Gransax",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "raio-de-gransax",
+              "gransax-antes-de-maliketh"
+            ]
           },
           {
             "id": "morgott",
@@ -1017,7 +1122,7 @@
             "id": "mohg-agouro",
             "titulo": "Derrote Mohg, o Agouro, e guarde o caminho do final",
             "onde": "Varanda da Avenida → poço → Subterrâneo de Rejeição",
-            "aviso": "O abraço dos Três Dedos força o final da Chama. Nesta visita, pare antes da porta vermelha.",
+            "aviso": "O abraço dos Três Dedos força o final da Chama. Nesta visita, pare antes da porta vermelha. O vídeo continua depois da luta e mostra o acesso ao final.",
             "instrucoes": [
               "Desça da Varanda da Avenida e salte a grade à esquerda para os telhados e a área baixa com um poço. Use a escada do poço e siga as grades até o corredor dos ogros. Ative a Graça Subterrâneo à Beira da Estrada.",
               "Da Graça, vire à esquerda no corredor, desça pela abertura na grade do piso e atravesse os túneis até a porta que volta ao corredor. Use os canos e a escada até a sala com a abertura circular no topo de um cano.",
@@ -1030,7 +1135,10 @@
               "inicio": 0,
               "titulo": "Caminho pelo esgoto e acesso aos Três Dedos",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "subsolo-aberto"
+            ]
           }
         ]
       },
@@ -1038,7 +1146,7 @@
         "id": "picos",
         "titulo": "Suba os Picos e abra o Campo de Neve",
         "local": "Terras Proibidas, Castelo Sol, Picos dos Gigantes e Forja",
-        "aviso": "Confira o Raio de Gransax antes de seguir à Forja. Acender a Térvore leva a Farum Azula. A mudança de Leyndell ocorre na vitória contra Maliketh.",
+        "aviso": "Confira o Seta de Gransax antes de seguir à Forja. Acender a Térvore leva a Farum Azula. A mudança de Leyndell ocorre na vitória contra Maliketh.",
         "listas": [
           "armas-sol",
           "magia-picos",
@@ -1066,14 +1174,17 @@
               "Caminhe reto pelo vão. Perto da torre, siga a rampa invisível que se curva para a esquerda e sobe até uma varanda aberta. Observe a geada sobre a rampa para ajustar a direção.",
               "Entre na torre, derrote ou contorne os inimigos e abra o baú no topo."
             ],
-            "conferir": "A Chuva Fundadora de Estrelas aparece no inventário.",
+            "conferir": "A Chuva de Estrelas Fundadora aparece no inventário.",
             "video": {
               "video": "A7h8lg4aZRg",
               "inicio": 854,
               "fim": 929,
               "titulo": "Ponte invisível da Torre Herética",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "chuva-fundadora"
+            ]
           },
           {
             "id": "castelo-sol",
@@ -1084,7 +1195,11 @@
               "Use a Graça da igreja antes de passar pela torre com os Albinaurics que gritam. Suba o elevador lateral como atalho e entre na névoa acima da escadaria.",
               "Na arena, elimine os cavaleiros invocados primeiro. Quando Niall começar a saltar com o pé eletrificado, espere o impacto e esquive para dentro. Suba de elevador atrás da arena para pegar a metade esquerda do Medalhão Secreto."
             ],
-            "conferir": "Você tem o Shotel do Eclipse, o troféu de Niall e a metade esquerda."
+            "conferir": "Você tem o Shotel do Eclipse, o troféu de Niall e a metade esquerda.",
+            "itens": [
+              "shotel-do-eclipse",
+              "medalhao-niall"
+            ]
           },
           {
             "id": "haligtree-medalhao",
@@ -1095,7 +1210,11 @@
               "Fale com Albus para receber a metade direita. Com as duas metades, volte ao Elevador de Rold e troque a ação do pedestal até aparecer a opção de erguer o medalhão secreto.",
               "Passe pela catacumba do Caminho Oculto para a Árvore Sacra seguindo as escadas principais. Abra a porta ao fundo e acenda a primeira Graça do Campo de Neve Consagrado."
             ],
-            "conferir": "O mapa muda para o Campo de Neve. As rotas de Ordina, da caverna e de Mohgwyn partem daqui."
+            "conferir": "O mapa muda para o Campo de Neve. As rotas de Ordina, da caverna e de Mohgwyn partem daqui.",
+            "itens": [
+              "medalhao-albus",
+              "rold-secreto"
+            ]
           },
           {
             "id": "gigante",
@@ -1123,14 +1242,17 @@
         "passos": [
           {
             "id": "ordem-dourada",
-            "titulo": "Colete a Espada Grande da Ordem Dourada",
+            "titulo": "Colete a Espada Grande da Ordem Áurea",
             "onde": "Caverna dos Desamparados, margem do rio congelado a oeste da Térvore Menor",
             "instrucoes": [
               "Do Campo de Neve Interior, siga o rio congelado para leste. Na parede norte, procure a abertura ao lado do polvo terrestre e use duas Chaves de Espada de Pedra.",
               "Siga a caverna pelas plataformas de gelo, desça o poço pelas saliências e atravesse o corredor com águas-vivas até a névoa.",
               "Derrote o Bastardo Cruzado. Saia da frente da explosão sagrada e avance quando a lâmina terminar o arco."
             ],
-            "conferir": "A Espada Grande da Ordem Dourada completa a coleta desta região."
+            "conferir": "A Espada Grande da Ordem Áurea completa a coleta desta região.",
+            "itens": [
+              "espada-ordem-dourada"
+            ]
           },
           {
             "id": "ordina",
@@ -1138,10 +1260,20 @@
             "onde": "Cárcere Perpétuo de Ordina, Cidade Litúrgica",
             "instrucoes": [
               "Vá para o norte até Ordina. Pelo lado alto da cidade, encontre o círculo do cárcere. Dentro dele, acenda a estátua no nível da rua e as outras três no alto dos telhados.",
-              "Procure as escadas de mão nas paredes externas. Use os parapeitos para cortar a linha de visão das arqueiras e avance pelos telhados quando elas pararem de atirar. A Tocha da Sentinela revela os assassinos invisíveis no chão se precisar.",
+              "Do círculo, desça para a praça e acenda a estátua no chão. Contorne os edifícios por fora para achar a escada do alto da torre oeste. Suba por ela e acenda a estátua. Use os telhados adjacentes e as escadas de mão das torres central e leste para as duas chamas restantes. Use os parapeitos para quebrar a linha de visão das arqueiras. A Tocha da Sentinela revela os assassinos invisíveis na rua.",
               "Depois da quarta chama, saia do cárcere automaticamente e suba a escadaria norte da cidade. Use o portal aberto."
             ],
-            "conferir": "A chegada ao Galho da Árvore Sacra confirma que o selo de Ordina foi removido."
+            "conferir": "A chegada ao Galho da Árvore Sacra confirma que o selo de Ordina foi removido.",
+            "itens": [
+              "quatro-chamas-ordina"
+            ],
+            "video": {
+              "video": "t-zzWhd75HE",
+              "inicio": 25,
+              "fim": 246,
+              "titulo": "Percurso pelas quatro estátuas de Ordina",
+              "canal": "Abyx Gaming"
+            }
           },
           {
             "id": "loretta-halig",
@@ -1156,14 +1288,19 @@
           },
           {
             "id": "lendarios-elphael",
-            "titulo": "Recolha Finlay, a Marca de Marika e o talismã de escudo",
+            "titulo": "Recolha Finlay, a Selo da Ferida de Marika e o talismã de escudo",
             "onde": "Sala de Oração, Muralha Interna e Canal de Drenagem de Elphael",
             "instrucoes": [
               "Da Sala de Oração, desça pela passarela até a escada próxima aos soldados. Salte para o contraforte à direita e para a praça de colunas com um escaravelho. Entre na sala lateral da praça, vença o cavaleiro e abra o baú de Finlay.",
-              "Volte à Sala de Oração para seguir pela parte baixa. Use os contrafortes e saliências no lado leste para descer à rua dos Revenants. Procure o selo de diabrete no extremo sul do corredor e use uma Chave de Espada de Pedra na sala da Marca de Marika.",
+              "Volte à Sala de Oração para seguir pela parte baixa. Use os contrafortes e saliências no lado leste para descer à rua dos Revenants. Procure o selo de diabrete no extremo sul do corredor e use uma Chave de Espada de Pedra na sala da Selo da Ferida de Marika.",
               "Da Graça Canal de Drenagem, atravesse os galhos e os contrafortes até o telhado da capela. Desça com cuidado pela abertura do telhado sobre a viga e depois à plataforma elevada com o baú do Talismã de Escudo Grande com Brasão de Dragão."
             ],
-            "conferir": "Confira os três itens. O talismã de escudo é a versão grande e serve para amortecer dano físico na luta seguinte."
+            "conferir": "Confira os três itens. O talismã de escudo é a versão grande e serve para amortecer dano físico na luta seguinte.",
+            "itens": [
+              "finlay",
+              "marca-de-marika",
+              "escudo-grande-de-dragao"
+            ]
           },
           {
             "id": "malenia",
@@ -1203,11 +1340,14 @@
             "titulo": "Pegue a pedra no mausoléu e derrote Mohg, Lorde do Sangue",
             "onde": "Ponto Médio do Mausoléu da Dinastia",
             "instrucoes": [
-              "Da Graça, suba e procure o baú sob a estátua no pátio cheio de Albinaurics. Abra-o para pegar a Pedra de Forja Sombria de Dragão Ancião. Suba pelo elevador ao lado.",
+              "Da Graça, suba e procure o baú sob a estátua no pátio cheio de Albinaurics. Abra-o para pegar a Pedra de Forja Dracônica Sombria. Suba pelo elevador ao lado.",
               "Se quiser proteção contra a transição, derrote Eleonora na Segunda Igreja de Marika em Altus para obter a Lágrima de Cristal Purificadora e misture-a no frasco. Beba antes do ritual de sangue. Sem a lágrima, mantenha cura para os três pulsos de Nihil e cure entre eles.",
               "Fique perto na primeira fase e ataque após as varridas. Na segunda, contorne as chamas de sangue no chão e aguarde a aterrissagem antes de avançar."
             ],
-            "conferir": "A Lembrança do Lorde do Sangue e a Grande Runa de Mohg confirmam este troféu. O Mohg do esgoto tem registro próprio."
+            "conferir": "A Lembrança do Lorde do Sangue e a Grande Runa de Mohg confirmam este troféu. O Mohg do esgoto tem registro próprio.",
+            "itens": [
+              "pedra-sombria-ancia"
+            ]
           },
           {
             "id": "arma-maxima",
@@ -1216,10 +1356,13 @@
             "instrucoes": [
               "Escolha uma arma especial que use Pedras de Forja Sombrias. Compre as primeiras com Iji, se disponíveis, e use as pedras obtidas na exploração. Entregue sinos dos mineradores sombrios às Gêmeas Idosas para repor os níveis faltantes.",
               "Se faltar Pedra Sombria [7] ou [8], em Farum Azula recolha o Sino [4] junto à Graça Varanda de Frente para a Tempestade. Para comprar a Pedra [9], recolha o Sino [5] no cadáver diante do altar da pequena capela abaixo da Graça Ao Lado da Grande Ponte. Entregue-os às Gêmeas Idosas.",
-              "Peça a Hewg para melhorar essa arma até +9. Use a Pedra de Forja Sombria de Dragão Ancião de Mohgwyn para o nível +10.",
+              "Peça a Hewg para melhorar essa arma até +9. Use a Pedra de Forja Dracônica Sombria de Mohgwyn para o nível +10.",
               "Se você estiver usando arma comum, o mesmo objetivo vale no +25. Use pedras comuns até +24 e uma Pedra de Forja de Dragão Ancião no último nível."
             ],
-            "conferir": "O inventário mostra +10 numa arma sombria ou +25 numa arma comum. A plataforma registra Arma Matadora de Deuses."
+            "conferir": "O inventário mostra +10 numa arma sombria ou +25 numa arma comum. A plataforma registra Arma Matadora de Deuses.",
+            "itens": [
+              "arma-nivel-maximo"
+            ]
           }
         ]
       },
@@ -1227,7 +1370,7 @@
         "id": "farum-azula",
         "titulo": "Feche Farum Azula e prepare a capital em cinzas",
         "local": "Forja dos Gigantes, Templo do Dragão e Grande Ponte",
-        "aviso": "Antes de entrar na névoa de Maliketh, confirme o Raio de Gransax no inventário. A vitória é a transição para a Capital das Cinzas.",
+        "aviso": "Antes de entrar na névoa de Maliketh, confirme o Seta de Gransax no inventário. A vitória é a transição para a Capital Cinzenta.",
         "listas": [
           "armas-farum",
           "talismas-farum",
@@ -1238,7 +1381,7 @@
             "id": "forja",
             "titulo": "Acenda a Térvore na Forja dos Gigantes",
             "onde": "Graça Forja dos Gigantes, na borda do caldeirão",
-            "aviso": "Confira o Raio de Gransax e deixe os Três Dedos para o capítulo de finais.",
+            "aviso": "Confira o Seta de Gransax e deixe os Três Dedos para o capítulo de finais.",
             "instrucoes": [
               "Da arena do Gigante de Fogo, suba pela corrente gigantesca. Caminhe pela borda externa até a Graça. Evite descer para dentro do caldeirão.",
               "Descanse e fale com Melina. Confirme quando ela perguntar se você está pronto. A cena leva a Farum Azula."
@@ -1258,14 +1401,18 @@
           },
           {
             "id": "bernahl",
-            "titulo": "Pegue o Cetro do Devorador e o Talismã do Lorde Ancião",
+            "titulo": "Pegue o Cetro do Devorador e o Talismã do Velho Lorde",
             "onde": "Graça Ao Lado da Grande Ponte, desvio oposto à arena de Maliketh",
             "instrucoes": [
               "Da Graça, suba o elevador se necessário e alcance a grande ponte. Siga para baixo, para o lado oposto da névoa de Maliketh. Atravesse a sala e desça pela escada de mão da varanda para a passarela.",
               "Enfrente o invasor Bernahl perto da torre do baú. Afaste-se da habilidade que drena vida e ataque quando ele recuperar a postura. Se a invasão não aparecer, confira se já possui o cetro e volte após concluir Rykard e falar com Bernahl na Mansão, se ainda estiver lá.",
               "Abra o baú no fim da passarela. Se o Cetro do Devorador já veio de Bernahl na Cabana do Mestre da Guerra de Limgrave, basta pegar o talismã."
             ],
-            "conferir": "O cetro e o Talismã do Lorde Ancião aparecem no inventário. Prefira concluir a invasão antes de Maliketh."
+            "conferir": "O cetro e o Talismã do Velho Lorde aparecem no inventário. Prefira concluir a invasão antes de Maliketh.",
+            "itens": [
+              "cetro-do-devorador",
+              "talisma-lorde-anciao"
+            ]
           },
           {
             "id": "placidusax",
@@ -1276,17 +1423,23 @@
               "Na ruína que tem nichos de ossos, procure o nicho vazio e escolha deitar. Depois da cena, atravesse a arena para iniciar a luta.",
               "Fique perto do flanco para evitar as mordidas. Quando o dragão desaparecer, localize a nuvem antes do mergulho e corra para fora da área quando os feixes dourados cruzarem o chão."
             ],
-            "conferir": "A Lembrança do Lorde Dragão e a Graça da arena confirmam Placidusax."
+            "conferir": "A Lembrança do Lorde Dragão e a Graça da arena confirmam Placidusax.",
+            "video": {
+              "video": "wKjP6luWgLw",
+              "inicio": 0,
+              "titulo": "Plataformas até a arena de Placidusax",
+              "canal": "PowerPyx"
+            }
           },
           {
             "id": "maliketh",
             "titulo": "Derrote Maliketh e volte à capital",
             "onde": "Topo da Grande Ponte, depois do Sentinela Dracônico",
-            "aviso": "A entrada na arena é a última oportunidade de viajar de volta para recolher o Raio de Gransax na Capital Real.",
+            "aviso": "A entrada na arena é a última oportunidade de viajar de volta para recolher o Seta de Gransax na Capital Real.",
             "instrucoes": [
               "Da Graça da Grande Ponte, suba a rampa em direção à névoa. Faça o desvio de Gransax se faltar a arma e aguarde um momento seguro para atravessar o sentinela.",
               "Na primeira fase, use os pilares contra as pedras do Clérigo Bestial. Na segunda, esquive quando as lâminas vermelhas forem disparadas e avance após o mergulho. Evite o círculo de cortes da espada cravada.",
-              "Depois da cena, ative a Graça da Capital das Cinzas."
+              "Depois da cena, ative a Graça da Capital Cinzenta."
             ],
             "conferir": "A Lembrança da Lâmina Negra confirma Maliketh e Leyndell aparece coberta de cinzas."
           }
@@ -1295,7 +1448,7 @@
       {
         "id": "capital-cinzas",
         "titulo": "Conclua a capital e os quatro conjuntos lendários",
-        "local": "Capital das Cinzas, Terras Proibidas e escadaria da Térvore",
+        "local": "Capital Cinzenta, Terras Proibidas e escadaria da Térvore",
         "listas": [
           "talismas-cinzas",
           "melhoria-arma"
@@ -1303,13 +1456,16 @@
         "passos": [
           {
             "id": "favor-tervore",
-            "titulo": "Colete o Favor da Térvore +2",
+            "titulo": "Colete o Bênção da Térvore +2",
             "onde": "Terras Proibidas, elevador de volta ao lado leste da capital",
             "instrucoes": [
               "Viaje para a Graça Terras Proibidas e volte pelo elevador em direção a Leyndell. Atravesse a ponte e desça pelo elevador do lado oposto até o antigo pátio, agora coberto de cinzas.",
               "Desça ao nível dos Espíritos de Árvore Ulcerados. Siga pela borda para evitar combate ou elimine-os um de cada vez. Procure o brilho no galho grosso que sai das cinzas na parte sul da área."
             ],
-            "conferir": "O Favor da Térvore +2 aparece na lista. As versões inferiores têm nomes semelhantes e não preenchem esse item."
+            "conferir": "O Bênção da Térvore +2 aparece na lista. As versões inferiores têm nomes semelhantes e não preenchem esse item.",
+            "itens": [
+              "favor-da-tervore-dois"
+            ]
           },
           {
             "id": "conjuntos",
@@ -1328,7 +1484,7 @@
             "titulo": "Derrote Gideon e o último Godfrey",
             "onde": "Santuário da Térvore e Trono Prístino na capital em cinzas",
             "instrucoes": [
-              "Da Graça da Capital das Cinzas, siga para o sul até a escadaria e o elevador do antigo Santuário. Interrompa os encantamentos de Gideon aproximando-se e atacando nas pausas. Prossiga pelo caminho dos Aposentos da Rainha.",
+              "Da Graça da Capital Cinzenta, siga para o sul até a escadaria e o elevador do antigo Santuário. Interrompa os encantamentos de Gideon aproximando-se e atacando nas pausas. Prossiga pelo caminho dos Aposentos da Rainha.",
               "Suba a escadaria para o Trono Prístino. Na primeira fase do combate de Godfrey, salte sobre as ondas baixas de terra e ataque após as pancadas largas do machado.",
               "Na fase de Hoarah Loux, recue quando ele abrir os braços e esquive no momento em que tentar agarrar. Volte ao ataque depois dos golpes duplos no chão."
             ],
@@ -1354,7 +1510,7 @@
               "Equipe resistência a dano sagrado se estiver disponível e leve uma arma de dano físico que você já tenha fortalecido. A fase de Radagon e a da Fera compartilham a mesma tentativa.",
               "Contra Radagon, role no fim dos balanços, mantenha espaço nas explosões e entre depois da terceira pancada do martelo. Preserve cura para a fase seguinte.",
               "Contra a Fera, avance pelo flanco, use Torrent quando disponível para encurtar a distância e salte sobre os anéis quando ela subir. Saia da área central antes da explosão e volte à barriga depois da sequência.",
-              "Após a vitória, ative a Graça Marika Fraturada e deixe a estátua e o sinal azul intactos enquanto prepara o próximo passo."
+              "Após a vitória, ative a Graça Marika Fraturada. Passe ao próximo passo sobre o backup antes de decidir. Se a Graça já estiver aberta e você quiser sair da arena, poderá regressar por viagem rápida enquanto nenhum final tiver sido confirmado."
             ],
             "conferir": "A Graça aparece no mapa e a arena está livre. O chefe final abre as escolhas, sem uma conquista própria."
           },
@@ -1368,7 +1524,10 @@
               "No PS4, copie os dados salvos de Elden Ring pelo menu de gerenciamento de dados do aplicativo, para USB ou armazenamento online. No PS5 nativo, desligue a sincronização automática de Elden Ring em Configurações → Dados salvos e configurações de jogos/aplicativos → Dados salvos (PS5). Envie a cópia ao armazenamento em nuvem do PS Plus e baixe essa cópia entre os finais com o jogo fechado.",
               "No Xbox ou sem método de restauração disponível, faça um final por jornada. Quando aparecer a oferta da Jornada 2, adie-a até terminar a limpeza. Inicie-a pelo menu da Graça da Mesa-Redonda quando estiver pronto."
             ],
-            "conferir": "Você tem uma cópia anterior às escolhas ou um plano para três jornadas. Confirme cada desbloqueio na plataforma antes de restaurar, e deixe a Chama por último."
+            "conferir": "Você tem uma cópia anterior às escolhas ou um plano para três jornadas. Confirme cada desbloqueio na plataforma antes de restaurar, e deixe a Chama por último.",
+            "itens": [
+              "decisoes-dos-finais"
+            ]
           },
           {
             "id": "lorde-pristino",
@@ -1378,7 +1537,10 @@
               "Com a Chama Frenética inativa, aproxime-se da estátua e selecione a opção de reparar o Anel Prístino. Use a opção comum se houver também runas de reparo.",
               "Assista à sequência e confirme o troféu. Se estiver usando cópia, feche o jogo e restaure o ponto anterior. Se estiver jogando uma jornada por final, deixe esta registrada antes de preparar a próxima."
             ],
-            "conferir": "Lorde Prístino aparece na lista da plataforma."
+            "conferir": "Lorde Prístino aparece na lista da plataforma.",
+            "itens": [
+              "fim-lorde-pristino"
+            ]
           },
           {
             "id": "era-estrelas",
@@ -1395,7 +1557,11 @@
               "inicio": 0,
               "titulo": "Percurso completo da missão de Ranni",
               "canal": "PowerPyx"
-            }
+            },
+            "itens": [
+              "sinal-azul-liberado",
+              "fim-era-estrelas"
+            ]
           },
           {
             "id": "chama-frenetica",
@@ -1407,7 +1573,10 @@
               "Retire todas as peças de armadura antes de interagir com a porta marcada. Após o abraço, volte pela viagem rápida para Marika Fraturada. Se estiver fazendo esta rota numa nova jornada, derrote o chefe final antes de interagir com Marika.",
               "Interaja com a estátua e confirme o final da Chama. Aguarde o troféu."
             ],
-            "conferir": "O troféu Lorde da Chama Frenética aparece. Confira os três finais na mesma lista de plataforma."
+            "conferir": "O troféu Lorde da Chama Frenética aparece. Confira os três finais na mesma lista de plataforma.",
+            "itens": [
+              "fim-chama-frenetica"
+            ]
           },
           {
             "id": "agulha",
@@ -1449,7 +1618,8 @@
           "xbox"
         ],
         "oculta": false,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/1cb1fe89084e822bd7d9ad4df66bc7f917995b38.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/1cb1fe89084e822bd7d9ad4df66bc7f917995b38.jpg",
+        "gamerscore": 70
       },
       {
         "id": "lorde-pristino",
@@ -1463,7 +1633,9 @@
           "rota-finais"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/e50726be4aca4d2b1f5f14d36859fc8e6f710097.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/e50726be4aca4d2b1f5f14d36859fc8e6f710097.jpg",
+        "gamerscore": 50,
+        "grau": "Ouro"
       },
       {
         "id": "era-das-estrelas",
@@ -1478,7 +1650,9 @@
           "rota-finais"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/7e7369bceba13739025766a72560fe9ce7ac56c9.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/7e7369bceba13739025766a72560fe9ce7ac56c9.jpg",
+        "gamerscore": 50,
+        "grau": "Ouro"
       },
       {
         "id": "chama-frenetica",
@@ -1486,14 +1660,15 @@
         "descricao": "Conquistou o final \"Lorde da Chama Frenética\".",
         "capitulo": "finais",
         "passos": [
-          "chama-frenetica",
-          "agulha"
+          "chama-frenetica"
         ],
         "listas": [
           "rota-finais"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/230fc53f4bc2d9bf39be031cc198be81508a9c47.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/230fc53f4bc2d9bf39be031cc198be81508a9c47.jpg",
+        "gamerscore": 50,
+        "grau": "Ouro"
       },
       {
         "id": "godrick",
@@ -1504,7 +1679,9 @@
           "godrick"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/1e230f1a87d7139e854c47e52337f9d50856ac64.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/1e230f1a87d7139e854c47e52337f9d50856ac64.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "radahn",
@@ -1515,7 +1692,9 @@
           "radahn"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/f5f1f41ef749459d9ac45750cd1f069d05fe1dd8.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/f5f1f41ef749459d9ac45750cd1f069d05fe1dd8.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "morgott",
@@ -1526,7 +1705,9 @@
           "morgott"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/1ffc295a2cd48b88487d410025d081549d932b27.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/1ffc295a2cd48b88487d410025d081549d932b27.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "rykard",
@@ -1537,7 +1718,9 @@
           "rykard"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/cb0aec39fcc664c4e586750177178b6814a52e0d.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/cb0aec39fcc664c4e586750177178b6814a52e0d.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "malenia",
@@ -1551,7 +1734,9 @@
           "rota-halig"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/f704fcd82daf933dd3ce81c4d8ffea3ec65f26f4.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/f704fcd82daf933dd3ce81c4d8ffea3ec65f26f4.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "mohg-lorde-do-sangue",
@@ -1563,7 +1748,9 @@
           "mohg-sangue"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/a00f99e4944d09603d64996c5ade85264bcba22d.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/a00f99e4944d09603d64996c5ade85264bcba22d.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "maliketh",
@@ -1577,7 +1764,9 @@
           "armas-leyndell"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/5148ee8ae04ed50667bcb39484ff2b716b07f4ff.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/5148ee8ae04ed50667bcb39484ff2b716b07f4ff.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "hoarah-loux",
@@ -1588,7 +1777,9 @@
           "hoarah"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/f263ff23c384043efcb2932cc82e6fc395f57014.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/f263ff23c384043efcb2932cc82e6fc395f57014.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "placidusax",
@@ -1599,7 +1790,9 @@
           "placidusax"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/8f4f24760a906b21cf2ed65fa5fbcd2039c2f1ff.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/8f4f24760a906b21cf2ed65fa5fbcd2039c2f1ff.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "arma-matadora-de-deuses",
@@ -1613,7 +1806,9 @@
           "melhoria-arma"
         ],
         "oculta": false,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/5525911000c82f6b8c540c9e65e89382449c1b0f.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/5525911000c82f6b8c540c9e65e89382449c1b0f.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "armas-lendarias",
@@ -1635,7 +1830,9 @@
           "armas-farum"
         ],
         "oculta": false,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/212ba99b5c0bf79aca54dfc0a9767a108adc8f40.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/212ba99b5c0bf79aca54dfc0a9767a108adc8f40.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "cinzas-lendarias",
@@ -1654,7 +1851,9 @@
           "cinzas-elphael"
         ],
         "oculta": false,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/5cba78ad7605d07fd096859b1f35715a9ac6218b.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/5cba78ad7605d07fd096859b1f35715a9ac6218b.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "magias-lendarias",
@@ -1673,7 +1872,9 @@
           "magia-picos"
         ],
         "oculta": false,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/4cef1927bcb6fadbc7aeb703d40fa195cf78375a.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/4cef1927bcb6fadbc7aeb703d40fa195cf78375a.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "talismas-lendarios",
@@ -1693,7 +1894,9 @@
           "talismas-cinzas"
         ],
         "oculta": false,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/717b3e0b44ad16b2e31a958edcaa3b4cd61de82b.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/717b3e0b44ad16b2e31a958edcaa3b4cd61de82b.jpg",
+        "gamerscore": 30,
+        "grau": "Prata"
       },
       {
         "id": "rennala",
@@ -1705,7 +1908,9 @@
           "rennala"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/95a6c1398d842a3fdea1b43a14b33bef92dca09e.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/95a6c1398d842a3fdea1b43a14b33bef92dca09e.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "fortissax",
@@ -1720,7 +1925,9 @@
           "rota-fia"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/b0a0e29fb88941a9e81c937a22ce77f4e020b83e.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/b0a0e29fb88941a9e81c937a22ce77f4e020b83e.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "dupla-pele-divina",
@@ -1731,7 +1938,9 @@
           "dupla"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/17c6959cb3785bc29bf45cba5281485c1b1a6b94.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/17c6959cb3785bc29bf45cba5281485c1b1a6b94.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "gigante-de-fogo",
@@ -1742,7 +1951,9 @@
           "gigante"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/943a8178f6fdd3f336caa1138d63bcf4985ab639.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/943a8178f6fdd3f336caa1138d63bcf4985ab639.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "soldado-draconiano-nokstella",
@@ -1753,7 +1964,9 @@
           "soldado-nokstella"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/8e6a8ac9aa06923f2139f3308170f384989d5a82.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/8e6a8ac9aa06923f2139f3308170f384989d5a82.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "espirito-ancestral-nobre",
@@ -1764,7 +1977,9 @@
           "ancestral-nobre"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/49f02aee6962bf67151cb1b04d402ce33535db0b.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/49f02aee6962bf67151cb1b04d402ce33535db0b.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "gargulas-valentes",
@@ -1775,7 +1990,9 @@
           "gargulas"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/b9255b2325bff7b02b289fb8899d305cc04a18bc.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/b9255b2325bff7b02b289fb8899d305cc04a18bc.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "margit",
@@ -1786,7 +2003,9 @@
           "margit"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/9844ceb487fa8702ef9fddf8cf09b3767d985a14.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/9844ceb487fa8702ef9fddf8cf09b3767d985a14.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "lobo-vermelho",
@@ -1798,7 +2017,9 @@
           "lobo-radagon"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/06bce66d7738ddd537a1c1d77a438df1e8c17b17.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/06bce66d7738ddd537a1c1d77a438df1e8c17b17.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "nobre-pele-divina",
@@ -1809,7 +2030,9 @@
           "nobre-pele-divina"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/c9624c5c976674a86d6e55a65f18203407acb4b4.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/c9624c5c976674a86d6e55a65f18203407acb4b4.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "makar",
@@ -1820,7 +2043,9 @@
           "makar"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/4e39a0ef22f4d9a5a926708eeeecb7ec3c304591.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/4e39a0ef22f4d9a5a926708eeeecb7ec3c304591.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "godfrey",
@@ -1831,7 +2056,9 @@
           "godfrey-dourado"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/a6d7519e52b8d5d76afa7fa0b6224a2d4e8dc678.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/a6d7519e52b8d5d76afa7fa0b6224a2d4e8dc678.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "mohg-o-agouro",
@@ -1845,7 +2072,9 @@
           "rota-finais"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/1e69cda29e26389f87aef965ee21619aa92d859b.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/1e69cda29e26389f87aef965ee21619aa92d859b.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "lagrima-imitadora",
@@ -1856,7 +2085,9 @@
           "lagrima-imitadora"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/a991cf641f22feecca00c96ae773e31740535b2b.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/a991cf641f22feecca00c96ae773e31740535b2b.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "loretta-arvore",
@@ -1871,7 +2102,9 @@
           "rota-halig"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/3204ffe67225f7e88207563ae204505c5eb1ca54.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/3204ffe67225f7e88207563ae204505c5eb1ca54.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "astel",
@@ -1887,7 +2120,9 @@
           "rota-ranni"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/0433665a5dcab392aa2cf08a4e8c8eeb1d4d871a.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/0433665a5dcab392aa2cf08a4e8c8eeb1d4d871a.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "bastardo-leonino",
@@ -1901,7 +2136,9 @@
           "armas-morne"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/41d6608783265cf28e2fa112bb51adbe90ad2086.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/41d6608783265cf28e2fa112bb51adbe90ad2086.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "loretta-caria",
@@ -1915,7 +2152,9 @@
           "armas-caria"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/82008e9c90e7dce12eaf5b50571dc9511055d5f8.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/82008e9c90e7dce12eaf5b50571dc9511055d5f8.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "elemer",
@@ -1929,7 +2168,9 @@
           "armas-altus"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/d34621523f32eee14947c698bb43ef92b09f0f59.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/d34621523f32eee14947c698bb43ef92b09f0f59.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "espirito-ancestral",
@@ -1940,7 +2181,9 @@
           "espirito-ancestral"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/8aa5c2120ca0ec1abd63fc4ab5afea919acadfc5.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/8aa5c2120ca0ec1abd63fc4ab5afea919acadfc5.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "niall",
@@ -1954,7 +2197,9 @@
           "rota-halig"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/3c7586bd5b56c262aa837c4307eba8fc2ea2ad7f.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/3c7586bd5b56c262aa837c4307eba8fc2ea2ad7f.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "mesa-redonda",
@@ -1965,7 +2210,9 @@
           "mesa-redonda"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/f4e5fd19d3410470709632cd02b3136b5baca33d.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/f4e5fd19d3410470709632cd02b3136b5baca33d.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "grande-runa",
@@ -1976,7 +2223,9 @@
           "grande-runa"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/3881b1c355ffcc122655c134f988d6c1265cd8c9.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/3881b1c355ffcc122655c134f988d6c1265cd8c9.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "tervore-em-chamas",
@@ -1990,7 +2239,9 @@
           "rota-finais"
         ],
         "oculta": true,
-        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/ee980470a382cd7e1ac70fca82d5e46e2c328c21.jpg"
+        "icone": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1245620/ee980470a382cd7e1ac70fca82d5e46e2c328c21.jpg",
+        "gamerscore": 15,
+        "grau": "Bronze"
       },
       {
         "id": "platina-anel-pristino",
@@ -2001,7 +2252,8 @@
           "playstation-4",
           "playstation-5"
         ],
-        "icone": "https://m.exophase.com/psn/awards/s/3gd61d7.png?55078de27f3b8ecd463c5089b1793200="
+        "icone": "https://m.exophase.com/psn/awards/s/3gd61d7.png?55078de27f3b8ecd463c5089b1793200=",
+        "grau": "Platina"
       }
     ],
     "listas": [
@@ -2012,7 +2264,7 @@
         "itens": [
           {
             "id": "lamina-enxertada",
-            "texto": "Espada Grande de Lâmina Enxertada (Grafted Blade Greatsword) · Castelo Morne · Derrote o Bastardo Leonino na praia atrás do castelo."
+            "texto": "Espada Grande com Lâmina Enxertada (Grafted Blade Greatsword) · Castelo Morne · Derrote o Bastardo Leonino na praia atrás do castelo."
           }
         ]
       },
@@ -2089,7 +2341,7 @@
         "itens": [
           {
             "id": "marca-de-radagon",
-            "texto": "Marca de Radagon (Radagon’s Soreseal) · Forte Faroth · Suba ao telhado, desça pela abertura mais distante da escada e atravesse as vigas até o cadáver depois dos ratos."
+            "texto": "Selo da Ferida de Radagon (Radagon’s Soreseal) · Forte Faroth · Suba ao telhado, desça pela abertura mais distante da escada e atravesse as vigas até o cadáver depois dos ratos."
           }
         ]
       },
@@ -2177,7 +2429,7 @@
         "itens": [
           {
             "id": "espada-carrasco-marais",
-            "texto": "Espada do Carrasco de Marais · Castelo Sombreado · Suba do pântano até a sala no alto e derrote Elemer dos Espinhos."
+            "texto": "Espada de Carrasco de Marais · Castelo Sombreado · Suba do pântano até a sala no alto e derrote Elemer dos Espinhos."
           }
         ]
       },
@@ -2210,11 +2462,11 @@
         "itens": [
           {
             "id": "cometa-azur",
-            "texto": "Cometa Azur · Vila do Eremita · Contorne o Forte Laiedd e a lava até o feiticeiro sentado no rochedo depois da vila. Interaja com Azur."
+            "texto": "Bólido Escuro · Vila do Eremita · Contorne o Forte Laiedd e a lava até o feiticeiro sentado no rochedo depois da vila. Interaja com Azur."
           },
           {
             "id": "estrelas-da-ruina",
-            "texto": "Estrelas da Ruína · Esconderijo de Sellia · Mostre Cometa Azur a Sellen, abra a parede falsa atrás das lápides ao norte da Igreja da Praga e use o Rompe-Selo para falar com Lusat."
+            "texto": "Plêiades · Esconderijo de Sellia · Mostre Bólido Escuro a Sellen, abra a parede falsa atrás das lápides ao norte da Igreja da Praga e use o Rompe-Selo para falar com Lusat."
           }
         ]
       },
@@ -2225,7 +2477,7 @@
         "itens": [
           {
             "id": "raio-de-gransax",
-            "texto": "Raio de Gransax (Bolt of Gransax) · Santuário da Térvore · Desça pelo elevador oeste, pule da sacada para a lança gigante e recolha o item antes de derrotar Maliketh. Perdível nesta jornada."
+            "texto": "Seta de Gransax (Bolt of Gransax) · Santuário da Térvore · Desça pelo elevador oeste, pule da sacada para a lança gigante e recolha o item antes de derrotar Maliketh. Perdível nesta jornada."
           }
         ]
       },
@@ -2247,7 +2499,7 @@
         "itens": [
           {
             "id": "chuva-fundadora",
-            "texto": "Chuva Fundadora de Estrelas (Founding Rain of Stars) · Torre Herética · Percorra a ponte invisível desde o lado norte do lago e suba pela rampa invisível perto da torre até a varanda."
+            "texto": "Chuva de Estrelas Fundadora (Founding Rain of Stars) · Torre Herética · Percorra a ponte invisível desde o lado norte do lago e suba pela rampa invisível perto da torre até a varanda."
           }
         ]
       },
@@ -2258,7 +2510,7 @@
         "itens": [
           {
             "id": "espada-ordem-dourada",
-            "texto": "Espada Grande da Ordem Dourada · Caverna dos Desamparados · Abra a caverna da margem norte do rio congelado com duas Chaves de Espada de Pedra e vença o Bastardo Cruzado."
+            "texto": "Espada Grande da Ordem Áurea · Caverna dos Desamparados · Abra a caverna da margem norte do rio congelado com duas Chaves de Espada de Pedra e vença o Bastardo Cruzado."
           }
         ]
       },
@@ -2280,7 +2532,7 @@
         "itens": [
           {
             "id": "marca-de-marika",
-            "texto": "Marca de Marika (Marika’s Soreseal) · Parte baixa de Elphael · Desça à rua dos Revenants e use a Chave de Espada de Pedra na sala selada do extremo sul."
+            "texto": "Selo da Ferida de Marika (Marika’s Soreseal) · Parte baixa de Elphael · Desça à rua dos Revenants e use a Chave de Espada de Pedra na sala selada do extremo sul."
           },
           {
             "id": "escudo-grande-de-dragao",
@@ -2306,18 +2558,18 @@
         "itens": [
           {
             "id": "talisma-lorde-anciao",
-            "texto": "Talismã do Lorde Ancião (Old Lord’s Talisman) · Grande Ponte · No lado oposto a Maliketh, desça pela escada de mão da varanda e abra o baú na torre no fim da passarela."
+            "texto": "Talismã do Velho Lorde (Old Lord’s Talisman) · Grande Ponte · No lado oposto a Maliketh, desça pela escada de mão da varanda e abra o baú na torre no fim da passarela."
           }
         ]
       },
       {
         "id": "talismas-cinzas",
-        "titulo": "Talismãs lendários · Capital das Cinzas",
+        "titulo": "Talismãs lendários · Capital Cinzenta",
         "colecionaveis": true,
         "itens": [
           {
             "id": "favor-da-tervore-dois",
-            "texto": "Favor da Térvore +2 · Capital das Cinzas · Volte pelo elevador das Terras Proibidas e pegue o brilho sobre o galho grosso no antigo pátio com Espíritos de Árvore."
+            "texto": "Bênção da Térvore +2 · Capital Cinzenta · Volte pelo elevador das Terras Proibidas e pegue o brilho sobre o galho grosso no antigo pátio com Espíritos de Árvore."
           }
         ]
       },
@@ -2331,7 +2583,7 @@
           },
           {
             "id": "entrega-da-lamina",
-            "texto": "Entregue a Lâmina Matadora de Dedos · Solo Sagrado da Noite · Abra o baú sob o cadáver gigante de Nokron e retorne a Ranni."
+            "texto": "Entregue a Lâmina de Matador de Dedos · Solo Sagrado da Noite · Abra o baú sob o cadáver gigante de Nokron e retorne a Ranni."
           },
           {
             "id": "miniatura-de-ranni",
@@ -2353,7 +2605,7 @@
         "itens": [
           {
             "id": "marca-da-morte",
-            "texto": "Marca da Maldição da Morte · Torre Divina de Liurnia · Inverta o Salão de Estudos Cariano com a estátua de Ranni e recolha a marca no topo."
+            "texto": "Marca Amaldiçoada da Morte · Torre Divina de Liurnia · Inverta o Salão de Estudos Cariano com a estátua de Ranni e recolha a marca no topo."
           },
           {
             "id": "entrega-para-fia",
@@ -2393,7 +2645,7 @@
         "itens": [
           {
             "id": "pedra-sombria-ancia",
-            "texto": "Pedra de Forja Sombria de Dragão Ancião · Palácio de Mohgwyn · Abra o baú no pátio dos Albinaurics imediatamente antes do elevador do chefe."
+            "texto": "Pedra de Forja Dracônica Sombria · Palácio de Mohgwyn · Abra o baú no pátio dos Albinaurics imediatamente antes do elevador do chefe."
           },
           {
             "id": "arma-nivel-maximo",
@@ -2407,7 +2659,7 @@
         "itens": [
           {
             "id": "gransax-antes-de-maliketh",
-            "texto": "Confira o Raio de Gransax · Antes de Maliketh · Procure a arma no inventário enquanto Leyndell ainda é a Capital Real."
+            "texto": "Confira o Seta de Gransax · Antes de Maliketh · Procure a arma no inventário enquanto Leyndell ainda é a Capital Real."
           },
           {
             "id": "subsolo-aberto",
