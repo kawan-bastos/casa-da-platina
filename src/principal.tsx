@@ -12,7 +12,7 @@ import { ProvedorDoRastreamentoSteam } from './rastreamento-steam';
 import { ControlesDaJanela } from './controles-da-janela';
 import type { EstadoCatalogo } from './dados-do-inicio';
 import { buscaDoCatalogoNoCaminho, caminhoDaComunidade, caminhoDasConfiguracoes, caminhoDoCatalogo, caminhoDoCatalogoFiltrado,
-  caminhoDoInicio, caminhoDoMeuPerfil, caminhoDoMeuProgresso, caminhoDoProgressoInicial, caminhoDosGuias, caminhoDosMapas, caminhoDosPacotesLocais, caminhoDoSobreMais,
+  caminhoDoInicio, caminhoDoMeuPerfil, caminhoDosGuias, caminhoDosMapas, caminhoDosPacotesLocais, caminhoDoSobreMais,
   colecaoDoCatalogoNosParametros, destinoDoJogo, filtrosDoAtalho, idDaFichaOficial, linkDeVoltaDoJogo, origemDaFicha, textoDeVoltaDoJogo } from './destinos-do-inicio';
 import { ConfirmacaoDeRemocao, DetalhesDoJogo } from './detalhes-do-jogo';
 import { FichaDoPiloto } from './ficha-do-piloto';
@@ -26,7 +26,6 @@ import { BarraDeNavegacao, Icone, Inicio, NavegacaoDoInicio } from './inicio';
 import { GuiasDePlatina } from './guias';
 import { dadosDoPiloto, pacoteDaEdicao } from './jogos-do-catalogo';
 import { mensagemDeErro } from './mensagem-de-erro';
-import { MeuProgresso } from './meu-progresso';
 import { PaginaDoPerfil } from './pagina-do-perfil';
 import { ProvedorDoPerfil } from './perfil-do-jogador';
 import { atualizarPacote, instalarPacote, listarPacotes, removerPacote, type Pacote, type ReferenciaDePacote } from './pacotes';
@@ -56,9 +55,8 @@ function Aplicativo() {
   const [filtrosLembrados, definirFiltrosLembrados] = useState(lerFiltrosLembrados);
   const [erroAoLembrarFiltros, definirErroAoLembrarFiltros] = useState(false);
   const [caminho, definirCaminho] = useState(() => window.location.hash);
-  const paginaInicio = caminho === '' || caminho === caminhoDoInicio || caminho === caminhoDoProgressoInicial;
+  const paginaInicio = caminho === '' || caminho === caminhoDoInicio;
   const paginaGuias = caminho === caminhoDosGuias;
-  const paginaProgresso = caminho === caminhoDoMeuProgresso;
   const paginaPerfil = caminho === caminhoDoMeuPerfil;
   const paginaMapas = caminho === caminhoDosMapas;
   useEffect(() => {
@@ -74,6 +72,8 @@ function Aplicativo() {
   const paginaCuphead = pagina === caminhoDoCuphead;
   const guiaOficial = idDaFichaOficial(pagina);
   const parametrosDoJogo = new URLSearchParams(parametros);
+  const paginaAntigaDeProgresso = pagina === '#/progresso'
+    || (pagina === caminhoDoInicio && parametrosDoJogo.get('secao') === 'progresso');
   const paginaDoCatalogo = paginaPiloto || paginaSilentHill || paginaCuphead || guiaOficial !== undefined;
   const termoDoCaminho = buscaDoCatalogoNoCaminho(caminho);
   const colecao = pagina === caminhoDoCatalogo ? colecaoDoCatalogoNosParametros(parametros) : undefined;
@@ -84,7 +84,7 @@ function Aplicativo() {
   const paginaConfiguracoes = categoriaDasConfiguracoes !== undefined;
   const paginaSaibaMais = pagina === caminhoDoSobreMais;
   const tituloEmManutencao = titulosEmManutencao.get(caminho);
-  const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaProgresso || paginaPerfil
+  const comNavegacaoLateral = paginaInicio || paginaGuias || paginaCatalogoOnline || paginaPerfil
     || paginaConfiguracoes || paginaSaibaMais || paginaMapas || tituloEmManutencao !== undefined;
   const caminhoAtivoNaLateral = paginaInicio ? caminhoDoInicio
     : guiaOficial ? caminhoDosGuias : paginaCatalogoOnline ? caminhoDoCatalogo : paginaConfiguracoes ? caminhoDasConfiguracoes : paginaSaibaMais ? pagina : caminho;
@@ -166,19 +166,19 @@ function Aplicativo() {
   const destinoCanonico = abrirPacoteNaPaginaCanonica ? caminhoDoPiloto
     : caminho === '#/backup' ? caminhoDaCategoria('backup')
       : paginaAntigaDeArmazenamento ? caminhoDosPacotesLocais
-        : pagina === '#/steam' ? caminhoDoInicio : undefined;
+        : paginaAntigaDeProgresso ? caminhoDoMeuPerfil
+          : pagina === '#/steam' ? caminhoDoInicio : undefined;
   useEffect(() => {
     if (!destinoCanonico || window.location.hash !== caminho) return;
-    const consulta = new URLSearchParams(paginaAntigaDeArmazenamento || pagina === '#/steam' ? undefined : parametros);
+    const retirarParametros = paginaAntigaDeArmazenamento || paginaAntigaDeProgresso || pagina === '#/steam';
+    const consulta = new URLSearchParams(retirarParametros ? undefined : parametros);
     if (abrirPacoteNaPaginaCanonica) consulta.set('conteudo', 'instalado');
     window.location.replace(destinoCanonico + (consulta.size ? '?' + consulta : ''));
-  }, [abrirPacoteNaPaginaCanonica, caminho, destinoCanonico, pagina, paginaAntigaDeArmazenamento, parametros]);
+  }, [abrirPacoteNaPaginaCanonica, caminho, destinoCanonico, pagina, paginaAntigaDeArmazenamento, paginaAntigaDeProgresso, parametros]);
 
   useEffect(() => {
     if (abriuSecao || paginaConfiguracoes || paginaSaibaMais) return;
-    if (caminho === caminhoDoProgressoInicial) {
-      document.getElementById('meu-progresso')?.focus();
-    } else if (paginaCatalogo && voltarParaBusca.current && !colecaoAberta) {
+    if (paginaCatalogo && voltarParaBusca.current && !colecaoAberta) {
       campoBuscaCatalogo.current?.focus();
     } else if (paginaInicio) {
       if (caminho) tituloPagina.current?.focus({ preventScroll: true });
@@ -341,9 +341,6 @@ function Aplicativo() {
   } else if (paginaMapas) {
     titulo = 'Mapa interativo';
     conteudoPrincipal = <p role="status">Abrindo o mapa na página do jogo…</p>;
-  } else if (paginaProgresso) {
-    conteudoPrincipal = <MeuProgresso key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
-      aoRecarregarCatalogo={recarregarCatalogo} />;
   } else if (paginaPerfil) {
     conteudoPrincipal = <PaginaDoPerfil key={geracaoDoProgresso} catalogo={catalogo} titulo={tituloPagina}
       aoRecarregarCatalogo={recarregarCatalogo} />;
@@ -465,7 +462,7 @@ function Aplicativo() {
               <span aria-hidden="true">← </span>{textoDeVoltaDoJogo(caminhoDeVolta)}
             </a>
           )}
-          {!paginaGuias && !paginaDoCatalogo && !fichaDePacoteLocal && !paginaProgresso && !paginaPerfil && !paginaConfiguracoes && !paginaSaibaMais && !paginaMapas && (
+          {!paginaGuias && !paginaDoCatalogo && !fichaDePacoteLocal && !paginaPerfil && !paginaConfiguracoes && !paginaSaibaMais && !paginaMapas && (
             <h1 ref={tituloPagina} tabIndex={-1} className={paginaInicio ? 'titulo-pagina-inicio' : undefined}>
               {paginaCatalogo && <Icone nome="catalogo" />}{titulo}
             </h1>

@@ -4,6 +4,8 @@ O atalho **Meu perfil** na barra lateral abre a página com nome, foto, contador
 
 **Meus jogos** reúne as jornadas iniciadas e os guias com atividade salva no aplicativo. Cada jogo ocupa uma linha, com uma leitura por plataforma e edição registrada. A lista permite buscar por nome, filtrar por situação e plataforma e ordenar por atividade, nome ou percentual. **Retomar roteiro** abre a própria edição no capítulo salvo. **Abrir ficha** leva à visão geral do jogo.
 
+**Meu perfil** reúne os contadores que apareciam no cartão e na página **Meu progresso**. Os links antigos e a preferência de abrir o aplicativo em **Meu progresso** agora levam ao Perfil. **Continue de onde parou** fica no Início.
+
 ## Como o progresso é contado
 
 - **Jogos** e **Em progresso** contam cada jogo uma vez. **Platinas / 100%** conta cada conclusão por edição. Um mesmo jogo pode ter uma conclusão e outra edição em andamento.

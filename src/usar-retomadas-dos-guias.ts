@@ -44,7 +44,7 @@ type Fonte = JogoDaRetomada & {
   guiaLocal?: Guia;
 };
 
-export function jogoDaRetomada(pacote: Pacote): JogoDaRetomada {
+function jogoDaRetomada(pacote: Pacote): JogoDaRetomada {
   const { jogo } = pacote;
   const imagens = pacote === guiaPublicado ? { capa: imagensIncluidasDoWitcher.capa, arte: imagensIncluidasDoWitcher.destaque }
     : pacote === guiaPublicadoDoSilentHill ? { capa: capaDoSilentHill, arte: arteDoSilentHill }
@@ -178,10 +178,7 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
       retomadaPorJogo.set(fonte.id, resumo);
     }
   }
-  const resumos = [...porJogo.values()];
   const retomadas = [...retomadaPorJogo.values()].filter(({ id }) => porJogo.get(id)?.situacao !== 'concluido')
     .sort((a, b) => b.atividadeEm - a.atividadeEm || Number(Boolean(b.etapa)) - Number(Boolean(a.etapa)));
-  const emAndamento = resumos.filter(({ situacao }) => situacao === 'em-andamento').length;
-  const concluidas = resumos.filter(({ situacao }) => situacao === 'concluido').length;
-  return { estado, recarregar, porJogo, retomadas, emAndamento, concluidas, edicoes };
+  return { estado, recarregar, porJogo, retomadas, edicoes };
 }
