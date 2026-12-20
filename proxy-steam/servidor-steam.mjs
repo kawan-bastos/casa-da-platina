@@ -5,13 +5,16 @@ import { criarProvedorSteam, ErroSteam } from './provedor-steam.mjs';
 
 const LIMITE_CORPO_BYTES = 2_048;
 
-const rotas = new Map([
+const rotasDePerfilLegado = new Map([
   ['/v1/perfil', { campos: ['perfil'], consultar: (provedor, corpo) => provedor.resolverPerfil(corpo.perfil) }],
   ['/v1/biblioteca', { campos: ['idSteam64'], consultar: (provedor, corpo) => provedor.listarBiblioteca(corpo.idSteam64) }],
   ['/v1/conquistas', {
     campos: ['idSteam64', 'idAplicativo'],
     consultar: (provedor, corpo) => provedor.listarConquistas(corpo.idSteam64, corpo.idAplicativo),
   }],
+]);
+
+const rotasPublicas = new Map([
   ['/v1/definicoes-conquistas', { campos: ['idAplicativo'], consultar: (provedor, corpo) => provedor.listarDefinicoes(corpo.idAplicativo) }],
   ['/v1/atualizacoes', { campos: ['idAplicativo'], consultar: (provedor, corpo) => provedor.listarAtualizacoes(corpo.idAplicativo) }],
 ]);
@@ -117,7 +120,7 @@ function responderErro(requisicao, resposta, erro) {
   responder(resposta, estado, { erro: { codigo: falha.codigo, mensagem: falha.message } }, cabecalhos);
 }
 
-export function criarServidorSteam({ chave, limites, enderecoProxyConfiavel, requisitar }) {
+export function criarServidorSteam({ chave, limites, enderecoProxyConfiavel, requisitar, exporPerfilLegado = false }) {
   const proxyConfiavel = normalizarIp(enderecoProxyConfiavel);
   if (enderecoProxyConfiavel !== undefined && !proxyConfiavel) {
     throw new Error('Configure um único endereço IP para o proxy reverso confiável.');
@@ -134,7 +137,7 @@ export function criarServidorSteam({ chave, limites, enderecoProxyConfiavel, req
   }, async (requisicao, resposta) => {
     try {
       controle.limitarOrigem(lerOrigem(requisicao, proxyConfiavel));
-      const rota = rotas.get(requisicao.url);
+      const rota = rotasPublicas.get(requisicao.url) ?? (exporPerfilLegado ? rotasDePerfilLegado.get(requisicao.url) : undefined);
       if (!rota) throw new ErroDaRequisicao('rota_invalida');
       if (requisicao.method !== 'POST') throw new ErroDaRequisicao('metodo_invalido');
 
