@@ -24,11 +24,19 @@ function lerPublicacao<Dados>(valor: unknown, id: string, esquema: 1 | 2,
   return dados === undefined ? undefined : { versao: valor.versao, dados };
 }
 
+function chaveDaPublicacao(tipo: Opcoes<unknown>['tipo'], id: string, esquema: 1 | 2) {
+  return `casa-da-platina:${tipo}-online:${id}:${esquema}`;
+}
+
+export function lerPublicacaoEmCache<Dados>({ tipo, id, esquema, versaoMinima, conteudoIncluido, ler }: Opcoes<Dados>) {
+  return lerPublicacao(lerCache(chaveDaPublicacao(tipo, id, esquema)), id, esquema, versaoMinima, conteudoIncluido, ler);
+}
+
 export function usarPublicacaoOficial<Dados>({ tipo, id, esquema, entrada, ler, versaoMinima, conteudoIncluido }: Opcoes<Dados>) {
-  const chave = `casa-da-platina:${tipo}-online:${id}:${esquema}`;
+  const chave = chaveDaPublicacao(tipo, id, esquema);
   const comando = tipo === 'guia' ? 'baixar_guia_oficial' : 'baixar_mapa_oficial';
-  const guardada = useMemo(() => lerPublicacao(lerCache(chave), id, esquema, versaoMinima, conteudoIncluido, ler),
-    [chave, id, esquema, versaoMinima, conteudoIncluido, ler]);
+  const guardada = useMemo(() => lerPublicacaoEmCache({ tipo, id, esquema, versaoMinima, conteudoIncluido, ler }),
+    [tipo, id, esquema, versaoMinima, conteudoIncluido, ler]);
   const [recebida, definirRecebida] = useState<{ chave: string; publicacao: Publicacao<Dados> }>();
   const [chaveComErro, definirChaveComErro] = useState<string>();
   const [tentativa, definirTentativa] = useState(0);

@@ -3,7 +3,7 @@ import conteudo from '../conteudo/guia-the-witcher-3.json' with { type: 'json' }
 import iconesIncluidos from '../conteudo/icones-das-conquistas-do-witcher.json' with { type: 'json' };
 import { ehObjeto, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { prepararCapitulosDoWitcher, type CapituloDoPacote } from './capitulos-do-witcher';
-import { usarGuiaOnline } from './guia-online';
+import { lerGuiaIncluidoEmCache, usarGuiaOnline } from './guia-online';
 import { estimativasDoGuiaPublicado, guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { dadosIncluidosDoRoteiroDoWitcher, prepararRoteiroDoWitcher, type DadosDoRoteiroDoWitcher } from './guia-do-witcher';
 import { ehMidiaDeGuiaOficial } from './midias-dos-guias-oficiais';
@@ -143,6 +143,11 @@ function lerDadosDoWitcher(valor: Record<string, unknown>): DadosDoWitcher | und
       return ehObjeto(par) && iconeValido(par.pendente) && iconeValido(par.desbloqueado);
     })) return;
   return valor as DadosDoWitcher;
+}
+
+export function lerEtapasDoWitcherEmCache() {
+  const { roteiro, zoltan } = lerGuiaIncluidoEmCache(resumoDoWitcher, incluidos, lerDadosDoWitcher).dadosDoRoteiro;
+  return [...roteiro.etapas, zoltan.etapa];
 }
 
 export function usarDadosDoWitcher() {

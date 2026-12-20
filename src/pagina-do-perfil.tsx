@@ -87,7 +87,9 @@ function ProgressoDaEdicao({ edicao, retomadaPrincipal }: { edicao: EdicaoNoPerf
         {percentual !== null && <strong>{conclusao ? rotuloDeConclusao(edicao) : `${percentual}%`}</strong>}
       </div>
       {percentual !== null && <progress max={100} value={percentual} aria-label={`Progresso de ${edicao.titulo} em ${rotulo}`} />}
-      {etapa && <p className="capitulo-salvo-no-perfil">Capítulo salvo · <strong>{etapa.titulo}</strong></p>}
+      <p className="capitulo-salvo-no-perfil">{etapa
+        ? <>Última etapa salva · <strong>{etapa.titulo}</strong></>
+        : edicao.temEtapaSalva ? 'O nome da etapa salva está indisponível neste guia.' : 'Nenhuma etapa salva'}</p>
     </div>
     {etapa && <a className={`botao ${retomadaPrincipal ? 'botao-principal' : 'botao-secundario'} retomar-edicao-no-perfil`}
       href={caminho(destino, 'perfil')} aria-label={`Retomar roteiro de ${edicao.titulo} em ${rotulo}: ${etapa.titulo}`}>
@@ -150,7 +152,7 @@ export function PaginaDoPerfil({ catalogo, titulo, aoRecarregarCatalogo }: {
           </div>
         </div>
         <button type="button" className="botao botao-secundario" aria-haspopup="dialog" onClick={() => definirEditando(true)}>
-          <Icone nome="aparencia" /> Editar perfil
+          Editar perfil
         </button>
         <div className="resumo-meu-perfil" role="group" aria-label="Resumo dos jogos">
           {filtros.map(({ valor, rotulo }, indice) => (

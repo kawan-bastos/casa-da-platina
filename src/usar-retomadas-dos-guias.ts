@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
-import { ehObjeto, lerCache, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
+import type { EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
+import { lerEtapasDoCupheadEmCache } from './cuphead-online';
 import { conquistasDaMeta, jogosLocaisReais, resumirProgressoDoGuia, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import { lerFichaOficial, type EdicaoDaFicha, type PlataformaDaFicha } from './formato-do-guia-oficial';
@@ -14,10 +15,13 @@ import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import type { Conquista, Guia, Pacote } from './pacotes';
 import { conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial, identificadorDoProgressoDoGuiaOficial,
   idDoGuiaDeAShortHike, lerEdicaoDoGuiaOficial } from './progresso-do-guia-oficial';
+import { lerPublicacaoEmCache } from './publicacao-oficial';
 import { resumirRastreamentoSteam, useEdicoesAtivasDosGuiasIncluidos, useEdicoesAtivasDosGuiasOficiais,
   useLeiturasDoRastreamentoSteam } from './rastreamento-steam';
+import { lerEtapasDoSilentHillEmCache } from './silent-hill-online';
 import { useLeituraDoProgresso } from './usar-progresso-dos-guias';
 import { idDoPilotoSteam } from './vinculos-com-a-steam';
+import { lerEtapasDoWitcherEmCache } from './witcher-online';
 
 type Situacao = ReturnType<typeof resumirProgressoDoGuia>['situacao'];
 type Destino = Extract<DestinoDoJogo, { secao: 'roteiro' }>;
@@ -33,6 +37,7 @@ export type EdicaoNoPerfil = Retomada & {
   chave: string; plataforma?: PlataformaDaFicha; rotuloDaEdicao?: string;
   meta?: ProgressoMedido; conclusao?: 'platina' | 'lista-completa' | 'jogo-base';
   emAndamento: boolean; temAtividade: boolean; progressoManual: boolean;
+  temEtapaSalva: boolean;
 };
 type Fonte = JogoDaRetomada & {
   chave: string; edicao?: string; guiaOficial?: string; app?: number; appSteam?: number; steam?: EdicaoDaFicha['steam'];
@@ -54,7 +59,7 @@ function jogoDaRetomada(pacote: Pacote): JogoDaRetomada {
 }
 
 function fontesIncluidas(pacote: Pacote, app: number, guias: Record<string, Guia>, chaves: Record<string, string>,
-  platina: string, preferida: string): Fonte[] {
+  platina: string, preferida: string, etapas: Fonte['etapas']): Fonte[] {
   const jogo = jogoDaRetomada(pacote);
   return Object.entries(guias).map(([edicao, guia]) => {
     const plataforma = edicao === 'steam' || edicao === 'xbox' ? edicao : 'playstation';
@@ -62,7 +67,7 @@ function fontesIncluidas(pacote: Pacote, app: number, guias: Record<string, Guia
       ...jogo, chave: chaves[edicao], edicao, plataforma, app, appSteam: plataforma === 'steam' ? app : undefined,
       platina: plataforma === 'playstation' ? platina : undefined,
       rotuloDaEdicao: edicao === 'ps4' || edicao === 'ps5' ? edicao.toUpperCase() : undefined,
-      etapas: guia.etapas, conquistas: guia.conquistas,
+      etapas, conquistas: guia.conquistas,
       itens: new Set(guia.listas.flatMap(({ itens }) => itens.map(({ identificador }) => identificador))),
       unidade: plataforma === 'playstation' ? 'troféus' : 'conquistas', preferida: edicao === preferida,
     };
@@ -76,9 +81,9 @@ function escolhaSalva<Escolha>(ler: (armazenamento: Storage) => Escolha, padrao:
 function fontesOficiais(entrada: EntradaDeGuiaOnline): Fonte[] {
   const { id, titulo, ficha } = entrada;
   if (ficha?.formato !== 1) return [];
-  const cache = lerCache(`casa-da-platina:guia-online:${id}:2`);
-  const dados = (ehObjeto(cache) && cache.id === id && cache.versao_esquema === 2 ? lerFichaOficial(cache) : undefined)
-    ?? (id === idDoGuiaDeAShortHike ? lerFichaOficial(shortHikeIncluido) : undefined);
+  const incluida = id === idDoGuiaDeAShortHike ? lerFichaOficial(shortHikeIncluido) : undefined;
+  const dados = lerPublicacaoEmCache({ tipo: 'guia', id, esquema: 2, conteudoIncluido: incluida, ler: lerFichaOficial })?.dados
+    ?? incluida;
   if (!dados) return [];
   const preferida = lerEdicaoDoGuiaOficial(id) ?? dados.edicoes[0].id;
   const etapas = dados.capitulos.map(({ id, titulo }) => ({ identificador: id, titulo }));
@@ -104,11 +109,11 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
     const incluidas = [
       ...fontesIncluidas(guiaPublicado, idDoPilotoSteam, { steam: guiasDoWitcher.steam, xbox: guiasDoWitcher.xbox,
         ps4: guiasDoWitcher.playstation, ps5: guiasDoWitcher.playstation }, identificadoresDoProgressoDoGuia,
-      conquistaDaPlatina, escolha.plataforma === 'playstation' ? escolha.edicao : escolha.plataforma),
+      conquistaDaPlatina, escolha.plataforma === 'playstation' ? escolha.edicao : escolha.plataforma, lerEtapasDoWitcherEmCache()),
       ...fontesIncluidas(guiaPublicadoDoSilentHill, idSteamDoSilentHill, guiasDoSilentHill, idsDeProgressoDoSilentHill,
-        idDaPlatinaDoSilentHill, escolhaSalva(plataformaDoSilentHillSalva, 'steam')),
+        idDaPlatinaDoSilentHill, escolhaSalva(plataformaDoSilentHillSalva, 'steam'), lerEtapasDoSilentHillEmCache()),
       ...fontesIncluidas(guiaPublicadoDoCuphead, idSteamDoCuphead, guiasDoCuphead, idsDeProgressoDoCuphead,
-        idDaPlatinaDoCuphead, escolhaSalva(plataformaDoCupheadSalva, 'steam')),
+        idDaPlatinaDoCuphead, escolhaSalva(plataformaDoCupheadSalva, 'steam'), lerEtapasDoCupheadEmCache()),
     ];
     const oficiais = catalogoOficial.flatMap(fontesOficiais);
     const apps = new Set([...incluidas, ...oficiais].flatMap(({ appSteam }) => appSteam ? [appSteam] : []));
@@ -169,8 +174,9 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
       conclusao: fonte.plataforma === 'playstation' ? temPlatina ? 'platina' : concluiuMeta ? 'jogo-base' : undefined
         : fonte.plataforma && concluiuMeta ? 'lista-completa' : undefined,
       emAndamento: Boolean(ativa || (guiaLocal && situacao === 'em-andamento')),
-      temAtividade: Boolean(ativa || temAvancoLocal || progresso?.marcados || temPlatina),
+      temAtividade: Boolean(ativa || salvo.etapa_atual || temAvancoLocal || progresso?.marcados || temPlatina),
       progressoManual: !appSteam,
+      temEtapaSalva: salvo.etapa_atual !== null,
     });
     const retomada = retomadaPorJogo.get(fonte.id);
     if (!concluiu && (situacao === 'em-andamento' || temAvancoLocal) && (!retomada || atividadeEm > retomada.atividadeEm

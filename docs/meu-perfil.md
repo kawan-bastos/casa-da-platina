@@ -4,7 +4,7 @@ O atalho **Meu perfil** na barra lateral abre a página com nome, foto, contador
 
 **Meus jogos** reúne as jornadas iniciadas e os guias com atividade salva no aplicativo. Cada jogo ocupa uma linha, com uma leitura por plataforma e edição registrada. A lista permite buscar por nome, filtrar por situação e plataforma e ordenar por atividade, nome ou percentual. O título e a capa abrem a visão geral da ficha.
 
-Cada edição com um capítulo salvo mostra seu nome abaixo do progresso e tem um botão **Retomar roteiro** que abre o capítulo naquela edição. Quando só uma edição visível do jogo tem capítulo salvo, seu botão recebe o destaque principal. Quando há mais de uma, os botões ficam alinhados às respectivas edições.
+Cada edição mostra a **Última etapa salva** abaixo do progresso. O Perfil consulta o nome na versão do guia guardada no aplicativo e usa os dados incluídos quando necessário. **Retomar roteiro** abre o capítulo naquela edição. Quando só uma edição visível do jogo tem retomada, seu botão recebe o destaque principal. Quando há mais de uma, os botões ficam alinhados às respectivas edições. Nos guias publicados, registre o capítulo pelo botão **Salvar como etapa atual** no Roteiro.
 
 **Meu perfil** reúne os contadores que apareciam no cartão e na página **Meu progresso**. Os links antigos e a preferência de abrir o aplicativo em **Meu progresso** agora levam ao Perfil. **Continue de onde parou** fica no Início.
 

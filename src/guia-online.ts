@@ -1,7 +1,13 @@
 import {
   encontrarEntradaDeGuiaOnline, usarCatalogoDeGuiasOnline, type EntradaDeGuiaOnline,
 } from './catalogo-dos-guias-online';
-import { usarPublicacaoOficial, type LerConteudo } from './publicacao-oficial';
+import { lerPublicacaoEmCache, usarPublicacaoOficial, type LerConteudo } from './publicacao-oficial';
+
+export function lerGuiaIncluidoEmCache<Dados>(incluida: EntradaDeGuiaOnline, conteudoIncluido: Dados, ler: LerConteudo<Dados>) {
+  return lerPublicacaoEmCache({
+    tipo: 'guia', id: incluida.id, esquema: 1, versaoMinima: incluida.versao, conteudoIncluido, ler,
+  })?.dados ?? conteudoIncluido;
+}
 
 export function usarGuiaOnline<Dados>(incluida: EntradaDeGuiaOnline, conteudoIncluido: Dados, ler: LerConteudo<Dados>): Dados {
   const catalogo = usarCatalogoDeGuiasOnline();
