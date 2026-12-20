@@ -4,11 +4,12 @@
 
 A capa vertical, a arte panorâmica e as sete capturas da Steam são de FromSoftware e Bandai Namco. A Casa da Platina cadastra os endereços oficiais da edição PC, AppID `1245620`. Duas das capturas também aparecem nos passos de Limgrave e de Godrick. Os ícones comuns às plataformas usam os arquivos oficiais da Steam. A platina tem a arte oficial do PlayStation catalogada no Exophase. [Galeria Steam](https://store.steampowered.com/app/1245620/ELDEN_RING/) · [Conquistas Steam](https://steamcommunity.com/achievements/1245620) · [Troféus PlayStation](https://www.exophase.com/game/elden-ring-psn/trophies/pt-BR/)
 
-Os 14 trechos usam o player compartilhado. Galeria, ícones e vídeos carregam dos endereços de origem. O pacote contém o texto, os IDs e as referências de mídia. [Fontes e estado da revisão](guia-de-elden-ring.md#fontes-do-roteiro)
+As 16 inserções de vídeo usam o player compartilhado. Galeria, ícones e vídeos carregam dos endereços de origem. O pacote contém o texto, os IDs e as referências de mídia. [Fontes e estado da revisão](guia-de-elden-ring.md#fontes-do-roteiro)
 
 - **Domoki.** Encontro com Melina e liberação da montaria. [Melina e Torrent](https://www.youtube.com/watch?v=EIx7US0vyCM&t=1530s)
-- **PowerPyx.** Rotas de coleta, acesso a chefes e finais. [Pilares de Siofra](https://www.youtube.com/watch?v=XC4yskgAlgU) · [Talismãs](https://www.youtube.com/watch?v=_154OB_h5uI) · [Feitiços e encantos](https://www.youtube.com/watch?v=A7h8lg4aZRg) · [Seta de Gransax](https://www.youtube.com/watch?v=1UWsi0LY4G8&t=290s) · [Subterrâneo de Leyndell](https://www.youtube.com/watch?v=qpWbrWM0pcE) · [Placidusax](https://www.youtube.com/watch?v=wKjP6luWgLw) · [Missão de Ranni](https://www.youtube.com/watch?v=L8-uHaH7TSg)
+- **PowerPyx.** Rotas de coleta, acesso a chefes e finais. O vídeo integral de Ranni está nas fontes do guia. [Pilares de Siofra](https://www.youtube.com/watch?v=XC4yskgAlgU) · [Talismãs](https://www.youtube.com/watch?v=_154OB_h5uI) · [Feitiços e encantos](https://www.youtube.com/watch?v=A7h8lg4aZRg) · [Seta de Gransax](https://www.youtube.com/watch?v=1UWsi0LY4G8&t=290s) · [Entrada e atalhos do esgoto](https://www.youtube.com/watch?v=qpWbrWM0pcE) · [Mohg no subterrâneo](https://www.youtube.com/watch?v=qpWbrWM0pcE&t=120s) · [Descida aos Três Dedos](https://www.youtube.com/watch?v=qpWbrWM0pcE&t=355s) · [Placidusax](https://www.youtube.com/watch?v=wKjP6luWgLw) · [Missão de Ranni](https://www.youtube.com/watch?v=L8-uHaH7TSg)
 - **Abyx Gaming.** Percurso pelas estátuas na rua e nos telhados. [Quatro estátuas de Ordina](https://www.youtube.com/watch?v=t-zzWhd75HE&t=25s)
+- **kasplat.** Travessia desde a arena da Dupla da Pele Divina até a Grande Ponte, com coletas opcionais. [Farum Azula](https://www.youtube.com/watch?v=jl_cfI2fJLY)
 
 ## Mapas incluídos de The Witcher 3
 

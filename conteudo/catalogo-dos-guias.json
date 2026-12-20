@@ -56,7 +56,7 @@
     },
     {
       "id": "elden-ring",
-      "versao": "1.0.0",
+      "versao": "1.0.1",
       "titulo": "Elden Ring",
       "plataformas": ["Steam", "Xbox", "PlayStation"],
       "estimativas": {

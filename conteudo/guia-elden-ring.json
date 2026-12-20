@@ -36,7 +36,7 @@
     "informacoes": [
       {
         "titulo": "Versões cobertas",
-        "texto": "Steam (Windows), Xbox One e Series X|S (Entrega Inteligente), PlayStation 4 e PlayStation 5 (listas próprias)"
+        "texto": "Steam (Windows), Xbox One e Series X|S (Entrega Inteligente), PlayStation 4 e PlayStation 5. No PS5, selecione PS4 se estiver executando a versão de PS4."
       },
       {
         "titulo": "Gênero",
@@ -63,13 +63,13 @@
       "Uma jornada com backup ou três jornadas sem restauração cobrem os finais. A expansão Shadow of the Erdtree e o Tarnished Pack mantêm a lista de objetivos do jogo base."
     ],
     "validacao": {
-      "fontes": "Listas comparadas com Steam, Xbox, PS4 e PS5. Chaves e arte Steam lidas no esquema oficial do AppID 1245620. Rotas e tempos de vídeo cruzados com as referências registradas.",
+      "fontes": "As quatro listas foram comparadas com os catálogos e o esquema oficial do AppID 1245620. A revisão cruzou os 30 lendários, os vínculos do roteiro, os caminhos sensíveis e os tempos de vídeo com as fontes do guia.",
       "jogo": "A campanha, a reprodução incorporada, a persistência e os desbloqueios nas edições cobertas aguardam conferência no aplicativo ou no jogo."
     },
     "creditosDeMidia": [
       "Capa, panorama e sete capturas de FromSoftware e Bandai Namco, nos arquivos oficiais da Steam.",
       "Ícones de conquistas do AppID 1245620 e ícone da platina PlayStation catalogado pelo Exophase.",
-      "Vídeos de Domoki, PowerPyx e Abyx Gaming, incorporados dos canais originais no YouTube."
+      "Vídeos de Domoki, PowerPyx, Abyx Gaming e kasplat, incorporados dos canais originais no YouTube."
     ],
     "fontes": [
       {
@@ -257,6 +257,54 @@
         "endereco": "https://www.powerpyx.com/elden-ring-all-somberstone-miners-bell-bearing-locations/",
         "grupo": "roteiro",
         "provedor": "PowerPyx"
+      },
+      {
+        "titulo": "Margit e o limite de Morgott",
+        "endereco": "https://eldenring.wiki.gg/wiki/Margit",
+        "grupo": "roteiro",
+        "provedor": "Eldenpedia"
+      },
+      {
+        "titulo": "Atalhos do esgoto de Leyndell",
+        "endereco": "https://progameguides.com/elden-ring/where-to-find-mohg-the-omen-in-elden-ring/",
+        "grupo": "roteiro",
+        "provedor": "Pro Game Guides"
+      },
+      {
+        "titulo": "Rota pelo Monte Gelmir e Mansão Vulcânica",
+        "endereco": "https://www.powerpyx.com/elden-ring-volcano-manor-walkthrough/",
+        "grupo": "roteiro",
+        "provedor": "PowerPyx"
+      },
+      {
+        "titulo": "Passagem até o Canal de Drenagem de Elphael",
+        "endereco": "https://www.powerpyx.com/elden-ring-miquellas-haligtree-elphael-walkthrough/",
+        "grupo": "roteiro",
+        "provedor": "PowerPyx"
+      },
+      {
+        "titulo": "Farum Azula da Forja à Grande Ponte",
+        "endereco": "https://gamesever.com.br/elden-ring-detonado-guia-de-platina-parte-17-final/",
+        "grupo": "roteiro",
+        "provedor": "Games Ever"
+      },
+      {
+        "titulo": "Travessia do Altar do Dragão até a Grande Ponte",
+        "endereco": "https://www.powerpyx.com/elden-ring-crumbling-faram-azula-walkthrough/",
+        "grupo": "roteiro",
+        "provedor": "PowerPyx"
+      },
+      {
+        "titulo": "Acesso antecipado ao Palácio de Mohgwyn offline",
+        "endereco": "https://www.siliconera.com/how-to-reach-mohg-quickly-in-elden-ring-100-offline/",
+        "grupo": "roteiro",
+        "provedor": "Siliconera"
+      },
+      {
+        "titulo": "Missão de Ranni e sinal da Era das Estrelas",
+        "endereco": "https://www.youtube.com/watch?v=L8-uHaH7TSg",
+        "grupo": "roteiro",
+        "provedor": "PowerPyx"
       }
     ],
     "atualizacoes": [
@@ -356,13 +404,13 @@
         {
           "titulo": "Comece em Limgrave e Liurnia",
           "paragrafos": [
-            "Abra a Mesa-Redonda, fortaleça seus equipamentos e vença Godrick e Rennala. Entre a serviço de Ranni pela Mansão de Caria."
+            "Abra a Mesa-Redonda, fortaleça seu equipamento e vença Margit, Godrick e Rennala. Depois, entre a serviço de Ranni pela Mansão de Caria."
           ]
         },
         {
           "titulo": "Resolva as rotas subterrâneas e os perdíveis",
           "paragrafos": [
-            "Ative o festival em Altus, vença Radahn e percorra Nokron. Conclua Ranni e Fia. Em Leyndell, recolha o Seta de Gransax e vença Mohg do esgoto mantendo a porta dos Três Dedos fechada."
+            "Ative o festival em Altus, vença Radahn e percorra Nokron. Conclua Ranni e Fia. Em Leyndell, recolha a Seta de Gransax e vença Mohg do esgoto mantendo a porta dos Três Dedos fechada."
           ]
         },
         {
@@ -394,14 +442,16 @@
         {
           "titulo": "Decisões que fecham rotas",
           "paragrafos": [
-            "Pegue o Seta de Gransax no Santuário da Térvore antes de derrotar Maliketh. Mantenha Fia viva para entrar no sonho de Fortissax. Evite o abraço dos Três Dedos até confirmar os outros finais ou preparar um backup anterior. Adie a Jornada 2 até conferir suas coletas."
+            "Vença Margit no Castelo Tempesvéu antes de Morgott em Leyndell. Pegue a Seta de Gransax no Santuário da Térvore antes de derrotar Maliketh.",
+            "Mantenha Fia viva até entrar no sonho de Fortissax e Sellen disponível até obter o Rompe-Selo de Sellia para Plêiades. Deixe os Três Dedos para o final e adie a Jornada 2 até conferir chefes e coletas."
           ]
         },
         {
           "titulo": "Objetivos e listas",
           "grupo": "acompanhamento",
           "paragrafos": [
-            "Use Salvar como etapa atual no Roteiro para voltar ao mesmo capítulo. Marque os itens da edição no Checklist quando os encontrar. A Steam lê os desbloqueios da conta selecionada depois de Iniciar platina. Confira os desbloqueios também na lista da plataforma em uso."
+            "Na Steam, Iniciar platina ativa a leitura dos desbloqueios da conta selecionada. No Xbox e no PlayStation, a jornada, a etapa e as coletas ficam no app. Consulte as conquistas e os troféus no próprio console.",
+            "As duas listas PlayStation têm os mesmos requisitos, com progresso próprio para cada versão. Jogar a edição de PS4 em um PS5 continua contando na lista de PS4."
           ]
         }
       ]
@@ -420,7 +470,7 @@
             "instrucoes": [
               "Desça pela abertura ao lado do fantasma se quiser praticar no tutorial da Caverna do Conhecimento. Depois, suba pelo elevador que leva à Graça Primeiro Passo.",
               "Vá para o norte até a Igreja de Elleh. Contorne o cavaleiro dourado a cavalo e ative a Graça. Compre com Kalé o kit de fabricação se quiser usar receitas.",
-              "Continue pela estrada ao norte. Pegue o mapa no monólito em frente às ruínas, evite o grupo de soldados e descanse na Graça Frente do Portão. Aceite o acordo de Melina e equipe o apito de Torrent.",
+              "Continue pela estrada ao norte. Recolha o mapa no pé do monólito na estrada das ruínas. Descanse na Graça Frente do Portão. Se Melina ainda não aparecer, ative outra Graça ao ar livre e volte a descansar. Aceite o acordo e coloque o apito de Torrent na bolsa ou na barra de itens.",
               "Volte à Igreja de Elleh à noite. Fale com Renna sentada sobre o muro e confirme que tem Torrent. Se ela já tiver partido, procure o sino e as cinzas de lobos nas Gêmeas Idosas da Mesa-Redonda."
             ],
             "conferir": "O apito chama Torrent em campo aberto. O Sino Invocador de Espíritos permite usar cinzas quando o símbolo de monumento aparece na tela.",
@@ -441,7 +491,7 @@
             "titulo": "Aceite o convite à Mesa-Redonda",
             "onde": "Graça após deixar Limgrave ou tentar enfrentar Margit",
             "instrucoes": [
-              "Descanse numa Graça de fora de Limgrave para receber o convite de Melina. Pela rota principal, ele também pode surgir depois de enfrentar Margit e descansar. Aceite viajar.",
+              "Descanse numa Graça de Caelid ou Liurnia ou, pela rota principal, entre pelo menos uma vez na arena de Margit. Você pode aceitar o convite depois da luta ou de uma tentativa. Descanse na Graça Túnel do Castelo e aceite viajar quando Melina oferecer.",
               "No salão, abra o mapa e encontre o ícone da Mesa-Redonda no canto inferior esquerdo. Fale com o ferreiro Hewg no corredor e guarde as pedras para a arma que pretende usar.",
               "Se estiver perdendo muita vida a cada golpe, aumente Vigor. Use sementes douradas para ganhar cargas de frasco e lágrimas sagradas para melhorar a cura no menu da Graça."
             ],
@@ -454,8 +504,8 @@
             "instrucoes": [
               "Use uma arma cujos atributos você já cumpre. Para praticar esquiva, mantenha a carga de equipamento média. Ao perder runas, volte ao brilho no chão antes de morrer de novo.",
               "Procure o Túnel de Limgrave na parede rochosa do extremo norte do lago Agheel. Recolha pedras das paredes amarelas e leve-as à bigorna de Elleh ou a Hewg.",
-              "Suba pela estrada da Colina da Tormenta e fale com Roderika na cabana. Se ela já estiver na Mesa-Redonda, esgote as conversas dela e de Hewg sobre o dom de sintonização, recarregue a área e volte ao corredor. Ela pode fortalecer cinzas.",
-              "Passe pela Terceira Igreja de Marika, a leste, se precisar do Frasco de Lágrimas Magníficas e de uma Lágrima Sagrada. Misture as lágrimas do frasco no menu da Graça."
+              "Na Cabana da Colina da Tormenta, fale com Roderika até receber as Cinzas de Água-Viva Espiritual. Ela muda para a Mesa-Redonda após você avançar até Liurnia. Quando estiver lá, fale com ela perto da lareira, com Hewg sobre Roderika e com ela novamente. Peça que Hewg a ajude e recarregue a Mesa-Redonda. Ela passa a fortalecer as cinzas do outro lado do corredor.",
+              "Passe pela Terceira Igreja de Marika, a leste, para recolher o Frasco de Lágrimas Magníficas e a Lágrima de Cristal Carmesim na bacia de pedra. Pegue a Lágrima Sagrada no chão ao pé da estátua. Misture as lágrimas de cristal no menu da Graça e use a Lágrima Sagrada na opção de melhorar os frascos de cura e PF."
             ],
             "conferir": "Antes de seguir, confira a arma melhorada, a carga média e as cinzas na bolsa ou na barra de itens."
           }
@@ -491,7 +541,7 @@
             "instrucoes": [
               "Na península, procure a entrada das catacumbas na base da encosta a sudoeste da Igreja da Peregrinação. Ative a Graça e desça até o corredor com a coluna de fogo.",
               "Use os nichos para passar entre as rajadas. Golpeie a coluna para baixá-la, suba nela e acione-a de novo para alcançar o piso superior. Puxe a alavanca que abre a porta do chefe perto da entrada.",
-              "Derrote a Sombra do Cemitério. Movimente-se quando ela se dividir ou se aproximar e evite o projétil verde que imobiliza."
+              "Atravesse a névoa e mantenha-se em movimento quando a Sombra sumir e reaparecer perto de você. Desvie do projétil verde que paralisa e ataque quando terminar a sequência de lâminas."
             ],
             "conferir": "A vitória entrega Lhutel, a Sem Cabeça. Confira em Cinzas Espirituais.",
             "itens": [
@@ -504,7 +554,7 @@
             "onde": "Poço do Rio Siofra, Bosque Nebuloso, e Terras do Chifre Oco",
             "instrucoes": [
               "Em Limgrave leste, procure o poço de pedra do Rio Siofra no Bosque Nebuloso, perto da Térvore Menor. Desça de elevador, atravesse as ruínas e suba no segundo elevador até a margem do rio.",
-              "Da Graça Margem do Rio Siofra, acenda o primeiro pilar a nordeste, na água junto a duas árvores altas. A oeste, passe pelo caranguejo e suba a ladeira com lápides para o segundo.",
+              "Pegue o fragmento do mapa no cadáver à direita da escadaria das Terras do Chifre Oco. Da Graça Margem do Rio Siofra, acenda o primeiro pilar a nordeste, na água junto a duas árvores altas. A oeste, passe pelo caranguejo e suba a ladeira com lápides para o segundo.",
               "Volte à água e siga a nordeste até a ilha com a ruína em arco, onde há um pilar. Na margem oeste, procure o pilar ao pé da falésia, do outro lado da Graça Bosque dos Adoradores.",
               "Da Graça do Bosque, acenda o pilar logo ao sul junto às esferas de raio. Continue pela borda leste em direção ao altar para achar outro pilar na ponta com duas colunas e braseiros.",
               "Vá ao extremo norte do rio para os últimos dois. Um pilar fica junto ao caminho da ruína em arco. Do outro, no topo rochoso a oeste, avista-se a cachoeira. Use os pilares de pedra como cobertura contra os arqueiros.",
@@ -530,20 +580,24 @@
             "titulo": "Vença Margit na entrada do castelo",
             "onde": "Graça Túnel do Castelo (Castleward Tunnel)",
             "instrucoes": [
-              "Da Cabana da Colina da Tormenta, siga a estrada até o túnel e descanse na Graça. Se quiser ajuda, use o sinal dourado de Rogier do lado de fora ou invoque suas cinzas depois de entrar sozinho.",
+              "Da Cabana da Colina da Tormenta, siga a estrada até o Túnel do Castelo e descanse. Procure o sinal dourado de Rogier junto à névoa. Na arena, use cinzas se o símbolo de invocação aparecer.",
               "Espere o golpe atrasado do cajado antes de esquivar. Guarde resistência para a sequência com martelo e dê um ou dois golpes depois que Margit cair do salto.",
               "Se o dano estiver baixo, volte à Península das Lágrimas ou aos túneis para fortalecer a arma. A entrada continua acessível depois."
             ],
-            "conferir": "A vitória registra Margit e libera a passagem para a Graça Portão Principal do Tempesvéu."
+            "conferir": "A vitória registra Margit e libera a passagem para a Graça Portão Principal do Tempesvéu.",
+            "aviso": "Vença Margit aqui antes de derrotar Morgott em Leyndell. Se avançar pela trilha lateral de Liurnia e matar Morgott primeiro, o encontro de Tempesvéu desaparece nesta jornada.",
+            "itens": [
+              "margit-antes-de-morgott"
+            ]
           },
           {
             "id": "godrick",
             "titulo": "Atravesse o castelo e vença Godrick",
             "onde": "Portão principal → Torre da Muralha → Cela Isolada",
             "instrucoes": [
-              "Fale com Gostoc ao lado do portão e use a abertura lateral. Siga as plataformas externas, atravesse o salão dos exilados e suba até a Torre da Muralha.",
-              "Passe pelas aves nos telhados, desça pelo caminho das muralhas e contorne o pátio com soldados e lança-chamas. No pátio, siga pela subida guardada por um troll até a Graça Cela Isolada.",
-              "Se quiser o sinal de Nepheli Loux, converse antes com ela na sala ao sul do pátio. Dentro da arena, afaste-se do tremor do machado. Quando Godrick usar o braço de dragão, aproxime-se pelo lado durante a rajada de fogo."
+              "Na saleta à esquerda do portão, fale com Gostoc e aceite a passagem lateral. Da Graça nos penhascos, suba o muro quebrado, entre no prédio e vença o cavaleiro banido na sala escura. Recolha a Chave Enferrujada no cadáver, volte ao piso inferior e abra a porta trancada. Suba a escada de mão e siga à esquerda. Volte ao exterior pela escadaria, passe pelo segundo cavaleiro banido e suba mais um lance. A Graça da Torre da Muralha fica na sala ao lado do elevador.",
+              "Passe pelas aves e pelos telhados. Desça pelo caminho interno até o pátio com barricadas e lança-chamas. Antes de subir a rampa do troll rumo à Cela Isolada, procure Nepheli no cômodo perto do pátio se quiser usar o sinal dela.",
+              "Na arena, recue do impacto duplo do machado. Na segunda fase, contorne a rajada pelo lado e aproxime-se de Godrick enquanto o braço do dragão estiver voltado para longe."
             ],
             "conferir": "A vitória concede a Lembrança do Enxertado e a Grande Runa de Godrick.",
             "foto": {
@@ -562,6 +616,9 @@
             ],
             "conferir": "A restauração registra Grande Runa. Equipar a runa ou gastar um Arco de Runa é opcional."
           }
+        ],
+        "listas": [
+          "rota-finais"
         ]
       },
       {
@@ -579,7 +636,7 @@
             "onde": "Ilhota a oeste da Academia, atrás de Smarag",
             "instrucoes": [
               "Depois de Godrick, atravesse a sala do trono e saia pela trilha até os Penhascos de Liurnia. Desça para o lago e siga a noroeste até o Portão Sul de Raya Lucaria.",
-              "Junto ao selo azul, recolha o mapa do encontro do cadáver. Vá para a ilhota a oeste da Academia. Procure Smarag, o dragão deitado diante de um paredão rochoso.",
+              "Junto ao selo azul, recolha o mapa no cadáver. Ele indica o ponto de encontro perto da ilhota rochosa a oeste da Academia, onde Smarag dorme.",
               "Contorne o dragão montado e pegue a chave no cadáver atrás dele. Volte ao selo azul e use a chave para entrar."
             ],
             "conferir": "Você chega à Graça Portão Principal da Academia. Smarag é opcional para o percurso."
@@ -613,14 +670,14 @@
               "Na biblioteca, acerte as estudantes que cantam envoltas em aura dourada. A terceira interrompida derruba o escudo. Ataque Rennala no chão e recue quando ela começar a brilhar.",
               "Na segunda fase, corra de lado contra o feixe inicial. Use golpes físicos perto dela e deixe passar as invocações antes de se comprometer com uma sequência longa."
             ],
-            "conferir": "Rennala entrega sua Lembrança e a Grande Runa do Não Nascido. Fale com ela na Graça para redistribuir atributos com uma Lágrima Larval."
+            "conferir": "Rennala entrega sua Lembrança e a Grande Runa do Vindouro. A runa conta para o acesso a Leyndell. Fale com Rennala na biblioteca para redistribuir atributos com uma Lágrima Larval."
           },
           {
             "id": "fogo-liurnia",
             "titulo": "Colete a Chama do Deus Caído",
             "onde": "Cárcere Perpétuo do Malfeitor, penhascos ao sul de Liurnia",
             "instrucoes": [
-              "Da região da margem sul de Liurnia, use a mola espiritual na base da falésia para chegar ao planalto a noroeste dos Penhascos de Liurnia. Procure o círculo de pedra com um selo no chão.",
+              "Da Graça à margem sul do lago, perto do mercador, procure a corrente de ar ao pé do penhasco. Use Torrent para subir e siga a crista até o círculo de pedra do Cárcere Perpétuo do Malfeitor.",
               "Ative o selo e derrote Adan, Ladrão do Fogo. Passe de lado pela esfera lenta e bata quando ele terminar a animação do mangual."
             ],
             "conferir": "O encanto Chama do Deus Caído aparece no inventário.",
@@ -666,7 +723,7 @@
             "onde": "Três Irmãs, torre ocidental (Ranni's Rise)",
             "instrucoes": [
               "Saia pela porta atrás da arena de Loretta e contorne o dragão no planalto. Procure a torre ocidental de Ranni e aceite servi-la.",
-              "Desça e fale com as projeções de Blaidd, Iji e Seluvis, quando estiverem presentes. Volte a falar com Ranni para liberar a saída. Se ela estiver ausente e o festival estiver ativo, derrote Radahn e retorne.",
+              "Desça e fale com as projeções de Blaidd, Iji e Seluvis que estiverem na torre. Volte a Ranni até liberar a saída. Se ela estiver ausente durante o festival, vença Radahn e volte para aceitar o serviço antes de abrir o baú de Nokron.",
               "Se quiser acompanhar a investigação, encontre Blaidd no Rio Siofra perto da borda leste ao norte das Terras do Chifre Oco. Fale com Seluvis em sua torre, leve a indicação a Sellen nas Ruínas do Posto e volte a Blaidd. Ativar uma Graça no Platô Altus também inicia o festival."
             ],
             "conferir": "Ranni aceita o serviço e o festival é o próximo objetivo. A missão retorna a Caria depois de abrir Nokron.",
@@ -705,7 +762,8 @@
             "instrucoes": [
               "Siga o rio estreito até o fundo da ravina a nordeste do lago. Suba as escadas de mão junto às ruínas e pegue o elevador que leva à mina. Passe pelos mineiros, morcegos e plataformas de madeira até a Graça do mirante.",
               "Enfrente Makar pelo flanco. Saia da frente quando ele rastejar deixando magma e espere as manchas no chão se dissiparem antes de cruzar.",
-              "Pegue o elevador atrás da arena e descanse na Graça de Altus. Se você já usou o Grande Elevador de Dectus, volte pela ravina para registrar este chefe separado."
+              "Pegue o elevador atrás da arena e descanse na Graça de Altus. Se você já usou o Grande Elevador de Dectus, volte pela ravina para registrar este chefe separado.",
+              "Se preferir subir primeiro por Dectus, pegue a metade esquerda no baú no topo da escada de mão do Forte Haight, no sudeste do Bosque Nebuloso. A direita está no Forte Faroth, no passo seguinte. Com as duas, use o pedestal do elevador no fim da Estrada de Bellum. Volte depois ao precipício para enfrentar Makar."
             ],
             "conferir": "Wyrm de Magma de Makar aparece na lista. A Graça de Altus pode ativar o festival de Radahn."
           },
@@ -715,10 +773,10 @@
             "onde": "Forte Faroth, Dragonbarrow, e Catedral da Comunhão do Dragão",
             "instrucoes": [
               "Saia da Terceira Igreja de Marika em Limgrave e procure o portal oculto na água atrás da igreja. Ele leva ao Santuário Bestial. Cavalgue para o sul pela ponte do dragão e siga a sudoeste até o Forte Faroth, ao lado da grande dragoa imóvel. Dentro do forte, passe pelos morcegos e suba a escada de mão. No alto, abra o baú com a metade direita do Medalhão de Dectus.",
-              "Atravesse o telhado até a abertura mais distante da escada. Desça nas vigas, salte para a plataforma de madeira do outro lado e procure o cadáver atrás dos ratos com a Selo da Ferida de Radagon.",
+              "Atravesse o telhado até a abertura mais distante da escada. Desça nas vigas, salte para a plataforma de madeira do outro lado e procure atrás dos ratos o cadáver com o Selo da Ferida de Radagon.",
               "Derrote Greyoll pela cauda junto à Graça do forte, usando sangramento para reduzir a vida mais depressa. Da estrada de Caelid, procure a Catedral da Comunhão do Dragão na elevação a sul da Graça Estrada de Caelid Sul. Troque três Corações de Dragão pelo Rugido de Greyoll."
             ],
-            "conferir": "A Selo da Ferida de Radagon está no inventário e o Rugido de Greyoll consta na lista de encantos.",
+            "conferir": "O Selo da Ferida de Radagon está no inventário e o Rugido de Greyoll consta na lista de encantamentos.",
             "video": {
               "video": "A7h8lg4aZRg",
               "inicio": 42,
@@ -749,7 +807,7 @@
             "instrucoes": [
               "Fale com Jerren na capela depois de Radahn e esgote o diálogo. Viaje para outra Graça ou recarregue a região e volte à praça.",
               "Entre na névoa. Concentre os golpes no Bastardo antes que o Cavaleiro do Crisol entre. Contra o cavaleiro, espere a estocada ou o fim da sequência com cauda antes de atacar.",
-              "Se a dupla já foi vencida antes do festival, procure a espada no inventário. Você pode usar o portal da ponte novamente para encurtar o percurso."
+              "Se a dupla já caiu antes do festival, confira a espada no inventário. Se o portal da ponte estiver desativado, use a Graça da praça para voltar. De fora do castelo, siga a trilha rochosa que contorna o portão até a escada de mão na lateral da muralha."
             ],
             "conferir": "A recompensa é a Espada Grande das Ruínas.",
             "itens": [
@@ -797,11 +855,12 @@
             "id": "lamina-cinzas",
             "titulo": "Pegue a Lâmina de Matador de Dedos e as cinzas da Lágrima",
             "onde": "Bosques Ancestrais → Solo Sagrado da Noite",
-            "aviso": "Conclua a compra de qualquer feitiço que ainda queira de Seluvis antes de entregar a lâmina. A missão dele tem recompensas opcionais para a platina.",
+            "aviso": "O baú da lâmina só abre se você estiver a serviço de Ranni. Entregar a lâmina encerra a missão de Seluvis e pode fechar suas recompensas opcionais.",
             "instrucoes": [
               "Da Graça de Bosques Ancestrais, salte para o telhado mais próximo e siga os beirais. Entre pela janela da igreja que dá para o salão com o altar.",
               "Use uma Chave de Espada de Pedra no selo de diabrete e abra o baú depois do guardião. Desça para a rua do Solo Sagrado da Noite, acenda a Graça e suba a grande escadaria até o baú sob a figura gigante sentada.",
-              "Leve a lâmina do baú à torre de Ranni. Esgote o diálogo para receber a Estátua Invertida de Caria. Use-a no pedestal do Salão de Estudos Cariano, a leste de Liurnia. Siga pelas vigas e pelo elevador até a ponte da Torre Divina e recolha a Marca Amaldiçoada da Morte no topo."
+              "Leve a lâmina à torre de Ranni e esgote o diálogo para receber a Estátua Cariana Invertida. Leve-a ao pedestal do Salão de Estudos Cariano, na margem leste de Liurnia.",
+              "Na versão invertida do salão, passe pela janela arqueada além do pedestal, contorne Miriam e desça pelas vigas até o elevador central. Atravesse a ponte após o elevador, passe pelo Nobre da Pele Divina da ponte e pegue a Marca Amaldiçoada da Morte no topo da Torre Divina."
             ],
             "conferir": "Confira as cinzas, a entrega da lâmina e a Marca Amaldiçoada da Morte para Fia.",
             "itens": [
@@ -867,7 +926,7 @@
             "onde": "Bacia da Cachoeira de Nokstella e Grande Biblioteca de Raya Lucaria",
             "instrucoes": [
               "Passe pela caverna dos basiliscos saindo da Graça da bacia e enfrente a Sombra Nefasta no corredor vermelho, antes do elevador do lago. Deixe o salto dele acabar e responda durante a recuperação.",
-              "Use a chave recebida no baú trancado ao lado de Rennala. Recolha o Anel da Lua Sombria e volte para a beira do Lago da Podridão."
+              "Use a chave que a Sombra deixou no baú trancado ao lado de Rennala. Recolha o Anel da Lua Sombria e volte à beira do Lago da Podridão."
             ],
             "conferir": "O Anel da Lua Sombria está no inventário. Ele abre a saída depois de Astel.",
             "itens": [
@@ -879,7 +938,7 @@
             "titulo": "Cruze o Lago da Podridão e derrote Astel",
             "onde": "Lago da Podridão → Grande Claustro → caixão da cachoeira",
             "instrucoes": [
-              "Tenha frascos de cura e use bolos de preservação ou um encanto de cura da podridão se estiverem disponíveis. Corra de plataforma em plataforma rumo ao sul, acionando os pisos quadrados que erguem passagens.",
+              "Tenha frascos de cura e use bolus de preservação ou o encanto Chama, Purifique-me! se estiverem disponíveis. Cruze o lago rumo ao sul usando as plataformas. As placas quadradas ativam trechos de piso para recuperar o fôlego entre as corridas.",
               "Na Graça Grande Claustro, desça pelas saliências da parede. Passe pelos servos da podridão, siga o canal até a borda da cachoeira e use o caixão.",
               "Esquive de lado do feixe de Astel na entrada e avance até a cabeça. Saia do alcance quando ele erguer a gravidade do chão e olhe ao redor após o teletransporte para evitar o agarrão.",
               "Após a vitória, siga pelo corredor atrás da arena. O anel do baú de Rennala permite passar pelo selo e subir de elevador."
@@ -893,7 +952,7 @@
             "instrucoes": [
               "Suba até a Catedral de Manus Celes. Contorne Adula se quiser. Dentro da igreja, desça pelo buraco ao lado da Graça, siga o túnel e coloque o anel em Ranni. Após a cena, recolha a Espada Grande da Lua Sombria no mesmo lugar.",
               "Vá ao Cárcere Perpétuo da Líder, no extremo noroeste do planalto. Vença Alecto, espere o fim dos saltos e afaste-se quando a lâmina acender em vermelho. Pegue as cinzas de Tiche.",
-              "Volte ao planalto a sudoeste e procure a Torre de Chelona. Leia o selo da entrada e acerte os três espíritos de tartaruga. O primeiro fica na falésia oeste da torre, o segundo nas rochas da borda sudeste do planalto e o terceiro no ar acima da mola espiritual perto do cárcere. Faça o circuito sem descansar ou viajar.",
+              "Na Torre Pedrilhante de Chelona, examine a inscrição na entrada. Mire na primeira tartaruga na parede do penhasco logo a oeste. A segunda fica numa saliência no extremo sudeste do planalto. A terceira flutua a sudoeste do cárcere, acima de uma mola espiritual. Salte com Torrent pela mola ou use um ataque à distância.",
               "Abra o baú no topo da torre para obter Lua Sombria de Ranni. Se as tartarugas sumirem, leia o selo e procure novamente sem usar viagem rápida."
             ],
             "conferir": "Você tem a espada, Tiche e o feitiço. O sinal azul de Ranni ficará disponível depois do chefe final se a Chama Frenética estiver inativa.",
@@ -929,9 +988,9 @@
             "instrucoes": [
               "Use o caixão ao norte da arena do aqueduto. De Crista da Grande Cachoeira, caminhe pelas raízes grossas tomando a direção da cidade alagada.",
               "Antes de entrar na cidade, desvie para uma entrada escura na parede da encosta alcançada pelas raízes. Passe pela caverna de formigas até a saída com um cadáver na saliência para pegar Estrelas Prístinas.",
-              "Da Graça Cidade Eterna Sem Nome, suba pelas raízes que passam sobre os telhados e evitam as gárgulas imóveis. Ative a Graça Do Outro Lado das Raízes e entre na clareira para enfrentar os campeões de Fia."
+              "Da Graça Cidade Eterna Sem Nome, suba pelas raízes sobre os telhados e contorne as gárgulas imóveis. Ative a Graça Do Outro Lado das Raízes. Vença os Campeões de Fia e procure por ela junto ao corpo do Príncipe da Morte."
             ],
-            "conferir": "Estrelas Prístinas está no inventário e Fia aparece na clareira após os campeões.",
+            "conferir": "Estrelas Prístinas está no inventário e a arena dos campeões está livre para a conversa com Fia.",
             "video": {
               "video": "A7h8lg4aZRg",
               "inicio": 582,
@@ -949,7 +1008,7 @@
             "onde": "Trono do Príncipe da Morte, após os Campeões de Fia",
             "instrucoes": [
               "Se Fia ainda estiver na Mesa-Redonda, aceite o abraço depois de chegar a Altus e pergunte sobre o favor da Adaga Desgastada. Entregue-a a D, recarregue a Mesa e fale com Fia pela porta aberta no fim do corredor de Hewg. Volte ao Trono do Príncipe da Morte.",
-              "Escolha pedir um abraço a Fia. Use a opção de conversar em segredo e entregue a Marca Amaldiçoada da Morte. Esgote as falas e descanse na Graça. Repita até encontrá-la dormindo.",
+              "Quando Fia perguntar sua intenção, escolha que deseja ser abraçado. Durante o abraço, converse em segredo, entregue a Marca Amaldiçoada da Morte e esgote o diálogo. Descanse e repita a conversa até ela aparecer adormecida.",
               "Toque Fia e entre no sonho. Na luta, observe o raio marcado sob seus pés antes de voltar a atacar e deixe a névoa negra de morte se dissipar.",
               "Depois da vitória, volte ao corpo de Fia. A runa de reparo é opcional. O final de Lorde Prístino pode ser feito com a interação normal da estátua."
             ],
@@ -1018,12 +1077,12 @@
             "id": "sellen-azur",
             "titulo": "Obtenha Bólido Escuro e Plêiades",
             "onde": "Vila do Eremita, Ruínas do Posto e Esconderijo de Sellia",
-            "aviso": "Prefira manter Sellen viva até receber o Rompe-Selo. O trecho de vídeo mostra também caminhos posteriores.",
+            "aviso": "Mantenha Sellen disponível até receber o Rompe-Selo de Sellia e obter Plêiades. Se ela estiver hostil, procure absolvição com Orvalho Celestial na Igreja dos Votos em Liurnia.",
             "instrucoes": [
               "Da Graça Rio de Águas Ferventes, siga o desfiladeiro ao redor do Monte Gelmir, passando pelo Forte Laiedd. Continue pela lava e pela Vila do Eremita. Encontre Azur sentado nas rochas além da vila, perto da Graça Feiticeiro Primordial Azur, e interaja para receber Bólido Escuro.",
-              "Volte às Ruínas do Posto em Limgrave. Se for a primeira visita, vença a Cabeça de Abóbora e abra a porta do porão. Mostre o feitiço a Sellen e aceite procurar Lusat para receber o Rompe-Selo de Sellia.",
-              "Em Caelid, da Igreja da Praga, siga ao norte até as lápides guardadas por um feiticeiro. Bata na parede de rocha atrás da lápide grande e entre no Esconderijo de Sellia. Desça pelos cristais até o fundo e use o Rompe-Selo na barreira azul.",
-              "Fale com Lusat sentado na caverna selada e receba Plêiades. O chefe das três criaturas cristalinas fica adiante e é opcional para o feitiço."
+              "Nas Ruínas do Posto, vença a Cabeça de Abóbora e abra a porta do porão se for sua primeira visita. Aceite aprender feitiçaria. Mostre Bólido Escuro a Sellen e aceite o pedido para procurar Lusat até ela entregar o Rompe-Selo de Sellia.",
+              "Em Sellia, Cidade da Feitiçaria, suba pelos galhos e telhados com Torrent e acenda os braseiros no alto das três torres. O selo na saída norte se abre. Suba a trilha até a Igreja da Praga. Ao norte da igreja, encontre o cemitério guardado por um feiticeiro e golpeie a parede atrás da lápide grande.",
+              "No esconderijo, golpeie as paredes falsas para entrar na caverna dos cristais. Desça usando os cristais como passarelas até o piso do desfiladeiro. Use o Rompe-Selo na barreira azul e fale com Lusat para receber Plêiades. A luta contra as três criaturas cristalinas é opcional para o feitiço."
             ],
             "conferir": "Os dois feitiços aparecem no inventário.",
             "video": {
@@ -1043,8 +1102,8 @@
             "titulo": "Use a passagem secreta da Mansão Vulcânica",
             "onde": "Mansão Vulcânica → Igreja da Cidade Prisão → Templo de Eiglay",
             "instrucoes": [
-              "Suba o Monte Gelmir pelas escadas nas paredes perto da Primeira e da Nona Estações do Monte Gelmir. Contorne a arena no topo e desça até a Mansão. Fale com Tanith e aceite a chave da sala de visitas.",
-              "No corredor dos aposentos, entre na primeira sala à direita e role contra a parede do fundo. Siga o corredor escuro até a Igreja da Cidade Prisão, desça pelos telhados e atravesse a casa de hóspedes.",
+              "Do Platô Altus, atravesse a Ponte da Iniquidade e procure a primeira escada de mão na parede do Monte Gelmir. Siga as escadas e Graças até o acampamento da Nona Estação. Use a mola espiritual para subir ao topo e saia da arena pela rocha que leva à encosta da Mansão. Fale com Tanith e aceite a Chave da Sala de Visitas.",
+              "Abra a primeira porta à direita do corredor dos aposentos. Golpeie a parede falsa no canto de trás do quarto e siga o túnel até a Graça Igreja da Cidade Prisão. Ao sair da igreja, siga pelos telhados e depois pela rua até o Salão de Hóspedes.",
               "Passe pelas plataformas de lava e suba pelo elevador-gaiola até a ponte. Acione o mecanismo da ponte para abrir o atalho da igreja. Entre no Templo de Eiglay e bata no Nobre depois que ele estocar. Quando ele começar a rolar, use o pedestal largo ou a coluna para bloquear a trajetória."
             ],
             "conferir": "A Graça Templo de Eiglay confirma a vitória sobre o Nobre da Pele Divina."
@@ -1056,7 +1115,7 @@
             "aviso": "Faça primeiro quaisquer contratos da Mansão Vulcânica que queira por suas recompensas opcionais. Passar pelo Templo de Eiglay garante o Nobre da Pele Divina antes de Rykard.",
             "instrucoes": [
               "Pegue o elevador lateral do templo. Saia pela varanda para a rocha abaixo, siga pelo caminho de lava e entre pela janela da torre guardada pela máquina com lâminas. Atravesse os salões das serpentes até o portal na varanda.",
-              "Na Graça Caminho da Audiência, prepare a arma Caçador de Serpentes, recolhida no corpo logo após a névoa. Seus golpes ganham alcance especial dentro dessa arena.",
+              "Descanse na Graça Caminho da Audiência. Ao atravessar a névoa, pegue a arma Caçador de Serpentes no cadáver logo à frente e equipe-a antes de se aproximar do chefe. Ela ganha alcance especial dentro dessa arena.",
               "Fique fora da lava e ataque a cabeça. Na segunda fase, quando Rykard chamar caveiras vermelhas, corra pela borda e volte a golpear após a tempestade.",
               "Volte à sala de visitas da Mansão e esgote o diálogo de Bernahl. A próxima visita, em Farum Azula, dá acesso ao Cetro do Devorador."
             ],
@@ -1066,9 +1125,9 @@
       },
       {
         "id": "leyndell",
-        "titulo": "Atravesse Leyndell e recolha o Seta de Gransax",
+        "titulo": "Atravesse Leyndell e recolha a Seta de Gransax",
         "local": "Leyndell, Capital Real, e subterrâneos da capital",
-        "aviso": "Pegue o Seta de Gransax enquanto Leyndell ainda é a Capital Real. A derrota de Maliketh em Farum Azula transforma a cidade e fecha esta coleta na jornada.",
+        "aviso": "Pegue a Seta de Gransax enquanto Leyndell ainda é a Capital Real. A derrota de Maliketh em Farum Azula transforma a cidade e fecha esta coleta na jornada.",
         "listas": [
           "armas-leyndell",
           "rota-finais"
@@ -1079,7 +1138,7 @@
             "titulo": "Vença a sombra dourada de Godfrey",
             "onde": "Entrada nordeste de Leyndell → Muralha Oeste → Santuário da Térvore",
             "instrucoes": [
-              "Depois de obter duas Grandes Runas e visitar a Mesa-Redonda, siga pela muralha externa nordeste. Derrote o Sentinela Dracônico da Árvore e entre pela ponte até a Muralha Leste da Capital.",
+              "Leve duas Grandes Runas obtidas de portadores de fragmento. Godrick e Rennala já bastam para esta rota. Se o acesso continuar bloqueado, visite Enia, na sala dos Dois Dedos da Mesa-Redonda. Na muralha externa nordeste, derrote o Sentinela Dracônico da Árvore e siga a ponte até a entrada da capital.",
               "Desça pelos prédios até a Avenida. Suba pela asa do dragão petrificado, alcance a Muralha Oeste e suba pela raiz grossa até o Santuário da Térvore.",
               "Enfrente a sombra dourada de Godfrey. Role através do golpe de machado que vem do lado e salte ou esquive da onda de terra quando ele pisar forte."
             ],
@@ -1087,13 +1146,13 @@
           },
           {
             "id": "gransax",
-            "titulo": "Recolha o Seta de Gransax antes da mudança da capital",
+            "titulo": "Recolha a Seta de Gransax antes da mudança da capital",
             "onde": "Santuário da Térvore, lado oeste e lança colossal",
             "aviso": "Se Leyndell já virou a Capital Cinzenta, a coleta da lança fica para a próxima jornada. Receber a arma de outro jogador é uma alternativa opcional. O restante da demonstração revela coletas posteriores.",
             "instrucoes": [
               "Da Graça do Santuário, saia pelo arco oeste, desça as escadas e pegue o elevador. Siga o caminho externo até ver a lança gigante inclinada abaixo.",
-              "Pule sobre a grade para a base da lança, usando a saliência como apoio. Suba pelo metal até o objeto brilhante e recolha-o. Evite pular direto do nível mais alto.",
-              "Abra a aba de armas, procure o Seta de Gransax junto às lanças e marque o item correspondente no checklist."
+              "Salte a grade na altura em que a lança passa abaixo da sacada. Use a saliência como apoio se precisar. Caminhe pela haste inclinada até o brilho perto das voltas de metal e recolha a arma.",
+              "Abra a aba de armas, procure a Seta de Gransax junto às lanças e marque o item correspondente no checklist."
             ],
             "conferir": "A arma está no inventário antes de você avançar para Farum Azula.",
             "video": {
@@ -1116,24 +1175,48 @@
               "Enfrente Morgott. Espere as armas de luz saírem da mão dele antes de esquivar e mantenha espaço quando o chão levantar rastros de líquido na segunda fase.",
               "Depois da vitória, aproxime-se das raízes espinhosas, volte à arena e descanse. Aceite o Medalhão de Rold com Melina."
             ],
-            "conferir": "O troféu de Morgott é registrado e o medalhão abre o caminho dos Picos."
+            "conferir": "O troféu de Morgott é registrado e o medalhão abre o caminho dos Picos.",
+            "aviso": "Confira o desbloqueio de Margit e a Seta de Gransax no inventário antes de seguir. A derrota de Morgott remove Margit de Tempesvéu. A Seta continua disponível até a derrota de Maliketh.",
+            "itens": [
+              "margit-antes-de-morgott",
+              "gransax-antes-de-maliketh"
+            ]
+          },
+          {
+            "id": "esgoto-atalhos",
+            "titulo": "Entre no esgoto e abra os atalhos para Mohg",
+            "onde": "Varanda da Avenida → poço → Graça Subterrâneo à Beira da Estrada",
+            "instrucoes": [
+              "Na Varanda da Avenida, desça a escadaria e vire à esquerda. Pule a mureta sobre os telhados e desça ao pátio do poço. Use a escada do poço, atravesse a grade aberta e chegue ao corredor comprido com ogros. Ative a Graça na sala lateral.",
+              "Da Graça, saia à esquerda. Desça pela abertura na grade do chão no fim do corredor e passe pelos ratos até o cano à direita, na sala das plantas venenosas. Siga o cano, pule as aberturas e entre pela porta de metal à direita. Suba a escada de mão da sala do ogro e puxe a alavanca para abrir o primeiro atalho.",
+              "Volte da alavanca até a porta grande de madeira. Do outro lado, desça pela borda esquerda para alcançar a escadaria abaixo. Siga escadas e galerias até o piso inferior. Pelo túnel junto ao pé da escada, vá pelo cano à esquerda, vire à direita para subir e procure a segunda saída à direita, onde há outro ogro e uma escada de mão.",
+              "Suba a escada, atravesse a ponte de madeira e abra a porta que volta à Graça do corredor. Descanse antes do trecho final."
+            ],
+            "conferir": "A porta do outro lado da ponte de madeira dá de volta à Graça Subterrâneo à Beira da Estrada.",
+            "video": {
+              "video": "qpWbrWM0pcE",
+              "inicio": 0,
+              "fim": 120,
+              "titulo": "Entrada em Leyndell e percurso pelo esgoto",
+              "canal": "PowerPyx"
+            }
           },
           {
             "id": "mohg-agouro",
             "titulo": "Derrote Mohg, o Agouro, e guarde o caminho do final",
-            "onde": "Varanda da Avenida → poço → Subterrâneo de Rejeição",
-            "aviso": "O abraço dos Três Dedos força o final da Chama. Nesta visita, pare antes da porta vermelha. O vídeo continua depois da luta e mostra o acesso ao final.",
+            "onde": "Ponte do atalho → tubulação superior → Abismo dos Renegados",
+            "aviso": "Depois de Mohg, deixe a porta dos Três Dedos para o capítulo de finais. O abraço dos Três Dedos bloqueia as outras escolhas enquanto a Chama estiver ativa.",
             "instrucoes": [
-              "Desça da Varanda da Avenida e salte a grade à esquerda para os telhados e a área baixa com um poço. Use a escada do poço e siga as grades até o corredor dos ogros. Ative a Graça Subterrâneo à Beira da Estrada.",
-              "Da Graça, vire à esquerda no corredor, desça pela abertura na grade do piso e atravesse os túneis até a porta que volta ao corredor. Use os canos e a escada até a sala com a abertura circular no topo de um cano.",
-              "Entre na abertura, siga os canos até o piso de madeira com jarros e use a jaula-elevador para descer à Graça Abismo dos Renegados. Atravesse a névoa e vença Mohg. Esquive das chamas no chão e ataque depois das estocadas longas.",
-              "Ative a Graça depois do chefe. O altar atrás do baú abre a passagem quando golpeado. Marque o acesso no checklist e deixe a porta dos Três Dedos fechada até o capítulo de finais."
+              "Da porta do atalho da Graça, volte pela ponte. Pule para o cano largo à direita, siga por cima dele até a plataforma de madeira e caia pela borda esquerda. Atravesse o arco de pedra e entre pela abertura no topo do cano abaixo.",
+              "Vire no primeiro desvio fechado à esquerda e depois à direita na descida. Caia pelo primeiro buraco do piso. Prossiga pelo cano, vire à direita e desça a escada de mão da plataforma até os jarros. Use a jaula-elevador à direita e ative a Graça Abismo dos Renegados.",
+              "Entre na névoa e vença Mohg. Esquive das chamas no chão e ataque depois das estocadas longas. Após a luta, acenda a Graça na arena. Golpeie o altar atrás do baú se quiser deixar a passagem secreta pronta e pare antes da porta dos Três Dedos."
             ],
             "conferir": "Mohg, o Agouro foi registrado. Nesta visita sua rota regular para Lorde Prístino e Era das Estrelas segue disponível.",
             "video": {
               "video": "qpWbrWM0pcE",
-              "inicio": 0,
-              "titulo": "Caminho pelo esgoto e acesso aos Três Dedos",
+              "inicio": 120,
+              "fim": 355,
+              "titulo": "Combate contra Mohg, o Agouro",
               "canal": "PowerPyx"
             },
             "itens": [
@@ -1146,7 +1229,7 @@
         "id": "picos",
         "titulo": "Suba os Picos e abra o Campo de Neve",
         "local": "Terras Proibidas, Castelo Sol, Picos dos Gigantes e Forja",
-        "aviso": "Confira o Seta de Gransax antes de seguir à Forja. Acender a Térvore leva a Farum Azula. A mudança de Leyndell ocorre na vitória contra Maliketh.",
+        "aviso": "Confira a Seta de Gransax antes de seguir à Forja. Acender a Térvore leva a Farum Azula. A mudança de Leyndell ocorre na vitória contra Maliketh.",
         "listas": [
           "armas-sol",
           "magia-picos",
@@ -1191,7 +1274,7 @@
             "titulo": "Pegue o Shotel do Eclipse e vença o Comandante Niall",
             "onde": "Castelo Sol, no norte dos Picos",
             "instrucoes": [
-              "Do Lago Congelado, suba para o oeste, passe pela ponte junto ao cemitério e desça para o castelo ao norte. No castelo, suba pelas plataformas até a Igreja do Eclipse e pegue o Shotel no cadáver encostado ao altar.",
+              "Do Lago Congelado, volte pela subida a oeste e passe pela ponte próxima ao cemitério. Desça para o castelo ao norte. Dentro, use as plataformas e a escadaria até a Igreja do Eclipse. Recolha o Shotel ao pé do altar.",
               "Use a Graça da igreja antes de passar pela torre com os Albinaurics que gritam. Suba o elevador lateral como atalho e entre na névoa acima da escadaria.",
               "Na arena, elimine os cavaleiros invocados primeiro. Quando Niall começar a saltar com o pé eletrificado, espere o impacto e esquive para dentro. Suba de elevador atrás da arena para pegar a metade esquerda do Medalhão Secreto."
             ],
@@ -1210,7 +1293,7 @@
               "Fale com Albus para receber a metade direita. Com as duas metades, volte ao Elevador de Rold e troque a ação do pedestal até aparecer a opção de erguer o medalhão secreto.",
               "Passe pela catacumba do Caminho Oculto para a Árvore Sacra seguindo as escadas principais. Abra a porta ao fundo e acenda a primeira Graça do Campo de Neve Consagrado."
             ],
-            "conferir": "O mapa muda para o Campo de Neve. As rotas de Ordina, da caverna e de Mohgwyn partem daqui.",
+            "conferir": "Aparece o nome Campo de Neve Consagrado e a primeira Graça fica acessível. A névoa encobre a parte sul. Use a bússola para seguir ao norte até o rio e Ordina.",
             "itens": [
               "medalhao-albus",
               "rold-secreto"
@@ -1259,9 +1342,10 @@
             "titulo": "Acenda as quatro estátuas de Ordina",
             "onde": "Cárcere Perpétuo de Ordina, Cidade Litúrgica",
             "instrucoes": [
-              "Vá para o norte até Ordina. Pelo lado alto da cidade, encontre o círculo do cárcere. Dentro dele, acenda a estátua no nível da rua e as outras três no alto dos telhados.",
-              "Do círculo, desça para a praça e acenda a estátua no chão. Contorne os edifícios por fora para achar a escada do alto da torre oeste. Suba por ela e acenda a estátua. Use os telhados adjacentes e as escadas de mão das torres central e leste para as duas chamas restantes. Use os parapeitos para quebrar a linha de visão das arqueiras. A Tocha da Sentinela revela os assassinos invisíveis na rua.",
-              "Depois da quarta chama, saia do cárcere automaticamente e suba a escadaria norte da cidade. Use o portal aberto."
+              "Suba à parte alta de Ordina e interaja com o círculo do cárcere ao lado da estátua de pedra. Desça até a estátua ao nível da rua na praça e acenda a primeira chama.",
+              "Da praça, vá até a escada que desce para a Graça da cidade e contorne a construção pelo caminho ao lado, sem descer. Use as duas escadas de mão na parede para acender a torre mais próxima dessa entrada.",
+            "Desça pelo lado leste da torre para o telhado vermelho, siga pelas cumeeiras sob as flechas e suba as duas escadas de mão até a terceira chama. Desça as duas escadas, caia no pátio do cárcere e siga a oeste sobre a neve. Contorne a construção isolada pela direita e suba as duas escadas até a quarta chama. A Tocha da Sentinela revela os assassinos invisíveis no chão.",
+              "Volte ao cárcere se morrer. As chamas acesas permanecem. Depois da quarta, suba a escadaria norte de Ordina e use o portal."
             ],
             "conferir": "A chegada ao Galho da Árvore Sacra confirma que o selo de Ordina foi removido.",
             "itens": [
@@ -1287,12 +1371,23 @@
             "conferir": "Você vence Loretta, Cavaleira da Árvore Sacra, e pode descer até Elphael."
           },
           {
+            "id": "elphael-drenagem",
+            "titulo": "Abra a Muralha Interna e o Canal de Drenagem",
+            "onde": "Sala de Oração → Muralha Interna → Canal de Drenagem",
+            "instrucoes": [
+              "Da Sala de Oração, siga a muralha pelos soldados e lanceiros. Desça até o caminho largo voltado para a porta que um Avatar da Térvore guarda. Passe pelo Avatar e pelas balistas ou contorne pelo lado das construções e desça para a sala atrás dele.",
+              "Ative a Graça Muralha Interna. Desça as escadas internas, vire à direita e suba pela raiz que atravessa a abertura na parede. Cruze o lago de podridão usando a rocha central para parar se precisar.",
+              "Do outro lado, desça para a raiz abaixo e salte para a próxima até alcançar a abertura na muralha. Entre, desça a escada de mão e siga o canal de água até a Graça Canal de Drenagem."
+            ],
+            "conferir": "A Graça do Canal fica na sala que abre para os galhos externos e o telhado da capela."
+          },
+          {
             "id": "lendarios-elphael",
             "titulo": "Recolha Finlay, a Selo da Ferida de Marika e o talismã de escudo",
             "onde": "Sala de Oração, Muralha Interna e Canal de Drenagem de Elphael",
             "instrucoes": [
               "Da Sala de Oração, desça pela passarela até a escada próxima aos soldados. Salte para o contraforte à direita e para a praça de colunas com um escaravelho. Entre na sala lateral da praça, vença o cavaleiro e abra o baú de Finlay.",
-              "Volte à Sala de Oração para seguir pela parte baixa. Use os contrafortes e saliências no lado leste para descer à rua dos Revenants. Procure o selo de diabrete no extremo sul do corredor e use uma Chave de Espada de Pedra na sala da Selo da Ferida de Marika.",
+              "Volte à Sala de Oração e desça pelos contrafortes e saliências do lado leste até a rua baixa patrulhada pelos Revenants. No extremo sul, use uma Chave de Espada de Pedra na estátua ao lado da névoa e pegue o Selo da Ferida de Marika no altar.",
               "Da Graça Canal de Drenagem, atravesse os galhos e os contrafortes até o telhado da capela. Desça com cuidado pela abertura do telhado sobre a viga e depois à plataforma elevada com o baú do Talismã de Escudo Grande com Brasão de Dragão."
             ],
             "conferir": "Confira os três itens. O talismã de escudo é a versão grande e serve para amortecer dano físico na luta seguinte.",
@@ -1308,7 +1403,7 @@
             "onde": "Canal de Drenagem → Raízes da Árvore Sacra",
             "instrucoes": [
               "Da capela, desça pelo corredor e pelo elevador até a Graça das Raízes. Fortaleça sua arma e use proteção física. Malenia recupera vida com golpes conectados, inclusive contra um bloqueio.",
-              "Na primeira fase, provoque ataques à distância e bata após combos curtos. Se ela pairar com a espada recolhida, crie distância do primeiro avanço da Dança das Aves Aquáticas e esquive através dos avanços seguintes sem atacar no meio.",
+              "Ataque após sequências curtas e preserve resistência para a Dança das Aves Aquáticas. Quando ela subir e parar no ar com a espada recolhida, corra para sair da primeira rajada se houver espaço. Nas investidas seguintes, esquive através dela e dê espaço para o último corte antes de revidar.",
               "Na segunda fase, corra ou role para longe do mergulho inicial e aguarde a flor de podridão perder força antes de voltar. Afaste-se também quando ela saltar para projetar cópias.",
               "Descanse na Graça que aparece. Caso tenha seguido a missão de Millicent e recuperado a agulha dela, a flor permite preparar a Agulha de Miquella para a recuperação da Chama Frenética."
             ],
@@ -1325,13 +1420,25 @@
         ],
         "passos": [
           {
+            "id": "varre-alternativo",
+            "titulo": "Acesso antecipado ao Palácio pela missão de Varré",
+            "onde": "Igreja da Rosa → Ruínas do Sangue Retorcido → Igreja da Inibição",
+            "instrucoes": [
+              "Use esta rota se quiser chegar antes de abrir o Campo de Neve. Após obter a primeira Grande Runa, fale com Enia junto aos Dois Dedos. Encontre Varré na Igreja da Rosa, na ilha a sudoeste da Academia. Diga que desconfiou dos Dois Dedos para obter os dedos de invasão.",
+              "Para cumprir o pedido offline, encontre o sinal vermelho de Magnus nas Ruínas do Sangue Retorcido, no norte do Platô Altus, e vença a invasão de NPC. Volte a Varré, aceite servi-lo e receba o pano.",
+              "Da Estrada de Bellum, suba pela Vila da Chama Frenética até a Igreja da Inibição, na encosta ao sul de Dectus. Use o pano na donzela morta dentro da igreja. Volte à Igreja da Rosa, entregue o pano e fale de novo com Varré até receber a Medalha do Cavaleiro de Sangue Puro.",
+              "Use a medalha pelo inventário para chegar à entrada do Mausoléu da Dinastia. Ative a Graça e continue pela escadaria e pela caverna até o Ponto Médio do Mausoléu."
+            ],
+            "conferir": "Você pode viajar até o Palácio pela medalha. Se preferir pular a missão, siga pelo portal do próximo passo."
+          },
+          {
             "id": "palacio-mohgwyn",
             "titulo": "Entre no Palácio pelo portal do Campo de Neve",
             "onde": "Oeste do Campo de Neve Consagrado, noroeste das Ruínas de Yelough Anix",
             "instrucoes": [
               "Da Graça Campo de Neve Interior, cavalgue a oeste pelo rio e procure o portal ensanguentado na borda do penhasco, a noroeste das ruínas de Yelough Anix. Derrote o Nobre Sanguíneo invasor se ele bloquear o portal.",
               "Use o portal e acenda a Graça da trilha do palácio. Atravesse o lago de sangue pela borda, saia pelas escadas grandes do mausoléu e siga pela caverna até a Graça do Ponto Médio do Mausoléu.",
-              "O caminho de Varré oferece uma entrada antecipada com a Medalha do Cavaleiro de Sangue Puro. A rota pelo portal dispensa a missão e funciona offline."
+              "Se tiver chegado pela medalha de Varré, pule a travessia do lago. Você já começa junto ao caminho do mausoléu."
             ],
             "conferir": "A última Graça antes de Mohg fica junto ao pátio de Albinaurics com um baú."
           },
@@ -1341,7 +1448,7 @@
             "onde": "Ponto Médio do Mausoléu da Dinastia",
             "instrucoes": [
               "Da Graça, suba e procure o baú sob a estátua no pátio cheio de Albinaurics. Abra-o para pegar a Pedra de Forja Dracônica Sombria. Suba pelo elevador ao lado.",
-              "Se quiser proteção contra a transição, derrote Eleonora na Segunda Igreja de Marika em Altus para obter a Lágrima de Cristal Purificadora e misture-a no frasco. Beba antes do ritual de sangue. Sem a lágrima, mantenha cura para os três pulsos de Nihil e cure entre eles.",
+              "Se quiser proteção contra a transição, derrote Eleonora na Segunda Igreja de Marika em Altus. Misture a Lágrima de Cristal Purificadora e beba o Frasco de Lágrimas Magníficas antes do ritual. Sem a lágrima, reserve cura para os três pulsos de Nihil e cure entre eles.",
               "Fique perto na primeira fase e ataque após as varridas. Na segunda, contorne as chamas de sangue no chão e aguarde a aterrissagem antes de avançar."
             ],
             "conferir": "A Lembrança do Lorde do Sangue e a Grande Runa de Mohg confirmam este troféu. O Mohg do esgoto tem registro próprio.",
@@ -1354,10 +1461,10 @@
             "titulo": "Melhore uma arma ao nível máximo com Hewg",
             "onde": "Ferreiro da Mesa-Redonda",
             "instrucoes": [
-              "Escolha uma arma especial que use Pedras de Forja Sombrias. Compre as primeiras com Iji, se disponíveis, e use as pedras obtidas na exploração. Entregue sinos dos mineradores sombrios às Gêmeas Idosas para repor os níveis faltantes.",
-              "Se faltar Pedra Sombria [7] ou [8], em Farum Azula recolha o Sino [4] junto à Graça Varanda de Frente para a Tempestade. Para comprar a Pedra [9], recolha o Sino [5] no cadáver diante do altar da pequena capela abaixo da Graça Ao Lado da Grande Ponte. Entregue-os às Gêmeas Idosas.",
-              "Peça a Hewg para melhorar essa arma até +9. Use a Pedra de Forja Dracônica Sombria de Mohgwyn para o nível +10.",
-              "Se você estiver usando arma comum, o mesmo objetivo vale no +25. Use pedras comuns até +24 e uma Pedra de Forja de Dragão Ancião no último nível."
+              "Escolha uma arma especial que use Pedras de Forja Sombrias. Compre as pedras [1] a [4] de Iji, na estrada perto da Mansão de Caria. Para uma arma você precisa de uma pedra de cada nível.",
+              "Para comprar as pedras [5] e [6], recolha o Sino do Minerador de Pedra Sombria [3] no cadáver do lado de fora da Primeira Igreja de Marika, ao sul do Lago Congelado, e entregue-o às Gêmeas Idosas.",
+              "Para [7] e [8], recolha o Sino [4] no corpo à beira da Graça Varanda em Frente à Tempestade em Farum Azula. Para [9], recolha o Sino [5] no altar da capela abaixo da Graça Ao Lado da Grande Ponte. Se ainda precisar desses materiais, volte a Hewg depois da Dupla da Pele Divina.",
+              "Chegue ao +9 com as pedras sombrias. Peça a Hewg o +10 com a Pedra de Forja Dracônica Sombria de Mohgwyn. Se preferir uma arma comum, leve-a ao +24 com pedras comuns e use uma Pedra de Forja Dracônica para o +25."
             ],
             "conferir": "O inventário mostra +10 numa arma sombria ou +25 numa arma comum. A plataforma registra Arma Matadora de Deuses.",
             "itens": [
@@ -1370,7 +1477,7 @@
         "id": "farum-azula",
         "titulo": "Feche Farum Azula e prepare a capital em cinzas",
         "local": "Forja dos Gigantes, Templo do Dragão e Grande Ponte",
-        "aviso": "Antes de entrar na névoa de Maliketh, confirme o Seta de Gransax no inventário. A vitória é a transição para a Capital Cinzenta.",
+        "aviso": "Antes de entrar na névoa de Maliketh, confirme a Seta de Gransax no inventário. A vitória é a transição para a Capital Cinzenta.",
         "listas": [
           "armas-farum",
           "talismas-farum",
@@ -1381,10 +1488,10 @@
             "id": "forja",
             "titulo": "Acenda a Térvore na Forja dos Gigantes",
             "onde": "Graça Forja dos Gigantes, na borda do caldeirão",
-            "aviso": "Confira o Seta de Gransax e deixe os Três Dedos para o capítulo de finais.",
+            "aviso": "Confira a Seta de Gransax e deixe os Três Dedos para o capítulo de finais.",
             "instrucoes": [
               "Da arena do Gigante de Fogo, suba pela corrente gigantesca. Caminhe pela borda externa até a Graça. Evite descer para dentro do caldeirão.",
-              "Descanse e fale com Melina. Confirme quando ela perguntar se você está pronto. A cena leva a Farum Azula."
+              "Descanse na Graça. Se Melina estiver com você, fale com ela e confirme que está pronto. Se você já recebeu a Chama Frenética e ela foi embora, escolha ouvir as chamas no menu da Graça. Nos dois casos a cena leva a Farum Azula."
             ],
             "conferir": "Confira Térvore em Chamas na plataforma e ative a primeira Graça de Farum Azula."
           },
@@ -1393,11 +1500,30 @@
             "titulo": "Vença a Dupla da Pele Divina no Templo do Dragão",
             "onde": "Farum Azula → Templo do Dragão",
             "instrucoes": [
-              "Atravesse os escombros pelo caminho de plataformas e Graças até o Templo do Dragão. Alternativamente, desça pelos níveis sob a Graça para chegar à entrada do Transepto do Templo do Dragão.",
+              "Da ponte inicial, desça pelas plataformas à direita e siga pelas salas dos homens-fera até a Tumba da Fera em Ruínas. Atravesse a área aberta com o dragão até as ruínas cobertas e vá até a Varanda em Frente à Tempestade. Pegue o Sino do Minerador de Pedra Sombria [4] no cadáver próximo da beirada.",
+              "Da varanda, desça pelas ruínas e plataformas que contornam o vão. Ative a Graça Templo do Dragão e avance pela escadaria dos cavaleiros banidos. Para um acesso mais curto à névoa, desça pelos segmentos abaixo dessa Graça até a entrada do Transepto do Templo do Dragão.",
               "Contorne os cavaleiros banidos e desça até a sala da Dupla. Use os pilares para dividir a dupla. Potes de Sono ajudam a isolar um inimigo. Concentre os golpes no outro e fique atrás de uma base de pilar quando o Nobre começar a rolar.",
               "Continue até esgotar a barra compartilhada, mesmo que os inimigos reapareçam."
             ],
             "conferir": "O registro Dupla da Pele Divina e o sino do minerador de forja [4] confirmam a vitória."
+          },
+          {
+            "id": "templo-ate-ponte",
+            "titulo": "Siga do Templo do Dragão até a Grande Ponte",
+            "onde": "Altar do Templo do Dragão → telhado do templo → Ao Lado da Grande Ponte",
+            "instrucoes": [
+              "Saia do altar pela passagem ao norte. Contorne as ruínas pelo nível inferior até o corredor da estátua de dragão. Entre na abertura à direita, atravesse os blocos suspensos e passe pela praça com um dragão morto e um Cavaleiro do Crisol.",
+              "Desça pelas lajes atrás do dragão morto e ative a Graça no telhado. Desça perto da torre e atravesse o caminho das aves na direção do dragão que lança raios. Corra entre os círculos de eletricidade. No pavilhão atrás dele há uma Pedra de Forja Dracônica Sombria extra.",
+              "Da plataforma do dragão, siga a subida a oeste e atravesse a estrutura caída que serve de ponte. Passe pelos homens-fera na capela e pegue o Sino do Minerador de Pedra Sombria [5] no cadáver diante do altar. Saia pela escada e ative o elevador."
+            ],
+            "conferir": "A Graça Ao Lado da Grande Ponte fica no alto do elevador. Maliketh está na subida. Bernahl e o Talismã do Velho Lorde ficam no lado oposto.",
+            "aviso": "O vídeo mostra, além do percurso, coletas opcionais e a passagem de Bernahl.",
+            "video": {
+              "video": "jl_cfI2fJLY",
+              "inicio": 0,
+              "titulo": "Travessia do altar à Grande Ponte",
+              "canal": "kasplat"
+            }
           },
           {
             "id": "bernahl",
@@ -1435,7 +1561,7 @@
             "id": "maliketh",
             "titulo": "Derrote Maliketh e volte à capital",
             "onde": "Topo da Grande Ponte, depois do Sentinela Dracônico",
-            "aviso": "A entrada na arena é a última oportunidade de viajar de volta para recolher o Seta de Gransax na Capital Real.",
+            "aviso": "A derrota de Maliketh fecha a coleta da Seta de Gransax na Capital Real. Se a arma ainda estiver faltando, volte a Leyndell antes de vencer a luta.",
             "instrucoes": [
               "Da Graça da Grande Ponte, suba a rampa em direção à névoa. Faça o desvio de Gransax se faltar a arma e aguarde um momento seguro para atravessar o sentinela.",
               "Na primeira fase, use os pilares contra as pedras do Clérigo Bestial. Na segunda, esquive quando as lâminas vermelhas forem disparadas e avance após o mergulho. Evite o círculo de cortes da espada cravada.",
@@ -1462,7 +1588,7 @@
               "Viaje para a Graça Terras Proibidas e volte pelo elevador em direção a Leyndell. Atravesse a ponte e desça pelo elevador do lado oposto até o antigo pátio, agora coberto de cinzas.",
               "Desça ao nível dos Espíritos de Árvore Ulcerados. Siga pela borda para evitar combate ou elimine-os um de cada vez. Procure o brilho no galho grosso que sai das cinzas na parte sul da área."
             ],
-            "conferir": "O Bênção da Térvore +2 aparece na lista. As versões inferiores têm nomes semelhantes e não preenchem esse item.",
+            "conferir": "A Bênção da Térvore +2 aparece no inventário. As versões comuns e +1 têm nomes semelhantes.",
             "itens": [
               "favor-da-tervore-dois"
             ]
@@ -1474,7 +1600,7 @@
             "instrucoes": [
               "Abra o Checklist e confira as quatro famílias por nome. A lista tem nove armas, seis cinzas espirituais, sete feitiços e encantos e oito talismãs. Mantenha cada família reunida no mesmo personagem.",
               "Se faltar uma recompensa de chefe, volte à região do capítulo correspondente. Caixas marcadas no aplicativo registram o seu percurso. O jogo espera que você obtenha os itens.",
-              "Compare as versões e variantes dos itens. Se uma família estiver completa e a conquista não aparecer, salve, volte ao menu e recarregue. Para armas, transferir para o baú da Graça e retirar uma a uma é uma recuperação relatada. Use o baú, evitando largar itens no chão.",
+              "Compare as variantes. As armas criadas de Lembranças de chefes ficam fora da lista de nove, e a Bênção da Térvore precisa ser a +2. Se a conquista de armas não aparecer com as nove em mãos, salve e recarregue. Depois, tente movê-las ao baú da Graça e retirá-las uma a uma.",
               "Se a arma ainda estiver no +9, use a pedra final com Hewg antes de fechar o capítulo de finais. Consulte o passo de melhoria do Palácio de Mohgwyn."
             ],
             "conferir": "Confira Armas Lendárias, Cinzas Lendárias, Feitiços e Encantos Lendários e Talismãs Lendários na plataforma."
@@ -1519,15 +1645,16 @@
             "titulo": "Preserve um ponto anterior às três escolhas",
             "onde": "Graça Marika Fraturada, antes de tocar Marika ou o sinal azul",
             "instrucoes": [
-              "Confirme que a missão de Ranni terminou e que você ainda não recebeu a Chama Frenética. Use Sistema → Sair do Jogo para gravar o salvamento e feche o jogo.",
-              "No Windows, desligue a sincronização de Elden Ring em Biblioteca → Elden Ring → Propriedades → Geral. Com o jogo fechado, copie %APPDATA%\\EldenRing para um local separado. Preserve a cópia original. Antes de cada restauração, feche o jogo e guarde também uma cópia do estado mais recente. A restauração substitui o avanço posterior desse save.",
-              "No PS4, copie os dados salvos de Elden Ring pelo menu de gerenciamento de dados do aplicativo, para USB ou armazenamento online. No PS5 nativo, desligue a sincronização automática de Elden Ring em Configurações → Dados salvos e configurações de jogos/aplicativos → Dados salvos (PS5). Envie a cópia ao armazenamento em nuvem do PS Plus e baixe essa cópia entre os finais com o jogo fechado.",
-              "No Xbox ou sem método de restauração disponível, faça um final por jornada. Quando aparecer a oferta da Jornada 2, adie-a até terminar a limpeza. Inicie-a pelo menu da Graça da Mesa-Redonda quando estiver pronto."
+              "Com a Graça Marika Fraturada ativada, confirme que a missão de Ranni terminou e que você ainda não recebeu a Chama Frenética. Use Sistema → Sair do Jogo e feche o jogo antes de fazer a cópia.",
+              "No Windows, desative o Steam Cloud de Elden Ring em Biblioteca → Elden Ring → Propriedades → Geral. Copie %APPDATA%\\EldenRing para fora dessa pasta. Depois de cada final, feche o jogo, guarde o estado mais recente em outra pasta e restaure a cópia anterior à escolha no local original. Reabra o mesmo personagem.",
+              "Na edição PS4, use o gerenciamento de dados salvos para copiar Elden Ring a um USB ou ao armazenamento online. Na edição nativa de PS5, desative a sincronização automática do jogo em Dados salvos (PS5), depois envie manualmente a cópia ao armazenamento em nuvem do PS Plus. Após confirmar o troféu, feche o jogo e use Baixar para o armazenamento do console, ou Copiar do USB no PS4, para trazer de volta a cópia.",
+              "No Xbox, ou se preferir preservar a jornada inteira, faça um final por jornada. Após os créditos, adie a Jornada 2 para terminar a limpeza e inicie a próxima pelo menu da Graça da Mesa-Redonda."
             ],
             "conferir": "Você tem uma cópia anterior às escolhas ou um plano para três jornadas. Confirme cada desbloqueio na plataforma antes de restaurar, e deixe a Chama por último.",
             "itens": [
               "decisoes-dos-finais"
-            ]
+            ],
+            "aviso": "Restaurar uma cópia substitui o save da edição selecionada. Guarde o arquivo anterior à primeira escolha e confirme cada troféu no perfil da plataforma antes de restaurar."
           },
           {
             "id": "lorde-pristino",
@@ -1546,18 +1673,11 @@
             "id": "era-estrelas",
             "titulo": "Invoque Ranni pelo sinal azul",
             "onde": "Chão da arena de Marika Fraturada, perto da estátua",
-            "aviso": "A demonstração percorre a missão inteira de Ranni e revela a sequência do final.",
             "instrucoes": [
               "Com a missão de Ranni concluída e a Chama Frenética inativa, procure o sinal azul no chão, em frente à estátua. Interaja com o sinal e confirme a invocação.",
               "Se o sinal estiver ausente, confira se colocou o anel em Ranni na Catedral de Manus Celes e recolheu a espada. Se você herdou a Chama, restaure um save anterior ou conclua a recuperação descrita adiante."
             ],
             "conferir": "A cena de Ranni desbloqueia Era das Estrelas.",
-            "video": {
-              "video": "L8-uHaH7TSg",
-              "inicio": 0,
-              "titulo": "Percurso completo da missão de Ranni",
-              "canal": "PowerPyx"
-            },
             "itens": [
               "sinal-azul-liberado",
               "fim-era-estrelas"
@@ -1567,22 +1687,29 @@
             "id": "chama-frenetica",
             "titulo": "Receba a Chama Frenética e escolha o último final",
             "onde": "Abismo dos Renegados → Proscrição da Chama Frenética → Marika Fraturada",
-            "aviso": "Receber a Chama substitui as outras escolhas nesta jornada. Use a porta só depois de obter os outros finais ou de preservar um backup anterior.",
+            "aviso": "Receber a Chama substitui as outras escolhas nesta jornada. Use a porta só depois de obter os outros finais ou de preservar um backup anterior. O vídeo mostra a cena final.",
             "instrucoes": [
-              "Do fundo do esgoto, passe pelo altar atrás de Mohg. Desça pelas traves e lápides, alinhando cada salto à próxima plataforma. Deixe o último piso ceder até chegar à Graça da Proscrição.",
-              "Retire todas as peças de armadura antes de interagir com a porta marcada. Após o abraço, volte pela viagem rápida para Marika Fraturada. Se estiver fazendo esta rota numa nova jornada, derrote o chefe final antes de interagir com Marika.",
-              "Interaja com a estátua e confirme o final da Chama. Aguarde o troféu."
+              "Volte à Graça na arena de Mohg. Se não abriu o esgoto antes de Maliketh, procure o bueiro aberto na avenida principal da Capital Cinzenta. Ele leva ao corredor da Graça Subterrâneo à Beira da Estrada. Siga o capítulo de Leyndell até derrotar Mohg.",
+              "Golpeie o altar atrás do baú na arena de Mohg. O selo da passagem só desaparece após Morgott. Desça pelas traves e lápides do poço, alinhando um salto de cada vez. Quando chegar às últimas lápides junto ao chão, desça ao piso que cede e ative a Graça.",
+              "Remova as quatro peças de armadura e interaja com a porta marcada. Após receber a Chama, volte pela viagem rápida para Marika Fraturada. Em outra jornada, termine primeiro Radagon e a Fera Prístina.",
+              "Interaja com a estátua de Marika e confirme o final da Chama. Após a cena, confira o desbloqueio no perfil da plataforma."
             ],
             "conferir": "O troféu Lorde da Chama Frenética aparece. Confira os três finais na mesma lista de plataforma.",
             "itens": [
               "fim-chama-frenetica"
-            ]
+            ],
+            "video": {
+              "video": "qpWbrWM0pcE",
+              "inicio": 355,
+              "titulo": "Descida até os Três Dedos e escolha do final",
+              "canal": "PowerPyx"
+            }
           },
           {
             "id": "agulha",
             "titulo": "Recupere os outros finais se recebeu a Chama antes da hora",
             "onde": "Caelid, Altus, Picos, Elphael e arena de Placidusax",
-            "aviso": "A recuperação é opcional e encerra a possibilidade de escolher a Chama nessa jornada. Registre o final da Chama antes em outra cópia ou deixe-o para outra jornada.",
+            "aviso": "Use esta recuperação antes de confirmar um final. A agulha encerra a possibilidade de escolher a Chama nesta jornada. No desfecho de Millicent, use o sinal dourado para ajudá-la.",
             "instrucoes": [
               "Em Caelid, vença o Comandante O'Neil no pântano de Aeonia e leve a Agulha de Ouro Puro a Gowry, na cabana ao sul de Sellia. Recarregue para buscá-la consertada e entregue a Millicent na Igreja da Praga. Descanse, esgote o diálogo dela e volte a falar com ela na cabana.",
               "Pegue a Prótese da Valquíria no baú da torre noroeste do Castelo Sombreado e entregue a Millicent na Colina com Vista para a Térvore. Derrote o Apóstolo da Pele Divina em Dominula e converse com ela na Graça do Moinho depois do combate.",
@@ -1597,9 +1724,9 @@
             "titulo": "Faça os finais restantes em novas jornadas",
             "onde": "Graça da Mesa-Redonda após os créditos",
             "instrucoes": [
-              "Termine primeiro as coletas e chefes da jornada atual. Confira as conquistas da plataforma e o inventário antes de iniciar a Jornada 2 na Mesa-Redonda.",
+              "Termine as coletas e os chefes antes de iniciar a próxima jornada. A jornada nova mantém grande parte do inventário e os desbloqueios da plataforma. Reabra Graças, recupere as Grandes Runas e refaça as etapas das missões que precisar.",
               "Para repetir a campanha, vença Godrick e Rennala para ter duas Grandes Runas, abra Leyndell, vença a sombra de Godfrey e Morgott, passe pelo Gigante de Fogo, Dupla da Pele Divina e Maliketh. Depois, vá de Gideon até Radagon e a Fera.",
-              "Se faltar Era das Estrelas, refaça Caria, Radahn, Nokron e a missão de Ranni até o anel. Se faltar a Chama, derrote Mohg do esgoto e visite os Três Dedos antes de escolher o final. Se faltar Lorde Prístino, basta reparar o Anel na estátua.",
+              "Se faltar Era das Estrelas, refaça Caria, Radahn, Nokron e a missão de Ranni até o anel. Se faltar a Chama, vença Mohg no esgoto e visite os Três Dedos antes de confirmar o final. Se receber a Chama antes da Forja, escolha ouvir as chamas para seguir a Farum Azula. Para Lorde Prístino, basta a opção de reparar o Anel na estátua.",
               "Para recuperar Gransax, desvie ao Santuário da Térvore antes da derrota de Maliketh. Se só faltava o Cetro do Devorador, você também pode buscá-lo com Bernahl na Cabana do Mestre da Guerra logo em Limgrave."
             ],
             "conferir": "Os três finais e os demais requisitos aparecem desbloqueados. Anel Prístino é concedido pela plataforma quando a lista estiver completa."
@@ -2066,6 +2193,7 @@
         "descricao": "Derrotou Mohg, o Agouro.",
         "capitulo": "leyndell",
         "passos": [
+          "esgoto-atalhos",
           "mohg-agouro"
         ],
         "listas": [
@@ -2521,7 +2649,7 @@
         "itens": [
           {
             "id": "finlay",
-            "texto": "Cavaleira da Podridão Imaculada Finlay (Cleanrot Knight Finlay) · Sala de Oração · Salte pelo contraforte à direita até a praça com escaravelho. Abra o baú na sala lateral guardada por um cavaleiro."
+            "texto": "Cavaleira da Podridão Imaculada Finlay (Cleanrot Knight Finlay) · Sala de Oração · Desça o primeiro lance de escadas da muralha, pule a grade para o contraforte e siga até a praça com escaravelho. Abra o baú na sala lateral guardada por um cavaleiro."
           }
         ]
       },
@@ -2658,12 +2786,16 @@
         "titulo": "Preparação · mudanças na capital e finais",
         "itens": [
           {
+            "id": "margit-antes-de-morgott",
+            "texto": "Margit antes de Morgott · Castelo Tempesvéu · Derrote o chefe do Túnel do Castelo antes de vencer Morgott em Leyndell."
+          },
+          {
             "id": "gransax-antes-de-maliketh",
-            "texto": "Confira o Seta de Gransax · Antes de Maliketh · Procure a arma no inventário enquanto Leyndell ainda é a Capital Real."
+            "texto": "Confira a Seta de Gransax · Antes de Maliketh · Procure a arma no inventário enquanto Leyndell ainda é a Capital Real."
           },
           {
             "id": "subsolo-aberto",
-            "texto": "Abra o acesso aos Três Dedos · Abismo dos Renegados · Derrote Mohg, o Agouro, e guarde a visita à porta vermelha para o último final."
+            "texto": "Abra o acesso aos Três Dedos · Abismo dos Renegados · Derrote Mohg, o Agouro, golpeie o altar atrás do baú e deixe a porta vermelha para o último final."
           },
           {
             "id": "sinal-azul-liberado",
