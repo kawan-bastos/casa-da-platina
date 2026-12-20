@@ -1,4 +1,4 @@
-import { ehIdentificador, ehObjeto, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
+import { compararVersoes, ehIdentificador, ehObjeto, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { ehMidiaDeGuiaOficial } from './midias-dos-guias-oficiais';
 import type { Mapa, MarcadorDeMapa, RegiaoDeMapa } from './pacotes';
 import { usarPublicacaoOficial } from './publicacao-oficial';
@@ -8,6 +8,7 @@ export type VinculoDoMapaDoWitcher = { capitulo: string; passo: number; listas: 
 export type PontoPublicado = MarcadorDeMapa & {
   icone?: string;
   capitulo?: string;
+  passo?: string;
   coordenada_original?: [number, number];
   guia?: VinculoDoMapaDoWitcher;
   expansao?: 'Hearts of Stone' | 'Blood and Wine';
@@ -19,6 +20,7 @@ export type MapaPublicado = Omit<Mapa, 'regioes' | 'camadas'> & {
   regioes: (Omit<RegiaoDeMapa, 'marcadores'> & { marcadores: PontoPublicado[] })[];
   camadas: (Mapa['camadas'][number] & { icone?: string })[];
 };
+export type MapaIncluido = { versao: string; dados: MapaPublicado };
 
 const ehNumero = (valor: unknown): valor is number => typeof valor === 'number' && Number.isFinite(valor);
 const idsValidos = (valor: unknown) => Array.isArray(valor) && valor.every(ehIdentificador);
@@ -50,7 +52,8 @@ function pontoValido(valor: unknown, largura: number, altura: number, ladrilhado
   }
   return valor.x >= 0 && valor.x <= largura && valor.y >= 0 && valor.y <= altura
     && (valor.icone === undefined || ehMidiaDeGuiaOficial(valor.icone))
-    && (valor.capitulo === undefined || ehIdentificador(valor.capitulo));
+    && (valor.capitulo === undefined || ehIdentificador(valor.capitulo))
+    && (valor.passo === undefined || (ehIdentificador(valor.capitulo) && ehIdentificador(valor.passo)));
 }
 
 export function lerMapaCompleto({ mapa }: Record<string, unknown>, ladrilhado = false): MapaPublicado | undefined {
@@ -83,8 +86,12 @@ export function lerMapaCompleto({ mapa }: Record<string, unknown>, ladrilhado = 
 const lerMapaComImagem = (valor: Record<string, unknown>) => lerMapaCompleto(valor);
 
 export function usarMapaOficial(id: string, entrada: EntradaDeGuiaOnline['mapa'],
-  ler: (valor: Record<string, unknown>) => MapaPublicado | undefined = lerMapaComImagem) {
-  return usarPublicacaoOficial({
-    tipo: 'mapa', id, esquema: 2, entrada: entrada?.formato === 2 ? entrada : undefined, ler,
+  ler: (valor: Record<string, unknown>) => MapaPublicado | undefined = lerMapaComImagem, incluido?: MapaIncluido) {
+  const atualizacao = entrada?.formato === 2 && (!incluido || compararVersoes(entrada.versao, incluido.versao) > 0)
+    ? entrada : undefined;
+  const publicacao = usarPublicacaoOficial({
+    tipo: 'mapa', id, esquema: 2, entrada: atualizacao, ler,
+    versaoMinima: incluido?.versao, conteudoIncluido: incluido?.dados,
   });
+  return { ...publicacao, dados: publicacao.dados ?? incluido?.dados };
 }

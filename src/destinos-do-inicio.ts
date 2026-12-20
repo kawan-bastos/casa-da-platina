@@ -95,6 +95,10 @@ export function caminhoDaFichaOficial(id: string, destino?: DestinoDoJogo, orige
   return caminhoComDestino(prefixoDaFichaOficial + id, destino, origem);
 }
 
+export function alvoDoPassoDoGuiaOficial(capitulo: string, passo: string) {
+  return `guia-etapa-${capitulo}-passo-${passo}`;
+}
+
 export function idDaFichaOficial(caminho: string) {
   const [pagina] = caminho.split('?');
   const id = pagina.startsWith(prefixoDaFichaOficial) ? pagina.slice(prefixoDaFichaOficial.length) : '';

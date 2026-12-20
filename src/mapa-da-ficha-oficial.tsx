@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 import type { IconeDoMapa } from './cartografia-do-witcher';
-import { caminhoDaFichaOficial, type OrigemDaFicha } from './destinos-do-inicio';
+import { alvoDoPassoDoGuiaOficial, caminhoDaFichaOficial, type OrigemDaFicha } from './destinos-do-inicio';
 import type { ConquistaDaFicha, DadosDaFichaOficial } from './formato-do-guia-oficial';
-import type { MapaPublicado } from './mapa-online';
+import type { MapaPublicado, PontoPublicado } from './mapa-online';
+import { midiaDoMapaOficial } from './mapas-oficiais-incluidos';
 import { CreditosDoMapa, MapasDoJogo } from './mapas-do-jogo';
 import type { MarcadorVisivel } from './marcadores-do-mapa';
 import type { Guia } from './pacotes';
@@ -12,10 +13,12 @@ import { useProgressoDoJogo } from './usar-progresso-do-jogo';
 
 const semConquistas = new Set<string>();
 
-export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas, etapaAtual, origem, marcador }: {
+export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas, etapaAtual, origem, marcador,
+  metasConcluidas, itensDoGuia }: {
   id: string; edicao: string; mapa: MapaPublicado; dados: DadosDaFichaOficial;
   listas: DadosDaFichaOficial['listas']; conquistas: ConquistaDaFicha[]; etapaAtual: string | null;
   origem?: OrigemDaFicha; marcador?: string;
+  metasConcluidas: ReadonlySet<string>; itensDoGuia?: readonly string[];
 }) {
   const chave = 'mapa-' + identificadorDoProgressoDoGuiaOficial(id, edicao);
   const controle = useProgressoDoJogo(chave, true);
@@ -25,41 +28,45 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
     })),
     conquistas: [], listas: [],
   }), [dados.capitulos]);
-  const { icones, iconesDasCamadas, capitulosPorPonto } = useMemo(() => {
+  const { icones, iconesDasCamadas, pontosPorId, mapaComImagens } = useMemo(() => {
     const icones = new Map<string, IconeDoMapa>();
-    const capitulosPorPonto = new Map<string, string>();
+    const pontosPorId = new Map<string, PontoPublicado>();
     const iconesDasCamadas = new Map(mapa.camadas.flatMap(({ identificador, icone }) =>
-      icone ? [[identificador, icone] as const] : []));
+      icone ? [[identificador, midiaDoMapaOficial(icone)] as const] : []));
     for (const { marcadores } of mapa.regioes) for (const ponto of marcadores) {
-      const endereco = ponto.icone ?? iconesDasCamadas.get(ponto.camada);
+      const endereco = ponto.icone ? midiaDoMapaOficial(ponto.icone) : iconesDasCamadas.get(ponto.camada);
       if (endereco) icones.set(ponto.identificador, { endereco, largura: 28, altura: 28 });
-      if (ponto.capitulo) capitulosPorPonto.set(ponto.identificador, ponto.capitulo);
+      pontosPorId.set(ponto.identificador, ponto);
     }
-    return { icones, iconesDasCamadas, capitulosPorPonto };
+    const mapaComImagens = { ...mapa, regioes: mapa.regioes.map((regiao) => ({ ...regiao, imagem: midiaDoMapaOficial(regiao.imagem) })) };
+    return { icones, iconesDasCamadas, pontosPorId, mapaComImagens };
   }, [mapa]);
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
   const concluidos = new Set(progresso?.itens_concluidos);
 
   function vinculos(ponto: MarcadorVisivel) {
-    const capitulo = dados.capitulos.find(({ id }) => id === capitulosPorPonto.get(ponto.identificador));
+    const marcadorPublicado = pontosPorId.get(ponto.identificador);
+    const capitulo = dados.capitulos.find(({ id }) => id === marcadorPublicado?.capitulo);
+    const passo = capitulo?.passos.find(({ id }) => id && id === marcadorPublicado?.passo);
     const metas = conquistas.filter(({ id }) => ponto.conquistas.includes(id));
     const itens = listas.flatMap(({ itens }) => itens).filter(({ id }) => ponto.itens.includes(id));
     if (!capitulo && !metas.length && !itens.length) return null;
     return <nav className="vinculos-guia-publicado" aria-label="Vínculos com o guia">
-      {capitulo && <a href={caminhoDaFichaOficial(id, { secao: 'guia', parte: 'roteiro', alvo: 'guia-etapa-' + capitulo.id }, origem)}>
-        Ver no roteiro · {capitulo.titulo}
+      {capitulo && <a href={caminhoDaFichaOficial(id, { secao: 'guia', parte: 'roteiro',
+        alvo: passo?.id ? alvoDoPassoDoGuiaOficial(capitulo.id, passo.id) : `guia-etapa-${capitulo.id}`, }, origem)}>
+        Ver no roteiro · {passo?.titulo ?? capitulo.titulo}
       </a>}
       {metas.map((meta) => <a key={meta.id} href={caminhoDaFichaOficial(id, {
         secao: 'guia', parte: meta.expansao ? 'expansoes' : 'jogo-base', expansao: meta.expansao, alvo: 'guia-conquista-' + meta.id,
-      }, origem)}>{meta.titulo}</a>)}
+      }, origem)}>{meta.titulo}{metasConcluidas.has(meta.id) && ' · Desbloqueado'}</a>)}
       {itens.map((item) => <a key={item.id} href={caminhoDaFichaOficial(id, {
         secao: 'guia', parte: 'checklist', alvo: 'guia-item-' + item.id,
-      }, origem)}>{item.texto} · checklist</a>)}
+      }, origem)}>{item.texto.split(' · ', 1)[0]} · {itensDoGuia?.includes(item.id) ? 'Concluído no checklist' : 'Checklist'}</a>)}
     </nav>;
   }
 
   return <div className="mapa-da-ficha">
-    <MapasDoJogo pacote={chave} mapas={[mapa]} guia={guia} controle={controle} conquistasSteam={semConquistas}
+    <MapasDoJogo pacote={chave} mapas={[mapaComImagens]} guia={guia} controle={controle} conquistasSteam={semConquistas}
       integrado abrirAoEntrar focarAoAbrir={false} imagensOnline icones={icones.size ? icones : undefined}
       iconesDasCamadas={iconesDasCamadas}
       etapaAtual={etapaAtual} marcadorInicial={marcador} conclusaoIndividual renderizarVinculos={vinculos}

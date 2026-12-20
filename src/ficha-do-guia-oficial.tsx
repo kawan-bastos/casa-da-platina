@@ -11,6 +11,7 @@ import { GuiaOficial } from './interface-do-guia-oficial';
 import { usarPublicacaoDoGuia } from './guia-online';
 import { MapaDaFichaOficial } from './mapa-da-ficha-oficial';
 import { usarMapaOficial } from './mapa-online';
+import { mapasOficiaisIncluidos } from './mapas-oficiais-incluidos';
 import { chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial,
   edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, idDoGuiaDeAShortHike, lerEdicaoDoGuiaOficial,
   listasDaEdicaoOficial } from './progresso-do-guia-oficial';
@@ -87,7 +88,10 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const aba = !destino ? 'geral' : destino.secao === 'conquistas' ? 'conquistas'
     : destino.secao === 'mapa' && entradaDoMapa ? 'mapa' : 'guia';
   const guiaOuMapa = aba === 'guia' || aba === 'mapa';
-  const { dados: mapa, erro: erroDoMapa, recarregar: recarregarMapa } = usarMapaOficial(id, guiaOuMapa ? entradaDoMapa : undefined);
+  const mapaIncluido = guiaOuMapa ? mapasOficiaisIncluidos.get(id) : undefined;
+  const { dados: mapa, erro: erroDoMapa, recarregar: recarregarMapa } = usarMapaOficial(
+    id, guiaOuMapa ? entradaDoMapa : undefined, undefined, mapaIncluido,
+  );
   const conquistas = conquistasDaEdicaoOficial(dados, edicao.id);
   const listas = listasDaEdicaoOficial(dados, edicao.id);
   const progresso = useProgressoDoJogo(identificadorDoProgressoDoGuiaOficial(id, edicao.id), true);
@@ -173,7 +177,8 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       {aba === 'mapa' && (mapa
         ? <MapaDaFichaOficial id={id} edicao={edicao.id} mapa={mapa} dados={dados} listas={listas} conquistas={conquistas}
           origem={origem} marcador={destino?.secao === 'mapa' ? destino.marcador : undefined}
-          etapaAtual={etapaSalva} />
+          etapaAtual={etapaSalva} metasConcluidas={marcadas}
+          itensDoGuia={progresso.estado.estado === 'pronto' ? progresso.estado.progresso.itens_concluidos : undefined} />
         : erroDoMapa ? <div className="aviso aviso-erro" role="alert">
           <p>Não foi possível abrir o pacote do mapa.</p>
           <button className="botao botao-secundario" type="button" onClick={recarregarMapa}>Tentar novamente</button>

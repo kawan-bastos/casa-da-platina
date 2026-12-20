@@ -295,9 +295,10 @@ function NavegacaoDaRegiao({
   const modoSpoilers = progresso?.modo_spoilers ?? 'sem_spoilers';
   const etapaSalva = etapaAtual === undefined ? progresso?.etapa_atual ?? null : etapaAtual;
   useEffect(() => {
+    if (integrado && marcadorInicial) focarDetalhe.current = true;
     definirSelecionado(marcadorInicial ?? null);
     definirBusca('');
-  }, [marcadorInicial]);
+  }, [integrado, marcadorInicial]);
   const conquistasConcluidas = progresso?.conquistas_concluidas;
   const itensConcluidos = progresso?.itens_concluidos;
   const marcacoesManuais = useMemo(() => ({

@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
 import { ChecklistDoGuia } from './checklist-do-guia';
 import { CartaoDeConquistaDoPasso, IconeDaConquista } from './conquistas-steam';
-import { caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
+import { alvoDoPassoDoGuiaOficial, caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
 import {
   PreparacaoDoGuia, AvisoDoGuia, CapituloDoRoteiro, ColecionaveisDoCapitulo, ContinuarRoteiro, EstruturaDoGuia,
   focarAoReabrirGuia, focarNoGuia, focoEmSeletorDoGuia, FontesDoGuia, GrupoRecolhivelDoCapitulo, IndiceDoGuia, NavegacaoDosCapitulos,
@@ -10,8 +10,10 @@ import {
 } from './estrutura-do-guia';
 import { lerFichaOficial, type ConquistaDaFicha, type DadosDaFichaOficial, type EdicaoDaFicha } from './formato-do-guia-oficial';
 import { tituloDasFontesDoGuia, type ParteDoGuia } from './guia-publicado';
+import { IconeDoLocalNoMapa } from './icone-do-local-no-mapa';
 import { Icone } from './inicio';
 import type { MapaPublicado, PontoPublicado } from './mapa-online';
+import { midiaDoMapaOficial } from './mapas-oficiais-incluidos';
 import type { Conquista, ListaDeVerificacao } from './pacotes';
 import { idDoGuiaDeAShortHike } from './progresso-do-guia-oficial';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
@@ -20,7 +22,6 @@ import type { ControleDoProgresso } from './usar-progresso-do-jogo';
 type Secao = { parte: ParteDoGuia; expansao?: string; titulo: string; icone: 'informacao' | 'lista' | 'trofeu' | 'livro' };
 const preparo: Secao = { parte: 'preparacao', titulo: 'Antes de começar', icone: 'informacao' };
 const idDaSecao = ({ parte, expansao }: Secao) => expansao ? `oficial-expansao-${expansao}` : `oficial-${parte}`;
-const idDoPasso = (capitulo: string, passo: string) => `guia-etapa-${capitulo}-passo-${passo}`;
 const fontesIncluidasDeAShortHike = new Map(
   lerFichaOficial(shortHikeIncluido)?.fontes?.map((fonte) => [fonte.endereco, fonte] as const),
 );
@@ -125,7 +126,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
       alvo: destino?.secao === 'roteiro' && destino.etapa ? `guia-etapa-${destino.etapa}` : undefined, expansao: undefined };
   const secao = secoes.find((item) => item.parte === parte && item.expansao === expansao) ?? preparo;
   const capituloSolicitado = alvo?.startsWith('guia-etapa-') ? capitulos.find(({ id }) => alvo === `guia-etapa-${id}`)
-    ?? capitulos.find(({ id, passos }) => passos.some((passo) => passo.id && alvo === idDoPasso(id, passo.id))) : undefined;
+    ?? capitulos.find(({ id, passos }) => passos.some((passo) => passo.id && alvo === alvoDoPassoDoGuiaOficial(id, passo.id))) : undefined;
   const capitulo = capituloSolicitado ?? capitulos.find(({ id }) => id === avancado?.etapa_atual) ?? capitulos[0];
   const posicao = capitulos.indexOf(capitulo);
   const idDoCapitulo = `guia-etapa-${capitulo.id}`;
@@ -156,17 +157,23 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
     href={caminho(meta.expansao ? 'expansoes' : 'jogo-base', `guia-conquista-${meta.id}`, meta.expansao)}
     titulo={meta.titulo} descricao={meta.descricao} icone={icone(meta)} concluida={marcadas.has(meta.id)} />;
   const pontos = mapa?.regioes.flatMap(({ marcadores }) => marcadores) ?? [];
+  const iconesDasCamadas = new Map(mapa?.camadas.map(({ identificador, icone }) => [identificador, icone] as const));
   function linksDoMapa(inclui: (ponto: PontoPublicado) => boolean, titulo?: string) {
     const vinculados = pontos.filter(inclui);
     if (!vinculados.length) return null;
-    const links = <ul className="vinculos-guia-publicado" aria-label="Locais no mapa">
-      {vinculados.map((ponto) => <li key={ponto.identificador}>
-        <a href={caminhoDaFichaOficial(id, { secao: 'mapa', marcador: ponto.identificador }, origem)}>
-          Ver no mapa · {ponto.titulo}
-        </a>
-      </li>)}
+    const links = <ul className={titulo ? undefined : 'vinculos-guia-publicado'} aria-label="Locais no mapa">
+      {vinculados.map((ponto) => {
+        const icone = ponto.icone ?? iconesDasCamadas.get(ponto.camada);
+        return <li key={ponto.identificador}>
+          {titulo && <IconeDoLocalNoMapa icone={icone ? { endereco: midiaDoMapaOficial(icone), largura: 28, altura: 28 } : undefined} />}
+          <a href={caminhoDaFichaOficial(id, { secao: 'mapa', marcador: ponto.identificador }, origem)}>
+            {!titulo && 'Ver no mapa · '}{ponto.titulo}
+          </a>
+        </li>;
+      })}
     </ul>;
-    return titulo ? <GrupoRecolhivelDoCapitulo titulo={titulo} quantidade={vinculados.length}>{links}</GrupoRecolhivelDoCapitulo> : links;
+    return titulo ? <GrupoRecolhivelDoCapitulo titulo={titulo} quantidade={vinculados.length}
+      classe="locais-do-guia-no-mapa">{links}</GrupoRecolhivelDoCapitulo> : links;
   }
   function links(ids: string[]) {
     const vinculadas = verificacoes.filter((lista) => ids.includes(lista.identificador));
@@ -211,7 +218,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           <ol className="passos-do-capitulo">{capitulo.passos.map(({ id, titulo, onde, aviso, instrucoes, conferir, foto, video, itens }, i) => {
             const metas = id ? metasDoCapitulo.filter((meta) => meta.passos?.at(-1) === id) : [];
             const itensVinculados = itens?.flatMap((id) => itensDoChecklist.get(id) ?? []) ?? [];
-            return <PassoDoGuia key={id ?? i} id={id && idDoPasso(capitulo.id, id)}
+            return <PassoDoGuia key={id ?? i} id={id && alvoDoPassoDoGuiaOficial(capitulo.id, id)}
               titulo={titulo} onde={onde} antes={aviso} como={instrucoes.join('\n')} conferir={conferir}
               midia={foto && <FotoDoPasso {...foto} />} video={video && <VideoDoPasso publica {...video} />}>
               {metas.length > 0 && <ul className="cartoes-das-metas">{metas.map((meta) => <li key={meta.id}>{cartao(meta)}</li>)}</ul>}
@@ -220,6 +227,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
                   <a href={caminho('checklist', `guia-item-${identificador}`)}>{texto.split(' · ', 1)[0]}</a>
                 </li>)}
               </ul>}
+              {id && linksDoMapa((ponto) => ponto.capitulo === capitulo.id && ponto.passo === id, 'Ver locais deste passo no mapa')}
             </PassoDoGuia>;
           })}</ol>
           <div className="fecho-do-capitulo">
@@ -262,9 +270,9 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
         detalhes={(meta) => {
           const objetivo = porMeta.get(meta.identificador)!;
           const primeiro = objetivo.passos?.[0];
-          const destino = primeiro ? idDoPasso(objetivo.capitulo, primeiro) : `guia-etapa-${objetivo.capitulo}`;
+          const destino = primeiro ? alvoDoPassoDoGuiaOficial(objetivo.capitulo, primeiro) : `guia-etapa-${objetivo.capitulo}`;
           return <><a href={caminho('roteiro', destino)} onClick={(evento) => focarAoReabrirGuia(evento, destino)}>Ver no roteiro</a>
-            {links(meta.listas)}{linksDoMapa((ponto) => ponto.conquistas.includes(meta.identificador))}</>;
+            {links(meta.listas)}{linksDoMapa((ponto) => ponto.conquistas.includes(meta.identificador), 'Locais relacionados a este objetivo no mapa')}</>;
         }} />}
       {secao.parte === 'checklist' && <ChecklistDoGuia key={edicao.id}
         grupos={verificacoes.map((lista) => ({

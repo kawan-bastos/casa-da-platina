@@ -104,7 +104,11 @@ function lerCatalogo(valor: unknown): EntradaDeGuiaOnline[] {
 const fichasIncluidas = lerCatalogo(catalogoIncluido).filter(({ ficha }) => ficha);
 
 function completarCatalogo(guias: EntradaDeGuiaOnline[]) {
-  return [...guias, ...fichasIncluidas.filter(({ id }) => !guias.some((guia) => guia.id === id))];
+  const comMapasIncluidos = guias.map((guia) => {
+    const mapa = fichasIncluidas.find(({ id }) => id === guia.id)?.mapa;
+    return mapa && !guia.mapa ? { ...guia, mapa } : guia;
+  });
+  return [...comMapasIncluidos, ...fichasIncluidas.filter(({ id }) => !guias.some((guia) => guia.id === id))];
 }
 
 export function consultarCatalogo() {
