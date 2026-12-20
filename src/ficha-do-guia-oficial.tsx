@@ -5,11 +5,13 @@ import { usarEstadoDoCatalogoDeGuias, type EntradaDeGuiaOnline } from './catalog
 import { caminhoDaFichaOficial, origemDaFicha, type DestinoDoJogo } from './destinos-do-inicio';
 import { AbasDaFicha, TopoDaFichaDoGuia } from './estrutura-da-ficha';
 import { FichaDeConquistas } from './ficha-de-conquistas';
+import { fichasOficiaisIncluidas } from './fichas-oficiais-incluidas';
 import { lerFichaOficial, type DadosDaFichaOficial, type EdicaoDaFicha } from './formato-do-guia-oficial';
 import { GuiaOficial } from './interface-do-guia-oficial';
 import { usarPublicacaoDoGuia } from './guia-online';
 import { MapaDaFichaOficial } from './mapa-da-ficha-oficial';
 import { usarMapaOficial } from './mapa-online';
+import { mapasOficiaisIncluidos } from './mapas-oficiais-incluidos';
 import { chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial,
   edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, idDoGuiaDeAShortHike, lerEdicaoDoGuiaOficial,
   listasDaEdicaoOficial } from './progresso-do-guia-oficial';
@@ -34,10 +36,8 @@ export function FichaDoGuiaOficial(propriedades: PropriedadesDaFicha) {
   </section>;
 }
 
-const fichaIncluidaDeAShortHike = lerFichaOficial(shortHikeIncluido);
-
 function FichaComPacote({ entrada, ...propriedades }: PropriedadesDaFicha & { entrada: EntradaDeGuiaOnline }) {
-  const incluida = entrada.id === idDoGuiaDeAShortHike ? fichaIncluidaDeAShortHike : undefined;
+  const incluida = fichasOficiaisIncluidas.get(entrada.id);
   const publicacao = usarPublicacaoDoGuia(entrada.id, 2, entrada, lerFichaOficial, undefined, incluida);
   const { erro, recarregar } = publicacao;
   const dados = publicacao.dados ?? incluida;
@@ -88,7 +88,10 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const aba = !destino ? 'geral' : destino.secao === 'conquistas' ? 'conquistas'
     : destino.secao === 'mapa' && entradaDoMapa ? 'mapa' : 'guia';
   const guiaOuMapa = aba === 'guia' || aba === 'mapa';
-  const { dados: mapa, erro: erroDoMapa, recarregar: recarregarMapa } = usarMapaOficial(id, guiaOuMapa ? entradaDoMapa : undefined);
+  const mapaIncluido = guiaOuMapa ? mapasOficiaisIncluidos.get(id) : undefined;
+  const { dados: mapa, erro: erroDoMapa, recarregar: recarregarMapa } = usarMapaOficial(
+    id, guiaOuMapa ? entradaDoMapa : undefined, undefined, mapaIncluido,
+  );
   const conquistas = conquistasDaEdicaoOficial(dados, edicao.id);
   const listas = listasDaEdicaoOficial(dados, edicao.id);
   const progresso = useProgressoDoJogo(identificadorDoProgressoDoGuiaOficial(id, edicao.id), true);
@@ -99,7 +102,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const sincronizadas = conquistasSteamDaFichaOficial(edicao.steam, rastreamento);
   const marcadas = sincronizadas ?? new Set(!appSteam && progresso.estado.estado === 'pronto'
     ? progresso.estado.progresso.conquistas_concluidas : []);
-  const mostrarContagem = appSteam ? Boolean(sincronizadas) : progresso.estado.estado === 'pronto';
+  const mostrarContagem = Boolean(sincronizadas) || marcadas.size > 0;
   const conquistaSelecionada = destino?.secao === 'conquistas' ? destino.conquista : undefined;
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
     id_aplicativo_steam: appSteam ?? dados.edicoes.find((item) => item.steam)?.steam?.appId ?? null };
@@ -129,8 +132,10 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       if (!lista.length) return [];
       const base = lista.filter((meta) => !meta.expansao && meta.id !== platina).length;
       const unidade = plataforma === 'playstation' ? 'troféus' : 'conquistas';
+      const pontos = plataforma === 'xbox' && lista.every((meta) => meta.gamerscore !== undefined)
+        ? lista.reduce((total, meta) => total + (meta.gamerscore ?? 0), 0) : 0;
       return [<p key={id}><strong>{rotulo}.</strong> {base} {unidade} no jogo base
-        {base < lista.length && ` · ${lista.length} na lista completa`}.</p>];
+        {base < lista.length && ` · ${lista.length} na lista completa`}{pontos > 0 && ` · ${pontos.toLocaleString('pt-BR')} G`}.</p>];
     });
     return <VisaoGeralDaFicha jogo={jogo} tituloRef={titulo} contexto={plataformas} imagens={{ capa, destaque: arte }} abas={paginas}
       descricao={[dados.descricao]} capturas={capturas?.map(({ imagem, descricao }) => ({ incluida: imagem, descricao }))}
@@ -139,7 +144,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       acaoDaPlatina={acao} retomada={retomada ? { href: retomada, etapa: etapa?.titulo } : undefined}
       platina={{
         estimativas: entrada.estimativas, escopoDoTempo: dados.expansoes.length ? undefined : 'Jogo base',
-        temPerdiveis: !entrada.semPerdiveis, plataforma: edicao.rotulo,
+        temPerdiveis: !entrada.semPerdiveis, descricao: dados.sobrePlatina, plataforma: edicao.rotulo,
         unidade: edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas',
         progresso: medirConquistasDoJogoBase(objetivos, mostrarContagem ? marcadas : undefined, edicao.platina),
         integracao,
@@ -172,7 +177,8 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       {aba === 'mapa' && (mapa
         ? <MapaDaFichaOficial id={id} edicao={edicao.id} mapa={mapa} dados={dados} listas={listas} conquistas={conquistas}
           origem={origem} marcador={destino?.secao === 'mapa' ? destino.marcador : undefined}
-          etapaAtual={etapaSalva} />
+          etapaAtual={etapaSalva} metasConcluidas={marcadas}
+          itensDoGuia={progresso.estado.estado === 'pronto' ? progresso.estado.progresso.itens_concluidos : undefined} />
         : erroDoMapa ? <div className="aviso aviso-erro" role="alert">
           <p>Não foi possível abrir o pacote do mapa.</p>
           <button className="botao botao-secundario" type="button" onClick={recarregarMapa}>Tentar novamente</button>

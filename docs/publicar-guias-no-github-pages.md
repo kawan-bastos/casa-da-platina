@@ -72,6 +72,7 @@ Acrescente `"mapa": { "formato": 2, "versao": "1.0.0" }` à entrada do jogo no c
         "x": 212,
         "y": 310,
         "capitulo": "primeiros-passos",
+        "passo": "procure-o-diario",
         "conquistas": [],
         "itens": ["recolher-diario"],
         "spoiler": null
@@ -81,7 +82,9 @@ Acrescente `"mapa": { "formato": 2, "versao": "1.0.0" }` à entrada do jogo no c
 }
 ```
 
-As coordenadas têm origem no canto superior esquerdo da imagem. O campo opcional `icone` aceita um endereço de mídia oficial na camada ou no ponto. Os campos `capitulo`, `conquistas` e `itens` usam IDs do guia publicado e habilitam links de ida e volta. Use um ID único para cada ponto no jogo e mantenha-o nas revisões. A marcação de ponto fica separada das conquistas e do checklist, por jogo e edição.
+As coordenadas têm origem no canto superior esquerdo da imagem. O campo opcional `icone` aceita um endereço de mídia oficial na camada ou no ponto. Os campos `capitulo`, `conquistas` e `itens` usam IDs do guia publicado e habilitam links de ida e volta. Com `capitulo` e `passo`, a relação também aparece dentro do passo e o retorno abre o ponto exato do roteiro. Com um capítulo principal, `passosRelacionados` aceita uma lista adicional de pares `{ "capitulo": "...", "passo": "..." }`. O mesmo marcador passa a aparecer nesses passos e seus links ficam no cartão do ponto. Use um ID único para cada ponto no jogo e mantenha-o nas revisões. A marcação de ponto fica separada das conquistas e do checklist, por jogo e edição.
+
+Elden Ring inclui os dados e os símbolos nos fontes do aplicativo. As cartas usam `imagem` vazia e `terreno`, com as fontes `terras-intermedias`, `subterraneo`, `capital-em-cinzas` e `reino-das-sombras`, limites e faixa de zoom. Com `visaoGeral: true`, o terreno preenche a altura do painel ao abrir. `enquadramento` define um retângulo contido em `limites` e faz a visão inicial caber na janela, com um passo de afastamento adicional. O campo `zoomDeAparicao` deixa pontos mais densos visíveis ao aproximar a câmera. `destinosNoMapa` recebe IDs de outros marcadores do mesmo pacote e abre a carta correspondente. Os blocos são carregados dos caminhos de origem cadastrados no Tauri. O pacote de mapa com seus metadados deve caber no limite de 4 MiB usado na leitura pelo aplicativo. [Atlas de Elden Ring](atlas-de-elden-ring.md) · [Formato do mapa](../src/mapa-online.ts)
 
 ## Adicionar um jogo pela ficha genérica
 
@@ -110,14 +113,17 @@ O exemplo pode ser cadastrado com a seguinte entrada no catálogo.
 }
 ```
 
-- **Catálogo.** A ficha aparece em **Guias de Platina** e em **Catálogo de Jogos → Todos os jogos**. `colecao` seleciona uma coleção editorial entre `novos`, `atualizados`, `remakes` e `descobrir`. O filtro de plataformas lê o campo `plataformas` da entrada do guia. `destaque: true` inclui o jogo no carrossel e em **Guias em destaque** no Início.
+- **Catálogo.** A ficha aparece em **Guias de Platina** e em **Catálogo de Jogos → Todos os jogos**. `colecao` seleciona uma coleção editorial entre `novos`, `atualizados`, `remakes` e `descobrir`. O filtro lê as famílias de `plataformas`. `ficha.plataformasDeBusca` pode acrescentar as edições específicas ao filtro de **Guias de Platina**. `destaque: true` inclui o jogo no carrossel e em **Guias em destaque** no Início.
 - **Pacote.** A preparação, os capítulos, os passos, as conquistas e os checklists são dados. O campo opcional `expansao` vincula capítulos e conquistas a uma expansão. Uma conquista ou lista com `edicoes` aparece apenas nas edições listadas. Cada edição traz seu próprio identificador e pode apontar para o troféu de platina.
+- **Vínculos de passos.** Cadastre `id` no passo e use `passos` na conquista para referenciar os IDs de seu próprio capítulo. O primeiro vínculo é o destino de **Ver no roteiro**. Cadastre `itens` no passo para abrir diretamente as entradas correspondentes do checklist. Preserve os IDs nas atualizações. `grau` e `gamerscore` na conquista aparecem no Jogo base conforme a plataforma. [Exemplo de Elden Ring](../conteudo/guia-elden-ring.json)
 - **Antes de começar.** Use `ficha.preparacao.aviso` para o aviso de spoilers. Em `blocos`, cada objeto tem `titulo` e `paragrafos`. Os blocos aparecem em **Decisões antes de jogar** por padrão. Use `"grupo": "acompanhamento"` para enviar orientações ao painel recolhido **Como acompanhar no app**. Em `plano`, use objetos com `titulo` e `paragrafos`, na ordem sugerida para jogar. Pacotes anteriores continuam aceitos. Sem `plano`, o aplicativo apresenta os primeiros capítulos cadastrados ou a ordem incluída para A Short Hike. [Exemplo de A Short Hike](../conteudo/guia-a-short-hike.json) · [Padrão da preparação](interface-dos-guias.md#antes-de-começar)
 - **Galeria.** Em `ficha.capturas` do pacote, inclua sete objetos com `imagem` (URL HTTPS de uma origem aceita pelo aplicativo) e `descricao` (descrição da cena). O script recusa galerias com menos de quatro imagens, itens repetidos e listas de quatro a seis sem uma justificativa em `ficha.justificativaDasCapturas`. A justificativa documenta a limitação editorial. O leitor do aplicativo continua aceitando os pacotes antigos já publicados. [Padrão editorial das capturas](padrao-dos-guias.md#imagens-e-vídeos) · [Galeria de A Short Hike](../conteudo/guia-a-short-hike.json)
 - **Fontes e validação.** Em `ficha.fontes`, cada item usa `titulo` e `endereco` HTTPS. Use `grupo` com `conquistas`, `roteiro` ou `jogo`, e `provedor` para identificar a origem. `ficha.validacao` aceita `fontes` e `jogo` com o registro de cada conferência. `ficha.creditosDeMidia` é uma lista de atribuições. Os novos campos são opcionais em pacotes antigos. [Padrão da aba](interface-dos-guias.md#fontes-e-validação)
 - **Progresso.** Mantenha fixos o ID do jogo e os IDs das edições, etapas, conquistas, listas e itens. O cache do pacote e o progresso local usam armazenamentos separados. Edições Steam com conquistas precisam do [cadastro de rastreamento](#cadastrar-o-rastreamento-local-da-steam).
 
 O exemplo fica fora do catálogo publicado. Ao usá-lo como modelo, preencha a galeria com capturas reais do jogo. Depois que a ficha genérica estiver no executável, publique o pacote do jogo e abra sua entrada pelo catálogo. Para verificar uma atualização do pacote, salve uma etapa, marque um item e incremente a versão depois de alterar uma frase. O mesmo executável deve exibir a nova frase com os registros e a edição selecionada.
+
+Se o guia também tiver uma cópia cadastrada em [fichas oficiais incluídas](../src/fichas-oficiais-incluidas.ts), o aplicativo pode abrir sua ficha antes da publicação. Elden Ring usa esse caminho para a prévia com o catálogo e o pacote da própria revisão. O Pages distribui atualizações sobre os mesmos identificadores quando elas forem publicadas. [Prévia de Elden Ring](guia-de-elden-ring.md#integração-e-prévia)
 
 ### Cadastrar o rastreamento local da Steam
 

@@ -20,6 +20,7 @@ type Platina = {
   escopoDoTempo?: string;
   temPerdiveis?: boolean;
   notaDosPerdiveis?: string;
+  descricao?: readonly string[];
   progresso?: ProgressoMedido;
   plataforma?: string;
   unidade: 'conquistas' | 'troféus';
@@ -162,6 +163,7 @@ export function VisaoGeralDaFicha({ jogo, tituloRef, imagens, contexto, abas, de
             {platina.temPerdiveis !== undefined && <div><dt>Perdíveis</dt><dd>{platina.temPerdiveis ? 'Sim' : 'Não'}</dd>
               {platina.notaDosPerdiveis && <dd className="nota-da-metrica">{platina.notaDosPerdiveis}</dd>}</div>}
           </dl>}
+          {platina.descricao?.map((texto) => <p key={texto}>{texto}</p>)}
           {platina.progresso && <div className="progresso-na-visao-geral">
             <header><h3>Meu progresso</h3><span>{platina.plataforma ? `${platina.plataforma} · Jogo base` : 'Jogo base'}</span></header>
             <p role="status"><strong>{platina.progresso.marcados} de {platina.progresso.total}</strong> {platina.unidade}</p>

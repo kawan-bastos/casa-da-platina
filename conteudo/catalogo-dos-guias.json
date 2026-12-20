@@ -53,6 +53,28 @@
         "colecao": "descobrir",
         "destaque": true
       }
+    },
+    {
+      "id": "elden-ring",
+      "versao": "1.0.2",
+      "mapa": { "formato": 2, "versao": "1.8.1" },
+      "titulo": "Elden Ring",
+      "plataformas": ["Steam", "Xbox", "PlayStation"],
+      "estimativas": {
+        "dificuldade": { "minimo": 6, "maximo": 7 },
+        "tempo": { "minimo": 60, "maximo": 100 }
+      },
+      "semPerdiveis": false,
+      "ficha": {
+        "formato": 1,
+        "imagem": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg?t=1790290043",
+        "arte": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg?t=1790290043",
+        "resumo": "Roteiro para a platina ou o 100% do jogo base, com os três finais, os chefes e as quatro coleções lendárias.",
+        "plataformasDeBusca": ["PC (Windows)", "Xbox One", "Xbox Series X|S", "PlayStation 4", "PlayStation 5"],
+        "fonteDaDificuldade": { "nome": "Guia do ED", "url": "https://www.guiadoed.com.br/guia-e-roteiro-de-trofeus-do-elden-ring/" },
+        "colecao": "descobrir",
+        "destaque": true
+      }
     }
   ]
 }

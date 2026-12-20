@@ -1,5 +1,64 @@
 # Verificações de versão
 
+## Vínculos do guia e do mapa de Elden Ring · 20 de dezembro de 2026
+
+O guia `1.0.2` explica o uso do mapa em **Antes de começar** e liga o passo de Mohg ao Casulo do Empíreo. No mapa `1.8.1`, os passos de Gideon, Hoarah Loux, Radagon, Fera Prístina e dos finais abrem a carta da capital em cinzas. O checklist da Bênção da Térvore +2 aponta ao local de coleta. O passo da Chama Frenética liga o bueiro e as Graças do esgoto na capital em cinzas a Marika Fraturada. [Rota da capital em cinzas](https://www.powerpyx.com/elden-ring-leyndell-ashen-capital-walkthrough/) · [Entrada do esgoto após Maliketh](https://eip.gg/elden-ring/guides/leyndell-ashen-capital-walkthrough/) · [Acesso à DLC](https://en.bandainamcoent.eu/elden-ring/news/elden-ring-how-enter-the-realm-of-shadow)
+
+A leitura dos 17 capítulos, 73 passos e 4.563 marcadores confirmou 179 pontos ligados ao roteiro, os 30 lendários no mapa e todos os destinos de passos, conquistas, checklist e travessia. O passo de iniciar nova jornada fica no menu da Mesa-Redonda. IDs e coordenadas dos marcadores foram preservados. A verificação no aplicativo e em jogo fica pendente. Entrega local sem compilar, executar testes ou fazer push. [Guia e integração](guia-de-elden-ring.md#integração-e-prévia)
+
+## Recorte do mapa de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.8.0` tem 3.450 marcadores no jogo base e 1.113 em Shadow of the Erdtree. A geração retirou 6.137 saques de inimigos, 2.051 consumíveis e materiais de fabricação, e 60 pilhas de munição classificadas como armas. Os 168 marcadores ligados ao roteiro e os destinos de travessia continuam disponíveis. A comparação dos dados confirmou que cada ponto mantido conserva o ID, as coordenadas e o conteúdo do cartão.
+
+A conferência visual e durante a partida fica pendente. Entrega em commits locais, sem compilar, executar testes ou fazer push. [Cobertura atual](atlas-de-elden-ring.md)
+
+## Atlas de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.7.0` reúne 9.415 pontos no jogo base e 3.396 em Shadow of the Erdtree. A leitura dos arquivos confirmou 12.811 IDs únicos, a preservação dos 362 marcadores existentes e a resolução dos destinos de travessia. O pacote compacto com metadados ocupa 4.090.634 bytes, abaixo do limite de 4 MiB. Três blocos de Leyndell em cinzas responderam na origem.
+
+Ficam pendentes a conferência de posição em jogo, a navegação por teclado, a câmera, a busca e os filtros com o volume final de marcadores e a persistência no aplicativo. Entrega em commits locais, sem compilar, executar testes, abrir o aplicativo ou fazer push. [Cobertura, fontes e limites](atlas-de-elden-ring.md)
+
+## Chefes e acessos opcionais de Shadow of the Erdtree · 20 de dezembro de 2026
+
+O mapa `1.6.0` tem 193 marcadores na carta da DLC e 362 no total. A ampliação acrescentou 19 Graças, entradas e referências, e 38 pontos de combate. A leitura dos dados confirmou os IDs únicos, as coordenadas preservadas e os destinos dos links. Ficam pendentes o alinhamento das posições em jogo e a abertura dos cartões de entrada e combate no aplicativo. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Cobertura, cartografia e fontes](mapa-do-reino-das-sombras.md)
+
+## Mapa do Reino das Sombras em Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.5.0` soma 305 pontos, com 136 marcadores na carta do Reino das Sombras e um novo acesso pelo Casulo do Empíreo no subterrâneo. A leitura dos dados confirmou os destinos dos links, os IDs e coordenadas preservados, os cinco fragmentos do mapa, as 50 unidades de Fragmentos da Umbrárvore e as 25 Cinzas Espirituais Reverenciadas. Blocos públicos da DLC estavam disponíveis na origem. Ficam pendentes a renderização da terceira carta, o alinhamento no jogo, a alternância por links e seletor, os filtros e a persistência das marcações. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Cobertura, cartografia e fontes](mapa-do-reino-das-sombras.md)
+
+## Câmera do subterrâneo de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.4.1` amplia os limites de arrasto do subterrâneo e abre com zoom suficiente para encaixar a área dos pontos na janela. **Centralizar** recupera essa vista. O menor zoom permite mais um passo de afastamento. Superfície, coordenadas e marcadores foram preservados. Pendente conferir em janela e tela cheia o acesso à parte sul, o limite de afastamento e o botão **Centralizar**. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Configuração da câmera](mapa-de-limgrave.md#integração-com-o-guia)
+
+## Mapa subterrâneo de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.4.0` tem 168 pontos. Foram acrescentados 52 na carta subterrânea e quatro projeções do esgoto de Leyndell na superfície. A leitura dos dados confirmou a preservação dos IDs e coordenadas dos 112 pontos anteriores, os limites de cada carta e os destinos de marcadores, passos, conquistas e checklist. Blocos públicos da carta subterrânea estavam disponíveis na fonte consultada. Ficam pendentes no aplicativo o alinhamento, os links entre cartas, as transições por seletor, o zoom, o foco por teclado e a persistência por edição. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Carta subterrânea, cobertura e fontes](mapa-de-limgrave.md)
+
+## Mapa do roteiro de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.3.0` soma 112 pontos em uma única área. A leitura dos dados confirmou as coordenadas e os IDs preservados dos 19 pontos anteriores, os vínculos para 72 passos e os 30 colecionáveis lendários. O zoom mínimo passou a usar a altura do painel, inclusive no retorno por **Centralizar**. Ficam pendentes o enquadramento em janela e tela cheia, o alinhamento no terreno, a navegação do mapa ao roteiro e a persistência ao alternar edições. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Mapa, fontes e cobertura](mapa-de-limgrave.md)
+
+## Mapa contínuo de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.2.0` usa a extensão inteira da superfície das Terras Intermédias em uma vista contínua. A leitura dos dados confirmou a preservação dos 19 marcadores de Limgrave e de seus destinos no guia. Ficam pendentes a conferência da visão inicial em janela larga e estreita, a aproximação ao abrir um marcador e o retorno por **Centralizar**. Entrega local sem compilação, testes, push ou publicação. [Mapa e cobertura](mapa-de-limgrave.md)
+
+## Cartografia 2D de Limgrave · 20 de dezembro de 2026
+
+O mapa `1.1.0` usa blocos da cartografia 2D do jogo, com 19 marcadores vinculados aos passos existentes. A disponibilidade dos blocos foi conferida no mapa público que os serve. A leitura dos dados confirmou o recorte e os vínculos do roteiro. A navegação, a renderização e a persistência na Casa da Platina aguardam conferência. Entrega local sem compilação, testes, push ou publicação. [Cartografia, fontes e cobertura](mapa-de-limgrave.md)
+
+## Mapa de Limgrave em Elden Ring · 20 de dezembro de 2026
+
+A cartografia esquemática da primeira edição e os 19 marcadores foram incluídos no catálogo local. Os IDs foram conferidos por leitura dos arquivos, junto com os destinos de capítulo, passo, conquista e checklist. A aba usa o mapa integrado já existente. Conferência no aplicativo, navegação por teclado, persistência e alinhamento durante a partida seguem pendentes. Entrega em commits locais, sem compilação, testes, push ou publicação. [Mapa, fontes e decisões](mapa-de-limgrave.md)
+
+## Guia de Elden Ring · 20 de dezembro de 2026
+
+- As listas foram comparadas com a Steam, o Xbox e as duas edições PlayStation. Os IDs oficiais da Steam e os arquivos de ícone vieram do esquema local do AppID `1245620`. As sete capturas foram selecionadas a partir da galeria Steam. [Cobertura e fontes](guia-de-elden-ring.md)
+- A revisão `1.0.1` percorreu os 17 capítulos, os 73 passos, os 30 lendários e as condições dos três finais. A conferência local incluiu 42 objetivos em cada edição, 1.000 G no Xbox, os graus das duas listas PlayStation e os destinos de capítulos, passos e itens. O pacote registra Margit como perdível antes de Morgott e detalha atalhos e desvios em várias regiões. [Roteiro e decisões](guia-de-elden-ring.md#roteiro-e-decisões)
+- A revisão do código acompanhou a inclusão no catálogo, o carregamento do pacote local e os vínculos entre conquistas, passos e itens. A ficha usa a mesma integração de **Iniciar platina** e de retomada dos guias oficiais. [Ficha](../src/ficha-do-guia-oficial.tsx) · [Roteiro](../src/interface-do-guia-oficial.tsx)
+- Foi corrigida a contagem de progresso da ficha genérica e de suas retomadas quando ainda faltam dados de desbloqueio. Na próxima conferência visual, compare uma edição de console, Steam ainda sem leitura e Steam sincronizada com zero desbloqueios. [Ficha](../src/ficha-do-guia-oficial.tsx) · [Retomada](../src/usar-retomadas-dos-guias.ts)
+- Ficam pendentes a conferência visual do cartão, das abas, da galeria ampliada e dos passos em janela estreita, a verificação de foco e de destinos, o player incorporado e a persistência após alternar edição e conta Steam. A campanha jogada também aguarda conferência, incluindo Seta de Gransax, Fortissax e os três finais.
+- Por solicitação do autor, a entrega ficou em commits locais, sem compilação, testes, ensaio no aplicativo, push ou publicação.
+
 ## Remoção da aba Armazenamento · 17 de dezembro de 2026
 
 As Configurações perderam a aba **Armazenamento**, seu ícone e seus estilos exclusivos. Os endereços antigos `#/armazenamento` e `#/configuracoes?categoria=armazenamento` abrem **Pacotes locais** no Catálogo de Jogos.

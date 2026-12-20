@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
 import type { EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
 import { lerEtapasDoCupheadEmCache } from './cuphead-online';
 import { conquistasDaMeta, jogosLocaisReais, resumirProgressoDoGuia, type EstadoCatalogo, type ProgressoMedido } from './dados-do-inicio';
 import { caminhoDaFicha, caminhoDaFichaOficial, type DestinoDoJogo, type OrigemDaFicha } from './destinos-do-inicio';
+import { fichasOficiaisIncluidas } from './fichas-oficiais-incluidas';
 import { lerFichaOficial, type EdicaoDaFicha, type PlataformaDaFicha } from './formato-do-guia-oficial';
 import { arteDoCuphead, capaDoCuphead, guiaPublicadoDoCuphead, guiasDoCuphead, idDaPlatinaDoCuphead,
   idsDeProgressoDoCuphead, idSteamDoCuphead, plataformaDoCupheadSalva } from './guia-do-cuphead';
@@ -14,7 +14,7 @@ import { guiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
 import type { Conquista, Guia, Pacote } from './pacotes';
 import { conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial, identificadorDoProgressoDoGuiaOficial,
-  idDoGuiaDeAShortHike, lerEdicaoDoGuiaOficial } from './progresso-do-guia-oficial';
+  lerEdicaoDoGuiaOficial } from './progresso-do-guia-oficial';
 import { lerPublicacaoEmCache } from './publicacao-oficial';
 import { resumirRastreamentoSteam, useEdicoesAtivasDosGuiasIncluidos, useEdicoesAtivasDosGuiasOficiais,
   useLeiturasDoRastreamentoSteam } from './rastreamento-steam';
@@ -80,7 +80,7 @@ function escolhaSalva<Escolha>(ler: (armazenamento: Storage) => Escolha, padrao:
 function fontesOficiais(entrada: EntradaDeGuiaOnline): Fonte[] {
   const { id, titulo, ficha } = entrada;
   if (ficha?.formato !== 1) return [];
-  const incluida = id === idDoGuiaDeAShortHike ? lerFichaOficial(shortHikeIncluido) : undefined;
+  const incluida = fichasOficiaisIncluidas.get(id);
   const dados = lerPublicacaoEmCache({ tipo: 'guia', id, esquema: 2, conteudoIncluido: incluida, ler: lerFichaOficial })?.dados
     ?? incluida;
   if (!dados) return [];
@@ -145,7 +145,9 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
     const rastreamento = resumirRastreamentoSteam(estadoSteam);
     const ativa = rastreamento.ativo || (app && edicao && edicoesIncluidas?.[app]?.includes(edicao))
       || (!appSteam && guiaOficial && edicao && edicoesOficiais.get(guiaOficial)?.includes(edicao));
-    const marcadas = appSteam ? conquistasSteamDaFichaOficial(fonte.steam, estadoSteam) : new Set(salvo.conquistas_concluidas);
+    const conclusoesLocais = salvo.conquistas_concluidas;
+    const marcadas = appSteam ? conquistasSteamDaFichaOficial(fonte.steam, estadoSteam)
+      : guiaOficial && !conclusoesLocais.length ? undefined : new Set(conclusoesLocais);
     const conquistas = fonte.conquistas.filter(({ identificador }) => identificador !== fonte.platina);
     function contar(objetivos: Fonte['conquistas']) {
       return marcadas ? {

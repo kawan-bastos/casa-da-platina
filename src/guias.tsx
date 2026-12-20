@@ -38,6 +38,7 @@ type Cartao = {
 
 const classificador = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const plataformasParaBusca = [...plataformasDoGuiaPublicado, 'PC (Windows)', 'Xbox One', 'Xbox Series X|S', 'PlayStation 4', 'PlayStation 5'];
+const plataformasDaFicha = ({ plataformas, ficha }: EntradaDeGuiaOnline) => [...plataformas, ...(ficha?.plataformasDeBusca ?? [])];
 const cartoes: Cartao[] = [
   { pacote: guiaPublicadoDoCuphead, plataformas: guiaPublicadoDoCuphead.jogo.plataformas,
     resumo: resumoDoCuphead,
@@ -77,7 +78,7 @@ function ArteDoGuia({ imagem }: { imagem?: string }) {
 }
 
 type CartaoVisivel = Pick<Cartao, 'plataformas' | 'estimativas' | 'semPerdiveis' | 'descricao'> & {
-  id: string; titulo: string; href: string; imagem?: string; fonte?: Cartao['fonte'];
+  id: string; titulo: string; href: string; imagem?: string; fonte?: Cartao['fonte'] & { publica?: boolean };
 };
 
 function CartaoDoGuia({ cartao, situacao }: { cartao: CartaoVisivel; situacao?: Situacao }) {
@@ -88,7 +89,7 @@ function CartaoDoGuia({ cartao, situacao }: { cartao: CartaoVisivel; situacao?: 
     if (!isTauri() || (evento.type === 'auxclick' && evento.button !== 1)) return;
     evento.preventDefault();
     definirErroAoAbrirFonte(false);
-    void invoke('abrir_guia_no_navegador', { endereco: evento.currentTarget.href })
+    void invoke(fonte?.publica ? 'abrir_referencia_oficial' : 'abrir_guia_no_navegador', { endereco: evento.currentTarget.href })
       .catch(() => definirErroAoAbrirFonte(true));
   }
 
@@ -155,7 +156,7 @@ type Propriedades = {
 export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo }: Propriedades) {
   const catalogoOnline = usarCatalogoDeGuiasOnline();
   const fichasOficiais = catalogoOnline.filter(({ id, ficha }) => ficha?.formato === 1 && !cartoes.some(({ resumo }) => resumo?.id === id));
-  const plataformas = [...new Set([...plataformasParaBusca, ...fichasOficiais.flatMap((entrada) => entrada.plataformas)])]
+  const plataformas = [...new Set([...plataformasParaBusca, ...fichasOficiais.flatMap(plataformasDaFicha)])]
     .map((nome) => [normalizarTextoDeBusca(nome), nome] as const).sort(([, a], [, b]) => classificador.compare(a, b));
   const { estado: progresso, recarregar: recarregarProgresso, porJogo, retomadas } = useRetomadasDosGuias(catalogo, catalogoOnline);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
@@ -187,7 +188,7 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo }: Propriedad
   });
   const oficiaisVisiveis = fichasOficiais.filter((entrada) =>
     (!situacaoSelecionada || (porJogo.get(entrada.id)?.situacao ?? 'nao-iniciado') === situacaoSelecionada)
-    && corresponde(entrada, entrada.titulo, entrada.plataformas));
+    && corresponde(entrada, entrada.titulo, plataformasDaFicha(entrada)));
 
   function filtrar(alteracoes: Partial<OpcoesDosGuias>) {
     aoMudar({ ...opcoes, plataforma: plataformaSelecionada, ...alteracoes, pagina: 1 });
@@ -248,6 +249,7 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo }: Propriedad
             {oficiaisVisiveis.map((entrada) => <CartaoDoGuia key={`oficial-${entrada.id}`} situacao={porJogo.get(entrada.id)?.situacao} cartao={{
               ...entrada, href: caminhoDaFichaOficial(entrada.id), imagem: entrada.ficha?.arte,
               descricao: entrada.ficha?.resumo ?? '',
+              fonte: entrada.ficha?.fonteDaDificuldade && { ...entrada.ficha.fonteDaDificuldade, publica: true },
             }} />)}
           </ul>
         )}

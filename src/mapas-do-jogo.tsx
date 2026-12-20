@@ -180,14 +180,23 @@ export function MapasDoJogo({ mapas, abrirAoEntrar = false, focarAoAbrir = true,
 
 function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: ContextoDoMapa & { mapa: Mapa; telaCheia: boolean; alternarTelaCheia: () => void }) {
   const { guia, controle, integrado } = contexto;
-  const regiaoDoMarcador = mapa.regioes.find((regiao) => regiao.marcadores.some(({ identificador }) => identificador === contexto.marcadorInicial))?.identificador;
+  const usaMapasEmPlanos = mapa.regioes.length > 1 && mapa.regioes.every(({ identificador }) => contexto.cartografias?.get(identificador)?.visaoGeral);
+  const regiaoDoMarcadorInicial = mapa.regioes.find((regiao) => regiao.marcadores.some(({ identificador }) => identificador === contexto.marcadorInicial));
+  const regiaoDoMarcador = regiaoDoMarcadorInicial?.identificador;
+  const camadaDoMarcadorInicial = regiaoDoMarcadorInicial?.marcadores.find(({ identificador }) => identificador === contexto.marcadorInicial)?.camada;
   const [identificadorRegiao, definirRegiao] = useState(regiaoDoMarcador ?? mapa.regioes[0].identificador);
-  useEffect(() => {
-    if (regiaoDoMarcador) definirRegiao(regiaoDoMarcador);
-  }, [regiaoDoMarcador, contexto.marcadorInicial]);
   const [camadasOcultas, definirCamadasOcultas] = useState<ReadonlySet<string>>(() => new Set());
   const [ocultarConcluidos, definirOcultarConcluidos] = useState(false);
+  useEffect(() => {
+    if (regiaoDoMarcador) definirRegiao(regiaoDoMarcador);
+    if (usaMapasEmPlanos && camadaDoMarcadorInicial) {
+      definirCamadasOcultas((atuais) => atuais.has(camadaDoMarcadorInicial)
+        ? new Set([...atuais].filter((camada) => camada !== camadaDoMarcadorInicial)) : atuais);
+      definirOcultarConcluidos(false);
+    }
+  }, [regiaoDoMarcador, contexto.marcadorInicial, camadaDoMarcadorInicial, usaMapasEmPlanos]);
   const regiao = mapa.regioes.find((entrada) => entrada.identificador === identificadorRegiao) ?? mapa.regioes[0];
+  const cartografia = contexto.cartografias?.get(regiao.identificador) ?? contexto.cartografia;
   const { estado, gravando, aviso, recarregar, salvar } = controle;
   const progresso = estado.estado === 'pronto' ? estado.progresso : null;
   const cores = useMemo(() => new Map(mapa.camadas.map((camada, indice) => (
@@ -214,8 +223,9 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
     });
   }
 
-  const seletorDeRegiao = <label className="campo seletor-regiao-mapa">
-    Região
+  const mapaContinuo = mapa.regioes.length === 1 && cartografia?.visaoGeral;
+  const seletorDeRegiao = mapaContinuo ? null : <label className="campo seletor-regiao-mapa">
+    {usaMapasEmPlanos ? 'Mapa' : 'Região'}
     <select value={regiao.identificador} onChange={(evento) => definirRegiao(evento.currentTarget.value)}>
       {mapa.regioes.map((entrada) => <option key={entrada.identificador} value={entrada.identificador}>{entrada.titulo}</option>)}
     </select>
@@ -251,7 +261,7 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
       <NavegacaoDaRegiao key={regiao.identificador} {...contexto} mapa={mapa} regiao={regiao}
         imagemIncluida={contexto.imagensOnline ? regiao.imagem : contexto.imagemIncluida}
         marcadorInicial={regiaoDoMarcador && regiaoDoMarcador !== regiao.identificador ? undefined : contexto.marcadorInicial}
-        cartografia={contexto.cartografias?.get(regiao.identificador) ?? contexto.cartografia}
+        cartografia={cartografia}
         informacaoDoMapa={contexto.informacaoDaRegiao?.(regiao) ?? contexto.informacaoDoMapa}
         telaCheia={telaCheia} alternarTelaCheia={alternarTelaCheia}
         seletorDeRegiao={seletorDeRegiao} opcoes={integrado ? opcoes : undefined} avisos={integrado ? avisos : undefined}
@@ -295,9 +305,10 @@ function NavegacaoDaRegiao({
   const modoSpoilers = progresso?.modo_spoilers ?? 'sem_spoilers';
   const etapaSalva = etapaAtual === undefined ? progresso?.etapa_atual ?? null : etapaAtual;
   useEffect(() => {
+    if (integrado && marcadorInicial) focarDetalhe.current = true;
     definirSelecionado(marcadorInicial ?? null);
     definirBusca('');
-  }, [marcadorInicial]);
+  }, [integrado, marcadorInicial]);
   const conquistasConcluidas = progresso?.conquistas_concluidas;
   const itensConcluidos = progresso?.itens_concluidos;
   const marcacoesManuais = useMemo(() => ({
@@ -493,7 +504,7 @@ function NavegacaoDaRegiao({
   if (!integrado) return <>{filtros}{navegacao}</>;
   return <>
     <header className="cabecalho-do-mapa">
-      <h2>Mapa interativo</h2>
+      <h2>{seletorDeRegiao ? 'Mapa interativo' : regiao.titulo}</h2>
       {informacaoDoMapa}
     </header>
     <div className="painel-da-regiao-do-mapa">
