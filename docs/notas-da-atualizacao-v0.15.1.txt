@@ -1,0 +1,1 @@
+Adicionado suporte ao mapa interativo de Elden Ring no aplicativo instalado, com acesso às Terras Intermédias, ao subterrâneo, a Leyndell em cinzas e ao Reino das Sombras.

@@ -1,5 +1,13 @@
 # Verificações de versão
 
+## Compatibilidade do mapa de Elden Ring no instalador Windows · 20 de dezembro de 2026
+
+A release pública `v0.15.0` foi compilada antes da integração da cartografia de Elden Ring. Ela mostra a aba **Mapa interativo** quando lê o catálogo remoto, mas o leitor exige que cada região do mapa genérico tenha a URL de uma imagem única. O atlas publicado usa `terreno` e blocos de cartografia. Na abertura do pacote, essa diferença gera o aviso **Não foi possível abrir o pacote do mapa**.
+
+O GitHub Pages respondeu HTTP 200 para o mapa `1.8.1`. Em conferência isolada com o próprio JSON publicado, o leitor da tag `v0.15.0` rejeitou o arquivo e o leitor atual aceitou as quatro cartas e os 4.563 marcadores. A `v0.15.1` foi preparada sobre a revisão que já inclui suporte a blocos e uma cópia local do mapa. O executável instalado precisa ser atualizado. [Pacote publicado](https://kawan-bastos.github.io/casa-da-platina/mapas/elden-ring/1.8.1.json) · [Preparar os arquivos da release](atualizacoes-do-aplicativo.md#preparar-os-arquivos-da-release)
+
+O empacotamento Windows x64 da revisão `a7b3233` gerou o instalador `Casa-da-Platina_0.15.1_x64-setup.exe`, o `.sig` e o `latest.json`. O empacotador verificou a assinatura e o manifesto. A chave pública corresponde à da `v0.15.0`, e o pacote do aplicativo contém o atlas. Uma amostra de bloco de cada carta respondeu HTTP 200. A instalação, a conferência visual e a publicação seguem pendentes.
+
 ## Vínculos do guia e do mapa de Elden Ring · 20 de dezembro de 2026
 
 O guia `1.0.2` explica o uso do mapa em **Antes de começar** e liga o passo de Mohg ao Casulo do Empíreo. No mapa `1.8.1`, os passos de Gideon, Hoarah Loux, Radagon, Fera Prístina e dos finais abrem a carta da capital em cinzas. O checklist da Bênção da Térvore +2 aponta ao local de coleta. O passo da Chama Frenética liga o bueiro e as Graças do esgoto na capital em cinzas a Marika Fraturada. [Rota da capital em cinzas](https://www.powerpyx.com/elden-ring-leyndell-ashen-capital-walkthrough/) · [Entrada do esgoto após Maliketh](https://eip.gg/elden-ring/guides/leyndell-ashen-capital-walkthrough/) · [Acesso à DLC](https://en.bandainamcoent.eu/elden-ring/news/elden-ring-how-enter-the-realm-of-shadow)
