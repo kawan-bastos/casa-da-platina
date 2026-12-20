@@ -84,7 +84,7 @@ Acrescente `"mapa": { "formato": 2, "versao": "1.0.0" }` à entrada do jogo no c
 
 As coordenadas têm origem no canto superior esquerdo da imagem. O campo opcional `icone` aceita um endereço de mídia oficial na camada ou no ponto. Os campos `capitulo`, `conquistas` e `itens` usam IDs do guia publicado e habilitam links de ida e volta. Com `capitulo` e `passo`, a relação também aparece dentro do passo e o retorno abre o ponto exato do roteiro. Use um ID único para cada ponto no jogo e mantenha-o nas revisões. A marcação de ponto fica separada das conquistas e do checklist, por jogo e edição.
 
-Limgrave inclui a primeira versão do mapa e das imagens nos fontes do aplicativo. Os endereços do pacote continuam sendo os do Pages. A ficha resolve os arquivos locais incluídos e consulta o catálogo publicado para revisões mais novas. [Exemplo de Limgrave](mapa-de-limgrave.md#integração-com-o-guia)
+Limgrave inclui os dados e os símbolos nos fontes do aplicativo. A região usa `imagem` vazia e `terreno`, com fonte reconhecida pelo leitor, limites e faixa de zoom. A cartografia 2D é carregada da origem cadastrada. Para ler um pacote com esse campo, o aplicativo precisa incluir o suporte a terreno plano da ficha genérica. [Exemplo de Limgrave](mapa-de-limgrave.md#integração-com-o-guia)
 
 ## Adicionar um jogo pela ficha genérica
 

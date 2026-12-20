@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Cartografia 2D de Limgrave · 20 de dezembro de 2026
+
+O mapa `1.1.0` usa blocos da cartografia 2D do jogo, com 19 marcadores vinculados aos passos existentes. A disponibilidade dos blocos foi conferida no mapa público que os serve. A leitura dos dados confirmou o recorte e os vínculos do roteiro. A navegação, a renderização e a persistência na Casa da Platina aguardam conferência. Entrega local sem compilação, testes, push ou publicação. [Cartografia, fontes e cobertura](mapa-de-limgrave.md)
+
 ## Mapa de Limgrave em Elden Ring · 20 de dezembro de 2026
 
 A cartografia esquemática da primeira edição e os 19 marcadores foram incluídos no catálogo local. Os IDs foram conferidos por leitura dos arquivos, junto com os destinos de capítulo, passo, conquista e checklist. A aba usa o mapa integrado já existente. Conferência no aplicativo, navegação por teclado, persistência e alinhamento durante a partida seguem pendentes. Entrega em commits locais, sem compilação, testes, push ou publicação. [Mapa, fontes e decisões](mapa-de-limgrave.md)
