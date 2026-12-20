@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { fonteDoGuia } from './guia-publicado';
 import { Icone } from './inicio';
-import { acompanharConexao, lerConexao } from './integracao-steam';
+import { acompanharConexao, lerConexao } from './conexao';
 import { lerAtualizacoesSteam, type AtualizacaoSteam } from './steam';
 
 type Atualizacao = { versao: string; publicadaEm: string; resumo: string; fonte: string; trechoOriginal?: boolean };

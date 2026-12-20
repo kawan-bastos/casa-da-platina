@@ -69,7 +69,7 @@ Quando houver detalhes, o resumo começa recolhido e abre por clique ou teclado.
 
 The Witcher 3, Cuphead, Silent Hill 2 Remake e a ficha genérica usam o mesmo painel. Se a barra principal já representa a lista completa e a edição tem apenas um grupo de conquistas, mostre apenas o resumo.
 
-`EstruturaDoGuia` recebe os dados de progresso uma vez e monta tanto o painel superior quanto o rodapé **Meu progresso**. O rodapé mostra a plataforma selecionada e a contagem da lista completa. Quando a contagem está indisponível, mostre um travessão no lugar do número de desbloqueios. As instruções de configuração e leitura Steam ficam na ficha e na Integração Steam. [Estrutura compartilhada](../src/estrutura-do-guia.tsx)
+`EstruturaDoGuia` recebe os dados de progresso uma vez e monta tanto o painel superior quanto o rodapé **Meu progresso**. O rodapé mostra a plataforma selecionada e a contagem da lista completa. Quando a contagem está indisponível, mostre um travessão no lugar do número de desbloqueios. As instruções da leitura local da Steam ficam na ficha do jogo. [Estrutura compartilhada](../src/estrutura-do-guia.tsx)
 
 ### Antes de começar
 

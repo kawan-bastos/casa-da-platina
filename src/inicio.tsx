@@ -11,7 +11,7 @@ import { caminhoDaComunidade, caminhoDaFicha, caminhoDaFichaOficial, caminhoDasC
 import { arteDoSilentHill, capaDoSilentHill, guiaPublicadoDoSilentHill, idSteamDoSilentHill } from './guia-do-silent-hill';
 import { guiaPublicado, plataformasDoGuiaPublicado } from './guia-publicado';
 import { imagensIncluidasDoWitcher } from './imagens-do-witcher';
-import { acompanharConexao, lerConexao } from './integracao-steam';
+import { acompanharConexao, lerConexao } from './conexao';
 import { CapaDoJogo, dadosDoPiloto, type DadosDoJogo } from './jogos-do-catalogo';
 import { PerfilDoJogador } from './perfil-do-jogador';
 import marcaCasaDaPlatina from './recursos/marca-casa-da-platina.png';

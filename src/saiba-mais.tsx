@@ -19,7 +19,7 @@ const secoes = [
     identificador: 'como-funciona',
     titulo: 'Como funciona',
     paragrafos: [
-      'Abra o catálogo online, escolha um jogo e veja o que está disponível para ele. Quando houver um guia publicado, você pode seguir o roteiro, marcar o que já fez e voltar à etapa em que parou. Seu progresso fica salvo no computador. A integração opcional com a Steam ajuda a acompanhar as conquistas nos jogos compatíveis.',
+      'Abra o catálogo online, escolha um jogo e veja o que está disponível para ele. Quando houver um guia publicado, você pode seguir o roteiro, marcar o que já fez e voltar à etapa em que parou. Seu progresso fica salvo no computador. Nos guias compatíveis, Iniciar platina acompanha os desbloqueios registrados pelo cliente Steam neste computador.',
       'Na hora de preparar um guia, eu consulto materiais diferentes, comparo as orientações e confiro a edição e a plataforma. A ideia é fazer esse trabalho de pesquisa por você e reunir o que importa em um roteiro próprio, em português, com os créditos e links de quem ajudou. Quando uma atualização mudar alguma etapa ou alguém apontar uma informação antiga, quero poder revisar o guia. O conteúdo vai chegar aos poucos, e a página de cada jogo mostra o estado do roteiro.',
     ],
   },

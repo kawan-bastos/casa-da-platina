@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Icone } from './inicio';
-import { caminhoDaSteam } from './integracao-steam';
 import './perfil-do-jogador.css';
 
 type Perfil = { nome: string; foto: string | null };
@@ -153,9 +152,6 @@ function EditorDoPerfil({ perfil, aoFechar, aoSalvar }: {
           <button className="botao botao-principal" type="submit" disabled={preparando}>Salvar perfil</button>
         </div>
       </form>
-      <a className="steam-no-perfil" href={caminhoDaSteam} onClick={fechar}>
-        <Icone nome="steam" /> Integração Steam <Icone nome="avancar" />
-      </a>
     </dialog>
   );
 }

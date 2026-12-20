@@ -110,19 +110,6 @@
 .erro-do-perfil { color: #fecaca; font-size: 0.9rem; }
 .acoes-do-perfil { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.65rem; }
 
-.steam-no-perfil {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--borda);
-  color: var(--azul-claro);
-  text-decoration: none;
-  font-size: 0.9rem;
-}
-.steam-no-perfil:hover { text-decoration: underline; }
-.steam-no-perfil svg:last-child { margin-inline-start: auto; }
-
 @media (41rem < width < 75rem) {
   .perfil-inicio > svg { display: none; }
 }
