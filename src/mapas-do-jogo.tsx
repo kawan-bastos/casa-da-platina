@@ -188,6 +188,7 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
   const [camadasOcultas, definirCamadasOcultas] = useState<ReadonlySet<string>>(() => new Set());
   const [ocultarConcluidos, definirOcultarConcluidos] = useState(false);
   const regiao = mapa.regioes.find((entrada) => entrada.identificador === identificadorRegiao) ?? mapa.regioes[0];
+  const cartografia = contexto.cartografias?.get(regiao.identificador) ?? contexto.cartografia;
   const { estado, gravando, aviso, recarregar, salvar } = controle;
   const progresso = estado.estado === 'pronto' ? estado.progresso : null;
   const cores = useMemo(() => new Map(mapa.camadas.map((camada, indice) => (
@@ -214,7 +215,8 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
     });
   }
 
-  const seletorDeRegiao = <label className="campo seletor-regiao-mapa">
+  const mapaContinuo = mapa.regioes.length === 1 && cartografia?.visaoGeral;
+  const seletorDeRegiao = mapaContinuo ? null : <label className="campo seletor-regiao-mapa">
     Região
     <select value={regiao.identificador} onChange={(evento) => definirRegiao(evento.currentTarget.value)}>
       {mapa.regioes.map((entrada) => <option key={entrada.identificador} value={entrada.identificador}>{entrada.titulo}</option>)}
@@ -251,7 +253,7 @@ function MapaAberto({ mapa, telaCheia, alternarTelaCheia, ...contexto }: Context
       <NavegacaoDaRegiao key={regiao.identificador} {...contexto} mapa={mapa} regiao={regiao}
         imagemIncluida={contexto.imagensOnline ? regiao.imagem : contexto.imagemIncluida}
         marcadorInicial={regiaoDoMarcador && regiaoDoMarcador !== regiao.identificador ? undefined : contexto.marcadorInicial}
-        cartografia={contexto.cartografias?.get(regiao.identificador) ?? contexto.cartografia}
+        cartografia={cartografia}
         informacaoDoMapa={contexto.informacaoDaRegiao?.(regiao) ?? contexto.informacaoDoMapa}
         telaCheia={telaCheia} alternarTelaCheia={alternarTelaCheia}
         seletorDeRegiao={seletorDeRegiao} opcoes={integrado ? opcoes : undefined} avisos={integrado ? avisos : undefined}
@@ -494,7 +496,7 @@ function NavegacaoDaRegiao({
   if (!integrado) return <>{filtros}{navegacao}</>;
   return <>
     <header className="cabecalho-do-mapa">
-      <h2>Mapa interativo</h2>
+      <h2>{seletorDeRegiao ? 'Mapa interativo' : regiao.titulo}</h2>
       {informacaoDoMapa}
     </header>
     <div className="painel-da-regiao-do-mapa">

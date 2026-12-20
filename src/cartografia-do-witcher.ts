@@ -15,6 +15,7 @@ export type CartografiaDoMapa = {
   arquivosPng?: ReadonlySet<string>;
   tiles: string;
   credito?: string;
+  visaoGeral?: boolean;
   limiteSul: number;
   limiteOeste: number;
   limiteNorte: number;

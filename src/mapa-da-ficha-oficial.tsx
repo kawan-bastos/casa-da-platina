@@ -45,6 +45,7 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
         projecao: 'plana', numeracao: 'xyz',
         tiles: 'https://aether-auto.github.io/er-guide/tiles/overworld/{z}/{x}/{y}.webp',
         credito: '© FromSoftware / Bandai Namco · Fextralife · ER 100%',
+        visaoGeral: terreno.visaoGeral,
         limiteSul: terreno.limites.sul, limiteOeste: terreno.limites.oeste,
         limiteNorte: terreno.limites.norte, limiteLeste: terreno.limites.leste,
         zoomMinimo: terreno.zoomMinimo, zoomMaximo: terreno.zoomMaximo,

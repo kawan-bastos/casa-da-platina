@@ -27,18 +27,19 @@
     ],
     "regioes": [
       {
-        "identificador": "limgrave",
-        "titulo": "Limgrave",
+        "identificador": "terras-intermedias",
+        "titulo": "Terras Intermédias",
         "imagem": "",
         "largura": 256,
         "altura": 256,
         "terreno": {
           "fonte": "terras-intermedias",
+          "visaoGeral": true,
           "limites": {
-            "sul": -211,
-            "oeste": 80,
-            "norte": -161,
-            "leste": 132
+            "sul": -256,
+            "oeste": 0,
+            "norte": 0,
+            "leste": 256
           },
           "zoomMinimo": 0,
           "zoomMaximo": 6

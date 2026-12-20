@@ -17,6 +17,7 @@ export type PontoPublicado = MarcadorDeMapa & {
 
 type TerrenoPlanoPublicado = {
   fonte: 'terras-intermedias';
+  visaoGeral?: boolean;
   limites: { sul: number; oeste: number; norte: number; leste: number };
   zoomMinimo: number;
   zoomMaximo: number;
@@ -36,6 +37,7 @@ const dimensaoValida = (valor: unknown): valor is number =>
 
 function terrenoValido(terreno: unknown, largura: number, altura: number): terreno is TerrenoPlanoPublicado {
   if (!ehObjeto(terreno) || terreno.fonte !== 'terras-intermedias' || !ehObjeto(terreno.limites)
+    || (terreno.visaoGeral !== undefined && typeof terreno.visaoGeral !== 'boolean')
     || !ehNumero(terreno.zoomMinimo) || !Number.isInteger(terreno.zoomMinimo) || terreno.zoomMinimo < 0
     || !dimensaoValida(terreno.zoomMaximo) || terreno.zoomMaximo > 6 || terreno.zoomMaximo < terreno.zoomMinimo) return false;
   const { sul, oeste, norte, leste } = terreno.limites;
