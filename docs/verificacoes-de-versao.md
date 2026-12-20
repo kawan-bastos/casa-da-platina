@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Vínculos do guia e do mapa de Elden Ring · 20 de dezembro de 2026
+
+O guia `1.0.2` explica o uso do mapa em **Antes de começar** e liga o passo de Mohg ao Casulo do Empíreo. No mapa `1.8.1`, os passos de Gideon, Hoarah Loux, Radagon, Fera Prístina e dos finais abrem a carta da capital em cinzas. O checklist da Bênção da Térvore +2 aponta ao local de coleta. O passo da Chama Frenética liga o bueiro e as Graças do esgoto na capital em cinzas a Marika Fraturada. [Rota da capital em cinzas](https://www.powerpyx.com/elden-ring-leyndell-ashen-capital-walkthrough/) · [Entrada do esgoto após Maliketh](https://eip.gg/elden-ring/guides/leyndell-ashen-capital-walkthrough/) · [Acesso à DLC](https://en.bandainamcoent.eu/elden-ring/news/elden-ring-how-enter-the-realm-of-shadow)
+
+A leitura dos 17 capítulos, 73 passos e 4.563 marcadores confirmou 179 pontos ligados ao roteiro, os 30 lendários no mapa e todos os destinos de passos, conquistas, checklist e travessia. O passo de iniciar nova jornada fica no menu da Mesa-Redonda. IDs e coordenadas dos marcadores foram preservados. A verificação no aplicativo e em jogo fica pendente. Entrega local sem compilar, executar testes ou fazer push. [Guia e integração](guia-de-elden-ring.md#integração-e-prévia)
+
 ## Recorte do mapa de Elden Ring · 20 de dezembro de 2026
 
 O mapa `1.8.0` tem 3.450 marcadores no jogo base e 1.113 em Shadow of the Erdtree. A geração retirou 6.137 saques de inimigos, 2.051 consumíveis e materiais de fabricação, e 60 pilhas de munição classificadas como armas. Os 168 marcadores ligados ao roteiro e os destinos de travessia continuam disponíveis. A comparação dos dados confirmou que cada ponto mantido conserva o ID, as coordenadas e o conteúdo do cartão.

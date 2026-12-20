@@ -1,6 +1,6 @@
 # Atlas de Elden Ring
 
-O mapa `1.8.0` reúne 4.563 marcadores, incluindo os 168 ligados ao roteiro da platina. A superfície das Terras Intermédias e o Reino das Sombras mantêm uma carta 2D contínua cada. As grandes áreas subterrâneas compartilham uma carta. **Leyndell, Capital em Cinzas** tem uma carta própria para o estado da capital após Maliketh. [Dados do mapa](../conteudo/mapa-elden-ring.json) · [Catálogo](../conteudo/catalogo-dos-guias.json)
+O mapa `1.8.1` reúne 4.563 marcadores, incluindo 179 ligados ao roteiro da platina. A superfície das Terras Intermédias e o Reino das Sombras mantêm uma carta 2D contínua cada. As grandes áreas subterrâneas compartilham uma carta. **Leyndell, Capital em Cinzas** tem uma carta própria para o estado da capital após Maliketh. [Dados do mapa](../conteudo/mapa-elden-ring.json) · [Catálogo](../conteudo/catalogo-dos-guias.json)
 
 | Carta | Marcadores |
 | --- | ---: |
@@ -16,7 +16,7 @@ Os pontos incluem Graças, masmorras e suas entradas, prisões eternas, mausolé
 
 **Camadas** controla as categorias. O zoom revela os marcadores mais densos à medida que a câmera se aproxima. A busca na carta selecionada encontra os pontos mesmo quando a categoria está desativada ou o nível de zoom ainda não os mostra. Selecionar o resultado centraliza e aproxima a posição. Masmorras comuns continuam na carta em que ficam suas entradas, com os pontos internos projetados nessa mesma carta quando há dados. [Sistema de mapas](sistema-de-mapas.md)
 
-Os marcadores mantêm IDs, coordenadas e vínculos com o roteiro. O Casulo do Empíreo liga o Palácio de Mohgwyn ao Reino das Sombras. O marcador de Maliketh leva à capital em cinzas, onde o atlas marca o acesso a Radagon e à Fera Prístina. A carta da DLC inclui as duas lutas de dragões do Pico Dentado, o duelo de Dane da Folha Seca, as duas invasões de Queelign, a Torre de Rabbath e a Igreja da Bênção. [Rota de Igon](https://www.pcgamer.com/games/rpg/elden-ring-igon-quest/) · [Missões e encontros da DLC](https://www.pcgamer.com/games/rpg/elden-ring-shadow-of-the-erdtree-guide/) · [Torre de Rabbath](https://www.neoseeker.com/elden-ring-shadow-of-the-erdtree/walkthrough/Scadu_Altus_-_East)
+Os marcadores mantêm IDs e coordenadas. O passo de Mohg abre o Casulo do Empíreo e o cartão do casulo liga o Palácio de Mohgwyn ao Reino das Sombras. O marcador de Maliketh leva à capital em cinzas. Nessa carta, o roteiro aponta para Gideon, Hoarah Loux, a Bênção da Térvore +2, o acesso a Radagon e à Fera Prístina e as decisões em Marika Fraturada. A carta da DLC inclui as duas lutas de dragões do Pico Dentado, o duelo de Dane da Folha Seca, as duas invasões de Queelign, a Torre de Rabbath e a Igreja da Bênção. [Rota de Igon](https://www.pcgamer.com/games/rpg/elden-ring-igon-quest/) · [Missões e encontros da DLC](https://www.pcgamer.com/games/rpg/elden-ring-shadow-of-the-erdtree-guide/) · [Torre de Rabbath](https://www.neoseeker.com/elden-ring-shadow-of-the-erdtree/walkthrough/Scadu_Altus_-_East)
 
 ## Coordenadas e limites da cobertura
 

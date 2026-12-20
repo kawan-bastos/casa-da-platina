@@ -1,10 +1,10 @@
 # Mapa do Reino das Sombras em Elden Ring
 
-O mapa `1.8.0` reúne 1.113 marcadores em **Reino das Sombras · DLC**, no seletor **Mapa** da aba **Mapa interativo**. *Shadow of the Erdtree* usa uma única carta 2D contínua. **Centralizar** encaixa o enquadramento da carta na janela e o controle de zoom permite mais um passo de afastamento. Os marcadores têm busca, filtros e marcação de visita por edição. O roteiro de platina e a lista de conquistas têm o escopo do jogo base. [Atlas de Elden Ring](atlas-de-elden-ring.md) · [Dados do mapa](../conteudo/mapa-elden-ring.json)
+O mapa `1.8.1` reúne 1.113 marcadores em **Reino das Sombras · DLC**, no seletor **Mapa** da aba **Mapa interativo**. *Shadow of the Erdtree* usa uma única carta 2D contínua. **Centralizar** encaixa o enquadramento da carta na janela e o controle de zoom permite mais um passo de afastamento. Os marcadores têm busca, filtros e marcação de visita por edição. O roteiro de platina e a lista de conquistas têm o escopo do jogo base. [Atlas de Elden Ring](atlas-de-elden-ring.md) · [Dados do mapa](../conteudo/mapa-elden-ring.json)
 
 ## Como chegar
 
-No jogo, com a expansão instalada, derrote Radahn, Flagelo Estelar, e Mohg, Lorde do Sangue. Depois, toque o braço no Casulo do Empíreo, em Mohgwyn. Na Casa da Platina, o cartão da arena de Mohg abre o marcador do casulo, que leva à primeira Graça da Planície Sepulcral na carta da DLC. O cartão de chegada tem um link de retorno. [Instruções da Bandai Namco](https://en.bandainamcoent.eu/elden-ring/news/elden-ring-how-enter-the-realm-of-shadow)
+No jogo, com a expansão instalada, derrote Radahn, Flagelo Estelar, e Mohg, Lorde do Sangue. Depois, toque o braço no Casulo do Empíreo, em Mohgwyn. Na Casa da Platina, o passo de Mohg mostra o Casulo do Empíreo em **Ver locais deste passo no mapa**. O cartão da arena de Mohg também abre o casulo, que leva à primeira Graça da Planície Sepulcral na carta da DLC. O cartão de chegada tem um link de retorno. [Instruções da Bandai Namco](https://en.bandainamcoent.eu/elden-ring/news/elden-ring-how-enter-the-realm-of-shadow)
 
 ## Marcadores da expansão
 
@@ -26,4 +26,4 @@ Os marcadores do ER 100% usam a fonte com código `dlc` e a conversão `x = lng`
 
 ## Estado da conferência
 
-A leitura dos dados confirmou o total de pontos e a preservação dos IDs, coordenadas e destinos dos links dos marcadores mantidos. Ficam pendentes a conferência visual e durante a partida, a navegação por teclado e a persistência no aplicativo. [Verificações de versão](verificacoes-de-versao.md#recorte-do-mapa-de-elden-ring--20-de-dezembro-de-2026)
+A leitura dos dados confirmou o total de pontos e a preservação dos IDs, coordenadas e destinos dos links dos marcadores mantidos. Ficam pendentes a conferência visual e durante a partida, a navegação por teclado e a persistência no aplicativo. [Verificações de versão](verificacoes-de-versao.md#vínculos-do-guia-e-do-mapa-de-elden-ring--20-de-dezembro-de-2026)
