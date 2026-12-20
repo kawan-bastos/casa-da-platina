@@ -327,7 +327,7 @@
 .edicao-no-perfil progress::-moz-progress-bar { border-radius: 1rem; background: var(--barra-do-perfil); }
 .retomar-edicao-no-perfil { display: inline-flex; align-items: center; gap: 0.32rem; min-height: 1.9rem; font-size: 0.81rem; color: var(--azul-claro); }
 .retomar-edicao-no-perfil svg { width: 0.85rem; height: 0.85rem; }
-.abrir-jogo-no-perfil { white-space: nowrap; }
+.abrir-jogo-no-perfil { white-space: nowrap; text-decoration: none; }
 .vazio-meu-perfil { display: grid; justify-items: start; gap: 0.65rem; }
 
 @media (max-width: 41rem) {
