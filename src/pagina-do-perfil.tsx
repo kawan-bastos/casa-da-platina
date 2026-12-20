@@ -71,7 +71,7 @@ function rotuloDeConclusao({ conclusao }: EdicaoNoPerfil) {
 }
 
 function ProgressoDaEdicao({ edicao }: { edicao: EdicaoNoPerfil }) {
-  const { plataforma, meta, conclusao, unidade, etapa, progressoManual, temEtapaSalva } = edicao;
+  const { plataforma, meta, conclusao, unidade, etapa, progressoManual } = edicao;
   const percentual = percentualDaEdicao(edicao);
   const rotulo = nomeDaEdicao(edicao);
   let leitura = 'Aguardando dados da Steam';
@@ -86,9 +86,7 @@ function ProgressoDaEdicao({ edicao }: { edicao: EdicaoNoPerfil }) {
       {percentual !== null && <strong>{conclusao ? rotuloDeConclusao(edicao) : `${percentual}%`}</strong>}
     </div>
     {percentual !== null && <progress max={100} value={percentual} aria-label={`Progresso de ${edicao.titulo} em ${rotulo}`} />}
-    <p className="capitulo-salvo-no-perfil">{etapa
-      ? <>Última etapa salva · <strong>{etapa.titulo}</strong></>
-      : temEtapaSalva ? 'O nome da etapa salva está indisponível neste guia.' : 'Nenhuma etapa salva'}</p>
+    {etapa && <p className="capitulo-salvo-no-perfil">Última etapa salva · <strong>{etapa.titulo}</strong></p>}
   </li>;
 }
 

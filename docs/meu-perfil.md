@@ -4,7 +4,7 @@ O atalho **Meu perfil** na barra lateral abre a página com nome, foto, contador
 
 **Meus jogos** reúne as jornadas iniciadas e os guias com atividade salva no aplicativo. Cada jogo ocupa uma linha, com uma leitura por plataforma e edição registrada. A lista permite buscar por nome, filtrar por situação e plataforma e ordenar por atividade, nome ou percentual. O título e a capa abrem a visão geral da ficha.
 
-Cada edição mostra a **Última etapa salva** abaixo do progresso. O Perfil consulta o nome na versão do guia guardada no aplicativo e usa os dados incluídos quando necessário. Nos guias publicados, registre o capítulo pelo botão **Salvar como etapa atual** no Roteiro.
+A linha **Última etapa salva** aparece abaixo do progresso quando há uma etapa salva naquela edição e seu nome está disponível. O Perfil consulta o nome na versão do guia guardada no aplicativo e usa os dados incluídos quando necessário. Nos guias publicados, registre o capítulo pelo botão **Salvar como etapa atual** no Roteiro.
 
 **Meu perfil** reúne os contadores que apareciam no cartão e na página **Meu progresso**. Os links antigos e a preferência de abrir o aplicativo em **Meu progresso** agora levam ao Perfil. **Continue de onde parou** fica no Início.
 

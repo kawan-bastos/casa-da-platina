@@ -37,7 +37,6 @@ export type EdicaoNoPerfil = Retomada & {
   chave: string; plataforma?: PlataformaDaFicha; rotuloDaEdicao?: string;
   meta?: ProgressoMedido; conclusao?: 'platina' | 'lista-completa' | 'jogo-base';
   emAndamento: boolean; temAtividade: boolean; progressoManual: boolean;
-  temEtapaSalva: boolean;
 };
 type Fonte = JogoDaRetomada & {
   chave: string; edicao?: string; guiaOficial?: string; app?: number; appSteam?: number; steam?: EdicaoDaFicha['steam'];
@@ -176,7 +175,6 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
       emAndamento: Boolean(ativa || (guiaLocal && situacao === 'em-andamento')),
       temAtividade: Boolean(ativa || salvo.etapa_atual || temAvancoLocal || progresso?.marcados || temPlatina),
       progressoManual: !appSteam,
-      temEtapaSalva: salvo.etapa_atual !== null,
     });
     const retomada = retomadaPorJogo.get(fonte.id);
     if (!concluiu && (situacao === 'em-andamento' || temAvancoLocal) && (!retomada || atividadeEm > retomada.atividadeEm
