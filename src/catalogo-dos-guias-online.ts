@@ -19,6 +19,7 @@ export type EntradaDeGuiaOnline = ResumoDeGuiaOnline & {
     formato: 1; imagem?: string; arte?: string; resumo: string; colecao?: (typeof colecoesOficiais)[number];
     destaque?: true;
     fonteDaDificuldade?: { nome: string; url: string };
+    plataformasDeBusca?: string[];
   };
 };
 
@@ -63,6 +64,8 @@ function lerResumoDaFicha(valor: unknown): EntradaDeGuiaOnline['ficha'] {
     arte: ehMidiaDeGuiaOficial(valor.arte) ? valor.arte : undefined,
     colecao: colecoesOficiais.find((colecao) => colecao === valor.colecao), destaque: valor.destaque === true ? true : undefined,
     fonteDaDificuldade: lerFonteDaDificuldade(valor.fonteDaDificuldade),
+    plataformasDeBusca: Array.isArray(valor.plataformasDeBusca) && valor.plataformasDeBusca.every((nome) =>
+      typeof nome === 'string' && nome.trim()) ? valor.plataformasDeBusca : undefined,
   };
 }
 

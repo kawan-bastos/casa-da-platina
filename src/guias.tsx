@@ -38,6 +38,7 @@ type Cartao = {
 
 const classificador = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const plataformasParaBusca = [...plataformasDoGuiaPublicado, 'PC (Windows)', 'Xbox One', 'Xbox Series X|S', 'PlayStation 4', 'PlayStation 5'];
+const plataformasDaFicha = ({ plataformas, ficha }: EntradaDeGuiaOnline) => [...plataformas, ...(ficha?.plataformasDeBusca ?? [])];
 const cartoes: Cartao[] = [
   { pacote: guiaPublicadoDoCuphead, plataformas: guiaPublicadoDoCuphead.jogo.plataformas,
     resumo: resumoDoCuphead,
@@ -155,7 +156,7 @@ type Propriedades = {
 export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo }: Propriedades) {
   const catalogoOnline = usarCatalogoDeGuiasOnline();
   const fichasOficiais = catalogoOnline.filter(({ id, ficha }) => ficha?.formato === 1 && !cartoes.some(({ resumo }) => resumo?.id === id));
-  const plataformas = [...new Set([...plataformasParaBusca, ...fichasOficiais.flatMap((entrada) => entrada.plataformas)])]
+  const plataformas = [...new Set([...plataformasParaBusca, ...fichasOficiais.flatMap(plataformasDaFicha)])]
     .map((nome) => [normalizarTextoDeBusca(nome), nome] as const).sort(([, a], [, b]) => classificador.compare(a, b));
   const { estado: progresso, recarregar: recarregarProgresso, porJogo, retomadas } = useRetomadasDosGuias(catalogo, catalogoOnline);
   const conectado = useSyncExternalStore(acompanharConexao, lerConexao);
@@ -187,7 +188,7 @@ export function GuiasDePlatina({ catalogo, opcoes, aoMudar, titulo }: Propriedad
   });
   const oficiaisVisiveis = fichasOficiais.filter((entrada) =>
     (!situacaoSelecionada || (porJogo.get(entrada.id)?.situacao ?? 'nao-iniciado') === situacaoSelecionada)
-    && corresponde(entrada, entrada.titulo, entrada.plataformas));
+    && corresponde(entrada, entrada.titulo, plataformasDaFicha(entrada)));
 
   function filtrar(alteracoes: Partial<OpcoesDosGuias>) {
     aoMudar({ ...opcoes, plataforma: plataformaSelecionada, ...alteracoes, pagina: 1 });
