@@ -2,7 +2,7 @@
 
 ## Cobertura editorial
 
-O guia cobre a platina ou o 100% da lista do jogo base de Elden Ring. O roteiro passa pela campanha, por todos os chefes exigidos, pelos quatro conjuntos lendários, pela melhoria de uma arma ao máximo e pelos três finais da lista. A primeira região do mapa interativo é Limgrave. [Cobertura do mapa](mapa-de-limgrave.md)
+O guia cobre a platina ou o 100% da lista do jogo base de Elden Ring. O roteiro passa pela campanha, por todos os chefes exigidos, pelos quatro conjuntos lendários, pela melhoria de uma arma ao máximo e pelos três finais da lista. O mapa interativo mostra a superfície das Terras Intermédias em uma vista única, com os primeiros 19 pontos do roteiro em Limgrave. [Cobertura do mapa](mapa-de-limgrave.md)
 
 | Plataforma | Edição | Meta |
 | --- | --- | --- |

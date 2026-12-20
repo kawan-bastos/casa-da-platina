@@ -17,7 +17,7 @@ O [procedimento de compilação debug](desenvolvimento.md#compilação-debug-sol
 
 O pacote de mapas pelo Pages reúne os 1.976 pontos das cinco regiões do Witcher. A versão do mapa é independente da versão do guia. As projeções, os endereços dos tiles e os arquivos dos ícones continuam nas fontes atuais. A ficha genérica também abre a aba **Mapa interativo** para jogos cadastrados com um pacote de imagem por região. [Publicação dos mapas](publicar-guias-no-github-pages.md#publicar-uma-revisão-do-mapa-de-the-witcher-3)
 
-Elden Ring usa a ficha genérica com cartografia 2D do jogo em blocos e 19 marcadores em Limgrave. Os dados ligam o ponto ao passo por `capitulo` e `passo`. A aba usa o mesmo visualizador de The Witcher 3 com uma origem e um plano próprios, e os vínculos usam o conteúdo incluído ou atualizado pelo Pages. [Mapa de Limgrave](mapa-de-limgrave.md)
+Elden Ring usa a ficha genérica com cartografia 2D em blocos. A aba enquadra toda a superfície das Terras Intermédias em uma vista contínua, com 19 marcadores em Limgrave. **Centralizar** volta à visão geral e selecionar um local aproxima o terreno. Os dados ligam o ponto ao passo por `capitulo` e `passo`. [Mapa das Terras Intermédias](mapa-de-limgrave.md)
 
 ### Guia readaptado ao mapa atual · 15 de dezembro de 2026
 

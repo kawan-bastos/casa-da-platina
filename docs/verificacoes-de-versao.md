@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Mapa contínuo de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.2.0` usa a extensão inteira da superfície das Terras Intermédias em uma vista contínua. A leitura dos dados confirmou a preservação dos 19 marcadores de Limgrave e de seus destinos no guia. Ficam pendentes a conferência da visão inicial em janela larga e estreita, a aproximação ao abrir um marcador e o retorno por **Centralizar**. Entrega local sem compilação, testes, push ou publicação. [Mapa e cobertura](mapa-de-limgrave.md)
+
 ## Cartografia 2D de Limgrave · 20 de dezembro de 2026
 
 O mapa `1.1.0` usa blocos da cartografia 2D do jogo, com 19 marcadores vinculados aos passos existentes. A disponibilidade dos blocos foi conferida no mapa público que os serve. A leitura dos dados confirmou o recorte e os vínculos do roteiro. A navegação, a renderização e a persistência na Casa da Platina aguardam conferência. Entrega local sem compilação, testes, push ou publicação. [Cartografia, fontes e cobertura](mapa-de-limgrave.md)
