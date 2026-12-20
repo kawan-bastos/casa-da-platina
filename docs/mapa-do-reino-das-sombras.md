@@ -1,6 +1,6 @@
 # Mapa do Reino das Sombras em Elden Ring
 
-O mapa `1.7.0` reúne 3.396 marcadores em **Reino das Sombras · DLC**, no seletor **Mapa** da aba **Mapa interativo**. *Shadow of the Erdtree* usa uma única carta 2D contínua. **Centralizar** encaixa o enquadramento da carta na janela e o controle de zoom permite mais um passo de afastamento. Os marcadores têm busca, filtros e marcação de visita por edição. O roteiro de platina e a lista de conquistas têm o escopo do jogo base. [Atlas de Elden Ring](atlas-de-elden-ring.md) · [Dados do mapa](../conteudo/mapa-elden-ring.json)
+O mapa `1.8.0` reúne 1.113 marcadores em **Reino das Sombras · DLC**, no seletor **Mapa** da aba **Mapa interativo**. *Shadow of the Erdtree* usa uma única carta 2D contínua. **Centralizar** encaixa o enquadramento da carta na janela e o controle de zoom permite mais um passo de afastamento. Os marcadores têm busca, filtros e marcação de visita por edição. O roteiro de platina e a lista de conquistas têm o escopo do jogo base. [Atlas de Elden Ring](atlas-de-elden-ring.md) · [Dados do mapa](../conteudo/mapa-elden-ring.json)
 
 ## Como chegar
 
@@ -16,7 +16,7 @@ No jogo, com a expansão instalada, derrote Radahn, Flagelo Estelar, e Mohg, Lor
 | Fragmentos da Umbrárvore | 50 unidades em 46 posições. Os quatro marcadores com **×2** identificam as coletas duplas. As cinco unidades do Cálice têm pontos próprios. [Locais e quantidades](https://www.powerpyx.com/elden-ring-shadow-of-the-erdtree-all-scadutree-fragment-locations/) |
 | Cinzas Espirituais Reverenciadas | 25 unidades em 23 posições. Os dois marcadores com **×2** identificam as coletas duplas. [Locais e quantidades](https://www.pushsquare.com/guides/all-revered-spirit-ash-locations-in-elden-ring-shadow-of-the-erdtree) |
 
-A carta marca a luta contra um Dragão do Pico Dentado e, adiante, a luta contra a dupla. Registra o duelo com Dane da Folha Seca nas Ruínas de Moorth, as invasões de Queelign em Belurat e na Igreja da Cruzada, a Torre de Rabbath e a Igreja da Bênção. Cavernas, forjas, prisões e catacumbas permanecem na carta da DLC. Entradas e posições projetadas de chefes podem ter marcadores próprios. As camadas incluem coletas comuns, equipamentos, magias, melhorias, materiais e saques. [Rota do Pico Dentado](https://www.pcgamer.com/games/rpg/elden-ring-igon-quest/) · [Missões e áreas da DLC](https://www.pcgamer.com/games/rpg/elden-ring-shadow-of-the-erdtree-guide/) · [Torre de Rabbath](https://www.neoseeker.com/elden-ring-shadow-of-the-erdtree/walkthrough/Scadu_Altus_-_East)
+A carta marca a luta contra um Dragão do Pico Dentado e, adiante, a luta contra a dupla. Registra o duelo com Dane da Folha Seca nas Ruínas de Moorth, as invasões de Queelign em Belurat e na Igreja da Cruzada, a Torre de Rabbath e a Igreja da Bênção. Cavernas, forjas, prisões e catacumbas permanecem na carta da DLC. Entradas e posições projetadas de chefes podem ter marcadores próprios. As camadas incluem equipamentos, magias e coletas de melhorias. [Rota do Pico Dentado](https://www.pcgamer.com/games/rpg/elden-ring-igon-quest/) · [Missões e áreas da DLC](https://www.pcgamer.com/games/rpg/elden-ring-shadow-of-the-erdtree-guide/) · [Torre de Rabbath](https://www.neoseeker.com/elden-ring-shadow-of-the-erdtree/walkthrough/Scadu_Altus_-_East)
 
 ## Cartografia e manutenção
 
@@ -26,4 +26,4 @@ Os marcadores do ER 100% usam a fonte com código `dlc` e a conversão `x = lng`
 
 ## Estado da conferência
 
-A leitura dos dados confirmou a contagem, os IDs e coordenadas anteriores e os destinos dos links. Ficam pendentes a conferência visual e durante a partida, a navegação por teclado e a persistência no aplicativo. [Verificações de versão](verificacoes-de-versao.md#atlas-de-elden-ring--20-de-dezembro-de-2026)
+A leitura dos dados confirmou o total de pontos e a preservação dos IDs, coordenadas e destinos dos links dos marcadores mantidos. Ficam pendentes a conferência visual e durante a partida, a navegação por teclado e a persistência no aplicativo. [Verificações de versão](verificacoes-de-versao.md#recorte-do-mapa-de-elden-ring--20-de-dezembro-de-2026)

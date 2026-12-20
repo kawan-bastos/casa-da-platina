@@ -2,7 +2,7 @@
 
 ## Cobertura do mapa
 
-O mapa `1.7.0` reúne 9.415 pontos do jogo base entre as Terras Intermédias, o subterrâneo e Leyndell em cinzas. A campanha, os chefes exigidos, os três finais e os 30 colecionáveis lendários têm vínculos com o mapa. Dos 73 passos, 72 têm pelo menos um ponto. A opção de iniciar nova jornada fica no menu da Graça da Mesa-Redonda. O passo de melhoria de arma aponta aos fornecedores e às pedras de forja, com a confirmação do nível máximo no checklist de Hewg. [Dados do mapa](../conteudo/mapa-elden-ring.json) · [Roteiro e checklist](../conteudo/guia-elden-ring.json) · [Atlas de Elden Ring](atlas-de-elden-ring.md)
+O mapa `1.8.0` reúne 3.450 pontos do jogo base entre as Terras Intermédias, o subterrâneo e Leyndell em cinzas. A campanha, os chefes exigidos, os três finais e os 30 colecionáveis lendários têm vínculos com o mapa. O mapa mantém os 168 marcadores do roteiro, que abrangem 72 dos 73 passos. A opção de iniciar nova jornada fica no menu da Graça da Mesa-Redonda. O passo de melhoria de arma aponta aos fornecedores e às pedras de forja, com a confirmação do nível máximo no checklist de Hewg. [Dados do mapa](../conteudo/mapa-elden-ring.json) · [Roteiro e checklist](../conteudo/guia-elden-ring.json) · [Atlas de Elden Ring](atlas-de-elden-ring.md)
 
 | Área | Pontos do roteiro |
 | --- | --- |
@@ -24,7 +24,7 @@ As descrições seguem os passos da Casa da Platina. A missão de Millicent usa 
 
 ## Integração com o guia
 
-- O catálogo registra o mapa `1.7.0` e o guia `1.0.1`. A quarta aba **Mapa interativo** abre na superfície. O seletor **Mapa** alterna entre **Terras Intermédias**, **Subterrâneo das Terras Intermédias**, **Leyndell, Capital em Cinzas** e **Reino das Sombras · DLC**. Na superfície, **Centralizar** abre a vista que preenche a altura. Nas outras cartas, encaixa o enquadramento da área cartografada na janela. **Afastar** permite mais um passo após esse enquadramento. [Catálogo](../conteudo/catalogo-dos-guias.json) · [Visualizador](../src/mapa-da-regiao.tsx)
+- O catálogo registra o mapa `1.8.0` e o guia `1.0.1`. A quarta aba **Mapa interativo** abre na superfície. O seletor **Mapa** alterna entre **Terras Intermédias**, **Subterrâneo das Terras Intermédias**, **Leyndell, Capital em Cinzas** e **Reino das Sombras · DLC**. Na superfície, **Centralizar** abre a vista que preenche a altura. Nas outras cartas, encaixa o enquadramento da área cartografada na janela. **Afastar** permite mais um passo após esse enquadramento. [Catálogo](../conteudo/catalogo-dos-guias.json) · [Visualizador](../src/mapa-da-regiao.tsx)
 - **Ver locais deste passo no mapa** abre a carta do marcador e aproxima o local. O cartão de cada entrada tem um link para a chegada. Os pontos de chegada remetem à entrada de origem. **Ver no roteiro** abre o passo principal e **Outros passos neste local** reúne destinos adicionais. Os vínculos da conquista e do checklist ficam nos pontos onde a ação é feita dentro da área. [Vínculos no roteiro](../src/interface-do-guia-oficial.tsx) · [Cartões do mapa](../src/mapa-da-ficha-oficial.tsx)
 - Use **Camadas** para filtrar Graças, chefes, masmorras, personagens, coletas e outras categorias. A busca consulta todos os pontos da carta ativa e a seleção aproxima o ponto. A marcação de ponto fica separada por jogo e edição. Os vínculos exibem um desbloqueio ou uma coleta quando a ficha já tem essa informação. Marcar um ponto visitado afeta o contador do mapa. [Estado da ficha e do mapa](../src/mapa-da-ficha-oficial.tsx)
 - Cadastre o ponto no plano de origem. Use `capitulo` e `passo` para o destino principal, `passosRelacionados` para outros passos e `destinosNoMapa` para IDs de marcadores de acesso ou de chegada. O leitor exige que todos os destinos existam no mesmo pacote de mapa. Preserve os IDs existentes para manter os endereços e as marcações salvas. [Formato do mapa](../src/mapa-online.ts)
@@ -32,4 +32,4 @@ As descrições seguem os passos da Casa da Platina. A missão de Millicent usa 
 
 ## Estado da conferência
 
-A leitura dos dados confirmou a contagem, os IDs e as coordenadas anteriores, os destinos dos links e a disponibilidade de uma amostra dos blocos de Leyndell em cinzas. A câmera, o alinhamento dos pontos em jogo, a navegação por teclado e a persistência no aplicativo ficam pendentes. [Verificações de versão](verificacoes-de-versao.md#atlas-de-elden-ring--20-de-dezembro-de-2026)
+A leitura dos dados confirmou que a retirada dos saques e consumíveis preservou os IDs, as coordenadas e os vínculos dos pontos mantidos. A câmera, o alinhamento dos pontos em jogo, a navegação por teclado e a persistência no aplicativo ficam pendentes. [Verificações de versão](verificacoes-de-versao.md#recorte-do-mapa-de-elden-ring--20-de-dezembro-de-2026)

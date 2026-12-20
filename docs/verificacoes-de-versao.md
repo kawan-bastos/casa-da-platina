@@ -1,5 +1,11 @@
 # Verificações de versão
 
+## Recorte do mapa de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.8.0` tem 3.450 marcadores no jogo base e 1.113 em Shadow of the Erdtree. A geração retirou 6.137 saques de inimigos, 2.051 consumíveis e materiais de fabricação, e 60 pilhas de munição classificadas como armas. Os 168 marcadores ligados ao roteiro e os destinos de travessia continuam disponíveis. A comparação dos dados confirmou que cada ponto mantido conserva o ID, as coordenadas e o conteúdo do cartão.
+
+A conferência visual e durante a partida fica pendente. Entrega em commits locais, sem compilar, executar testes ou fazer push. [Cobertura atual](atlas-de-elden-ring.md)
+
 ## Atlas de Elden Ring · 20 de dezembro de 2026
 
 O mapa `1.7.0` reúne 9.415 pontos no jogo base e 3.396 em Shadow of the Erdtree. A leitura dos arquivos confirmou 12.811 IDs únicos, a preservação dos 362 marcadores existentes e a resolução dos destinos de travessia. O pacote compacto com metadados ocupa 4.090.634 bytes, abaixo do limite de 4 MiB. Três blocos de Leyndell em cinzas responderam na origem.
