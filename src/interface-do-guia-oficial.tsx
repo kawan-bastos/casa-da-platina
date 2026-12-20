@@ -237,6 +237,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
       {(secao.parte === 'jogo-base' || secao.parte === 'expansoes') && <ObjetivosDoGuia key={`${edicao.id}-${idDaSecao(secao)}`}
         objetivos={objetivos.filter((meta) => secao.expansao ? porMeta.get(meta.identificador)?.expansao === secao.expansao : meta.dlc === null)}
         rotulo={rotulo} concluidas={marcadas} sincronizadas={sincronizadas ?? new Set()} alvo={alvo} icone={(meta) => icone(porMeta.get(meta.identificador)!)}
+        progressoDisponivel={mostrarContagem}
         controles={avancado && <SeletorDeSpoilers modo={avancado.modo_spoilers} gravando={progresso.gravando}
           aoAlterar={(modo) => void progresso.salvar({ tipo: 'modo_spoilers', modo }, 'roteiro')} />}
         instrucoes={(meta) => !meta.spoiler || marcadas.has(meta.identificador) || alvo === `guia-conquista-${meta.identificador}`

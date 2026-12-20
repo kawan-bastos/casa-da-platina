@@ -98,7 +98,7 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   const sincronizadas = conquistasSteamDaFichaOficial(edicao.steam, rastreamento);
   const marcadas = sincronizadas ?? new Set(!appSteam && progresso.estado.estado === 'pronto'
     ? progresso.estado.progresso.conquistas_concluidas : []);
-  const mostrarContagem = appSteam ? Boolean(sincronizadas) : progresso.estado.estado === 'pronto';
+  const mostrarContagem = Boolean(sincronizadas) || marcadas.size > 0;
   const conquistaSelecionada = destino?.secao === 'conquistas' ? destino.conquista : undefined;
   const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
     id_aplicativo_steam: appSteam ?? dados.edicoes.find((item) => item.steam)?.steam?.appId ?? null };

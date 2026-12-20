@@ -132,7 +132,7 @@ function ProgressoDaPlatinaNoGuia({ plataforma, conquistas, concluidas, idDaPlat
   const resumo = <>
     <span className="leitura-do-progresso-da-platina">
       <span className="texto-do-progresso-da-platina">
-        <strong>{playStation ? 'Progresso rumo à platina' : 'Progresso rumo à platina'}</strong>
+        <strong>{playStation ? 'Progresso rumo à platina' : 'Progresso rumo a 100%'}</strong>
         <span className="contagem-do-progresso-da-platina">
           <b>{meta.marcadas} de {meta.total}</b> {rotulo} {playStation ? 'do jogo base' : 'da lista completa'}
         </span>
@@ -384,11 +384,12 @@ export function InstrucoesDoGuia({ texto, numerar = false }: { texto: string; nu
 type OrientacaoDaConquista = { titulo: string; onde: string; como: string; antes?: string; conferir?: string };
 
 export function ObjetivosDoGuia({ objetivos, concluidas, sincronizadas, rotulo, alvo, controles, resumo, detalhes,
-  icone, instrucoes, passos }: {
+  icone, instrucoes, passos, progressoDisponivel = true }: {
   objetivos: readonly (Conquista & { gamerscore?: number; grau?: string })[];
   concluidas: ReadonlySet<string>;
   sincronizadas: ReadonlySet<string>;
   rotulo: string;
+  progressoDisponivel?: boolean;
   alvo?: string;
   controles?: ReactNode;
   resumo?: ReactNode;
@@ -402,7 +403,8 @@ export function ObjetivosDoGuia({ objetivos, concluidas, sincronizadas, rotulo, 
   const resultados = objetivos.filter(({ identificador, titulo }) => alvo === `guia-conquista-${identificador}`
     || normalizarTextoDeBusca(titulo).includes(termo));
   return <>
-    <p role="status">{objetivos.filter(({ identificador }) => concluidas.has(identificador)).length} de {objetivos.length} {rotulo}{resumo}</p>
+    <p role="status">{progressoDisponivel && <>{objetivos.filter(({ identificador }) => concluidas.has(identificador)).length} de </>}
+      {objetivos.length} {rotulo}{resumo}{!progressoDisponivel && ' · Progresso indisponível'}</p>
     <div className="controles-dos-objetivos-guia">
       <BuscaDeConquistasDaFicha rotulo={`Buscar ${rotulo} neste grupo`} placeholder={`Buscar ${rotulo}…`}
         valor={busca} aoBuscar={definirBusca} />

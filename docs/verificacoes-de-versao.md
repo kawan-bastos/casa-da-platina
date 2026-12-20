@@ -3,7 +3,9 @@
 ## Guia de Elden Ring · 20 de dezembro de 2026
 
 - As listas foram comparadas com a Steam, o Xbox e as duas edições PlayStation. Os IDs oficiais da Steam e os arquivos de ícone vieram do esquema local do AppID `1245620`. As sete capturas foram selecionadas a partir da galeria Steam. [Cobertura e fontes](guia-de-elden-ring.md)
+- A revisão `1.0.1` percorreu os 17 capítulos, os 73 passos, os 30 lendários e as condições dos três finais. A conferência local incluiu 42 objetivos em cada edição, 1.000 G no Xbox, os graus das duas listas PlayStation e os destinos de capítulos, passos e itens. O pacote registra Margit como perdível antes de Morgott e detalha atalhos e desvios em várias regiões. [Roteiro e decisões](guia-de-elden-ring.md#roteiro-e-decisões)
 - A revisão do código acompanhou a inclusão no catálogo, o carregamento do pacote local e os vínculos entre conquistas, passos e itens. A ficha usa a mesma integração de **Iniciar platina** e de retomada dos guias oficiais. [Ficha](../src/ficha-do-guia-oficial.tsx) · [Roteiro](../src/interface-do-guia-oficial.tsx)
+- Foi corrigida a contagem de progresso da ficha genérica e de suas retomadas quando ainda faltam dados de desbloqueio. Na próxima conferência visual, compare uma edição de console, Steam ainda sem leitura e Steam sincronizada com zero desbloqueios. [Ficha](../src/ficha-do-guia-oficial.tsx) · [Retomada](../src/usar-retomadas-dos-guias.ts)
 - Ficam pendentes a conferência visual do cartão, das abas, da galeria ampliada e dos passos em janela estreita, a verificação de foco e de destinos, o player incorporado e a persistência após alternar edição e conta Steam. A campanha jogada também aguarda conferência, incluindo Seta de Gransax, Fortissax e os três finais.
 - Por solicitação do autor, a entrega ficou em commits locais, sem compilação, testes, ensaio no aplicativo, push ou publicação.
 

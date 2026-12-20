@@ -145,7 +145,9 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
     const rastreamento = resumirRastreamentoSteam(estadoSteam);
     const ativa = rastreamento.ativo || (app && edicao && edicoesIncluidas?.[app]?.includes(edicao))
       || (!appSteam && guiaOficial && edicao && edicoesOficiais.get(guiaOficial)?.includes(edicao));
-    const marcadas = appSteam ? conquistasSteamDaFichaOficial(fonte.steam, estadoSteam) : new Set(salvo.conquistas_concluidas);
+    const conclusoesLocais = salvo.conquistas_concluidas;
+    const marcadas = appSteam ? conquistasSteamDaFichaOficial(fonte.steam, estadoSteam)
+      : guiaOficial && !conclusoesLocais.length ? undefined : new Set(conclusoesLocais);
     const conquistas = fonte.conquistas.filter(({ identificador }) => identificador !== fonte.platina);
     function contar(objetivos: Fonte['conquistas']) {
       return marcadas ? {
