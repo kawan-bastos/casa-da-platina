@@ -16,7 +16,7 @@ As gravações locais preservam a data por chave de progresso. Os horários de d
 
 ## Meu perfil
 
-O Perfil usa a mesma leitura de jornadas e mostra cada edição registrada dentro da linha do jogo. A ficha, a edição e o capítulo salvo são destinos oferecidos na própria lista. [Layout e contagem no Perfil](meu-perfil.md)
+O Perfil usa a mesma leitura de jornadas e mostra a última etapa salva em cada edição registrada. O título e a capa abrem a visão geral da ficha. [Layout e contagem no Perfil](meu-perfil.md)
 
 ## Steam na ficha genérica
 

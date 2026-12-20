@@ -328,15 +328,7 @@
   pointer-events: none;
 }
 
-.edicao-no-perfil {
-  --barra-do-perfil: var(--azul-claro);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.85rem;
-}
-
-.dados-da-edicao-no-perfil { flex: 1 1 15rem; min-width: 0; }
+.edicao-no-perfil { --barra-do-perfil: var(--azul-claro); }
 .edicao-no-perfil[data-concluida] { --barra-do-perfil: var(--ouro-do-perfil); }
 .edicao-no-perfil + .edicao-no-perfil {
   margin-top: 0.5rem;
@@ -370,25 +362,10 @@
 }
 
 .capitulo-salvo-no-perfil strong { color: #f1f5f9; font-weight: 650; }
-.retomar-edicao-no-perfil {
-  gap: 0.4rem;
-  min-height: 2.2rem;
-  padding: 0.4rem 0.65rem;
-  font-size: 0.82rem;
-  text-decoration: none;
-}
-
-.retomar-edicao-no-perfil.botao-principal:hover { background: #a0def9; }
-.retomar-edicao-no-perfil.botao-secundario:hover { background: #243545; }
-.retomar-edicao-no-perfil svg { width: 0.85rem; height: 0.85rem; }
 .vazio-meu-perfil { display: grid; justify-items: start; gap: 0.65rem; }
 
 @media (max-width: 41rem) {
   .jogos-meu-perfil > li { --largura-da-capa-no-perfil: 2.5rem; }
-}
-
-@media (pointer: coarse) {
-  .retomar-edicao-no-perfil { min-height: 2.75rem; }
 }
 
 @media (41rem < width < 75rem) {

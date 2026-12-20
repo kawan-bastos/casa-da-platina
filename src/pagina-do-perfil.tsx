@@ -70,8 +70,8 @@ function rotuloDeConclusao({ conclusao }: EdicaoNoPerfil) {
   return '100%';
 }
 
-function ProgressoDaEdicao({ edicao, retomadaPrincipal }: { edicao: EdicaoNoPerfil; retomadaPrincipal: boolean }) {
-  const { plataforma, meta, conclusao, unidade, caminho, destino, etapa, progressoManual } = edicao;
+function ProgressoDaEdicao({ edicao }: { edicao: EdicaoNoPerfil }) {
+  const { plataforma, meta, conclusao, unidade, etapa, progressoManual, temEtapaSalva } = edicao;
   const percentual = percentualDaEdicao(edicao);
   const rotulo = nomeDaEdicao(edicao);
   let leitura = 'Aguardando dados da Steam';
@@ -80,21 +80,15 @@ function ProgressoDaEdicao({ edicao, retomadaPrincipal }: { edicao: EdicaoNoPerf
     leitura = `${meta.marcados} de ${meta.total} ${unidade}${plataforma === 'playstation' ? ' do jogo base' : ''}`;
   } else if (progressoManual) leitura = `Sem ${unidade} registrados no app`;
   return <li className="edicao-no-perfil" data-concluida={concluiu(edicao) || undefined}>
-    <div className="dados-da-edicao-no-perfil">
-      <div className="leitura-da-edicao-no-perfil">
-        <span className="plataforma-no-perfil">{plataforma && <SimboloDaPlataforma plataforma={plataforma} />}{rotulo}</span>
-        <span>{leitura}</span>
-        {percentual !== null && <strong>{conclusao ? rotuloDeConclusao(edicao) : `${percentual}%`}</strong>}
-      </div>
-      {percentual !== null && <progress max={100} value={percentual} aria-label={`Progresso de ${edicao.titulo} em ${rotulo}`} />}
-      <p className="capitulo-salvo-no-perfil">{etapa
-        ? <>Última etapa salva · <strong>{etapa.titulo}</strong></>
-        : edicao.temEtapaSalva ? 'O nome da etapa salva está indisponível neste guia.' : 'Nenhuma etapa salva'}</p>
+    <div className="leitura-da-edicao-no-perfil">
+      <span className="plataforma-no-perfil">{plataforma && <SimboloDaPlataforma plataforma={plataforma} />}{rotulo}</span>
+      <span>{leitura}</span>
+      {percentual !== null && <strong>{conclusao ? rotuloDeConclusao(edicao) : `${percentual}%`}</strong>}
     </div>
-    {etapa && <a className={`botao ${retomadaPrincipal ? 'botao-principal' : 'botao-secundario'} retomar-edicao-no-perfil`}
-      href={caminho(destino, 'perfil')} aria-label={`Retomar roteiro de ${edicao.titulo} em ${rotulo}: ${etapa.titulo}`}>
-      Retomar roteiro <Icone nome="avancar" />
-    </a>}
+    {percentual !== null && <progress max={100} value={percentual} aria-label={`Progresso de ${edicao.titulo} em ${rotulo}`} />}
+    <p className="capitulo-salvo-no-perfil">{etapa
+      ? <>Última etapa salva · <strong>{etapa.titulo}</strong></>
+      : temEtapaSalva ? 'O nome da etapa salva está indisponível neste guia.' : 'Nenhuma etapa salva'}</p>
   </li>;
 }
 
@@ -222,7 +216,6 @@ export function PaginaDoPerfil({ catalogo, titulo, aoRecarregarCatalogo }: {
               ? `${resultados.length} ${resultados.length === 1 ? 'jogo' : 'jogos'}` : 'Nenhum jogo encontrado.'}</p>
             {resultados.length > 0 && <ul className="jogos-meu-perfil">
               {resultados.map((jogo) => {
-                const retomadaUnica = jogo.edicoes.filter(({ etapa }) => etapa).length === 1;
                 const temEdicaoConcluida = jogo.edicoes.some(concluiu);
                 return <li key={jogo.id}>
                   <h3>
@@ -235,8 +228,7 @@ export function PaginaDoPerfil({ catalogo, titulo, aoRecarregarCatalogo }: {
                       {jogo.titulo}
                     </a>
                   </h3>
-                  <ul>{jogo.edicoes.map((edicao) => <ProgressoDaEdicao key={edicao.chave} edicao={edicao}
-                    retomadaPrincipal={retomadaUnica} />)}</ul>
+                  <ul>{jogo.edicoes.map((edicao) => <ProgressoDaEdicao key={edicao.chave} edicao={edicao} />)}</ul>
                 </li>;
               })}
             </ul>}
