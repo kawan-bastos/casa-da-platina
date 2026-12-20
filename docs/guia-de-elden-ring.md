@@ -2,7 +2,7 @@
 
 ## Cobertura editorial
 
-O guia cobre a platina ou o 100% da lista do jogo base de Elden Ring. O roteiro passa pela campanha, por todos os chefes exigidos, pelos quatro conjuntos lendários, pela melhoria de uma arma ao máximo e pelos três finais da lista. O mapa interativo mostra a superfície das Terras Intermédias em uma vista única, com os primeiros 19 pontos do roteiro em Limgrave. [Cobertura do mapa](mapa-de-limgrave.md)
+O guia cobre a platina ou o 100% da lista do jogo base de Elden Ring. O roteiro passa pela campanha, por todos os chefes exigidos, pelos quatro conjuntos lendários, pela melhoria de uma arma ao máximo e pelos três finais da lista. O mapa interativo mostra as Terras Intermédias em uma vista única, com 112 marcadores que incluem os acessos a objetivos subterrâneos. [Cobertura do mapa](mapa-de-limgrave.md)
 
 | Plataforma | Edição | Meta |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ A revisão acrescentou instruções para a rota lateral de Tempesvéu, os atalho
 - Um futuro debug compilado a partir desta revisão pode abrir a ficha pelo catálogo, em `#/jogos/guia/elden-ring`, usando o pacote incluído. O catálogo do app conserva as entradas incluídas ausentes no catálogo publicado. Quando publicado, o pacote usa o mesmo ID e pode receber revisões pelo Pages. [Pacotes incluídos](../src/fichas-oficiais-incluidas.ts) · [Publicação de conteúdo](publicar-guias-no-github-pages.md#adicionar-um-jogo-pela-ficha-genérica)
 - Etapas e itens usam as chaves da ficha oficial por edição. Na Steam, os 42 vínculos `ACH00` a `ACH41` e os ícones foram extraídos do esquema local oficial do AppID `1245620`. Os desbloqueios seguem o AppID e a conta ativa no leitor compartilhado. PS4 e PS5 têm IDs próprios de edição e compartilham a definição do troféu de platina. Xbox One e Series compartilham a lista de Entrega Inteligente. [Progresso e retomada](progresso-da-platina-e-retomada.md#steam-na-ficha-genérica)
 - A ficha genérica informa **Progresso indisponível** quando ainda faltam dados de desbloqueio. As edições de console salvam início da jornada, etapas e checklist localmente. Os desbloqueios automáticos vêm da Steam. O resumo usa **Progresso rumo à platina** no PlayStation e **Progresso rumo a 100%** na Steam e no Xbox. [Ficha genérica](../src/ficha-do-guia-oficial.tsx) · [Padrão de interface](interface-dos-guias.md#progresso-no-guia)
-- Os IDs dos passos são estáveis dentro de cada capítulo. Uma conquista pode apontar aos passos que explicam seu requisito. **Ver no roteiro** abre o primeiro passo vinculado. Os passos e colecionáveis sinalizam os itens exatos do checklist. Os 19 marcadores de Limgrave usam esses mesmos IDs para os vínculos de ida e volta. [Mapa de Limgrave](mapa-de-limgrave.md#integração-com-o-guia) · [Interface compartilhada](../src/interface-do-guia-oficial.tsx)
+- Os IDs dos passos são estáveis dentro de cada capítulo. Uma conquista pode apontar aos passos que explicam seu requisito. **Ver no roteiro** abre o primeiro passo vinculado. Os passos e colecionáveis sinalizam os itens exatos do checklist. Quando um marcador atende mais de um passo, o cartão lista os destinos adicionais em **Outros passos neste local**. [Mapa das Terras Intermédias](mapa-de-limgrave.md#integração-com-o-guia) · [Interface compartilhada](../src/interface-do-guia-oficial.tsx)
 
 ## Mídias e validação
 

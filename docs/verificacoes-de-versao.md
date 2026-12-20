@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Mapa do roteiro de Elden Ring · 20 de dezembro de 2026
+
+O mapa `1.3.0` soma 112 pontos em uma única área. A leitura dos dados confirmou as coordenadas e os IDs preservados dos 19 pontos anteriores, os vínculos para 72 passos e os 30 colecionáveis lendários. O zoom mínimo passou a usar a altura do painel, inclusive no retorno por **Centralizar**. Ficam pendentes o enquadramento em janela e tela cheia, o alinhamento no terreno, a navegação do mapa ao roteiro e a persistência ao alternar edições. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Mapa, fontes e cobertura](mapa-de-limgrave.md)
+
 ## Mapa contínuo de Elden Ring · 20 de dezembro de 2026
 
 O mapa `1.2.0` usa a extensão inteira da superfície das Terras Intermédias em uma vista contínua. A leitura dos dados confirmou a preservação dos 19 marcadores de Limgrave e de seus destinos no guia. Ficam pendentes a conferência da visão inicial em janela larga e estreita, a aproximação ao abrir um marcador e o retorno por **Centralizar**. Entrega local sem compilação, testes, push ou publicação. [Mapa e cobertura](mapa-de-limgrave.md)

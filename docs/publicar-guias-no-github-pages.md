@@ -82,9 +82,9 @@ Acrescente `"mapa": { "formato": 2, "versao": "1.0.0" }` à entrada do jogo no c
 }
 ```
 
-As coordenadas têm origem no canto superior esquerdo da imagem. O campo opcional `icone` aceita um endereço de mídia oficial na camada ou no ponto. Os campos `capitulo`, `conquistas` e `itens` usam IDs do guia publicado e habilitam links de ida e volta. Com `capitulo` e `passo`, a relação também aparece dentro do passo e o retorno abre o ponto exato do roteiro. Use um ID único para cada ponto no jogo e mantenha-o nas revisões. A marcação de ponto fica separada das conquistas e do checklist, por jogo e edição.
+As coordenadas têm origem no canto superior esquerdo da imagem. O campo opcional `icone` aceita um endereço de mídia oficial na camada ou no ponto. Os campos `capitulo`, `conquistas` e `itens` usam IDs do guia publicado e habilitam links de ida e volta. Com `capitulo` e `passo`, a relação também aparece dentro do passo e o retorno abre o ponto exato do roteiro. Com um capítulo principal, `passosRelacionados` aceita uma lista adicional de pares `{ "capitulo": "...", "passo": "..." }`. O mesmo marcador passa a aparecer nesses passos e seus links ficam no cartão do ponto. Use um ID único para cada ponto no jogo e mantenha-o nas revisões. A marcação de ponto fica separada das conquistas e do checklist, por jogo e edição.
 
-Elden Ring inclui os dados e os símbolos nos fontes do aplicativo. O mapa usa `imagem` vazia e `terreno`, com fonte reconhecida pelo leitor, limites e faixa de zoom. Com `visaoGeral: true`, o leitor enquadra o terreno inteiro ao abrir e omite o seletor quando o mapa tem uma única área. A cartografia 2D é carregada da origem cadastrada. [Exemplo das Terras Intermédias](mapa-de-limgrave.md#integração-com-o-guia)
+Elden Ring inclui os dados e os símbolos nos fontes do aplicativo. O mapa usa `imagem` vazia e `terreno`, com fonte reconhecida pelo leitor, limites e faixa de zoom. Com `visaoGeral: true`, o leitor abre no centro do terreno e limita o afastamento pela altura do painel. O seletor fica oculto quando o mapa tem uma única área. A cartografia 2D é carregada da origem cadastrada. [Exemplo das Terras Intermédias](mapa-de-limgrave.md#integração-com-o-guia)
 
 ## Adicionar um jogo pela ficha genérica
 

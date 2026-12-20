@@ -11,7 +11,7 @@ As 16 inserções de vídeo usam o player compartilhado. Galeria, ícones e víd
 - **Abyx Gaming.** Percurso pelas estátuas na rua e nos telhados. [Quatro estátuas de Ordina](https://www.youtube.com/watch?v=t-zzWhd75HE&t=25s)
 - **kasplat.** Travessia desde a arena da Dupla da Pele Divina até a Grande Ponte, com coletas opcionais. [Farum Azula](https://www.youtube.com/watch?v=jl_cfI2fJLY)
 
-A cartografia 2D de Limgrave é de FromSoftware e Bandai Namco, em arquivos servidos pelo guia comunitário ER 100% a partir do Fextralife. Os símbolos dos marcadores são da Casa da Platina. A origem, o plano e as relações do roteiro estão registrados no mapa. [Cartografia e fontes de Limgrave](mapa-de-limgrave.md#cartografia-referências-e-créditos)
+A cartografia 2D das Terras Intermédias é de FromSoftware e Bandai Namco, em arquivos servidos pelo guia comunitário ER 100% a partir do Fextralife. As coordenadas dos novos pontos consultam a camada de superfície do ER 100%. As descrições e os símbolos dos marcadores são da Casa da Platina. [Cartografia, coordenadas e fontes](mapa-de-limgrave.md#cartografia-referências-e-créditos)
 
 ## Mapas incluídos de The Witcher 3
 
