@@ -41,6 +41,7 @@ type PontoDoMapa = ({ tipo: 'circulo'; ponto: CircleMarker } | { tipo: 'icone'; 
 
 const margem = { padding: [12, 12] as [number, number], animate: false };
 const margemTotal = point(24, 24);
+const passoDoZoom = 0.25;
 const zoomDosPontosNaVisaoGeral = 4;
 
 class CamadaTmsPlana extends TileLayer {
@@ -91,7 +92,7 @@ export default memo(function MapaDaRegiao({
       zoomControl: false,
       minZoom: cartografia ? cartografia.zoomMinimo - 2 : -8,
       maxZoom: cartografia ? cartografia.zoomMaximoDeVisualizacao ?? cartografia.zoomMaximo + 1 : 4,
-      zoomSnap: 0.25,
+      zoomSnap: passoDoZoom,
       zoomDelta: 0.5,
       zoomAnimation: false,
       fadeAnimation: !cartografia,
@@ -99,18 +100,22 @@ export default memo(function MapaDaRegiao({
       maxBoundsViscosity: 1,
       trackResize: false,
     }).fitBounds(limites, margem);
-    const zoomDoEnquadramento = () => cartografia?.visaoGeral
-      ? mapaLocal.getBoundsZoom(limites, false, margemTotal) : mapaLocal.getBoundsZoom(limites, true);
+    const zoomParaPreencherAltura = () => {
+      const alturaDoPainel = mapaLocal.getSize().y;
+      if (!alturaDoPainel) return mapaLocal.getMinZoom();
+      const alturaDoTerreno = mapaLocal.project(limites.getSouthWest(), 0).y - mapaLocal.project(limites.getNorthEast(), 0).y;
+      const zoom = mapaLocal.getScaleZoom(alturaDoPainel / alturaDoTerreno, 0);
+      return Math.ceil(zoom / passoDoZoom) * passoDoZoom;
+    };
+    const zoomDoEnquadramento = () => cartografia?.visaoGeral ? zoomParaPreencherAltura() : mapaLocal.getBoundsZoom(limites, true);
     function ajustarAfastamento() {
       if (!cartografia) return;
-      // Libera o limite anterior para calcular um novo enquadramento ao reduzir a janela.
-      if (cartografia.visaoGeral) mapaLocal.setMinZoom(cartografia.zoomMinimo - 2);
       const zoomMinimo = cartografia.visaoGeral ? zoomDoEnquadramento()
         : zoomMinimoDoTerreno(mapaLocal.getBoundsZoom(limites), zoomDoEnquadramento(), mapaLocal.getMaxZoom());
       mapaLocal.setMinZoom(Math.min(zoomMinimo, mapaLocal.getMaxZoom()));
     }
     ajustarAfastamento();
-    if (cartografia && !cartografia.visaoGeral) mapaLocal.setZoom(zoomDoEnquadramento());
+    if (cartografia) mapaLocal.setZoom(zoomDoEnquadramento());
     control.zoom({ zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar', position: cartografia || integrado ? 'bottomright' : 'topleft' }).addTo(mapaLocal);
     if (cartografia) control.attribution({ prefix: false })
       .addAttribution(cartografia.credito ?? '© CD PROJEKT RED · <a href="https://github.com/witcher3map/witcher3map" target="_blank" rel="noopener noreferrer">Witcher 3 Map</a>')
@@ -121,7 +126,8 @@ export default memo(function MapaDaRegiao({
     const observarTamanho = new ResizeObserver(() => {
       if (!elemento.clientWidth || !elemento.clientHeight) return;
       const enquadrado = mapaLocal.getZoom() <= mapaLocal.getBoundsZoom(limites, false, margemTotal);
-      const aproximacaoRelativa = mapaLocal.getZoom() - zoomDoEnquadramento();
+      const zoomAnterior = cartografia?.visaoGeral ? mapaLocal.getMinZoom() : zoomDoEnquadramento();
+      const aproximacaoRelativa = mapaLocal.getZoom() - zoomAnterior;
       mapaLocal.invalidateSize({ animate: false });
       ajustarAfastamento();
       if (cartografia) mapaLocal.setZoom(Math.max(mapaLocal.getMinZoom(), zoomDoEnquadramento() + aproximacaoRelativa));
@@ -344,8 +350,13 @@ export default memo(function MapaDaRegiao({
         <div ref={area} className={`area-mapa${cartografia ? ' area-mapa-terreno' : ''}`} role="region" aria-label={`Mapa de ${titulo}`} />
         <button className="botao botao-secundario enquadrar-mapa" type="button" onClick={() => {
           const motor = instancia.current;
-          motor?.mapa.fitBounds(motor.limites, margem);
-          if (motor && cartografia && !cartografia.visaoGeral) motor.mapa.setZoom(motor.mapa.getBoundsZoom(motor.limites, true));
+          if (!motor) return;
+          if (cartografia?.visaoGeral) {
+            motor.mapa.setView(motor.limites.getCenter(), motor.mapa.getMinZoom(), { animate: false });
+          } else {
+            motor.mapa.fitBounds(motor.limites, margem);
+            if (cartografia) motor.mapa.setZoom(motor.mapa.getBoundsZoom(motor.limites, true));
+          }
         }}>{cartografia || integrado ? 'Centralizar' : 'Enquadrar região'}</button>
       </div>
       {imagem === 'carregando' && <p className="contagem" role="status">{cartografia ? `Carregando terreno de ${titulo}…` : 'Carregando imagem da região…'}</p>}
