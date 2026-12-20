@@ -147,6 +147,8 @@ Antes de distribuir a versão, confira os recursos Steam online com um perfil au
 
 ## Progresso e recuperação
 
+**Configurações → Sincronização** está em manutenção. A aba exibe o aviso de disponibilidade no mesmo layout de **Aparência**.
+
 O progresso é salvo no computador. Você pode marcar conquistas e itens de checklist, salvar a etapa atual, fechar o aplicativo e retomar de onde parou. Se a conexão cair, o app mantém as marcações e os conteúdos já gravados no dispositivo. A conexão é necessária para baixar guias publicados e consultar dados atualizados da Steam. [Testar mapas e progresso](#testar-um-mapa-na-janela-do-windows)
 
 ### Onde os dados ficam

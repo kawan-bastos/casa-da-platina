@@ -34,6 +34,7 @@ const desenhos = {
   aparencia: 'M14.5 6.5 18 3a2.1 2.1 0 1 1 3 3l-7.5 7.5-3-3 4-4ZM10.5 10.5 8 13m5.5.5L11 16m0 0c0 2.8-2.2 5-5 5H3c1.5-1.2 1.2-2.8 1.8-4.5A4 4 0 0 1 8 13l3 3Z',
   acessibilidade: 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 10l7 1 7-1m-7 1v4m0 0-4 6m4-6 4 6',
   atualizacoes: 'M20 7a9 9 0 0 0-15 3m15-7v4h-4M4 17a9 9 0 0 0 15-3M4 21v-4h4',
+  sincronizacao: 'M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4',
   recuperacao: 'M3 12a9 9 0 1 1 2.6 6.4M3 8v4h4m5-5v5l3 2',
   avancar: 'M3 12h17m-6-6 6 6-6 6',
   chevron: 'm9 4 8 8-8 8',
