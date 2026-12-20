@@ -11,6 +11,7 @@ Cada edição mostra a **Última etapa salva** abaixo do progresso. O Perfil con
 ## Como o progresso é contado
 
 - **Jogos** e **Em progresso** contam cada jogo uma vez. **Platinas / 100%** conta cada conclusão por edição. Um mesmo jogo pode ter uma conclusão e outra edição em andamento.
+- Na lista **Meus jogos**, a capa recebe o troféu inclinado no canto inferior quando pelo menos uma das edições exibidas tiver uma platina registrada ou a lista completa de conquistas concluída. Os filtros determinam quais edições aparecem na linha.
 - **Steam** lê os desbloqueios do cliente local para o AppID e a conta selecionada. Quando o cache ainda está indisponível, a linha aguarda os dados e a barra fica oculta.
 - **Xbox** usa o progresso registrado localmente e considera a lista de conquistas da edição, incluindo as expansões cobertas. **Steam** também usa a lista completa.
 - **PlayStation** mede os troféus exigidos do jogo base. A vitrine usa o registro local do troféu de platina. Quando todos os requisitos do jogo base estão registrados e o troféu ainda não está, a linha mostra **Jogo base concluído**.

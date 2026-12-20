@@ -4,7 +4,7 @@ import { usarCatalogoDeGuiasOnline } from './catalogo-dos-guias-online';
 import { percentualDoProgresso, type EstadoCatalogo } from './dados-do-inicio';
 import { caminhoDosGuias } from './destinos-do-inicio';
 import type { PlataformaDaFicha } from './formato-do-guia-oficial';
-import { Icone } from './inicio';
+import { Icone, TrofeuDaCasa } from './inicio';
 import { CapaDoJogo } from './jogos-do-catalogo';
 import { AvatarDoJogador, EditorDoPerfil, ImagemDoPerfil, limiteDeDestaques, usePerfilDoJogador } from './perfil-do-jogador';
 import { useEstadoDasJornadas } from './rastreamento-steam';
@@ -223,12 +223,14 @@ export function PaginaDoPerfil({ catalogo, titulo, aoRecarregarCatalogo }: {
             {resultados.length > 0 && <ul className="jogos-meu-perfil">
               {resultados.map((jogo) => {
                 const retomadaUnica = jogo.edicoes.filter(({ etapa }) => etapa).length === 1;
+                const temEdicaoConcluida = jogo.edicoes.some(concluiu);
                 return <li key={jogo.id}>
                   <h3>
                     <a className="ficha-jogo-no-perfil" href={jogo.caminho(undefined, 'perfil')} aria-label={`Abrir ficha de ${jogo.titulo}`}>
-                      <span className="capa-jogo-no-perfil" aria-hidden="true">
+                      <span className="capa-jogo-no-perfil" aria-hidden="true" data-concluida={temEdicaoConcluida || undefined}>
                         <Icone nome="catalogo" />
                         <CapaDoJogo incluida={jogo.capa} />
+                        {temEdicaoConcluida && <span className="trofeu-sobre-capa-no-perfil"><TrofeuDaCasa /></span>}
                       </span>
                       {jogo.titulo}
                     </a>

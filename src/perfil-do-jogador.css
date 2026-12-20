@@ -285,7 +285,7 @@
   position: relative;
   min-height: calc(var(--largura-da-capa-no-perfil) * 1.5 + 1.5rem);
   padding: 0.75rem;
-  padding-inline-start: calc(var(--largura-da-capa-no-perfil) + 1.6rem);
+  padding-inline-start: calc(var(--largura-da-capa-no-perfil) + 2rem);
 }
 
 .jogos-meu-perfil > li + li { border-top: 1px solid var(--borda); }
@@ -301,13 +301,33 @@
   place-items: center;
   width: var(--largura-da-capa-no-perfil);
   aspect-ratio: 2 / 3;
-  overflow: hidden;
   border-radius: 0.25rem;
   color: var(--texto-secundario);
   background: #1b3241;
 }
 
-.capa-jogo-no-perfil img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.capa-jogo-no-perfil > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.capa-jogo-no-perfil[data-concluida]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ouro-do-perfil);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.trofeu-sobre-capa-no-perfil {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: -0.6rem;
+  inset-block-end: 0;
+  width: min(2.3rem, 92%);
+  transform: rotate(16deg);
+  transform-origin: center 70%;
+  filter: drop-shadow(0 2px 3px rgb(4 9 16 / 85%));
+  pointer-events: none;
+}
+
 .edicao-no-perfil {
   --barra-do-perfil: var(--azul-claro);
   display: flex;
