@@ -2,7 +2,7 @@
   "mapa": {
     "identificador": "elden-ring",
     "titulo": "Mapa de Elden Ring",
-    "credito": "Cartografia © FromSoftware e Bandai Namco. Mapa 2D servido pelo guia comunitário ER 100%, a partir do Fextralife. Marcadores do roteiro da Casa da Platina.",
+    "credito": "Cartografia © FromSoftware e Bandai Namco. Mapas 2D servidos pelo guia comunitário ER 100%, a partir do Fextralife. Marcadores da Casa da Platina.",
     "camadas": [
       {
         "identificador": "gracas",
@@ -23,6 +23,21 @@
         "identificador": "acessos",
         "titulo": "Locais e acessos",
         "icone": "https://kawan-bastos.github.io/casa-da-platina/midias/elden-ring/limgrave-acessos.png"
+      },
+      {
+        "identificador": "fragmentos-do-mapa",
+        "titulo": "Fragmentos do mapa",
+        "icone": "https://kawan-bastos.github.io/casa-da-platina/midias/elden-ring/limgrave-coletas.png"
+      },
+      {
+        "identificador": "fragmentos-da-umbrarvore",
+        "titulo": "Fragmentos da Umbrárvore",
+        "icone": "https://kawan-bastos.github.io/casa-da-platina/midias/elden-ring/limgrave-coletas.png"
+      },
+      {
+        "identificador": "cinzas-espirituais-reverenciadas",
+        "titulo": "Cinzas Espirituais Reverenciadas",
+        "icone": "https://kawan-bastos.github.io/casa-da-platina/midias/elden-ring/limgrave-coletas.png"
       }
     ],
     "regioes": [
@@ -3261,9 +3276,1960 @@
             "termos_busca": "Remembrance of the Blood Lord",
             "capitulo": "mohgwyn",
             "passo": "mohg-sangue",
+            "destinosNoMapa": [
+              "dlc-casulo-empireo"
+            ],
             "conquistas": [
               "mohg-lorde-do-sangue"
             ],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-casulo-empireo",
+            "titulo": "Casulo do Empíreo · acesso ao Reino das Sombras",
+            "camada": "acessos",
+            "x": 145.688,
+            "y": 181.906,
+            "texto": "Com a expansão instalada, derrote Radahn, Flagelo Estelar, e Mohg, Lorde do Sangue. Após a luta em Mohgwyn, toque o braço que sai do casulo para viajar ao Reino das Sombras.",
+            "termos_busca": "Cocoon of the Empyrean",
+            "destinosNoMapa": [
+              "dlc-planicie-sepulcral"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          }
+        ]
+      },
+      {
+        "identificador": "reino-das-sombras",
+        "titulo": "Reino das Sombras · DLC",
+        "imagem": "",
+        "largura": 256,
+        "altura": 256,
+        "terreno": {
+          "fonte": "reino-das-sombras",
+          "visaoGeral": true,
+          "limites": {
+            "sul": -256,
+            "oeste": 0,
+            "norte": 0,
+            "leste": 256
+          },
+          "enquadramento": {
+            "sul": -200,
+            "oeste": 79,
+            "norte": -94,
+            "leste": 174
+          },
+          "zoomMinimo": 0,
+          "zoomMaximo": 6
+        },
+        "marcadores": [
+          {
+            "identificador": "dlc-planicie-sepulcral",
+            "titulo": "Planície Sepulcral · chegada à DLC",
+            "camada": "gracas",
+            "x": 112.2229475587187,
+            "y": 160.96875,
+            "texto": "Acenda a primeira Graça ao sair para a planície. Siga a nordeste pelo caminho das ruínas para pegar o primeiro fragmento do mapa.",
+            "termos_busca": "Gravesite Plain",
+            "destinosNoMapa": [
+              "dlc-casulo-empireo",
+              "dlc-mapa-planicie",
+              "dlc-cruz-tres-caminhos"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cruz-tres-caminhos",
+            "titulo": "Cruz dos Três Caminhos",
+            "camada": "gracas",
+            "x": 110.54207483206909,
+            "y": 148.015625,
+            "texto": "O caminho oeste leva ao portão de Belurat. A estrada a nordeste cruza a ponte para o Castelo Ensis. Freyja e o Chifrudo aparecem aqui no início da DLC.",
+            "termos_busca": "Three-Path Cross",
+            "destinosNoMapa": [
+              "dlc-cruz-portao-belurat",
+              "dlc-frente-ensis"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cruz-portao-belurat",
+            "titulo": "Cruz do Portão Principal de Belurat",
+            "camada": "gracas",
+            "x": 102.52725093104551,
+            "y": 147.296875,
+            "texto": "Fale com Ansbach e Moore perto da cruz. Suba a escadaria oeste e abra os portões para entrar em Belurat.",
+            "termos_busca": "Main Gate Cross",
+            "destinosNoMapa": [
+              "dlc-belurat-entrada"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-belurat-entrada",
+            "titulo": "Belurat, Assentamento da Torre",
+            "camada": "gracas",
+            "x": 99.00402566668262,
+            "y": 141.6171875,
+            "texto": "Suba pelas ruas e escadarias do assentamento rumo ao teatro. A passagem lateral perto da sala dos escorpiões esconde uma cruz e um fragmento.",
+            "termos_busca": "Belurat Tower Settlement",
+            "destinosNoMapa": [
+              "dlc-leao-dancante",
+              "dlc-fragmento-umbrarvore-17"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mausoleu-oeste",
+            "titulo": "Mausoléu Sem Nome Ocidental",
+            "camada": "acessos",
+            "x": 107.58959385281484,
+            "y": 154.265625,
+            "texto": "Entre no mausoléu a oeste da primeira Graça. A névoa leva ao Cavaleiro da Prisão Negra (Blackgaol Knight).",
+            "termos_busca": "Western Nameless Mausoleum",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-prisao-belurat",
+            "titulo": "Prisão de Belurat",
+            "camada": "acessos",
+            "x": 103.66817723565161,
+            "y": 139.8046875,
+            "texto": "Procure a entrada junto à margem oeste do lago ao norte da Planície Sepulcral. A descida pelos potes leva ao espadachim semi-humano Onze.",
+            "termos_busca": "Belurat Gaol",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-frente-ensis",
+            "titulo": "Frente do Castelo Ensis",
+            "camada": "gracas",
+            "x": 115.81702456703528,
+            "y": 138.9296875,
+            "texto": "Atravesse a ponte para chegar ao castelo. Para a Costa Cerúlea, desça pelos caminhos a sudoeste até o fundo do vale e procure a caverna do Rio Ellac.",
+            "termos_busca": "Castle Front",
+            "destinosNoMapa": [
+              "dlc-posto-ensis",
+              "dlc-rio-ellac-caverna",
+              "dlc-poco-dragao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-posto-ensis",
+            "titulo": "Posto de Controle do Castelo Ensis",
+            "camada": "gracas",
+            "x": 118.73843547226284,
+            "y": 136.2421875,
+            "texto": "Pegue o fragmento junto à cruz. Passe pelo lado baixo do pátio e suba pelo interior do castelo em direção à arena de Rellana.",
+            "termos_busca": "Castle Ensis Checkpoint",
+            "destinosNoMapa": [
+              "dlc-rellana"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cruz-estrada-principal",
+            "titulo": "Cruz da Estrada Principal · Altus de Scadu",
+            "camada": "gracas",
+            "x": 121.99526409134528,
+            "y": 134.8671875,
+            "texto": "Depois de Rellana, acenda a Graça na saída de Ensis. A estrada ao norte leva ao monólito e ao portão principal da Fortaleza das Sombras.",
+            "termos_busca": "Highroad Cross",
+            "destinosNoMapa": [
+              "dlc-mapa-altus",
+              "dlc-fortaleza-portao",
+              "dlc-ruinas-moorth"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-forte-repreensao",
+            "titulo": "Forte da Repreensão",
+            "camada": "acessos",
+            "x": 130.0036806285414,
+            "y": 145.3828125,
+            "texto": "A mola espiritual ao sul do forte permite subir pelos penhascos e alcançar Altus de Scadu pelo leste. Procure o monte de pedras se a mola estiver selada.",
+            "termos_busca": "Fort of Reprimand",
+            "destinosNoMapa": [
+              "dlc-ruinas-moorth"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-ruinas-moorth",
+            "titulo": "Ruínas de Moorth",
+            "camada": "gracas",
+            "x": 127.34026928920673,
+            "y": 134.875,
+            "texto": "Procure a grande fenda entre as ruínas. Desça pelas saliências até alcançar os túneis e suba a escada que sai na Vila de Bonny.",
+            "termos_busca": "Moorth Ruins Site of Grace",
+            "destinosNoMapa": [
+              "dlc-vila-bonny",
+              "dlc-base-rauh"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-vila-bonny",
+            "titulo": "Vila de Bonny",
+            "camada": "acessos",
+            "x": 133.55877938790897,
+            "y": 137.8671875,
+            "texto": "Procure o gesto Ó Mãe (O Mother) junto à estátua no extremo norte da vila. Para a Fortaleza das Sombras, atravesse as pontes a leste e siga pela estrada até o Distrito da Igreja.",
+            "termos_busca": "Bonny Village",
+            "destinosNoMapa": [
+              "dlc-fortaleza-distrito-igreja",
+              "dlc-fortaleza-portao-fundos"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-rio-ellac-caverna",
+            "titulo": "Caverna do Rio Ellac",
+            "camada": "gracas",
+            "x": 117.48470299559303,
+            "y": 144.7801134479456,
+            "texto": "Entre na caverna no fundo do vale. Desça o rio usando os pilares de pedra como plataformas até a Graça mais abaixo.",
+            "termos_busca": "Ellac River Cave",
+            "destinosNoMapa": [
+              "dlc-rio-ellac-jusante"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-rio-ellac-jusante",
+            "titulo": "Rio Ellac, Jusante",
+            "camada": "gracas",
+            "x": 117.77716382402669,
+            "y": 154.7421875,
+            "texto": "Desça pelas ruínas na margem da cachoeira e siga o rio até o fundo do vale. Continue pelo desfiladeiro rumo à Costa Cerúlea.",
+            "termos_busca": "Ellac River Downstream",
+            "destinosNoMapa": [
+              "dlc-costa-cerulea"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-costa-cerulea",
+            "titulo": "Costa Cerúlea",
+            "camada": "gracas",
+            "x": 120.28090537021531,
+            "y": 168.5897245957114,
+            "texto": "Siga pela costa azul até o monólito do Litoral Sul. A ponta sul dá acesso à Fissura, e a faixa costeira a leste leva às Ruínas dos Dedos de Rhia.",
+            "termos_busca": "Cerulean Coast",
+            "destinosNoMapa": [
+              "dlc-mapa-litoral",
+              "dlc-fissura-entrada",
+              "dlc-ruinas-rhia"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fissura-entrada",
+            "titulo": "Fissura do Caixão de Pedra",
+            "camada": "gracas",
+            "x": 119.39018295486774,
+            "y": 188.62868793672067,
+            "texto": "Desça pela abertura no extremo sul da costa quando o selo desaparecer. Use os caminhos de pedra rumo à cruz e às profundezas.",
+            "termos_busca": "Stone Coffin Fissure",
+            "destinosNoMapa": [
+              "dlc-fissura-cruz",
+              "dlc-fissura-profundezas"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fissura-cruz",
+            "titulo": "Cruz da Fissura",
+            "camada": "gracas",
+            "x": 123.26201434267044,
+            "y": 189.234375,
+            "texto": "Acenda a Graça e pegue o fragmento junto à cruz. Siga pelas passarelas com inimigos de pedra em direção às profundezas.",
+            "termos_busca": "Fissure Cross",
+            "destinosNoMapa": [
+              "dlc-fissura-profundezas"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fissura-profundezas",
+            "titulo": "Profundezas da Fissura",
+            "camada": "gracas",
+            "x": 128.3354450102348,
+            "y": 183.81461747813427,
+            "texto": "Da Graça, suba pela estrutura com cabeça de pedra e pule da ponta para entrar na arena do Cavaleiro Putrescente.",
+            "termos_busca": "Fissure Depths",
+            "destinosNoMapa": [
+              "dlc-cavaleiro-putrescente"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-jardim-trina",
+            "titulo": "Jardim Púrpura de Santa Trina",
+            "camada": "gracas",
+            "x": 126.02696181546654,
+            "y": 187.50483099245156,
+            "texto": "Depois da luta na Fissura, atravesse a abertura da arena para chegar a Santa Trina. Volte aqui para continuar a missão de Thiollier.",
+            "termos_busca": "Garden of Deep Purple",
+            "destinosNoMapa": [
+              "dlc-cavaleiro-putrescente"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-poco-dragao",
+            "titulo": "Poço do Dragão",
+            "camada": "acessos",
+            "x": 120.57428586524401,
+            "y": 155.6171875,
+            "texto": "Da frente de Ensis, siga a estrada sudeste além de Igon. Dentro da caverna, salte no fosso diante do altar e vença o Homem-Dragão Ancestral.",
+            "termos_busca": "Dragon's Pit",
+            "destinosNoMapa": [
+              "dlc-saida-poco-dragao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-saida-poco-dragao",
+            "titulo": "Saída do Poço do Dragão",
+            "camada": "gracas",
+            "x": 124.38748272139463,
+            "y": 156.984375,
+            "texto": "Ao sair, siga para leste rumo ao Pico Dentado ou desvie ao sul para o Grande Altar da Comunhão do Dragão.",
+            "termos_busca": "Dragon's Pit Terminus",
+            "destinosNoMapa": [
+              "dlc-altar-comunhao-dragao",
+              "dlc-pico-cume"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-altar-comunhao-dragao",
+            "titulo": "Grande Altar da Comunhão do Dragão",
+            "camada": "gracas",
+            "x": 130.86107686802626,
+            "y": 169.2947816373405,
+            "texto": "Fale com a sacerdotisa antes de derrotar Bayle. Daqui também é possível cruzar o corpo do dragão para chegar à Sepultura Oculta de Charo.",
+            "termos_busca": "Grand Altar of Dragon Communion",
+            "destinosNoMapa": [
+              "dlc-bayle"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-pico-cume",
+            "titulo": "Cume do Pico Dentado",
+            "camada": "gracas",
+            "x": 159.6799257540288,
+            "y": 165.35553306889398,
+            "texto": "Suba pelas molas espirituais e pelo desfiladeiro exposto a raios. A última Graça fica diante da arena de Bayle.",
+            "termos_busca": "Jagged Peak Summit",
+            "destinosNoMapa": [
+              "dlc-bayle"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fortaleza-portao",
+            "titulo": "Portão Principal da Fortaleza das Sombras",
+            "camada": "gracas",
+            "x": 125.38716285299762,
+            "y": 120.65625,
+            "texto": "Entre pela estrada de Altus de Scadu. A primeira arena tem o Hipopótamo Dourado. Depois, suba até a passarela dos barcos e o Depósito de Espécimes.",
+            "termos_busca": "Shadow Keep Main Gate",
+            "destinosNoMapa": [
+              "dlc-fragmento-umbrarvore-36",
+              "dlc-fortaleza-caixao",
+              "dlc-deposito-primeiro-andar"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-deposito-primeiro-andar",
+            "titulo": "Depósito de Espécimes, primeiro andar",
+            "camada": "gracas",
+            "x": 128.36276860377444,
+            "y": 117.2265625,
+            "texto": "Para Messmer, suba pelos andares internos do depósito. A saída oeste leva à muralha e à ponte para Rauh.",
+            "termos_busca": "Storehouse, First Floor",
+            "destinosNoMapa": [
+              "dlc-camara-escura",
+              "dlc-fortaleza-muralha-oeste"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-camara-escura",
+            "titulo": "Entrada da Câmara Escura",
+            "camada": "gracas",
+            "x": 126.3165761800859,
+            "y": 115.953125,
+            "texto": "Antes de entrar na névoa, recolha o fragmento junto à estátua de Marika. A luta contra Messmer dá o item usado na Árvore Seladora.",
+            "termos_busca": "Dark Chamber Entrance",
+            "destinosNoMapa": [
+              "dlc-messmer",
+              "dlc-fragmento-umbrarvore-40"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fortaleza-muralha-oeste",
+            "titulo": "Muralha Oeste da Fortaleza das Sombras",
+            "camada": "gracas",
+            "x": 123.82427015742095,
+            "y": 117.1640625,
+            "texto": "Abra a porta e atravesse a ponte comprida em direção à Torre Menor do Viaduto. Essa rota leva à parte alta das Ruínas Antigas de Rauh.",
+            "termos_busca": "West Rampart",
+            "destinosNoMapa": [
+              "dlc-rauh-leste"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fortaleza-caixao",
+            "titulo": "Caixão oculto da Fortaleza das Sombras",
+            "camada": "acessos",
+            "x": 127.94921875,
+            "y": 121.10416662693024,
+            "texto": "Na passarela dos barcos em chamas, desça pela escada de mão do lado leste. Passe atrás da queda-d’água e revele a parede ilusória para chegar ao caixão de pedra.",
+            "termos_busca": "Teleportation Coffin",
+            "destinosNoMapa": [
+              "dlc-fosso-fortaleza"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fosso-fortaleza",
+            "titulo": "Fosso da Fortaleza · chegada pelo caixão",
+            "camada": "gracas",
+            "x": 129.73114989832754,
+            "y": 122.2265625,
+            "texto": "Ao sair do caixão, acenda a Graça. Passe pelas Ruínas de Unte e siga a margem do rio em direção às catacumbas.",
+            "termos_busca": "Castle Watering Hole",
+            "destinosNoMapa": [
+              "dlc-fortaleza-caixao",
+              "dlc-rio-reclusos-jusante"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-rio-reclusos-jusante",
+            "titulo": "Rio dos Reclusos, Jusante",
+            "camada": "gracas",
+            "x": 136.02107715119104,
+            "y": 137.30261780314558,
+            "texto": "Siga a borda do precipício e desça pelas plataformas e lápides para entrar nas Catacumbas da Luz Sombria. No nível mais baixo, procure os dois hipopótamos.",
+            "termos_busca": "Recluses' River Downstream",
+            "destinosNoMapa": [
+              "dlc-catacumbas-luz-sombria",
+              "dlc-fragmento-umbrarvore-19",
+              "dlc-fragmento-umbrarvore-20"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-catacumbas-luz-sombria",
+            "titulo": "Catacumbas da Luz Sombria",
+            "camada": "acessos",
+            "x": 139.2235587358344,
+            "y": 140.7734375,
+            "texto": "Entre pela porta na parte baixa do rio e desça pelos elevadores. Acione as alavancas para acender as salas. A saída após Jori leva ao Bosque Abissal.",
+            "termos_busca": "Darklight Catacombs Site of Grace",
+            "destinosNoMapa": [
+              "dlc-jori",
+              "dlc-mapa-abismo"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-jori",
+            "titulo": "Jori, Inquisidor Ancião · saída para o Bosque",
+            "camada": "chefes",
+            "x": 145.14163462113163,
+            "y": 142.59763741794632,
+            "texto": "Vença Jori no fim das catacumbas e acenda a Graça do Cemitério Abandonado após a luta. A floresta adiante leva à Igreja Abandonada e à Mansão de Midra.",
+            "termos_busca": "Forsaken Graveyard",
+            "destinosNoMapa": [
+              "dlc-bosque-abissal"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-bosque-abissal",
+            "titulo": "Bosque Abissal",
+            "camada": "gracas",
+            "x": 137.1518122204492,
+            "y": 148.7729704674658,
+            "texto": "Passe pelas ameaças da floresta escondendo-se na vegetação. A sudoeste, encontre a trilha junto à parede que conduz à Mansão de Midra.",
+            "termos_busca": "Abyssal Woods",
+            "destinosNoMapa": [
+              "dlc-mansao-midra"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mansao-midra",
+            "titulo": "Mansão de Midra",
+            "camada": "acessos",
+            "x": 127.96805735410194,
+            "y": 159.88856995660083,
+            "texto": "Dentro da mansão, golpeie o retrato para revelar a passagem. Passe pela biblioteca e suba até a sala da luta.",
+            "termos_busca": "Midra's Manse",
+            "destinosNoMapa": [
+              "dlc-midra",
+              "dlc-cinza-reverenciada-02"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fortaleza-distrito-igreja",
+            "titulo": "Distrito da Igreja · entrada",
+            "camada": "gracas",
+            "x": 133.089928001051,
+            "y": 118.640625,
+            "texto": "Chegue pela Vila de Bonny. Cruze os telhados da área inundada, entre pela abertura da igreja e procure a alavanca que drena o distrito.",
+            "termos_busca": "Church District Entrance",
+            "destinosNoMapa": [
+              "dlc-capela-submersa",
+              "dlc-fortaleza-portao-fundos"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-capela-submersa",
+            "titulo": "Capela Submersa",
+            "camada": "gracas",
+            "x": 130.7144481984555,
+            "y": 120.296875,
+            "texto": "Depois de drenar o Distrito da Igreja, desça ao nível da rua e siga pela passagem da capela em direção à base da Umbrárvore.",
+            "termos_busca": "Sunken Chapel",
+            "destinosNoMapa": [
+              "dlc-avatar-umbrarvore"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fortaleza-portao-fundos",
+            "titulo": "Portão dos Fundos da Fortaleza das Sombras",
+            "camada": "gracas",
+            "x": 129.55829958531348,
+            "y": 115.1796875,
+            "texto": "Pela entrada do Distrito da Igreja, use os elevadores da parte traseira do Depósito até esta Graça. A porta externa dá em Gaius. Na sala lateral, faça o gesto Ó Mãe diante da estátua de Marika para abrir o caminho das Terras Interiores.",
+            "termos_busca": "Shadow Keep, Back Gate",
+            "destinosNoMapa": [
+              "dlc-gaius",
+              "dlc-terras-interiores",
+              "dlc-vila-bonny"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-terras-interiores",
+            "titulo": "Terras Interiores",
+            "camada": "gracas",
+            "x": 131.7448613998812,
+            "y": 115.6328125,
+            "texto": "Passe pela abertura revelada com o gesto Ó Mãe. Suba até a Vila dos Xamãs ou atravesse a ponte para as Ruínas dos Dedos de Dheo.",
+            "termos_busca": "Hinterland",
+            "destinosNoMapa": [
+              "dlc-vila-xamas",
+              "dlc-ruinas-dheo"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-vila-xamas",
+            "titulo": "Vila dos Xamãs",
+            "camada": "acessos",
+            "x": 141.2385163482255,
+            "y": 118.80289666756386,
+            "texto": "Siga a encosta a partir da Graça das Terras Interiores. Procure a pequena árvore dourada e, mais adiante, a figura sentada na árvore grande.",
+            "termos_busca": "Shaman Village",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-calice-umbrarvore",
+            "titulo": "Cálice da Umbrárvore",
+            "camada": "acessos",
+            "x": 128.86061641011185,
+            "y": 105.17774693915602,
+            "texto": "Depois de Gaius, ultrapasse a cabana e siga ao norte. Há cinco Fragmentos da Umbrárvore espalhados entre as raízes diante do cálice.",
+            "termos_busca": "Scadutree Chalice",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-catedral-ymir",
+            "titulo": "Catedral de Manus Metyr · Ymir e Jolán",
+            "camada": "acessos",
+            "x": 138.54360277485836,
+            "y": 130.28125,
+            "texto": "Fale com Ymir para começar a rota dos sinos. Vá primeiro às Ruínas dos Dedos de Rhia, depois a Dheo, e volte à catedral após cada sino.",
+            "termos_busca": "Cathedral of Manus Metyr",
+            "destinosNoMapa": [
+              "dlc-ruinas-rhia",
+              "dlc-ruinas-dheo",
+              "dlc-metyr"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-ruinas-rhia",
+            "titulo": "Ruínas dos Dedos de Rhia",
+            "camada": "acessos",
+            "x": 136.70723259573205,
+            "y": 161.8984375,
+            "texto": "Entre pelo lado leste da Costa Cerúlea e desça até o sino no centro da cratera. Use o colar entregue por Ymir e retorne à catedral.",
+            "termos_busca": "Finger Ruins of Rhia",
+            "destinosNoMapa": [
+              "dlc-catedral-ymir"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-ruinas-dheo",
+            "titulo": "Ruínas dos Dedos de Dheo",
+            "camada": "acessos",
+            "x": 154.22091560276036,
+            "y": 125.93517534267096,
+            "texto": "Das Terras Interiores, atravesse a ponte para o leste. Desça até o sino no centro das ruínas e retorne à catedral para avançar a missão de Ymir.",
+            "termos_busca": "Finger Ruins of Dheo",
+            "destinosNoMapa": [
+              "dlc-catedral-ymir"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-base-rauh",
+            "titulo": "Base das Ruínas Antigas de Rauh",
+            "camada": "gracas",
+            "x": 120.66007628290075,
+            "y": 121.9453125,
+            "texto": "A entrada fica na caverna ao norte de Moorth. Da Graça na base, siga pelo desfiladeiro até o monólito e as Ruínas da Cidade do Templo.",
+            "termos_busca": "Ancient Ruins Base",
+            "destinosNoMapa": [
+              "dlc-mapa-rauh"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-rauh-leste",
+            "titulo": "Ruínas Antigas de Rauh, Leste · parte alta",
+            "camada": "gracas",
+            "x": 108.78543081906801,
+            "y": 122.02369797229767,
+            "texto": "Da muralha oeste da fortaleza, atravesse o viaduto e siga pelos níveis superiores das ruínas. A ponte exposta leva ao setor oeste.",
+            "termos_busca": "Rauh Ancient Ruins, East",
+            "destinosNoMapa": [
+              "dlc-rauh-oeste"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-rauh-oeste",
+            "titulo": "Ruínas Antigas de Rauh, Oeste · parte alta",
+            "camada": "gracas",
+            "x": 104.22328027897095,
+            "y": 130.0078125,
+            "texto": "Suba pelas ruínas, atravesse a sala da podridão e procure o elevador lateral que leva à Igreja do Broto.",
+            "termos_busca": "Rauh Ancient Ruins, West",
+            "destinosNoMapa": [
+              "dlc-romina"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-igreja-broto",
+            "titulo": "Igreja do Broto · Árvore Seladora",
+            "camada": "gracas",
+            "x": 97.35560632485439,
+            "y": 128.75,
+            "texto": "Antes de usar a chama de Messmer na árvore atrás da igreja, conclua as conversas e as etapas de NPC que quer preservar. Queimar o selo abre Enir-Ilim e encerra várias missões em andamento.",
+            "termos_busca": "Church of the Bud",
+            "destinosNoMapa": [
+              "dlc-enir-primeira-ascensao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-enir-primeira-ascensao",
+            "titulo": "Primeira Ascensão de Enir-Ilim",
+            "camada": "gracas",
+            "x": 98.75940471050315,
+            "y": 135.5288519272198,
+            "texto": "Depois de queimar a Árvore Seladora, atravesse os pátios e suba as escadarias. Procure o portão que leva à Ascensão Espiral.",
+            "termos_busca": "First Rise",
+            "destinosNoMapa": [
+              "dlc-enir-ascensao-espiral"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-enir-ascensao-espiral",
+            "titulo": "Ascensão Espiral de Enir-Ilim",
+            "camada": "gracas",
+            "x": 94.51953553395174,
+            "y": 135.3515625,
+            "texto": "Suba pelos telhados e pelas torres para chegar à Câmara de Purificação. Há também uma passagem de saltos para uma área escondida de Belurat.",
+            "termos_busca": "Spiral Rise",
+            "destinosNoMapa": [
+              "dlc-fragmento-umbrarvore-18",
+              "dlc-enir-leda"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-enir-leda",
+            "titulo": "Antessala da Câmara de Purificação · Leda",
+            "camada": "gracas",
+            "x": 93.90258850916234,
+            "y": 140.66289067268372,
+            "texto": "Antes de tocar o sinal vermelho adiante, finalize as missões dos aliados que pretende convocar. O confronto ocorre na câmara depois da Graça.",
+            "termos_busca": "Cleansing Chamber Anteroom",
+            "destinosNoMapa": [
+              "dlc-enir-escadaria-divindade"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-enir-escadaria-divindade",
+            "titulo": "Escadaria do Portão da Divindade",
+            "camada": "gracas",
+            "x": 97.44526390435816,
+            "y": 138.22234825732934,
+            "texto": "Depois do confronto com Leda, pegue o elevador e acenda a Graça antes da última névoa de Enir-Ilim.",
+            "termos_busca": "Divine GateFront Staircase",
+            "destinosNoMapa": [
+              "dlc-enir-chefe-final"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-leao-dancante",
+            "titulo": "Leão Dançante, Besta Divina",
+            "camada": "chefes",
+            "x": 99.94526934763884,
+            "y": 138.03125,
+            "texto": "Suba por Belurat até o teatro. Após vencer o Leão Dançante, acenda a Graça e use o elevador lateral para alcançar o altar acima da arena.",
+            "termos_busca": "Remembrance of the Dancing Lion",
+            "destinosNoMapa": [
+              "dlc-cinza-reverenciada-10"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-rellana",
+            "titulo": "Rellana, Cavaleira das Luas Gêmeas",
+            "camada": "chefes",
+            "x": 121.19178609372145,
+            "y": 136.7890625,
+            "texto": "Passe pela Câmara do Lorde no Castelo Ensis e entre na arena. A porta do outro lado abre a saída para Altus de Scadu.",
+            "termos_busca": "Remembrance of the Twin Moon Knight",
+            "destinosNoMapa": [
+              "dlc-cruz-estrada-principal"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-messmer",
+            "titulo": "Messmer, o Empalador",
+            "camada": "chefes",
+            "x": 125.65266504282765,
+            "y": 114.4609375,
+            "texto": "Suba pelo Depósito de Espécimes até a Câmara Escura. A vitória entrega a chama usada na Árvore Seladora, atrás da Igreja do Broto.",
+            "termos_busca": "Remembrance of the Impaler",
+            "destinosNoMapa": [
+              "dlc-igreja-broto"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-romina",
+            "titulo": "Romina, Santa do Broto",
+            "camada": "chefes",
+            "x": 97.16854102065919,
+            "y": 128.21236991882324,
+            "texto": "Entre na igreja pela parte alta das Ruínas Antigas de Rauh. Atravesse a arena após a luta para alcançar a Árvore Seladora.",
+            "termos_busca": "Remembrance of the Saint of the Bud",
+            "destinosNoMapa": [
+              "dlc-igreja-broto"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-enir-chefe-final",
+            "titulo": "Chefe final de Enir-Ilim",
+            "camada": "chefes",
+            "x": 96.53539316073528,
+            "y": 136.1484375,
+            "texto": "Suba a Escadaria do Portão da Divindade e atravesse a última névoa. Reforce a Bênção do Reino das Sombras em uma Graça antes da luta.",
+            "termos_busca": "Remembrance of a God and a Lord Promised Consort Radahn Radahn Consorte Prometido",
+            "destinosNoMapa": [
+              "dlc-enir-escadaria-divindade"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-gaius",
+            "titulo": "Comandante Gaius",
+            "camada": "chefes",
+            "x": 130.07413949492084,
+            "y": 113.2578125,
+            "texto": "Saia pelo portão dos fundos da Fortaleza das Sombras para entrar na arena. Depois da vitória, siga para o norte até o Cálice da Umbrárvore.",
+            "termos_busca": "Remembrance of the Wild Boar Rider",
+            "destinosNoMapa": [
+              "dlc-calice-umbrarvore"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-avatar-umbrarvore",
+            "titulo": "Avatar da Umbrárvore",
+            "camada": "chefes",
+            "x": 133.33186654470072,
+            "y": 109.921875,
+            "texto": "Drene o Distrito da Igreja e atravesse a passagem de adoração da árvore. Desça até a base da Umbrárvore e entre na arena alagada.",
+            "termos_busca": "Remembrance of the Shadow Sunflower",
+            "destinosNoMapa": [
+              "dlc-capela-submersa"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cavaleiro-putrescente",
+            "titulo": "Cavaleiro Putrescente",
+            "camada": "chefes",
+            "x": 124.80859375,
+            "y": 186.21354162693024,
+            "texto": "Salte da estrutura diante da Graça das Profundezas da Fissura para entrar na arena. A passagem depois da luta leva ao jardim de Santa Trina.",
+            "termos_busca": "Remembrance of Putrescence",
+            "destinosNoMapa": [
+              "dlc-jardim-trina"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-midra",
+            "titulo": "Midra, Lorde da Chama Frenética",
+            "camada": "chefes",
+            "x": 128.79316079936973,
+            "y": 160.4765625,
+            "texto": "Atravesse a mansão após a biblioteca. Na sala final, encontre Midra e avance o encontro até o chefe assumir sua forma de combate.",
+            "termos_busca": "Remembrance of the Lord of Frenzied Flame",
+            "destinosNoMapa": [
+              "dlc-mansao-midra"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-metyr",
+            "titulo": "Metyr, Mãe dos Dedos",
+            "camada": "chefes",
+            "x": 138.44921875,
+            "y": 127.54947912693024,
+            "texto": "Depois de tocar os sinos de Rhia e Dheo, volte à catedral. Quando o trono estiver vazio, interaja com ele e desça às ruínas de Miyr para tocar o terceiro sino.",
+            "termos_busca": "Remembrance of the Mother of Fingers",
+            "destinosNoMapa": [
+              "dlc-catedral-ymir"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-bayle",
+            "titulo": "Bayle, o Terrível",
+            "camada": "chefes",
+            "x": 161.942093046419,
+            "y": 167.9847956747203,
+            "texto": "Do Cume do Pico Dentado, entre na arena. Se tiver o dedo de Igon, procure o sinal de invocação no chão logo depois de atravessar a névoa.",
+            "termos_busca": "Heart of Bayle",
+            "destinosNoMapa": [
+              "dlc-pico-cume",
+              "dlc-altar-comunhao-dragao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mapa-planicie",
+            "titulo": "Fragmento do mapa · Planície Sepulcral",
+            "camada": "fragmentos-do-mapa",
+            "x": 115.09793470686347,
+            "y": 157.8671875,
+            "texto": "Da primeira Graça, siga para nordeste pela estrada das ruínas e recolha o fragmento ao pé do monólito.",
+            "termos_busca": "Map Gravesite Plain",
+            "destinosNoMapa": [
+              "dlc-planicie-sepulcral"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mapa-altus",
+            "titulo": "Fragmento do mapa · Altus de Scadu",
+            "camada": "fragmentos-do-mapa",
+            "x": 122.67322506200382,
+            "y": 129.43235291663035,
+            "texto": "Da Cruz da Estrada Principal, siga pela estrada rumo à Fortaleza das Sombras. Pegue o fragmento no monólito antes do acampamento.",
+            "termos_busca": "Map Scadu Altus",
+            "destinosNoMapa": [
+              "dlc-cruz-estrada-principal"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mapa-rauh",
+            "titulo": "Fragmento do mapa · Ruínas de Rauh",
+            "camada": "fragmentos-do-mapa",
+            "x": 110.33169454707779,
+            "y": 129.28782384525863,
+            "texto": "Passe pela caverna ao norte das Ruínas de Moorth para chegar à base de Rauh. Siga pelo desfiladeiro até o monólito perto das Ruínas da Cidade do Templo.",
+            "termos_busca": "Map Rauh Ruins",
+            "destinosNoMapa": [
+              "dlc-base-rauh"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mapa-litoral",
+            "titulo": "Fragmento do mapa · Litoral Sul",
+            "camada": "fragmentos-do-mapa",
+            "x": 121.1291912264841,
+            "y": 178.546875,
+            "texto": "Do Rio Ellac, desça até a Costa Cerúlea e atravesse o campo azul rumo ao sul. Recolha o fragmento junto ao monólito no caminho da cruz.",
+            "termos_busca": "Map Southern Shore",
+            "destinosNoMapa": [
+              "dlc-costa-cerulea"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mapa-abismo",
+            "titulo": "Fragmento do mapa · Abismo",
+            "camada": "fragmentos-do-mapa",
+            "x": 149.39525522698997,
+            "y": 155.9296875,
+            "texto": "Atravesse as Catacumbas da Luz Sombria e vença Jori. Já no Bosque Abissal, siga para a Igreja Abandonada e pegue o fragmento no monólito do lado de fora.",
+            "termos_busca": "Map Abyss",
+            "destinosNoMapa": [
+              "dlc-catacumbas-luz-sombria"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-01",
+            "titulo": "Fragmento da Umbrárvore · Cruz da Fissura",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 123.61342690435936,
+            "y": 189.484375,
+            "texto": "Pegue o fragmento junto à cruz de Miquella, ao lado da Graça da Fissura do Caixão de Pedra.",
+            "termos_busca": "Scadutree Fragment #1",
+            "destinosNoMapa": [
+              "dlc-fissura-cruz"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-02",
+            "titulo": "Fragmento da Umbrárvore · Cruz da Costa Cerúlea",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 123.34822601558216,
+            "y": 182.1328125,
+            "texto": "Siga até a ponta sul da costa azul e procure o fragmento no chão junto à cruz de Miquella.",
+            "termos_busca": "Scadutree Fragment #2",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-03",
+            "titulo": "Fragmento da Umbrárvore · Encosta do Pico Dentado",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 153.63000300357524,
+            "y": 168.6796875,
+            "texto": "Depois das duas molas espirituais, tome a trilha da direita. Evite as pedras que descem e saqueie o corpo no caminho do pico.",
+            "termos_busca": "Scadutree Fragment #3",
+            "destinosNoMapa": [
+              "dlc-pico-cume"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-04",
+            "titulo": "Fragmento da Umbrárvore · Hipopótamo da Sepultura Oculta de Charo",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 114.60214252699417,
+            "y": 168.58437502384186,
+            "texto": "Atravesse o campo de flores vermelhas da Sepultura Oculta de Charo. Derrote o hipopótamo que ronda a área para receber o fragmento.",
+            "termos_busca": "Scadutree Fragment #4",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-05",
+            "titulo": "Fragmento da Umbrárvore · Caverna dos semi-humanos",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 114.16793115190315,
+            "y": 163.9140625,
+            "texto": "Na encosta abaixo do extremo sul da Planície Sepulcral, entre na gruta dos semi-humanos e recolha o fragmento no cadáver guardado pelo chefe do grupo.",
+            "termos_busca": "Scadutree Fragment #5",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-06",
+            "titulo": "Fragmento da Umbrárvore · Cemitério da estrada da falésia",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 101.12079244539389,
+            "y": 157.6484375,
+            "texto": "Siga a sudoeste da Graça no fim da estrada da falésia. Alcance o inimigo com um pote brilhante antes que ele fuja entre as lápides.",
+            "termos_busca": "Scadutree Fragment #6",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-07",
+            "titulo": "Fragmento da Umbrárvore · Igreja da Consolação (×2)",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 120.84729211410163,
+            "y": 157.078125,
+            "texto": "Entre na igreja a leste da Planície Sepulcral. Recolha os dois fragmentos aos pés da estátua de Marika.",
+            "termos_busca": "Scadutree Fragment #7",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-08",
+            "titulo": "Fragmento da Umbrárvore · Igreja Abandonada (×2)",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 149.70792802389875,
+            "y": 156.234375,
+            "texto": "Depois de vencer Jori e sair das catacumbas para o Bosque Abissal, procure os dois fragmentos diante do altar da igreja.",
+            "termos_busca": "Scadutree Fragment #8",
+            "destinosNoMapa": [
+              "dlc-mapa-abismo"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-09",
+            "titulo": "Fragmento da Umbrárvore · Ruínas Chamuscadas",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 117.03515625,
+            "y": 153.44010412693024,
+            "texto": "Procure nas ruínas o inimigo sombrio com um pote brilhante. Vença-o antes que fuja para recolher o fragmento.",
+            "termos_busca": "Scadutree Fragment #9",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-10",
+            "titulo": "Fragmento da Umbrárvore · Cruz dos Três Caminhos",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 110.36291283014988,
+            "y": 147.6875,
+            "texto": "Pegue o fragmento no chão junto à primeira cruz da estrada de Belurat.",
+            "termos_busca": "Scadutree Fragment #10",
+            "destinosNoMapa": [
+              "dlc-cruz-tres-caminhos"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-11",
+            "titulo": "Fragmento da Umbrárvore · Cruz do Portão Principal",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 102.78471071901846,
+            "y": 147.390625,
+            "texto": "Ao encontrar Ansbach e Moore do lado de fora de Belurat, recolha o fragmento aos pés da cruz.",
+            "termos_busca": "Scadutree Fragment #11",
+            "destinosNoMapa": [
+              "dlc-cruz-portao-belurat"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-12",
+            "titulo": "Fragmento da Umbrárvore · Bosque Abissal",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 135.37003638908118,
+            "y": 145.3434070867388,
+            "texto": "Saia para o norte da Graça do Bosque Abissal. Procure um cadáver sentado contra uma árvore e recolha o fragmento.",
+            "termos_busca": "Scadutree Fragment #12",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-13",
+            "titulo": "Fragmento da Umbrárvore · Cruz do Caminho dos Pilares",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 123.76157327100024,
+            "y": 145.296875,
+            "texto": "Na bifurcação a sudeste do Castelo Ensis, recolha o fragmento junto à cruz perto de Thiollier.",
+            "termos_busca": "Scadutree Fragment #13",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-14",
+            "titulo": "Fragmento da Umbrárvore · Cruz da Vista de Scadu",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 133.94180322952843,
+            "y": 145.28125,
+            "texto": "Use a mola espiritual na encosta a leste do Forte da Repreensão para alcançar o planalto da cruz. Se estiver selada, procure o monte de pedras que a libera.",
+            "termos_busca": "Scadutree Fragment #14",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-15",
+            "titulo": "Fragmento da Umbrárvore · Antessala da Câmara de Purificação",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 94.2072605080114,
+            "y": 140.78789067268372,
+            "texto": "Às portas do trecho final de Enir-Ilim, recolha o fragmento no altar junto à Graça.",
+            "termos_busca": "Scadutree Fragment #15",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-16",
+            "titulo": "Fragmento da Umbrárvore · Acampamento a oeste de Ensis",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 115.508090096721,
+            "y": 139.8082688927277,
+            "texto": "Procure o acampamento de soldados de Messmer entre a entrada do castelo e a estrada de Belurat. O fragmento está junto à estátua de Marika.",
+            "termos_busca": "Scadutree Fragment #16",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-17",
+            "titulo": "Fragmento da Umbrárvore · Cruz escondida de Belurat",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 100.57421875,
+            "y": 139.72916662693024,
+            "texto": "Antes de entrar na sala dos grandes escorpiões, salte pelos escombros junto à porta. A passagem lateral leva à cruz e ao fragmento.",
+            "termos_busca": "Scadutree Fragment #17",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-18",
+            "titulo": "Fragmento da Umbrárvore · Passagem de Enir-Ilim para Belurat",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 98.04316866774812,
+            "y": 138.640625,
+            "texto": "Da subida após a Primeira Ascensão, desça pela escadaria quebrada e percorra a borda da parede. Salte pela janela para chegar à estátua coberta, já no trecho secreto de Belurat.",
+            "termos_busca": "Scadutree Fragment #18",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-19",
+            "titulo": "Fragmento da Umbrárvore · Hipopótamo a leste do Rio dos Reclusos",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 141.14798103814726,
+            "y": 137.8984375,
+            "texto": "Do caixão da Fortaleza das Sombras, siga rio abaixo e desça ao leito pelas plataformas na falésia. Vença o hipopótamo da extremidade leste.",
+            "termos_busca": "Scadutree Fragment #19",
+            "destinosNoMapa": [
+              "dlc-rio-reclusos-jusante"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-20",
+            "titulo": "Fragmento da Umbrárvore · Hipopótamo a oeste do Rio dos Reclusos",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 139.39035953732053,
+            "y": 137.546875,
+            "texto": "No nível mais baixo do Rio dos Reclusos, atravesse a água até o segundo hipopótamo. Cada um entrega seu próprio fragmento.",
+            "termos_busca": "Scadutree Fragment #20",
+            "destinosNoMapa": [
+              "dlc-rio-reclusos-jusante"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-21",
+            "titulo": "Fragmento da Umbrárvore · Fenda das Ruínas de Moorth",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 130.64498677686893,
+            "y": 137.171875,
+            "texto": "Contorne pelo lado sul da grande fenda. Procure o inimigo com o pote brilhante na borda antes de descer à Vila de Bonny.",
+            "termos_busca": "Scadutree Fragment #21",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-22",
+            "titulo": "Fragmento da Umbrárvore · Cruz do Castelo Ensis",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 118.67592404839152,
+            "y": 136.5390625,
+            "texto": "Dentro do castelo, acenda a Graça do posto de controle e recolha o fragmento junto à cruz.",
+            "termos_busca": "Scadutree Fragment #22",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-23",
+            "titulo": "Fragmento da Umbrárvore · Cruz da Ascensão Espiral",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 94.73046875,
+            "y": 135.109375,
+            "texto": "Depois das escadas guardadas de Enir-Ilim, procure o fragmento junto à cruz que está ao lado da Graça.",
+            "termos_busca": "Scadutree Fragment #23",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-24",
+            "titulo": "Fragmento da Umbrárvore · Cruz das Ruínas de Moorth",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 127.22266030888545,
+            "y": 134.6015625,
+            "texto": "O fragmento está aos pés da cruz perto da Graça das ruínas. A fenda nas construções dá acesso à Vila de Bonny.",
+            "termos_busca": "Scadutree Fragment #24",
+            "destinosNoMapa": [
+              "dlc-ruinas-moorth"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-25",
+            "titulo": "Fragmento da Umbrárvore · Cruz da Estrada Principal",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 122.12181059792543,
+            "y": 134.5625,
+            "texto": "Ao sair de Ensis rumo a Altus de Scadu, recolha o fragmento junto à cruz da estrada.",
+            "termos_busca": "Scadutree Fragment #25",
+            "destinosNoMapa": [
+              "dlc-cruz-estrada-principal"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-26",
+            "titulo": "Fragmento da Umbrárvore · Torre externa de Enir-Ilim",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 93.33195519930409,
+            "y": 134.46875,
+            "texto": "Da Ascensão Espiral, continue pelos telhados e pela torre. No alto da subida, procure o fragmento na sala com um altar.",
+            "termos_busca": "Scadutree Fragment #26",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-27",
+            "titulo": "Fragmento da Umbrárvore · Acampamento a noroeste de Moorth",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 125.72423560021019,
+            "y": 134.453125,
+            "texto": "Da Graça de Moorth, siga a noroeste até o acampamento dos soldados de Messmer. Procure aos pés da estátua de Marika.",
+            "termos_busca": "Scadutree Fragment #27",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-28",
+            "titulo": "Fragmento da Umbrárvore · Ruínas da Cidade do Templo",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 108.22306893735148,
+            "y": 131.4453125,
+            "texto": "Passe pela abertura na muralha e suba pela direita. Desça pela abertura no alto para alcançar o cadáver junto à passagem elevada.",
+            "termos_busca": "Scadutree Fragment #28",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-29",
+            "titulo": "Fragmento da Umbrárvore · Entrada da caverna para Rauh",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 129.74185685205128,
+            "y": 130.60172449409254,
+            "texto": "Atravesse a lagoa ao norte de Moorth até a estátua de Marika antes da caverna. Recolha o fragmento antes de entrar no túnel.",
+            "termos_busca": "Scadutree Fragment #29",
+            "destinosNoMapa": [
+              "dlc-base-rauh"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-30",
+            "titulo": "Fragmento da Umbrárvore · Altar das Ruínas Antigas de Rauh",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 101.06649148659457,
+            "y": 130.0078125,
+            "texto": "Na parte alta a oeste, entre nas ruínas e suba as escadas. Recolha o fragmento diante do grande altar.",
+            "termos_busca": "Scadutree Fragment #30",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-31",
+            "titulo": "Fragmento da Umbrárvore · Cachoeira do Rio dos Reclusos",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 132.5312757049491,
+            "y": 129.35312497615814,
+            "texto": "Desça até o nível do rio pelo caminho das lápides e das aves. Siga contra a corrente até o caixão ao pé da cachoeira.",
+            "termos_busca": "Scadutree Fragment #31",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-32",
+            "titulo": "Fragmento da Umbrárvore · Acampamento diante da Fortaleza das Sombras",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 122.64444772240984,
+            "y": 127.234375,
+            "texto": "Procure a estátua de Marika no acampamento ao sul do portão. Se o Gigante da Fornalha quebrar a estátua, recolha o fragmento no mesmo lugar.",
+            "termos_busca": "Scadutree Fragment #32",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-33",
+            "titulo": "Fragmento da Umbrárvore · Igreja da Cruzada (×2)",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 116.45722259984464,
+            "y": 127.1328125,
+            "texto": "Recolha os dois fragmentos no chão aos pés da estátua de Marika. Pode haver uma invasão ao se aproximar da igreja.",
+            "termos_busca": "Scadutree Fragment #33",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-34",
+            "titulo": "Fragmento da Umbrárvore · Hipopótamo das Ruínas Antigas de Rauh",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 112.9487389474045,
+            "y": 123.5546875,
+            "texto": "Procure o hipopótamo no nível inferior das ruínas. Derrote-o para recolher o fragmento.",
+            "termos_busca": "Scadutree Fragment #34",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-35",
+            "titulo": "Fragmento da Umbrárvore · Cruz de Rauh, Leste",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 108.46349287721623,
+            "y": 121.875,
+            "texto": "Pegue o fragmento junto à cruz de Miquella, ao lado da Graça de Rauh, Leste.",
+            "termos_busca": "Scadutree Fragment #35",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-36",
+            "titulo": "Fragmento da Umbrárvore · Hipopótamo Dourado da Fortaleza das Sombras (×2)",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 126.04317701818314,
+            "y": 120.1171875,
+            "texto": "Use a entrada principal da fortaleza e vença o Hipopótamo Dourado da praça. A luta entrega dois fragmentos.",
+            "termos_busca": "Scadutree Fragment #36",
+            "destinosNoMapa": [
+              "dlc-fortaleza-portao"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-37",
+            "titulo": "Fragmento da Umbrárvore · Inimigo do pote em Rauh",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 108.38540500479803,
+            "y": 119.3203125,
+            "texto": "Nos túneis da parte alta de Rauh, passe pelos escorpiões, vire à direita e alcance o inimigo com um pote brilhante.",
+            "termos_busca": "Scadutree Fragment #37",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-38",
+            "titulo": "Fragmento da Umbrárvore · Estátua de Marika no Distrito da Igreja",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 129.5193141964449,
+            "y": 118.4375,
+            "texto": "Pelos telhados da igreja inundada, procure a grande estátua de Marika. Alcance a mão da estátua para recolher o fragmento.",
+            "termos_busca": "Scadutree Fragment #38",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-39",
+            "titulo": "Fragmento da Umbrárvore · Depósito de Espécimes, quarto andar",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 128.13655453184975,
+            "y": 116.921875,
+            "texto": "O fragmento fica junto à cruz de Miquella na Graça do quarto andar do depósito.",
+            "termos_busca": "Scadutree Fragment #39",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-40",
+            "titulo": "Fragmento da Umbrárvore · Entrada da Câmara Escura",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 126.88622323958143,
+            "y": 115.515625,
+            "texto": "Antes da névoa de Messmer, procure a pequena estátua de Marika junto à entrada da Câmara Escura.",
+            "termos_busca": "Scadutree Fragment #40",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-41",
+            "titulo": "Fragmento da Umbrárvore · Portão dos Fundos da Fortaleza",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 130.3711123137909,
+            "y": 115.28125,
+            "texto": "Na sala lateral da Graça do portão dos fundos, pegue o fragmento aos pés da estátua. O gesto Ó Mãe nessa estátua revela outro caminho.",
+            "termos_busca": "Scadutree Fragment #41",
+            "destinosNoMapa": [
+              "dlc-fortaleza-portao-fundos"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-42",
+            "titulo": "Fragmento da Umbrárvore · Cálice da Umbrárvore · raízes ao sul",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 128.82446100137403,
+            "y": 105.9921875,
+            "texto": "Depois de Gaius, vá até o cálice ao norte. Este é um dos cinco fragmentos espalhados pelas raízes.",
+            "termos_busca": "Scadutree Fragment #42",
+            "destinosNoMapa": [
+              "dlc-calice-umbrarvore"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-43",
+            "titulo": "Fragmento da Umbrárvore · Cálice da Umbrárvore · raízes a sudeste",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 129.21513940776163,
+            "y": 105.9609375,
+            "texto": "Procure este fragmento entre as raízes a sudeste do cálice. Recolha também os outros quatro da área.",
+            "termos_busca": "Scadutree Fragment #43",
+            "destinosNoMapa": [
+              "dlc-calice-umbrarvore"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-44",
+            "titulo": "Fragmento da Umbrárvore · Cálice da Umbrárvore · raízes a sudoeste",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 128.39471475434772,
+            "y": 105.7890625,
+            "texto": "Olhe entre as raízes a sudoeste do cálice. Há cinco fragmentos no total ao redor dele.",
+            "termos_busca": "Scadutree Fragment #44",
+            "destinosNoMapa": [
+              "dlc-calice-umbrarvore"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-45",
+            "titulo": "Fragmento da Umbrárvore · Cálice da Umbrárvore · raízes a leste",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 129.30890222529462,
+            "y": 105.4921875,
+            "texto": "Este fragmento está no lado leste das raízes. Pegue os outros no mesmo terreno antes de retornar à fortaleza.",
+            "termos_busca": "Scadutree Fragment #45",
+            "destinosNoMapa": [
+              "dlc-calice-umbrarvore"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-fragmento-umbrarvore-46",
+            "titulo": "Fragmento da Umbrárvore · Cálice da Umbrárvore · raízes a noroeste",
+            "camada": "fragmentos-da-umbrarvore",
+            "x": 128.41815545873095,
+            "y": 105.375,
+            "texto": "Circule as raízes do lado noroeste para recolher este fragmento. Confira as cinco coletas do cálice.",
+            "termos_busca": "Scadutree Fragment #46",
+            "destinosNoMapa": [
+              "dlc-calice-umbrarvore"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-01",
+            "titulo": "Cinza Espiritual Reverenciada · Salão da Mansão de Midra",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 127.45526755060646,
+            "y": 159.75717989171744,
+            "texto": "Perto da Graça do salão, procure o cadáver pendurado no candelabro. Alcance-o pelo andar superior.",
+            "termos_busca": "Revered Spirit Ash #1",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-02",
+            "titulo": "Cinza Espiritual Reverenciada · Biblioteca da Mansão de Midra",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 125.957075585782,
+            "y": 159.484375,
+            "texto": "Suba nas estantes da biblioteca para chegar ao inimigo grande do outro lado. Ele solta a cinza ao ser derrotado.",
+            "termos_busca": "Revered Spirit Ash #2",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-03",
+            "titulo": "Cinza Espiritual Reverenciada · Altar a nordeste da Planície Sepulcral",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 119.40226092693291,
+            "y": 156.8359375,
+            "texto": "Da primeira Graça, passe pela árvore com corpos pendurados e procure a estátua de pedra no altar.",
+            "termos_busca": "Revered Spirit Ash #3",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-04",
+            "titulo": "Cinza Espiritual Reverenciada · Lagoa perto da estrada da falésia",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 107.39387152143118,
+            "y": 155.5234375,
+            "texto": "Da Graça no fim da estrada da falésia, caminhe a leste até a lagoa com tartarugas. Recolha a cinza no altar perto da margem.",
+            "termos_busca": "Revered Spirit Ash #4",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-05",
+            "titulo": "Cinza Espiritual Reverenciada · Caverna do Rio Ellac",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 117.90325051978614,
+            "y": 144.4296875,
+            "texto": "Dentro da caverna, examine o altar próximo à Graça antes de seguir rio abaixo.",
+            "termos_busca": "Revered Spirit Ash #5",
+            "destinosNoMapa": [
+              "dlc-rio-ellac-caverna"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-06",
+            "titulo": "Cinza Espiritual Reverenciada · Sala dos escorpiões de Belurat (×2)",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 99.27704815732956,
+            "y": 143.9609375,
+            "texto": "Passe pelos escorpiões e procure o altar no meio da sala. A coleta rende duas cinzas.",
+            "termos_busca": "Revered Spirit Ash #6",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-07",
+            "titulo": "Cinza Espiritual Reverenciada · Vila das Moscas",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 132.55095403605372,
+            "y": 140.8203125,
+            "texto": "Saia do Rio dos Reclusos pelo desvio para a vila. Procure o altar entre os inimigos com asas.",
+            "termos_busca": "Revered Spirit Ash #7",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-08",
+            "titulo": "Cinza Espiritual Reverenciada · Inimigo do pote em Belurat",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 100.87083385692743,
+            "y": 140.671875,
+            "texto": "Depois das duas aves tumulares, suba ao trecho seguinte e derrote o inimigo com um pote antes que ele se afaste.",
+            "termos_busca": "Revered Spirit Ash #8",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-09",
+            "titulo": "Cinza Espiritual Reverenciada · Árvore dos fiéis em Belurat",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 99.32410879523853,
+            "y": 139.7109375,
+            "texto": "Cruze a ponte guardada pelo Guerreiro Chifrudo e vire à esquerda. Procure o altar em frente à árvore ao redor da qual os inimigos rezam.",
+            "termos_busca": "Revered Spirit Ash #9",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-10",
+            "titulo": "Cinza Espiritual Reverenciada · Saída do Teatro da Besta Divina",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 101.84814523888464,
+            "y": 139.4609375,
+            "texto": "Depois da luta contra o Leão Dançante, use o elevador ao lado da arena e abra a porta no alto. A cinza está no altar adiante.",
+            "termos_busca": "Revered Spirit Ash #10",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-11",
+            "titulo": "Cinza Espiritual Reverenciada · Vila Abandonada e Doente",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 110.97276620476147,
+            "y": 137.5625,
+            "texto": "Passe pelos inimigos alados da vila e examine a estátua reverenciada quebrada.",
+            "termos_busca": "Revered Spirit Ash #11",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-12",
+            "titulo": "Cinza Espiritual Reverenciada · Ponte da Primeira Ascensão",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 97.63593621481448,
+            "y": 137.5078125,
+            "texto": "Em Enir-Ilim, suba as escadas fora da Graça e atravesse a ponte. O inimigo grande solta a cinza depois da derrota.",
+            "termos_busca": "Revered Spirit Ash #12",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-13",
+            "titulo": "Cinza Espiritual Reverenciada · Altar dos fiéis em Enir-Ilim (×2)",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 97.2697879331246,
+            "y": 136.87382817268372,
+            "texto": "Procure a sala onde os inimigos alados rezam diante de uma estátua. Pegue as duas cinzas na base do altar.",
+            "termos_busca": "Revered Spirit Ash #13",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-14",
+            "titulo": "Cinza Espiritual Reverenciada · Falésia a leste de Moorth",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 131.97265625,
+            "y": 136.15885412693024,
+            "texto": "Siga a leste das ruínas até a estrutura inclinada junto ao penhasco que olha para Bonny. A cinza está na estátua junto à borda.",
+            "termos_busca": "Revered Spirit Ash #14",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-15",
+            "titulo": "Cinza Espiritual Reverenciada · Vila de Bonny",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 132.41015625,
+            "y": 135.79947912693024,
+            "texto": "Desça pela ponte quebrada e siga para o norte, passando pelo cão. Procure a estátua no fim da passagem baixa.",
+            "termos_busca": "Revered Spirit Ash #15",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-16",
+            "titulo": "Cinza Espiritual Reverenciada · Sala das aves tumulares em Enir-Ilim",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 93.24584466260835,
+            "y": 135.4453125,
+            "texto": "No trecho dos telhados depois da Ascensão Espiral, procure a pequena sala com um altar. Passe pelas aves para recolher a cinza.",
+            "termos_busca": "Revered Spirit Ash #16",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-17",
+            "titulo": "Cinza Espiritual Reverenciada · Borda ao sul das Ruínas da Cidade do Templo",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 108.26213857727106,
+            "y": 134.4140625,
+            "texto": "Da saída sul das ruínas, percorra a borda em direção ao altar de pedra à beira do desnível.",
+            "termos_busca": "Revered Spirit Ash #17",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-18",
+            "titulo": "Cinza Espiritual Reverenciada · Altar da parte oeste de Rauh",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 101.28531411928167,
+            "y": 127.8125,
+            "texto": "Na área rasa da parte alta de Rauh, passe pelos dois inimigos que patrulham a água. Procure a estátua no pavilhão.",
+            "termos_busca": "Revered Spirit Ash #18",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-19",
+            "titulo": "Cinza Espiritual Reverenciada · Ruínas de Unte",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 135.30391610173268,
+            "y": 125.88750004768372,
+            "texto": "A partir da chegada do caixão da fortaleza, vá a sudeste das ruínas. A cinza está num altar junto à parede de pedra.",
+            "termos_busca": "Revered Spirit Ash #19",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-20",
+            "titulo": "Cinza Espiritual Reverenciada · Inimigo do pote a oeste de Rauh",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 98.94922174075771,
+            "y": 122.953125,
+            "texto": "Nos túneis de Rauh, use o elevador próximo dos escorpiões e da flor venenosa. Derrote o inimigo com o pote no nível superior.",
+            "termos_busca": "Revered Spirit Ash #20",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-21",
+            "titulo": "Cinza Espiritual Reverenciada · Viaduto das Ruínas Antigas de Rauh",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 107.68215148624566,
+            "y": 118.96875,
+            "texto": "Nas ruínas a oeste da Graça da Torre Menor do Viaduto, derrote o inimigo com um pote para recolher a cinza.",
+            "termos_busca": "Revered Spirit Ash #21",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-22",
+            "titulo": "Cinza Espiritual Reverenciada · Estátua do primeiro andar do Depósito",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 128.77765933444525,
+            "y": 116.6953125,
+            "texto": "Use os apoios para alcançar a estátua de besta suspensa no Depósito de Espécimes. A cinza está em cima da escultura.",
+            "termos_busca": "Revered Spirit Ash #22",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-cinza-reverenciada-23",
+            "titulo": "Cinza Espiritual Reverenciada · Estátua do sétimo andar do Depósito",
+            "camada": "cinzas-espirituais-reverenciadas",
+            "x": 129.46528499702978,
+            "y": 115.6640625,
+            "texto": "Atravesse o piso a partir da Graça do sétimo andar e salte do corrimão para a estátua pendurada. Procure a cinza sobre a escultura.",
+            "termos_busca": "Revered Spirit Ash #23",
+            "conquistas": [],
             "itens": [],
             "spoiler": null
           }
