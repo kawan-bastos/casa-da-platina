@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { IconeDoMapa } from './cartografia-do-witcher';
+import type { CartografiaDoMapa, IconeDoMapa } from './cartografia-do-witcher';
 import { alvoDoPassoDoGuiaOficial, caminhoDaFichaOficial, type OrigemDaFicha } from './destinos-do-inicio';
 import type { ConquistaDaFicha, DadosDaFichaOficial } from './formato-do-guia-oficial';
 import type { MapaPublicado, PontoPublicado } from './mapa-online';
@@ -28,7 +28,7 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
     })),
     conquistas: [], listas: [],
   }), [dados.capitulos]);
-  const { icones, iconesDasCamadas, pontosPorId, mapaComImagens } = useMemo(() => {
+  const { icones, iconesDasCamadas, pontosPorId, cartografias, mapaComImagens } = useMemo(() => {
     const icones = new Map<string, IconeDoMapa>();
     const pontosPorId = new Map<string, PontoPublicado>();
     const iconesDasCamadas = new Map(mapa.camadas.flatMap(({ identificador, icone }) =>
@@ -38,8 +38,22 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
       if (endereco) icones.set(ponto.identificador, { endereco, largura: 28, altura: 28 });
       pontosPorId.set(ponto.identificador, ponto);
     }
+    const cartografias = new Map<string, CartografiaDoMapa>();
+    for (const { identificador, terreno, marcadores } of mapa.regioes) {
+      if (terreno?.fonte !== 'terras-intermedias') continue;
+      cartografias.set(identificador, {
+        projecao: 'plana', numeracao: 'xyz',
+        tiles: 'https://aether-auto.github.io/er-guide/tiles/overworld/{z}/{x}/{y}.webp',
+        credito: '© FromSoftware / Bandai Namco · Fextralife · ER 100%',
+        limiteSul: terreno.limites.sul, limiteOeste: terreno.limites.oeste,
+        limiteNorte: terreno.limites.norte, limiteLeste: terreno.limites.leste,
+        zoomMinimo: terreno.zoomMinimo, zoomMaximo: terreno.zoomMaximo,
+        coordenadas: new Map(marcadores.map(({ identificador, x, y }) => [identificador, [-y, x] as const])),
+        icones,
+      });
+    }
     const mapaComImagens = { ...mapa, regioes: mapa.regioes.map((regiao) => ({ ...regiao, imagem: midiaDoMapaOficial(regiao.imagem) })) };
-    return { icones, iconesDasCamadas, pontosPorId, mapaComImagens };
+    return { icones, iconesDasCamadas, pontosPorId, cartografias, mapaComImagens };
   }, [mapa]);
   const progresso = controle.estado.estado === 'pronto' ? controle.estado.progresso : undefined;
   const concluidos = new Set(progresso?.itens_concluidos);
@@ -67,7 +81,7 @@ export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas
 
   return <div className="mapa-da-ficha">
     <MapasDoJogo pacote={chave} mapas={[mapaComImagens]} guia={guia} controle={controle} conquistasSteam={semConquistas}
-      integrado abrirAoEntrar focarAoAbrir={false} imagensOnline icones={icones.size ? icones : undefined}
+      integrado abrirAoEntrar focarAoAbrir={false} imagensOnline cartografias={cartografias} icones={icones.size ? icones : undefined}
       iconesDasCamadas={iconesDasCamadas}
       etapaAtual={etapaAtual} marcadorInicial={marcador} conclusaoIndividual renderizarVinculos={vinculos}
       informacaoDaRegiao={(regiao) => <p className="progresso-do-mapa" role="status">

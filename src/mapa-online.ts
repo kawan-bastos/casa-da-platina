@@ -15,9 +15,16 @@ export type PontoPublicado = MarcadorDeMapa & {
   tipo_icone?: string;
 };
 
+type TerrenoPlanoPublicado = {
+  fonte: 'terras-intermedias';
+  limites: { sul: number; oeste: number; norte: number; leste: number };
+  zoomMinimo: number;
+  zoomMaximo: number;
+};
+
 export type MapaPublicado = Omit<Mapa, 'regioes' | 'camadas'> & {
   credito?: string;
-  regioes: (Omit<RegiaoDeMapa, 'marcadores'> & { marcadores: PontoPublicado[] })[];
+  regioes: (Omit<RegiaoDeMapa, 'marcadores'> & { marcadores: PontoPublicado[]; terreno?: TerrenoPlanoPublicado })[];
   camadas: (Mapa['camadas'][number] & { icone?: string })[];
 };
 export type MapaIncluido = { versao: string; dados: MapaPublicado };
@@ -26,6 +33,15 @@ const ehNumero = (valor: unknown): valor is number => typeof valor === 'number' 
 const idsValidos = (valor: unknown) => Array.isArray(valor) && valor.every(ehIdentificador);
 const dimensaoValida = (valor: unknown): valor is number =>
   ehNumero(valor) && Number.isSafeInteger(valor) && valor > 0;
+
+function terrenoValido(terreno: unknown, largura: number, altura: number): terreno is TerrenoPlanoPublicado {
+  if (!ehObjeto(terreno) || terreno.fonte !== 'terras-intermedias' || !ehObjeto(terreno.limites)
+    || !ehNumero(terreno.zoomMinimo) || !Number.isInteger(terreno.zoomMinimo) || terreno.zoomMinimo < 0
+    || !dimensaoValida(terreno.zoomMaximo) || terreno.zoomMaximo > 6 || terreno.zoomMaximo < terreno.zoomMinimo) return false;
+  const { sul, oeste, norte, leste } = terreno.limites;
+  return ehNumero(sul) && ehNumero(norte) && sul >= -altura && sul < norte && norte <= 0
+    && ehNumero(oeste) && ehNumero(leste) && oeste >= 0 && oeste < leste && leste <= largura;
+}
 
 function registroValido(valor: unknown): valor is Record<string, unknown> & { identificador: string } {
   return ehObjeto(valor) && ehIdentificador(valor.identificador) && ehTexto(valor.titulo);
@@ -71,8 +87,10 @@ export function lerMapaCompleto({ mapa }: Record<string, unknown>, ladrilhado = 
   }
   for (const regiao of mapa.regioes) {
     if (!registroValido(regiao) || regioes.has(regiao.identificador)
-      || !dimensaoValida(regiao.largura) || !dimensaoValida(regiao.altura) || !Array.isArray(regiao.marcadores)
-      || (ladrilhado ? regiao.imagem !== '' : !ehMidiaDeGuiaOficial(regiao.imagem))) return;
+      || !dimensaoValida(regiao.largura) || !dimensaoValida(regiao.altura) || !Array.isArray(regiao.marcadores)) return;
+    const temTerrenoPlano = regiao.terreno !== undefined;
+    if (temTerrenoPlano && (ladrilhado || !terrenoValido(regiao.terreno, regiao.largura, regiao.altura))) return;
+    if (ladrilhado || temTerrenoPlano ? regiao.imagem !== '' : !ehMidiaDeGuiaOficial(regiao.imagem)) return;
     regioes.add(regiao.identificador);
     for (const ponto of regiao.marcadores) {
       if (!pontoValido(ponto, regiao.largura, regiao.altura, ladrilhado)

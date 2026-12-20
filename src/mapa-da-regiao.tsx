@@ -105,7 +105,7 @@ export default memo(function MapaDaRegiao({
     if (cartografia) mapaLocal.setZoom(mapaLocal.getBoundsZoom(limites, true));
     control.zoom({ zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar', position: cartografia || integrado ? 'bottomright' : 'topleft' }).addTo(mapaLocal);
     if (cartografia) control.attribution({ prefix: false })
-      .addAttribution('© CD PROJEKT RED · <a href="https://github.com/witcher3map/witcher3map" target="_blank" rel="noopener noreferrer">Witcher 3 Map</a>')
+      .addAttribution(cartografia.credito ?? '© CD PROJEKT RED · <a href="https://github.com/witcher3map/witcher3map" target="_blank" rel="noopener noreferrer">Witcher 3 Map</a>')
       .addTo(mapaLocal);
     const camada = layerGroup().addTo(mapaLocal);
     instancia.current = { mapa: mapaLocal, limites, camada, pontos: new Map(), icones: new Map(), iconesIndisponiveis: new Set(), tentativa: 0 };

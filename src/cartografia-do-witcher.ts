@@ -14,6 +14,7 @@ export type CartografiaDoMapa = {
   numeracao?: 'tms' | 'xyz';
   arquivosPng?: ReadonlySet<string>;
   tiles: string;
+  credito?: string;
   limiteSul: number;
   limiteOeste: number;
   limiteNorte: number;
