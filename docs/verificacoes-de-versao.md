@@ -1,5 +1,9 @@
 # Verificações de versão
 
+## Chefes e acessos opcionais de Shadow of the Erdtree · 20 de dezembro de 2026
+
+O mapa `1.6.0` tem 193 marcadores na carta da DLC e 362 no total. A ampliação acrescentou 19 Graças, entradas e referências, e 38 pontos de combate. A leitura dos dados confirmou os IDs únicos, as coordenadas preservadas e os destinos dos links. Ficam pendentes o alinhamento das posições em jogo e a abertura dos cartões de entrada e combate no aplicativo. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Cobertura, cartografia e fontes](mapa-do-reino-das-sombras.md)
+
 ## Mapa do Reino das Sombras em Elden Ring · 20 de dezembro de 2026
 
 O mapa `1.5.0` soma 305 pontos, com 136 marcadores na carta do Reino das Sombras e um novo acesso pelo Casulo do Empíreo no subterrâneo. A leitura dos dados confirmou os destinos dos links, os IDs e coordenadas preservados, os cinco fragmentos do mapa, as 50 unidades de Fragmentos da Umbrárvore e as 25 Cinzas Espirituais Reverenciadas. Blocos públicos da DLC estavam disponíveis na origem. Ficam pendentes a renderização da terceira carta, o alinhamento no jogo, a alternância por links e seletor, os filtros e a persistência das marcações. Entrega local sem compilação, testes, abertura do aplicativo, push ou publicação. [Cobertura, cartografia e fontes](mapa-do-reino-das-sombras.md)
