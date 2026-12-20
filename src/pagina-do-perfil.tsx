@@ -28,6 +28,7 @@ const plataformas: Record<PlataformaDaFicha, string> = {
   steam: 'Steam', xbox: 'Xbox', playstation: 'PlayStation',
 };
 const ordenacaoPorNome = new Intl.Collator('pt-BR', { sensitivity: 'base' });
+const formatoDaAtividade = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' });
 
 function concluiu({ conclusao }: EdicaoNoPerfil) {
   return conclusao === 'platina' || conclusao === 'lista-completa';
@@ -71,9 +72,10 @@ function rotuloDeConclusao({ conclusao }: EdicaoNoPerfil) {
 }
 
 function ProgressoDaEdicao({ edicao }: { edicao: EdicaoNoPerfil }) {
-  const { plataforma, meta, conclusao, unidade, etapa, progressoManual } = edicao;
+  const { plataforma, meta, conclusao, unidade, etapa, progressoManual, atividadeEm } = edicao;
   const percentual = percentualDaEdicao(edicao);
   const rotulo = nomeDaEdicao(edicao);
+  const ultimaAtividade = atividadeEm > 0 ? new Date(atividadeEm) : undefined;
   let leitura = 'Aguardando dados da Steam';
   if (conclusao === 'platina') leitura = 'Troféu de platina';
   else if (percentual !== null && meta) {
@@ -86,7 +88,12 @@ function ProgressoDaEdicao({ edicao }: { edicao: EdicaoNoPerfil }) {
       {percentual !== null && <strong>{conclusao ? rotuloDeConclusao(edicao) : `${percentual}%`}</strong>}
     </div>
     {percentual !== null && <progress max={100} value={percentual} aria-label={`Progresso de ${edicao.titulo} em ${rotulo}`} />}
-    {etapa && <p className="capitulo-salvo-no-perfil">Última etapa salva · <strong>{etapa.titulo}</strong></p>}
+    {(etapa || ultimaAtividade) && <div className="detalhes-da-edicao-no-perfil">
+      {etapa && <p className="capitulo-salvo-no-perfil">Última etapa salva · <strong>{etapa.titulo}</strong></p>}
+      {ultimaAtividade && <p className="atividade-no-perfil">
+        Última atividade · <time dateTime={ultimaAtividade.toISOString()}>{formatoDaAtividade.format(ultimaAtividade)}</time>
+      </p>}
+    </div>}
   </li>;
 }
 
@@ -215,6 +222,9 @@ export function PaginaDoPerfil({ catalogo, titulo, aoRecarregarCatalogo }: {
             {resultados.length > 0 && <ul className="jogos-meu-perfil">
               {resultados.map((jogo) => {
                 const temEdicaoConcluida = jogo.edicoes.some(concluiu);
+                const edicoesVisiveis = ordem === 'recentes'
+                  ? [...jogo.edicoes].sort((a, b) => b.atividadeEm - a.atividadeEm)
+                  : jogo.edicoes;
                 return <li key={jogo.id}>
                   <h3>
                     <a className="ficha-jogo-no-perfil" href={jogo.caminho(undefined, 'perfil')} aria-label={`Abrir ficha de ${jogo.titulo}`}>
@@ -226,7 +236,7 @@ export function PaginaDoPerfil({ catalogo, titulo, aoRecarregarCatalogo }: {
                       {jogo.titulo}
                     </a>
                   </h3>
-                  <ul>{jogo.edicoes.map((edicao) => <ProgressoDaEdicao key={edicao.chave} edicao={edicao} />)}</ul>
+                  <ul>{edicoesVisiveis.map((edicao) => <ProgressoDaEdicao key={edicao.chave} edicao={edicao} />)}</ul>
                 </li>;
               })}
             </ul>}

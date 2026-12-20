@@ -6,6 +6,8 @@ O atalho **Meu perfil** na barra lateral abre a página com nome, foto, contador
 
 A linha **Última etapa salva** aparece abaixo do progresso quando há uma etapa salva naquela edição e seu nome está disponível. O Perfil consulta o nome na versão do guia guardada no aplicativo e usa os dados incluídos quando necessário. Nos guias publicados, registre o capítulo pelo botão **Salvar como etapa atual** no Roteiro.
 
+**Última atividade** aparece em cada edição com data registrada, no fuso horário do dispositivo. Ela considera a atividade salva no guia e os desbloqueios lidos pelo rastreamento local da Steam. A ordenação padrão, **Recentes**, usa a atividade mais recente entre as edições exibidas para ordenar os jogos. Dentro de cada jogo, as edições também aparecem da mais recente para a mais antiga. Jogos e edições sem data ficam depois dos que têm registro.
+
 **Meu perfil** reúne os contadores que apareciam no cartão e na página **Meu progresso**. Os links antigos e a preferência de abrir o aplicativo em **Meu progresso** agora levam ao Perfil. **Continue de onde parou** fica no Início.
 
 ## Como o progresso é contado

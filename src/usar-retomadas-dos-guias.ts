@@ -101,6 +101,10 @@ function fontesOficiais(entrada: EntradaDeGuiaOnline): Fonte[] {
 const semPacotes: Pacote[] = [];
 const prioridade: Record<Situacao, number> = { 'nao-iniciado': 0, concluido: 1, 'em-andamento': 2 };
 
+function horarioDaAtividade(valor: number | null | undefined) {
+  return valor && valor > 0 && Number.isFinite(new Date(valor).getTime()) ? valor : 0;
+}
+
 export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: readonly EntradaDeGuiaOnline[]) {
   const pacotes = catalogo.estado === 'pronto' ? catalogo.pacotes : semPacotes;
   const fontes = useMemo(() => {
@@ -153,7 +157,7 @@ export function useRetomadasDosGuias(catalogo: EstadoCatalogo, catalogoOficial: 
     const situacao = guiaLocal ? resumirProgressoDoGuia(guiaLocal, salvo).situacao
       : ativa ? concluiu ? 'concluido' : 'em-andamento' : 'nao-iniciado';
     const etapa = fonte.etapas.find(({ identificador }) => identificador === salvo.etapa_atual);
-    const atividadeEm = Math.max(salvo.atividade_em ?? 0, rastreamento.atividadeEm);
+    const atividadeEm = Math.max(horarioDaAtividade(salvo.atividade_em), horarioDaAtividade(rastreamento.atividadeEm));
     const resumo = { ...fonte, situacao, atividadeEm, etapa, progresso,
       destino: { secao: 'roteiro', edicao, etapa: etapa?.identificador } } satisfies Retomada;
     const anterior = porJogo.get(fonte.id);
