@@ -3426,7 +3426,10 @@
             "destinosNoMapa": [
               "dlc-posto-ensis",
               "dlc-rio-ellac-caverna",
-              "dlc-poco-dragao"
+              "dlc-poco-dragao",
+              "dlc-catacumbas-fenda-nebulosa",
+              "dlc-forja-fluxo-lava",
+              "dlc-pilar-supressor"
             ],
             "conquistas": [],
             "itens": [],
@@ -3458,7 +3461,8 @@
             "destinosNoMapa": [
               "dlc-mapa-altus",
               "dlc-fortaleza-portao",
-              "dlc-ruinas-moorth"
+              "dlc-ruinas-moorth",
+              "dlc-forte-fenda-nebulosa"
             ],
             "conquistas": [],
             "itens": [],
@@ -3489,7 +3493,8 @@
             "termos_busca": "Moorth Ruins Site of Grace",
             "destinosNoMapa": [
               "dlc-vila-bonny",
-              "dlc-base-rauh"
+              "dlc-base-rauh",
+              "dlc-forja-queda-estrelas"
             ],
             "conquistas": [],
             "itens": [],
@@ -3505,7 +3510,8 @@
             "termos_busca": "Bonny Village",
             "destinosNoMapa": [
               "dlc-fortaleza-distrito-igreja",
-              "dlc-fortaleza-portao-fundos"
+              "dlc-fortaleza-portao-fundos",
+              "dlc-prisao-bonny"
             ],
             "conquistas": [],
             "itens": [],
@@ -3520,7 +3526,8 @@
             "texto": "Entre na caverna no fundo do vale. Desça o rio usando os pilares de pedra como plataformas até a Graça mais abaixo.",
             "termos_busca": "Ellac River Cave",
             "destinosNoMapa": [
-              "dlc-rio-ellac-jusante"
+              "dlc-rio-ellac-jusante",
+              "dlc-caverna-foz-rio"
             ],
             "conquistas": [],
             "itens": [],
@@ -3552,7 +3559,8 @@
             "destinosNoMapa": [
               "dlc-mapa-litoral",
               "dlc-fissura-entrada",
-              "dlc-ruinas-rhia"
+              "dlc-ruinas-rhia",
+              "dlc-costa-cerulea-oeste"
             ],
             "conquistas": [],
             "itens": [],
@@ -3659,7 +3667,8 @@
             "texto": "Fale com a sacerdotisa antes de derrotar Bayle. Daqui também é possível cruzar o corpo do dragão para chegar à Sepultura Oculta de Charo.",
             "termos_busca": "Grand Altar of Dragon Communion",
             "destinosNoMapa": [
-              "dlc-bayle"
+              "dlc-bayle",
+              "dlc-sepultura-oculta-charo"
             ],
             "conquistas": [],
             "itens": [],
@@ -3769,7 +3778,8 @@
             "termos_busca": "Castle Watering Hole",
             "destinosNoMapa": [
               "dlc-fortaleza-caixao",
-              "dlc-rio-reclusos-jusante"
+              "dlc-rio-reclusos-jusante",
+              "dlc-ruinas-unte"
             ],
             "conquistas": [],
             "itens": [],
@@ -3786,7 +3796,8 @@
             "destinosNoMapa": [
               "dlc-catacumbas-luz-sombria",
               "dlc-fragmento-umbrarvore-19",
-              "dlc-fragmento-umbrarvore-20"
+              "dlc-fragmento-umbrarvore-20",
+              "dlc-mausoleu-leste"
             ],
             "conquistas": [],
             "itens": [],
@@ -3953,7 +3964,8 @@
             "destinosNoMapa": [
               "dlc-ruinas-rhia",
               "dlc-ruinas-dheo",
-              "dlc-metyr"
+              "dlc-metyr",
+              "dlc-ruinas-miyr"
             ],
             "conquistas": [],
             "itens": [],
@@ -3998,7 +4010,10 @@
             "texto": "A entrada fica na caverna ao norte de Moorth. Da Graça na base, siga pelo desfiladeiro até o monólito e as Ruínas da Cidade do Templo.",
             "termos_busca": "Ancient Ruins Base",
             "destinosNoMapa": [
-              "dlc-mapa-rauh"
+              "dlc-mapa-rauh",
+              "dlc-catacumbas-rio-escorpiao",
+              "dlc-forja-taylew",
+              "dlc-ruinas-cidade-templo"
             ],
             "conquistas": [],
             "itens": [],
@@ -4028,7 +4043,8 @@
             "texto": "Suba pelas ruínas, atravesse a sala da podridão e procure o elevador lateral que leva à Igreja do Broto.",
             "termos_busca": "Rauh Ancient Ruins, West",
             "destinosNoMapa": [
-              "dlc-romina"
+              "dlc-romina",
+              "dlc-rauh-grande-escadaria"
             ],
             "conquistas": [],
             "itens": [],
@@ -5229,6 +5245,296 @@
             "y": 115.6640625,
             "texto": "Atravesse o piso a partir da Graça do sétimo andar e salte do corrimão para a estátua pendurada. Procure a cinza sobre a escultura.",
             "termos_busca": "Revered Spirit Ash #23",
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-catacumbas-fenda-nebulosa",
+            "titulo": "Catacumbas da Fenda Nebulosa",
+            "camada": "acessos",
+            "x": 114.284516513206,
+            "y": 127.7890625,
+            "texto": "Da Frente do Castelo Ensis, siga para o norte pelo barranco tomado pela névoa. Procure a porta de pedra na encosta, antes de subir para a área alta.",
+            "termos_busca": "Fog Rift Catacombs",
+            "destinosNoMapa": [
+              "dlc-frente-ensis"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-catacumbas-rio-escorpiao",
+            "titulo": "Catacumbas do Rio Escorpião",
+            "camada": "acessos",
+            "x": 97.31621299468827,
+            "y": 124.0546875,
+            "texto": "Chegue pela base de Rauh e siga o rio a noroeste. Continue depois da ravina dos ursos e procure a porta junto às moscas, na área baixa do vale.",
+            "termos_busca": "Scorpion River Catacombs",
+            "destinosNoMapa": [
+              "dlc-base-rauh"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-prisao-bonny",
+            "titulo": "Prisão de Bonny",
+            "camada": "acessos",
+            "x": 133.79236328481997,
+            "y": 144.484375,
+            "texto": "Desça a fenda de Moorth para sair na Vila de Bonny. Atravesse a ponte ao sul da vila e procure a porta da prisão na rocha.",
+            "termos_busca": "Bonny Gaol",
+            "destinosNoMapa": [
+              "dlc-vila-bonny"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-prisao-lamentador",
+            "titulo": "Prisão do Lamentador",
+            "camada": "acessos",
+            "x": 112.70067386922388,
+            "y": 161.518481986893,
+            "texto": "A partir da Graça de Charo, siga pelo campo de flores vermelhas rumo a noroeste e procure a entrada na parte baixa da encosta. Guarde as chaves que encontrar para as portas internas.",
+            "termos_busca": "Lamenter's Gaol",
+            "destinosNoMapa": [
+              "dlc-sepultura-oculta-charo"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-caverna-foz-rio",
+            "titulo": "Caverna da Foz do Rio",
+            "camada": "acessos",
+            "x": 108.75256595502395,
+            "y": 134.48260148175302,
+            "texto": "Da Caverna do Rio Ellac, suba pelo leito do rio e passe sob a ponte. A entrada da masmorra fica na extremidade norte do vale.",
+            "termos_busca": "Rivermouth Cave",
+            "destinosNoMapa": [
+              "dlc-rio-ellac-caverna"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-forja-fluxo-lava",
+            "titulo": "Forja Arruinada da Passagem da Lava",
+            "camada": "acessos",
+            "x": 119.76211001759276,
+            "y": 147.8359375,
+            "texto": "A oeste do Caminho dos Pilares, desça pelas lápides da falésia até o grupo que luta perto dos braseiros. Dentro da forja, use a tubulação elevada para alcançar o altar.",
+            "termos_busca": "Ruined Forge Lava Intake",
+            "destinosNoMapa": [
+              "dlc-frente-ensis"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-forja-queda-estrelas",
+            "titulo": "Forja Arruinada da Queda das Estrelas",
+            "camada": "acessos",
+            "x": 124.09777477266496,
+            "y": 140.234375,
+            "texto": "Das Ruínas de Moorth, procure a entrada a sudoeste, perto dos túneis baixos. Use as alavancas para mover os portões e alcançar o altar da espada de minério meteórico.",
+            "termos_busca": "Ruined Forge of Starfall Past Ancient Meteoric Ore Greatsword Ruined Forge of Starfall Past",
+            "destinosNoMapa": [
+              "dlc-ruinas-moorth"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-forja-taylew",
+            "titulo": "Forja Arruinada de Taylew",
+            "camada": "acessos",
+            "x": 121.81211360515383,
+            "y": 116.31932093620364,
+            "texto": "Pela base de Rauh, siga o caminho que sobe ao norte da Graça entre as ruínas. Dentro da forja, ajuste a posição da tubulação para alcançar o altar com as cinzas de Taylew.",
+            "termos_busca": "Taylew's Ruined Forge Taylew the Golem Smith Taylew's Ruined Forge",
+            "destinosNoMapa": [
+              "dlc-base-rauh"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mausoleu-norte",
+            "titulo": "Mausoléu Sem Nome do Norte",
+            "camada": "acessos",
+            "x": 112.75255709294758,
+            "y": 132.5331584478784,
+            "texto": "Da base de Rauh, siga rumo às Ruínas da Cidade do Templo. Procure a mola espiritual selada junto ao penhasco e quebre a pilha de pedras próxima para subir ao mausoléu.",
+            "termos_busca": "Northern Nameless Mausoleum",
+            "destinosNoMapa": [
+              "dlc-base-rauh",
+              "dlc-ruinas-cidade-templo"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mausoleu-leste",
+            "titulo": "Mausoléu Sem Nome Oriental",
+            "camada": "acessos",
+            "x": 140.05911210816123,
+            "y": 135.6796875,
+            "texto": "Da Graça Rio dos Reclusos, Jusante, volte até as aves tumulares. Desça pelas plataformas do penhasco e acompanhe o leito do rio até a entrada do mausoléu.",
+            "termos_busca": "Eastern Nameless Mausoleum",
+            "destinosNoMapa": [
+              "dlc-rio-reclusos-jusante"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-mausoleu-sul",
+            "titulo": "Mausoléu Sem Nome do Sul",
+            "camada": "acessos",
+            "x": 110.45215425605276,
+            "y": 175.09216632297876,
+            "texto": "Da Costa Cerúlea, Oeste, procure a grande árvore seca junto à falésia e desça até a boca do túnel. Atravesse a passagem por baixo da água e suba a encosta da ilha para entrar no mausoléu.",
+            "termos_busca": "Southern Nameless Mausoleum",
+            "destinosNoMapa": [
+              "dlc-costa-cerulea-oeste"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-forte-fenda-nebulosa",
+            "titulo": "Forte da Fenda Nebulosa",
+            "camada": "acessos",
+            "x": 115.65234375,
+            "y": 133.86197912693024,
+            "texto": "A partir da Graça de Altus de Scadu, Oeste, procure as saliências que descem até a ponte de madeira do forte. Ao atravessar, siga pelas muralhas em direção ao pátio interno.",
+            "termos_busca": "Fog Rift Fort",
+            "destinosNoMapa": [
+              "dlc-cruz-estrada-principal"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-sepultura-oculta-charo",
+            "titulo": "Sepultura Oculta de Charo",
+            "camada": "gracas",
+            "x": 120.81133239086776,
+            "y": 168.5344818784312,
+            "texto": "Saia do Poço do Dragão e siga pelo Grande Altar da Comunhão do Dragão. Cruze o corpo do dragão morto para descer ao campo vermelho e encontrar a Graça.",
+            "termos_busca": "Charo's Hidden Grave",
+            "destinosNoMapa": [
+              "dlc-altar-comunhao-dragao",
+              "dlc-prisao-lamentador"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-costa-cerulea-oeste",
+            "titulo": "Costa Cerúlea, Oeste",
+            "camada": "gracas",
+            "x": 109.47157812214404,
+            "y": 170.6484375,
+            "texto": "A ravina ao norte leva à praia dos semi-humanos. Para a ilha do Mausoléu Sem Nome do Sul, desça pela falésia junto à árvore seca e use a caverna costeira.",
+            "termos_busca": "Cerulean Coast West",
+            "destinosNoMapa": [
+              "dlc-costa-cerulea",
+              "dlc-mausoleu-sul"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-rauh-grande-escadaria",
+            "titulo": "Ruínas Antigas de Rauh, Grande Escadaria",
+            "camada": "gracas",
+            "x": 101.19941152782854,
+            "y": 130.7734375,
+            "texto": "A partir da parte alta de Rauh, desça pelas estruturas abaixo da falésia e use o elevador. A escadaria conduz ao pátio do encontro opcional de Rauh.",
+            "termos_busca": "Ancient Ruins Grand Stairway Ancient Ruins, Grand Stairway",
+            "destinosNoMapa": [
+              "dlc-rauh-oeste"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-ruinas-unte",
+            "titulo": "Ruínas de Unte",
+            "camada": "acessos",
+            "x": 133.68053011522085,
+            "y": 122.83208802696073,
+            "texto": "Chegue pelo caixão da Fortaleza das Sombras. Um golem apagado bloqueia a entrada das ruínas. Use os escombros de fora como plataforma para alcançar a abertura da fornalha.",
+            "termos_busca": "Ruins of Unte",
+            "destinosNoMapa": [
+              "dlc-fosso-fortaleza"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-ruinas-cidade-templo",
+            "titulo": "Ruínas da Cidade do Templo",
+            "camada": "gracas",
+            "x": 106.52239505392217,
+            "y": 128.5830193096692,
+            "texto": "Siga pelo desfiladeiro a partir da base de Rauh até encontrar as muralhas. Procure a abertura baixa para entrar nas ruínas. A mola na encosta próxima leva ao Mausoléu Sem Nome do Norte.",
+            "termos_busca": "Temple Town Ruins",
+            "destinosNoMapa": [
+              "dlc-base-rauh",
+              "dlc-mausoleu-norte"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-pilar-supressor",
+            "titulo": "Pilar Supressor",
+            "camada": "acessos",
+            "x": 122.82469712461159,
+            "y": 155.8359375,
+            "texto": "Pegue a trilha elevada ao sul de Ensis e procure a torre isolada. Use o elevador para alcançar o terraço e abrir o baú do topo.",
+            "termos_busca": "Suppressing Pillar",
+            "destinosNoMapa": [
+              "dlc-frente-ensis"
+            ],
+            "conquistas": [],
+            "itens": [],
+            "spoiler": null
+          },
+          {
+            "identificador": "dlc-ruinas-miyr",
+            "titulo": "Ruínas dos Dedos de Miyr",
+            "camada": "acessos",
+            "x": 138.16648879123898,
+            "y": 127.88621826572229,
+            "texto": "Depois de tocar os sinos de Rhia e Dheo, retorne a Ymir. Examine o trono vazio para descer às ruínas e tocar o sino que abre o caminho para Metyr.",
+            "termos_busca": "Finger Ruins of Miyr",
+            "destinosNoMapa": [
+              "dlc-catedral-ymir",
+              "dlc-metyr"
+            ],
             "conquistas": [],
             "itens": [],
             "spoiler": null
