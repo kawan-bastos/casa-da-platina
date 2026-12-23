@@ -17,9 +17,9 @@ Os identificadores oficiais têm até 100 caracteres, com segmentos de letras AS
 
 ### Referência de compatibilidade
 
-A análise inicial toma a tag `v0.15.1` como referência de código. A aceitação prática dos arquivos exportados está pendente. O número de esquema identifica a família do formato. O suporte a um campo ou recurso também depende do código do executável.
+A análise inicial toma a tag `v0.15.1` como referência de código. A [aceitação](aceitacao-integracao-studio.md) conferiu os pacotes gerados, o leitor e a atualização no debug da integração. O número de esquema identifica a família do formato. O suporte a um campo ou recurso também depende do código do executável.
 
-| Recurso | Referência para a verificação posterior |
+| Recurso | Referência de compatibilidade |
 | --- | --- |
 | Ficha genérica com roteiro, galeria, plataformas, conquistas e checklist | A Short Hike e Elden Ring. |
 | Vínculo Steam por edição | A Short Hike com AppID `1055540` e Elden Ring com AppID `1245620`. |
@@ -33,6 +33,8 @@ Mudanças aditivas podem manter o esquema quando a leitura anterior continua com
 ## Entrada do catálogo
 
 O [tipo da entrada](../src/contrato-dos-guias/catalogo.ts) descreve o catálogo. Preencha `id`, `versao`, `titulo`, a lista de `plataformas`, `estimativas.dificuldade`, `estimativas.tempo` e `semPerdiveis`. As estimativas têm `minimo` positivo e `maximo` opcional, igual ou maior que o mínimo. Os tetos são 10 para dificuldade e 10.000 horas para tempo.
+
+Na publicação, liste uma vez cada família de plataforma das edições cadastradas na ficha. Use os nomes **Steam**, **Xbox** e **PlayStation**. Cadastre os nomes das edições específicas em `plataformasDeBusca`.
 
 Em `ficha` da entrada, preencha `formato: 1` e `resumo`. `imagem` aponta para a capa vertical e `arte` para o panorama. Ambas têm prioridade na ficha sobre `ficha.capa` e `ficha.arte` do guia, respectivamente. `colecao` aceita `remakes`, `novos`, `atualizados` ou `descobrir`. Use `destaque: true` para entrar na seleção do Início. `plataformasDeBusca` complementa o filtro com edições específicas. `fonteDaDificuldade` recebe `nome` e `url` HTTPS.
 

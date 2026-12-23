@@ -1,10 +1,10 @@
 # Integração com a Casa da Platina Studio
 
-Este documento orienta o desenvolvimento do editor no repositório Casa da Platina Studio. Use a ficha oficial genérica como único formato inicial de importação editável e exportação. A Casa da Platina mantém o [contrato oficial](contrato-dos-guias.md) e a política de publicação. A referência inicial de análise é a `v0.15.1`. A compatibilidade de uma exportação ainda precisa ser confirmada no executável.
+Este documento orienta o desenvolvimento do editor no repositório Casa da Platina Studio. Use a ficha oficial genérica como único formato inicial de importação editável e exportação. A Casa da Platina mantém o [contrato oficial](contrato-dos-guias.md) e a política de publicação. A [aceitação da integração](aceitacao-integracao-studio.md) usou a `v0.15.1` como referência de análise e conferiu o ciclo de dados no debug.
 
 ## Preparar a cópia do contrato
 
-Use o commit `d18014a84e960662dd58fd531dcadc26e9412825` como revisão inicial do código do contrato.
+Use o commit `b6020645d944047829c8f04c8f45bf6b5e5da891` como revisão inicial do código do contrato.
 
 Copie a pasta `src/contrato-dos-guias/` e os arquivos `src/midias-dos-guias-oficiais.ts` e `src/validacao-do-guia-online.ts` da mesma revisão Git. Preserve as posições relativas dos arquivos. Registre o commit de origem da cópia no repositório do Studio. Fixe essa revisão até revisar a atualização seguinte. Esses módulos usam TypeScript e APIs padrão como `URL` e `TextEncoder`. Funcionam sem React, Tauri, acesso a disco, rede ou instalação da Casa da Platina. O publicador usa Node 24 para carregar os mesmos módulos.
 
@@ -48,6 +48,6 @@ A importação deve reconhecer os pacotes locais com `manifesto` e os pacotes of
 | [Catálogo](../conteudo/catalogo-dos-guias.json) | Use as entradas `a-short-hike` e `elden-ring` com os respectivos arquivos. São pares de referência do mesmo checkout. |
 | [Exemplo fictício de ficha](../exemplos/guias-oficiais/guia-exemplo-de-ficha.json) | Investigar a forma de representar expansão e troféu de platina. Complete galeria e vínculos exigidos antes de usá-lo como exemplo publicável. |
 
-O primeiro ciclo de aceitação, quando autorizado, deve comparar uma importação seguida de exportação sem edição, uma revisão aditiva e um guia genérico novo. Compare JSON como dados, com ordem de arrays preservada e sem exigir a mesma indentação. Verifique campos desconhecidos, destinos por edição e a rejeição de referências inválidas. A Casa da Platina fará a conferência final no executável, incluindo persistência e fallback. A possibilidade de uma prévia local com o renderizador do aplicativo fica para um ciclo futuro, com o estado do jogador isolado.
+Ao validar o editor, repita os casos da aceitação do contrato. Compare a importação seguida de exportação sem edição, a revisão aditiva e o guia genérico novo. Compare JSON como dados, com ordem de arrays preservada e sem exigir a mesma indentação. Verifique campos desconhecidos, destinos por edição e a rejeição de referências inválidas. A possibilidade de uma prévia local com o renderizador do aplicativo fica para um ciclo futuro, com o estado do jogador isolado.
 
 [Padrão editorial](padrao-dos-guias.md) · [Padrão visual](interface-dos-guias.md) · [Publicação oficial](publicar-guias-no-github-pages.md)
