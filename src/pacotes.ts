@@ -1,4 +1,7 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
+import type { Mapa, Spoiler } from './contrato-dos-guias/mapa';
+
+export type { CamadaDeMapa, Mapa, MarcadorDeMapa, RegiaoDeMapa, Spoiler } from './contrato-dos-guias/mapa';
 
 export type TipoConteudo = 'nota' | 'referencia';
 
@@ -6,8 +9,6 @@ export const nomesDosConteudos: Record<TipoConteudo, string> = {
   nota: 'Notas',
   referencia: 'Referências',
 };
-
-export type Spoiler = { revelar_na_etapa: string; texto: string };
 
 export type TipoAlerta = 'perdivel' | 'ponto_de_nao_retorno';
 export type Alerta = { identificador: string; tipo: TipoAlerta; texto: string; spoiler: Spoiler | null };
@@ -49,37 +50,6 @@ export type ListaDeVerificacao = {
 };
 
 export type Guia = { etapas: Etapa[]; conquistas: Conquista[]; listas: ListaDeVerificacao[] };
-
-export type CamadaDeMapa = { identificador: string; titulo: string };
-
-export type MarcadorDeMapa = {
-  identificador: string;
-  titulo: string;
-  texto: string;
-  termos_busca?: string;
-  camada: string;
-  x: number;
-  y: number;
-  conquistas: string[];
-  itens: string[];
-  spoiler: Spoiler | null;
-};
-
-export type RegiaoDeMapa = {
-  identificador: string;
-  titulo: string;
-  imagem: string;
-  largura: number;
-  altura: number;
-  marcadores: MarcadorDeMapa[];
-};
-
-export type Mapa = {
-  identificador: string;
-  titulo: string;
-  camadas: CamadaDeMapa[];
-  regioes: RegiaoDeMapa[];
-};
 
 export type Pacote = {
   manifesto: {

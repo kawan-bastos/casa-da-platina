@@ -1,4 +1,23 @@
-import { ehObjeto } from './catalogo-dos-guias-online';
+export function ehObjeto(valor: unknown): valor is Record<string, unknown> {
+  return typeof valor === 'object' && valor !== null && !Array.isArray(valor);
+}
+
+export function ehIdentificador(valor: unknown): valor is string {
+  return typeof valor === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(valor) && valor.length <= 100;
+}
+
+export function ehVersao(valor: unknown): valor is string {
+  return typeof valor === 'string' && /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/.test(valor);
+}
+
+export function compararVersoes(a: string, b: string) {
+  const partes = b.split('.').map(Number);
+  return a.split('.').map((parte, indice) => Number(parte) - partes[indice]).find((dif) => dif !== 0) ?? 0;
+}
+
+export function ehChaveDaConquistaSteam(valor: unknown): valor is string {
+  return typeof valor === 'string' && valor.length > 0 && valor.length <= 128 && !/[^A-Za-z0-9_-]/.test(valor);
+}
 
 export function ehTexto(valor: unknown): valor is string {
   return typeof valor === 'string' && valor.trim().length > 0;

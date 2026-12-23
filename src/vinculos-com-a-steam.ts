@@ -1,11 +1,8 @@
 import type { Guia } from './pacotes';
+export { ehChaveDaConquistaSteam } from './validacao-do-guia-online.ts';
 
 export const idDoPilotoSteam = 292030;
 export type DesbloqueiosSteam = Readonly<Record<string, number | null>>;
-
-export function ehChaveDaConquistaSteam(valor: unknown): valor is string {
-  return typeof valor === 'string' && valor.length > 0 && valor.length <= 128 && !/[^A-Za-z0-9_-]/.test(valor);
-}
 
 export function conquistaDesbloqueadaNaSteam(desbloqueios: DesbloqueiosSteam | null | undefined, identificador: string) {
   return Boolean(desbloqueios && Object.hasOwn(desbloqueios, identificador));

@@ -4,6 +4,8 @@ import { caminhoDoPiloto, guiaPublicado, partesDoGuia, type ParteDoGuia } from '
 import { caminhoDoSilentHill, jogoDoSilentHill } from './guia-do-silent-hill';
 import type { Pacote } from './pacotes';
 
+export { alvoDoPassoDoGuiaOficial } from './contrato-dos-guias/ancoras';
+
 export const caminhoDoInicio = '#/inicio';
 export const caminhoDoCatalogo = '#/';
 export const caminhoDosPacotesLocais = '#/pacotes-locais';
@@ -93,10 +95,6 @@ const prefixoDaFichaOficial = `${caminhoDosJogos}guia/`;
 
 export function caminhoDaFichaOficial(id: string, destino?: DestinoDoJogo, origem: OrigemDaFicha = 'guias') {
   return caminhoComDestino(prefixoDaFichaOficial + id, destino, origem);
-}
-
-export function alvoDoPassoDoGuiaOficial(capitulo: string, passo: string) {
-  return `guia-etapa-${capitulo}-passo-${passo}`;
 }
 
 export function idDaFichaOficial(caminho: string) {
