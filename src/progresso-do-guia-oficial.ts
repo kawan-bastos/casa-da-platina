@@ -1,5 +1,5 @@
 import type { DadosDaFichaOficial, EdicaoDaFicha } from './formato-do-guia-oficial';
-import { conquistaDesbloqueadaNaSteam, type DesbloqueiosSteam } from './vinculos-com-a-steam';
+import { conquistaDesbloqueadaNaSteam, type DesbloqueiosSteam } from './vinculos-com-a-steam.ts';
 
 export const idDoGuiaDeAShortHike = 'a-short-hike';
 

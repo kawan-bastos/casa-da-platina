@@ -128,6 +128,13 @@ export function validarPublicacaoDeGuia(entradaBruta: unknown, guia: unknown, ma
 
   const ficha = validarFichaOficial(guia);
   if (!ficha.valido) return ficha;
+  const familias = new Set<string>(ficha.dados.edicoes.map(({ plataforma }) => plataforma));
+  const anunciadas = new Set(entrada.plataformas.map((plataforma) => plataforma.trim().toLowerCase()));
+  if (anunciadas.size !== entrada.plataformas.length || anunciadas.size !== familias.size
+    || [...anunciadas].some((plataforma) => !familias.has(plataforma))) {
+    return { valido: false, problema: problema('/catalogo/plataformas', 'referencia_invalida',
+      'Anuncie uma vez cada família de plataforma das edições da ficha.') };
+  }
   const erroDaFicha = validarEnvelope(guia as Record<string, unknown>, entrada.id, '')
     ?? validarRegrasEditoriais(ficha.dados) ?? validarDestinosDaFicha(ficha.dados);
   if (erroDaFicha) return { valido: false, problema: erroDaFicha };

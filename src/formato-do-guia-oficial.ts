@@ -1,10 +1,10 @@
 import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
-import { cobreConquistasDaEdicao, validarFichaOficial, type DadosDaFichaOficial } from './contrato-dos-guias/ficha';
+import { cobreConquistasDaEdicao, validarFichaOficial, type DadosDaFichaOficial } from './contrato-dos-guias/ficha.ts';
 
 export {
   gruposDeFontesDaFicha, type CapituloDaFicha, type ConquistaDaFicha, type DadosDaFichaOficial,
   type EdicaoDaFicha, type FonteDaFicha, type PlataformaDaFicha, type ValidacaoDoGuia,
-} from './contrato-dos-guias/ficha';
+} from './contrato-dos-guias/ficha.ts';
 
 export function lerFichaOficial(valor: Record<string, unknown>, anterior?: DadosDaFichaOficial): DadosDaFichaOficial | undefined {
   const resultado = validarFichaOficial(valor, anterior);
