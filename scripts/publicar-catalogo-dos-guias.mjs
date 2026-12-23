@@ -1,75 +1,78 @@
+import { execFileSync } from 'node:child_process';
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { ehMidiaDeGuiaOficial } from '../src/midias-dos-guias-oficiais.ts';
-import { ehChaveDaConquistaSteam } from '../src/vinculos-com-a-steam.ts';
+import { isDeepStrictEqual } from 'node:util';
+import { ehIdentificador, ehObjeto, ehVersao } from '../src/validacao-do-guia-online.ts';
+import { lerEntradaDoCatalogo } from '../src/contrato-dos-guias/catalogo.ts';
+import { validarFichaOficial } from '../src/contrato-dos-guias/ficha.ts';
+import { validarMapaOficial } from '../src/contrato-dos-guias/mapa.ts';
+import {
+  empacotarConteudoOficial, limitesDoConteudoOficial, serializarConteudoOficial, validarPublicacaoDeGuia,
+} from '../src/contrato-dos-guias/publicacao.ts';
+import { conferirRevisaoDeGuia } from '../src/contrato-dos-guias/revisao.ts';
 
-const conteudo = new URL('../conteudo/', import.meta.url);
-const destino = new URL('../.tmp/pages-guias/', import.meta.url);
+const raiz = new URL('../', import.meta.url);
+const conteudo = new URL('conteudo/', raiz);
+const destino = new URL('.tmp/pages-guias/', raiz);
 const ler = async (arquivo) => JSON.parse(await readFile(new URL(arquivo, conteudo), 'utf8'));
-const idValido = (valor) => typeof valor === 'string' && valor.length <= 100 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(valor);
-const versaoValida = (valor) => typeof valor === 'string' && /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/.test(valor);
+const guiasComFichaPropria = new Set(['cuphead', 'silent-hill-2-remake', 'the-witcher-3']);
+const opcoesGit = { cwd: raiz, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 };
 
 async function gravar(destino, dados) {
-  await writeFile(destino, `${JSON.stringify(dados)}\n`);
+  await writeFile(destino, serializarConteudoOficial(dados));
 }
 
-const catalogo = await ler('catalogo-dos-guias.json');
-const guiasComFichaPropria = new Set(['cuphead', 'silent-hill-2-remake', 'the-witcher-3']);
-
-function validarGaleria(id, { capturas, justificativaDasCapturas }) {
-  if (!Array.isArray(capturas) || capturas.length < 4) {
-    throw new Error(`A ficha de ${id} precisa de pelo menos quatro capturas em ficha.capturas.`);
+function lerEntradas(catalogo) {
+  if (catalogo?.versao_esquema !== 1 || !Array.isArray(catalogo.guias)) {
+    throw new Error('O catálogo de guias precisa usar o esquema 1 e conter a lista guias.');
   }
-  const enderecos = new Set();
-  for (const captura of capturas) {
-    if (!ehMidiaDeGuiaOficial(captura?.imagem) || typeof captura.descricao !== 'string' || !captura.descricao.trim()) {
-      throw new Error(`Cada captura de ${id} deve ter um endereço de imagem aceito pelo app e uma descrição.`);
+  const entradas = new Map();
+  for (const entrada of catalogo.guias) {
+    if (!ehObjeto(entrada) || !ehIdentificador(entrada.id) || !ehVersao(entrada.versao)) {
+      throw new Error('Cada entrada do catálogo precisa de um ID e uma versão válidos.');
     }
-    const { origin, pathname } = new URL(captura.imagem);
-    const arquivo = origin === 'https://shared.fastly.steamstatic.com'
-      ? pathname.replace(/\.\d+x\d+(?=\.jpe?g$)/i, '')
-      : pathname;
-    enderecos.add(origin + arquivo);
+    if (entradas.has(entrada.id)) throw new Error('ID duplicado no catálogo: ' + entrada.id);
+    entradas.set(entrada.id, entrada);
   }
-  if (enderecos.size !== capturas.length) {
-    throw new Error(`A galeria de ${id} contém capturas repetidas.`);
-  }
-  if (capturas.length < 7 && (typeof justificativaDasCapturas !== 'string' || !justificativaDasCapturas.trim())) {
-    throw new Error(`Cadastre sete capturas para ${id} ou explique a limitação em ficha.justificativaDasCapturas.`);
-  }
+  return entradas;
 }
 
-function validarVinculosSteam(id, { edicoes, conquistas }) {
-  if (!Array.isArray(edicoes) || !Array.isArray(conquistas)) {
-    throw new Error(`Cadastre ficha.edicoes e ficha.conquistas no guia de ${id}.`);
+function lerReferencia() {
+  const ref = process.env.CASA_DA_PLATINA_BASE_DOS_GUIAS;
+  if (!ref || /^0+$/.test(ref)) return;
+  const commit = execFileSync('git', ['rev-parse', '--verify', '--end-of-options', ref + '^{commit}'], opcoesGit).trim();
+  const ler = (nome) => JSON.parse(execFileSync('git', ['show', commit + ':conteudo/' + nome], opcoesGit));
+  return { ler, entradas: lerEntradas(ler('catalogo-dos-guias.json')) };
+}
+
+function falhar(id, { caminho, codigo, mensagem }) {
+  throw new Error(id + ' ' + caminho + ' [' + codigo + ']: ' + mensagem);
+}
+
+function verificarRevisao(atual, guia, mapa, referencia) {
+  const id = atual.entrada.id;
+  const entrada = lerEntradaDoCatalogo(referencia?.entradas.get(id));
+  if (!entrada?.ficha) return;
+
+  const guiaAnterior = referencia.ler('guia-' + id + '.json');
+  const fichaAnterior = validarFichaOficial(guiaAnterior);
+  if (!fichaAnterior.valido) falhar(id + ' (referência)', fichaAnterior.problema);
+  const mapaAnterior = entrada.mapa?.formato === 2 ? referencia.ler('mapa-' + id + '.json') : undefined;
+  const dadosDoMapa = mapaAnterior && validarMapaOficial(mapaAnterior);
+  if (dadosDoMapa && !dadosDoMapa.valido) falhar(id + ' (mapa de referência)', dadosDoMapa.problema);
+
+  const erro = conferirRevisaoDeGuia(atual, { entrada, ficha: fichaAnterior.dados, mapa: dadosDoMapa?.dados });
+  if (erro) falhar(id, erro);
+  // Compare o conteúdo com o envelope autoritativo para aceitar fontes importadas do Pages.
+  const guiaMudou = !isDeepStrictEqual(
+    empacotarConteudoOficial(guia, id, entrada.versao), empacotarConteudoOficial(guiaAnterior, id, entrada.versao),
+  );
+  if (guiaMudou && atual.entrada.versao === entrada.versao) {
+    throw new Error(id + ': incremente a versão do guia após mudar seu conteúdo.');
   }
-  for (const edicao of edicoes) {
-    const local = `${id} (${edicao.id})`;
-    const { steam } = edicao;
-    if (edicao.plataforma !== 'steam') {
-      if (steam !== undefined) throw new Error(`O cadastro Steam de ${local} exige uma edição Steam.`);
-      continue;
-    }
-    const metas = conquistas.filter((meta) => !meta.edicoes || meta.edicoes.includes(edicao.id));
-    if (!metas.length && steam === undefined) continue;
-    if (!Number.isInteger(steam?.appId) || steam.appId <= 0 || steam.appId > 0xffff_ffff) {
-      throw new Error(`Cadastre um AppID Steam válido em ${local}.`);
-    }
-    const chaves = steam.conquistas;
-    if (!chaves || typeof chaves !== 'object' || Array.isArray(chaves)) {
-      throw new Error(`Cadastre steam.conquistas em ${local}.`);
-    }
-    const usadas = new Set();
-    for (const { id: meta } of metas) {
-      const chave = chaves[meta];
-      if (!Object.hasOwn(chaves, meta) || !ehChaveDaConquistaSteam(chave)) {
-        throw new Error(`Cadastre a chave oficial Steam de ${meta} em ${local}.`);
-      }
-      if (usadas.has(chave)) throw new Error(`A chave Steam ${chave} de ${meta} está repetida em ${local}.`);
-      usadas.add(chave);
-    }
-    if (!usadas.size || usadas.size !== Object.keys(chaves).length) {
-      throw new Error(`O mapa de conquistas Steam em ${local} deve conter exatamente as conquistas da edição.`);
-    }
+  if (mapaAnterior && atual.entrada.mapa?.versao === entrada.mapa?.versao && !isDeepStrictEqual(
+    empacotarConteudoOficial(mapa, id, entrada.mapa.versao), empacotarConteudoOficial(mapaAnterior, id, entrada.mapa.versao),
+  )) {
+    throw new Error(id + ': incremente a versão do mapa após mudar seu conteúdo.');
   }
 }
 
@@ -141,7 +144,7 @@ async function lerMapaDoWitcher() {
 
 async function publicarMapa(id, mapa) {
   const versao = mapa?.versao;
-  if (!versaoValida(versao)) throw new Error(`Versão inválida para o mapa de ${id}.`);
+  if (!ehVersao(versao)) throw new Error(`Versão inválida para o mapa de ${id}.`);
   const pasta = new URL(`mapas/${id}/`, destino);
   if (mapa.formato === 2) {
     const dados = id === 'the-witcher-3' ? await lerMapaDoWitcher() : await ler(`mapa-${id}.json`);
@@ -155,33 +158,51 @@ async function publicarMapa(id, mapa) {
   const entradas = entradasDoObjeto(regioes);
   if (!entradas.length || entradas.some(([regiao, pontos]) => {
     const descricoes = entradasDoObjeto(pontos);
-    return !idValido(regiao) || !descricoes.length || descricoes.some(([ponto, texto]) =>
-      !idValido(ponto) || typeof texto !== 'string' || !texto.trim());
+    return !ehIdentificador(regiao) || !descricoes.length || descricoes.some(([ponto, texto]) =>
+      !ehIdentificador(ponto) || typeof texto !== 'string' || !texto.trim());
   })) throw new Error(`Descrições inválidas para o mapa de ${id}.`);
 
   await mkdir(pasta, { recursive: true });
   await gravar(new URL(`${versao}.json`, pasta), { versao_esquema: 1, id, versao, fonte, regioes });
 }
 
+const catalogo = await ler('catalogo-dos-guias.json');
+const entradas = lerEntradas(catalogo);
+if (Buffer.byteLength(serializarConteudoOficial(catalogo)) > limitesDoConteudoOficial.catalogo) {
+  throw new Error('O catálogo de guias publicado deve ter até 4 MiB.');
+}
+const referencia = lerReferencia();
+for (const anterior of referencia?.entradas.values() ?? []) {
+  if (anterior.ficha?.formato === 1 && entradas.get(anterior.id)?.ficha?.formato !== 1) {
+    throw new Error('Preserve a entrada da ficha oficial publicada: ' + anterior.id);
+  }
+}
+
 await mkdir(destino, { recursive: true });
-for (const { id, versao, ficha, mapa } of catalogo.guias) {
-  if (!idValido(id) || !versaoValida(versao)) {
-    throw new Error(`Entrada de publicação inválida para ${id} na versão ${versao}.`);
-  }
+for (const entrada of entradas.values()) {
+  const { id, versao, ficha, mapa } = entrada;
   const dados = await lerGuia(id);
-  const esquema = ficha === undefined && guiasComFichaPropria.has(id) ? 1 : 2;
-  if (esquema === 2) {
-    if (ficha?.formato !== 1 || typeof ficha.resumo !== 'string' || !ficha.resumo.trim()
-      || !dados.ficha || typeof dados.ficha !== 'object' || Array.isArray(dados.ficha)) {
-      throw new Error(`A entrada de ${id} deve declarar o formato, o resumo e um pacote com a ficha do jogo.`);
-    }
-    validarGaleria(id, dados.ficha);
-    validarVinculosSteam(id, dados.ficha);
-  }
+  const fichaPropria = ficha === undefined && guiasComFichaPropria.has(id);
   const pasta = new URL(`guias/${id}/`, destino);
+  if (fichaPropria) {
+    await mkdir(pasta, { recursive: true });
+    await gravar(new URL(`${versao}.json`, pasta), { ...dados, versao_esquema: 1, id, versao });
+    if (mapa !== undefined) await publicarMapa(id, mapa);
+    continue;
+  }
+
+  const dadosDoMapa = mapa?.formato === 2 ? await ler(`mapa-${id}.json`) : undefined;
+  const publicacao = validarPublicacaoDeGuia(entrada, dados, dadosDoMapa);
+  if (!publicacao.valido) falhar(id, publicacao.problema);
+  verificarRevisao(publicacao.dados, dados, dadosDoMapa, referencia);
+
   await mkdir(pasta, { recursive: true });
-  await gravar(new URL(`${versao}.json`, pasta), { ...dados, versao_esquema: esquema, id, versao });
-  if (mapa !== undefined) await publicarMapa(id, mapa);
+  await gravar(new URL(`${versao}.json`, pasta), empacotarConteudoOficial(dados, id, versao));
+  if (dadosDoMapa) {
+    const pastaDoMapa = new URL(`mapas/${id}/`, destino);
+    await mkdir(pastaDoMapa, { recursive: true });
+    await gravar(new URL(`${mapa.versao}.json`, pastaDoMapa), empacotarConteudoOficial(dadosDoMapa, id, mapa.versao));
+  }
 }
 
 try {

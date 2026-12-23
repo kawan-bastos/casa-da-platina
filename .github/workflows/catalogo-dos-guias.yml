@@ -6,7 +6,9 @@ on:
     paths:
       - ".github/workflows/catalogo-dos-guias.yml"
       - "scripts/publicar-catalogo-dos-guias.mjs"
+      - "src/contrato-dos-guias/**"
       - "src/midias-dos-guias-oficiais.ts"
+      - "src/validacao-do-guia-online.ts"
       - "conteudo/catalogo-dos-guias.json"
       - "conteudo/guia-*.json"
       - "conteudo/descricoes-mapa-*.json"
@@ -19,6 +21,11 @@ on:
       - "conteudo/receitas-lobo-kaer-morhen.json"
       - "conteudo/receitas-grao-mestre-toussaint.json"
   workflow_dispatch:
+    inputs:
+      referencia:
+        description: "Commit da revisão anterior para conferir a compatibilidade"
+        required: false
+        type: string
 
 concurrency:
   group: pages
@@ -34,10 +41,14 @@ jobs:
       artefato: ${{ steps.nome.outputs.artefato }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
       - name: Preparar catálogo e pacotes
+        env:
+          CASA_DA_PLATINA_BASE_DOS_GUIAS: ${{ github.event.before || inputs.referencia }}
         run: node scripts/publicar-catalogo-dos-guias.mjs
       - name: Identificar artefato da tentativa
         id: nome

@@ -2,11 +2,21 @@
 
 O GitHub Pages publica um catálogo e um pacote JSON por jogo a partir do repositório do aplicativo. Silent Hill 2 Remake e Cuphead usam as fichas dos pilotos. A Short Hike foi o primeiro jogo distribuído pela ficha genérica. The Witcher 3 usa sua ficha atual para ler o guia completo. O aplicativo monta o guia a partir dos dados e guarda o progresso no armazenamento local.
 
+[Contrato dos guias oficiais](contrato-dos-guias.md) · [Integração com a Casa da Platina Studio](integracao-com-o-studio.md)
+
 ## Primeira publicação
 
 1. Na configuração **Settings → Pages** do repositório, selecione **GitHub Actions** como origem. A configuração precisa de acesso administrativo ou de manutenção. [Configurar a origem do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 2. Quando a alteração chegar à `main`, o fluxo **Publicar catálogo dos guias** reúne o índice e os pacotes no artefato de publicação. O job **publicar** começa após o job **preparar** concluir o upload e usa o nome do artefato gerado naquela tentativa. O fluxo também pode ser iniciado manualmente na `main`, pela aba **Actions**.
 3. O aplicativo com o leitor consulta `https://kawan-bastos.github.io/casa-da-platina/catalogo.json`. Os pacotes ficam em `guias/<id>/<versao>.json`, como `guias/cuphead/1.0.0.json`.
+
+## Revisar uma exportação do Studio
+
+1. Confira a fonte `guia-<id>.json` e a entrada exportada. Coloque a fonte em `conteudo/` e incorpore a entrada em `conteudo/catalogo-dos-guias.json`. O mapa, quando exportado, fica em `conteudo/mapa-<id>.json`. Coloque mídias autorizadas em `conteudo/midias/<id>/` e registre as fontes e pendências no índice.
+2. Para uma revisão, preserve os IDs da entrada original, das edições e dos registros de progresso. Incremente `versao` se o conteúdo do guia mudou e `mapa.versao` se o mapa mudou. Alterações restritas ao catálogo podem manter essas versões.
+3. Na preparação do Pages, o script aplica o [validador de publicação](../src/contrato-dos-guias/publicacao.ts) à ficha genérica, ao catálogo e ao mapa. Em um push para a `main`, compara a revisão com o commit anterior ao push. Para uma publicação manual de conteúdo alterado, informe no campo **referencia** o commit editorial aprovado usado como base. Sem referência, a preparação valida o conjunto atual, sem comparação histórica.
+
+O publicador usa os JSONs de origem para manter os campos adicionais. Além da estrutura aceita pelo leitor, a publicação verifica as regras editoriais de galeria e Steam, o tamanho e os vínculos entre arquivos. A comparação de revisões bloqueia a troca de identidades publicadas e a reutilização do número de versão para conteúdo alterado. O fluxo empacota as versões apontadas pelo catálogo. A retenção de versões antigas no Pages depende de uma decisão de distribuição.
 
 ## Quando avaliar a migração de pacotes para o Cloudflare R2
 

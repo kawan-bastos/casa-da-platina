@@ -1,5 +1,7 @@
 # Índice dos guias
 
+O [contrato da ficha oficial genérica](contrato-dos-guias.md) e o [manual de integração com o Studio](integracao-com-o-studio.md) usam A Short Hike e Elden Ring como referências. A [aceitação da integração](aceitacao-integracao-studio.md) conferiu o ciclo de dados e a publicação em cópia isolada, além da atualização, da retomada e dos vínculos em executável debug. A publicação real e o ciclo com a interface do Studio ainda serão verificados.
+
 **Ficha genérica para guias oficiais.** A Short Hike foi o primeiro guia novo publicado com `ficha.formato: 1`. A versão `1.0.0` apareceu no catálogo e abriu no mesmo debug usado nos pilotos, após a publicação dos arquivos de conteúdo pelo GitHub Pages. [A Short Hike](#a-short-hike) · [Publicação pela ficha genérica](publicar-guias-no-github-pages.md#adicionar-um-jogo-pela-ficha-genérica)
 
 Localize o conteúdo de cada jogo, as edições cobertas e os pontos que ainda precisam de validação. Para criar ou revisar um guia, consulte o [padrão editorial](padrao-dos-guias.md).
