@@ -61,7 +61,7 @@ function validarRegrasEditoriais({ capturas, justificativaDasCapturas, edicoes, 
   }
 }
 
-function validarDestinosDaFicha({ capitulos, conquistas, listas, edicoes }: DadosDaFichaOficial) {
+export function validarDestinosDaFicha({ capitulos, conquistas, listas, edicoes }: DadosDaFichaOficial) {
   const alvos = new Set(capitulos.map(({ id }) => alvoDoCapituloDoGuiaOficial(id)));
   for (const [indice, capitulo] of capitulos.entries()) {
     for (const [posicao, { id }] of capitulo.passos.entries()) {
@@ -87,7 +87,7 @@ function validarDestinosDaFicha({ capitulos, conquistas, listas, edicoes }: Dado
   }
 }
 
-function validarVinculosDoMapa(mapa: MapaPublicado, ficha: DadosDaFichaOficial) {
+export function validarVinculosDoMapa(mapa: MapaPublicado, ficha: DadosDaFichaOficial) {
   const capitulos = new Map(ficha.capitulos.map((capitulo) => [capitulo.id, capitulo]));
   const conquistas = new Set(ficha.conquistas.map(({ id }) => id));
   const itens = new Set(ficha.listas.flatMap((lista) => lista.itens.map(({ id }) => id)));

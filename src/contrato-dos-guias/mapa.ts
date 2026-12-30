@@ -111,7 +111,7 @@ function vinculoValido(valor: unknown) {
     && (valor.rotulo === undefined || ehTexto(valor.rotulo));
 }
 
-function pontoValido(valor: unknown, largura: number, altura: number, ladrilhado: boolean) {
+function pontoValido(valor: unknown, largura: number, altura: number, ladrilhado: boolean, midia: (valor: unknown) => boolean) {
   if (!registroValido(valor) || !ehTexto(valor.texto) || !ehIdentificador(valor.camada)
     || !ehNumero(valor.x) || !ehNumero(valor.y) || !idsValidos(valor.conquistas) || !idsValidos(valor.itens)
     || (valor.termos_busca !== undefined && typeof valor.termos_busca !== 'string')
@@ -125,7 +125,7 @@ function pontoValido(valor: unknown, largura: number, altura: number, ladrilhado
       && (expansao === undefined || expansao === 'Hearts of Stone' || expansao === 'Blood and Wine');
   }
   return valor.x >= 0 && valor.x <= largura && valor.y >= 0 && valor.y <= altura
-    && (valor.icone === undefined || ehMidiaDeGuiaOficial(valor.icone))
+    && (valor.icone === undefined || midia(valor.icone))
     && (valor.capitulo === undefined || ehIdentificador(valor.capitulo))
     && (valor.passo === undefined || (ehIdentificador(valor.capitulo) && ehIdentificador(valor.passo)))
     && (valor.destinosNoMapa === undefined || idsValidos(valor.destinosNoMapa))
@@ -137,6 +137,14 @@ function pontoValido(valor: unknown, largura: number, altura: number, ladrilhado
 }
 
 export function validarMapaOficial(valor: unknown, ladrilhado = false): ResultadoDoContrato<MapaPublicado> {
+  return validarMapa(valor, ladrilhado, ehMidiaDeGuiaOficial);
+}
+
+export function validarMapaDeRascunho(valor: unknown, midia: (valor: unknown) => boolean): ResultadoDoContrato<MapaPublicado> {
+  return validarMapa(valor, false, midia);
+}
+
+function validarMapa(valor: unknown, ladrilhado: boolean, midia: (valor: unknown) => boolean): ResultadoDoContrato<MapaPublicado> {
   const mapa = ehObjeto(valor) ? valor.mapa : undefined;
   if (!registroValido(mapa) || !Array.isArray(mapa.camadas) || !mapa.camadas.length
     || !Array.isArray(mapa.regioes) || !mapa.regioes.length
@@ -149,7 +157,7 @@ export function validarMapaOficial(valor: unknown, ladrilhado = false): Resultad
   const pontos = new Set<string>();
   for (const [indice, camada] of mapa.camadas.entries()) {
     const caminho = '/mapa/camadas/' + indice;
-    if (!registroValido(camada) || (camada.icone !== undefined && !ehMidiaDeGuiaOficial(camada.icone))) {
+    if (!registroValido(camada) || (camada.icone !== undefined && !midia(camada.icone))) {
       return { valido: false, problema: problema(caminho, 'campo_invalido', 'Camada ou ícone inválido.') };
     }
     if (camadas.has(camada.identificador)) {
@@ -169,13 +177,13 @@ export function validarMapaOficial(valor: unknown, ladrilhado = false): Resultad
     if (temTerrenoPlano && (ladrilhado || !terrenoValido(regiao.terreno, regiao.largura, regiao.altura))) {
       return { valido: false, problema: problema(caminho + '/terreno', 'campo_invalido', 'Terreno, limites ou faixa de zoom inválidos.') };
     }
-    if (ladrilhado || temTerrenoPlano ? regiao.imagem !== '' : !ehMidiaDeGuiaOficial(regiao.imagem)) {
+    if (ladrilhado || temTerrenoPlano ? regiao.imagem !== '' : !midia(regiao.imagem)) {
       return { valido: false, problema: problema(caminho + '/imagem', 'campo_invalido', 'Imagem incompatível com o tipo de região.') };
     }
     regioes.add(regiao.identificador);
     for (const [posicao, ponto] of regiao.marcadores.entries()) {
       const alvo = caminho + '/marcadores/' + posicao;
-      if (!pontoValido(ponto, regiao.largura, regiao.altura, ladrilhado)) {
+      if (!pontoValido(ponto, regiao.largura, regiao.altura, ladrilhado, midia)) {
         return { valido: false, problema: problema(alvo, 'campo_invalido', 'Marcador, coordenadas ou vínculos fora do formato.') };
       }
       if (pontos.has(ponto.identificador)) {

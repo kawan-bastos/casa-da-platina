@@ -24,7 +24,7 @@ export type EntradaDeGuiaOnline = ResumoDeGuiaOnline & {
 
 export const colecoesOficiais = ['remakes', 'novos', 'atualizados', 'descobrir'] as const;
 
-function ehEstimativa(valor: unknown, maximo: number): valor is Estimativa {
+export function ehEstimativa(valor: unknown, maximo: number): valor is Estimativa {
   return ehObjeto(valor) && typeof valor.minimo === 'number' && valor.minimo > 0 && valor.minimo <= maximo
     && (valor.maximo === undefined || (typeof valor.maximo === 'number' && valor.maximo >= valor.minimo && valor.maximo <= maximo));
 }

@@ -57,7 +57,6 @@ const lista = (valor: unknown) => Array.isArray(valor);
 const listaPreenchida = (valor: unknown) => Array.isArray(valor) && valor.length > 0;
 const ids = (valor: unknown) => Array.isArray(valor) && valor.every(ehIdentificador);
 const titulada = { id: ehIdentificador, titulo: ehTexto };
-const imagem = { imagem: ehMidiaDeGuiaOficial, descricao: ehTexto };
 const orientacao = { titulo: ehTexto, paragrafos: temTextos };
 const plataformas = ['steam', 'xbox', 'playstation'];
 const graus = ['Bronze', 'Prata', 'Ouro', 'Platina'];
@@ -88,13 +87,15 @@ function lerLista(valor: unknown, caminho: string, ler: (item: unknown, caminho:
   }
 }
 
-function validarForma(ficha: Objeto) {
+function validarForma(ficha: Objeto, midia: Regra, rascunho = false) {
+  const imagem = { imagem: midia, descricao: ehTexto };
+  const colecao = rascunho ? lista : listaPreenchida;
   return lerCampos(ficha, '/ficha', {
-    descricao: ehTexto, arte: opcional(ehMidiaDeGuiaOficial), capa: opcional(ehMidiaDeGuiaOficial),
+    descricao: ehTexto, arte: opcional(midia), capa: opcional(midia),
     capturas: opcional(lista), informacoes: opcional(lista), sobrePlatina: opcional(temTextos),
     fontes: opcional(lista), validacao: opcional(ehObjeto), creditosDeMidia: opcional(temTextos),
-    atualizacoes: opcional(lista), preparacao: ehObjeto, edicoes: listaPreenchida,
-    expansoes: lista, capitulos: listaPreenchida, conquistas: lista, listas: lista,
+    atualizacoes: opcional(lista), preparacao: ehObjeto, edicoes: colecao,
+    expansoes: lista, capitulos: colecao, conquistas: lista, listas: lista,
   }) ?? lerLista(ficha.capturas, '/ficha/capturas', (item, caminho) => lerCampos(item, caminho, imagem))
     ?? lerLista(ficha.informacoes, '/ficha/informacoes', (item, caminho) => lerCampos(item, caminho, { titulo: ehTexto, texto: ehTexto }))
     ?? lerLista(ficha.fontes, '/ficha/fontes', (item, caminho) => lerCampos(item, caminho, {
@@ -111,19 +112,19 @@ function validarForma(ficha: Objeto) {
     ?? lerLista(ficha.edicoes, '/ficha/edicoes', validarEdicao)
     ?? lerLista(ficha.expansoes, '/ficha/expansoes', (item, caminho) => lerCampos(item, caminho, titulada))
     ?? lerLista(ficha.listas, '/ficha/listas', (item, caminho) => lerCampos(item, caminho, {
-      ...titulada, edicoes: opcional(ids), colecionaveis: opcional(booleano), itens: listaPreenchida,
+      ...titulada, edicoes: opcional(ids), colecionaveis: opcional(booleano), itens: colecao,
     }) ?? lerLista((item as Objeto).itens, caminho + '/itens', (entrada, alvo) => lerCampos(entrada, alvo, {
       id: ehIdentificador, texto: ehTexto,
     })))
     ?? lerLista(ficha.capitulos, '/ficha/capitulos', (item, caminho) => lerCampos(item, caminho, {
       ...titulada, local: ehTexto, aviso: opcional(ehTexto), expansao: opcional(ehIdentificador),
-      passos: listaPreenchida, listas: opcional(ids),
-    }) ?? lerLista((item as Objeto).passos, caminho + '/passos', validarPasso))
+      passos: colecao, listas: opcional(ids),
+    }) ?? lerLista((item as Objeto).passos, caminho + '/passos', (passo, alvo) => validarPasso(passo, alvo, imagem)))
     ?? lerLista(ficha.conquistas, '/ficha/conquistas', (item, caminho) => lerCampos(item, caminho, {
-      ...titulada, descricao: ehTexto, capitulo: ehIdentificador, expansao: opcional(ehIdentificador),
+      ...titulada, descricao: ehTexto, capitulo: rascunho ? opcional(ehIdentificador) : ehIdentificador, expansao: opcional(ehIdentificador),
       edicoes: opcional(ids), listas: opcional(ids), passos: opcional(ids), oculta: opcional(booleano),
       gamerscore: opcional(inteiroPositivo), grau: opcional((grau) => graus.some((opcao) => opcao === grau)),
-      icone: opcional(ehMidiaDeGuiaOficial),
+      icone: opcional(midia),
     }));
 }
 
@@ -154,7 +155,7 @@ function validarEdicao(valor: unknown, caminho: string) {
   });
 }
 
-function validarPasso(valor: unknown, caminho: string) {
+function validarPasso(valor: unknown, caminho: string, imagem: Record<string, Regra>) {
   const erro = lerCampos(valor, caminho, {
     id: opcional(ehIdentificador), titulo: ehTexto, onde: ehTexto, instrucoes: temTextos, conferir: ehTexto,
     aviso: opcional(ehTexto), foto: opcional(ehObjeto), video: opcional(ehVideoDoGuia), itens: opcional(ids),
@@ -174,7 +175,7 @@ function conferirReferencias(valores: readonly string[] | undefined, permitidos:
   }
 }
 
-function validarRelacoes(dados: DadosDaFichaOficial) {
+function validarRelacoes(dados: DadosDaFichaOficial, rascunho = false) {
   const { edicoes, expansoes, capitulos, conquistas, listas } = dados;
   const erro = colecaoDeIds(edicoes, '/ficha/edicoes') ?? colecaoDeIds(expansoes, '/ficha/expansoes')
     ?? colecaoDeIds(capitulos, '/ficha/capitulos') ?? colecaoDeIds(conquistas, '/ficha/conquistas')
@@ -221,11 +222,13 @@ function validarRelacoes(dados: DadosDaFichaOficial) {
   for (const [indice, meta] of conquistas.entries()) {
     const caminho = '/ficha/conquistas/' + indice;
     const passos = passosPorCapitulo.get(meta.capitulo);
-    if (!passos) return problema(caminho + '/capitulo', 'referencia_invalida', 'Capítulo inexistente: ' + meta.capitulo);
+    if (!passos && !(rascunho && meta.capitulo === undefined && !meta.passos?.length)) {
+      return problema(caminho + '/capitulo', 'referencia_invalida', 'Capítulo inexistente: ' + meta.capitulo);
+    }
     if (meta.expansao && !idsDasExpansoes.has(meta.expansao)) {
       return problema(caminho + '/expansao', 'referencia_invalida', 'Expansão inexistente: ' + meta.expansao);
     }
-    const erro = conferirReferencias(meta.passos, passos, caminho + '/passos')
+    const erro = conferirReferencias(meta.passos, passos ?? new Set(), caminho + '/passos')
       ?? conferirReferencias(meta.listas, idsDasListas, caminho + '/listas')
       ?? conferirReferencias(meta.edicoes, idsDasEdicoes, caminho + '/edicoes');
     if (erro) return erro;
@@ -235,7 +238,11 @@ function validarRelacoes(dados: DadosDaFichaOficial) {
     if (edicao.platina && (!platina || platina.expansao || (platina.edicoes && !platina.edicoes.includes(edicao.id)))) {
       return problema('/ficha/edicoes/' + indice + '/platina', 'referencia_invalida', 'A platina precisa apontar para uma meta do jogo base na edição.');
     }
-    if (edicao.steam && !cobreConquistasDaEdicao(dados, edicao, edicao.steam)) {
+    if (rascunho && edicao.steam) {
+      const aplicaveis = new Set(conquistas.filter((meta) => !meta.edicoes || meta.edicoes.includes(edicao.id)).map(({ id }) => id));
+      const erro = conferirReferencias(Object.keys(edicao.steam.conquistas), aplicaveis, '/ficha/edicoes/' + indice + '/steam/conquistas');
+      if (erro) return erro;
+    } else if (edicao.steam && !cobreConquistasDaEdicao(dados, edicao, edicao.steam)) {
       return problema('/ficha/edicoes/' + indice + '/steam/conquistas', 'referencia_invalida', 'Inclua exatamente as conquistas aplicáveis à edição.');
     }
   }
@@ -271,13 +278,21 @@ function conferirFilhosDaFicha(dados: DadosDaFichaOficial, anterior: DadosDaFich
 }
 
 export function validarFichaOficial(valor: unknown, anterior?: DadosDaFichaOficial): ResultadoDoContrato<DadosDaFichaOficial> {
+  return validarFicha(valor, ehMidiaDeGuiaOficial, false, anterior);
+}
+
+export function validarFichaDeRascunho(valor: unknown, midia: Regra): ResultadoDoContrato<DadosDaFichaOficial> {
+  return validarFicha(valor, midia, true);
+}
+
+function validarFicha(valor: unknown, midia: Regra, rascunho: boolean, anterior?: DadosDaFichaOficial): ResultadoDoContrato<DadosDaFichaOficial> {
   if (!ehObjeto(valor) || !ehObjeto(valor.ficha)) {
     return { valido: false, problema: problema('/ficha', 'campo_invalido', 'Informe o objeto ficha.') };
   }
-  const formaInvalida = validarForma(valor.ficha);
+  const formaInvalida = validarForma(valor.ficha, midia, rascunho);
   if (formaInvalida) return { valido: false, problema: formaInvalida };
 
   const dados = valor.ficha as DadosDaFichaOficial;
-  const erro = validarRelacoes(dados) ?? (anterior && conferirIdentidadesDaFicha(dados, anterior));
+  const erro = validarRelacoes(dados, rascunho) ?? (anterior && conferirIdentidadesDaFicha(dados, anterior));
   return erro ? { valido: false, problema: erro } : { valido: true, dados };
 }
