@@ -91,16 +91,18 @@ As imagens remotas seguem a lista original de origens HTTPS e a política de con
 
 | Limite | Valor |
 | --- | --- |
-| Entrada UTF-8 completa | 40 MiB |
+| Entrada UTF-8 completa | 96 MiB |
 | Catálogo e ficha, individualmente | 1 MiB |
 | Mapa | 4 MiB |
 | Arquivos PNG | 256 |
-| PNG decodificado | 8 MiB por imagem e 24 MiB no conjunto |
+| Bytes dos PNGs após decodificar o Base64 | 16 MiB por imagem e 64 MiB no conjunto |
 | Dimensões do PNG | 8.192 pixels por lado e 32 milhões de pixels no conjunto |
 | Lado de uma região | 32.768 unidades |
 | Texto, lista e profundidade | 32.768 unidades UTF-16 por texto, 10.000 entradas por lista e 16 níveis por seção |
 
-Os limites das seções usam o tamanho em bytes do JSON compacto. O limite da entrada inclui o Base64 e os espaços da serialização.
+Os limites das seções usam o tamanho em bytes do JSON compacto. O limite da entrada inclui o Base64 e os espaços da serialização. Os 64 MiB de PNGs ocupam cerca de 85,34 MiB em Base64. O teto de 96 MiB reserva espaço para os 6 MiB de catálogo, ficha e mapa, os identificadores das imagens e o restante do envelope. Prefira JSON compacto.
+
+O aplicativo libera o buffer de entrada após ler o JSON e descarta a representação em Base64 de cada PNG após decodificá-lo. A janela recebe apenas as imagens referenciadas, uma por vez. Os limites de bytes e de pixels se aplicam a todas as imagens enviadas.
 
 ## Respostas e compatibilidade
 
@@ -117,6 +119,8 @@ A saída padrão contém uma linha JSON em UTF-8. Use o campo `estado` para deci
 Os erros de leitura, JSON, tamanho, versão e PNG são comunicados antes da abertura da janela. O processo encerra com código 3 para versão incompatível e 2 para os demais erros nativos. Erros de estrutura e referências aparecem também na janela editorial, que pode ser fechada pelo usuário. Use `erro.codigo` e `erro.caminho` para localizar o campo. A mensagem é destinada ao usuário. O encerramento normal da janela pode retornar código zero após uma resposta de erro. A resposta inicial tem prioridade sobre o código de saída.
 
 Uma versão de protocolo desconhecida produz `versao_invalida` em `/versao`. A Studio deve indicar a necessidade de uma versão compatível. O protocolo 1 representa a ficha genérica. Os renderizadores específicos de jogos antigos ficam fora deste fluxo.
+
+A ampliação dos limites mantém o protocolo 1 e aceita os pedidos anteriores. Executáveis anteriores à ampliação ainda aplicam os limites de 8 MiB por imagem, 24 MiB no conjunto e 40 MiB por pedido. Para rascunhos maiores, use o executável atualizado. A resposta `tamanho_excedido` indica o limite atingido na mensagem e identifica o pedido em `/` ou a imagem em `/midias/<id>` quando ela ultrapassa o teto individual ou acumulado.
 
 ## Isolamento e publicação
 
