@@ -8,7 +8,8 @@ import './controles-da-janela.css';
 
 const janela = isTauri() ? getCurrentWindow() : null;
 
-export function ControlesDaJanela({ lembrarTamanho, minimizarAoFechar }: {
+export function ControlesDaJanela({ lembrarTamanho, minimizarAoFechar, mostrarNotificacoes = true }: {
+  mostrarNotificacoes?: boolean;
   lembrarTamanho: boolean;
   minimizarAoFechar: boolean;
 }) {
@@ -60,7 +61,7 @@ export function ControlesDaJanela({ lembrarTamanho, minimizarAoFechar }: {
   return (
     <>
       <span className="arrastar-janela" data-tauri-drag-region={janela && !estado.telaCheia ? true : undefined} aria-hidden="true" />
-      <Notificacoes />
+      {mostrarNotificacoes && <Notificacoes />}
       {janela && <div className="controles-da-janela" role="group" aria-label="Controles da janela">
         <button type="button" title="Minimizar janela" aria-label="Minimizar janela"
           onClick={() => void executar(() => janela.minimize())}><Icone nome="minimizarJanela" /></button>

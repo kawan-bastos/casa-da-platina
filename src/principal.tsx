@@ -497,14 +497,18 @@ if (!elementoAplicativo) {
   throw new Error('O elemento principal do aplicativo não foi encontrado.');
 }
 
-if (!window.location.hash) {
-  window.history.replaceState(window.history.state, '', lerPaginaDeAbertura().caminho);
+const raiz = createRoot(elementoAplicativo);
+if ('visualizacaoEditorial' in window && window.visualizacaoEditorial === true) {
+  void import('./visualizacao-editorial').then(({ VisualizacaoEditorial }) => raiz.render(<VisualizacaoEditorial />));
+} else {
+  if (!window.location.hash) {
+    window.history.replaceState(window.history.state, '', lerPaginaDeAbertura().caminho);
+  }
+  raiz.render(
+    <StrictMode>
+      <ProvedorDoRastreamentoSteam>
+        <ProvedorDoPerfil><Aplicativo /></ProvedorDoPerfil>
+      </ProvedorDoRastreamentoSteam>
+    </StrictMode>,
+  );
 }
-
-createRoot(elementoAplicativo).render(
-  <StrictMode>
-    <ProvedorDoRastreamentoSteam>
-      <ProvedorDoPerfil><Aplicativo /></ProvedorDoPerfil>
-    </ProvedorDoRastreamentoSteam>
-  </StrictMode>,
-);

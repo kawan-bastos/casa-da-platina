@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type Ref } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import shortHikeIncluido from '../conteudo/guia-a-short-hike.json' with { type: 'json' };
 import { LinkDeRetomada } from './botao-de-retomada';
 import { usarEstadoDoCatalogoDeGuias, type EntradaDeGuiaOnline } from './catalogo-dos-guias-online';
@@ -10,13 +10,14 @@ import { lerFichaOficial, type DadosDaFichaOficial, type EdicaoDaFicha } from '.
 import { GuiaOficial } from './interface-do-guia-oficial';
 import { usarPublicacaoDoGuia } from './guia-online';
 import { MapaDaFichaOficial } from './mapa-da-ficha-oficial';
-import { usarMapaOficial } from './mapa-online';
+import { usarMapaOficial, type MapaPublicado } from './mapa-online';
 import { mapasOficiaisIncluidos } from './mapas-oficiais-incluidos';
 import { chaveDaEdicaoDoGuiaOficial, conquistasDaEdicaoOficial, conquistasSteamDaFichaOficial,
   edicaoDoGuiaOficial, identificadorDoProgressoDoGuiaOficial, idDoGuiaDeAShortHike, lerEdicaoDoGuiaOficial,
   listasDaEdicaoOficial } from './progresso-do-guia-oficial';
-import { AcaoDaPlatina, SituacaoDaPlatinaSteam, useEdicoesAtivasDosGuiasOficiais, useRastreamentoSteam } from './rastreamento-steam';
-import { useProgressoDoJogo } from './usar-progresso-do-jogo';
+import type { EntradaDaFicha } from './rascunho-editorial';
+import { AcaoDaPlatina, AcaoDaPlatinaLocal, SituacaoDaPlatinaSteam, useEdicoesAtivasDosGuiasOficiais, useRastreamentoSteam } from './rastreamento-steam';
+import { useProgressoDoJogo, type ProgressoEmMemoria } from './usar-progresso-do-jogo';
 import { medirConquistasDoJogoBase, NotasDaFicha, VisaoGeralDaFicha } from './visao-geral-da-ficha';
 import './guia-do-piloto.css';
 
@@ -51,64 +52,67 @@ function FichaComPacote({ entrada, ...propriedades }: PropriedadesDaFicha & { en
   </section>;
 }
 
-type PropriedadesDaEdicao = PropriedadesDaFicha & { entrada: EntradaDeGuiaOnline; dados: DadosDaFichaOficial };
+type PropriedadesDaEdicao = PropriedadesDaFicha & { dados: DadosDaFichaOficial } & (
+  | { entrada: EntradaDeGuiaOnline; editorial?: undefined }
+  | { entrada: EntradaDaFicha; editorial: { mapa?: MapaPublicado } }
+);
 
-function FichaComEdicao(propriedades: PropriedadesDaEdicao) {
-  const { id, dados, destino } = propriedades;
+export function FichaComEdicao(propriedades: PropriedadesDaEdicao) {
+  const { id, dados, destino, editorial } = propriedades;
+  const [memoria] = useState<ProgressoEmMemoria | undefined>(() => editorial ? new Map() : undefined);
+  const [ativas, definirAtivas] = useState<string[]>([]);
   const [escolha, definirEdicao] = useState(() => {
     const edicao = destino?.secao === 'roteiro' ? destino.edicao : undefined;
-    return edicao && dados.edicoes.some(({ id }) => id === edicao) ? edicao : lerEdicaoDoGuiaOficial(id);
+    return edicao && dados.edicoes.some(({ id }) => id === edicao) ? edicao : editorial ? null : lerEdicaoDoGuiaOficial(id);
   });
-  const edicao = edicaoDoGuiaOficial(dados, escolha);
+  const edicao = dados.edicoes.length ? edicaoDoGuiaOficial(dados, escolha) : undefined;
   const seletorEmFoco = useRef(false);
   useLayoutEffect(() => {
     if (seletorEmFoco.current) document.querySelector<HTMLInputElement>('input[name="edicao-guia-oficial"]:checked')?.focus();
     seletorEmFoco.current = false;
-  }, [edicao.id]);
+  }, [edicao?.id]);
   function escolher(novaEdicao: string) {
-    if (novaEdicao === edicao.id) return;
+    if (novaEdicao === edicao?.id) return;
     seletorEmFoco.current = Boolean(document.activeElement?.closest('.plataformas-guia-publicado'));
     definirEdicao(novaEdicao);
+    if (editorial) return;
     try { localStorage.setItem(chaveDaEdicaoDoGuiaOficial(id), novaEdicao); } catch { /* A escolha continua nesta sessão. */ }
   }
-  return <ConteudoDaFicha key={edicao.id} {...propriedades} edicao={edicao} escolher={escolher} />;
+  if (!propriedades.editorial) {
+    return edicao ? <FichaPublicada key={edicao.id} {...propriedades} edicao={edicao} escolher={escolher} /> : null;
+  }
+  const platinaAtiva = edicao && ativas.includes(edicao.id);
+  const acao = edicao && <AcaoDaPlatinaLocal ativa={Boolean(platinaAtiva)} carregado ocupado={false} alterar={async (ativa) => {
+    definirAtivas((atual) => ativa ? [...atual, edicao.id] : atual.filter((item) => item !== edicao.id));
+    return true;
+  }} />;
+  return <>
+    {edicao && dados.edicoes.length > 1 && (!destino || destino.secao === 'conquistas' || destino.secao === 'mapa') && <label className="edicao-editorial">
+      Edição <select value={edicao.id} onChange={(evento) => escolher(evento.target.value)}>
+        {dados.edicoes.map(({ id, rotulo }) => <option key={id} value={id}>{rotulo}</option>)}
+      </select>
+    </label>}
+    <ConteudoDaFicha key={edicao?.id} {...propriedades} edicao={edicao} escolher={escolher}
+      mapa={propriedades.editorial.mapa} memoria={memoria} platinaAtiva={platinaAtiva} acao={acao} />
+  </>;
 }
 
-function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, edicao, escolher }: PropriedadesDaEdicao & {
+type PropriedadesDoConteudo = PropriedadesDaEdicao & {
   edicao: EdicaoDaFicha; escolher: (id: string) => void;
-}) {
-  const origem = origemDaFicha(caminhoDeVolta);
-  const paginas = [
-    { alvo: 'geral', rotulo: 'Visão geral', href: caminhoDaFichaOficial(id, undefined, origem) },
-    { alvo: 'conquistas', rotulo: 'Conquistas', href: caminhoDaFichaOficial(id, { secao: 'conquistas' }, origem) },
-    { alvo: 'guia', rotulo: 'Guia de Platina', href: caminhoDaFichaOficial(id, { secao: 'guia' }, origem) },
-  ];
+};
+
+function FichaPublicada(propriedades: PropriedadesDoConteudo & { entrada: EntradaDeGuiaOnline }) {
+  const { id, entrada, edicao, destino } = propriedades;
+  const guiaOuMapa = destino && destino.secao !== 'conquistas';
   const entradaDoMapa = entrada.mapa?.formato === 2 ? entrada.mapa : undefined;
-  if (entradaDoMapa) paginas.push({ alvo: 'mapa', rotulo: 'Mapa interativo', href: caminhoDaFichaOficial(id, { secao: 'mapa' }, origem) });
-  const aba = !destino ? 'geral' : destino.secao === 'conquistas' ? 'conquistas'
-    : destino.secao === 'mapa' && entradaDoMapa ? 'mapa' : 'guia';
-  const guiaOuMapa = aba === 'guia' || aba === 'mapa';
-  const mapaIncluido = guiaOuMapa ? mapasOficiaisIncluidos.get(id) : undefined;
   const { dados: mapa, erro: erroDoMapa, recarregar: recarregarMapa } = usarMapaOficial(
-    id, guiaOuMapa ? entradaDoMapa : undefined, undefined, mapaIncluido,
+    id, guiaOuMapa ? entradaDoMapa : undefined, undefined, guiaOuMapa ? mapasOficiaisIncluidos.get(id) : undefined,
   );
-  const conquistas = conquistasDaEdicaoOficial(dados, edicao.id);
-  const listas = listasDaEdicaoOficial(dados, edicao.id);
-  const progresso = useProgressoDoJogo(identificadorDoProgressoDoGuiaOficial(id, edicao.id), true);
   const appSteam = edicao.steam?.appId;
   const { estado: rastreamento, ativo: platinaSteamAtiva } = useRastreamentoSteam(appSteam ?? null);
   const edicoesAtivas = useEdicoesAtivasDosGuiasOficiais();
   const platinaAtiva = appSteam ? platinaSteamAtiva : edicoesAtivas.get(id)?.includes(edicao.id);
   const sincronizadas = conquistasSteamDaFichaOficial(edicao.steam, rastreamento);
-  const marcadas = sincronizadas ?? new Set(!appSteam && progresso.estado.estado === 'pronto'
-    ? progresso.estado.progresso.conquistas_concluidas : []);
-  const mostrarContagem = Boolean(sincronizadas) || marcadas.size > 0;
-  const conquistaSelecionada = destino?.secao === 'conquistas' ? destino.conquista : undefined;
-  const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
-    id_aplicativo_steam: appSteam ?? dados.edicoes.find((item) => item.steam)?.steam?.appId ?? null };
-  const arte = entrada.ficha?.arte ?? dados.arte;
-  const capa = entrada.ficha?.imagem ?? dados.capa;
-  const plataformas = entrada.plataformas.join(' · ');
   const acao = appSteam ? <AcaoDaPlatina idAplicativo={appSteam} plataforma="steam" />
     : <AcaoDaPlatina fichaOficial={id} plataforma={edicao.id} />;
   const integracao = appSteam ? <>
@@ -117,12 +121,45 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       A lista deste guia não corresponde às conquistas disponíveis no cache da Steam.
     </p>}
   </> : undefined;
+  return <ConteudoDaFicha {...propriedades} mapa={mapa} temMapa={Boolean(entradaDoMapa)} erroDoMapa={erroDoMapa} recarregarMapa={recarregarMapa}
+    platinaAtiva={platinaAtiva} sincronizadas={sincronizadas} acao={acao} integracao={integracao} />;
+}
+
+function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, edicao, escolher, mapa, temMapa = Boolean(mapa), erroDoMapa,
+  recarregarMapa, memoria, platinaAtiva, sincronizadas, acao, integracao }: Omit<PropriedadesDoConteudo, 'edicao'> & {
+  edicao?: EdicaoDaFicha; mapa?: MapaPublicado; temMapa?: boolean; erroDoMapa?: boolean; recarregarMapa?: () => void;
+  memoria?: ProgressoEmMemoria; platinaAtiva?: boolean; sincronizadas?: ReadonlySet<string>;
+  acao?: ReactNode; integracao?: ReactNode;
+}) {
+  const origem = origemDaFicha(caminhoDeVolta);
+  const paginas = [
+    { alvo: 'geral', rotulo: 'Visão geral', href: caminhoDaFichaOficial(id, undefined, origem) },
+    { alvo: 'conquistas', rotulo: 'Conquistas', href: caminhoDaFichaOficial(id, { secao: 'conquistas' }, origem) },
+    { alvo: 'guia', rotulo: 'Guia de Platina', href: caminhoDaFichaOficial(id, { secao: 'guia' }, origem) },
+  ];
+  if (temMapa) paginas.push({ alvo: 'mapa', rotulo: 'Mapa interativo', href: caminhoDaFichaOficial(id, { secao: 'mapa' }, origem) });
+  const aba = !destino ? 'geral' : destino.secao === 'conquistas' ? 'conquistas'
+    : destino.secao === 'mapa' && temMapa ? 'mapa' : 'guia';
+  const idEdicao = edicao?.id ?? '';
+  const conquistas = conquistasDaEdicaoOficial(dados, idEdicao);
+  const listas = listasDaEdicaoOficial(dados, idEdicao);
+  const progresso = useProgressoDoJogo(identificadorDoProgressoDoGuiaOficial(id, idEdicao), true, undefined, memoria);
+  const appSteam = edicao?.steam?.appId;
+  const marcadas = sincronizadas ?? new Set((memoria || !appSteam) && progresso.estado.estado === 'pronto'
+    ? progresso.estado.progresso.conquistas_concluidas : []);
+  const mostrarContagem = Boolean(memoria || sincronizadas) || marcadas.size > 0;
+  const conquistaSelecionada = destino?.secao === 'conquistas' ? destino.conquista : undefined;
+  const jogo = { titulo: entrada.titulo, plataformas: entrada.plataformas, edicao: null, slug: id,
+    id_aplicativo_steam: appSteam ?? dados.edicoes.find((item) => item.steam)?.steam?.appId ?? null };
+  const arte = entrada.ficha?.arte ?? dados.arte;
+  const capa = entrada.ficha?.imagem ?? dados.capa;
+  const plataformas = entrada.plataformas.join(' · ') || 'Plataforma em elaboração';
   const etapaSalva = progresso.estado.estado === 'pronto' ? progresso.estado.progresso.etapa_atual : null;
   const etapa = dados.capitulos.find((capitulo) => capitulo.id === etapaSalva);
-  const retomada = etapa || platinaAtiva ? caminhoDaFichaOficial(id, { secao: 'roteiro', edicao: edicao.id, etapa: etapa?.id }, origem) : undefined;
+  const retomada = etapa || platinaAtiva ? caminhoDaFichaOficial(id, { secao: 'roteiro', edicao: idEdicao, etapa: etapa?.id }, origem) : undefined;
   const informacoes = [{ titulo: 'Plataformas', texto: plataformas }, ...(dados.informacoes ?? [])];
   if (aba === 'geral') {
-    const capturas = id === idDoGuiaDeAShortHike && (dados.capturas?.length ?? 0) < 4
+    const capturas = !memoria && id === idDoGuiaDeAShortHike && (dados.capturas?.length ?? 0) < 4
       ? shortHikeIncluido.ficha.capturas
       : dados.capturas;
     const objetivos = conquistas.map((meta) => ({ identificador: meta.id, dlc: meta.expansao ?? null }));
@@ -144,9 +181,10 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
       acaoDaPlatina={acao} retomada={retomada ? { href: retomada, etapa: etapa?.titulo } : undefined}
       platina={{
         estimativas: entrada.estimativas, escopoDoTempo: dados.expansoes.length ? undefined : 'Jogo base',
-        temPerdiveis: !entrada.semPerdiveis, descricao: dados.sobrePlatina, plataforma: edicao.rotulo,
-        unidade: edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas',
-        progresso: medirConquistasDoJogoBase(objetivos, mostrarContagem ? marcadas : undefined, edicao.platina),
+        temPerdiveis: entrada.semPerdiveis === undefined ? undefined : !entrada.semPerdiveis,
+        descricao: dados.sobrePlatina, plataforma: edicao?.rotulo,
+        unidade: edicao?.plataforma === 'playstation' ? 'troféus' : 'conquistas',
+        progresso: medirConquistasDoJogoBase(objetivos, mostrarContagem ? marcadas : undefined, edicao?.platina),
         integracao,
         conquistasPorPlataforma: conquistasPorPlataforma.length > 0 && conquistasPorPlataforma,
         expansoes: expansoes.length > 0 && expansoes.map(({ id, titulo }) => <p key={id}><strong>{titulo}</strong>
@@ -156,11 +194,19 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
   if (aba === 'conquistas') {
     const expansoes = new Map(dados.expansoes.map(({ id, titulo }) => [id, titulo]));
     return <FichaDeConquistas key={conquistaSelecionada} jogo={jogo} tituloRef={titulo} contexto={plataformas}
-      imagens={{ capa, destaque: arte }} abas={paginas} edicao={edicao.rotulo} trofeus={edicao.plataforma === 'playstation'}
+      imagens={{ capa, destaque: arte }} abas={paginas} edicao={edicao?.rotulo} trofeus={edicao?.plataforma === 'playstation'}
       conquistas={conquistas.map(({ id, titulo, descricao, expansao, icone, oculta }) => ({
         id: `ficha-conquista-${id}`, atalhos: [id], titulo, descricao, expansao: expansao && expansoes.get(expansao),
         icone: icone ?? null, oculta, alcancada: mostrarContagem ? marcadas.has(id) : undefined,
-      }))} alvo={conquistaSelecionada} integracao={integracao}>
+      }))} alvo={conquistaSelecionada} integracao={memoria && conquistas.length > 0
+        ? <details className="simulacao-editorial">
+          <summary>Simular desbloqueios</summary>
+          {conquistas.map(({ id, titulo }) => <label key={id}>
+            <input type="checkbox" checked={marcadas.has(id)} disabled={progresso.estado.estado !== 'pronto'}
+              onChange={(evento) => void progresso.salvar({ tipo: 'conquista', identificador: id, concluida: evento.target.checked }, 'roteiro')} />
+            {titulo}
+          </label>)}
+        </details> : integracao}>
       {acao}
       {retomada && <LinkDeRetomada rotulo="Retomar roteiro" href={retomada} />}
     </FichaDeConquistas>;
@@ -173,9 +219,9 @@ function ConteudoDaFicha({ id, entrada, dados, titulo, destino, caminhoDeVolta, 
     <div className="conteudo-ficha">
       {aba === 'guia' && <GuiaOficial id={id} dados={dados} edicao={edicao} escolher={escolher} progresso={progresso}
         destino={destino} origem={origem} conquistas={conquistas} listas={listas} marcadas={marcadas} sincronizadas={sincronizadas}
-        mostrarContagem={mostrarContagem} integracao={integracao} mapa={mapa} />}
+        mostrarContagem={mostrarContagem} integracao={integracao} mapa={mapa} editorial={Boolean(memoria)} />}
       {aba === 'mapa' && (mapa
-        ? <MapaDaFichaOficial id={id} edicao={edicao.id} mapa={mapa} dados={dados} listas={listas} conquistas={conquistas}
+        ? <MapaDaFichaOficial id={id} edicao={idEdicao} mapa={mapa} dados={dados} listas={listas} conquistas={conquistas} memoria={memoria}
           origem={origem} marcador={destino?.secao === 'mapa' ? destino.marcador : undefined}
           etapaAtual={etapaSalva} metasConcluidas={marcadas}
           itensDoGuia={progresso.estado.estado === 'pronto' ? progresso.estado.progresso.itens_concluidos : undefined} />

@@ -70,26 +70,26 @@ function FotoDoPasso({ imagem, descricao }: { imagem: string; descricao: string 
   </figure>;
 }
 
-function PreparacaoOficial({ id, dados, edicao, conquistas, temChecklist, roteiro, retomada }: {
-  id: string; dados: DadosDaFichaOficial; edicao: EdicaoDaFicha; conquistas: readonly Conquista[];
-  temChecklist: boolean; roteiro: string; retomada?: string;
+function PreparacaoOficial({ id, dados, edicao, conquistas, temChecklist, roteiro, retomada, editorial }: {
+  id: string; dados: DadosDaFichaOficial; edicao?: EdicaoDaFicha; conquistas: readonly Conquista[];
+  temChecklist: boolean; roteiro?: string; retomada?: string; editorial?: boolean;
 }) {
   const { preparacao, capitulos } = dados;
-  const shortHike = id === idDoGuiaDeAShortHike;
+  const shortHike = !editorial && id === idDoGuiaDeAShortHike;
   const plano = preparacao.plano ?? (shortHike ? shortHikeIncluido.ficha.preparacao.plano
     : capitulos.slice(0, 3).map(({ titulo, local }) => ({ titulo, paragrafos: [local] })));
   const blocos = preparacao.blocos.map((bloco) => shortHike && !preparacao.plano && bloco.titulo === 'Como acompanhar'
     ? { ...bloco, grupo: 'acompanhamento' as const, paragrafos: bloco.paragrafos.slice(1) }
     : bloco);
 
-  return <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={edicao.plataforma} conquistas={conquistas}
-    idDaPlatina={edicao.platina} decisoes={blocos.filter(({ grupo }) => !grupo)} plano={plano}
+  return <PreparacaoDoGuia aviso={preparacao.aviso} plataforma={edicao?.plataforma} conquistas={conquistas}
+    idDaPlatina={edicao?.platina} decisoes={blocos.filter(({ grupo }) => !grupo)} plano={plano} editorial={editorial}
     acompanhamento={blocos.filter(({ grupo, paragrafos }) => grupo === 'acompanhamento' && paragrafos.length > 0)}
-    steamIntegrada={Boolean(edicao.steam)} temChecklist={temChecklist} roteiro={roteiro} retomada={retomada} />;
+    steamIntegrada={Boolean(edicao?.steam)} temChecklist={temChecklist} roteiro={roteiro} retomada={retomada} />;
 }
 
-function FontesDoGuiaOficial({ id, dados }: { id: string; dados: DadosDaFichaOficial }) {
-  const shortHike = id === idDoGuiaDeAShortHike ? shortHikeIncluido.ficha : undefined;
+function FontesDoGuiaOficial({ id, dados, editorial }: { id: string; dados: DadosDaFichaOficial; editorial?: boolean }) {
+  const shortHike = !editorial && id === idDoGuiaDeAShortHike ? shortHikeIncluido.ficha : undefined;
   const referencias = dados.fontes?.map((fonte) => {
     const incluida = shortHike && fontesIncluidasDeAShortHike.get(fonte.endereco);
     return { ...incluida, ...fonte };
@@ -100,8 +100,9 @@ function FontesDoGuiaOficial({ id, dados }: { id: string; dados: DadosDaFichaOfi
 }
 
 export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, origem, conquistas, listas, marcadas, sincronizadas,
-  mostrarContagem, integracao, mapa }: {
-  id: string; dados: DadosDaFichaOficial; edicao: EdicaoDaFicha; escolher: (id: string) => void;
+  mostrarContagem, integracao, mapa, editorial }: {
+  id: string; dados: DadosDaFichaOficial; edicao?: EdicaoDaFicha; escolher: (id: string) => void;
+  editorial?: boolean;
   progresso: ControleDoProgresso; destino?: DestinoDoJogo; origem?: OrigemDaFicha;
   conquistas: ConquistaDaFicha[]; listas: DadosDaFichaOficial['listas']; marcadas: ReadonlySet<string>;
   sincronizadas?: ReadonlySet<string>; mostrarContagem: boolean; integracao?: ReactNode;
@@ -129,8 +130,8 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
     ?? capitulos.find(({ id, passos }) => passos.some((passo) => passo.id && alvo === alvoDoPassoDoGuiaOficial(id, passo.id))) : undefined;
   const capitulo = capituloSolicitado ?? capitulos.find(({ id }) => id === avancado?.etapa_atual) ?? capitulos[0];
   const posicao = capitulos.indexOf(capitulo);
-  const idDoCapitulo = `guia-etapa-${capitulo.id}`;
-  const foco = alvo ?? (secao.parte === 'roteiro' && destino?.secao === 'roteiro' ? idDoCapitulo : idDaSecao(secao));
+  const idDoCapitulo = capitulo && `guia-etapa-${capitulo.id}`;
+  const foco = alvo ?? (secao.parte === 'roteiro' && destino?.secao === 'roteiro' && capitulo ? idDoCapitulo : idDaSecao(secao));
   const idDaSecaoAtual = idDaSecao(secao);
   useEffect(() => {
     if (focoEmSeletorDoGuia()) return;
@@ -141,17 +142,17 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   const objetivos = conquistas.map((meta): Conquista & Pick<ConquistaDaFicha, 'gamerscore' | 'grau'> => ({
     identificador: meta.id, titulo: meta.titulo, texto: meta.descricao, dlc: expandidas.get(meta.expansao ?? '') ?? null,
     listas: meta.listas ?? [], spoiler: meta.oculta ? { revelar_na_etapa: meta.capitulo, texto: meta.descricao } : null,
-    gamerscore: edicao.plataforma === 'xbox' ? meta.gamerscore : undefined,
-    grau: edicao.plataforma === 'playstation' ? meta.grau : undefined,
+    gamerscore: edicao?.plataforma === 'xbox' ? meta.gamerscore : undefined,
+    grau: edicao?.plataforma === 'playstation' ? meta.grau : undefined,
   }));
   const verificacoes: ListaDeVerificacao[] = listas.map(({ id, titulo, itens }) => ({
     identificador: id, titulo, dlc: null, itens: itens.map((item) => ({ identificador: item.id, texto: item.texto, spoiler: null })),
   }));
-  const listasDoCapitulo = verificacoes.filter((lista) => capitulo.listas?.includes(lista.identificador));
+  const listasDoCapitulo = verificacoes.filter((lista) => capitulo?.listas?.includes(lista.identificador));
   const itensDoChecklist = new Map(verificacoes.flatMap(({ itens }) => itens.map((item) => [item.identificador, item] as const)));
   const coletas = new Set(listas.filter((lista) => lista.colecionaveis).map((lista) => lista.id));
-  const metasDoCapitulo = conquistas.filter((meta) => meta.capitulo === capitulo.id);
-  const rotulo = edicao.plataforma === 'playstation' ? 'troféus' : 'conquistas';
+  const metasDoCapitulo = conquistas.filter((meta) => meta.capitulo === capitulo?.id);
+  const rotulo = edicao?.plataforma === 'playstation' ? 'troféus' : 'conquistas';
   const icone = (meta: ConquistaDaFicha) => <IconeDaConquista publica arquivo={meta.icone ?? null} pendente={!marcadas.has(meta.id)} />;
   const cartao = (meta: ConquistaDaFicha) => <CartaoDeConquistaDoPasso
     href={caminho(meta.expansao ? 'expansoes' : 'jogo-base', `guia-conquista-${meta.id}`, meta.expansao)}
@@ -185,10 +186,10 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
   }
 
   return <EstruturaDoGuia idTitulo="titulo-guia-oficial"
-    plataformas={<SeletorDePlataformaDoGuia nome="edicao-guia-oficial" selecionada={edicao.id} aoEscolher={escolher}
+    plataformas={edicao && <SeletorDePlataformaDoGuia nome="edicao-guia-oficial" selecionada={edicao.id} aoEscolher={escolher}
       opcoes={dados.edicoes.map(({ id, rotulo, plataforma }) => ({ valor: id, rotulo, simbolo: plataforma }))} />}
-    progresso={{ plataforma: edicao.plataforma, edicao: edicao.id, conquistas: objetivos,
-      concluidas: mostrarContagem ? marcadas : undefined, idDaPlatina: edicao.platina }}
+    progresso={{ plataforma: edicao?.plataforma, edicao: edicao?.id, conquistas: objetivos,
+      concluidas: mostrarContagem ? marcadas : undefined, idDaPlatina: edicao?.platina }}
     integracao={integracao}
     indice={<IndiceDoGuia idTitulo="indice-guia-oficial" entradas={secoes.map((item) => ({
       titulo: item.titulo, destino: caminho(item.parte, undefined, item.expansao), alvo: idDaSecao(item), ativa: item === secao,
@@ -201,10 +202,11 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
     <SecaoDaEstruturaDoGuia id={idDaSecao(secao)} titulo={secao.titulo} icone={secao.icone}
       apresentacao={secao.parte === 'checklist' || secao.parte === 'roteiro' || secao.parte === 'preparacao' || secao.parte === 'fontes'
         ? secao.parte : undefined}>
-      {secao.parte === 'preparacao' && <PreparacaoOficial id={id} dados={dados} edicao={edicao}
+      {secao.parte === 'preparacao' && <PreparacaoOficial id={id} dados={dados} edicao={edicao} editorial={editorial}
         conquistas={objetivos} temChecklist={listas.length > 0}
-        roteiro={caminhoDoCapitulo(capitulos[0].id)} retomada={etapaSalva ? caminhoDoCapitulo(etapaSalva) : undefined} />}
-      {secao.parte === 'roteiro' && <>
+        roteiro={capitulos[0] && caminhoDoCapitulo(capitulos[0].id)} retomada={etapaSalva ? caminhoDoCapitulo(etapaSalva) : undefined} />}
+      {secao.parte === 'roteiro' && !capitulo && <p role="status">Nenhum capítulo cadastrado.</p>}
+      {secao.parte === 'roteiro' && capitulo && <>
         <NavegacaoDosCapitulos capitulo={capitulo.id} caminho={caminhoDoCapitulo}>
           {capitulos.map(({ id, titulo, expansao }) => <option key={id} value={id}>
             {expansao ? `${expandidas.get(expansao)} · ${titulo}` : titulo}
@@ -215,6 +217,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           retomada={etapaSalva && etapaSalva !== capitulo.id ? caminhoDoCapitulo(etapaSalva) : undefined}
           aoSalvar={avancado && (() => progresso.salvar({ tipo: 'etapa_atual', identificador: capitulo.id }, 'roteiro'))}>
           {capitulo.aviso && <AvisoDoGuia titulo="Antes de avançar">{capitulo.aviso}</AvisoDoGuia>}
+          {!capitulo.passos.length && <p role="status">Passos em elaboração.</p>}
           <ol className="passos-do-capitulo">{capitulo.passos.map(({ id, titulo, onde, aviso, instrucoes, conferir, foto, video, itens }, i) => {
             const metas = id ? metasDoCapitulo.filter((meta) => meta.passos?.at(-1) === id) : [];
             const itensVinculados = itens?.flatMap((id) => itensDoChecklist.get(id) ?? []) ?? [];
@@ -232,7 +235,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
             </PassoDoGuia>;
           })}</ol>
           <div className="fecho-do-capitulo">
-            {metasDoCapitulo.length > 0 && <GrupoRecolhivelDoCapitulo titulo={`${edicao.plataforma === 'playstation' ? 'Troféus' : 'Conquistas'} deste capítulo`}
+            {metasDoCapitulo.length > 0 && <GrupoRecolhivelDoCapitulo titulo={`${edicao?.plataforma === 'playstation' ? 'Troféus' : 'Conquistas'} deste capítulo`}
               quantidade={metasDoCapitulo.length} classe="conquistas-do-capitulo">
               <ul className="cartoes-das-metas">{metasDoCapitulo.map((meta) => <li key={meta.id}>{cartao(meta)}</li>)}</ul>
             </GrupoRecolhivelDoCapitulo>}
@@ -243,7 +246,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           <ContinuarRoteiro anterior={capitulos[posicao - 1]} seguinte={capitulos[posicao + 1]} caminho={caminhoDoCapitulo} />
         </CapituloDoRoteiro>
       </>}
-      {(secao.parte === 'jogo-base' || secao.parte === 'expansoes') && <ObjetivosDoGuia key={`${edicao.id}-${idDaSecao(secao)}`}
+      {(secao.parte === 'jogo-base' || secao.parte === 'expansoes') && <ObjetivosDoGuia key={`${edicao?.id}-${idDaSecao(secao)}`}
         objetivos={objetivos.filter((meta) => secao.expansao ? porMeta.get(meta.identificador)?.expansao === secao.expansao : meta.dlc === null)}
         rotulo={rotulo} concluidas={marcadas} sincronizadas={sincronizadas ?? new Set()} alvo={alvo} icone={(meta) => icone(porMeta.get(meta.identificador)!)}
         progressoDisponivel={mostrarContagem}
@@ -254,13 +257,13 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           || (avancado?.modo_spoilers === 'baseado_no_progresso' && capitulos.findIndex(({ id }) => id === avancado.etapa_atual)
             >= capitulos.findIndex(({ id }) => id === meta.spoiler?.revelar_na_etapa)) ? meta.texto : null}
         passos={({ identificador }) => {
-          if (identificador === edicao.platina) return [];
-          const coleta = id === idDoGuiaDeAShortHike ? coletasDeAShortHike.get(identificador) : undefined;
+          if (identificador === edicao?.platina) return [];
+          const coleta = !editorial && id === idDoGuiaDeAShortHike ? coletasDeAShortHike.get(identificador) : undefined;
           if (coleta) return [coleta];
           const meta = porMeta.get(identificador);
           const relacionado = capitulos.find(({ id }) => id === meta?.capitulo);
           if (!relacionado) return [];
-          const titulos = id === idDoGuiaDeAShortHike ? passosDeAShortHike.get(identificador) : undefined;
+          const titulos = !editorial && id === idDoGuiaDeAShortHike ? passosDeAShortHike.get(identificador) : undefined;
           const passos = meta?.passos ? relacionado.passos.filter(({ id }) => id && meta.passos?.includes(id))
             : titulos ? relacionado.passos.filter(({ titulo }) => titulos.includes(titulo))
             : dados.conquistas.filter(({ capitulo }) => capitulo === relacionado.id).length === 1 ? relacionado.passos : [];
@@ -272,10 +275,10 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           const objetivo = porMeta.get(meta.identificador)!;
           const primeiro = objetivo.passos?.[0];
           const destino = primeiro ? alvoDoPassoDoGuiaOficial(objetivo.capitulo, primeiro) : `guia-etapa-${objetivo.capitulo}`;
-          return <><a href={caminho('roteiro', destino)} onClick={(evento) => focarAoReabrirGuia(evento, destino)}>Ver no roteiro</a>
+          return <>{objetivo.capitulo && <a href={caminho('roteiro', destino)} onClick={(evento) => focarAoReabrirGuia(evento, destino)}>Ver no roteiro</a>}
             {links(meta.listas)}{linksDoMapa((ponto) => ponto.conquistas.includes(meta.identificador), 'Locais relacionados a este objetivo no mapa')}</>;
         }} />}
-      {secao.parte === 'checklist' && <ChecklistDoGuia key={edicao.id}
+      {secao.parte === 'checklist' && <ChecklistDoGuia key={edicao?.id}
         grupos={verificacoes.map((lista) => ({
           lista, id: `guia-lista-${lista.identificador}`,
           referencias: capitulos.filter((entrada) => entrada.listas?.includes(lista.identificador)).map(({ titulo, local }) => `${titulo} ${local}`),
@@ -285,7 +288,7 @@ export function GuiaOficial({ id, dados, edicao, escolher, progresso, destino, o
           itens: new Set(avancado?.itens_concluidos), gravando: !avancado || progresso.gravando,
           aoSalvar: (alteracao) => progresso.salvar(alteracao, 'roteiro'),
         }} />}
-      {secao.parte === 'fontes' && <FontesDoGuiaOficial id={id} dados={dados} />}
+      {secao.parte === 'fontes' && <FontesDoGuiaOficial id={id} dados={dados} editorial={editorial} />}
     </SecaoDaEstruturaDoGuia>
   </EstruturaDoGuia>;
 }

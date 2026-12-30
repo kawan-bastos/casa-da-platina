@@ -13,7 +13,7 @@ type EntradaDoIndice = { titulo: string; destino: string; alvo: string; ativa: b
 
 type PlataformaDoProgresso = ComponentProps<typeof SimboloDaPlataforma>['plataforma'];
 type ProgressoDoGuia = {
-  plataforma: PlataformaDoProgresso;
+  plataforma?: PlataformaDoProgresso;
   edicao?: string;
   conquistas: readonly Conquista[];
   concluidas?: ReadonlySet<string>;
@@ -60,7 +60,7 @@ export function EstruturaDoGuia({ idTitulo, plataformas, progresso, indice, inte
         <h2 id={idTitulo} tabIndex={-1}>Guia de Platina</h2>
         {plataformas}
       </header>
-      {concluidas && <ProgressoDaPlatinaNoGuia key={edicao ?? plataforma}
+      {concluidas && plataforma && <ProgressoDaPlatinaNoGuia key={edicao ?? plataforma}
         plataforma={plataforma} conquistas={conquistas} concluidas={concluidas} idDaPlatina={idDaPlatina} />}
       {integracao}
       <div className="grade-guia-publicado">
@@ -249,9 +249,10 @@ function OrientacoesComplementares({ orientacoes }: { orientacoes: readonly Orie
 const nomesDoConteudoDaMeta = new Intl.ListFormat('pt-BR', { style: 'long', type: 'conjunction' });
 
 export function PreparacaoDoGuia({ aviso, plataforma, conquistas, idDaPlatina, notaDaMeta, decisoes, plano,
-  detalhesDoPlano = [], acompanhamento = [], steamIntegrada = true, temChecklist = true, roteiro, retomada }: {
+  detalhesDoPlano = [], acompanhamento = [], steamIntegrada = true, temChecklist = true, roteiro, retomada, editorial }: {
   aviso: string;
-  plataforma: PlataformaDoProgresso;
+  plataforma?: PlataformaDoProgresso;
+  editorial?: boolean;
   conquistas: readonly Pick<Conquista, 'dlc'>[];
   idDaPlatina?: string;
   notaDaMeta?: string;
@@ -261,7 +262,7 @@ export function PreparacaoDoGuia({ aviso, plataforma, conquistas, idDaPlatina, n
   acompanhamento?: readonly OrientacaoDaPreparacao[];
   steamIntegrada?: boolean;
   temChecklist?: boolean;
-  roteiro: string;
+  roteiro?: string;
   retomada?: string;
 }) {
   const grupos = new Set(conquistas.map(({ dlc }) => dlc ?? 'o jogo base'));
@@ -269,7 +270,7 @@ export function PreparacaoDoGuia({ aviso, plataforma, conquistas, idDaPlatina, n
   const escopo = plataforma === 'playstation' && idDaPlatina
     ? 'Os troféus do jogo base rendem a platina.' + (expansoes.length ? ' As expansões entram no 100%.' : '')
     : grupos.size ? `O 100% inclui ${nomesDoConteudoDaMeta.format([...grupos])}.` : undefined;
-  const rotuloDaMeta = `Meta ${plataforma === 'steam' ? 'na' : 'no'} ${nomesDasPlataformas[plataforma]}`;
+  const rotuloDaMeta = plataforma ? `Meta ${plataforma === 'steam' ? 'na' : 'no'} ${nomesDasPlataformas[plataforma]}` : 'Meta do guia';
 
   return <div className="preparacao-do-guia">
     <AvisoDoGuia titulo="O roteiro contém spoilers">{aviso}</AvisoDoGuia>
@@ -302,16 +303,18 @@ export function PreparacaoDoGuia({ aviso, plataforma, conquistas, idDaPlatina, n
     <details className="detalhes-da-preparacao">
       <summary>Como acompanhar no app <Icone nome="chevron" /></summary>
       <div className="corpo-dos-detalhes-da-preparacao corpo-do-acompanhamento">
-        <p>Use <strong>Iniciar platina</strong> para registrar a jornada desta edição. {plataforma === 'steam' && steamIntegrada
+        {editorial ? <p>O progresso desta visualização é simulado e termina ao fechar a janela.</p>
+          : <p>Use <strong>Iniciar platina</strong> para registrar a jornada desta edição. {plataforma === 'steam' && steamIntegrada
           ? 'O app acompanha os desbloqueios da conta Steam selecionada.'
-          : 'Consulte os desbloqueios na plataforma em que estiver jogando.'}</p>
-        <p>Salve o capítulo no Roteiro{temChecklist && ' e marque as coletas e tarefas no Checklist'}.
-          {' '}<strong>Desistir da platina</strong> conserva a etapa salva{temChecklist && ' e as marcações do Checklist'}.</p>
+          : 'Consulte os desbloqueios na plataforma em que estiver jogando.'}</p>}
+        {roteiro && <p>Salve o capítulo no Roteiro{temChecklist && ' e marque as coletas e tarefas no Checklist'}.
+          {' '}<strong>Desistir da platina</strong> conserva a etapa salva{temChecklist && ' e as marcações do Checklist'}.</p>}
         <OrientacoesComplementares orientacoes={acompanhamento} />
       </div>
     </details>
     <div className="acoes-do-capitulo acoes-da-preparacao">
-      <a className="botao botao-principal abrir-roteiro-da-preparacao" href={roteiro}>Começar roteiro <Icone nome="avancar" /></a>
+      {roteiro ? <a className="botao botao-principal abrir-roteiro-da-preparacao" href={roteiro}>Começar roteiro <Icone nome="avancar" /></a>
+        : <p role="status">Roteiro em elaboração.</p>}
       {retomada && <a className="botao botao-secundario" href={retomada}>Retomar etapa salva</a>}
     </div>
   </div>;

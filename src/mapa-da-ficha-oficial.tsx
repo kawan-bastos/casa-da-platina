@@ -9,19 +9,20 @@ import type { MarcadorVisivel } from './marcadores-do-mapa';
 import type { Guia } from './pacotes';
 import { identificadorDoProgressoDoGuiaOficial } from './progresso-do-guia-oficial';
 import { SeletorDeSpoilers } from './seletor-de-spoilers';
-import { useProgressoDoJogo } from './usar-progresso-do-jogo';
+import { useProgressoDoJogo, type ProgressoEmMemoria } from './usar-progresso-do-jogo';
 
 const semConquistas = new Set<string>();
 
 export function MapaDaFichaOficial({ id, edicao, mapa, dados, listas, conquistas, etapaAtual, origem, marcador,
-  metasConcluidas, itensDoGuia }: {
+  metasConcluidas, itensDoGuia, memoria }: {
+  memoria?: ProgressoEmMemoria;
   id: string; edicao: string; mapa: MapaPublicado; dados: DadosDaFichaOficial;
   listas: DadosDaFichaOficial['listas']; conquistas: ConquistaDaFicha[]; etapaAtual: string | null;
   origem?: OrigemDaFicha; marcador?: string;
   metasConcluidas: ReadonlySet<string>; itensDoGuia?: readonly string[];
 }) {
   const chave = 'mapa-' + identificadorDoProgressoDoGuiaOficial(id, edicao);
-  const controle = useProgressoDoJogo(chave, true);
+  const controle = useProgressoDoJogo(chave, true, undefined, memoria);
   const guia = useMemo<Guia>(() => ({
     etapas: dados.capitulos.map(({ id, titulo, local }) => ({
       identificador: id, titulo, texto: local, dlc: null, conquistas: [], listas: [], pre_requisitos: [], alertas: [], spoiler: null,

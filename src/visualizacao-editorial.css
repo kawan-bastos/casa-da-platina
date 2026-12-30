@@ -1,0 +1,47 @@
+.estrutura-inicio.visualizacao-editorial {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "barra" "principal";
+}
+
+.visualizacao-editorial .barra-inicio > span:first-of-type {
+  color: var(--ciano-inicio);
+  font-size: 0.88rem;
+}
+
+.visualizacao-editorial .barra-inicio .botao {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.edicao-editorial {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+  color: var(--texto-inicio);
+}
+
+.edicao-editorial select {
+  max-width: 80%;
+  padding: 0.4rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.4rem;
+  background: var(--painel);
+}
+
+.simulacao-editorial {
+  margin-block: 0.85rem;
+  color: var(--texto-inicio);
+}
+
+.simulacao-editorial summary {
+  cursor: pointer;
+  color: var(--ciano-inicio);
+}
+
+.simulacao-editorial label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.35rem;
+}

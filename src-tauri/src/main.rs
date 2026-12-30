@@ -7,6 +7,7 @@ mod comandos_de_backup;
 mod comandos_de_rastreamento_steam;
 mod guias_online;
 mod inicializacao_windows;
+mod visualizacao_editorial;
 #[cfg(windows)]
 mod player_do_guia;
 #[cfg(windows)]
@@ -331,6 +332,11 @@ fn recolher_para_area_de_notificacao(janela: tauri::WebviewWindow) -> Result<(),
 }
 
 fn main() {
+    let contexto = tauri::generate_context!();
+    if std::env::args_os().skip(1).any(|argumento| argumento == "--visualizacao-editorial") {
+        visualizacao_editorial::executar(contexto);
+        return;
+    }
     let construtor = tauri::Builder::default();
     #[cfg(windows)]
     let construtor = construtor
@@ -387,6 +393,6 @@ fn main() {
             comandos_de_backup::restaurar_backup,
             comandos_de_backup::existe_copia_de_recuperacao
         ])
-        .run(tauri::generate_context!())
+        .run(contexto)
         .expect("Não foi possível iniciar o aplicativo Casa da Platina.");
 }

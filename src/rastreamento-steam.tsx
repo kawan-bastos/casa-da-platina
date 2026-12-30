@@ -203,7 +203,7 @@ function AcaoDaPlatinaVinculada({ idAplicativo, plataforma }: { idAplicativo: nu
     alterar={(ativa) => local.alterar(idAplicativo, plataforma, ativa)} />;
 }
 
-function AcaoDaPlatinaLocal({ ativa, carregado, ocupado, erro, alterar }: {
+export function AcaoDaPlatinaLocal({ ativa, carregado, ocupado, erro, alterar }: {
   ativa: boolean; carregado: boolean; ocupado: boolean; erro?: string; alterar: (ativa: boolean) => Promise<boolean>;
 }) {
   const [confirmando, definirConfirmando] = useState(false);

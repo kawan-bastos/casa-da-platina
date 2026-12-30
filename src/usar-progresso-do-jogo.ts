@@ -9,7 +9,10 @@ type EstadoProgresso =
 
 type OrigemDaAlteracao = 'mapa' | 'roteiro' | 'steam';
 
-export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean, preparar?: () => Promise<ProgressoDoJogo>) {
+export type ProgressoEmMemoria = Map<string, ProgressoDoJogo>;
+
+export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean, preparar?: () => Promise<ProgressoDoJogo>,
+  memoria?: ProgressoEmMemoria) {
   const [estado, definirEstado] = useState<EstadoProgresso>({ estado: 'carregando' });
   const [tentativa, definirTentativa] = useState(0);
   const [gravando, definirGravando] = useState(false);
@@ -18,6 +21,13 @@ export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean,
 
   useEffect(() => {
     if (!carregar) return;
+    if (memoria) {
+      const progresso = memoria.get(identificadorJogo) ?? {
+        etapa_atual: null, modo_spoilers: 'sem_spoilers', conquistas_concluidas: [], itens_concluidos: [],
+      };
+      definirEstado({ estado: 'pronto', progresso });
+      return;
+    }
     let vigente = true;
     (preparar ? preparar() : lerProgresso(identificadorJogo)).then(
       (progresso) => {
@@ -28,7 +38,7 @@ export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean,
       },
     );
     return () => { vigente = false; };
-  }, [identificadorJogo, carregar, tentativa, preparar]);
+  }, [identificadorJogo, carregar, tentativa, preparar, memoria]);
 
   function recarregar() {
     definirEstado({ estado: 'carregando' });
@@ -37,6 +47,12 @@ export function useProgressoDoJogo(identificadorJogo: string, carregar: boolean,
 
   async function salvar(alteracao: AlteracaoProgresso, origem: OrigemDaAlteracao) {
     if (gravacaoEmAndamento.current || estado.estado !== 'pronto') return false;
+    if (memoria) {
+      const progresso = aplicarAlteracaoAoProgresso(memoria.get(identificadorJogo) ?? estado.progresso, alteracao);
+      memoria.set(identificadorJogo, progresso);
+      definirEstado({ estado: 'pronto', progresso });
+      return true;
+    }
     gravacaoEmAndamento.current = true;
     definirGravando(true);
     definirAviso(null);
