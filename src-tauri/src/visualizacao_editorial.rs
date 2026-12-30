@@ -10,9 +10,10 @@ use serde_json::{json, Value};
 use tauri::{ipc::Response, State, WebviewWindowBuilder};
 
 const MIB: usize = 1024 * 1024;
-const LIMITE_ENTRADA: usize = 40 * MIB;
-const LIMITE_IMAGEM: usize = 8 * MIB;
-const LIMITE_MIDIAS: usize = 24 * MIB;
+// Até 64 MiB em Base64 ocupam cerca de 85,34 MiB, além das três seções e do envelope.
+const LIMITE_ENTRADA: usize = 96 * MIB;
+const LIMITE_IMAGEM: usize = 16 * MIB;
+const LIMITE_MIDIAS: usize = 64 * MIB;
 const LIMITE_PIXELS: u64 = 32_000_000;
 
 struct Sessao {
@@ -72,10 +73,11 @@ fn ler_sessao() -> Result<Sessao, Erro> {
         .read_to_end(&mut entrada)
         .map_err(|_| erro("leitura", "/", "Não foi possível ler o rascunho."))?;
     if entrada.len() > LIMITE_ENTRADA {
-        return Err(erro("tamanho_excedido", "/", "O pedido excede 40 MiB."));
+        return Err(erro("tamanho_excedido", "/", "O pedido JSON excede 96 MiB."));
     }
     let mut dados: Value = serde_json::from_slice(&entrada)
         .map_err(|_| erro("json_invalido", "/", "Envie um objeto JSON em UTF-8."))?;
+    drop(entrada);
     let objeto = dados.as_object_mut()
         .ok_or_else(|| erro("json_invalido", "/", "Envie um objeto JSON."))?;
     if objeto.remove("versao") != Some(json!(1)) {
@@ -90,8 +92,9 @@ fn ler_sessao() -> Result<Sessao, Erro> {
             return Err(erro("tamanho_excedido", format!("/{campo}"), "Seção acima do limite."));
         }
     }
-    let arquivos = midias.as_object()
-        .ok_or_else(|| erro("midia_invalida", "/midias", "Informe um objeto de imagens."))?;
+    let Value::Object(arquivos) = midias else {
+        return Err(erro("midia_invalida", "/midias", "Informe um objeto de imagens."));
+    };
     if arquivos.len() > 256 {
         return Err(erro("tamanho_excedido", "/midias", "Use até 256 imagens."));
     }
@@ -106,19 +109,30 @@ fn ler_sessao() -> Result<Sessao, Erro> {
             return Err(erro("midia_invalida", "/midias", "Use identificadores simples, sem caminhos."));
         }
         let caminho = format!("/midias/{id}");
-        let base64 = valor.as_str()
-            .ok_or_else(|| erro("midia_invalida", &caminho, "Informe o PNG em Base64."))?;
+        let Value::String(base64) = valor else {
+            return Err(erro("midia_invalida", &caminho, "Informe o PNG em Base64."));
+        };
+        let erro_imagem = || erro("tamanho_excedido", &caminho, "O PNG excede 16 MiB.");
+        let erro_total = || erro("tamanho_excedido", &caminho, "O conjunto de PNGs excede 64 MiB.");
         if base64.len() > LIMITE_IMAGEM.div_ceil(3) * 4 {
-            return Err(erro("tamanho_excedido", caminho, "Imagem acima de 8 MiB."));
+            return Err(erro_imagem());
         }
-        let bytes = STANDARD.decode(base64)
+        // O último grupo de Base64 pode conter até dois bytes de preenchimento.
+        if base64.len() > (LIMITE_MIDIAS - total).div_ceil(3) * 4 {
+            return Err(erro_total());
+        }
+        let bytes = STANDARD.decode(&base64)
             .map_err(|_| erro("midia_invalida", &caminho, "Base64 inválido."))?;
-        total += bytes.len();
-        if bytes.len() > LIMITE_IMAGEM || total > LIMITE_MIDIAS {
-            return Err(erro("tamanho_excedido", caminho, "Use até 8 MiB por imagem e 24 MiB no total."));
+        drop(base64);
+        if bytes.len() > LIMITE_IMAGEM {
+            return Err(erro_imagem());
         }
-        dimensoes.insert(id, validar_png(&bytes, &caminho, &mut pixels)?);
-        imagens.insert(id.clone(), bytes);
+        total += bytes.len();
+        if total > LIMITE_MIDIAS {
+            return Err(erro_total());
+        }
+        dimensoes.insert(id.clone(), validar_png(&bytes, &caminho, &mut pixels)?);
+        imagens.insert(id, bytes);
     }
     objeto.insert("dimensoes".into(), json!(dimensoes));
     Ok(Sessao { dados, imagens, respondeu: AtomicBool::new(false) })
